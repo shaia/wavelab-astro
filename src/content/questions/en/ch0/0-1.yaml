@@ -1,0 +1,488 @@
+# Lesson 0.1 question bank (Phasors & conventions).
+# First six items are adapted from WaveLab's assessment/quizzes/00-phasors.en.yml (Q-00-1 … Q-00-6);
+# ids, answer keys and misconception indices are shared identically with the Hebrew bank.
+lang: en
+chapter: 0
+questions:
+  - id: Q-0.1-two-speakers
+    type: mc
+    level: basic
+    qualitative: true
+    objectives: [OBJ-0.1-2]
+    prompt: >-
+      Two identical loudspeakers each produce, at your ear, a pure tone of amplitude $A$ at the same frequency. Which received amplitudes are possible, depending on their phase difference?
+    choices:
+      - text: >-
+          Anything from $0$ up to $2A$, set by the phase difference.
+        correct: true
+        feedback: >-
+          Right. The resultant obeys $A_{\text{sum}}^2 = A^2 + A^2 + 2A^2\cos\delta$: $2A$ when in phase, exactly $0$ when opposed, and everything in between otherwise. Adding a signal can silence a signal — that is how noise cancellation works.
+      - text: >-
+          Exactly $2A$ — two sources of amplitude $A$ always add to $2A$.
+        feedback: >-
+          Only when the phases agree. Amplitudes are not volumes of water; oscillations carry signs moment by moment, and with a half-cycle offset every push from one speaker meets an equal pull from the other.
+        misconception: MC-superposition-always-adds
+      - text: >-
+          Between $A$ and $2A$ — a second source can only reinforce, never reduce.
+        feedback: >-
+          This is the intuition phasors are built to replace. At phase difference $\delta = \pi$ the two signals cancel completely: the sum of two oscillations can be smaller than either of them, all the way down to zero.
+        misconception: MC-superposition-always-adds
+      - text: >-
+          Always $\sqrt{2}\,A$, because two sources always add in quadrature.
+        feedback: >-
+          Adding intensities (so amplitude scales as $\sqrt{2}\,A$) applies on average to **random-phase** (incoherent) sources, or at the single phase difference $\delta = \pi/2$. These two speakers hold a fixed phase relation, so the full range $0$ to $2A$ is available.
+
+  - id: Q-0.1-convention-sign
+    type: mc
+    level: basic
+    objectives: [OBJ-0.1-1, OBJ-0.1-5]
+    prompt: >-
+      Under the course convention $x(t) = \Real[\hat{x}\,e^{-\ii\omega t}]$, which phasor represents the oscillation $x(t) = 5\cos(\omega t + \pi/3)$?
+    choices:
+      - text: >-
+          $5 e^{-\ii\pi/3}$, an arrow of length $5$ at angle $-60^\circ$.
+        correct: true
+        feedback: >-
+          Correct. The phasor is $\hat{x} = A e^{-\ii\varphi}$, so $\Real[\hat{x}\,e^{-\ii\omega t}] = \Real[A e^{-\ii(\omega t + \varphi)}] = A\cos(\omega t + \varphi)$. The minus sign in the phasor pairs with the clockwise rotation $e^{-\ii\omega t}$.
+      - text: >-
+          $5 e^{+\ii\pi/3}$, an arrow of length $5$ at angle $+60^\circ$.
+        feedback: >-
+          That is the engineering convention's phasor (which rotates counterclockwise as $e^{+\ii\omega t}$). Under this course's clockwise rotation $e^{-\ii\omega t}$ it represents $5\cos(\omega t - \pi/3)$ — the wrong sign of the phase.
+      - text: >-
+          $5\cos(\pi/3) = 2.5$, a real number.
+        feedback: >-
+          That is only the signal's value at $t = 0$, a single snapshot. The phasor must encode both numbers that characterise the oscillation — amplitude and phase — which takes a complex number, not a real one.
+      - text: >-
+          $(5, \pi/3)$ — a pair of real numbers, with no complex arithmetic needed.
+        feedback: >-
+          The pair records the data, but it does not **add** properly: superposing two same-frequency oscillations means adding their phasors as complex numbers, and no componentwise rule on $(A, \varphi)$ pairs does that.
+
+  - id: Q-0.1-345-quadrature
+    type: numeric
+    level: basic
+    objectives: [OBJ-0.1-2]
+    prompt: >-
+      Two same-frequency oscillations have amplitudes $3.0$ and $4.0$ (in the same units) and a phase difference of a quarter cycle ($\delta = \pi/2$). What is the amplitude of their sum?
+    answer: 5
+    unit: ''
+    tolerance: 0.03
+    correctFeedback: >-
+      $A^2 = 3^2 + 4^2 + 2\cdot3\cdot4\cos(\pi/2) = 9 + 16 + 0 = 25$, so $A = 5$. At a quarter cycle the cross term vanishes and the phasors meet at a right angle — the $3\text{--}4\text{--}5$ right triangle.
+    wrongFeedback: >-
+      Use the interference law $A^2 = A_1^2 + A_2^2 + 2A_1A_2\cos\delta$ with $\cos(\pi/2) = 0$.
+    commonWrong:
+      - value: 7
+        feedback: >-
+          $3 + 4 = 7$ is the maximum sum when the two oscillations are in phase ($\delta = 0$). Here they are a quarter cycle apart, so the arrows are perpendicular, not aligned.
+        misconception: MC-superposition-always-adds
+      - value: 1
+        feedback: >-
+          $|4 - 3| = 1$ is the minimum sum when the oscillations are half a cycle apart ($\delta = \pi$). At $\delta = \pi/2$ the arrows form a right angle.
+      - value: 25
+        feedback: >-
+          $25$ is $A^2 = 3^2 + 4^2$. Take the square root to get the amplitude $A$.
+
+  - id: Q-0.1-beats-442
+    type: mc
+    level: basic
+    qualitative: true
+    objectives: [OBJ-0.1-3]
+    prompt: >-
+      A $440\,\text{Hz}$ tuning fork sounds together with a string vibrating at $442\,\text{Hz}$, at equal loudness. What do you hear?
+    choices:
+      - text: >-
+          A tone near $441\,\text{Hz}$ whose loudness pulses $2$ times per second.
+        correct: true
+        feedback: >-
+          Right. The sum is a carrier at the average frequency, $441\,\text{Hz}$, inside a slow envelope; loudness tracks the envelope squared and pulses at the full difference, $|442 - 440| = 2\,\text{Hz}$. Musicians tune by slowing these beats to a stop.
+      - text: >-
+          Two separate steady tones, one at $440\,\text{Hz}$ and one at $442\,\text{Hz}$.
+        feedback: >-
+          The ear cannot separate tones $2\,\text{Hz}$ apart — and at every instant the air carries one summed pressure wave. That sum is a $441\,\text{Hz}$ oscillation whose amplitude slowly pulses: beats.
+      - text: >-
+          A steady tone at $882\,\text{Hz}$, the sum of the frequencies.
+        feedback: >-
+          Linear superposition adds **signals**, not frequencies. A sum frequency appears only through nonlinear processing; adding two cosines produces the average frequency modulated at their difference.
+        misconception: MC-beats-sum-frequency
+      - text: >-
+          A steady tone at $441\,\text{Hz}$ of constant loudness.
+        feedback: >-
+          The carrier is indeed $441\,\text{Hz}$, but its loudness cannot stay constant: the two components drift from reinforcement to cancellation and back twice per second, so the loudness must pulse.
+        misconception: MC-beats-sum-frequency
+
+  - id: Q-0.1-100-transmitters
+    type: mc
+    level: mid
+    objectives: [OBJ-0.1-4]
+    prompt: >-
+      One hundred small radio transmitters each deliver unit intensity to a distant receiver. Compare the received intensity when their phases are independent and uniformly random with when they are locked together.
+    choices:
+      - text: >-
+          About $100$ when random, exactly $10\,000$ when locked.
+        correct: true
+        feedback: >-
+          Right. Random phases: the cross terms average to zero and intensities add, giving $N = 100$. Locked phases: amplitudes add to $N = 100$, and intensity is amplitude squared, $N^2 = 10\,000$. That factor of $N$ is why a coherent array outshines an incoherent one.
+      - text: >-
+          About $100$ in both cases — the total emitted power is fixed by the sources.
+        feedback: >-
+          Total emitted power is fixed, but locking the phases redirects it: a phase-locked array concentrates emission into narrow directions (this receiver among them) at the expense of others, so local intensity reaches $N^2$.
+      - text: >-
+          About $10\,000$ in both cases, because there are $100$ sources either way.
+        feedback: >-
+          With random phases the field arrows perform a two-dimensional random walk: typical resultant amplitude is $\sqrt{N} = 10$, giving expected intensity $N = 100$, not $N^2$. Reaching $N^2$ requires aligned arrows — coherence.
+        misconception: MC-incoherent-adds-amplitudes
+      - text: >-
+          About $10$ when random — a random walk of $100$ steps typically reaches $\sqrt{100}$.
+        feedback: >-
+          $\sqrt{N} = 10$ is the typical **amplitude**, and that random-walk reasoning is right — but intensity is amplitude squared, so the expected intensity is $(\sqrt{N})^2 = N = 100$.
+
+  - id: Q-0.1-phase-physical
+    type: mc
+    level: basic
+    qualitative: true
+    objectives: [OBJ-0.1-2]
+    prompt: >-
+      A student says: "Phase is just a mathematical bookkeeping angle — nothing physical ever depends on it." What is the correct assessment?
+    choices:
+      - text: >-
+          Phase differences are measurable physics — they decide interference — while a single oscillation's absolute phase is a clock-setting convention.
+        correct: true
+        feedback: >-
+          Exactly. Whether two waves reinforce or cancel is set by their phase difference $\delta$, and interferometers measure such differences to fractions of a wavelength. Only the overall phase — when you started the clock — is conventional.
+      - text: >-
+          The student is right — only amplitudes are measurable, and phase never affects any observation.
+        feedback: >-
+          Noise-cancelling headphones refute this directly in your ears: the anti-noise differs from the noise **only** in phase, turning doubled sound into silence. Phase differences have loudly observable consequences.
+        misconception: MC-phase-is-unphysical
+      - text: >-
+          All phases, including the absolute phase of a single isolated oscillation, are separately measurable.
+        feedback: >-
+          Too strong in the other direction. The absolute phase encodes the arbitrary choice of $t = 0$; shift your clock and it changes with no physical effect. Experiments measure phase **differences**.
+      - text: >-
+          Phase matters only when the amplitudes of the two oscillations are strictly equal.
+        feedback: >-
+          The cross term $2A_1A_2\cos\delta$ is present for any two nonzero amplitudes; equal amplitudes merely allow the special case of **complete** cancellation. Interference does not require equality.
+
+  - id: Q-0.1-phasor-to-time
+    type: mc
+    level: basic
+    objectives: [OBJ-0.1-1, OBJ-0.1-5]
+    prompt: >-
+      Under the course convention $x(t) = \Real[\hat{x}\,e^{-\ii\omega t}]$, which real oscillation corresponds to the phasor $\hat{x} = 4\ii$?
+    choices:
+      - text: >-
+          $4\sin(\omega t)$, equivalently $4\cos(\omega t - \pi/2)$.
+        correct: true
+        feedback: >-
+          Right. $\Real[4\ii(\cos\omega t - \ii\sin\omega t)] = \Real[4\ii\cos\omega t + 4\sin\omega t] = 4\sin(\omega t)$. Equivalently, $4\ii = 4 e^{+\ii\pi/2} = 4 e^{-\ii(-\pi/2)}$, giving $\varphi = -\pi/2$.
+      - text: >-
+          $-4\sin(\omega t)$, equivalently $4\cos(\omega t + \pi/2)$.
+        feedback: >-
+          That is what you get with $e^{+\ii\omega t}$ (the engineering convention). Under the course's clockwise rotation $e^{-\ii\omega t}$, an arrow starting along $+\ii$ reaches $+1$ a quarter cycle later, which is $+\sin(\omega t)$.
+      - text: >-
+          $4\cos(\omega t)$.
+        feedback: >-
+          $4\cos(\omega t)$ has phasor $\hat{x} = 4$ (purely real). Multiplying by $\ii$ shifts the oscillation by a quarter cycle so that $x(0) = \Real[4\ii] = 0$.
+      - text: >-
+          $-4\cos(\omega t)$.
+        feedback: >-
+          $-4\cos(\omega t)$ has phasor $\hat{x} = -4$. A purely imaginary phasor starts at $x(0) = 0$, not at a peak.
+
+  - id: Q-0.1-phasor-components
+    type: numeric
+    level: mid
+    objectives: [OBJ-0.1-1]
+    prompt: >-
+      A harmonic oscillation has phasor $\hat{x} = 6.0 - 8.0\,\ii\,\text{mm}$. What is its peak amplitude $A$?
+    answer: 10
+    unit: mm
+    tolerance: 0.03
+    correctFeedback: >-
+      The amplitude is the length of the phasor in the complex plane: $A = |\hat{x}| = \sqrt{6.0^2 + (-8.0)^2} = \sqrt{36 + 64} = 10\,\text{mm}$.
+    wrongFeedback: >-
+      For a complex number $\hat{x} = a + \ii b$, the amplitude is its modulus $|\hat{x}| = \sqrt{a^2 + b^2}$.
+    commonWrong:
+      - value: 14
+        feedback: >-
+          $6 + 8 = 14$ adds the real and imaginary parts directly. The real and imaginary axes are perpendicular, so use Pythagoras: $\sqrt{6^2 + (-8)^2}$.
+      - value: 2
+        feedback: >-
+          $|8 - 6| = 2$ subtracts the components. Take the Euclidean length $\sqrt{6^2 + (-8)^2}$.
+      - value: 100
+        feedback: >-
+          $100$ is $|\hat{x}|^2 = 6^2 + (-8)^2$. Take the square root to obtain the amplitude $A$.
+
+  - id: Q-0.1-why-phasor
+    type: twotier
+    level: mid
+    qualitative: true
+    objectives: [OBJ-0.1-1, OBJ-0.1-3]
+    prompt: >-
+      Two harmonic oscillations at the **same** angular frequency $\omega$, with different amplitudes and phases, are added: $x(t) = A_1\cos(\omega t + \varphi_1) + A_2\cos(\omega t + \varphi_2)$. Is $x(t)$ always a single harmonic oscillation at frequency $\omega$ (or identically zero)?
+    choices:
+      - text: >-
+          Yes — the sum is always a single cosine at frequency $\omega$ (unless the two cancel identically).
+        correct: true
+        feedback: >-
+          Right. Superposing any number of harmonics at the same frequency $\omega$ yields one harmonic at that same frequency $\omega$.
+      - text: >-
+          No — a nonzero phase difference turns the sum into a beating wave.
+        feedback: >-
+          Beats require two **different** frequencies so the relative phase drifts in time. A fixed phase difference produces a fixed resultant amplitude.
+      - text: >-
+          No — the sum oscillates at the doubled frequency $2\omega$.
+        feedback: >-
+          Linear superposition never creates new frequencies; adding two signals at $\omega$ keeps the frequency at $\omega$.
+        misconception: MC-beats-sum-frequency
+    reasonPrompt: >-
+      Why does this happen in the phasor picture?
+    reasons:
+      - text: >-
+          Both rotating arrows spin at the same rate $\omega$, so their sum forms one rigid arrow of constant length spinning at $\omega$.
+        correct: true
+        feedback: >-
+          Exactly. Because $\hat{x}_1 e^{-\ii\omega t} + \hat{x}_2 e^{-\ii\omega t} = (\hat{x}_1 + \hat{x}_2) e^{-\ii\omega t}$, the time factor pulls right out and the sum has one fixed phasor $\hat{x}_1 + \hat{x}_2$.
+      - text: >-
+          A fixed phase difference causes the resultant arrow to grow and shrink once every period $T$.
+        feedback: >-
+          Both arrows turn together by the same angle $\omega t$, so the angle between them — and therefore the length of their vector sum — never changes.
+      - text: >-
+          Superposing two oscillations adds their angular frequencies, $\omega + \omega = 2\omega$.
+        feedback: >-
+          You add the complex amplitudes, not the exponents. Multiplying signals would add frequencies; adding signals does not.
+        misconception: MC-beats-sum-frequency
+
+  - id: Q-0.1-rank-amplitudes
+    type: rank
+    level: mid
+    objectives: [OBJ-0.1-2]
+    prompt: >-
+      Five pairs of equal-frequency oscillations each have equal amplitudes $A_1 = A_2 = a$, with the phase differences $\delta$ below. Rank the resultant amplitudes from **largest** to **smallest** (tie any pairs that give the same amplitude).
+    items:
+      - id: a
+        label: >-
+          $\delta = 0$
+      - id: b
+        label: >-
+          $\delta = \pi/3$
+      - id: c
+        label: >-
+          $\delta = \pi/2$
+      - id: d
+        label: >-
+          $\delta = 2\pi/3$
+      - id: e
+        label: >-
+          $\delta = 4\pi/3$
+    order:
+      - a
+      - b
+      - c
+      - [d, e]
+    correctFeedback: >-
+      Right. With $A = 2a|\cos(\delta/2)|$, the values are $2a$ ($\delta = 0$), $\sqrt{3}\,a$ ($\pi/3$), $\sqrt{2}\,a$ ($\pi/2$), and $a$ for both $\delta = 2\pi/3$ and $\delta = 4\pi/3$, since $\cos(4\pi/3) = \cos(2\pi/3) = -\tfrac12$.
+    wrongFeedback: >-
+      Use $A = 2a|\cos(\delta/2)|$ (or $A^2 = 2a^2(1 + \cos\delta)$) and check whether $\cos(2\pi/3)$ and $\cos(4\pi/3)$ are equal.
+
+  - id: Q-0.1-beat-period
+    type: numeric
+    level: mid
+    objectives: [OBJ-0.1-3]
+    prompt: >-
+      Two acoustic sources of equal amplitude emit pure tones at $512.0\,\text{Hz}$ and $514.5\,\text{Hz}$. What is the time interval between successive loudness maxima (the beat period)?
+    answer: 0.4
+    unit: s
+    tolerance: 0.03
+    correctFeedback: >-
+      The beat frequency is $f_{\text{beat}} = |514.5 - 512.0| = 2.5\,\text{Hz}$, so the beat period is $T_{\text{beat}} = 1/2.5 = 0.40\,\text{s}$.
+    wrongFeedback: >-
+      The loudness pulses at the full frequency difference $f_{\text{beat}} = |f_2 - f_1|$, and the beat period is $T_{\text{beat}} = 1/f_{\text{beat}}$.
+    commonWrong:
+      - value: 0.8
+        feedback: >-
+          $0.80\,\text{s}$ is the period of the signed envelope $\cos(\pi\Delta f\,t)$, which hits both $+1$ and $-1$ once per cycle. Loudness tracks the envelope squared, so peaks occur twice as often: every $0.40\,\text{s}$.
+      - value: 2.5
+        feedback: >-
+          $2.5\,\text{Hz}$ is the beat **frequency**. The question asks for the beat **period**, $T_{\text{beat}} = 1/f_{\text{beat}}$.
+      - value: 0.000974
+        feedback: >-
+          You inverted the sum of the frequencies ($1026.5\,\text{Hz}$). Beats come from the **difference** $|f_2 - f_1|$, not the sum.
+        misconception: MC-beats-sum-frequency
+
+  - id: Q-0.1-beats-rotating-frame
+    type: mc
+    level: bagrut
+    qualitative: true
+    objectives: [OBJ-0.1-3]
+    prompt: >-
+      Two equal-amplitude oscillations at nearby angular frequencies $\omega_1$ and $\omega_2 = \omega_1 + \Delta\omega$ ($0 < \Delta\omega \ll \omega_1$) are viewed in a frame rotating clockwise at rate $\omega_1$. How does the phasor sum behave in this frame, and why does the loudness pulse at $\Delta\omega$ rather than $\Delta\omega/2$?
+    choices:
+      - text: >-
+          The first arrow stands still while the second turns clockwise at rate $\Delta\omega$; they align once every $2\pi/\Delta\omega$, so the resultant length returns to its peak at rate $\Delta\omega$.
+        correct: true
+        feedback: >-
+          Exact. In the $\omega_1$-frame the sum is $a + a e^{-\ii\Delta\omega t}$, whose length is $2a|\cos(\Delta\omega\,t/2)|$. The length depends only on the relative angle $\Delta\omega\,t$, which repeats every $2\pi/\Delta\omega$, so intensity pulses at $\Delta\omega$.
+      - text: >-
+          Both arrows spin at $\omega_1 + \omega_2$, causing loudness peaks at the sum frequency.
+        feedback: >-
+          Moving to the $\omega_1$-frame subtracts $\omega_1$ from both rotation rates, leaving $0$ and $\Delta\omega$ — never the sum $\omega_1 + \omega_2$.
+        misconception: MC-beats-sum-frequency
+      - text: >-
+          The second arrow turns at $\Delta\omega/2$, so the arrows align only once every $4\pi/\Delta\omega$.
+        feedback: >-
+          The relative angular speed is $\omega_2 - \omega_1 = \Delta\omega$, not $\Delta\omega/2$. The factor of $\tfrac12$ appears inside $\cos(\Delta\omega\,t/2)$ for the signed envelope, whose **magnitude** repeats at $\Delta\omega$.
+      - text: >-
+          In the rotating frame both arrows are frozen, so the resultant length is constant in time.
+        feedback: >-
+          Only the $\omega_1$ arrow is frozen in the $\omega_1$-frame. Because $\omega_2 \ne \omega_1$, the second arrow drifts relative to the first at rate $\Delta\omega$.
+
+  - id: Q-0.1-random-vs-coherent-scale
+    type: mc
+    level: basic
+    qualitative: true
+    objectives: [OBJ-0.1-4]
+    prompt: >-
+      A crowd of $N$ identical buzzers all sound at the same frequency with independent, uniformly random phases. If the number of buzzers is quadrupled from $N$ to $4N$, how do the expected intensity and the typical (RMS) resultant amplitude change?
+    choices:
+      - text: >-
+          Expected intensity increases by a factor of $4$, and typical amplitude increases by a factor of $2$.
+        correct: true
+        feedback: >-
+          Right. For random phases the cross terms average out, so $\langle I\rangle \propto N$ (quadruples) and $A_{\text{rms}} = \sqrt{\langle I\rangle} \propto \sqrt{N}$ (doubles).
+      - text: >-
+          Expected intensity increases by a factor of $16$, and typical amplitude increases by a factor of $4$.
+        feedback: >-
+          That is **coherent** scaling ($I \propto N^2$, $A \propto N$), which holds only when every buzzer is locked to the same phase. Random phases perform a 2D random walk, so intensity scales linearly with $N$.
+        misconception: MC-incoherent-adds-amplitudes
+      - text: >-
+          Both expected intensity and typical amplitude increase by a factor of $4$.
+        feedback: >-
+          Intensity is proportional to amplitude **squared**, so intensity and amplitude cannot scale by the same factor unless that factor is $1$.
+      - text: >-
+          Expected intensity increases by a factor of $2$, and typical amplitude is unchanged.
+        feedback: >-
+          Each independent source adds its own intensity on average, so $4N$ sources give $4$ times the expected intensity, and $\sqrt{4} = 2$ times the RMS amplitude.
+
+  - id: Q-0.1-coherent-ratio
+    type: numeric
+    level: bagrut
+    objectives: [OBJ-0.1-4]
+    prompt: >-
+      An array of $N = 25$ identical antennas each produces amplitude $A_0$ at a distant receiver. What is the ratio of the received **amplitude** when all $25$ antennas are phase-locked to the RMS received **amplitude** when their phases are independent and uniformly random?
+    answer: 5
+    unit: ''
+    tolerance: 0.03
+    correctFeedback: >-
+      Coherent amplitude is $N A_0 = 25 A_0$; random-phase RMS amplitude is $\sqrt{N}\,A_0 = 5 A_0$. Their ratio is $N/\sqrt{N} = \sqrt{N} = 5$.
+    wrongFeedback: >-
+      Compare $A_{\text{coh}} = N A_0$ with $A_{\text{rms}} = \sqrt{N}\,A_0$.
+    commonWrong:
+      - value: 25
+        feedback: >-
+          $25 = N$ is the ratio of **intensities** ($N^2 / N$). The question asks for the ratio of **amplitudes**, which is $\sqrt{N} = 5$.
+      - value: 1
+        feedback: >-
+          A ratio of $1$ would mean random phases add just like locked phases. In fact random phases cancel most cross terms, reducing the typical amplitude from $NA_0$ to $\sqrt{N}\,A_0$.
+        misconception: MC-incoherent-adds-amplitudes
+      - value: 625
+        feedback: >-
+          $625 = N^2$ is the coherent intensity in units of one antenna's intensity, not the amplitude ratio.
+
+  - id: Q-0.1-convention-multi
+    type: multi
+    level: mid
+    qualitative: true
+    objectives: [OBJ-0.1-5]
+    prompt: >-
+      Under WaveLab's course convention $x(t) = \Real[\hat{x}\,e^{-\ii\omega t}]$ with $\hat{x} = A e^{-\ii\varphi}$, which of the following statements are true?
+    choices:
+      - text: >-
+          As time $t$ advances, the rotating complex number $\hat{x}\,e^{-\ii\omega t}$ turns clockwise in the complex plane.
+        correct: true
+        feedback: >-
+          True. Multiplying by $e^{-\ii\omega t}$ subtracts $\omega t$ from the polar angle, which is a clockwise rotation.
+      - text: >-
+          Switching to the engineering convention $e^{+\ii\omega t}$ replaces every phasor by its complex conjugate $\hat{x}^*$ while leaving every physical oscillation $x(t)$ unchanged.
+        correct: true
+        feedback: >-
+          True. Since $\Real[z^*] = \Real[z]$, we have $\Real[\hat{x}\,e^{-\ii\omega t}] = \Real[\hat{x}^*\,e^{+\ii\omega t}]$ for all $t$.
+      - text: >-
+          A positive phase lead $\varphi = +\pi/4$ in $A\cos(\omega t + \pi/4)$ places the phasor $\hat{x}$ in the upper half-plane at angle $+45^\circ$.
+        correct: false
+        feedback: >-
+          False. Because $\hat{x} = A e^{-\ii\varphi}$, a positive phase $\varphi = +\pi/4$ gives angle $-\pi/4$ ($-45^\circ$), in the **lower** half-plane — ahead in the clockwise direction of travel.
+      - text: >-
+          Differentiating $x(t)$ with respect to time multiplies the phasor $\hat{x}$ by $-\ii\omega$.
+        correct: true
+        feedback: >-
+          True. $\dfrac{d}{dt}\Real[\hat{x}\,e^{-\ii\omega t}] = \Real[(-\ii\omega\hat{x})\,e^{-\ii\omega t}]$, so $\dfrac{d}{dt} \leftrightarrow -\ii\omega$ throughout this course.
+
+  - id: Q-0.1-clock-shift
+    type: twotier
+    level: bagrut
+    qualitative: true
+    objectives: [OBJ-0.1-1, OBJ-0.1-5]
+    prompt: >-
+      Two same-frequency oscillations have phasors $\hat{x}_1$ and $\hat{x}_2$. You reset your clock so that the new origin $t' = 0$ occurs a quarter period later ($t = t' + T/4$). What happens to the phasors and to the amplitude of their sum?
+    choices:
+      - text: >-
+          Both phasors rotate clockwise by $90^\circ$ (multiplied by $-\ii$), and the resultant amplitude is unchanged.
+        correct: true
+        feedback: >-
+          Right. At the later origin $t' = 0$ the arrows have already turned clockwise by a quarter cycle, while the triangle they form is rigid so $|\hat{x}_1 + \hat{x}_2|$ stays fixed.
+      - text: >-
+          Both phasors rotate counterclockwise by $90^\circ$ (multiplied by $+\ii$), and the resultant amplitude is unchanged.
+        feedback: >-
+          The resultant amplitude is indeed unchanged, but under $e^{-\ii\omega t}$ advancing time turns the arrows **clockwise** ($e^{-\ii\pi/2} = -\ii$), not counterclockwise.
+      - text: >-
+          Both phasors rotate by $90^\circ$, which changes the resultant amplitude because their phases changed.
+        feedback: >-
+          Rotating both arrows by the **same** angle leaves the angle $\delta$ between them unchanged, so the resultant amplitude cannot change.
+      - text: >-
+          Neither the phasors nor the resultant amplitude change, because starting a clock later does not affect a phasor.
+        feedback: >-
+          A phasor is a snapshot of the rotating arrow at $t = 0$. Moving $t = 0$ rotates every phasor by the same angle, even though physical observables stay invariant.
+    reasonPrompt: >-
+      Why is that?
+    reasons:
+      - text: >-
+          Substituting $t = t' + T/4$ multiplies both phasors by the same unit-modulus factor $e^{-\ii\omega T/4} = e^{-\ii\pi/2} = -\ii$, leaving $\delta$ and $|\hat{x}_1 + \hat{x}_2|$ invariant.
+        correct: true
+        feedback: >-
+          Exactly. Every phasor picks up the same factor $-\ii$, and $|-\ii(\hat{x}_1 + \hat{x}_2)| = |\hat{x}_1 + \hat{x}_2|$.
+      - text: >-
+          Under $e^{-\ii\omega t}$, advancing time by $T/4$ multiplies each phasor by $e^{+\ii\pi/2} = +\ii$.
+        feedback: >-
+          Check the sign in the exponent: $e^{-\ii\omega(t' + T/4)} = e^{-\ii\pi/2} e^{-\ii\omega t'} = (-\ii) e^{-\ii\omega t'}$.
+      - text: >-
+          Because phase has no physical meaning, shifting the clock cannot change any phasor angle.
+        feedback: >-
+          Absolute phase is a convention tied to $t = 0$, so shifting the clock **does** change every individual phasor angle — what stays physical and invariant is the phase **difference** $\delta$.
+        misconception: MC-phase-is-unphysical
+
+  - id: Q-0.1-three-phasors-zero
+    type: mc
+    level: bagrut
+    qualitative: true
+    objectives: [OBJ-0.1-2, OBJ-0.1-4]
+    prompt: >-
+      Three identical coherent emitters each deliver amplitude $A$ at the same frequency to a detector, with phases $\varphi_1 = 0$, $\varphi_2 = 2\pi/3$, and $\varphi_3 = 4\pi/3$. What is the resultant amplitude at the detector?
+    choices:
+      - text: >-
+          $0$ — the three equal phasors form a closed equilateral triangle head-to-tail.
+        correct: true
+        feedback: >-
+          Right. $A(1 + e^{-\ii 2\pi/3} + e^{-\ii 4\pi/3}) = 0$: three equal arrows separated by $120^\circ$ return to the origin, giving complete destructive interference.
+      - text: >-
+          $3A$ — three coherent emitters always add in amplitude to $NA$.
+        feedback: >-
+          $NA$ occurs only when the coherent emitters are **in phase** ($\varphi_1 = \varphi_2 = \varphi_3$). Fixed phases can also be arranged for complete cancellation.
+        misconception: MC-superposition-always-adds
+      - text: >-
+          $\sqrt{3}\,A$ — three equal emitters at different phases always give $\sqrt{N}\,A$.
+        feedback: >-
+          $\sqrt{N}\,A$ is the **RMS average** over uniformly random phases, not the answer for every fixed set of distinct phases. Here the phases are symmetrically spaced and cancel to zero.
+      - text: >-
+          $A$ — two of the emitters cancel each other, leaving the third.
+        feedback: >-
+          Two equal arrows $120^\circ$ apart do not cancel; their sum has length $A$ pointing directly opposite the third arrow, which then cancels it to $0$.

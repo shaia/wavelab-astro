@@ -1,0 +1,302 @@
+# Lesson 0.1 workbook (Phasors & conventions).
+# Practice problem W-0.1-09 adapts WaveLab's Problem 5 (the 6-phasor polygon);
+# challenge problems are adapted from MIT 8.03SC Physics III: Vibrations and Waves (OCW, Fall 2016).
+# Ids, levels, qualitative flags, objectives and solution step kinds match the Hebrew workbook identically.
+lang: en
+lesson: '0.1'
+practice:
+  - id: W-0.1-01
+    level: basic
+    qualitative: true
+    objectives: [OBJ-0.1-1, OBJ-0.1-5]
+    prompt: >-
+      Under the course convention $x(t) = \Real[\hat{x}\,e^{-\ii\omega t}]$, explain in words why knowing only the initial displacement $x(0)$ does not determine a harmonic oscillation of known angular frequency $\omega$, whereas knowing one complex number $\hat{x}$ does. What do the length and polar angle of $\hat{x}$ tell you physically?
+    answer: >-
+      A harmonic oscillation has two independent parameters (amplitude $A$ and phase $\varphi$, or $x(0)$ and $\dot{x}(0)$); $x(0) = \Real[\hat{x}]$ gives only one. The length $|\hat{x}| = A$ is the peak amplitude, and the polar angle $-\varphi$ sets where in the cycle the oscillation starts at $t = 0$.
+    solution:
+      - kind: reasoning
+        text: >-
+          Two different oscillations can share the same $x(0)$ — for instance, $x(0) = 0$ is satisfied by $A\sin(\omega t)$ for any amplitude $A$, and even by $-A\sin(\omega t)$ moving the opposite way. One real snapshot leaves both the peak excursion and the initial velocity undetermined.
+      - kind: law
+        text: >-
+          In $x(t) = \Real[\hat{x}\,e^{-\ii\omega t}]$ with $\hat{x} = A e^{-\ii\varphi}$, the single complex number $\hat{x}$ packs two real numbers: its modulus $|\hat{x}| = A$ and its polar angle $\arg(\hat{x}) = -\varphi$ (equivalently $\Real[\hat{x}] = x(0)$ and $\Imag[\hat{x}] = \dot{x}(0)/\omega$).
+      - kind: result
+        text: >-
+          $x(0)$ supplies only one of the two required numbers. The complex phasor $\hat{x}$ encodes both: length $|\hat{x}| = A$ is the peak amplitude, and polar angle $-\varphi$ fixes the starting position in the cycle at $t = 0$.
+
+  - id: W-0.1-02
+    level: basic
+    objectives: [OBJ-0.1-1, OBJ-0.1-5]
+    prompt: >-
+      Convert between harmonic oscillations and phasors under the course convention $\hat{x} = A e^{-\ii\varphi}$:
+      (a) Write the phasor of $x(t) = 6.0\cos(\omega t + \pi/6)$ in both polar and Cartesian forms.
+      (b) Write the real oscillation $x(t) = A\cos(\omega t + \varphi)$ represented by the phasor $\hat{x} = -3.0 + 3.0\,\ii$.
+    answer: >-
+      (a) $\hat{x} = 6.0\,e^{-\ii\pi/6} = 3\sqrt{3} - 3.0\,\ii \approx 5.20 - 3.00\,\ii$. (b) $x(t) = 3\sqrt{2}\cos(\omega t - 3\pi/4) \approx 4.24\cos(\omega t - 3\pi/4)$.
+    solution:
+      - kind: law
+        text: >-
+          Course convention: $A\cos(\omega t + \varphi) \leftrightarrow \hat{x} = A e^{-\ii\varphi} = A(\cos\varphi - \ii\sin\varphi)$, with $A = |\hat{x}|$ and $-\varphi = \arg(\hat{x})$.
+      - kind: manipulation
+        text: >-
+          For (a), read off $A = 6.0$ and $\varphi = +\pi/6$, so the polar angle is $-\pi/6$. For (b), compute the modulus $A = \sqrt{(-3.0)^2 + 3.0^2}$ and locate $(-3.0, +3.0)$ in the second quadrant, where $\arg(\hat{x}) = +3\pi/4$, giving $\varphi = -3\pi/4$ (equivalently $+5\pi/4$).
+      - kind: substitution
+        text: >-
+          (a) $\hat{x} = 6.0\,e^{-\ii\pi/6} = 6.0\left(\tfrac{\sqrt{3}}{2} - \tfrac{\ii}{2}\right) = 3\sqrt{3} - 3.0\,\ii \approx 5.20 - 3.00\,\ii$. Check: $\Real[\hat{x}] = 3\sqrt{3} = 6.0\cos(\pi/6) = x(0)$.
+          (b) $A = \sqrt{9 + 9} = 3\sqrt{2} \approx 4.24$, so $x(t) = 3\sqrt{2}\cos(\omega t - 3\pi/4)$. Check: at $t = 0$, $3\sqrt{2}\cos(-3\pi/4) = -3.0 = \Real[\hat{x}]$.
+      - kind: result
+        text: >-
+          (a) $\hat{x} = 6.0\,e^{-\ii\pi/6} = 3\sqrt{3} - 3.0\,\ii$. (b) $x(t) = 3\sqrt{2}\cos(\omega t - 3\pi/4)$.
+
+  - id: W-0.1-03
+    level: basic
+    qualitative: true
+    objectives: [OBJ-0.1-2]
+    prompt: >-
+      Active noise-cancelling headphones measure a steady cabin hum at your ear and play a second pure tone through the earcup speaker. How must the added tone's amplitude and phase compare with the incoming hum to produce silence, and why does this refute the intuition that adding sound always makes it louder?
+    answer: >-
+      Equal amplitude ($A_2 = A_1$) and opposite phase ($\delta = \pi$, half a cycle shifted). Sound pressure oscillates positive and negative, so opposing phasors sum to zero.
+    solution:
+      - kind: law
+        text: >-
+          By phasor addition, two same-frequency tones give resultant amplitude $A = \sqrt{A_1^2 + A_2^2 + 2A_1A_2\cos\delta}$.
+      - kind: reasoning
+        text: >-
+          For silence ($A = 0$), the two arrows must point in opposite directions ($\delta = \pi$, $\cos\delta = -1$) and have equal lengths ($A_2 = A_1$), giving $A = |A_1 - A_2| = 0$. Acoustic waves are signed pressure variations around atmospheric pressure, not positive amounts of stuff: every compression crest from the cabin meets an equal rarefaction trough from the headphone.
+      - kind: result
+        text: >-
+          Match the amplitude ($A_2 = A_1$) and invert the phase ($\delta = \pi$). Superposing signed oscillations can reduce the resultant all the way to zero.
+
+  - id: W-0.1-04
+    level: basic
+    objectives: [OBJ-0.1-2]
+    prompt: >-
+      Two same-frequency oscillations have amplitudes $A_1 = 5.0\,\text{mm}$ and $A_2 = 12.0\,\text{mm}$. Find the resultant amplitude when their phase difference is (a) $\delta = 0$, (b) $\delta = \pi/2$, and (c) $\delta = \pi$.
+    answer: >-
+      (a) $17.0\,\text{mm}$, (b) $13.0\,\text{mm}$, (c) $7.0\,\text{mm}$.
+    solution:
+      - kind: law
+        text: >-
+          Interference law: $A = \sqrt{A_1^2 + A_2^2 + 2A_1A_2\cos\delta}$.
+      - kind: substitution
+        text: >-
+          (a) $\delta = 0$ ($\cos 0 = 1$): $A = A_1 + A_2 = 5.0 + 12.0 = 17.0\,\text{mm}$.
+          (b) $\delta = \pi/2$ ($\cos(\pi/2) = 0$): $A = \sqrt{5.0^2 + 12.0^2} = \sqrt{25 + 144} = \sqrt{169} = 13.0\,\text{mm}$ (the $5\text{--}12\text{--}13$ right triangle).
+          (c) $\delta = \pi$ ($\cos\pi = -1$): $A = |A_2 - A_1| = 12.0 - 5.0 = 7.0\,\text{mm}$.
+      - kind: units
+        text: >-
+          $\sqrt{\text{mm}^2} = \text{mm}$ for all three cases.
+      - kind: result
+        text: >-
+          (a) $17.0\,\text{mm}$; (b) $13.0\,\text{mm}$; (c) $7.0\,\text{mm}$.
+
+  - id: W-0.1-05
+    level: mid
+    objectives: [OBJ-0.1-1, OBJ-0.1-2]
+    prompt: >-
+      Add the two oscillations $x_1(t) = 4.0\cos(\omega t)$ and $x_2(t) = 4.0\cos(\omega t + 2\pi/3)$ using phasors under the course convention, and write their sum as a single cosine $A\cos(\omega t + \varphi)$.
+    answer: >-
+      $x(t) = 4.0\cos(\omega t + \pi/3)$.
+    solution:
+      - kind: law
+        text: >-
+          Same-frequency oscillations add through their phasors: $\hat{x} = \hat{x}_1 + \hat{x}_2$, with $\hat{x}_k = A_k e^{-\ii\varphi_k}$.
+      - kind: manipulation
+        text: >-
+          Convert each term to Cartesian form and add component by component: $\hat{x}_1 = 4.0$ and $\hat{x}_2 = 4.0\,e^{-\ii 2\pi/3} = 4.0\left(-\tfrac12 - \ii\tfrac{\sqrt{3}}{2}\right) = -2.0 - 2\sqrt{3}\,\ii$.
+      - kind: substitution
+        text: >-
+          $\hat{x} = (4.0 - 2.0) - 2\sqrt{3}\,\ii = 2.0 - 2\sqrt{3}\,\ii = 4.0\left(\tfrac12 - \ii\tfrac{\sqrt{3}}{2}\right) = 4.0\,e^{-\ii\pi/3}$. Hence $A = 4.0$ and $\varphi = +\pi/3$.
+      - kind: limit
+        text: >-
+          Check at $t = 0$: $x_1(0) + x_2(0) = 4.0\cos 0 + 4.0\cos(2\pi/3) = 4.0 - 2.0 = 2.0$, matching $4.0\cos(\pi/3) = 2.0$. Also, two equal arrows $120^\circ$ apart form an equilateral triangle with their sum, confirming $A = 4.0$.
+      - kind: result
+        text: >-
+          $x(t) = 4.0\cos(\omega t + \pi/3)$.
+
+  - id: W-0.1-06
+    level: mid
+    qualitative: true
+    objectives: [OBJ-0.1-3]
+    prompt: >-
+      Two acoustic waves of equal amplitude at frequencies $f_1 = 300\,\text{Hz}$ and $f_2 = 303\,\text{Hz}$ superpose linearly in air. A friend argues that you should hear a $603\,\text{Hz}$ tone because the two frequencies add. Explain why no $603\,\text{Hz}$ tone exists, what pitch you actually hear, and how often the loudness peaks.
+    answer: >-
+      Linear superposition adds signals, never frequencies. You hear a pitch at the average frequency $301.5\,\text{Hz}$ whose loudness peaks at the difference frequency, $3$ times per second.
+    solution:
+      - kind: law
+        text: >-
+          Adding two equal cosines gives $a\cos(2\pi f_1 t) + a\cos(2\pi f_2 t) = 2a\cos\big(\pi(f_2 - f_1)t\big)\cos\big(2\pi\tfrac{f_1 + f_2}{2}t\big)$.
+      - kind: reasoning
+        text: >-
+          Only the average frequency $\bar{f} = (300 + 303)/2 = 301.5\,\text{Hz}$ and the slow modulation at $|f_2 - f_1| = 3\,\text{Hz}$ appear. Producing a sum frequency $f_1 + f_2 = 603\,\text{Hz}$ requires a **nonlinear** element that multiplies the two signals (such as $x^2$), never linear addition. Because intensity scales as $\cos^2(\pi\Delta f\,t)$, loudness reaches a peak every time $|\cos(\pi\Delta f\,t)| = 1$, which is $3$ times per second.
+      - kind: result
+        text: >-
+          No $603\,\text{Hz}$ component is created. You hear a $301.5\,\text{Hz}$ carrier whose loudness beats $3$ times per second.
+
+  - id: W-0.1-07
+    level: mid
+    objectives: [OBJ-0.1-3]
+    prompt: >-
+      Two equal-amplitude oscillators at $f_1 = 256.0\,\text{Hz}$ and $f_2 = 259.2\,\text{Hz}$ superpose.
+      (a) What is the carrier frequency $\bar{f}$?
+      (b) What is the beat frequency $f_{\text{beat}}$, and how much time elapses between consecutive silence dips?
+      (c) How many full carrier oscillations fit inside one beat period?
+    answer: >-
+      (a) $\bar{f} = 257.6\,\text{Hz}$. (b) $f_{\text{beat}} = 3.2\,\text{Hz}$, $T_{\text{beat}} = 0.313\,\text{s}$. (c) $80.5$ carrier cycles per beat period.
+    solution:
+      - kind: law
+        text: >-
+          $\bar{f} = \dfrac{f_1 + f_2}{2}$, $f_{\text{beat}} = |f_2 - f_1|$, and $T_{\text{beat}} = \dfrac{1}{f_{\text{beat}}}$.
+      - kind: substitution
+        text: >-
+          (a) $\bar{f} = (256.0 + 259.2)/2 = 257.6\,\text{Hz}$.
+          (b) $f_{\text{beat}} = |259.2 - 256.0| = 3.2\,\text{Hz}$, so consecutive envelope nodes are separated by $T_{\text{beat}} = 1/3.2 = 0.3125\,\text{s} \approx 0.313\,\text{s}$.
+          (c) Number of carrier cycles in one beat period: $\bar{f}\,T_{\text{beat}} = \bar{f}/f_{\text{beat}} = 257.6/3.2 = 80.5$.
+      - kind: units
+        text: >-
+          $\text{Hz}^{-1} = \text{s}$ for $T_{\text{beat}}$; $\text{Hz}/\text{Hz} = 1$ (dimensionless cycle count).
+      - kind: result
+        text: >-
+          (a) $257.6\,\text{Hz}$; (b) $f_{\text{beat}} = 3.2\,\text{Hz}$, $T_{\text{beat}} = 0.313\,\text{s}$; (c) $80.5$ carrier cycles.
+
+  - id: W-0.1-08
+    level: mid
+    objectives: [OBJ-0.1-4]
+    prompt: >-
+      A phased-array radar uses $N = 64$ identical transmitters, each producing field amplitude $E_0$ and intensity $I_0$ at a distant target.
+      (a) Find the field amplitude and intensity when all $64$ waves arrive in phase.
+      (b) Find the RMS field amplitude and expected intensity when their phases are independent and uniformly random.
+      (c) By what factor does phase-locking boost the intensity, and by what factor does it boost the amplitude?
+    answer: >-
+      (a) $E_{\text{coh}} = 64 E_0$, $I_{\text{coh}} = 4096 I_0$. (b) $E_{\text{rms}} = 8 E_0$, $\langle I\rangle = 64 I_0$. (c) Intensity boost $64\times$; amplitude boost $8\times$.
+    solution:
+      - kind: law
+        text: >-
+          Coherent (in-phase) addition gives $E_{\text{coh}} = N E_0$ and $I_{\text{coh}} = N^2 I_0$. Random-phase addition averages out the cross terms, giving $\langle I\rangle = N I_0$ and $E_{\text{rms}} = \sqrt{N}\,E_0$.
+      - kind: substitution
+        text: >-
+          With $N = 64$: (a) $E_{\text{coh}} = 64 E_0$ and $I_{\text{coh}} = 64^2 I_0 = 4096 I_0$. (b) $E_{\text{rms}} = \sqrt{64}\,E_0 = 8 E_0$ and $\langle I\rangle = 64 I_0$. (c) $I_{\text{coh}}/\langle I\rangle = 4096/64 = 64 = N$, and $E_{\text{coh}}/E_{\text{rms}} = 64/8 = 8 = \sqrt{N}$.
+      - kind: limit
+        text: >-
+          For $N = 1$, both coherent and random-phase formulas return $E_0$ and $I_0$ (boost factor $1$): coherence only makes a difference when at least two sources interfere.
+      - kind: result
+        text: >-
+          (a) $64 E_0$, $4096 I_0$; (b) $8 E_0$, $64 I_0$; (c) $64\times$ in intensity and $8\times$ in amplitude.
+
+  - id: W-0.1-09
+    level: bagrut
+    objectives: [OBJ-0.1-2, OBJ-0.1-4]
+    prompt: >-
+      Consider $N$ unit-amplitude phasors with a constant phase step $\varphi_k = k\,\delta$ for $k = 0, 1, \dots, N - 1$, forming a chain of equal arrows turned by angle $\delta$ at each vertex.
+      (a) Sum the geometric series $\hat{S} = \sum_{k=0}^{N-1} e^{-\ii k\delta}$ to show that $|\hat{S}| = \left|\dfrac{\sin(N\delta/2)}{\sin(\delta/2)}\right|$ for $\delta \notin 2\pi\mathbb{Z}$.
+      (b) For $N = 6$, list every $\delta \in (0, 2\pi)$ where the resultant vanishes exactly, and describe geometrically what the six arrows form at $\delta = \pi/3$.
+      (c) Check the limit $\delta \to 0$, and explain how this sum connects to a diffraction grating while random phases connect to incoherent light.
+    answer: >-
+      (a) $|\hat{S}| = |\sin(N\delta/2)/\sin(\delta/2)|$. (b) $\delta = \pi/3, 2\pi/3, \pi, 4\pi/3, 5\pi/3$; at $\delta = \pi/3$ the six arrows close into a regular hexagon. (c) As $\delta \to 0$, $|\hat{S}| \to N = 6$; uniform phase steps produce diffraction-grating peaks and zeros, whereas random phases average out cross terms to incoherent intensity $N$.
+    solution:
+      - kind: law
+        text: >-
+          Finite geometric series: $\sum_{k=0}^{N-1} r^k = \dfrac{1 - r^N}{1 - r}$ for $r \ne 1$, here with $r = e^{-\ii\delta}$.
+      - kind: manipulation
+        text: >-
+          Factor out half-angle phases from numerator and denominator:
+          $\hat{S} = \dfrac{1 - e^{-\ii N\delta}}{1 - e^{-\ii\delta}} = \dfrac{e^{-\ii N\delta/2}\left(e^{\ii N\delta/2} - e^{-\ii N\delta/2}\right)}{e^{-\ii\delta/2}\left(e^{\ii\delta/2} - e^{-\ii\delta/2}\right)} = e^{-\ii(N-1)\delta/2}\,\dfrac{\sin(N\delta/2)}{\sin(\delta/2)}$.
+          Since $|e^{-\ii(N-1)\delta/2}| = 1$, taking the modulus gives $|\hat{S}| = \left|\dfrac{\sin(N\delta/2)}{\sin(\delta/2)}\right|$.
+      - kind: substitution
+        text: >-
+          For $N = 6$, $|\hat{S}| = 0$ whenever $\sin(3\delta) = 0$ while $\sin(\delta/2) \ne 0$: $3\delta = m\pi \implies \delta = m\pi/3$ for $m = 1, 2, 3, 4, 5$, i.e., $\delta = \pi/3, 2\pi/3, \pi, 4\pi/3, 5\pi/3$. At $\delta = \pi/3$ ($60^\circ$), each arrow turns $60^\circ$ from the previous one, so the $6$ equal arrows trace a closed regular hexagon returning to the origin.
+      - kind: limit
+        text: >-
+          As $\delta \to 0$, $\sin(N\delta/2) \approx N\delta/2$ and $\sin(\delta/2) \approx \delta/2$, so $|\hat{S}| \to (N\delta/2)/(\delta/2) = N = 6$, matching $6$ aligned unit arrows. Physically, $N$ equally spaced slits in a diffraction grating introduce a uniform path-phase step $\delta$ at angle $\theta$, yielding sharp principal maxima of height $N^2$ and zeros between them; random phases destroy this polygon closure and leave flat incoherent intensity $N$.
+      - kind: result
+        text: >-
+          $|\hat{S}| = |\sin(N\delta/2)/\sin(\delta/2)|$; for $N = 6$ it vanishes at $\delta = \pi/3, 2\pi/3, \pi, 4\pi/3, 5\pi/3$ (regular hexagon at $\pi/3$); as $\delta \to 0$, $|\hat{S}| \to N$.
+
+  - id: W-0.1-10
+    level: bagrut
+    qualitative: true
+    objectives: [OBJ-0.1-1, OBJ-0.1-5]
+    prompt: >-
+      You have a complete phasor derivation written under WaveLab's convention $x(t) = \Real[\hat{x}\,e^{-\ii\omega t}]$, where $\dfrac{d}{dt} \leftrightarrow -\ii\omega$, and you translate it into an electrical-engineering textbook that uses $e^{+\ii\omega t}$. State how every phasor $\hat{x}$, every time derivative, and every phase angle in $\hat{x}$ transforms, and explain why no measurable quantity ($x(t)$, $A$, $\delta$, $I$) can change.
+    answer: >-
+      Every phasor is complex-conjugated ($\hat{x}_{\text{eng}} = \hat{x}^*$, flipping its polar angle from $-\varphi$ to $+\varphi$) and $\frac{d}{dt} \leftrightarrow +\ii\omega$ replaces $-\ii\omega$. Because $\Real[z^*] = \Real[z]$ and $|z^*| = |z|$, every real signal, amplitude, phase difference magnitude, and intensity stays identical.
+    solution:
+      - kind: law
+        text: >-
+          Complex conjugation obeys $\Real[z^*] = \Real[z]$, $(z_1 + z_2)^* = z_1^* + z_2^*$, $(z_1 z_2)^* = z_1^* z_2^*$, and $|z^*| = |z|$.
+      - kind: manipulation
+        text: >-
+          Conjugating inside the real part gives $x(t) = \Real[\hat{x}\,e^{-\ii\omega t}] = \Real[\hat{x}^*\,e^{+\ii\omega t}]$. Thus $\hat{x}_{\text{eng}} = \hat{x}^* = A e^{+\ii\varphi}$, which flips the polar angle from $-\varphi$ to $+\varphi$. Taking the time derivative gives $\dot{x}(t) = \Real[(-\ii\omega\hat{x})e^{-\ii\omega t}] = \Real[(+\ii\omega\hat{x}^*)e^{+\ii\omega t}]$, so $-\ii\omega$ turns into $+\ii\omega$.
+      - kind: reasoning
+        text: >-
+          Because conjugation is a field automorphism of $\mathbb{C}$ that leaves real numbers fixed, every algebraic relation between complex amplitudes remains valid after replacing $\ii \to -\ii$ everywhere, and every real physical observable ($x(t)$, $A = |\hat{x}|$, $I \propto |\hat{x}|^2$, and $\cos\delta$) is strictly invariant.
+      - kind: result
+        text: >-
+          Replace $\ii \to -\ii$ everywhere: $\hat{x} \to \hat{x}^*$ (polar angle $-\varphi \to +\varphi$) and $-\ii\omega \to +\ii\omega$. All physical observables remain identical because $\Real[z^*] = \Real[z]$.
+
+challenge:
+  - id: W-0.1-c1
+    stars: 1
+    objectives: [OBJ-0.1-1, OBJ-0.1-2]
+    prompt: >-
+      Two same-frequency harmonic oscillations of unequal amplitudes $A_1 > A_2 > 0$ and phase difference $\delta = \varphi_2 - \varphi_1$ superpose: $x(t) = A_1\cos(\omega t + \varphi_1) + A_2\cos(\omega t + \varphi_2) = A\cos(\omega t + \Phi)$.
+      (a) Using phasors in the course convention, derive exact expressions for both the resultant amplitude $A$ and the phase shift $\Delta\Phi = \Phi - \varphi_1$ in terms of $A_1$, $A_2$, and $\delta$.
+      (b) Find the exact phase difference $\delta \in (0, \pi)$ that maximises the phase shift $\Delta\Phi$ of the resultant relative to the stronger signal $A_1$, and find that maximum phase shift $\Delta\Phi_{\max}$.
+    answer: >-
+      (a) $A = \sqrt{A_1^2 + A_2^2 + 2A_1A_2\cos\delta}$ and $\tan\Delta\Phi = \dfrac{A_2\sin\delta}{A_1 + A_2\cos\delta}$. (b) $\delta = \arccos(-A_2/A_1)$ gives $\Delta\Phi_{\max} = \arcsin(A_2/A_1)$.
+    solution:
+      - kind: law
+        text: >-
+          Under $\hat{x} = A e^{-\ii\Phi}$, phasor addition gives $A e^{-\ii\Phi} = A_1 e^{-\ii\varphi_1} + A_2 e^{-\ii(\varphi_1 + \delta)}$.
+      - kind: manipulation
+        text: >-
+          Factor out $e^{-\ii\varphi_1}$: $A e^{-\ii\Delta\Phi} = A_1 + A_2 e^{-\ii\delta} = (A_1 + A_2\cos\delta) - \ii A_2\sin\delta$. Equating moduli gives $A = \sqrt{A_1^2 + A_2^2 + 2A_1A_2\cos\delta}$. Because $A_1 > A_2$, the real part $A_1 + A_2\cos\delta > 0$ for all $\delta$, so $\Delta\Phi \in (-\pi/2, \pi/2)$ obeys $\tan\Delta\Phi = \dfrac{A_2\sin\delta}{A_1 + A_2\cos\delta}$.
+          To maximise $\Delta\Phi$, observe that as $\delta$ varies, the tip of $A_1 + A_2 e^{-\ii\delta}$ traces a circle of radius $A_2$ centred at $(A_1, 0)$. The angle $\Delta\Phi$ from the origin is maximised when the resultant arrow is **tangent** to this circle, forming a right triangle with hypotenuse $A_1$ and opposite leg $A_2$ (equivalently, setting $\dfrac{d}{d\delta}\tan\Delta\Phi = 0$ gives $A_1 A_2\cos\delta + A_2^2 = 0$). Hence $\cos\delta = -A_2/A_1$ and $\sin\Delta\Phi_{\max} = A_2/A_1$.
+      - kind: limit
+        text: >-
+          When $A_2 \ll A_1$, $\delta \to \pi/2$ and $\Delta\Phi_{\max} \approx A_2/A_1$: a tiny perpendicular phasor gives the largest angular deflection, $A_2/A_1$ radians. As $A_2 \to A_1^-$, $\delta \to \pi$ and $\Delta\Phi_{\max} \to \pi/2$ as the circle approaches the origin.
+      - kind: result
+        text: >-
+          (a) $A = \sqrt{A_1^2 + A_2^2 + 2A_1A_2\cos\delta}$, $\tan\Delta\Phi = \dfrac{A_2\sin\delta}{A_1 + A_2\cos\delta}$. (b) $\delta = \arccos(-A_2/A_1)$ yields $\Delta\Phi_{\max} = \arcsin(A_2/A_1)$.
+    source:
+      name: 'MIT 8.03SC Physics III: Vibrations and Waves (OpenCourseWare)'
+      year: 2016
+      problem: 'Unit I: Complex Exponentials and Phasor Superposition'
+      url: 'https://ocw.mit.edu/courses/8-03sc-physics-iii-vibrations-and-waves-fall-2016/'
+      verified: '2026-12-04'
+      adapted: true
+
+  - id: W-0.1-c2
+    stars: 2
+    objectives: [OBJ-0.1-2, OBJ-0.1-3]
+    prompt: >-
+      Two harmonic signals of slightly different angular frequencies $\omega_1$ and $\omega_2 = \omega_1 + \Delta\omega$ ($0 < \Delta\omega \ll \omega_1$) superpose with **unequal** amplitudes $A_1 > A_2 > 0$: $x(t) = A_1\cos(\omega_1 t) + A_2\cos(\omega_2 t)$.
+      (a) Factor out $e^{-\ii\omega_1 t}$ to write $x(t) = A(t)\cos\big(\omega_1 t + \theta(t)\big)$, and find the slowly varying envelope $A(t)$ and phase $\theta(t)$.
+      (b) Find the modulation visibility $V = \dfrac{I_{\max} - I_{\min}}{I_{\max} + I_{\min}}$ of the intensity $I(t) = A(t)^2$ in terms of the amplitude ratio $r = A_2/A_1 < 1$.
+      (c) Show that the instantaneous frequency $\omega_{\text{inst}}(t) = \omega_1 + \dot{\theta}(t)$ is not constant when $A_1 \ne A_2$: evaluate $\omega_{\text{inst}}$ at a beat maximum ($\Delta\omega\,t = 0$) and at a beat minimum ($\Delta\omega\,t = \pi$), and check the equal-amplitude limit $r \to 1^-$.
+    answer: >-
+      (a) $A(t) = \sqrt{A_1^2 + A_2^2 + 2A_1A_2\cos(\Delta\omega\,t)}$, $\tan\theta(t) = \dfrac{A_2\sin(\Delta\omega\,t)}{A_1 + A_2\cos(\Delta\omega\,t)}$. (b) $V = \dfrac{2r}{1 + r^2}$. (c) $\omega_{\text{inst}}(0) = \omega_1 + \dfrac{r}{1 + r}\Delta\omega$ and $\omega_{\text{inst}}(\pi/\Delta\omega) = \omega_1 - \dfrac{r}{1 - r}\Delta\omega$; as $r \to 1^-$, $\omega_{\text{inst}} \to \tfrac{\omega_1 + \omega_2}{2}$ away from the trough while the trough sharpens into a $\pi$ phase jump.
+    solution:
+      - kind: law
+        text: >-
+          Under the course convention, $x(t) = \Real\big[\big(A_1 + A_2 e^{-\ii\Delta\omega\,t}\big)e^{-\ii\omega_1 t}\big] = \Real\big[A(t)e^{-\ii\theta(t)}e^{-\ii\omega_1 t}\big] = A(t)\cos\big(\omega_1 t + \theta(t)\big)$.
+      - kind: manipulation
+        text: >-
+          Comparing $A(t)e^{-\ii\theta(t)} = (A_1 + A_2\cos u) - \ii A_2\sin u$ (with $u = \Delta\omega\,t$) gives $A(t) = \sqrt{A_1^2 + A_2^2 + 2A_1A_2\cos u}$ and $\tan\theta = \dfrac{r\sin u}{1 + r\cos u}$.
+          For the visibility, $I_{\max} = A_1^2(1 + r)^2$ and $I_{\min} = A_1^2(1 - r)^2$, so $V = \dfrac{(1 + r)^2 - (1 - r)^2}{(1 + r)^2 + (1 - r)^2} = \dfrac{4r}{2(1 + r^2)} = \dfrac{2r}{1 + r^2}$.
+          Differentiating $\tan\theta = \dfrac{r\sin u}{1 + r\cos u}$ gives $\sec^2\theta\,\dfrac{d\theta}{du} = \dfrac{r\cos u + r^2}{(1 + r\cos u)^2}$. Since $\sec^2\theta = 1 + \tan^2\theta = \dfrac{1 + r^2 + 2r\cos u}{(1 + r\cos u)^2}$, dividing yields
+          $\dot{\theta}(t) = \Delta\omega\,\dfrac{r^2 + r\cos(\Delta\omega\,t)}{1 + r^2 + 2r\cos(\Delta\omega\,t)}$.
+          At a beat maximum ($\cos u = +1$), $\dot{\theta} = \dfrac{r}{1 + r}\Delta\omega$, so $\omega_{\text{inst}} = \dfrac{A_1\omega_1 + A_2\omega_2}{A_1 + A_2}$ (the amplitude-weighted mean). At a beat minimum ($\cos u = -1$), $\dot{\theta} = -\dfrac{r}{1 - r}\Delta\omega$, so $\omega_{\text{inst}} = \omega_1 - \dfrac{r}{1 - r}\Delta\omega$, which dips **below** $\omega_1$.
+      - kind: limit
+        text: >-
+          As $r \to 0$, $V \to 0$ and $\dot{\theta} \to 0$, leaving a pure tone at $\omega_1$. As $r \to 1^-$, $V \to 1$ (complete silence dips); at every $u \ne \pi$, $\dfrac{1 + \cos u}{2 + 2\cos u} = \tfrac12$ so $\omega_{\text{inst}} \to \omega_1 + \tfrac12\Delta\omega = \tfrac{\omega_1 + \omega_2}{2}$ (the constant equal-amplitude carrier), while $\dot{\theta}(\pi) \to -\infty$ concentrates the rapid phase swing into the $\pi$ sign reversal of $\cos(\Delta\omega\,t/2)$ at each node.
+      - kind: result
+        text: >-
+          (a) $A(t) = \sqrt{A_1^2 + A_2^2 + 2A_1A_2\cos(\Delta\omega\,t)}$, $\tan\theta(t) = \dfrac{A_2\sin(\Delta\omega\,t)}{A_1 + A_2\cos(\Delta\omega\,t)}$. (b) $V = \dfrac{2r}{1 + r^2}$. (c) $\omega_{\text{inst}}(0) = \omega_1 + \dfrac{r}{1 + r}\Delta\omega$, $\omega_{\text{inst}}(\pi/\Delta\omega) = \omega_1 - \dfrac{r}{1 - r}\Delta\omega$.
+    source:
+      name: 'MIT 8.03SC Physics III: Vibrations and Waves (OpenCourseWare)'
+      year: 2016
+      problem: 'Lecture 5: Beats with Unequal Amplitudes and Envelope Modulation'
+      url: 'https://ocw.mit.edu/courses/8-03sc-physics-iii-vibrations-and-waves-fall-2016/'
+      verified: '2026-12-04'
+      adapted: true

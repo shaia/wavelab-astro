@@ -1,0 +1,7 @@
+---
+/** Two rotating phasors and their real-time superposition for lesson MDX: <Spread figure={PhasorSum} figureProps={{ a1: 2, a2: 2, deltaDeg: 60, tasks: ['cancel', 'equal', 'quadrature'] }}>. */
+import PhasorSum, { type PhasorSumProps } from './PhasorSum';
+type Props = PhasorSumProps;
+---
+
+<PhasorSum client:visible {...Astro.props} />

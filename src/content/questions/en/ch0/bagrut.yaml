@@ -1,0 +1,449 @@
+# Module 00 review problems, adapted from WaveLab's problem set
+# (content/en/foundations/00-phasors-problems.md, Problems 1–4).
+# Ids, points, objectives, answer keys, solution step kinds and rubric lengths match the Hebrew file identically.
+lang: en
+chapter: 0
+questions:
+  - id: Q-0-bagrut-1
+    type: bagrut
+    level: bagrut
+    title: >-
+      The phasor representation, both ways
+    prompt: >-
+      Throughout this problem, use WaveLab's course convention: a harmonic oscillation $x(t) = A\cos(\omega t + \varphi)$ is represented by the time-independent phasor $\hat{x} = A e^{-\ii\varphi}$, so that $x(t) = \Real[\hat{x}\,e^{-\ii\omega t}]$ with clockwise rotation in the complex plane.
+    parts:
+      - label: a
+        type: mc
+        points: 4
+        objectives: [OBJ-0.1-1, OBJ-0.1-5]
+        prompt: >-
+          Which phasor represents the oscillation $x(t) = 3\sin(\omega t)$?
+        choices:
+          - text: >-
+              $\hat{x} = 3\ii$ (length $3$, angle $+\pi/2$).
+            correct: true
+            feedback: >-
+              Right. $3\sin(\omega t) = 3\cos(\omega t - \pi/2)$, so $\varphi = -\pi/2$ and $\hat{x} = 3 e^{-\ii(-\pi/2)} = 3 e^{+\ii\pi/2} = 3\ii$. Indeed $\Real[3\ii(\cos\omega t - \ii\sin\omega t)] = 3\sin(\omega t)$.
+          - text: >-
+              $\hat{x} = -3\ii$ (length $3$, angle $-\pi/2$).
+            feedback: >-
+              That is the engineering convention's phasor (for $e^{+\ii\omega t}$). Under $e^{-\ii\omega t}$, $\Real[-3\ii e^{-\ii\omega t}] = -3\sin(\omega t)$.
+          - text: >-
+              $\hat{x} = 3$ (length $3$, angle $0$).
+            feedback: >-
+              $\hat{x} = 3$ represents $3\cos(\omega t)$, which starts at $3$ rather than $0$.
+          - text: >-
+              $\hat{x} = -3$ (length $3$, angle $\pi$).
+            feedback: >-
+              $\hat{x} = -3$ represents $-3\cos(\omega t)$, starting at its negative peak.
+
+      - label: b
+        type: open
+        points: 8
+        objectives: [OBJ-0.1-1, OBJ-0.1-5]
+        prompt: >-
+          Write the phasors of $x_1(t) = 3\cos(\omega t)$, $x_2(t) = 3\sin(\omega t)$, and $x_3(t) = 3\cos(\omega t - 2\pi/3)$ in both polar ($A e^{-\ii\varphi}$) and Cartesian ($a + \ii b$) forms, and state the length and angle of each arrow in the complex plane.
+        solution:
+          - kind: law
+            text: >-
+              Under the course convention, $A\cos(\omega t + \varphi) \leftrightarrow \hat{x} = A e^{-\ii\varphi} = A(\cos\varphi - \ii\sin\varphi)$.
+          - kind: manipulation
+            text: >-
+              Match each signal to $A\cos(\omega t + \varphi)$: for $x_1$, $\varphi_1 = 0$; for $x_2 = 3\cos(\omega t - \pi/2)$, $\varphi_2 = -\pi/2$; for $x_3$, $\varphi_3 = -2\pi/3$. Negating each phase gives the polar angle $-\varphi$ of the phasor.
+          - kind: substitution
+            text: >-
+              $\hat{x}_1 = 3 e^{\ii\cdot 0} = 3$ (length $3$, angle $0^\circ$ along $+x$); $\hat{x}_2 = 3 e^{+\ii\pi/2} = 3\ii$ (length $3$, angle $+90^\circ$ along $+y$); $\hat{x}_3 = 3 e^{+\ii 2\pi/3} = 3\left(-\tfrac12 + \ii\tfrac{\sqrt{3}}{2}\right) = -\tfrac32 + \ii\tfrac{3\sqrt{3}}{2} \approx -1.50 + 2.60\,\ii$ (length $3$, angle $+120^\circ$ in the second quadrant).
+          - kind: result
+            text: >-
+              $\hat{x}_1 = 3$ ($0^\circ$), $\hat{x}_2 = 3 e^{\ii\pi/2} = 3\ii$ ($+90^\circ$), and $\hat{x}_3 = 3 e^{\ii 2\pi/3} = -\tfrac32 + \ii\tfrac{3\sqrt{3}}{2}$ ($+120^\circ$); all three arrows have length $3$.
+        rubric:
+          - text: >-
+              Correctly gives $\hat{x}_1 = 3$ ($0^\circ$) and $\hat{x}_2 = 3 e^{\ii\pi/2} = 3\ii$ ($+90^\circ$).
+          - text: >-
+              Correctly converts $x_3$ to $\hat{x}_3 = 3 e^{\ii 2\pi/3} = -\tfrac32 + \ii\tfrac{3\sqrt{3}}{2}$ at $+120^\circ$ (sign of the exponent matches $e^{-\ii\varphi}$).
+            weight: 2
+          - text: >-
+              States both polar and Cartesian forms and specifies the arrow directions in the complex plane.
+
+      - label: c
+        type: numeric
+        points: 5
+        objectives: [OBJ-0.1-1, OBJ-0.1-5]
+        prompt: >-
+          A phasor is $\hat{x} = -2\ii$. Starting from $t = 0$, at what fraction of a period $t/T$ (with $0 \le t/T < 1$) does the real oscillation $x(t)$ first reach its positive maximum $+2$?
+        answer: 0.75
+        unit: ''
+        tolerance: 0.03
+        correctFeedback: >-
+          $\hat{x} = -2\ii = 2 e^{-\ii\pi/2}$ starts pointing straight down ($-90^\circ$) and rotates clockwise at rate $\omega$: it passes $-180^\circ$ at $T/4$, $+90^\circ$ at $T/2$, and reaches $+x$ ($0^\circ$, positive maximum) at $t/T = 3/4 = 0.75$. Equivalently, $x(t) = -2\sin(\omega t)$ first equals $+2$ at $\omega t = 3\pi/2$.
+        wrongFeedback: >-
+          Write $x(t) = \Real[-2\ii e^{-\ii\omega t}]$ (or rotate $-2\ii$ clockwise to the positive real axis) and solve for the smallest $t/T \ge 0$ where $x(t) = +2$.
+        commonWrong:
+          - value: 0.25
+            feedback: >-
+              At $t/T = 0.25$, $x(T/4) = \Real[-2\ii e^{-\ii\pi/2}] = \Real[-2\ii(-\ii)] = -2$, which is the **minimum**, not the maximum. Rotating counterclockwise (the engineering convention) gives $0.25$; clockwise rotation takes three quarter-turns, $0.75$.
+
+      - label: d
+        type: open
+        points: 8
+        objectives: [OBJ-0.1-1, OBJ-0.1-5]
+        prompt: >-
+          Write the real oscillation $x(t)$ represented by $\hat{x} = -2\ii$, and explain why a classmate using the engineering convention ($e^{+\ii\omega t}$) gets the complex conjugate of your phasor for $3\sin(\omega t)$ yet neither of you is wrong. Check the limiting phases $\varphi = 0$ and $\varphi = \pi$ where the two conventions yield identical phasors.
+        solution:
+          - kind: law
+            text: >-
+              $x(t) = \Real[\hat{x}\,e^{-\ii\omega t}]$, and for any complex number $z$, $\Real[z^*] = \Real[z]$.
+          - kind: manipulation
+            text: >-
+              For $\hat{x} = -2\ii = 2 e^{-\ii\pi/2}$, $x(t) = \Real[-2\ii(\cos\omega t - \ii\sin\omega t)] = -2\sin(\omega t) = 2\cos(\omega t + \pi/2)$. Taking the complex conjugate of the product gives $\Real[\hat{x}\,e^{-\ii\omega t}] = \Real[\hat{x}^*\,e^{+\ii\omega t}]$: reversing the rotation direction ($e^{-\ii\omega t} \to e^{+\ii\omega t}$) conjugates every phasor ($\hat{x} \to \hat{x}^*$) while producing the exact same physical signal $x(t)$ at every instant.
+          - kind: limit
+            text: >-
+              When $\varphi = 0$ ($\hat{x} = A$) or $\varphi = \pi$ ($\hat{x} = -A$), the phasor is purely real, so $\hat{x}^* = \hat{x}$: both conventions assign the exact same phasor and agree identically on $x(t) = \pm A\cos(\omega t)$.
+          - kind: result
+            text: >-
+              $x(t) = -2\sin(\omega t) = 2\cos(\omega t + \pi/2)$. Because $\Real[\hat{x}\,e^{-\ii\omega t}] = \Real[\hat{x}^*\,e^{+\ii\omega t}]$, the engineering phasor is always the conjugate $\hat{x}^*$ and represents the identical physical oscillation; purely real phasors ($\varphi = 0, \pi$) are unchanged between conventions.
+        rubric:
+          - text: >-
+              Correctly obtains $x(t) = -2\sin(\omega t) = 2\cos(\omega t + \pi/2)$.
+          - text: >-
+              Explains via $\Real[z^*] = \Real[z]$ that conjugating both the phasor and the time factor leaves $x(t)$ unchanged, so neither convention is wrong.
+            weight: 2
+          - text: >-
+              Checks the limiting cases $\varphi = 0, \pi$ where $\hat{x}$ is real and both conventions agree.
+
+  - id: Q-0-bagrut-2
+    type: bagrut
+    level: bagrut
+    title: >-
+      The interference law
+    prompt: >-
+      Two same-frequency harmonic oscillations superpose with amplitudes $A_1 = 3.0$ and $A_2 = 4.0$ (in the same units) and a constant phase difference $\delta = \varphi_1 - \varphi_2$.
+    parts:
+      - label: a
+        type: mc
+        points: 4
+        objectives: [OBJ-0.1-2]
+        prompt: >-
+          What are the largest and smallest amplitudes their sum can have, and at what phase differences $\delta \in [0, 2\pi)$ do they occur?
+        choices:
+          - text: >-
+              Largest $7.0$ at $\delta = 0$; smallest $1.0$ at $\delta = \pi$.
+            correct: true
+            feedback: >-
+              Right. $A_{\max} = A_1 + A_2 = 7.0$ when the phasors align ($\delta = 0$), and $A_{\min} = |A_2 - A_1| = 1.0$ when they oppose each other ($\delta = \pi$).
+          - text: >-
+              Largest $7.0$ at $\delta = 0$; smallest $0$ at $\delta = \pi$.
+            feedback: >-
+              Complete cancellation to $0$ occurs only when the two amplitudes are equal. Here $4.0 - 3.0 = 1.0$ remains even at $\delta = \pi$.
+          - text: >-
+              Largest $7.0$ at $\delta = 0$; smallest $4.0$ at $\delta = \pi$.
+            feedback: >-
+              Adding a second oscillation can reduce the resultant below the larger amplitude: at $\delta = \pi$ the $3.0$ arrow points opposite the $4.0$ arrow, leaving $1.0$.
+            misconception: MC-superposition-always-adds
+          - text: >-
+              Largest $5.0$ at $\delta = \pi/2$; smallest $1.0$ at $\delta = \pi$.
+            feedback: >-
+              $5.0$ is the quarter-cycle resultant; when aligned ($\delta = 0$) the lengths add directly to $7.0$.
+
+      - label: b
+        type: numeric
+        points: 5
+        objectives: [OBJ-0.1-2]
+        prompt: >-
+          Find the resultant amplitude when the phase difference is $\delta = \pi/3$ ($60^\circ$).
+        answer: 6.08
+        unit: ''
+        tolerance: 0.03
+        correctFeedback: >-
+          $A^2 = 3.0^2 + 4.0^2 + 2(3.0)(4.0)\cos(\pi/3) = 9 + 16 + 12 = 37$, so $A = \sqrt{37} \approx 6.08$.
+        wrongFeedback: >-
+          Apply $A = \sqrt{A_1^2 + A_2^2 + 2A_1A_2\cos\delta}$ with $\cos(\pi/3) = \tfrac12$.
+        commonWrong:
+          - value: 7
+            feedback: >-
+              $7.0$ ignores the phase difference ($\delta = 0$). At $\delta = \pi/3$, $\cos(\pi/3) = 0.5$, not $1$.
+            misconception: MC-superposition-always-adds
+          - value: 5
+            feedback: >-
+              $5.0$ is the resultant at $\delta = \pi/2$ ($\cos\delta = 0$). Here $\cos(\pi/3) = \tfrac12$ adds $+12$ to $A^2$.
+          - value: 37
+            feedback: >-
+              $37$ is $A^2$. Take the square root to get $A = \sqrt{37} \approx 6.08$.
+
+      - label: c
+        type: open
+        points: 7
+        objectives: [OBJ-0.1-2]
+        prompt: >-
+          Find every phase difference $\delta \in [0, 2\pi)$ at which the resultant amplitude is exactly $5.0$, and describe the phasor triangle you have just drawn.
+        solution:
+          - kind: law
+            text: >-
+              The interference law from phasor addition is $A^2 = A_1^2 + A_2^2 + 2A_1A_2\cos\delta$.
+          - kind: manipulation
+            text: >-
+              Solve for $\cos\delta$: $\cos\delta = \dfrac{A^2 - A_1^2 - A_2^2}{2A_1A_2}$.
+          - kind: substitution
+            text: >-
+              $\cos\delta = \dfrac{5.0^2 - 3.0^2 - 4.0^2}{2(3.0)(4.0)} = \dfrac{25 - 9 - 16}{24} = 0$, which gives $\delta = \pi/2$ ($90^\circ$) or $\delta = 3\pi/2$ ($270^\circ$).
+          - kind: result
+            text: >-
+              $\delta = \pi/2$ or $\delta = 3\pi/2$ (a quarter cycle ahead or behind). The two phasors of lengths $3$ and $4$ meet at a right angle, forming the classic $3\text{--}4\text{--}5$ right triangle with the resultant as hypotenuse.
+        rubric:
+          - text: >-
+              Sets up $A^2 = A_1^2 + A_2^2 + 2A_1A_2\cos\delta$ and obtains $\cos\delta = 0$.
+          - text: >-
+              Identifies both solutions $\delta = \pi/2$ and $\delta = 3\pi/2$ in $[0, 2\pi)$.
+            weight: 2
+          - text: >-
+              Recognises the $3\text{--}4\text{--}5$ right triangle formed by the perpendicular phasors.
+
+      - label: d
+        type: open
+        points: 9
+        objectives: [OBJ-0.1-2]
+        prompt: >-
+          Now consider equal amplitudes $A_1 = A_2 = a$. Show from the interference law that the resultant amplitude is $A = 2a|\cos(\delta/2)|$, and check your formula in the limits $\delta \to 0$, $\delta \to \pi$, and $\delta = \pi/2$.
+        solution:
+          - kind: law
+            text: >-
+              Start from $A^2 = A_1^2 + A_2^2 + 2A_1A_2\cos\delta$ and the half-angle identity $1 + \cos\delta = 2\cos^2(\delta/2)$.
+          - kind: manipulation
+            text: >-
+              Setting $A_1 = A_2 = a$ gives $A^2 = 2a^2(1 + \cos\delta) = 4a^2\cos^2(\delta/2)$. Taking the non-negative square root yields $A = 2a|\cos(\delta/2)|$.
+          - kind: limit
+            text: >-
+              At $\delta \to 0$, $\cos(0) = 1 \implies A \to 2a$ (aligned arrows, constructive limit). At $\delta \to \pi$, $\cos(\pi/2) = 0 \implies A \to 0$ (opposing equal arrows, complete cancellation). At $\delta = \pi/2$, $|\cos(\pi/4)| = 1/\sqrt{2} \implies A = \sqrt{2}\,a$ (right isosceles triangle, matching $\sqrt{a^2 + a^2}$).
+          - kind: result
+            text: >-
+              $A = 2a|\cos(\delta/2)|$, reproducing $2a$ at $\delta = 0$, $0$ at $\delta = \pi$, and $\sqrt{2}\,a$ at $\delta = \pi/2$.
+        rubric:
+          - text: >-
+              Uses $1 + \cos\delta = 2\cos^2(\delta/2)$ to reach $A^2 = 4a^2\cos^2(\delta/2)$.
+          - text: >-
+              Retains the absolute value when taking the square root so $A = 2a|\cos(\delta/2)| \ge 0$ for all $\delta$.
+            weight: 2
+          - text: >-
+              Checks both extremes ($\delta \to 0 \Rightarrow 2a$, $\delta \to \pi \Rightarrow 0$) and $\delta = \pi/2 \Rightarrow \sqrt{2}\,a$.
+
+  - id: Q-0-bagrut-3
+    type: bagrut
+    level: bagrut
+    title: >-
+      Beats at the tuning fork
+    prompt: >-
+      A violinist tunes the A string against a $440.0\,\text{Hz}$ tuning fork. Sounded together at equal loudness, the combined tone pulses $2.0$ times per second.
+    parts:
+      - label: a
+        type: mc
+        points: 4
+        objectives: [OBJ-0.1-3]
+        prompt: >-
+          What are the two possible frequencies of the string?
+        choices:
+          - text: >-
+              $438.0\,\text{Hz}$ or $442.0\,\text{Hz}$.
+            correct: true
+            feedback: >-
+              Right. The beat frequency is $f_{\text{beat}} = |f_{\text{string}} - 440.0\,\text{Hz}| = 2.0\,\text{Hz}$, so $f_{\text{string}} = 440.0 \pm 2.0\,\text{Hz}$.
+          - text: >-
+              $439.0\,\text{Hz}$ or $441.0\,\text{Hz}$.
+            feedback: >-
+              Those are $1.0\,\text{Hz}$ from $440\,\text{Hz}$, which would produce only $1.0$ beat per second. Loudness pulses at the **full** difference $|f_1 - f_2|$, not half of it.
+          - text: >-
+              $440.0\,\text{Hz}$ or $880.0\,\text{Hz}$.
+            feedback: >-
+              Beats come from the difference of nearby frequencies, not from adding or doubling frequencies.
+            misconception: MC-beats-sum-frequency
+          - text: >-
+              $436.0\,\text{Hz}$ or $444.0\,\text{Hz}$.
+            feedback: >-
+              A $4.0\,\text{Hz}$ detuning would produce $4.0$ beats per second, twice the observed rate.
+
+      - label: b
+        type: mc
+        points: 4
+        objectives: [OBJ-0.1-3]
+        prompt: >-
+          The violinist tightens the string slightly (which raises its frequency), and the pulsing **speeds up**. Which frequency was the string at, and what should the violinist do instead?
+        choices:
+          - text: >-
+              The string was at $442.0\,\text{Hz}$; loosen it slightly to bring it down to $440.0\,\text{Hz}$.
+            correct: true
+            feedback: >-
+              Right. Raising $f_{\text{string}}$ increased $|f_{\text{string}} - 440|$, which means $f_{\text{string}}$ was already **above** $440.0\,\text{Hz}$ (sharp). Loosening it lowers the frequency toward $440.0\,\text{Hz}$.
+          - text: >-
+              The string was at $438.0\,\text{Hz}$; tighten it further to reach $440.0\,\text{Hz}$.
+            feedback: >-
+              If the string had been at $438.0\,\text{Hz}$, tightening it would have moved it **closer** to $440.0\,\text{Hz}$ and **slowed** the beats.
+          - text: >-
+              The string was at $438.0\,\text{Hz}$; loosen it slightly.
+            feedback: >-
+              Loosening a $438.0\,\text{Hz}$ string would lower it further below $440.0\,\text{Hz}$ and make the beats even faster.
+          - text: >-
+              The string was at $442.0\,\text{Hz}$; tighten it further.
+            feedback: >-
+              Correct identification of $442.0\,\text{Hz}$, but tightening raises it further away from $440.0\,\text{Hz}$.
+
+      - label: c
+        type: open
+        points: 8
+        objectives: [OBJ-0.1-3]
+        prompt: >-
+          Starting from $x(t) = a\cos(2\pi f_1 t) + a\cos(2\pi f_2 t)$, show that the sum is a carrier at the average frequency $\bar{f} = (f_1 + f_2)/2$ inside a slow envelope, and prove that the loudness pulses at the full difference $f_{\text{beat}} = |f_1 - f_2|$ rather than at $|f_1 - f_2|/2$.
+        solution:
+          - kind: law
+            text: >-
+              Use complex exponentials (or the sum-to-product identity) with $\bar{f} = (f_1 + f_2)/2$ and $\Delta f = f_2 - f_1$: $f_1 = \bar{f} - \Delta f/2$, $f_2 = \bar{f} + \Delta f/2$.
+          - kind: manipulation
+            text: >-
+              $x(t) = \Real\big[a e^{-\ii 2\pi\bar{f}t}\big(e^{+\ii\pi\Delta f\,t} + e^{-\ii\pi\Delta f\,t}\big)\big] = 2a\cos(\pi\Delta f\,t)\cos(2\pi\bar{f}t)$. The signed envelope $\cos(\pi\Delta f\,t)$ oscillates at $|\Delta f|/2$, reaching both $+1$ and $-1$ once per period $2/|\Delta f|$. The loudness follows intensity $I(t) \propto [2a\cos(\pi\Delta f\,t)]^2 = 2a^2\big[1 + \cos(2\pi\Delta f\,t)\big]$.
+          - kind: result
+            text: >-
+              The carrier oscillates at $\bar{f} = (f_1 + f_2)/2$, and because $I(t) \propto 1 + \cos(2\pi\Delta f\,t)$ depends on the square of the envelope, loudness peaks twice per envelope cycle — at frequency $f_{\text{beat}} = |\Delta f| = |f_1 - f_2|$.
+        rubric:
+          - text: >-
+              Derives $x(t) = 2a\cos(\pi\Delta f\,t)\cos(2\pi\bar{f}t)$ with carrier $\bar{f} = (f_1 + f_2)/2$.
+          - text: >-
+              Distinguishes the signed envelope frequency $|\Delta f|/2$ from the intensity / loudness frequency $|\Delta f|$.
+            weight: 2
+          - text: >-
+              Shows via $\cos^2(\pi\Delta f\,t) = \tfrac12[1 + \cos(2\pi\Delta f\,t)]$ (or $|\cos(\pi\Delta f\,t)|$) why the loudness peaks at $|f_1 - f_2|$.
+
+      - label: d
+        type: open
+        points: 9
+        objectives: [OBJ-0.1-3]
+        prompt: >-
+          The violinist adjusts the string until the pulsing slows to one beat every $4.0\,\text{s}$, then stops. Estimate how far from $440.0\,\text{Hz}$ the string is, how long you would have to listen to notice that residual detuning at all, and check the exact-tuning limit $\Delta f \to 0$.
+        solution:
+          - kind: law
+            text: >-
+              The beat period and detuning are reciprocals: $T_{\text{beat}} = 1/|\Delta f|$.
+          - kind: substitution
+            text: >-
+              $|\Delta f| = 1/T_{\text{beat}} = 1/(4.0\,\text{s}) = 0.25\,\text{Hz}$, so the string is at $439.75\,\text{Hz}$ or $440.25\,\text{Hz}$. To notice the loudness rise and dip at all, you must listen for a significant fraction of a beat period — at least $\sim 2\text{--}4\,\text{s}$ (half to one full beat cycle).
+          - kind: units
+            text: >-
+              $1/\text{s} = \text{Hz}$ for the detuning; $1/\text{Hz} = \text{s}$ for the observation time.
+          - kind: limit
+            text: >-
+              In the exact-tuning limit $\Delta f \to 0$, $T_{\text{beat}} = 1/|\Delta f| \to \infty$: detecting an arbitrarily small detuning takes an arbitrarily long listening time, and at $\Delta f = 0$ the beats disappear completely, leaving a single steady $440.0\,\text{Hz}$ tone whose constant amplitude depends only on the fixed phase difference $\delta$.
+          - kind: result
+            text: >-
+              $|\Delta f| = 0.25\,\text{Hz}$ ($439.75$ or $440.25\,\text{Hz}$); you must listen for roughly $2\text{--}4\,\text{s}$ to perceive the beat; as $\Delta f \to 0$, $T_{\text{beat}} \to \infty$ and the signal becomes steady.
+        rubric:
+          - text: >-
+              Computes $|\Delta f| = 1/4.0 = 0.25\,\text{Hz}$ (string at $439.75$ or $440.25\,\text{Hz}$).
+          - text: >-
+              Connects observation time to the beat period ($\gtrsim 2\text{--}4\,\text{s}$ needed to observe a loudness swing).
+          - text: >-
+              Evaluates the limit $\Delta f \to 0$, showing $T_{\text{beat}} \to \infty$ and recovery of a steady single-frequency oscillation.
+            weight: 2
+
+  - id: Q-0-bagrut-4
+    type: bagrut
+    level: bagrut
+    title: >-
+      One hundred sources
+    prompt: >-
+      $N = 100$ identical emitters each produce, at a distant detector, a unit-amplitude ($A_0 = 1$) harmonic oscillation of the same angular frequency $\omega$, so one emitter alone delivers unit intensity ($I_0 = 1$).
+    parts:
+      - label: a
+        type: numeric
+        points: 4
+        objectives: [OBJ-0.1-4]
+        prompt: >-
+          The emitters are phase-locked ($\varphi_k = 0$ for every $k = 1, \dots, 100$). What is the received intensity (in units of one emitter's intensity)?
+        answer: 10000
+        unit: ''
+        tolerance: 0.03
+        correctFeedback: >-
+          With all phases aligned, the resultant amplitude is $A = N A_0 = 100$, so the intensity is $I = A^2 = N^2 = 10\,000$.
+        wrongFeedback: >-
+          When phase-locked, amplitudes add to $N$ and intensity scales as amplitude squared, $I = N^2$.
+        commonWrong:
+          - value: 100
+            feedback: >-
+              $100$ is the coherent **amplitude** $N$ (and also the incoherent intensity). The coherent **intensity** is $A^2 = N^2 = 10\,000$.
+          - value: 10
+            feedback: >-
+              $10 = \sqrt{N}$ is the typical random-phase amplitude, not the phase-locked intensity.
+
+      - label: b
+        type: numeric
+        points: 4
+        objectives: [OBJ-0.1-4]
+        prompt: >-
+          Now the phases $\varphi_k$ are independent and uniformly random on $[0, 2\pi)$. What is the **expected** received intensity (in units of one emitter's intensity)?
+        answer: 100
+        unit: ''
+        tolerance: 0.03
+        correctFeedback: >-
+          With independent uniform phases, the cross terms average to zero and the intensities add: $\langle I\rangle = N I_0 = 100$.
+        wrongFeedback: >-
+          For independent random phases, the expected intensity is the sum of the individual intensities: $\langle I\rangle = N$.
+        commonWrong:
+          - value: 10000
+            feedback: >-
+              $10\,000 = N^2$ requires all $100$ phasors to point in the same direction (coherence). With random phases the cross terms average away, leaving $N = 100$.
+            misconception: MC-incoherent-adds-amplitudes
+          - value: 10
+            feedback: >-
+              $10 = \sqrt{N}$ is the RMS **amplitude**. Square it to get the expected **intensity**, $\langle I\rangle = N = 100$.
+
+      - label: c
+        type: open
+        points: 8
+        objectives: [OBJ-0.1-2, OBJ-0.1-4]
+        prompt: >-
+          Derive the expected intensity $\langle I\rangle = N$ from the double sum $I = \left|\sum_{k=1}^{N} e^{-\ii\varphi_k}\right|^2$, stating explicitly which terms survive and why every cross term vanishes on average.
+        solution:
+          - kind: law
+            text: >-
+              The total phasor is $\hat{X} = \sum_{k=1}^{N} e^{-\ii\varphi_k}$, and the intensity is $I = |\hat{X}|^2 = \hat{X}\hat{X}^*$.
+          - kind: manipulation
+            text: >-
+              Expanding the product gives the double sum $I = \sum_{k=1}^{N}\sum_{m=1}^{N} e^{-\ii(\varphi_k - \varphi_m)} = \sum_{k=1}^{N} 1 + \sum_{k \ne m} e^{-\ii(\varphi_k - \varphi_m)} = N + \sum_{k \ne m} \cos(\varphi_k - \varphi_m)$. The $N$ diagonal terms ($k = m$) each equal $1$ regardless of phase.
+          - kind: substitution
+            text: >-
+              Taking the expectation value over independent phases uniformly distributed on $[0, 2\pi)$, for every off-diagonal pair $k \ne m$ the phase difference $\varphi_k - \varphi_m$ is uniformly distributed modulo $2\pi$, so $\langle \cos(\varphi_k - \varphi_m)\rangle = 0$. For $N = 100$, $\langle I\rangle = N + 0 = 100$ and $A_{\text{rms}} = \sqrt{100} = 10$.
+          - kind: result
+            text: >-
+              $\langle I\rangle = N = 100$ (with $A_{\text{rms}} = \sqrt{N} = 10$), because the $N$ diagonal terms sum to $N$ while all $N(N-1)$ cross terms satisfy $\langle\cos(\varphi_k - \varphi_m)\rangle = 0$.
+        rubric:
+          - text: >-
+              Expands $|\sum_k e^{-\ii\varphi_k}|^2$ into $N$ diagonal terms plus $N(N-1)$ cross terms $e^{-\ii(\varphi_k - \varphi_m)}$.
+          - text: >-
+              Uses independence and uniformity on $[0, 2\pi)$ to state explicitly that $\langle\cos(\varphi_k - \varphi_m)\rangle = 0$ for all $k \ne m$.
+            weight: 2
+          - text: >-
+              Concludes $\langle I\rangle = N = 100$ and $A_{\text{rms}} = \sqrt{N} = 10$.
+
+      - label: d
+        type: open
+        points: 9
+        objectives: [OBJ-0.1-4]
+        prompt: >-
+          In one single random-phase realisation, the resultant amplitude is itself random. Roughly how large are its typical fluctuations from one realisation to the next, **relative** to its RMS value $A_{\text{rms}} = \sqrt{N}$? Explain qualitatively from the two-dimensional random-walk picture, and check both limits $N = 1$ and $N \to \infty$.
+        solution:
+          - kind: law
+            text: >-
+              The sum $\hat{X} = \sum_{k=1}^{N} e^{-\ii\varphi_k}$ is a two-dimensional random walk of $N$ unit steps with isotropic random directions, whose RMS distance from the origin is $A_{\text{rms}} = \sqrt{N}$.
+          - kind: manipulation
+            text: >-
+              The real and imaginary components $X = \sum \cos\varphi_k$ and $Y = -\sum \sin\varphi_k$ are each centred at $0$ with width $\sqrt{N/2}$. Because the entire 2D cloud of endpoints has only one length scale — $\sqrt{N}$ — the spread of the resultant length $|\hat{X}| = \sqrt{X^2 + Y^2}$ across realisations is also of order $\sqrt{N}$ (specifically $\sigma_A / A_{\text{rms}} \approx 0.46$ for large $N$). Thus the **relative** fluctuations remain of order unity ($\sim 50\%$) and do **not** average away as $N$ grows: this is why laser speckle keeps full contrast regardless of how many scatterers contribute.
+          - kind: limit
+            text: >-
+              At $N = 1$, there is only one unit arrow, so $|\hat{X}| = 1$ deterministically (zero amplitude fluctuation; only the angle is random). As $N \to \infty$, $(X, Y)$ approaches a 2D Gaussian of width $\sqrt{N/2}$, so the relative fluctuation $\sigma_A / A_{\text{rms}}$ approaches a nonzero constant of order $1$ rather than $0$, while the coherent-to-incoherent intensity ratio $N^2/N = N \to \infty$.
+          - kind: result
+            text: >-
+              The typical realisation-to-realisation fluctuation is of order $1$ relative to $A_{\text{rms}}$ (about half of $\sqrt{N}$), remaining $\mathcal{O}(1)$ even as $N \to \infty$ (whereas at $N = 1$ the amplitude is fixed at $1$).
+        rubric:
+          - text: >-
+              States that the relative fluctuations are of order unity ($\sim 50\%$, not shrinking as $1/\sqrt{N}$).
+            weight: 2
+          - text: >-
+              Justifies this from the 2D random walk centred at the origin, where both the RMS radius and the spread of endpoints scale as $\sqrt{N}$.
+          - text: >-
+              Checks both limits: $N = 1$ (exact unit amplitude, zero spread) and $N \to \infty$ (relative spread stays $\mathcal{O}(1)$, producing persistent speckle contrast).

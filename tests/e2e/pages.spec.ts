@@ -9,6 +9,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { hydrated, overflow } from './helpers';
 
 const PAGES: string[] = [
+  'practice/ch0/', 'test/ch0/', 'summary/ch0/', 'workbook/0-1/',
   'me/', 'formulas/', 'glossary/', 'search/',
 ];
 
@@ -38,6 +39,44 @@ for (const lang of ['en', 'he'] as const) {
     }
     expect(errors).toEqual([]);
   });
+
+  test(`the module 00 test runs and reports, in ${lang}`, async ({ page }) => {
+    await page.goto(`/${lang}/test/ch0/?seed=7`);
+    const intro = page.locator('[data-phase="intro"]');
+    await hydrated(intro);
+    await intro.locator('.btn.primary').click();
+    const run = page.locator('[data-phase="running"]');
+    await expect(run.locator('.test-q').first()).toBeVisible();
+    expect(await run.locator('.test-q').count()).toBeGreaterThanOrEqual(5);
+    await run.locator('.test-bar .btn.primary').click();
+    await expect(page.locator('[data-testid="score"]')).toHaveText(/^0\/\d+$/);
+    await expect(page.locator('.report-table tbody tr')).toHaveCount(5);
+  });
+
+  test(`the workbook holds ten problems and two sourced challenges, linked from lesson 0.1, in ${lang}`, async ({ page }) => {
+    await page.goto(`/${lang}/lessons/0-1/`);
+    await page.locator('.lesson-workbook a').click();
+    await expect(page).toHaveURL(new RegExp(`/${lang}/workbook/0-1/$`));
+    await expect(page.locator('[data-workbook-item]')).toHaveCount(12);
+    await expect(page.locator('.wb-source a')).toHaveCount(2);
+    const first = page.locator('[data-workbook-item="W-0.1-01"]');
+    await first.locator('.wb-solution summary').click();
+    await expect(first.locator('.sol-step').last()).toBeVisible();
+  });
+
+  test(`a review problem's open part reveals its model solution and scores the rubric, in ${lang}`, async ({ page }) => {
+    await page.goto(`/${lang}/practice/ch0/`);
+    await expect(page.locator('.bagrut')).toHaveCount(4);
+    const part = page.locator('[data-qid="Q-0-bagrut-1"] .open-part').last();
+    await part.scrollIntoViewIfNeeded();
+    await hydrated(part);
+    await part.locator('textarea').fill('A e^(-i phi)...');
+    await part.locator('.q-actions .btn.primary').click();
+    await expect(part.locator('.open-steps li[data-kind="limit"]')).toBeVisible();
+    for (const box of await part.locator('.open-rubric input').all()) await box.check();
+    await part.locator('.q-actions .btn.primary').click();
+    await expect(part.locator('.q-feedback.ok')).toBeVisible();
+  });
 }
 
 test('the glossary lists every term, alphabetical in each language', async ({ page }) => {
@@ -54,5 +93,25 @@ test('the formula sheet collects the lesson’s formula cards', async ({ page })
   }
 });
 
-// Helper re-export usage keeps imports active as module tests are wired in.
-export { existsSync, hydrated };
+test('lesson 0.1 links to its laboratory notebook in the page’s language', async ({ page }) => {
+  for (const lang of ['en', 'he']) {
+    await page.goto(`/${lang}/lessons/0-1/`);
+    const link = page.locator('[data-lab="00-phasors"] a');
+    const local = existsSync('public/lite/lab/index.html');
+    const root = local ? '/lite/' : 'https://slow-is-smooth.io/wavelab/lite/';
+    await expect(link).toHaveAttribute('href', `${root}lab/index.html?path=${lang}/labs/00-phasors.ipynb`);
+  }
+});
+
+test('search finds lesson 0.1 in each language', async ({ page }) => {
+  for (const [lang, q] of [
+    ['en', 'phasor'],
+    ['he', 'פאזור'],
+  ]) {
+    await page.goto(`/${lang}/search/`);
+    const box = page.locator('#q');
+    await expect(box).toBeEnabled({ timeout: 15_000 });
+    await box.fill(q);
+    await expect(page.locator(`.search-results a[href="/${lang}/lessons/0-1/"]`)).toBeVisible();
+  }
+});

@@ -1,0 +1,88 @@
+# Terms introduced in lesson 0.1 (phasors and course conventions).
+# Hebrew spellings and reject lists follow WaveLab's canonical glossary (glossary/terms.yml).
+- id: phasor
+  term: { en: phasor, he: פאזור }
+  symbol: '\hat{x}'
+  definition:
+    en: The time-independent complex amplitude $\hat{x} = A e^{-\ii\varphi}$ representing the harmonic oscillation $A\cos(\omega t + \varphi)$ under the clockwise convention $e^{-\ii\omega t}$.
+    he: המשרעת המרוכבת הבלתי תלויה בזמן $\hat{x} = A e^{-\ii\varphi}$ המייצגת את התנודה ההרמונית $A\cos(\omega t + \varphi)$ במוסכמת הסיבוב בכיוון השעון $e^{-\ii\omega t}$.
+  lesson: '0.1'
+- id: amplitude
+  term: { en: amplitude, he: משרעת }
+  reject: ['אמפליטודה']
+  symbol: 'A'
+  definition:
+    en: The non-negative peak excursion of a harmonic oscillation from equilibrium, equal to the length $|\hat{x}|$ of its phasor.
+    he: הסטייה המרבית הלא-שלילית של תנודה הרמונית משיווי משקל, השווה לאורכו $|\hat{x}|$ של הפאזור שלה.
+  lesson: '0.1'
+- id: phase
+  term: { en: phase, he: מופע }
+  symbol: '\varphi'
+  definition:
+    en: The angle specifying where an oscillation sits in its cycle at $t = 0$; alone it depends on when the clock started, whereas differences between phases are measurable.
+    he: הזווית המציינת היכן התנודה נמצאת במחזור שלה ברגע $t = 0$; לבדה היא תלויה בהגדרת ראשית הזמן, בעוד שהפרשים בין מופעים הם פיזיקה מדידה.
+  lesson: '0.1'
+- id: phase-difference
+  term: { en: phase difference, he: הפרש מופע }
+  symbol: '\delta'
+  definition:
+    en: The angle $\delta = \varphi_1 - \varphi_2$ between two same-frequency oscillations; it governs whether their superposition is constructive or destructive.
+    he: הזווית $\delta = \varphi_1 - \varphi_2$ בין שתי תנודות בנות אותה תדירות; היא הקובעת אם הסופרפוזיציה שלהן בונה או הורסת.
+  lesson: '0.1'
+- id: angular-frequency
+  term: { en: angular frequency, he: תדירות זוויתית }
+  symbol: '\omega'
+  definition:
+    en: The rate of phase rotation in radians per second, related to cyclic frequency $\nu$ and period $T$ by $\omega = 2\pi\nu = 2\pi/T$.
+    he: קצב סיבוב המופע ברדיאנים לשנייה, הקשור לתדירות $\nu$ ולזמן המחזור $T$ באמצעות $\omega = 2\pi\nu = 2\pi/T$.
+  lesson: '0.1'
+- id: euler-formula
+  term: { en: "Euler's formula", he: נוסחת אוילר }
+  definition:
+    en: The identity $e^{\ii\theta} = \cos\theta + \ii\sin\theta$, connecting complex exponentials to circular rotation and harmonic oscillation.
+    he: הזהות $e^{\ii\theta} = \cos\theta + \ii\sin\theta$, המקשרת בין אקספוננטים מרוכבים לסיבוב מעגלי ולתנודה הרמונית.
+  lesson: '0.1'
+- id: superposition
+  term: { en: superposition, he: סופרפוזיציה }
+  definition:
+    en: The linear addition of two or more oscillations or waves; for same-frequency harmonics it reduces to tip-to-tail addition of their phasors.
+    he: החיבור הליניארי של שתי תנודות או שני גלים או יותר; עבור הרמוניים בני אותה תדירות הוא מצטמצם לחיבור ראש-לזנב של הפאזורים שלהם.
+  lesson: '0.1'
+- id: interference
+  term: { en: interference, he: התאבכות }
+  reject: ['אינטרפרנציה']
+  definition:
+    en: The enhancement or cancellation that occurs when waves or oscillations superpose according to their phase difference, obeying $A^2 = A_1^2 + A_2^2 + 2A_1A_2\cos\delta$.
+    he: ההגברה או הביטול המתרחשים כאשר גלים או תנודות עוברים סופרפוזיציה לפי הפרש המופע שלהם, בהתאם ל-$A^2 = A_1^2 + A_2^2 + 2A_1A_2\cos\delta$.
+  lesson: '0.1'
+- id: beats
+  term: { en: beats, he: פעימות }
+  definition:
+    en: The slow periodic pulsing in loudness or intensity when two oscillations of slightly different frequencies $\omega_1, \omega_2$ superpose; the intensity pulses at $|\omega_1 - \omega_2|$.
+    he: הפעימה המחזורית האיטית בעוצמה כאשר שתי תנודות בעלות תדירויות קרובות $\omega_1, \omega_2$ עוברות סופרפוזיציה; העוצמה פועמת בתדירות $|\omega_1 - \omega_2|$.
+  lesson: '0.1'
+- id: envelope
+  term: { en: envelope, he: מעטפת }
+  definition:
+    en: The slowly varying amplitude curve bounding a faster carrier oscillation, such as $2a\cos\big(\tfrac{\omega_1-\omega_2}{2}t\big)$ in a beat signal.
+    he: עקומת המשרעת המשתנה לאט ותוחמת תנודה נושאת מהירה יותר, כגון $2a\cos\big(\tfrac{\omega_1-\omega_2}{2}t\big)$ באות של פעימות.
+  lesson: '0.1'
+- id: coherence
+  term: { en: coherence, he: קוהרנטיות }
+  definition:
+    en: A fixed, definite phase relation between oscillations or waves; $N$ coherent unit sources add in amplitude to $N$ and intensity to $N^2$, whereas random-phase sources average to intensity $N$.
+    he: קשר מופע קבוע ומוגדר בין תנודות או גלים; $N$ מקורות יחידה קוהרנטיים מצטברים למשרעת $N$ ולעוצמה $N^2$, בעוד שמקורות במופע אקראי מתמצעים לעוצמה $N$.
+  lesson: '0.1'
+- id: intensity
+  term: { en: intensity, he: עוצמה }
+  symbol: 'I'
+  definition:
+    en: Time-averaged power carried per unit area, proportional to the square of the oscillation amplitude ($I \propto A^2$).
+    he: ההספק הממוצע בזמן ליחידת שטח, הפרופורציוני לריבוע המשרעת של התנודה ($I \propto A^2$).
+  lesson: '0.1'
+- id: sign-convention
+  term: { en: sign convention, he: מוסכמת סימנים }
+  definition:
+    en: The fixed arbitrary choice of complex time factor ($e^{-\ii\omega t}$ here), Fourier sign, and absorbing refractive index ($n + \ii\kappa$) held constant across the entire course.
+    he: הבחירה השרירותית הקבועה של גורם הזמן המרוכב (כאן $e^{-\ii\omega t}$), סימן התמרת פורייה ומקדם השבירה הבולע ($n + \ii\kappa$), הנשמרת אחידה לאורך כל הקורס.
+  lesson: '0.1'

@@ -75,7 +75,54 @@ const planned = (n: number, part: Part, en: string, he: string): Chapter => ({
 });
 
 export const chapters: Chapter[] = [
-  planned(0, 'foundations', 'Phasors: the language of waves', 'פאזורים: שפת הגלים'),
+  {
+    n: 0,
+    part: 'foundations',
+    title: { en: 'Phasors: the language of waves', he: 'פאזורים: שפת הגלים' },
+    lessons: [
+      {
+        id: '0.1',
+        title: { en: 'Phasors: the language of waves', he: 'פאזורים: שפת הגלים' },
+        objectives: [
+          {
+            id: 'OBJ-0.1-1',
+            text: {
+              en: 'Represent a harmonic oscillation as a rotating complex amplitude and convert both ways between amplitude-and-phase and phasor forms.',
+              he: 'לייצג תנודה הרמונית כמשרעת מרוכבת מסתובבת, ולהמיר בשני הכיוונים בין ייצוג של משרעת ומופע לייצוג פאזורי.',
+            },
+          },
+          {
+            id: 'OBJ-0.1-2',
+            text: {
+              en: 'Predict the amplitude of a superposition of equal-frequency oscillations by phasor addition, using A^2 = A1^2 + A2^2 + 2 A1 A2 cos(delta).',
+              he: `לחזות את משרעת הסופרפוזיציה של תנודות בנות אותה תדירות באמצעות חיבור פאזורים, תוך שימוש ב-${f('A^2 = A1^2 + A2^2 + 2 A1 A2 cos(delta)')}.`,
+            },
+          },
+          {
+            id: 'OBJ-0.1-3',
+            text: {
+              en: 'Explain why the sum of two same-frequency harmonics is harmonic at that frequency, and why nearby frequencies produce beats instead.',
+              he: 'להסביר מדוע סכום של שני הרמוניים בני אותה תדירות הוא הרמוני באותה תדירות, ומדוע תדירויות קרובות מייצרות פעימות במקום זאת.',
+            },
+          },
+          {
+            id: 'OBJ-0.1-4',
+            text: {
+              en: 'Distinguish coherent addition (amplitude proportional to N) from random-phase addition (amplitude proportional to sqrt(N)) and justify both scalings.',
+              he: `להבחין בין חיבור קוהרנטי (משרעת פרופורציונית ל-${f('N')}) לבין חיבור במופעים אקראיים (משרעת פרופורציונית ל-${f('sqrt(N)')}), ולנמק את שני חוקי הגידול.`,
+            },
+          },
+          {
+            id: 'OBJ-0.1-5',
+            text: {
+              en: 'State the course phase convention and apply it consistently — phasor A e^(-i phi), time factor e^(-i omega t), clockwise rotation.',
+              he: `לנסח את מוסכמת המופע של הקורס וליישם אותה בעקביות — הפאזור ${f('A e^(−i phi)')}, גורם הזמן ${f('e^(−i omega t)')}, סיבוב בכיוון השעון.`,
+            },
+          },
+        ],
+      },
+    ],
+  },
   planned(1, 'oscillations', 'The simple harmonic oscillator', 'המתנד ההרמוני הפשוט'),
   planned(2, 'oscillations', 'Damping, resonance and the quality factor', 'דעיכה, תהודה ומקדם האיכות'),
   planned(3, 'fourier', 'Fourier series', 'טורי פורייה'),

@@ -1,0 +1,68 @@
+# Misconceptions lesson 0.1 is built to catch. Ids preserve WaveLab's assessment/misconceptions.yml.
+- id: MC-superposition-always-adds
+  title:
+    en: Adding two oscillations always makes a bigger signal
+    he: חיבור שתי תנודות תמיד מגדיל את האות
+  belief:
+    en: Two overlapping waves or sounds always reinforce each other, so the resultant amplitude cannot be smaller than one source.
+    he: שני גלים או צלילים חופפים תמיד מחזקים זה את זה, ולכן המשרעת השקולה אינה יכולה להיות קטנה ממקור יחיד.
+  truth:
+    en: Oscillations carry sign and phase. When two equal-amplitude oscillations are half a cycle apart (delta = pi), their phasors point opposite ways and cancel to zero.
+    he: תנודות נושאות סימן ומופע. כששתי תנודות שוות משרעת רחוקות בחצי מחזור (⁦delta = pi⁩), הפאזורים שלהן מצביעים בכיוונים מנוגדים ומבטלים זה את זה לאפס.
+  remedy:
+    lesson: '0.1'
+    anchor: cancel
+    label:
+      en: Watch two equal phasors cancel at half a cycle
+      he: צפו בשני פאזורים שווים מבטלים זה את זה בחצי מחזור
+
+- id: MC-phase-is-unphysical
+  title:
+    en: Phase has no measurable physical consequence
+    he: למופע אין השלכה פיזיקלית מדידה
+  belief:
+    en: Only amplitude is real physics; phase is merely a mathematical bookkeeping angle.
+    he: רק המשרעת היא פיזיקה ממשית; המופע הוא רק זווית רישום מתמטית.
+  truth:
+    en: The absolute phase of a single oscillation depends on when you start the clock, but the phase difference between two oscillations decides constructive versus destructive interference and is directly measurable.
+    he: המופע המוחלט של תנודה יחידה תלוי בהגדרת ראשית הזמן, אך הפרש המופע בין שתי תנודות קובע התאבכות בונה מול הורסת והוא מדיד ישירות.
+  remedy:
+    lesson: '0.1'
+    anchor: phase-gauge
+    label:
+      en: See why phase differences are measurable physics
+      he: ראו מדוע הפרשי מופע הם פיזיקה מדידה
+
+- id: MC-beats-sum-frequency
+  title:
+    en: Superposing two frequencies produces the sum frequency
+    he: סופרפוזיציה של שתי תדירויות יוצרת את תדירות הסכום
+  belief:
+    en: Adding 440 Hz and 442 Hz creates an 882 Hz tone, or a steady 441 Hz tone.
+    he: חיבור של 440 הרץ ו-442 הרץ יוצר צליל של 882 הרץ, או צליל יציב של 441 הרץ.
+  truth:
+    en: Linear superposition adds signals, not frequencies. Two nearby tones form a carrier at their average frequency whose loudness pulses at their difference |f1 − f2|.
+    he: סופרפוזיציה ליניארית מחברת אותות, לא תדירויות. שני צלילים קרובים יוצרים גל נושא בתדירות הממוצעת שעוצמתו פועמת בתדירות ההפרש ⁦|f1 − f2|⁩.
+  remedy:
+    lesson: '0.1'
+    anchor: beats-frame
+    label:
+      en: Watch the second phasor drift in the rotating frame
+      he: צפו בפאזור השני נסחף במערכת המסתובבת
+
+- id: MC-incoherent-adds-amplitudes
+  title:
+    en: Random-phase sources add in amplitude like coherent sources
+    he: מקורות במופע אקראי מצטברים במשרעת כמו מקורות קוהרנטיים
+  belief:
+    en: N identical sources always give intensity N^2 (or always give amplitude N), regardless of phase alignment.
+    he: ⁦N⁩ מקורות זהים תמיד נותנים עוצמה ⁦N^2⁩ (או תמיד משרעת ⁦N⁩), בלי תלות בתיאום המופעים.
+  truth:
+    en: With random phases the cross terms average to zero, so intensities add to N and typical amplitude grows only as sqrt(N). Intensity N^2 requires phase-locked (coherent) sources.
+    he: במופעים אקראיים האיברים המעורבים מתמצעים לאפס, ולכן העוצמות מצטברות ל-⁦N⁩ והמשרעת הטיפוסית גדלה רק כמו ⁦sqrt(N)⁩. עוצמה ⁦N^2⁩ מחייבת מקורות קוהרנטיים.
+  remedy:
+    lesson: '0.1'
+    anchor: random-walk
+    label:
+      en: Compare random-phase and coherent phasor walks
+      he: השוו בין הילוך פאזורים אקראי להילוך קוהרנטי

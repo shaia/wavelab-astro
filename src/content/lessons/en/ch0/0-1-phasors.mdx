@@ -1,0 +1,512 @@
+---
+lang: en
+id: '0.1'
+chapter: 0
+order: 1
+title: 'Phasors: the language of waves'
+subtitle: Adding sound to sound can make silence; rotating complex amplitudes turn wave superposition into adding arrows, and fix the sign conventions for the entire course
+minutes: 90
+objectives:
+  - id: OBJ-0.1-1
+    text: Represent a harmonic oscillation as a rotating complex amplitude and convert both ways between amplitude-and-phase and phasor forms.
+  - id: OBJ-0.1-2
+    text: Predict the amplitude of a superposition of equal-frequency oscillations by phasor addition, using A^2 = A1^2 + A2^2 + 2 A1 A2 cos(delta).
+  - id: OBJ-0.1-3
+    text: Explain why the sum of two same-frequency harmonics is harmonic at that frequency, and why nearby frequencies produce beats instead.
+  - id: OBJ-0.1-4
+    text: Distinguish coherent addition (amplitude proportional to N) from random-phase addition (amplitude proportional to sqrt(N)) and justify both scalings.
+  - id: OBJ-0.1-5
+    text: State the course phase convention and apply it consistently — phasor A e^(-i phi), time factor e^(-i omega t), clockwise rotation.
+prerequisites: []
+figures: [fig-0-1a, fig-0-1b, fig-0-1c]
+---
+
+import PhasorSum from '~/sims/PhasorSum.astro';
+import BeatViewer from '~/sims/BeatViewer.astro';
+import PhasorWalk from '~/sims/PhasorWalk.astro';
+import Lab from '~/components/Lab.astro';
+
+<Spread
+  fig="fig-0-1a"
+  n="0.1a"
+  caption="Two phasors rotating clockwise at the same angular frequency $\omega$, placed tip-to-tail (left, with $+\Real$ upright), and their vertical projections $x_1(t)$, $x_2(t)$ and $x_1(t) + x_2(t)$ plotted against time (right). Because both arrows rotate rigidly at the same rate, their vector sum rotates rigidly too: changing the phase difference $\delta = \varphi_1 - \varphi_2$ changes only the length and angle of the resultant arrow."
+  figure={PhasorSum}
+  figureProps={{ a1: 1, a2: 1, deltaDeg: 0, tasks: ['cancel', 'equal', 'quadrature'] }}
+>
+
+<Hook title="Adding sound and getting silence">
+
+Put on a pair of noise-cancelling headphones and switch them on. The roar of the aeroplane engine fades. Yet the headphones did not *block* the sound — a soft earpad cannot stop a $40\,\mathrm{Hz}$ rumble. They *added more sound to it*.
+
+That should bother you. Two loudspeakers playing at once are louder than one. Add water to water and you get more water; add sound to sound and — sometimes — you get silence.
+
+Under what circumstances can a sum be smaller than its parts? What, exactly, must you add to an oscillation to annihilate it — and what mathematical object makes adding oscillations as easy as adding arrows?
+
+The answer is the single most reused idea in this course. It is the reason a thin film of soap shimmers in colours, the reason a diffraction grating splits light, and — much later — the arithmetic underneath quantum mechanics. This lesson builds it in the simplest possible setting: no waves in space yet, just things that repeat in time. It also fixes the <Term id="sign-convention">sign conventions</Term> that every later module relies on.
+
+</Hook>
+
+<Predict
+  id="pred-0-1"
+  title="Predict before you calculate"
+  prompt="Two harmonic oscillations of equal amplitude A and the same frequency are added together. What resultant amplitudes are possible as you vary the timing shift between them?"
+  choices={[
+    'Always 2A: adding two identical oscillations doubles the amplitude.',
+    'Always between A and 2A: two overlapping signals can reinforce, but cannot drop below one signal.',
+    'Anything from 0 to 2A, depending on their phase difference.',
+    'Always √2 A, because two oscillations combine like perpendicular vectors.',
+  ]}
+  answer={2}
+>
+
+Test your prediction in figure 0.1a by sweeping the phase difference $\delta$ from $0^\circ$ to $180^\circ$ and watching the resultant arrow and waveform.
+
+</Predict>
+
+<Explore title="Add arrows, watch the shadow">
+
+Figure 0.1a represents each harmonic oscillation as a rotating complex arrow — a <Term id="phasor">phasor</Term> — whose projection onto the upright real axis is the physical signal $x(t)$. <Term id="superposition">Superposition</Term> is placing the arrows tip-to-tail.
+
+<Step fig="fig-0-1a" set={{ a1: 1, a2: 1, deltaDeg: 0 }} id="constructive">
+
+**In phase ($\delta = 0^\circ$).** Two equal unit phasors point in the same direction. Placed tip-to-tail, the resultant arrow has <Term id="amplitude">amplitude</Term> $A = 2$, twice one source, and rotates clockwise at the same rate. Because wave <Term id="intensity">intensity</Term> scales as amplitude squared ($I \propto A^2$), the constructive peak carries *four* times the intensity of one source, not two.
+
+</Step>
+
+<Step fig="fig-0-1a" set={{ a1: 1, a2: 1, deltaDeg: 180 }} id="cancel">
+
+**Half a cycle apart ($\delta = 180^\circ$).** Now the second arrow points directly opposite the first. Tip-to-tail, the second arrow brings you right back to the origin: $A = 0$, and the real waveform on the right collapses to a flat line. That is the arithmetic behind noise-cancelling headphones. Adding a second oscillation of equal amplitude and opposite <Term id="phase">phase</Term> annihilates the signal completely.
+
+</Step>
+
+<Step fig="fig-0-1a" set={{ a1: 1, a2: 1, deltaDeg: 120 }} id="equal">
+
+**Resultant equal to one source ($\delta = 120^\circ$).** Between complete reinforcement ($2A_1$) and complete cancellation ($0$), every intermediate amplitude occurs. At $\delta = 120^\circ$ (and symmetrically at $240^\circ$), the two unit arrows and their sum form an equilateral triangle, so the resultant length is exactly $A = 1$ — the same amplitude as one oscillation alone.
+
+</Step>
+
+<Step fig="fig-0-1a" set={{ a1: 3, a2: 4, deltaDeg: 90 }} id="quadrature">
+
+**A quarter cycle apart ($\delta = 90^\circ$).** Set $A_1 = 3$, $A_2 = 4$ and $\delta = 90^\circ$. The two arrows sit at right angles, so the resultant is the hypotenuse of a 3–4–5 right triangle: $A = \sqrt{3^2 + 4^2} = 5$. Watch the right-hand plot: the sum of a cosine and a sine of the same frequency is still a pure sinusoid of that exact frequency.
+
+</Step>
+
+<Note>
+
+**Model specification for figure 0.1a:** One or more harmonic oscillations of a single frequency, rotating uniformly as $e^{-\ii\omega t}$. There are no equations of motion, damping, forcing or nonlinearity here. The model fails the moment two frequencies differ (their relative angle is no longer constant — see figure 0.1b) or when a nonlinear operation such as squaring is applied to the complex representation instead of the real signal.
+
+</Note>
+
+<Lab notebook="00-phasors" />
+
+</Explore>
+
+<Explain title="Deriving the phasor rules" id="derive">
+
+**The representation.** <Term id="euler-formula">Euler's formula</Term>, $e^{\ii\theta} = \cos\theta + \ii\sin\theta$, lets us write any harmonic oscillation of <Term id="angular-frequency">angular frequency</Term> $\omega$ as the real part of a uniformly rotating complex number. Under this course's clockwise convention, the time factor is $e^{-\ii\omega t}$:
+
+<Formula tex="x(t) = A\cos(\omega t + \varphi) = \Real\!\left[\hat{x}\, e^{-\ii\omega t}\right], \qquad \hat{x} = A e^{-\ii\varphi}" label="Phasor representation (clockwise convention)" />
+
+Check the sign explicitly: $\hat{x}\,e^{-\ii\omega t} = A e^{-\ii(\omega t + \varphi)}$, whose real part is $A\cos(-(\omega t + \varphi)) = A\cos(\omega t + \varphi)$ because cosine is even. The complex number $\hat{x} = A e^{-\ii\varphi}$ — the phasor — freezes the two numbers that distinguish this oscillation from any other at the same frequency: its modulus $|\hat{x}| = A$ is the amplitude, and its argument $-\varphi$ encodes the initial phase. Because $e^{-\ii\omega t}$ is common to every oscillation of frequency $\omega$, it factors out cleanly.
+
+**Superposition theorem for one frequency.** Add two oscillations of the same angular frequency $\omega$:
+
+$$
+A_1\cos(\omega t + \varphi_1) + A_2\cos(\omega t + \varphi_2) = \Real\!\left[(\hat{x}_1 + \hat{x}_2)\, e^{-\ii\omega t}\right]
+$$
+
+Because taking the real part is linear, the sum is again the real part of *one* complex number $\hat{x} = \hat{x}_1 + \hat{x}_2$ multiplied by $e^{-\ii\omega t}$ — that is, again a pure harmonic oscillation of the *same* frequency $\omega$. Adding same-frequency oscillations literally *is* adding complex arrows tip-to-tail.
+
+**The interference law.** The squared length of $\hat{x}_1 + \hat{x}_2$ is $|\hat{x}_1 + \hat{x}_2|^2 = (\hat{x}_1 + \hat{x}_2)(\hat{x}_1^* + \hat{x}_2^*)$, which gives the law of cosines for <Term id="interference">interference</Term>:
+
+<Formula tex="A^2 = |\hat{x}_1 + \hat{x}_2|^2 = A_1^2 + A_2^2 + 2 A_1 A_2 \cos\delta, \qquad \delta = \varphi_1 - \varphi_2" label="Two-phasor interference law" />
+
+Everything the opening puzzle asked sits in that one line. Equal amplitudes ($A_1 = A_2 = a$) give $A^2 = 2a^2(1 + \cos\delta) = 4a^2\cos^2(\delta/2)$, so $A = 2a|\cos(\delta/2)|$. At $\delta = \pi$, $A = 0$; at $\delta = 0$, $A = 2a$ and $I \propto A^2 = 4a^2$. Superposition does not destroy energy at $\delta = \pi$ or create it at $\delta = 0$: in space it *redistributes* energy between dark and bright regions, and inside noise-cancelling headphones the anti-noise wave alters the acoustic load seen by the source so less energy enters the ear canal. The same formula returns in optics as $I = I_1 + I_2 + 2\sqrt{I_1 I_2}\cos\delta$.
+
+<Step fig="fig-0-1a" set={{ a1: 1, a2: 1, deltaDeg: 60 }} id="phase-gauge">
+
+**Absolute phase versus phase difference.** Notice that the interference law depends *only* on the <Term id="phase-difference">phase difference</Term> $\delta = \varphi_1 - \varphi_2$, never on $\varphi_1$ or $\varphi_2$ individually. Shifting the clock origin $t \to t + t_0$ rotates every phasor by the same angle $-\omega t_0$: the whole triangle turns rigidly, leaving $\delta$ and the resultant length $A$ untouched. The absolute phase of a single oscillation is merely a choice of when you started your stopwatch; the phase difference between two oscillations is directly measurable physics.
+
+</Step>
+
+</Explain>
+
+</Spread>
+
+<Spread
+  fig="fig-0-1b"
+  n="0.1b"
+  caption="Two oscillations of slightly different frequencies $\nu_1$ and $\nu_2 = \nu_1 + \Delta\nu$, shown in the frame rotating with the first phasor (left) and as a real time signal with its dashed slow envelope (right). In the rotating frame the first arrow stands still while the second turns at the difference rate $\Delta\nu$, sweeping repeatedly between alignment and cancellation."
+  figure={BeatViewer}
+  figureProps={{ f1: 10, df: 1, a2: 1, tasks: ['slow-beat', 'fast-beat', 'unison'] }}
+>
+
+<Explain title="Different frequencies: beats" id="beats">
+
+What happens when two oscillations have *different* frequencies $\omega_1 \neq \omega_2$? Now there is no common rotation $e^{-\ii\omega t}$ to factor out, so the sum is no longer a single-frequency sinusoid. Still, the phasor picture remains honest if you ride in the frame rotating at $\omega_1$.
+
+<Step fig="fig-0-1b" set={{ f1: 10, df: 1, a2: 1 }} id="beats-frame">
+
+**Riding in the rotating frame ($\Delta\nu = 1\,\mathrm{Hz}$).** In the frame rotating with the first arrow, that arrow is frozen along the horizontal axis while the second arrow turns slowly around its tip at the difference frequency $\Delta\nu = \nu_2 - \nu_1$. Half the time the two arrows reinforce; half a beat cycle later they point opposite and cancel. The real waveform on the right is a fast carrier inside a slow pulsing <Term id="envelope">envelope</Term>: <Term id="beats">beats</Term>.
+
+</Step>
+
+For equal amplitudes $a$, the sum-to-product identity makes both rates explicit:
+
+<Formula tex="a\cos\omega_1 t + a\cos\omega_2 t = 2a\,\cos\!\left(\frac{\omega_1 - \omega_2}{2}\,t\right)\cos\!\left(\frac{\omega_1 + \omega_2}{2}\,t\right)" label="Beats: carrier at the average, envelope at half the difference" />
+
+Read the two factors carefully:
+- The fast factor oscillates at the **average** frequency $\bar{\omega} = (\omega_1 + \omega_2)/2$ — that is the pitch you hear. Linear superposition adds signals, never frequencies: adding $440\,\mathrm{Hz}$ and $442\,\mathrm{Hz}$ does *not* create an $882\,\mathrm{Hz}$ tone.
+- The slow envelope oscillates at **half the difference**, $(\omega_1 - \omega_2)/2$. Because loudness depends on the *squared* envelope (and $\cos^2(\theta/2)$ peaks twice per full cycle of $\cos(\theta/2)$, once at $+2a$ and once at $-2a$), the heard pulsing rate is the **full difference** $|\omega_1 - \omega_2|$, or $|\nu_1 - \nu_2|$ beats per second. A $440\,\mathrm{Hz}$ tuning fork sounded against a $441\,\mathrm{Hz}$ string pulses once per second.
+
+<Step fig="fig-0-1b" set={{ f1: 10, df: 2, a2: 1 }}>
+
+**Doubling the detuning ($\Delta\nu = 2\,\mathrm{Hz}$).** Double the frequency mismatch and the second arrow laps the first twice as fast, doubling the beat rate. Musicians use this to tune: as two strings approach unison, the pulsing slows down.
+
+</Step>
+
+<Step fig="fig-0-1b" set={{ f1: 10, df: 0, a2: 1 }}>
+
+**Unison ($\Delta\nu = 0\,\mathrm{Hz}$).** When the frequencies match exactly, the relative rotation stops, the beat period diverges to infinity, and you recover a steady single-frequency oscillation of fixed amplitude — back to figure 0.1a.
+
+</Step>
+
+</Explain>
+
+</Spread>
+
+<Spread
+  fig="fig-0-1c"
+  n="0.1c"
+  caption="Adding $N$ unit phasors tip-to-tail in the complex plane. In random-phase mode, independent uniform angles produce a two-dimensional random walk whose RMS reach scales as $\sqrt{N}$ (dashed circle). In coherent mode, aligned arrows march straight out to $N$. In polygon mode, a uniform phase step $\delta$ curls the chain into a regular polygon that closes to zero whenever $N\delta$ is a nonzero multiple of $2\pi$ (and $\delta$ itself is not a multiple of $2\pi$)."
+  figure={PhasorWalk}
+  figureProps={{ mode: 'random', n: 100, stepDeg: 60, seed: 1, tasks: ['random-walk', 'coherent', 'polygon-zero'] }}
+>
+
+<Explain title="Many phasors: coherence, random walks and polygons" id="coherence">
+
+One hundred violinists play the same note at the same loudness, without synchronising their bowing. Is the sound intensity $100$ times one violinist, or $10\,000$ times?
+
+<Step fig="fig-0-1c" set={{ mode: 'random', n: 100, stepDeg: 60 }} id="random-walk">
+
+**Random phases: a 2D random walk ($N = 100$).** Each violinist contributes a unit phasor $e^{-\ii\varphi_k}$ with an independent random phase $\varphi_k$. Placed tip-to-tail, the arrows wander aimlessly in the complex plane. Re-roll the random seed a few times: the exact endpoint changes every draw, yet it typically lands near the dashed circle of radius $\sqrt{N} = 10$, nowhere near $100$.
+
+</Step>
+
+Expanding the squared modulus of the sum shows why cleanly:
+
+$$
+\Big\langle \Big|\sum_{k=1}^{N} e^{-\ii\varphi_k}\Big|^2 \Big\rangle = \sum_{k=1}^{N}\sum_{l=1}^{N} \big\langle e^{-\ii(\varphi_k - \varphi_l)} \big\rangle = N
+$$
+
+There are $N$ diagonal terms ($k = l$), each equal to $1$, and $N(N - 1)$ off-diagonal cross terms ($k \neq l$), each averaging to $\langle e^{-\ii\varphi_k}\rangle\langle e^{+\ii\varphi_l}\rangle = 0$ because uniform phases cancel around the circle. Thus **intensities add** ($\langle I \rangle = N I_1$) and the RMS resultant amplitude grows only as $\sqrt{N}$. Measured numerically over $64$ independent seeds at $N = 10, 100, 1000$, the fitted scaling exponent is $p = 0.52$ — numerical evidence consistent with the exact theorem $p = 1/2$.
+
+<Step fig="fig-0-1c" set={{ mode: 'coherent', n: 100, stepDeg: 0 }} id="coherent">
+
+**Phase-locked sources: <Term id="coherence">coherence</Term> ($N = 100$).** Now lock every source to the same phase $\varphi_k = \varphi_0$. All $N$ unit arrows line up along one ray, so every cross term equals $+1$ instead of averaging to zero. The resultant amplitude reaches $N = 100$, and the intensity reaches $N^2 = 10\,000$.
+
+</Step>
+
+<Formula tex="\Big\langle \Big|\sum_{k=1}^{N} e^{-\ii\varphi_k}\Big|^2 \Big\rangle = N, \qquad \Big|\sum_{k=1}^{N} e^{-\ii\varphi_0}\Big|^2 = N^2" label="Incoherent (random-phase) versus coherent intensity of N unit phasors" />
+
+That gap — $N$ versus $N^2$ — is the difference between a light bulb and a laser, and between an unsynchronised orchestra and a phased-array antenna.
+
+<Step fig="fig-0-1c" set={{ mode: 'polygon', n: 6, stepDeg: 60 }} id="polygon">
+
+**Uniform phase step: regular polygons ($N = 6$, $\delta = 60^\circ$).** When $N$ equal phasors advance by a fixed step $\delta$ from one to the next (as happens along a diffraction grating or a linear antenna array), they form a geometric series $\sum_{k=0}^{N-1} e^{-\ii k\delta} = (1 - e^{-\ii N\delta})/(1 - e^{-\ii\delta})$. Factoring out the half-angle phases yields the magnitude:
+
+<Formula tex="\left|\sum_{k=0}^{N-1} e^{-\ii k\delta}\right| = \left|\frac{\sin(N\delta/2)}{\sin(\delta/2)}\right|" label="Resultant amplitude of N equal phasors with uniform phase step" />
+
+At $N = 6$ and $\delta = 60^\circ = 2\pi/6$, the six arrows close into a regular hexagon: the tip of the sixth lands on the tail of the first, giving exact cancellation $A = 0$. Whenever $N\delta$ is a nonzero multiple of $2\pi$ (and $\delta$ itself is not a multiple of $2\pi$), the chain closes on itself and vanishes.
+
+</Step>
+
+</Explain>
+
+</Spread>
+
+<Page>
+
+<Explain title="Conventions used throughout WaveLab" id="conventions">
+
+Wave physics contains more arbitrary choices than most subjects: which way phasors turn, where $2\pi$ lives in a Fourier transform, and which sign of the imaginary refractive index represents absorption. None of them changes the physics, and all of them change the formulas. This course fixes every choice once, here, and holds it invariant across every module, problem set and laboratory.
+
+**1. The phase of a wave.** Every complex representation requires one sign choice for time evolution:
+
+| | This course | The other common choice |
+|---|---|---|
+| Plane wave | $\psi(x,t) = \Real\!\left[A\,e^{\ii(kx - \omega t)}\right]$ | $\psi = \Real\!\left[A\,e^{j(\omega t - kx)}\right]$ |
+| Time factor | $e^{-\ii\omega t}$ | $e^{+j\omega t}$ |
+| Found in | physics (Hecht, Griffiths, Goodman, Georgi) | engineering (circuits, signal processing) |
+| Phasors rotate | clockwise | counterclockwise |
+| Converting | $\ii \leftrightarrow -j$ | $j \leftrightarrow -\ii$ |
+
+This course always uses the first column: time factor $e^{-\ii\omega t}$, forward wave ($k > 0$) moving toward $+x$, clockwise rotation, and phasor $\hat{x} = A e^{-\ii\varphi}$ for $A\cos(\omega t + \varphi)$. It matches physics textbooks and makes the quantum phase $e^{-\ii E t/\hbar}$ look right-side-up later. As a concrete sign check you will meet in oscillations, a driven damped oscillator responds with
+
+$$
+\hat{x}(\omega) = \frac{F_0/m}{\wnat^2 - \omega^2 - \ii\gamma\omega}
+$$
+
+whose denominator carries $-\ii\gamma\omega$, so at resonance $\omega = \wnat$ the phasor is $+\ii F_0/(m\gamma\wnat)$ — displacement lags the drive by a quarter cycle.
+
+**2. Fourier transforms.** This course puts the minus sign in the *forward* transform and $1/(2\pi)$ in the *inverse*, matching `numpy.fft.fft` and keeping $F(0) = \int f(t)\,\mathrm{d}t$:
+
+<Formula tex="F(\omega) = \int_{-\infty}^{\infty} f(t)\, e^{-\ii\omega t}\, \mathrm{d}t, \qquad f(t) = \frac{1}{2\pi} \int_{-\infty}^{\infty} F(\omega)\, e^{+\ii\omega t}\, \mathrm{d}\omega" label="Course Fourier transform convention (matches numpy.fft)" />
+
+and identically in space, so reconstructing a wave packet directly yields forward waves $e^{\ii(kx - \omega t)}$:
+
+$$
+A(k) = \int_{-\infty}^{\infty} \psi(x)\, e^{-\ii k x}\, \mathrm{d}x, \qquad \psi(x) = \frac{1}{2\pi} \int_{-\infty}^{\infty} A(k)\, e^{+\ii k x}\, \mathrm{d}k
+$$
+
+**3. Complex refractive index, real fields and intensity.** Once the phase convention is fixed, the sign of absorption is *forced*, not free. A wave travelling toward $+x$ in an absorbing medium of index $\tilde{n} = n + \ii\kappa$ ($\kappa \ge 0$) behaves as
+
+$$
+e^{\ii \tilde{n} k_0 x} = e^{\ii n k_0 x}\, e^{-\kappa k_0 x}
+$$
+
+which decays exponentially as $x$ increases. Always take the real part *before* any nonlinear operation (squaring, energy, intensity). Because the cycle average of $\cos^2$ is $\tfrac12$, the time-averaged intensity of a wave of real electric-field amplitude $E_0$ in a medium of index $n$ carries an explicit factor of $\tfrac12$:
+
+<Formula tex="\tilde{n} = n + \ii\kappa \;\; (\kappa \ge 0), \qquad I = \tfrac{1}{2}\, c\, \epsilon_0\, n\, E_0^2" label="Absorbing refractive index and time-averaged wave intensity" />
+
+**4. Units and constants.** SI throughout ($\mathrm{m}, \mathrm{kg}, \mathrm{s}$). Wavelengths $\lambda_0$ are vacuum wavelengths (in a medium $\lambda = \lambda_0/n$ while frequency $\nu$ stays fixed); $c = 299\,792\,458\,\mathrm{m\,s^{-1}}$ is exact; $\omega = 2\pi\nu$ always.
+
+**5. Epistemic labels and simulation honesty.** Wave physics mixes exact mathematics, empirical laws, modelling choices and numerical evidence. Keep the division of labour sharp:
+- **Derivations establish:** a *theorem* follows mathematically from stated premises; a *definition* introduces a name; an *approximation* carries a controlled error and regime of validity.
+- **Simulations illustrate and check:** a *numerical observation* (like the fitted exponent $p = 0.52$) is evidence for a model and catches algebra mistakes, never a mathematical proof. Every simulation states what it **ignores** and its **failure modes**.
+- **Experiments decide:** an *empirical law* summarises measurement; whether a model describes the real world is settled only by experiment.
+
+</Explain>
+
+<Example id="ex-0-1-1" title="Converting both ways under the course convention">
+
+Using the course convention $x(t) = \Real[\hat{x}\,e^{-\ii\omega t}]$:
+
+(a) Find the phasor $\hat{x}_1$ of $x_1(t) = 3\sin(\omega t)$.
+
+(b) Find the real oscillation $x_2(t)$ represented by the phasor $\hat{x}_2 = -2\ii$.
+
+<Solution>
+
+**Given:** $x_1(t) = 3\sin(\omega t)$; $\hat{x}_2 = -2\ii$.
+
+**General law:** $A\cos(\omega t + \varphi) \longleftrightarrow \hat{x} = A e^{-\ii\varphi}$, and $x(t) = \Real[\hat{x}\,e^{-\ii\omega t}]$.
+
+**Symbolic result:**
+
+$$
+\hat{x}_1 = 3 e^{+\ii\pi/2} = 3\ii, \qquad x_2(t) = 2\cos\!\left(\omega t + \frac{\pi}{2}\right) = -2\sin(\omega t)
+$$
+
+**Limit check:** evaluate both answers at $t = 0$ and at $\omega t = \pi/2$. For (a), $\Real[3\ii\,e^{0}] = 0 = 3\sin(0)$ and $\Real[3\ii(-\ii)] = +3 = 3\sin(\pi/2)$. For (b), $\Real[-2\ii\,e^{0}] = 0 = -2\sin(0)$ and $\Real[-2\ii(-\ii)] = -2 = -2\sin(\pi/2)$. Flipping the sign of the phasor flips the sign of the real signal, as linearity requires.
+
+**Units:** $\hat{x}$ carries the same physical units as $x(t)$ (here dimensionless).
+
+**Substitution:**
+
+(a) Rewrite sine as a shifted cosine: $3\sin(\omega t) = 3\cos(\omega t - \pi/2)$, so $A = 3$ and $\varphi = -\pi/2$. Then $\hat{x}_1 = 3 e^{-\ii(-\pi/2)} = 3 e^{+\ii\pi/2} = 3\ii$.
+
+(b) Write $\hat{x}_2 = -2\ii = 2 e^{-\ii\pi/2}$, giving $A = 2$ and $\varphi = +\pi/2$, so $x_2(t) = 2\cos(\omega t + \pi/2) = -2\sin(\omega t)$. Directly: $\Real[-2\ii(\cos\omega t - \ii\sin\omega t)] = -2\sin(\omega t)$.
+
+**Result:** (a) $\hat{x}_1 = 3\ii$; (b) $x_2(t) = -2\sin(\omega t)$. Notice the sign trap: under $e^{-\ii\omega t}$, $+\ii$ corresponds to $+\sin(\omega t)$, whereas under the engineering convention $e^{+j\omega t}$ it would give $-\sin(\omega t)$.
+
+</Solution>
+
+</Example>
+
+<Example id="ex-0-1-2" title="Two unequal phasors: 3–4–5 quadrature and 120° shift">
+
+Two same-frequency oscillations have amplitudes $A_1 = 3.0\,\mathrm{mm}$ and $A_2 = 4.0\,\mathrm{mm}$. Find the resultant amplitude $A$ when their phase difference is:
+
+(a) $\delta = \pi/2$ ($90^\circ$, one quarter cycle);
+
+(b) $\delta = 2\pi/3$ ($120^\circ$, one third of a cycle).
+
+<Solution>
+
+**Given:** $A_1 = 3.0\,\mathrm{mm}$, $A_2 = 4.0\,\mathrm{mm}$; (a) $\delta = \pi/2$; (b) $\delta = 2\pi/3$.
+
+**General law:** $A^2 = A_1^2 + A_2^2 + 2 A_1 A_2 \cos\delta$.
+
+**Symbolic result:**
+
+$$
+A = \sqrt{A_1^2 + A_2^2 + 2 A_1 A_2 \cos\delta}
+$$
+
+**Limit check:** at $\delta = 0$, $\cos\delta = 1$ gives $A = A_1 + A_2 = 7.0\,\mathrm{mm}$ (maximum); at $\delta = \pi$, $\cos\delta = -1$ gives $A = |A_1 - A_2| = 1.0\,\mathrm{mm}$ (minimum — unequal amplitudes never cancel to zero). Both answers must sit inside $[1.0, 7.0]\,\mathrm{mm}$, and because $\cos\delta$ decreases from $\pi/2$ to $2\pi/3$, part (b) must be smaller than part (a).
+
+**Units:** $\sqrt{\mathrm{mm}^2} = \mathrm{mm}$.
+
+**Substitution:**
+
+(a) $\cos(\pi/2) = 0 \implies A = \sqrt{3.0^2 + 4.0^2} = \sqrt{25} = 5.0\,\mathrm{mm}$.
+
+(b) $\cos(2\pi/3) = -1/2 \implies A = \sqrt{9.0 + 16.0 + 2(3.0)(4.0)(-1/2)} = \sqrt{25.0 - 12.0} = \sqrt{13} \approx 3.61\,\mathrm{mm}$.
+
+**Result:** (a) $A = 5.0\,\mathrm{mm}$; (b) $A = \sqrt{13}\,\mathrm{mm} \approx 3.61\,\mathrm{mm}$. At $120^\circ$ the resultant is smaller than the larger individual oscillation ($3.61 < 4.0\,\mathrm{mm}$).
+
+</Solution>
+
+</Example>
+
+<Example id="ex-0-1-3" title="Equal amplitudes: half-angle law and when the sum equals one part">
+
+Two same-frequency oscillations share the same amplitude $a$ and differ in phase by $\delta$.
+
+(a) Derive the half-angle formula $A = 2a|\cos(\delta/2)|$ from the interference law.
+
+(b) Find all phase differences $\delta \in [0, 2\pi)$ for which the resultant amplitude equals the amplitude of a single source, $A = a$.
+
+<Solution>
+
+**Given:** $A_1 = A_2 = a$; phase difference $\delta \in [0, 2\pi)$.
+
+**General law:** $A^2 = A_1^2 + A_2^2 + 2 A_1 A_2 \cos\delta$ and the trigonometric identity $1 + \cos\delta = 2\cos^2(\delta/2)$.
+
+**Symbolic result:**
+
+$$
+A = \sqrt{2a^2(1 + \cos\delta)} = 2a\left|\cos\frac{\delta}{2}\right|
+$$
+
+**Limit check:** at $\delta = 0$, $|\cos 0| = 1 \implies A = 2a$; at $\delta = \pi$, $|\cos(\pi/2)| = 0 \implies A = 0$; at $\delta = 2\pi$, $|\cos\pi| = 1 \implies A = 2a$ again. Keeping the absolute value ensures $A \ge 0$ for $\delta \in (\pi, 2\pi)$ where $\cos(\delta/2) < 0$.
+
+**Units:** $a$ and $A$ share the same amplitude units; $\cos(\delta/2)$ is dimensionless.
+
+**Substitution:**
+
+(a) Setting $A_1 = A_2 = a$ gives $A^2 = 2a^2(1 + \cos\delta) = 4a^2\cos^2(\delta/2)$; taking the positive square root yields $A = 2a|\cos(\delta/2)|$.
+
+(b) Setting $2a|\cos(\delta/2)| = a$ gives $|\cos(\delta/2)| = 1/2$. For $\delta/2 \in [0, \pi)$, the solutions are $\delta/2 = \pi/3$ and $\delta/2 = 2\pi/3$, hence $\delta = 2\pi/3$ ($120^\circ$) and $\delta = 4\pi/3$ ($240^\circ$).
+
+**Result:** (a) $A = 2a|\cos(\delta/2)|$; (b) $\delta = 2\pi/3$ ($120^\circ$) and $\delta = 4\pi/3$ ($240^\circ$), matching the equilateral-triangle geometry of figure 0.1a.
+
+</Solution>
+
+</Example>
+
+<Example id="ex-0-1-4" title="Tuning a guitar string against a 440 Hz fork">
+
+A violinist plucks a string together with a $440.0\,\mathrm{Hz}$ tuning fork and hears $2.0$ loudness pulses per second. When she tightens the string slightly (raising its pitch), the pulsing speeds up to $3.0$ beats per second.
+
+(a) What was the string's original frequency?
+
+(b) What were the carrier frequency and the envelope frequency before tightening?
+
+<Solution>
+
+**Given:** $\nu_1 = 440.0\,\mathrm{Hz}$; initial beat rate $\nu_b = 2.0\,\mathrm{Hz}$; raising $\nu_2$ increases $\nu_b$ to $3.0\,\mathrm{Hz}$.
+
+**General law:** equal-amplitude beats produce a carrier at the average frequency and intensity pulses at the full frequency difference.
+
+**Symbolic result:**
+
+$$
+\nu_b = |\nu_1 - \nu_2|, \qquad \bar{\nu} = \frac{\nu_1 + \nu_2}{2}
+$$
+
+**Limit check:** if $\nu_2 = \nu_1$, then $\nu_b = 0$ (no pulsing) and $\bar{\nu} = \nu_1$ (pure unison). If $\nu_2$ were below $\nu_1$, raising $\nu_2$ would move it *closer* to $\nu_1$ and reduce $\nu_b$; only $\nu_2 > \nu_1$ makes tightening increase $\nu_b$.
+
+**Units:** frequencies and beat rates are all in $\mathrm{Hz} = \mathrm{s}^{-1}$.
+
+**Substitution:**
+
+(a) $|\nu_2 - 440.0| = 2.0\,\mathrm{Hz}$ allows $438.0\,\mathrm{Hz}$ or $442.0\,\mathrm{Hz}$. Because raising $\nu_2$ increases $|\nu_2 - 440.0|$ to $3.0\,\mathrm{Hz}$, the string must be sharp: $\nu_2 = 442.0\,\mathrm{Hz}$ (rising to $443.0\,\mathrm{Hz}$).
+
+(b) Carrier frequency $\bar{\nu} = (440.0 + 442.0)/2 = 441.0\,\mathrm{Hz}$. The signed envelope $\cos(\pi \nu_b t)$ oscillates at half the difference, $\nu_b/2 = 1.0\,\mathrm{Hz}$, while the loudness $|\cos(\pi \nu_b t)|^2$ pulses at $2.0\,\mathrm{Hz}$.
+
+**Result:** (a) $\nu_2 = 442.0\,\mathrm{Hz}$; (b) carrier $441.0\,\mathrm{Hz}$, envelope $1.0\,\mathrm{Hz}$ (giving $2.0$ loudness peaks per second).
+
+</Solution>
+
+</Example>
+
+<Example id="ex-0-1-5" title="One hundred violinists versus one hundred phase-locked emitters">
+
+A single source produces amplitude $A_1$ and intensity $I_1$ at a detector. Now $N = 100$ identical sources operate simultaneously at the same frequency.
+
+(a) If their phases are independent and random, find the expected intensity $\langle I \rangle$ and the RMS resultant amplitude in terms of $I_1$ and $A_1$.
+
+(b) If all $N = 100$ sources are phase-locked (coherent), find the resultant amplitude and intensity, and the ratio $I_{\max}/\langle I \rangle$.
+
+<Solution>
+
+**Given:** $N = 100$ identical unit-scaled sources of amplitude $A_1$ and intensity $I_1 \propto A_1^2$.
+
+**General law:** for random phases all cross terms average to zero so intensities add; for locked phases all arrows align so amplitudes add.
+
+**Symbolic result:**
+
+$$
+\langle I \rangle = N I_1, \qquad \sqrt{\langle A^2 \rangle} = \sqrt{N}\, A_1, \qquad I_{\max} = N^2 I_1
+$$
+
+**Limit check:** at $N = 1$, both formulas reduce to $I_1$ and $A_1$ — one source cannot fail to be coherent with itself. As $N \to \infty$, the coherent-to-incoherent intensity ratio $I_{\max}/\langle I \rangle = N$ grows without bound.
+
+**Units:** $N$ is dimensionless, so $\langle I \rangle$ and $I_{\max}$ keep the units of $I_1$, and RMS amplitude keeps the units of $A_1$.
+
+**Substitution:**
+
+(a) $\langle I \rangle = 100\,I_1$; RMS amplitude $\sqrt{100}\,A_1 = 10\,A_1$.
+
+(b) Coherent amplitude $100\,A_1$; coherent intensity $I_{\max} = 100^2\,I_1 = 10\,000\,I_1$; ratio $I_{\max}/\langle I \rangle = 100$.
+
+**Result:** (a) $\langle I \rangle = 100\,I_1$, RMS amplitude $10\,A_1$; (b) coherent amplitude $100\,A_1$, intensity $10\,000\,I_1$ — $100$ times brighter than the incoherent ensemble.
+
+</Solution>
+
+</Example>
+
+<Example id="ex-0-1-6" title="Six-phasor polygon zeros and the absorption sign check">
+
+(a) Six identical phasors of amplitude $A_1$ have a uniform phase step $\delta$ between neighbours. List all values of $\delta \in [0, 2\pi)$ where their sum vanishes, and find the resultant at $\delta = 0$.
+
+(b) A light wave of vacuum wavelength $\lambda_0 = 600\,\mathrm{nm}$ travels toward $+x$ through an absorbing glass with $\tilde{n} = 1.50 + \ii\,(1.0 \times 10^{-4})$. Using the course sign convention, find the distance $L$ over which the wave *intensity* drops by a factor of $e$.
+
+<Solution>
+
+**Given:** (a) $N = 6$; (b) $\lambda_0 = 600 \times 10^{-9}\,\mathrm{m}$, $n = 1.50$, $\kappa = 1.0 \times 10^{-4}$.
+
+**General law:** regular-polygon sum formula and forward-wave propagation $e^{\ii \tilde{n} k_0 x}$ with $k_0 = 2\pi/\lambda_0$ and $I \propto |E|^2$.
+
+**Symbolic result:**
+
+$$
+A_N(\delta) = A_1\left|\frac{\sin(N\delta/2)}{\sin(\delta/2)}\right|, \qquad e^{\ii(n + \ii\kappa)k_0 x} = e^{\ii n k_0 x}\, e^{-\kappa k_0 x}
+$$
+
+**Limit check:** in (a), as $\delta \to 0$, $\sin(N\delta/2)/\sin(\delta/2) \to (N\delta/2)/(\delta/2) = N$, recovering coherent alignment $A_6(0) = 6 A_1$. In (b), as $\kappa \to 0$ (transparent glass), $L = \lambda_0/(4\pi\kappa) \to \infty$ (no attenuation); if someone mistakenly flipped the sign to $\tilde{n} = n - \ii\kappa$ under $e^{-\ii\omega t}$, the factor $e^{+\kappa k_0 x}$ would explode exponentially — an immediate catch.
+
+**Units:** in (a), $\delta$ is in radians and $A_N$ carries the units of $A_1$; in (b), $\kappa$ is dimensionless so $L = \lambda_0/(4\pi\kappa)$ has units of metres.
+
+**Substitution:**
+
+(a) Zeros occur where $\sin(3\delta) = 0$ while $\sin(\delta/2) \neq 0$, i.e. $3\delta = k\pi$ with $k = 1, 2, 3, 4, 5$: $\delta = \pi/3, 2\pi/3, \pi, 4\pi/3, 5\pi/3$ ($60^\circ, 120^\circ, 180^\circ, 240^\circ, 300^\circ$). At $\delta = 0$, $A_6(0) = 6 A_1$.
+
+(b) The field amplitude decays as $e^{-\kappa k_0 x}$, so intensity decays as $I(x) = I(0)\,e^{-2\kappa k_0 x}$. Setting $2\kappa k_0 L = 1$ gives $L = 1/(2\kappa k_0) = \lambda_0/(4\pi\kappa) = (600 \times 10^{-9}\,\mathrm{m})/(4\pi \times 1.0 \times 10^{-4}) = 4.77 \times 10^{-4}\,\mathrm{m} = 0.477\,\mathrm{mm}$.
+
+**Result:** (a) zeros at $\delta = k\pi/3$ ($k = 1, 2, 3, 4, 5$), and $A_6(0) = 6 A_1$; (b) $L = 0.477\,\mathrm{mm}$ (note the factor of $2$ from squaring the field to get intensity).
+
+</Solution>
+
+</Example>
+
+<Check
+  title="Check your understanding"
+  ids={['Q-0.1-two-speakers', 'Q-0.1-convention-sign', 'Q-0.1-345-quadrature', 'Q-0.1-beats-442', 'Q-0.1-100-transmitters']}
+/>
+
+<Summary title="What we learned">
+
+- **Phasors turn oscillation arithmetic into arrow addition:** under this course's clockwise convention $e^{-\ii\omega t}$, $A\cos(\omega t + \varphi) = \Real[\hat{x}\,e^{-\ii\omega t}]$ with $\hat{x} = A e^{-\ii\varphi}$.
+- **Same-frequency superposition stays harmonic:** adding phasors tip-to-tail gives the interference law $A^2 = A_1^2 + A_2^2 + 2 A_1 A_2 \cos\delta$. Only the phase difference $\delta = \varphi_1 - \varphi_2$ is measurable; absolute phase is a choice of clock origin.
+- **Nearby frequencies make beats:** the sum is a carrier at the average frequency $(\omega_1 + \omega_2)/2$ modulated by a slow envelope at $(\omega_1 - \omega_2)/2$, so loudness pulses at the full difference $|\omega_1 - \omega_2|$.
+- **Coherence separates $N$ from $N^2$:** $N$ random-phase unit phasors form a random walk of expected intensity $N$ and RMS amplitude $\sqrt{N}$; $N$ phase-locked phasors reach amplitude $N$ and intensity $N^2$. Regular phase steps close into zero-sum polygons whenever $N\delta = 2\pi k$ ($\delta \neq 2\pi m$).
+- **One fixed convention for the whole course:** $e^{\ii(kx - \omega t)}$ for forward waves, forward Fourier sign $-\ii\omega t$ with $1/(2\pi)$ on the inverse, absorbing index $\tilde{n} = n + \ii\kappa$ ($\kappa \ge 0$), real part before squaring, SI units, and explicit epistemic separation between derivations, simulations and experiments.
+
+<Revisit id="pred-0-1" />
+
+</Summary>
+
+</Page>

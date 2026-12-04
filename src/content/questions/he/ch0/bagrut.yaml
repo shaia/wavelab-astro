@@ -1,0 +1,449 @@
+# שאלות החזרה של מודול 00, מבוססות על דף השאלות של WaveLab
+# (content/he/foundations/00-phasors-problems.md, שאלות 1–4).
+# המזהים, הניקוד, היעדים, מפתחות התשובה, סוגי שלבי הפתרון ואורכי המחוונים זהים במדויק לקובץ באנגלית.
+lang: he
+chapter: 0
+questions:
+  - id: Q-0-bagrut-1
+    type: bagrut
+    level: bagrut
+    title: >-
+      הייצוג הפאזורי, בשני הכיוונים
+    prompt: >-
+      לאורך כל השאלה השתמשו במוסכמת הקורס של WaveLab: תנודה הרמונית $x(t) = A\cos(\omega t + \varphi)$ מיוצגת על ידי הפאזור הבלתי תלוי בזמן $\hat{x} = A e^{-\ii\varphi}$, כך ש-$x(t) = \Real[\hat{x}\,e^{-\ii\omega t}]$ עם סיבוב בכיוון השעון במישור המרוכב.
+    parts:
+      - label: א
+        type: mc
+        points: 4
+        objectives: [OBJ-0.1-1, OBJ-0.1-5]
+        prompt: >-
+          איזה פאזור מייצג את התנודה $x(t) = 3\sin(\omega t)$?
+        choices:
+          - text: >-
+              $\hat{x} = 3\ii$ (אורך $3$, זווית $+\pi/2$).
+            correct: true
+            feedback: >-
+              נכון. $3\sin(\omega t) = 3\cos(\omega t - \pi/2)$, ולכן $\varphi = -\pi/2$ ו-$\hat{x} = 3 e^{-\ii(-\pi/2)} = 3 e^{+\ii\pi/2} = 3\ii$. ואכן $\Real[3\ii(\cos\omega t - \ii\sin\omega t)] = 3\sin(\omega t)$.
+          - text: >-
+              $\hat{x} = -3\ii$ (אורך $3$, זווית $-\pi/2$).
+            feedback: >-
+              זהו הפאזור של המוסכמה ההנדסית (עבור $e^{+\ii\omega t}$). תחת $e^{-\ii\omega t}$, $\Real[-3\ii e^{-\ii\omega t}] = -3\sin(\omega t)$.
+          - text: >-
+              $\hat{x} = 3$ (אורך $3$, זווית $0$).
+            feedback: >-
+              $\hat{x} = 3$ מייצג $3\cos(\omega t)$, המתחיל ב-$3$ ולא ב-$0$.
+          - text: >-
+              $\hat{x} = -3$ (אורך $3$, זווית $\pi$).
+            feedback: >-
+              $\hat{x} = -3$ מייצג $-3\cos(\omega t)$, המתחיל בשיא השלילי שלו.
+
+      - label: ב
+        type: open
+        points: 8
+        objectives: [OBJ-0.1-1, OBJ-0.1-5]
+        prompt: >-
+          כתבו את הפאזורים של $x_1(t) = 3\cos(\omega t)$, $x_2(t) = 3\sin(\omega t)$, ו-$x_3(t) = 3\cos(\omega t - 2\pi/3)$ הן בהצגה קוטבית ($A e^{-\ii\varphi}$) והן בהצגה קרטזית ($a + \ii b$), וציינו את האורך והזווית של כל חץ במישור המרוכב.
+        solution:
+          - kind: law
+            text: >-
+              תחת מוסכמת הקורס, $A\cos(\omega t + \varphi) \leftrightarrow \hat{x} = A e^{-\ii\varphi} = A(\cos\varphi - \ii\sin\varphi)$.
+          - kind: manipulation
+            text: >-
+              מתאימים כל אות לצורה $A\cos(\omega t + \varphi)$: עבור $x_1$, $\varphi_1 = 0$; עבור $x_2 = 3\cos(\omega t - \pi/2)$, $\varphi_2 = -\pi/2$; עבור $x_3$, $\varphi_3 = -2\pi/3$. היפוך הסימן של כל מופע נותן את הזווית הקוטבית $-\varphi$ של הפאזור.
+          - kind: substitution
+            text: >-
+              $\hat{x}_1 = 3 e^{\ii\cdot 0} = 3$ (אורך $3$, זווית $0^\circ$ לאורך $+x$); $\hat{x}_2 = 3 e^{+\ii\pi/2} = 3\ii$ (אורך $3$, זווית $+90^\circ$ לאורך $+y$); $\hat{x}_3 = 3 e^{+\ii 2\pi/3} = 3\left(-\tfrac12 + \ii\tfrac{\sqrt{3}}{2}\right) = -\tfrac32 + \ii\tfrac{3\sqrt{3}}{2} \approx -1.50 + 2.60\,\ii$ (אורך $3$, זווית $+120^\circ$ ברביע השני).
+          - kind: result
+            text: >-
+              $\hat{x}_1 = 3$ ($0^\circ$), $\hat{x}_2 = 3 e^{\ii\pi/2} = 3\ii$ ($+90^\circ$), ו-$\hat{x}_3 = 3 e^{\ii 2\pi/3} = -\tfrac32 + \ii\tfrac{3\sqrt{3}}{2}$ ($+120^\circ$); שלושת החִצים באורך $3$.
+        rubric:
+          - text: >-
+              רושם נכון $\hat{x}_1 = 3$ ($0^\circ$) ו-$\hat{x}_2 = 3 e^{\ii\pi/2} = 3\ii$ ($+90^\circ$).
+          - text: >-
+              ממיר נכון את $x_3$ אל $\hat{x}_3 = 3 e^{\ii 2\pi/3} = -\tfrac32 + \ii\tfrac{3\sqrt{3}}{2}$ בזווית $+120^\circ$ (סימן המעריך תואם את $e^{-\ii\varphi}$).
+            weight: 2
+          - text: >-
+              מציין הן הצגה קוטבית והן הצגה קרטזית ומתאר את כיווני החִצים במישור המרוכב.
+
+      - label: ג
+        type: numeric
+        points: 5
+        objectives: [OBJ-0.1-1, OBJ-0.1-5]
+        prompt: >-
+          נתון הפאזור $\hat{x} = -2\ii$. החל מ-$t = 0$, באיזה שבר של זמן המחזור $t/T$ (בתחום $0 \le t/T < 1$) מגיעה התנודה הממשית $x(t)$ לראשונה למקסימום החיובי $+2$?
+        answer: 0.75
+        unit: ''
+        tolerance: 0.03
+        correctFeedback: >-
+          $\hat{x} = -2\ii = 2 e^{-\ii\pi/2}$ מתחיל כשהוא מצביע ישר למטה ($-90^\circ$) ומסתובב בכיוון השעון בקצב $\omega$: הוא עובר ב-$-180^\circ$ ב-$T/4$, ב-$+90^\circ$ ב-$T/2$, ומגיע ל-$+x$ ($0^\circ$, מקסימום חיובי) ב-$t/T = 3/4 = 0.75$. באופן שקול, $x(t) = -2\sin(\omega t)$ שווה ל-$+2$ לראשונה ב-$\omega t = 3\pi/2$.
+        wrongFeedback: >-
+          כתבו $x(t) = \Real[-2\ii e^{-\ii\omega t}]$ (או סובבו את $-2\ii$ בכיוון השעון אל הציר הממשי החיובי) ומצאו את הערך הקטן ביותר $t/T \ge 0$ שבו $x(t) = +2$.
+        commonWrong:
+          - value: 0.25
+            feedback: >-
+              ב-$t/T = 0.25$, $x(T/4) = \Real[-2\ii e^{-\ii\pi/2}] = \Real[-2\ii(-\ii)] = -2$, שזהו ה**מינימום**, לא המקסימום. סיבוב נגד כיוון השעון (המוסכמה ההנדסית) נותן $0.25$; סיבוב בכיוון השעון דורש שלושה רבעי מחזור, $0.75$.
+
+      - label: ד
+        type: open
+        points: 8
+        objectives: [OBJ-0.1-1, OBJ-0.1-5]
+        prompt: >-
+          כתבו את התנודה הממשית $x(t)$ המיוצגת על ידי $\hat{x} = -2\ii$, והסבירו מדוע חבר לכיתה המשתמש במוסכמה ההנדסית ($e^{+\ii\omega t}$) מקבל את הצמוד המרוכב לפאזור שלכם עבור $3\sin(\omega t)$ ובכל זאת איש מכם אינו טועה. בדקו את המקרים הגבוליים $\varphi = 0$ ו-$\varphi = \pi$ שבהם שתי המוסכמות נותנות פאזורים זהים.
+        solution:
+          - kind: law
+            text: >-
+              $x(t) = \Real[\hat{x}\,e^{-\ii\omega t}]$, ועבור כל מספר מרוכב $z$ מתקיים $\Real[z^*] = \Real[z]$.
+          - kind: manipulation
+            text: >-
+              עבור $\hat{x} = -2\ii = 2 e^{-\ii\pi/2}$ מתקבל $x(t) = \Real[-2\ii(\cos\omega t - \ii\sin\omega t)] = -2\sin(\omega t) = 2\cos(\omega t + \pi/2)$. לקיחת הצמוד המרוכב של המכפלה נותנת $\Real[\hat{x}\,e^{-\ii\omega t}] = \Real[\hat{x}^*\,e^{+\ii\omega t}]$: היפוך כיוון הסיבוב ($e^{-\ii\omega t} \to e^{+\ii\omega t}$) מצמיד כל פאזור ($\hat{x} \to \hat{x}^*$) תוך יצירת אותו אות פיזיקלי $x(t)$ בדיוק בכל רגע.
+          - kind: limit
+            text: >-
+              כאשר $\varphi = 0$ ($\hat{x} = A$) או $\varphi = \pi$ ($\hat{x} = -A$), הפאזור ממשי טהור ולכן $\hat{x}^* = \hat{x}$: שתי המוסכמות מעניקות בדיוק את אותו פאזור ומסכימות זהותית על $x(t) = \pm A\cos(\omega t)$.
+          - kind: result
+            text: >-
+              $x(t) = -2\sin(\omega t) = 2\cos(\omega t + \pi/2)$. מכיוון ש-$\Real[\hat{x}\,e^{-\ii\omega t}] = \Real[\hat{x}^*\,e^{+\ii\omega t}]$, הפאזור ההנדסי הוא תמיד הצמוד $\hat{x}^*$ ומייצג את אותה תנודה פיזיקלית בדיוק; פאזורים ממשיים טהורים ($\varphi = 0, \pi$) אינם משתנים בין המוסכמות.
+        rubric:
+          - text: >-
+              מקבל נכון $x(t) = -2\sin(\omega t) = 2\cos(\omega t + \pi/2)$.
+          - text: >-
+              מסביר באמצעות $\Real[z^*] = \Real[z]$ שהצמדה של הפאזור ושל גורם הזמן יחד משאירה את $x(t)$ ללא שינוי, ולכן אף מוסכמה אינה שגויה.
+            weight: 2
+          - text: >-
+              בודק את המקרים הגבוליים $\varphi = 0, \pi$ שבהם $\hat{x}$ ממשי ושתי המוסכמות מסכימות.
+
+  - id: Q-0-bagrut-2
+    type: bagrut
+    level: bagrut
+    title: >-
+      חוק ההתאבכות
+    prompt: >-
+      שתי תנודות הרמוניות בנות אותה תדירות עוברות סופרפוזיציה עם משרעות $A_1 = 3.0$ ו-$A_2 = 4.0$ (באותן יחידות) והפרש מופע קבוע $\delta = \varphi_1 - \varphi_2$.
+    parts:
+      - label: א
+        type: mc
+        points: 4
+        objectives: [OBJ-0.1-2]
+        prompt: >-
+          מהן המשרעות הגדולה והקטנה ביותר שיכולות להיות לסכום שלהן, ובאילו הפרשי מופע $\delta \in [0, 2\pi)$ הן מתקבלות?
+        choices:
+          - text: >-
+              הגדולה $7.0$ ב-$\delta = 0$; הקטנה $1.0$ ב-$\delta = \pi$.
+            correct: true
+            feedback: >-
+              נכון. $A_{\max} = A_1 + A_2 = 7.0$ כשהפאזורים מיושרים ($\delta = 0$), ו-$A_{\min} = |A_2 - A_1| = 1.0$ כשהם מנוגדים ($\delta = \pi$).
+          - text: >-
+              הגדולה $7.0$ ב-$\delta = 0$; הקטנה $0$ ב-$\delta = \pi$.
+            feedback: >-
+              ביטול מוחלט לאפס קורה רק כשהמשרעות שוות. כאן נשאר $4.0 - 3.0 = 1.0$ גם ב-$\delta = \pi$.
+          - text: >-
+              הגדולה $7.0$ ב-$\delta = 0$; הקטנה $4.0$ ב-$\delta = \pi$.
+            feedback: >-
+              הוספת תנודה שנייה יכולה להקטין את השקול מתחת למשרעת הגדולה יותר: ב-$\delta = \pi$ החץ באורך $3.0$ מצביע מול החץ באורך $4.0$ ומשאיר $1.0$.
+            misconception: MC-superposition-always-adds
+          - text: >-
+              הגדולה $5.0$ ב-$\delta = \pi/2$; הקטנה $1.0$ ב-$\delta = \pi$.
+            feedback: >-
+              $5.0$ היא המשרעת ברבע מחזור; כשהחִצים מיושרים ($\delta = 0$) האורכים מתחברים ישירות ל-$7.0$.
+
+      - label: ב
+        type: numeric
+        points: 5
+        objectives: [OBJ-0.1-2]
+        prompt: >-
+          מצאו את המשרעת השקולה כאשר הפרש המופע הוא $\delta = \pi/3$ ($60^\circ$).
+        answer: 6.08
+        unit: ''
+        tolerance: 0.03
+        correctFeedback: >-
+          $A^2 = 3.0^2 + 4.0^2 + 2(3.0)(4.0)\cos(\pi/3) = 9 + 16 + 12 = 37$, ולכן $A = \sqrt{37} \approx 6.08$.
+        wrongFeedback: >-
+          הפעילו את $A = \sqrt{A_1^2 + A_2^2 + 2A_1A_2\cos\delta}$ עם $\cos(\pi/3) = \tfrac12$.
+        commonWrong:
+          - value: 7
+            feedback: >-
+              $7.0$ מתעלם מהפרש המופע ($\delta = 0$). ב-$\delta = \pi/3$, $\cos(\pi/3) = 0.5$, לא $1$.
+            misconception: MC-superposition-always-adds
+          - value: 5
+            feedback: >-
+              $5.0$ היא המשרעת ב-$\delta = \pi/2$ ($\cos\delta = 0$). כאן $\cos(\pi/3) = \tfrac12$ מוסיף $+12$ ל-$A^2$.
+          - value: 37
+            feedback: >-
+              $37$ הוא $A^2$. הוציאו שורש ריבועי כדי לקבל $A = \sqrt{37} \approx 6.08$.
+
+      - label: ג
+        type: open
+        points: 7
+        objectives: [OBJ-0.1-2]
+        prompt: >-
+          מצאו כל הפרש מופע $\delta \in [0, 2\pi)$ שבו המשרעת השקולה שווה בדיוק ל-$5.0$, ותארו את משולש הפאזורים שציירתם.
+        solution:
+          - kind: law
+            text: >-
+              חוק ההתאבכות מחיבור פאזורים הוא $A^2 = A_1^2 + A_2^2 + 2A_1A_2\cos\delta$.
+          - kind: manipulation
+            text: >-
+              מבודדים את $\cos\delta$: $\cos\delta = \dfrac{A^2 - A_1^2 - A_2^2}{2A_1A_2}$.
+          - kind: substitution
+            text: >-
+              $\cos\delta = \dfrac{5.0^2 - 3.0^2 - 4.0^2}{2(3.0)(4.0)} = \dfrac{25 - 9 - 16}{24} = 0$, ומתקבל $\delta = \pi/2$ ($90^\circ$) או $\delta = 3\pi/2$ ($270^\circ$).
+          - kind: result
+            text: >-
+              $\delta = \pi/2$ או $\delta = 3\pi/2$ (רבע מחזור קדימה או אחורה). שני הפאזורים באורכים $3$ ו-$4$ נפגשים בזווית ישרה ויוצרים את המשולש ישר-הזווית הקלאסי $3\text{--}4\text{--}5$ כשהשקול הוא היתר.
+        rubric:
+          - text: >-
+              מציב ב-$A^2 = A_1^2 + A_2^2 + 2A_1A_2\cos\delta$ ומקבל $\cos\delta = 0$.
+          - text: >-
+              מזהה את שני הפתרונות $\delta = \pi/2$ ו-$\delta = 3\pi/2$ בתחום $[0, 2\pi)$.
+            weight: 2
+          - text: >-
+              מזהה את משולש ישר-הזווית $3\text{--}4\text{--}5$ שיוצרים הפאזורים המאונכים.
+
+      - label: ד
+        type: open
+        points: 9
+        objectives: [OBJ-0.1-2]
+        prompt: >-
+          כעת הניחו משרעות שוות $A_1 = A_2 = a$. הראו מתוך חוק ההתאבכות שהמשרעת השקולה היא $A = 2a|\cos(\delta/2)|$, ובדקו את הנוסחה בגבולות $\delta \to 0$, $\delta \to \pi$, ו-$\delta = \pi/2$.
+        solution:
+          - kind: law
+            text: >-
+              מתחילים מ-$A^2 = A_1^2 + A_2^2 + 2A_1A_2\cos\delta$ ומזהות חצי הזווית $1 + \cos\delta = 2\cos^2(\delta/2)$.
+          - kind: manipulation
+            text: >-
+              הצבת $A_1 = A_2 = a$ נותנת $A^2 = 2a^2(1 + \cos\delta) = 4a^2\cos^2(\delta/2)$. לקיחת השורש האי-שלילי נותנת $A = 2a|\cos(\delta/2)|$.
+          - kind: limit
+            text: >-
+              בגבול $\delta \to 0$, $\cos(0) = 1 \implies A \to 2a$ (חִצים מיושרים, התאבכות בונה). בגבול $\delta \to \pi$, $\cos(\pi/2) = 0 \implies A \to 0$ (חִצים שווים ומנוגדים, ביטול מוחלט). ב-$\delta = \pi/2$, $|\cos(\pi/4)| = 1/\sqrt{2} \implies A = \sqrt{2}\,a$ (משולש ישר-זווית ושווה-שוקיים, בהתאמה ל-$\sqrt{a^2 + a^2}$).
+          - kind: result
+            text: >-
+              $A = 2a|\cos(\delta/2)|$, המשחזרת $2a$ ב-$\delta = 0$, $0$ ב-$\delta = \pi$, ו-$\sqrt{2}\,a$ ב-$\delta = \pi/2$.
+        rubric:
+          - text: >-
+              משתמש ב-$1 + \cos\delta = 2\cos^2(\delta/2)$ כדי להגיע אל $A^2 = 4a^2\cos^2(\delta/2)$.
+          - text: >-
+              שומר על הערך המוחלט בהוצאת השורש כך ש-$A = 2a|\cos(\delta/2)| \ge 0$ לכל $\delta$.
+            weight: 2
+          - text: >-
+              בודק את שני הקצוות ($\delta \to 0 \Rightarrow 2a$, $\delta \to \pi \Rightarrow 0$) וכן $\delta = \pi/2 \Rightarrow \sqrt{2}\,a$.
+
+  - id: Q-0-bagrut-3
+    type: bagrut
+    level: bagrut
+    title: >-
+      פעימות בקולן הכוונון
+    prompt: >-
+      כנר מכוון את מיתר ה-A מול קולן כוונון בתדירות $440.0\,\text{Hz}$. כשהם מושמעים יחד בעוצמת קול שווה, הצליל המשולב פועם $2.0$ פעמים בשנייה.
+    parts:
+      - label: א
+        type: mc
+        points: 4
+        objectives: [OBJ-0.1-3]
+        prompt: >-
+          מהן שתי התדירויות האפשריות של המיתר?
+        choices:
+          - text: >-
+              $438.0\,\text{Hz}$ או $442.0\,\text{Hz}$.
+            correct: true
+            feedback: >-
+              נכון. תדירות הפעימות היא $f_{\text{beat}} = |f_{\text{string}} - 440.0\,\text{Hz}| = 2.0\,\text{Hz}$, ולכן $f_{\text{string}} = 440.0 \pm 2.0\,\text{Hz}$.
+          - text: >-
+              $439.0\,\text{Hz}$ או $441.0\,\text{Hz}$.
+            feedback: >-
+              אלה רחוקות $1.0\,\text{Hz}$ מ-$440\,\text{Hz}$, והיו נותנות רק פעימה אחת בשנייה. העוצמה פועמת בהפרש ה**מלא** $|f_1 - f_2|$, לא במחציתו.
+          - text: >-
+              $440.0\,\text{Hz}$ או $880.0\,\text{Hz}$.
+            feedback: >-
+              פעימות נובעות מהפרש של תדירויות קרובות, לא מחיבור או הכפלה של תדירויות.
+            misconception: MC-beats-sum-frequency
+          - text: >-
+              $436.0\,\text{Hz}$ או $444.0\,\text{Hz}$.
+            feedback: >-
+              היסט של $4.0\,\text{Hz}$ היה מפיק $4.0$ פעימות בשנייה, פי שניים מהקצב הנמדד.
+
+      - label: ב
+        type: mc
+        points: 4
+        objectives: [OBJ-0.1-3]
+        prompt: >-
+          הכנר מותח מעט את המיתר (פעולה שמעלה את תדירותו), וקצב הפעימה **מואץ**. באיזו תדירות היה המיתר, ומה על הכנר לעשות במקום זאת?
+        choices:
+          - text: >-
+              המיתר היה ב-$442.0\,\text{Hz}$; יש להרפות אותו מעט כדי להורידו אל $440.0\,\text{Hz}$.
+            correct: true
+            feedback: >-
+              נכון. העלאת $f_{\text{string}}$ הגדילה את $|f_{\text{string}} - 440|$, כלומר $f_{\text{string}}$ כבר היה **מעל** $440.0\,\text{Hz}$. הרפיה קלה מורידה את התדירות אל $440.0\,\text{Hz}$.
+          - text: >-
+              המיתר היה ב-$438.0\,\text{Hz}$; יש למתוח אותו עוד יותר כדי להגיע ל-$440.0\,\text{Hz}$.
+            feedback: >-
+              אילו המיתר היה ב-$438.0\,\text{Hz}$, מתיחתו הייתה מקרבת אותו ל-$440.0\,\text{Hz}$ ו**מאטה** את הפעימות.
+          - text: >-
+              המיתר היה ב-$438.0\,\text{Hz}$; יש להרפות אותו מעט.
+            feedback: >-
+              הרפיית מיתר ב-$438.0\,\text{Hz}$ הייתה מרחיקה אותו עוד יותר מתחת ל-$440.0\,\text{Hz}$ ומאיצה עוד יותר את הפעימות.
+          - text: >-
+              המיתר היה ב-$442.0\,\text{Hz}$; יש למתוח אותו עוד יותר.
+            feedback: >-
+              זיהוי נכון של $442.0\,\text{Hz}$, אך מתיחה נוספת תרחיק אותו עוד יותר מ-$440.0\,\text{Hz}$.
+
+      - label: ג
+        type: open
+        points: 8
+        objectives: [OBJ-0.1-3]
+        prompt: >-
+          מתוך $x(t) = a\cos(2\pi f_1 t) + a\cos(2\pi f_2 t)$, הראו שהסכום הוא גל נושא בתדירות הממוצעת $\bar{f} = (f_1 + f_2)/2$ בתוך מעטפת איטית, והוכיחו שהעוצמה פועמת בהפרש המלא $f_{\text{beat}} = |f_1 - f_2|$ ולא ב-$|f_1 - f_2|/2$.
+        solution:
+          - kind: law
+            text: >-
+              משתמשים באקספוננטים מרוכבים (או בזהות סכום קוסינוסים) עם $\bar{f} = (f_1 + f_2)/2$ ו-$\Delta f = f_2 - f_1$: $f_1 = \bar{f} - \Delta f/2$, $f_2 = \bar{f} + \Delta f/2$.
+          - kind: manipulation
+            text: >-
+              $x(t) = \Real\big[a e^{-\ii 2\pi\bar{f}t}\big(e^{+\ii\pi\Delta f\,t} + e^{-\ii\pi\Delta f\,t}\big)\big] = 2a\cos(\pi\Delta f\,t)\cos(2\pi\bar{f}t)$. המעטפת בעלת הסימן $\cos(\pi\Delta f\,t)$ מתנודדת בתדירות $|\Delta f|/2$, ומגיעה גם ל-$+1$ וגם ל-$-1$ פעם בכל מחזור $2/|\Delta f|$. העוצמה הולכת כ-$I(t) \propto [2a\cos(\pi\Delta f\,t)]^2 = 2a^2\big[1 + \cos(2\pi\Delta f\,t)\big]$.
+          - kind: result
+            text: >-
+              הגל הנושא מתנודד בתדירות $\bar{f} = (f_1 + f_2)/2$, ומכיוון ש-$I(t) \propto 1 + \cos(2\pi\Delta f\,t)$ תלויה בריבוע המעטפת, העוצמה מגיעה לשיא פעמיים בכל מחזור מעטפת — בתדירות $f_{\text{beat}} = |\Delta f| = |f_1 - f_2|$.
+        rubric:
+          - text: >-
+              גוזר $x(t) = 2a\cos(\pi\Delta f\,t)\cos(2\pi\bar{f}t)$ עם גל נושא $\bar{f} = (f_1 + f_2)/2$.
+          - text: >-
+              מבחין בין תדירות המעטפת בעלת הסימן $|\Delta f|/2$ לבין תדירות העוצמה $|\Delta f|$.
+            weight: 2
+          - text: >-
+              מראה באמצעות $\cos^2(\pi\Delta f\,t) = \tfrac12[1 + \cos(2\pi\Delta f\,t)]$ (או $|\cos(\pi\Delta f\,t)|$) מדוע העוצמה פועמת ב-$|f_1 - f_2|$.
+
+      - label: ד
+        type: open
+        points: 9
+        objectives: [OBJ-0.1-3]
+        prompt: >-
+          הכנר מכוון את המיתר עד שקצב הפעימה מואט לפעימה אחת כל $4.0\,\text{s}$, ואז עוצר. העריכו כמה רחוק מ-$440.0\,\text{Hz}$ נמצא המיתר, כמה זמן יש להאזין כדי להבחין כלל בהיסט השיורי הזה, ובדקו את גבול הכוונון המדויק $\Delta f \to 0$.
+        solution:
+          - kind: law
+            text: >-
+              זמן מחזור הפעימה והיסט התדירות הפוכים זה לזה: $T_{\text{beat}} = 1/|\Delta f|$.
+          - kind: substitution
+            text: >-
+              $|\Delta f| = 1/T_{\text{beat}} = 1/(4.0\,\text{s}) = 0.25\,\text{Hz}$, כך שהמיתר נמצא ב-$439.75\,\text{Hz}$ או ב-$440.25\,\text{Hz}$. כדי להבחין כלל בעלייה ובירידה של העוצמה יש להאזין במשך חלק ניכר ממחזור פעימה — לפחות כ-$2\text{--}4\,\text{s}$ (חצי מחזור עד מחזור מלא).
+          - kind: units
+            text: >-
+              $1/\text{s} = \text{Hz}$ עבור ההיסט; $1/\text{Hz} = \text{s}$ עבור זמן ההאזנה.
+          - kind: limit
+            text: >-
+              בגבול הכוונון המדויק $\Delta f \to 0$, $T_{\text{beat}} = 1/|\Delta f| \to \infty$: גילוי היסט קטן כרצוננו דורש זמן האזנה ארוך כרצוננו, וב-$\Delta f = 0$ הפעימות נעלמות לגמרי ונותר צליל יציב אחד ב-$440.0\,\text{Hz}$ שמשרעתו הקבועה תלויה רק בהפרש המופע הקבוע $\delta$.
+          - kind: result
+            text: >-
+              $|\Delta f| = 0.25\,\text{Hz}$ ($439.75$ או $440.25\,\text{Hz}$); יש להאזין כ-$2\text{--}4\,\text{s}$ כדי לחוש בפעימה; כאשר $\Delta f \to 0$, $T_{\text{beat}} \to \infty$ והאות הופך יציב.
+        rubric:
+          - text: >-
+              מחשב $|\Delta f| = 1/4.0 = 0.25\,\text{Hz}$ (המיתר ב-$439.75$ או $440.25\,\text{Hz}$).
+          - text: >-
+              קושר את זמן ההאזנה הנדרש לזמן מחזור הפעימה (כ-$2\text{--}4\,\text{s}$ לזיהוי תנודת העוצמה).
+          - text: >-
+              בודק את הגבול $\Delta f \to 0$, ומראה ש-$T_{\text{beat}} \to \infty$ ושמתקבלת תנודה יציבה בתדירות יחידה.
+            weight: 2
+
+  - id: Q-0-bagrut-4
+    type: bagrut
+    level: bagrut
+    title: >-
+      מאה מקורות
+    prompt: >-
+      $N = 100$ פולטים זהים מייצרים כל אחד, בגלאי מרוחק, תנודה הרמונית בעלת משרעת יחידה ($A_0 = 1$) באותה תדירות זוויתית $\omega$, כך שפולט אחד לבדו מספק עוצמת יחידה ($I_0 = 1$).
+    parts:
+      - label: א
+        type: numeric
+        points: 4
+        objectives: [OBJ-0.1-4]
+        prompt: >-
+          הפולטים נעולי-מופע ($\varphi_k = 0$ לכל $k = 1, \dots, 100$). מהי העוצמה המתקבלת בגלאי (ביחידות עוצמתו של פולט בודד)?
+        answer: 10000
+        unit: ''
+        tolerance: 0.03
+        correctFeedback: >-
+          כאשר כל המופעים מיושרים, המשרעת השקולה היא $A = N A_0 = 100$, ולכן העוצמה היא $I = A^2 = N^2 = 10\,000$.
+        wrongFeedback: >-
+          בנעילת מופעים המשרעות מתחברות ל-$N$ והעוצמה הולכת כריבוע המשרעת, $I = N^2$.
+        commonWrong:
+          - value: 100
+            feedback: >-
+              $100$ היא ה**משרעת** הקוהרנטית $N$ (וגם העוצמה הלא-קוהרנטית). ה**עוצמה** הקוהרנטית היא $A^2 = N^2 = 10\,000$.
+          - value: 10
+            feedback: >-
+              $10 = \sqrt{N}$ היא המשרעת הטיפוסית במופע אקראי, לא העוצמה בנעילת מופעים.
+
+      - label: ב
+        type: numeric
+        points: 4
+        objectives: [OBJ-0.1-4]
+        prompt: >-
+          כעת המופעים $\varphi_k$ בלתי תלויים ואקראיים באופן אחיד על $[0, 2\pi)$. מהי העוצמה ה**צפויה** בגלאי (ביחידות עוצמתו של פולט בודד)?
+        answer: 100
+        unit: ''
+        tolerance: 0.03
+        correctFeedback: >-
+          במופעים בלתי תלויים ואחידים האיברים הצולבים מתמצעים לאפס והעוצמות מתחברות: $\langle I\rangle = N I_0 = 100$.
+        wrongFeedback: >-
+          עבור מופעים אקראיים בלתי תלויים, העוצמה הצפויה היא סכום העוצמות הבודדות: $\langle I\rangle = N$.
+        commonWrong:
+          - value: 10000
+            feedback: >-
+              $10\,000 = N^2$ מחייב שכל $100$ הפאזורים יצביעו לאותו כיוון (קוהרנטיות). במופעים אקראיים האיברים הצולבים מתמצעים לאפס ומשאירים $N = 100$.
+            misconception: MC-incoherent-adds-amplitudes
+          - value: 10
+            feedback: >-
+              $10 = \sqrt{N}$ היא **משרעת** ה-RMS. העלו בריבוע כדי לקבל את ה**עוצמה** הצפויה, $\langle I\rangle = N = 100$.
+
+      - label: ג
+        type: open
+        points: 8
+        objectives: [OBJ-0.1-2, OBJ-0.1-4]
+        prompt: >-
+          גזרו את העוצמה הצפויה $\langle I\rangle = N$ מתוך הסכום הכפול $I = \left|\sum_{k=1}^{N} e^{-\ii\varphi_k}\right|^2$, וציינו במפורש אילו איברים שורדים ומדוע כל איבר צולב מתאפס בממוצע.
+        solution:
+          - kind: law
+            text: >-
+              הפאזור הכולל הוא $\hat{X} = \sum_{k=1}^{N} e^{-\ii\varphi_k}$, והעוצמה היא $I = |\hat{X}|^2 = \hat{X}\hat{X}^*$.
+          - kind: manipulation
+            text: >-
+              פתיחת המכפלה נותנת את הסכום הכפול $I = \sum_{k=1}^{N}\sum_{m=1}^{N} e^{-\ii(\varphi_k - \varphi_m)} = \sum_{k=1}^{N} 1 + \sum_{k \ne m} e^{-\ii(\varphi_k - \varphi_m)} = N + \sum_{k \ne m} \cos(\varphi_k - \varphi_m)$. כל אחד מ-$N$ האיברים האלכסוניים ($k = m$) שווה ל-$1$ בלי תלות במופע.
+          - kind: substitution
+            text: >-
+              במיצוע על מופעים בלתי תלויים המפולגים אחיד על $[0, 2\pi)$, לכל זוג לא-אלכסוני $k \ne m$ הפרש המופע $\varphi_k - \varphi_m$ מפולג אחיד מודולו $2\pi$, ולכן $\langle \cos(\varphi_k - \varphi_m)\rangle = 0$. עבור $N = 100$ מתקבל $\langle I\rangle = N + 0 = 100$ ו-$A_{\text{rms}} = \sqrt{100} = 10$.
+          - kind: result
+            text: >-
+              $\langle I\rangle = N = 100$ (עם $A_{\text{rms}} = \sqrt{N} = 10$), משום ש-$N$ האיברים האלכסוניים מסתכמים ל-$N$ בעוד כל $N(N-1)$ האיברים הצולבים מקיימים $\langle\cos(\varphi_k - \varphi_m)\rangle = 0$.
+        rubric:
+          - text: >-
+              פותח את $|\sum_k e^{-\ii\varphi_k}|^2$ ל-$N$ איברים אלכסוניים ועוד $N(N-1)$ איברים צולבים $e^{-\ii(\varphi_k - \varphi_m)}$.
+          - text: >-
+              משתמש בחוסר התלות ובאחידות על $[0, 2\pi)$ כדי לציין במפורש ש-$\langle\cos(\varphi_k - \varphi_m)\rangle = 0$ לכל $k \ne m$.
+            weight: 2
+          - text: >-
+              מסיק $\langle I\rangle = N = 100$ ו-$A_{\text{rms}} = \sqrt{N} = 10$.
+
+      - label: ד
+        type: open
+        points: 9
+        objectives: [OBJ-0.1-4]
+        prompt: >-
+          במימוש אקראי יחיד, המשרעת השקולה עצמה היא אקראית. כמה גדולות בערך הסטיות הטיפוסיות שלה ממימוש אחד למשנהו, **ביחס** לערך ה-RMS שלה $A_{\text{rms}} = \sqrt{N}$? הסבירו איכותית מתמונת ההילוך המקרי הדו-ממדי, ובדקו את שני הגבולות $N = 1$ ו-$N \to \infty$.
+        solution:
+          - kind: law
+            text: >-
+              הסכום $\hat{X} = \sum_{k=1}^{N} e^{-\ii\varphi_k}$ הוא הילוך מקרי דו-ממדי של $N$ צעדי יחידה בכיוונים אקראיים איזוטרופיים, שמרחק ה-RMS שלו מהראשית הוא $A_{\text{rms}} = \sqrt{N}$.
+          - kind: manipulation
+            text: >-
+              הרכיב הממשי $X = \sum \cos\varphi_k$ והרכיב המדומה $Y = -\sum \sin\varphi_k$ ממורכזים שניהם ב-$0$ ברוחב $\sqrt{N/2}$. מכיוון שלענן הדו-ממדי של נקודות הקצה יש סקלת אורך יחידה — $\sqrt{N}$ — גם פיזור האורך השקול $|\hat{X}| = \sqrt{X^2 + Y^2}$ בין מימושים הוא מסדר $\sqrt{N}$ (למעשה $\sigma_A / A_{\text{rms}} \approx 0.46$ ל-$N$ גדול). לכן הסטיות ה**יחסיות** נשארות מסדר גודל של $1$ (כ-$50\%$) ו**אינן** מתמצעות עם גידול $N$: זו הסיבה שתבנית ספקל של לייזר שומרת על ניגודיות מלאה בלי תלות במספר המפזרים.
+          - kind: limit
+            text: >-
+              עבור $N = 1$ יש רק חץ יחידה אחד, ולכן $|\hat{X}| = 1$ דטרמיניסטית (אפס פיזור במשרעת; רק הזווית אקראית). בגבול $N \to \infty$, $(X, Y)$ שואף להתפלגות גאוסית דו-ממדית ברוחב $\sqrt{N/2}$, ולכן הפיזור היחסי $\sigma_A / A_{\text{rms}}$ שואף לקבוע חיובי מסדר $1$ ולא ל-$0$, בעוד שיחס העוצמות קוהרנטי מול לא-קוהרנטי $N^2/N = N \to \infty$.
+          - kind: result
+            text: >-
+              הסטייה הטיפוסית בין מימושים היא מסדר $1$ ביחס ל-$A_{\text{rms}}$ (כמחצית מ-$\sqrt{N}$), ונשארת $\mathcal{O}(1)$ גם כש-$N \to \infty$ (בעוד שב-$N = 1$ המשרעת קבועה על $1$).
+        rubric:
+          - text: >-
+              קובע שהסטיות היחסיות הן מסדר גודל של $1$ (כ-$50\%$, אינן קטנות כ-$1/\sqrt{N}$).
+            weight: 2
+          - text: >-
+              מנמק זאת מההילוך המקרי הדו-ממדי הממורכז בראשית, שבו גם רדיוס ה-RMS וגם פיזור נקודות הקצה מתנהגים כ-$\sqrt{N}$.
+          - text: >-
+              בודק את שני הגבולות: $N = 1$ (משרעת יחידה מדויקת, אפס פיזור) ו-$N \to \infty$ (הפיזור היחסי נשאר $\mathcal{O}(1)$ ויוצר ניגודיות ספקל מתמדת).

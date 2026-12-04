@@ -1,0 +1,7 @@
+---
+/** Beats from two nearby frequencies for lesson MDX: <Spread figure={BeatViewer} figureProps={{ f1: 8, df: 1, a2: 1, tasks: ['slow-beat', 'fast-beat', 'unison'] }}>. */
+import BeatViewer, { type BeatViewerProps } from './BeatViewer';
+type Props = BeatViewerProps;
+---
+
+<BeatViewer client:visible {...Astro.props} />

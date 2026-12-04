@@ -1,0 +1,48 @@
+---
+lang: en
+chapter: 0
+title: 'Module 00 in one page: phasors and course conventions'
+---
+
+## The big idea
+
+Any harmonic oscillation of frequency $\omega$ is the real shadow of a rotating complex arrow — a phasor. Because same-frequency phasors turn rigidly together, adding oscillations reduces to placing arrows tip-to-tail: waves can reinforce, partially add, or cancel to zero depending on their phase difference. When frequencies differ slightly, one arrow drifts past the other to create beats; when many arrows add, phase locking separates $N^2$ intensity (a laser) from $N$ intensity (a light bulb).
+
+## What to remember
+
+<Formula tex="x(t) = A\cos(\omega t + \varphi) = \Real\!\left[\hat{x}\, e^{-\ii\omega t}\right], \qquad \hat{x} = A e^{-\ii\varphi}" label="Phasor representation (clockwise convention)" />
+
+<Formula tex="A^2 = A_1^2 + A_2^2 + 2 A_1 A_2 \cos\delta, \qquad \delta = \varphi_1 - \varphi_2" label="Two-phasor interference law" />
+
+<Formula tex="a\cos\omega_1 t + a\cos\omega_2 t = 2a\,\cos\!\left(\frac{\omega_1 - \omega_2}{2}\,t\right)\cos\!\left(\frac{\omega_1 + \omega_2}{2}\,t\right)" label="Beats: carrier at the average, pulsing at the full difference" />
+
+<Formula tex="\Big\langle \Big|\sum_{k=1}^{N} e^{-\ii\varphi_k}\Big|^2 \Big\rangle = N, \qquad \Big|\sum_{k=1}^{N} e^{-\ii\varphi_0}\Big|^2 = N^2" label="Random-phase (incoherent) versus coherent intensity" />
+
+- **Course conventions (held fixed everywhere):** time factor $e^{-\ii\omega t}$, forward wave $e^{\ii(kx - \omega t)}$, forward Fourier transform with $e^{-\ii\omega t}$ and $1/(2\pi)$ on the inverse, absorbing index $\tilde{n} = n + \ii\kappa$ ($\kappa \ge 0$), real part before any nonlinear operation, and SI units throughout. See <LessonLink id="0.1" anchor="conventions">the conventions reference</LessonLink>.
+- **Equal amplitudes:** $A = 2a|\cos(\delta/2)|$, giving $2a$ at $\delta = 0$, $a$ at $\delta = 120^\circ$ and $240^\circ$, and $0$ at $\delta = 180^\circ$.
+- **Regular phase step:** $N$ unit phasors with uniform step $\delta$ sum to $|\sin(N\delta/2)/\sin(\delta/2)|$ and close to zero whenever $N\delta = 2\pi k$ with $\delta \neq 2\pi m$.
+
+## Common mistakes
+
+- **"Adding two oscillations always makes a bigger signal."** Oscillations carry sign and phase; at $\delta = \pi$ two equal sources cancel to zero. Watch <LessonLink id="0.1" anchor="cancel">destructive cancellation</LessonLink>.
+- **"Phase is unphysical bookkeeping."** Absolute phase depends on when you start the clock, but the phase *difference* $\delta$ decides constructive versus destructive interference. Review <LessonLink id="0.1" anchor="phase-gauge">phase differences and clock shifts</LessonLink>.
+- **"Adding 440 Hz and 442 Hz makes an 882 Hz tone (or 1 beat/s)."** Linear superposition never creates the sum frequency: you hear a $441\,\mathrm{Hz}$ carrier whose intensity pulses at the *full* difference, $2\,\mathrm{Hz}$. Watch <LessonLink id="0.1" anchor="beats-frame">beats in the rotating frame</LessonLink>.
+- **"100 random sources give 10,000× the intensity."** Random phases cancel the cross terms so intensities add ($\langle I \rangle = N I_1$, RMS amplitude $\sqrt{N}\,A_1$); $N^2$ requires phase locking. Compare both in <LessonLink id="0.1" anchor="random-walk">the phasor walk</LessonLink>.
+- **Flipping the sign convention mid-problem.** Under $e^{-\ii\omega t}$, $A\sin(\omega t)$ has phasor $+\ii A$, *not* $-\ii A$, and absorption requires $+\ii\kappa$, *not* $-\ii\kappa$.
+- **Squaring the complex phasor before taking $\Real$.** Always take the real part before computing energy or instantaneous intensity; for a harmonic signal, the cycle average of $\cos^2$ brings in the factor $\tfrac12$.
+
+## How to solve
+
+1. **Check whether frequencies match.** Same $\omega$ → factor out $e^{-\ii\omega t}$ and add phasors as complex numbers. Slightly different $\omega_1, \omega_2$ → use the beat identity (carrier at average, loudness pulse at $|\nu_1 - \nu_2|$).
+2. **Convert every oscillation to $\hat{x} = A e^{-\ii\varphi}$ under $e^{-\ii\omega t}$.** Verify at $t = 0$ and $\omega t = \pi/2$ that $\Real[\hat{x}\,e^{-\ii\omega t}]$ reproduces your starting signal.
+3. **Sketch the arrow triangle (or polygon) before algebra.** Tip-to-tail geometry immediately bounds $A \in [|A_1 - A_2|, A_1 + A_2]$ and spots right triangles ($90^\circ$), equilateral triangles ($120^\circ$), and closed polygons (<LessonLink id="0.1" anchor="polygon">polygon zeros</LessonLink>).
+4. **Distinguish amplitude from intensity.** Intensity scales as $A^2$: doubling amplitude quadruples intensity; $N$ incoherent sources give $N I_1$, $N$ coherent sources give $N^2 I_1$.
+5. **Run a limit check:** $\delta = 0$, $\delta = \pi$, $N = 1$, $\Delta\nu \to 0$, or $\kappa \to 0$ must recover an obvious special case.
+
+## Checklist before an exam
+
+- I can convert any $A\cos(\omega t + \varphi)$ or $A\sin(\omega t + \varphi)$ to its phasor $\hat{x} = A e^{-\ii\varphi}$ and back under $e^{-\ii\omega t}$ without a sign error.
+- I can compute the resultant amplitude and intensity of two same-frequency oscillations for any $A_1, A_2, \delta$ and check the limits $\delta = 0, \pi/2, \pi$.
+- I can explain why same-frequency sums remain harmonic while nearby frequencies produce beats at $|\nu_1 - \nu_2|$, and diagnose whether an instrument is sharp or flat from how the beat rate changes.
+- I can derive both the $N$ (random-phase) and $N^2$ (coherent) intensity scalings and explain the $\sqrt{N}$ random-walk amplitude scaling.
+- I can state WaveLab's sign conventions for plane waves, Fourier transforms, absorbing refractive index $\tilde{n} = n + \ii\kappa$, and real-field intensity, and distinguish a theorem from a numerical observation.

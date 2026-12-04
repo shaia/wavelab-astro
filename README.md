@@ -16,7 +16,7 @@ The guiding idea, everywhere:
 
 | Module | Lesson | Status |
 |---|---|---|
-| 00 Phasors: the language of waves (+ conventions) | 0.1 | pending |
+| 00 Phasors: the language of waves (+ conventions) | 0.1 | done |
 | 01 The simple harmonic oscillator | 1.1 | pending |
 | 02 Damping, resonance and the quality factor | 2.1 | pending |
 | 03 Fourier series | 3.1 | pending |

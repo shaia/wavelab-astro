@@ -1,0 +1,302 @@
+# חוברת התרגול של שיעור 0.1 (פאזורים ומוסכמות).
+# שאלת התרגול W-0.1-09 מבוססת על שאלה 5 של WaveLab (מצולע 6 הפאזורים);
+# שאלות האתגר מבוססות על MIT 8.03SC Physics III: Vibrations and Waves (OCW, סתיו 2016).
+# המזהים, הרמות, הדגלים האיכותיים, היעדים וסוגי שלבי הפתרון זהים במדויק לחוברת באנגלית.
+lang: he
+lesson: '0.1'
+practice:
+  - id: W-0.1-01
+    level: basic
+    qualitative: true
+    objectives: [OBJ-0.1-1, OBJ-0.1-5]
+    prompt: >-
+      תחת מוסכמת הקורס $x(t) = \Real[\hat{x}\,e^{-\ii\omega t}]$, הסבירו במילים מדוע ידיעת ההסטה ההתחלתית $x(0)$ לבדה אינה קובעת תנודה הרמונית בעלת תדירות זוויתית ידועה $\omega$, בעוד שידיעת מספר מרוכב אחד $\hat{x}$ כן קובעת אותה. מה אומרים פיזיקלית האורך והזווית הקוטבית של $\hat{x}$?
+    answer: >-
+      לתנודה הרמונית יש שני פרמטרים בלתי תלויים (משרעת $A$ ומופע $\varphi$, או $x(0)$ ו-$\dot{x}(0)$); $x(0) = \Real[\hat{x}]$ מספק רק אחד מהם. האורך $|\hat{x}| = A$ הוא משרעת השיא, והזווית הקוטבית $-\varphi$ קובעת היכן במחזור מתחילה התנודה ב-$t = 0$.
+    solution:
+      - kind: reasoning
+        text: >-
+          שתי תנודות שונות יכולות לחלוק את אותו $x(0)$ — לדוגמה, $x(0) = 0$ מתקיים עבור $A\sin(\omega t)$ לכל משרעת $A$, ואף עבור $-A\sin(\omega t)$ הנעה בכיוון ההפוך. תמונת מצב ממשית אחת משאירה גם את משרעת השיא וגם את המהירות ההתחלתית בלתי קבועות.
+      - kind: law
+        text: >-
+          בביטוי $x(t) = \Real[\hat{x}\,e^{-\ii\omega t}]$ עם $\hat{x} = A e^{-\ii\varphi}$, המספר המרוכב היחיד $\hat{x}$ אורז שני מספרים ממשיים: הערך המוחלט $|\hat{x}| = A$ והזווית הקוטבית $\arg(\hat{x}) = -\varphi$ (או באופן שקול $\Real[\hat{x}] = x(0)$ ו-$\Imag[\hat{x}] = \dot{x}(0)/\omega$).
+      - kind: result
+        text: >-
+          $x(0)$ מספק רק אחד משני המספרים הנדרשים. הפאזור המרוכב $\hat{x}$ מקודד את שניהם: האורך $|\hat{x}| = A$ הוא משרעת השיא, והזווית הקוטבית $-\varphi$ קובעת את נקודת ההתחלה במחזור ב-$t = 0$.
+
+  - id: W-0.1-02
+    level: basic
+    objectives: [OBJ-0.1-1, OBJ-0.1-5]
+    prompt: >-
+      המירו בין תנודות הרמוניות לפאזורים תחת מוסכמת הקורס $\hat{x} = A e^{-\ii\varphi}$:
+      (א) כתבו את הפאזור של $x(t) = 6.0\cos(\omega t + \pi/6)$ הן בהצגה קוטבית והן בהצגה קרטזית.
+      (ב) כתבו את התנודה הממשית $x(t) = A\cos(\omega t + \varphi)$ המיוצגת על ידי הפאזור $\hat{x} = -3.0 + 3.0\,\ii$.
+    answer: >-
+      (א) $\hat{x} = 6.0\,e^{-\ii\pi/6} = 3\sqrt{3} - 3.0\,\ii \approx 5.20 - 3.00\,\ii$. (ב) $x(t) = 3\sqrt{2}\cos(\omega t - 3\pi/4) \approx 4.24\cos(\omega t - 3\pi/4)$.
+    solution:
+      - kind: law
+        text: >-
+          מוסכמת הקורס: $A\cos(\omega t + \varphi) \leftrightarrow \hat{x} = A e^{-\ii\varphi} = A(\cos\varphi - \ii\sin\varphi)$, עם $A = |\hat{x}|$ ו-$-\varphi = \arg(\hat{x})$.
+      - kind: manipulation
+        text: >-
+          בסעיף (א) קוראים $A = 6.0$ ו-$\varphi = +\pi/6$, ולכן הזווית הקוטבית היא $-\pi/6$. בסעיף (ב) מחשבים את האורך $A = \sqrt{(-3.0)^2 + 3.0^2}$ וממקמים את $(-3.0, +3.0)$ ברביע השני, שבו $\arg(\hat{x}) = +3\pi/4$, ומכאן $\varphi = -3\pi/4$ (או באופן שקול $+5\pi/4$).
+      - kind: substitution
+        text: >-
+          (א) $\hat{x} = 6.0\,e^{-\ii\pi/6} = 6.0\left(\tfrac{\sqrt{3}}{2} - \tfrac{\ii}{2}\right) = 3\sqrt{3} - 3.0\,\ii \approx 5.20 - 3.00\,\ii$. בדיקה: $\Real[\hat{x}] = 3\sqrt{3} = 6.0\cos(\pi/6) = x(0)$.
+          (ב) $A = \sqrt{9 + 9} = 3\sqrt{2} \approx 4.24$, ולכן $x(t) = 3\sqrt{2}\cos(\omega t - 3\pi/4)$. בדיקה: ב-$t = 0$, $3\sqrt{2}\cos(-3\pi/4) = -3.0 = \Real[\hat{x}]$.
+      - kind: result
+        text: >-
+          (א) $\hat{x} = 6.0\,e^{-\ii\pi/6} = 3\sqrt{3} - 3.0\,\ii$. (ב) $x(t) = 3\sqrt{2}\cos(\omega t - 3\pi/4)$.
+
+  - id: W-0.1-03
+    level: basic
+    qualitative: true
+    objectives: [OBJ-0.1-2]
+    prompt: >-
+      אוזניות מבטלות רעש פעילות מודדות זמזום קבוע בתא הנוסעים ליד אוזנכם ומשמיעות דרך הרמקול באוזנייה צליל טהור שני. מה צריכים להיות המשרעת והמופע של הצליל המוסף ביחס לזמזום הנכנס כדי ליצור שקט, ומדוע הדבר מפריך את האינטואיציה שהוספת קול תמיד מגבירה אותו?
+    answer: >-
+      משרעת שווה ($A_2 = A_1$) ומופע מנוגד ($\delta = \pi$, היסט של חצי מחזור). לחץ הקול מתנודד לחיוב ולשלילה, ולכן פאזורים מנוגדים מסתכמים לאפס.
+    solution:
+      - kind: law
+        text: >-
+          לפי חיבור פאזורים, שני צלילים בני אותה תדירות נותנים משרעת שקולה $A = \sqrt{A_1^2 + A_2^2 + 2A_1A_2\cos\delta}$.
+      - kind: reasoning
+        text: >-
+          לשקט ($A = 0$), שני החִצים חייבים להצביע בכיוונים מנוגדים ($\delta = \pi$, $\cos\delta = -1$) ולהיות שווים באורכם ($A_2 = A_1$), ואז $A = |A_1 - A_2| = 0$. גלי קול הם סטיות לחץ בעלות סימן סביב הלחץ האטמוספרי, לא כמויות חיוביות של חומר: כל שיא דחיסה מתא הנוסעים פוגש שפל דילול שווה מהאוזנייה.
+      - kind: result
+        text: >-
+          משווים את המשרעת ($A_2 = A_1$) והופכים את המופע ($\delta = \pi$). סופרפוזיציה של תנודות בעלות סימן יכולה להקטין את השקול עד לאפס.
+
+  - id: W-0.1-04
+    level: basic
+    objectives: [OBJ-0.1-2]
+    prompt: >-
+      לשתי תנודות בנות אותה תדירות יש משרעות $A_1 = 5.0\,\text{mm}$ ו-$A_2 = 12.0\,\text{mm}$. מצאו את המשרעת השקולה כאשר הפרש המופע ביניהן הוא (א) $\delta = 0$, (ב) $\delta = \pi/2$, ו-(ג) $\delta = \pi$.
+    answer: >-
+      (א) $17.0\,\text{mm}$, (ב) $13.0\,\text{mm}$, (ג) $7.0\,\text{mm}$.
+    solution:
+      - kind: law
+        text: >-
+          חוק ההתאבכות: $A = \sqrt{A_1^2 + A_2^2 + 2A_1A_2\cos\delta}$.
+      - kind: substitution
+        text: >-
+          (א) $\delta = 0$ ($\cos 0 = 1$): $A = A_1 + A_2 = 5.0 + 12.0 = 17.0\,\text{mm}$.
+          (ב) $\delta = \pi/2$ ($\cos(\pi/2) = 0$): $A = \sqrt{5.0^2 + 12.0^2} = \sqrt{25 + 144} = \sqrt{169} = 13.0\,\text{mm}$ (משולש ישר-זווית $5\text{--}12\text{--}13$).
+          (ג) $\delta = \pi$ ($\cos\pi = -1$): $A = |A_2 - A_1| = 12.0 - 5.0 = 7.0\,\text{mm}$.
+      - kind: units
+        text: >-
+          $\sqrt{\text{mm}^2} = \text{mm}$ בכל שלושת המקרים.
+      - kind: result
+        text: >-
+          (א) $17.0\,\text{mm}$; (ב) $13.0\,\text{mm}$; (ג) $7.0\,\text{mm}$.
+
+  - id: W-0.1-05
+    level: mid
+    objectives: [OBJ-0.1-1, OBJ-0.1-2]
+    prompt: >-
+      חברו את שתי התנודות $x_1(t) = 4.0\cos(\omega t)$ ו-$x_2(t) = 4.0\cos(\omega t + 2\pi/3)$ בעזרת פאזורים תחת מוסכמת הקורס, וכתבו את סכומן כקוסינוס יחיד $A\cos(\omega t + \varphi)$.
+    answer: >-
+      $x(t) = 4.0\cos(\omega t + \pi/3)$.
+    solution:
+      - kind: law
+        text: >-
+          תנודות בנות אותה תדירות מתחברות באמצעות הפאזורים שלהן: $\hat{x} = \hat{x}_1 + \hat{x}_2$, עם $\hat{x}_k = A_k e^{-\ii\varphi_k}$.
+      - kind: manipulation
+        text: >-
+          ממירים כל איבר לצורה קרטזית ומחברים רכיב-אחר-רכיב: $\hat{x}_1 = 4.0$ ו-$\hat{x}_2 = 4.0\,e^{-\ii 2\pi/3} = 4.0\left(-\tfrac12 - \ii\tfrac{\sqrt{3}}{2}\right) = -2.0 - 2\sqrt{3}\,\ii$.
+      - kind: substitution
+        text: >-
+          $\hat{x} = (4.0 - 2.0) - 2\sqrt{3}\,\ii = 2.0 - 2\sqrt{3}\,\ii = 4.0\left(\tfrac12 - \ii\tfrac{\sqrt{3}}{2}\right) = 4.0\,e^{-\ii\pi/3}$. מכאן $A = 4.0$ ו-$\varphi = +\pi/3$.
+      - kind: limit
+        text: >-
+          בדיקה ב-$t = 0$: $x_1(0) + x_2(0) = 4.0\cos 0 + 4.0\cos(2\pi/3) = 4.0 - 2.0 = 2.0$, בהתאמה ל-$4.0\cos(\pi/3) = 2.0$. בנוסף, שני חִצים שווים בזווית $120^\circ$ יוצרים משולש שווה-צלעות עם סכומם, מה שמאשר $A = 4.0$.
+      - kind: result
+        text: >-
+          $x(t) = 4.0\cos(\omega t + \pi/3)$.
+
+  - id: W-0.1-06
+    level: mid
+    qualitative: true
+    objectives: [OBJ-0.1-3]
+    prompt: >-
+      שני גלי קול שווי משרעת בתדירויות $f_1 = 300\,\text{Hz}$ ו-$f_2 = 303\,\text{Hz}$ עוברים סופרפוזיציה ליניארית באוויר. חבר טוען שיש לשמוע צליל ב-$603\,\text{Hz}$ משום ששתי התדירויות מתחברות. הסבירו מדוע לא קיים רכיב של $603\,\text{Hz}$, איזה גובה צליל שומעים בפועל, וכל כמה זמן העוצמה מגיעה לשיא.
+    answer: >-
+      סופרפוזיציה ליניארית מחברת אותות, לעולם לא תדירויות. שומעים גובה צליל בתדירות הממוצעת $301.5\,\text{Hz}$ שעוצמתו מגיעה לשיא בתדירות ההפרש, $3$ פעמים בשנייה.
+    solution:
+      - kind: law
+        text: >-
+          חיבור שני קוסינוסים שווים נותן $a\cos(2\pi f_1 t) + a\cos(2\pi f_2 t) = 2a\cos\big(\pi(f_2 - f_1)t\big)\cos\big(2\pi\tfrac{f_1 + f_2}{2}t\big)$.
+      - kind: reasoning
+        text: >-
+          מופיעות רק התדירות הממוצעת $\bar{f} = (300 + 303)/2 = 301.5\,\text{Hz}$ והאפנון האיטי ב-$|f_2 - f_1| = 3\,\text{Hz}$. יצירת תדירות סכום $f_1 + f_2 = 603\,\text{Hz}$ דורשת רכיב **לא-ליניארי** המכפיל את שני האותות (כגון $x^2$), לעולם לא חיבור ליניארי. מכיוון שהעוצמה הולכת כ-$\cos^2(\pi\Delta f\,t)$, העוצמה מגיעה לשיא בכל פעם ש-$|\cos(\pi\Delta f\,t)| = 1$, כלומר $3$ פעמים בשנייה.
+      - kind: result
+        text: >-
+          לא נוצר רכיב של $603\,\text{Hz}$. שומעים גל נושא של $301.5\,\text{Hz}$ שעוצמתו פועמת $3$ פעמים בשנייה.
+
+  - id: W-0.1-07
+    level: mid
+    objectives: [OBJ-0.1-3]
+    prompt: >-
+      שני מתנדים שווי משרעת בתדירויות $f_1 = 256.0\,\text{Hz}$ ו-$f_2 = 259.2\,\text{Hz}$ עוברים סופרפוזיציה.
+      (א) מהי תדירות הגל הנושא $\bar{f}$?
+      (ב) מהי תדירות הפעימות $f_{\text{beat}}$, וכמה זמן חולף בין שני שקעי שקט עוקבים?
+      (ג) כמה מחזורים שלמים של הגל הנושא נכנסים בתוך זמן מחזור פעימה אחד?
+    answer: >-
+      (א) $\bar{f} = 257.6\,\text{Hz}$. (ב) $f_{\text{beat}} = 3.2\,\text{Hz}$, $T_{\text{beat}} = 0.313\,\text{s}$. (ג) $80.5$ מחזורי גל נושא במחזור פעימה.
+    solution:
+      - kind: law
+        text: >-
+          $\bar{f} = \dfrac{f_1 + f_2}{2}$, $f_{\text{beat}} = |f_2 - f_1|$, ו-$T_{\text{beat}} = \dfrac{1}{f_{\text{beat}}}$.
+      - kind: substitution
+        text: >-
+          (א) $\bar{f} = (256.0 + 259.2)/2 = 257.6\,\text{Hz}$.
+          (ב) $f_{\text{beat}} = |259.2 - 256.0| = 3.2\,\text{Hz}$, ולכן צמתי המעטפת העוקבים מופרדים ב-$T_{\text{beat}} = 1/3.2 = 0.3125\,\text{s} \approx 0.313\,\text{s}$.
+          (ג) מספר מחזורי הגל הנושא בזמן מחזור פעימה אחד: $\bar{f}\,T_{\text{beat}} = \bar{f}/f_{\text{beat}} = 257.6/3.2 = 80.5$.
+      - kind: units
+        text: >-
+          $\text{Hz}^{-1} = \text{s}$ עבור $T_{\text{beat}}$; $\text{Hz}/\text{Hz} = 1$ (מספר מחזורים חסר ממד).
+      - kind: result
+        text: >-
+          (א) $257.6\,\text{Hz}$; (ב) $f_{\text{beat}} = 3.2\,\text{Hz}$, $T_{\text{beat}} = 0.313\,\text{s}$; (ג) $80.5$ מחזורי גל נושא.
+
+  - id: W-0.1-08
+    level: mid
+    objectives: [OBJ-0.1-4]
+    prompt: >-
+      מכ"ם מערך-מופע משתמש ב-$N = 64$ משדרים זהים, שכל אחד מהם מייצר משרעת שדה $E_0$ ועוצמה $I_0$ במטרה מרוחקת.
+      (א) מצאו את משרעת השדה ואת העוצמה כאשר כל $64$ הגלים מגיעים באותו מופע.
+      (ב) מצאו את משרעת ה-RMS של השדה ואת העוצמה הצפויה כאשר המופעים שלהם בלתי תלויים ואקראיים באופן אחיד.
+      (ג) באיזה גורם מגבירה נעילת המופעים את העוצמה, ובאיזה גורם היא מגבירה את המשרעת?
+    answer: >-
+      (א) $E_{\text{coh}} = 64 E_0$, $I_{\text{coh}} = 4096 I_0$. (ב) $E_{\text{rms}} = 8 E_0$, $\langle I\rangle = 64 I_0$. (ג) הגברת העוצמה פי $64$; הגברת המשרעת פי $8$.
+    solution:
+      - kind: law
+        text: >-
+          חיבור קוהרנטי (באותו מופע) נותן $E_{\text{coh}} = N E_0$ ו-$I_{\text{coh}} = N^2 I_0$. חיבור במופעים אקראיים ממצע לאפס את האיברים הצולבים ונותן $\langle I\rangle = N I_0$ ו-$E_{\text{rms}} = \sqrt{N}\,E_0$.
+      - kind: substitution
+        text: >-
+          עבור $N = 64$: (א) $E_{\text{coh}} = 64 E_0$ ו-$I_{\text{coh}} = 64^2 I_0 = 4096 I_0$. (ב) $E_{\text{rms}} = \sqrt{64}\,E_0 = 8 E_0$ ו-$\langle I\rangle = 64 I_0$. (ג) $I_{\text{coh}}/\langle I\rangle = 4096/64 = 64 = N$, ו-$E_{\text{coh}}/E_{\text{rms}} = 64/8 = 8 = \sqrt{N}$.
+      - kind: limit
+        text: >-
+          עבור $N = 1$, הן הנוסחה הקוהרנטית והן הנוסחה האקראית מחזירות $E_0$ ו-$I_0$ (גורם הגברה $1$): לקוהרנטיות יש משמעות רק כאשר שני מקורות לפחות מתאבכים.
+      - kind: result
+        text: >-
+          (א) $64 E_0$, $4096 I_0$; (ב) $8 E_0$, $64 I_0$; (ג) פי $64$ בעוצמה ופי $8$ במשרעת.
+
+  - id: W-0.1-09
+    level: bagrut
+    objectives: [OBJ-0.1-2, OBJ-0.1-4]
+    prompt: >-
+      נתונים $N$ פאזורי יחידה בעלי צעד מופע קבוע $\varphi_k = k\,\delta$ עבור $k = 0, 1, \dots, N - 1$, היוצרים שרשרת של חִצים שווים המסובבים בזווית $\delta$ בכל קודקוד.
+      (א) סכמו את הטור ההנדסי $\hat{S} = \sum_{k=0}^{N-1} e^{-\ii k\delta}$ כדי להראות ש-$|\hat{S}| = \left|\dfrac{\sin(N\delta/2)}{\sin(\delta/2)}\right|$ עבור $\delta \notin 2\pi\mathbb{Z}$.
+      (ב) עבור $N = 6$, רשמו את כל ערכי $\delta \in (0, 2\pi)$ שבהם השקול מתאפס בדיוק, ותארו גאומטרית מה יוצרים ששת החִצים ב-$\delta = \pi/3$.
+      (ג) בדקו את הגבול $\delta \to 0$, והסבירו כיצד סכום זה מתקשר לסריג עקיפה בעוד מופעים אקראיים מתקשרים לאור לא-קוהרנטי.
+    answer: >-
+      (א) $|\hat{S}| = |\sin(N\delta/2)/\sin(\delta/2)|$. (ב) $\delta = \pi/3, 2\pi/3, \pi, 4\pi/3, 5\pi/3$; ב-$\delta = \pi/3$ ששת החִצים נסגרים למשושה משוכלל. (ג) כאשר $\delta \to 0$, $|\hat{S}| \to N = 6$; צעדי מופע אחידים יוצרים שיאים ואפסים של סריג עקיפה, בעוד מופעים אקראיים ממצעים לאפס את האיברים הצולבים לעוצמה לא-קוהרנטית $N$.
+    solution:
+      - kind: law
+        text: >-
+          טור הנדסי סופי: $\sum_{k=0}^{N-1} r^k = \dfrac{1 - r^N}{1 - r}$ עבור $r \ne 1$, כאן עם $r = e^{-\ii\delta}$.
+      - kind: manipulation
+        text: >-
+          מוציאים גורמי חצי-זווית מהמונה ומהמכנה:
+          $\hat{S} = \dfrac{1 - e^{-\ii N\delta}}{1 - e^{-\ii\delta}} = \dfrac{e^{-\ii N\delta/2}\left(e^{\ii N\delta/2} - e^{-\ii N\delta/2}\right)}{e^{-\ii\delta/2}\left(e^{\ii\delta/2} - e^{-\ii\delta/2}\right)} = e^{-\ii(N-1)\delta/2}\,\dfrac{\sin(N\delta/2)}{\sin(\delta/2)}$.
+          מכיוון ש-$|e^{-\ii(N-1)\delta/2}| = 1$, לקיחת הערך המוחלט נותנת $|\hat{S}| = \left|\dfrac{\sin(N\delta/2)}{\sin(\delta/2)}\right|$.
+      - kind: substitution
+        text: >-
+          עבור $N = 6$, $|\hat{S}| = 0$ בכל מקום שבו $\sin(3\delta) = 0$ ואילו $\sin(\delta/2) \ne 0$: $3\delta = m\pi \implies \delta = m\pi/3$ עבור $m = 1, 2, 3, 4, 5$, כלומר $\delta = \pi/3, 2\pi/3, \pi, 4\pi/3, 5\pi/3$. ב-$\delta = \pi/3$ ($60^\circ$), כל חץ פונה ב-$60^\circ$ מקודמו, כך שששת החִצים השווים משרטטים משושה משוכלל סגור החוזר לראשית.
+      - kind: limit
+        text: >-
+          כאשר $\delta \to 0$, $\sin(N\delta/2) \approx N\delta/2$ ו-$\sin(\delta/2) \approx \delta/2$, ולכן $|\hat{S}| \to (N\delta/2)/(\delta/2) = N = 6$, בהתאמה ל-$6$ חִצי יחידה מיושרים. פיזיקלית, $N$ סדקים שווי מרווח בסריג עקיפה יוצרים צעד מופע אחיד $\delta$ בזווית $\theta$, הנותן שיאים ראשיים חדים בגובה $N^2$ ואפסים ביניהם; מופעים אקראיים הורסים את סגירת המצולע ומשאירים עוצמה אחידה לא-קוהרנטית $N$.
+      - kind: result
+        text: >-
+          $|\hat{S}| = |\sin(N\delta/2)/\sin(\delta/2)|$; עבור $N = 6$ הוא מתאפס ב-$\delta = \pi/3, 2\pi/3, \pi, 4\pi/3, 5\pi/3$ (משושה משוכלל ב-$\pi/3$); כאשר $\delta \to 0$, $|\hat{S}| \to N$.
+
+  - id: W-0.1-10
+    level: bagrut
+    qualitative: true
+    objectives: [OBJ-0.1-1, OBJ-0.1-5]
+    prompt: >-
+      בידיכם פיתוח פאזורי מלא הכתוב במוסכמת הקורס של WaveLab — $x(t) = \Real[\hat{x}\,e^{-\ii\omega t}]$ — שבה $\dfrac{d}{dt} \leftrightarrow -\ii\omega$, ואתם מתרגמים אותו לספר לימוד בהנדסת חשמל המשתמש ב-$e^{+\ii\omega t}$. ציינו כיצד משתנים כל פאזור $\hat{x}$, כל נגזרת לפי הזמן, וכל זווית מופע ב-$\hat{x}$, והסבירו מדוע אף גודל מדיד ($x(t)$, $A$, $\delta$, $I$) אינו יכול להשתנות.
+    answer: >-
+      כל פאזור הופך לצמוד המרוכב שלו ($\hat{x}_{\text{eng}} = \hat{x}^*$, המהפך את זוויתו הקוטבית מ-$-\varphi$ ל-$+\varphi$) ו-$\frac{d}{dt} \leftrightarrow +\ii\omega$ מחליף את $-\ii\omega$. מכיוון ש-$\Real[z^*] = \Real[z]$ ו-$|z^*| = |z|$, כל אות ממשי, משרעת, גודל הפרש מופע ועוצמה נשארים זהים.
+    solution:
+      - kind: law
+        text: >-
+          הצמדה מרוכבת מקיימת $\Real[z^*] = \Real[z]$, $(z_1 + z_2)^* = z_1^* + z_2^*$, $(z_1 z_2)^* = z_1^* z_2^*$, ו-$|z^*| = |z|$.
+      - kind: manipulation
+        text: >-
+          הצמדה בתוך החלק הממשי נותנת $x(t) = \Real[\hat{x}\,e^{-\ii\omega t}] = \Real[\hat{x}^*\,e^{+\ii\omega t}]$. לכן $\hat{x}_{\text{eng}} = \hat{x}^* = A e^{+\ii\varphi}$, מה שהופך את הזווית הקוטבית מ-$-\varphi$ ל-$+\varphi$. גזירה לפי הזמן נותנת $\dot{x}(t) = \Real[(-\ii\omega\hat{x})e^{-\ii\omega t}] = \Real[(+\ii\omega\hat{x}^*)e^{+\ii\omega t}]$, כך ש-$-\ii\omega$ הופך ל-$+\ii\omega$.
+      - kind: reasoning
+        text: >-
+          מכיוון שהצמדה היא אוטומורפיזם של שדה המרוכבים המשאיר מספרים ממשיים ללא שינוי, כל קשר אלגברי בין משרעות מרוכבות נשאר תקף לאחר החלפת $\ii \to -\ii$ בכל מקום, וכל גודל פיזיקלי ממשי ($x(t)$, $A = |\hat{x}|$, $I \propto |\hat{x}|^2$, ו-$\cos\delta$) נשאר שמור לחלוטין.
+      - kind: result
+        text: >-
+          מחליפים $\ii \to -\ii$ בכל מקום: $\hat{x} \to \hat{x}^*$ (זווית קוטבית $-\varphi \to +\varphi$) ו-$-\ii\omega \to +\ii\omega$. כל הגדלים הפיזיקליים המדידים נשארים זהים כי $\Real[z^*] = \Real[z]$.
+
+challenge:
+  - id: W-0.1-c1
+    stars: 1
+    objectives: [OBJ-0.1-1, OBJ-0.1-2]
+    prompt: >-
+      שתי תנודות הרמוניות בנות אותה תדירות בעלות משרעות לא שוות $A_1 > A_2 > 0$ והפרש מופע $\delta = \varphi_2 - \varphi_1$ עוברות סופרפוזיציה: $x(t) = A_1\cos(\omega t + \varphi_1) + A_2\cos(\omega t + \varphi_2) = A\cos(\omega t + \Phi)$.
+      (א) בעזרת פאזורים במוסכמת הקורס, גזרו ביטויים מדויקים הן למשרעת השקולה $A$ והן להסטת המופע $\Delta\Phi = \Phi - \varphi_1$ באמצעות $A_1$, $A_2$ ו-$\delta$.
+      (ב) מצאו את הפרש המופע המדויק $\delta \in (0, \pi)$ שממקסם את הסטת המופע $\Delta\Phi$ של השקול ביחס לאות החזק יותר $A_1$, ומצאו את הסטת המופע המרבית $\Delta\Phi_{\max}$.
+    answer: >-
+      (א) $A = \sqrt{A_1^2 + A_2^2 + 2A_1A_2\cos\delta}$ ו-$\tan\Delta\Phi = \dfrac{A_2\sin\delta}{A_1 + A_2\cos\delta}$. (ב) $\delta = \arccos(-A_2/A_1)$ נותן $\Delta\Phi_{\max} = \arcsin(A_2/A_1)$.
+    solution:
+      - kind: law
+        text: >-
+          תחת $\hat{x} = A e^{-\ii\Phi}$, חיבור פאזורים נותן $A e^{-\ii\Phi} = A_1 e^{-\ii\varphi_1} + A_2 e^{-\ii(\varphi_1 + \delta)}$.
+      - kind: manipulation
+        text: >-
+          מוציאים $e^{-\ii\varphi_1}$ כגורם משותף: $A e^{-\ii\Delta\Phi} = A_1 + A_2 e^{-\ii\delta} = (A_1 + A_2\cos\delta) - \ii A_2\sin\delta$. השוואת אורכים נותנת $A = \sqrt{A_1^2 + A_2^2 + 2A_1A_2\cos\delta}$. מכיוון ש-$A_1 > A_2$, החלק הממשי $A_1 + A_2\cos\delta > 0$ לכל $\delta$, ולכן $\Delta\Phi \in (-\pi/2, \pi/2)$ מקיימת $\tan\Delta\Phi = \dfrac{A_2\sin\delta}{A_1 + A_2\cos\delta}$.
+          כדי למקסם את $\Delta\Phi$, שימו לב שכאשר $\delta$ משתנה, קצה הפאזור $A_1 + A_2 e^{-\ii\delta}$ משרטט מעגל ברדיוס $A_2$ שמרכזו ב-$(A_1, 0)$. הזווית $\Delta\Phi$ מהראשית היא מרבית כאשר החץ השקול **משיק** למעגל הזה, ויוצר משולש ישר-זווית עם יתר $A_1$ וניצב מול הזווית $A_2$ (באופן שקול, איפוס $\dfrac{d}{d\delta}\tan\Delta\Phi = 0$ נותן $A_1 A_2\cos\delta + A_2^2 = 0$). מכאן $\cos\delta = -A_2/A_1$ ו-$\sin\Delta\Phi_{\max} = A_2/A_1$.
+      - kind: limit
+        text: >-
+          כאשר $A_2 \ll A_1$, $\delta \to \pi/2$ ו-$\Delta\Phi_{\max} \approx A_2/A_1$: פאזור מאונך זעיר נותן את ההטיה הזוויתית הגדולה ביותר, $A_2/A_1$ רדיאנים. כאשר $A_2 \to A_1^-$, $\delta \to \pi$ ו-$\Delta\Phi_{\max} \to \pi/2$ כשהמעגל מתקרב אל הראשית.
+      - kind: result
+        text: >-
+          (א) $A = \sqrt{A_1^2 + A_2^2 + 2A_1A_2\cos\delta}$, $\tan\Delta\Phi = \dfrac{A_2\sin\delta}{A_1 + A_2\cos\delta}$. (ב) $\delta = \arccos(-A_2/A_1)$ נותן $\Delta\Phi_{\max} = \arcsin(A_2/A_1)$.
+    source:
+      name: 'MIT 8.03SC Physics III: Vibrations and Waves (OpenCourseWare)'
+      year: 2016
+      problem: 'Unit I: Complex Exponentials and Phasor Superposition'
+      url: 'https://ocw.mit.edu/courses/8-03sc-physics-iii-vibrations-and-waves-fall-2016/'
+      verified: '2026-12-04'
+      adapted: true
+
+  - id: W-0.1-c2
+    stars: 2
+    objectives: [OBJ-0.1-2, OBJ-0.1-3]
+    prompt: >-
+      שני אותות הרמוניים בתדירויות זוויתיות קרובות $\omega_1$ ו-$\omega_2 = \omega_1 + \Delta\omega$ ($0 < \Delta\omega \ll \omega_1$) עוברים סופרפוזיציה במשרעות **לא שוות** $A_1 > A_2 > 0$: $x(t) = A_1\cos(\omega_1 t) + A_2\cos(\omega_2 t)$.
+      (א) הוציאו $e^{-\ii\omega_1 t}$ כגורם משותף כדי לכתוב $x(t) = A(t)\cos\big(\omega_1 t + \theta(t)\big)$, ומצאו את המעטפת המשתנה לאט $A(t)$ ואת המופע $\theta(t)$.
+      (ב) מצאו את נראות האפנון $V = \dfrac{I_{\max} - I_{\min}}{I_{\max} + I_{\min}}$ של העוצמה $I(t) = A(t)^2$ באמצעות יחס המשרעות $r = A_2/A_1 < 1$.
+      (ג) הראו שהתדירות הרגעית $\omega_{\text{inst}}(t) = \omega_1 + \dot{\theta}(t)$ אינה קבועה כאשר $A_1 \ne A_2$: חשבו את $\omega_{\text{inst}}$ בשיא פעימה ($\Delta\omega\,t = 0$) ובשפל פעימה ($\Delta\omega\,t = \pi$), ובדקו את גבול המשרעות השוות $r \to 1^-$.
+    answer: >-
+      (א) $A(t) = \sqrt{A_1^2 + A_2^2 + 2A_1A_2\cos(\Delta\omega\,t)}$, $\tan\theta(t) = \dfrac{A_2\sin(\Delta\omega\,t)}{A_1 + A_2\cos(\Delta\omega\,t)}$. (ב) $V = \dfrac{2r}{1 + r^2}$. (ג) $\omega_{\text{inst}}(0) = \omega_1 + \dfrac{r}{1 + r}\Delta\omega$ ו-$\omega_{\text{inst}}(\pi/\Delta\omega) = \omega_1 - \dfrac{r}{1 - r}\Delta\omega$; כאשר $r \to 1^-$, $\omega_{\text{inst}} \to \tfrac{\omega_1 + \omega_2}{2}$ הרחק מהשפל, ואילו השפל מתחדד לקפיצת מופע של $\pi$.
+    solution:
+      - kind: law
+        text: >-
+          תחת מוסכמת הקורס, $x(t) = \Real\big[\big(A_1 + A_2 e^{-\ii\Delta\omega\,t}\big)e^{-\ii\omega_1 t}\big] = \Real\big[A(t)e^{-\ii\theta(t)}e^{-\ii\omega_1 t}\big] = A(t)\cos\big(\omega_1 t + \theta(t)\big)$.
+      - kind: manipulation
+        text: >-
+          השוואת $A(t)e^{-\ii\theta(t)} = (A_1 + A_2\cos u) - \ii A_2\sin u$ (עם $u = \Delta\omega\,t$) נותנת $A(t) = \sqrt{A_1^2 + A_2^2 + 2A_1A_2\cos u}$ ו-$\tan\theta = \dfrac{r\sin u}{1 + r\cos u}$.
+          לנראות, $I_{\max} = A_1^2(1 + r)^2$ ו-$I_{\min} = A_1^2(1 - r)^2$, ולכן $V = \dfrac{(1 + r)^2 - (1 - r)^2}{(1 + r)^2 + (1 - r)^2} = \dfrac{4r}{2(1 + r^2)} = \dfrac{2r}{1 + r^2}$.
+          גזירת $\tan\theta = \dfrac{r\sin u}{1 + r\cos u}$ נותנת $\sec^2\theta\,\dfrac{d\theta}{du} = \dfrac{r\cos u + r^2}{(1 + r\cos u)^2}$. מכיוון ש-$\sec^2\theta = 1 + \tan^2\theta = \dfrac{1 + r^2 + 2r\cos u}{(1 + r\cos u)^2}$, חלוקה נותנת
+          $\dot{\theta}(t) = \Delta\omega\,\dfrac{r^2 + r\cos(\Delta\omega\,t)}{1 + r^2 + 2r\cos(\Delta\omega\,t)}$.
+          בשיא פעימה ($\cos u = +1$), $\dot{\theta} = \dfrac{r}{1 + r}\Delta\omega$, כך ש-$\omega_{\text{inst}} = \dfrac{A_1\omega_1 + A_2\omega_2}{A_1 + A_2}$ (הממוצע המשוקלל לפי המשרעות). בשפל פעימה ($\cos u = -1$), $\dot{\theta} = -\dfrac{r}{1 - r}\Delta\omega$, כך ש-$\omega_{\text{inst}} = \omega_1 - \dfrac{r}{1 - r}\Delta\omega$, היורדת אף **מתחת** ל-$\omega_1$.
+      - kind: limit
+        text: >-
+          כאשר $r \to 0$, $V \to 0$ ו-$\dot{\theta} \to 0$, ונותר צליל טהור ב-$\omega_1$. כאשר $r \to 1^-$, $V \to 1$ (שקעי שקט מוחלטים); לכל $u \ne \pi$, $\dfrac{1 + \cos u}{2 + 2\cos u} = \tfrac12$ ולכן $\omega_{\text{inst}} \to \omega_1 + \tfrac12\Delta\omega = \tfrac{\omega_1 + \omega_2}{2}$ (הגל הנושא הקבוע במשרעות שוות), ואילו $\dot{\theta}(\pi) \to -\infty$ מרכז את שינוי המופע המהיר להיפוך סימן של $\pi$ של $\cos(\Delta\omega\,t/2)$ בכל צומת.
+      - kind: result
+        text: >-
+          (א) $A(t) = \sqrt{A_1^2 + A_2^2 + 2A_1A_2\cos(\Delta\omega\,t)}$, $\tan\theta(t) = \dfrac{A_2\sin(\Delta\omega\,t)}{A_1 + A_2\cos(\Delta\omega\,t)}$. (ב) $V = \dfrac{2r}{1 + r^2}$. (ג) $\omega_{\text{inst}}(0) = \omega_1 + \dfrac{r}{1 + r}\Delta\omega$, $\omega_{\text{inst}}(\pi/\Delta\omega) = \omega_1 - \dfrac{r}{1 - r}\Delta\omega$.
+    source:
+      name: 'MIT 8.03SC Physics III: Vibrations and Waves (OpenCourseWare)'
+      year: 2016
+      problem: 'Lecture 5: Beats with Unequal Amplitudes and Envelope Modulation'
+      url: 'https://ocw.mit.edu/courses/8-03sc-physics-iii-vibrations-and-waves-fall-2016/'
+      verified: '2026-12-04'
+      adapted: true

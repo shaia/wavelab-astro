@@ -1,0 +1,7 @@
+---
+/** Sum of N unit phasors (random walk, coherent, polygon) for lesson MDX: <Spread figure={PhasorWalk} figureProps={{ mode: 'random', n: 25, stepDeg: 60, tasks: ['random-walk', 'coherent', 'polygon-zero'] }}>. */
+import PhasorWalk, { type PhasorWalkProps } from './PhasorWalk';
+type Props = PhasorWalkProps;
+---
+
+<PhasorWalk client:visible {...Astro.props} />

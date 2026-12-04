@@ -1,0 +1,7 @@
+---
+/** Interactive 4-exhibit dispersion relation museum & packet race figure for lesson MDX: <Spread figure={DispersionMuseum} figureProps={{ family: 'nondispersive', k0: 2.5 }}>. */
+import DispersionMuseum, { type DispersionMuseumProps } from './DispersionMuseum';
+type Props = DispersionMuseumProps;
+---
+
+<DispersionMuseum client:visible {...Astro.props} />

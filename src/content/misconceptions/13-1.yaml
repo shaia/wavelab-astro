@@ -1,0 +1,51 @@
+# Misconceptions lesson 13.1 is built to catch (from WaveLab part-04-fourier-waves.md).
+- id: MC-spreading-is-damping
+  title:
+    en: A spreading pulse is being damped; dispersion dissipates energy
+    he: פולס מתרחב עובר ריסון; נפיצה מאבדת אנרגיה
+  belief:
+    en: Because the peak amplitude of a dispersive wave packet drops over time, the medium must be absorbing high-frequency components and dissipating the pulse's energy as heat.
+    he: מכיוון שמשרעת השיא של חבילת גלים בתווך נפיץ יורדת עם הזמן, התווך חייב לבלוע רכיבים בתדירות גבוהה ולאבד את אנרגיית הפולס כחום.
+  truth:
+    en: 'Pure dispersion (real omega(k)) multiplies each Fourier component by a unimodular phase factor e^(-i omega(k) t) of magnitude 1: the magnitude spectrum |A(k)| and total L^2 norm integral |psi|^2 dx stay strictly constant to machine precision. The peak falls only because the same conserved energy is stretched over a wider chirped footprint.'
+    he: 'נפיצה טהורה (⁦omega(k)⁩ ממשי) כופלת כל רכיב פורייה בגורם פאזה ⁦e^(−i omega(k) t)⁩ שגודלו ⁦1⁩: ספקטרום הגודל ⁦|A(k)|⁩ והנורמה הכוללת נשארים קבועים במדויק. השיא יורד רק מפני שאותה אנרגיה משומרת מתפרשת על פני פולס רחב ובעל צ׳ירפ.'
+  remedy:
+    lesson: '13.1'
+    anchor: norm-conserved-chirp
+    label:
+      en: Watch the peak drop and chirp color fan out while the norm meter stays locked at 1.000
+      he: צפו בשיא יורד ובצבעי הצ׳ירפ נפרשים בעוד מד הנורמה נשאר נעול על ⁦1.000⁩
+
+- id: MC-short-pulse-resists-spreading
+  title:
+    en: A shorter, sharper pulse spreads less in a dispersive medium
+    he: פולס קצר וחד יותר מתרחב פחות בתווך נפיץ
+  belief:
+    en: Starting with a tighter pulse (smaller sigma_0) keeps the signal compact longer in an optical fiber or dispersive channel.
+    he: התחלה מפולס הדוק יותר (⁦sigma_0⁩ קטן יותר) שומרת על האות ממוקד לזמן ארוך יותר בסיב אופטי או בערוץ נפיץ.
+  truth:
+    en: 'The spreading time is tau = 2 sigma_0^2 / |omega''''(k_0)|, quadratic in sigma_0! By the bandwidth theorem, a shorter pulse packs a wider wavenumber band Delta k ~ 1/(2 sigma_0), giving its components a wider spread of group velocities. Halving sigma_0 cuts tau by 4x and DOUBLES the late-time spreading rate.'
+    he: 'זמן הנפיצה הוא ⁦tau = 2 sigma_0^2 / |omega''''(k_0)|⁩ — ריבועי ב-⁦sigma_0⁩! לפי משפט רוחב הסרט, פולס קצר יותר מכיל סרט מספרי גל רחב יותר ⁦Delta k ~ 1/(2 sigma_0)⁩, ולכן רכיביו נעים בטווח רחב יותר של מהירויות חבורה. הקטנת ⁦sigma_0⁩ בחצי מקצרת את ⁦tau⁩ פי ⁦4⁩ ומכפילה את קצב ההתרחבות בזמנים ארוכים.'
+  remedy:
+    lesson: '13.1'
+    anchor: half-width-four-times-faster
+    label:
+      en: Halve sigma_0 from 2.0 to 1.0 and watch the spreading time tau plummet by exactly 4x
+      he: הקטינו את ⁦sigma_0⁩ בחצי מ-⁦2.0⁩ ל-⁦1.0⁩ וצפו בזמן הנפיצה ⁦tau⁩ צונח בדיוק פי ⁦4⁩
+
+- id: MC-vg-equals-vp-everywhere
+  title:
+    en: Group velocity equals phase velocity whenever omega(k) is monotonic
+    he: מהירות החבורה שווה למהירות הפאזה בכל פעם ש-⁦omega(k)⁩ מונוטונית
+  belief:
+    en: As long as frequency omega increases smoothly with wavenumber k, all wavelengths travel together and v_g = v_p.
+    he: כל עוד התדירות ⁦omega⁩ עולה בצורה חלקה עם מספר הגל ⁦k⁩, כל אורכי הגל מתקדמים יחד ומתקיים ⁦v_g = v_p⁩.
+  truth:
+    en: 'v_g = d omega / dk (tangent slope) equals v_p = omega / k (chord slope from the origin) for all k ONLY when omega(k) = v |k| is a straight line through the origin! Any curvature (water, lattice, glass) separates tangent from chord and sorts wavelengths.'
+    he: 'מהירות החבורה ⁦v_g = d omega / dk⁩ (שיפוע המשיק) שווה למהירות הפאזה ⁦v_p = omega / k⁩ (שיפוע המיתר מן הראשית) לכל ⁦k⁩ רק כאשר ⁦omega(k) = v |k|⁩ הוא קו ישר דרך הראשית! כל עקמומיות (מים, סריג, זכוכית) מפרידה בין המשיק למיתר וממיינת אורכי גל.'
+  remedy:
+    lesson: '13.1'
+    anchor: museum-water
+    label:
+      en: Compare the straight nondispersive line against curved deep-water and lattice dispersion plots
+      he: השוו את הקו הישר חסר הנפיצה לעקומות הנפיצה המתעקמות של מים עמוקים וסריג

@@ -36,6 +36,14 @@ const PAGE_GROUPS: Array<{ name: string; pages: string[] }> = [
       'me/', 'formulas/', 'glossary/', 'search/',
     ],
   },
+  {
+    name: 'chapters 11–13',
+    pages: [
+      'practice/ch11/', 'test/ch11/', 'summary/ch11/', 'workbook/11-1/',
+      'practice/ch12/', 'test/ch12/', 'summary/ch12/', 'workbook/12-1/',
+      'practice/ch13/', 'test/ch13/', 'summary/ch13/', 'workbook/13-1/',
+    ],
+  },
 ];
 
 /** How many times `re` occurs across the files of `dir` (recursively): the counts the pages must show. */

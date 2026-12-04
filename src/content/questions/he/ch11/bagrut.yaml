@@ -1,0 +1,558 @@
+# שאלות החזרה של מודול 11 (גלים עומדים: תנאי שפה מקוונטטים).
+# המזהים, הניקוד, היעדים, מפתחות התשובה, סוגי שלבי הפתרון ומשקלי המחוונים זהים במדויק לקובץ באנגלית.
+lang: he
+chapter: 11
+questions:
+  - id: Q-11-bagrut-1
+    type: bagrut
+    level: bagrut
+    title: >-
+      סופרפוזיציה של גלים נגדיים, קוונטוט מתנאי שפה והשוואת חליל מול קלרינט
+    prompt: >-
+      לשני צינורות נשיפה גליליים יש אורך זהה $L = 0.68\,\mathrm{m}$ ומהירות קול באוויר $v = 340\,\mathrm{m\,s^{-1}}$. צינור ⁦A⁩ (מודל חליל) פתוח בשני קצותיו, וכופה תנאי שפה חופשי–חופשי על העתק האוויר האורכי ($y_x(0, t) = y_x(L, t) = 0$; באופן שקול קבוע–קבוע על עודף הלחץ האקוסטי). צינור ⁦B⁩ (מודל קלרינט) סגור ב-$x = 0$ (נקודת צומת של העתק, $y(0, t) = 0$) ופתוח ב-$x = L$ (בטן של העתק, $y_x(L, t) = 0$). בתוך כל צינור נוצר אופן עומד מסופרפוזיציה של שני גלים מתקדמים שווים בכיוונים מנוגדים בעלי משרעת $A$.
+    parts:
+      - label: א
+        type: mc
+        points: 4
+        objectives: [OBJ-11.1-2]
+        prompt: >-
+          השוו את שלוש התדירויות העצמיות הנמוכות ביותר השונות מאפס של צינור ⁦A⁩ (חליל, $L = 0.68\,\mathrm{m}$) ושל צינור ⁦B⁩ (קלרינט, $L = 0.68\,\mathrm{m}$) במהירות קול $v = 340\,\mathrm{m\,s^{-1}}$.
+        choices:
+          - text: >-
+              חליל: $250\,\mathrm{Hz}$, $500\,\mathrm{Hz}$, $750\,\mathrm{Hz}$ (כל ההרמוניות $n f_{1,\mathrm{A}}$); קלרינט: $125\,\mathrm{Hz}$, $375\,\mathrm{Hz}$, $625\,\mathrm{Hz}$ (הרמוניות אי-זוגיות $(2n - 1)f_{1,\mathrm{B}}$ בלבד).
+            correct: true
+            feedback: >-
+              נכון. עבור צינור ⁦A⁩ (חופשי–חופשי), $f_n = n v/(2L) = 250n\,\mathrm{Hz}$, כלומר $250, 500, 750\,\mathrm{Hz}$. עבור צינור ⁦B⁩ (קבוע–חופשי), $\cos(kL) = 0$ כופה $f_n = (2n - 1)v/(4L) = 125(2n - 1)\,\mathrm{Hz}$, כלומר $125, 375, 625\,\mathrm{Hz}$ — נמוך באוקטבה וחסר את כל ההרמוניות הזוגיות!
+          - text: >-
+              חליל: $250\,\mathrm{Hz}$, $500\,\mathrm{Hz}$, $750\,\mathrm{Hz}$; קלרינט: $125\,\mathrm{Hz}$, $250\,\mathrm{Hz}$, $375\,\mathrm{Hz}$ (כל הכפולות השלמות של $125\,\mathrm{Hz}$).
+            feedback: >-
+              צינור קבוע–חופשי **אינו** תומך בכפולות זוגיות של $f_1$! ב-$f = 2 f_{1,\mathrm{B}} = 250\,\mathrm{Hz}$ מתקיים $\sin(kL) = \sin(\pi) = 0$, המציב נקודת צומת במקום בטן בקצה הפתוח $x = L$. רק הרמוניות אי-זוגיות ($125, 375, 625\,\mathrm{Hz}, \dots$) מתאימות.
+            misconception: MC-fixed-free-has-all-harmonics
+          - text: >-
+              לשני הצינורות אותה תדירות יסוד $250\,\mathrm{Hz}$ ואותו סולם צלילים עיליים $250, 500, 750\,\mathrm{Hz}$, והם נבדלים רק בעוצמת הקול.
+            feedback: >-
+              סגירת קצה אחד משנה את תנאי השפה מ-$y_x(0, t) = 0$ אל $y(0, t) = 0$, מכפילה את אורך הגל היסודי מ-$\lambda_1 = 2L$ אל $\lambda_1 = 4L$ (חוצה את $f_1$ ל-$125\,\mathrm{Hz}$) ומסלקת את כל ההרמוניות הזוגיות!
+          - text: >-
+              קלרינט: $250\,\mathrm{Hz}$, $500\,\mathrm{Hz}$, $1000\,\mathrm{Hz}$; חליל: $125\,\mathrm{Hz}$, $375\,\mathrm{Hz}$, $625\,\mathrm{Hz}$.
+            feedback: >-
+              שני הכלים התחלפו! ה**קלרינט** (סגור–פתוח) מכניס רק $\lambda/4$ באורכו ($f_1 = v/(4L) = 125\,\mathrm{Hz}$, הרמוניות אי-זוגיות בלבד), ואילו ה**חליל** (פתוח–פתוח) מכניס $\lambda/2$ ($f_1 = v/(2L) = 250\,\mathrm{Hz}$, כל ההרמוניות השלמות).
+
+      - label: ב
+        type: numeric
+        points: 5
+        objectives: [OBJ-11.1-2]
+        prompt: >-
+          מהי התדירות העצמית $f_3$ של האופן העומד המותר ה**שלישי** ($n = 3$, הצליל העילי השני) של הקלרינט (צינור ⁦B⁩, $L = 0.68\,\mathrm{m}$, $v = 340\,\mathrm{m\,s^{-1}}$), ב-$\mathrm{Hz}$?
+        answer: 625
+        unit: Hz
+        tolerance: 0.03
+        correctFeedback: >-
+          עבור תנאי שפה קבוע–חופשי, $k_n = (n - \tfrac12)\pi/L$ ו-$f_n = \dfrac{(2n - 1)v}{4L}$. תדירות היסוד ($n = 1$) היא $f_1 = \dfrac{340}{4(0.68)} = 125\,\mathrm{Hz}$, האופן השני ($n = 2$) הוא $3 f_1 = 375\,\mathrm{Hz}$, והאופן המותר השלישי ($n = 3$) הוא ההרמוניה החמישית: $f_3 = 5 f_1 = 625\,\mathrm{Hz}$.
+        wrongFeedback: >-
+          השתמשו בסולם התדירויות של קבוע–חופשי $f_n = \dfrac{(2n - 1)v}{4L}$ עבור $n = 3$ (האופן המותר השלישי הוא $5 f_1$, לא $3 f_1$!).
+        commonWrong:
+          - value: 375
+            feedback: >-
+              $375\,\mathrm{Hz} = 3 f_1$ הוא האופן המותר ה**שני** ($n = 2$, הצליל העילי הראשון) — או מה שמקבלים בהנחה שכל השלמים מתקבלים ($3 \times 125$). מכיוון שכפולות זוגיות אסורות, האופן המותר השלישי ($n = 3$) הוא $5 f_1 = 625\,\mathrm{Hz}$.
+            misconception: MC-fixed-free-has-all-harmonics
+          - value: 750
+            feedback: >-
+              $750\,\mathrm{Hz} = 3v/(2L)$ משתמש בנוסחת החליל הפתוח–פתוח במקום בנוסחת הקלרינט הסגור–פתוח $f_n = (2n - 1)v/(4L)$, הנותנת $625\,\mathrm{Hz}$.
+          - value: 125
+            feedback: >-
+              $125\,\mathrm{Hz}$ היא תדירות היסוד ($n = 1$). כפלו ב-$2n - 1 = 5$ עבור האופן המותר השלישי ($n = 3$): $f_3 = 625\,\mathrm{Hz}$.
+
+      - label: ג
+        type: open
+        points: 8
+        objectives: [OBJ-11.1-1, OBJ-11.1-2]
+        prompt: >-
+          (1) לפי מוסכמת המופע של הקורס, גזרו את $y(x, t) = 2A\sin(kx)\sin(\omega t)$ מתוך הסופרפוזיציה הנגדית $y(x, t) = \Real\!\left[A e^{\ii(kx - \omega t)} - A e^{\ii(-kx - \omega t)}\right]$, וקראו את המרווח בין נקודות הצומת ואת משרעת הבטן מסכום הפאזורים הנקודתי.
+          (2) בנפרד, הציבו את הניחוש המופרד $y(x, t) = \phi(x)\cos(\omega t)$ בתוך $y_{tt} = v^2 y_{xx}$ כדי לקבל $\phi'' + k^2\phi = 0$ ($k = \omega/v$), והציבו תנאי שפה קבוע–קבוע ($\phi(0) = \phi(L) = 0$) וקבוע–חופשי ($\phi(0) = 0$, $\phi'(L) = 0$) כדי לגזור את $k_n$, $\phi_n(x)$ ו-$f_n$ בשני הסולמות.
+          (3) יישבו בין שתי התמונות במפורש באמצעות מופע ההלוך-ושוב לאחר החזרות (עם $r = -1$ בקצה קבוע ו-$r = +1$ בקצה חופשי), ואמתו נומרית את שלוש התדירויות הנמוכות ביותר של צינור ⁦A⁩ (חליל) וצינור ⁦B⁩ (קלרינט).
+        solution:
+          - kind: law
+            text: >-
+              הליניאריות מתירה לסכם פתרונות מתקדמים בכיוונים מנוגדים $A e^{\ii(\pm kx - \omega t)}$ של $y_{tt} = v^2 y_{xx}$ עם $\omega = v k$; באופן שקול, אופנים מופרדים $y(x, t) = \phi(x)\cos(\omega t)$ מקיימים את משוואת הערכים העצמיים המרחבית $\phi''(x) + k^2\phi(x) = 0$ בכפוף לאילוצי הקצוות ($y = 0$ קבוע, $y_x = 0$ חופשי).
+          - kind: manipulation
+            text: >-
+              (1) **סופרפוזיציה וסכום פאזורים נקודתי:** הוצאת $e^{-\ii\omega t}$ כגורם משותף:
+              $A e^{\ii(kx - \omega t)} - A e^{\ii(-kx - \omega t)} = A(e^{\ii kx} - e^{-\ii kx})e^{-\ii\omega t} = 2\ii A\sin(kx)e^{-\ii\omega t}$.
+              לקיחת החלק הממשי עם $\Real[\ii e^{-\ii\omega t}] = \Real[\ii(\cos\omega t - \ii\sin\omega t)] = \sin(\omega t)$ נותנת:
+              $y(x, t) = 2A\sin(kx)\sin(\omega t)$.
+              בכל נקודה קבועה $x$, לשני הפאזורים המתקדמים שאורכם $A$ יש הפרש מופע קבוע $2kx - \pi$, והם מסתכמים למשרעת שקולה $2A|\sin(kx)|$: נקודות צומת נעוצות ב-$kx = m\pi$ (מרווח $\Delta x = \pi/k = \lambda/2$), ובטנים שבאמצע ביניהן מגיעות למשרעת $2A$.
+              (2) **בעיית ערכים עצמיים ותנאי שפה:** הפתרון הכללי הוא $\phi(x) = C_1\sin(kx) + C_2\cos(kx)$.
+              - **קבוע–קבוע:** $\phi(0) = C_2 = 0 \implies \phi(x) = C_1\sin(kx)$; $\phi(L) = C_1\sin(kL) = 0 \implies k_n = \dfrac{n\pi}{L}$, $\phi_n(x) = \sin\!\left(\dfrac{n\pi x}{L}\right)$, $f_n = \dfrac{n v}{2L}$ ($n = 1, 2, 3, \dots$). (חופשי–חופשי נותן $\phi'(0) = 0 \implies \phi_n(x) = \cos(n\pi x/L)$ עם אותו סולם בדיוק השונה מאפס $k_n = n\pi/L$, בנוסף ל-$n = 0$.)
+              - **קבוע–חופשי:** $\phi(0) = 0 \implies \phi(x) = C_1\sin(kx)$; $\phi'(L) = k C_1\cos(kL) = 0 \implies k_n = \left(n - \dfrac{1}{2}\right)\dfrac{\pi}{L}$, $\phi_n(x) = \sin\!\left[\left(n - \dfrac{1}{2}\right)\dfrac{\pi x}{L}\right]$, $f_n = \dfrac{(2n - 1)v}{4L}$ ($n = 1, 2, 3, \dots$).
+              (3) **יישוב שתי התמונות:** בהקפה אחת באורך $2L$, הגל המתקדם צובר מופע התקדמות $2kL$ ועוד שני מופעי החזרה בקצוות. בקבוע–קבוע ($r = -1$ בשני הקצוות, מופע $\pi + \pi = 2\pi$): $2kL + 2\pi = 2(n + 1)\pi \implies k_n = n\pi/L$. בקבוע–חופשי ($r = -1$ ב-$x = 0$, $r = +1$ ב-$x = L$, מופע $\pi + 0 = \pi$): $2kL + \pi = 2n\pi \implies k_n = (n - \tfrac12)\pi/L$! שתי התמונות מניבות בדיוק אותם ערכים עצמיים!
+          - kind: substitution
+            text: >-
+              עם $L = 0.68\,\mathrm{m}$ ו-$v = 340\,\mathrm{m\,s^{-1}}$:
+              - **צינור ⁦A⁩ (חליל, חופשי–חופשי):** $f_{1,\mathrm{A}} = \dfrac{340}{2(0.68)} = 250\,\mathrm{Hz} \implies f_1 = 250\,\mathrm{Hz},\; f_2 = 500\,\mathrm{Hz},\; f_3 = 750\,\mathrm{Hz}$.
+              - **צינור ⁦B⁩ (קלרינט, קבוע–חופשי):** $f_{1,\mathrm{B}} = \dfrac{340}{4(0.68)} = 125\,\mathrm{Hz} \implies f_1 = 125\,\mathrm{Hz},\; f_2 = 375\,\mathrm{Hz},\; f_3 = 625\,\mathrm{Hz}$.
+          - kind: result
+            text: >-
+              $y(x, t) = 2A\sin(kx)\sin(\omega t)$ (מרווח צמתים $\lambda/2$, בטנים $2A$); קבוע–קבוע/חופשי–חופשי נותנים $k_n = n\pi/L$ (חליל: $250, 500, 750\,\mathrm{Hz}$) וקבוע–חופשי נותן $k_n = (n - \tfrac12)\pi/L$ (קלרינט: $125, 375, 625\,\mathrm{Hz}$), ומיושבים זהותית דרך מופע ההלוך-ושוב $2kL + \Delta\phi_{\mathrm{ref}} = 2n\pi$.
+        rubric:
+          - text: >-
+              גוזר את $2A\sin(kx)\sin(\omega t)$ מהסופרפוזיציה המרוכבת ומסביר את מרווח הצמתים $\lambda/2$ ומשרעת הבטן $2A$ באמצעות חיבור פאזורים נקודתי.
+            weight: 2
+          - text: >-
+              גוזר בצורה מסודרת את $k_n$, $\phi_n(x)$ ו-$f_n$ מתוך $\phi'' + k^2\phi = 0$ הן לתנאי שפה קבוע–קבוע (וחופשי–חופשי) והן לקבוע–חופשי.
+            weight: 3
+          - text: >-
+              מיישב את סולם הערכים העצמיים עם מופע ההחזרה בהלוך-ושוב ($r = -1$ מול $r = +1$) ומאמת נומרית את שלוש התדירויות הנמוכות של שני הצינורות ($250, 500, 750\,\mathrm{Hz}$ מול $125, 375, 625\,\mathrm{Hz}$).
+            weight: 3
+
+      - label: ד
+        type: open
+        points: 8
+        objectives: [OBJ-11.1-1, OBJ-11.1-2]
+        prompt: >-
+          (1) הסבירו פיזיקלית מדוע קלרינט באורך $L$ מנגן אוקטבה שלמה נמוך יותר מחליל באותו אורך $L$ בדיוק, ומדוע פתיחת שסתום המשלב של הקלרינט (פתח קטן ליד $x = L/3$ הכופה שם צומת לחץ / בטן העתק) מקפיצה את הצליל ב**דואודצימה** מוזיקלית ($3f_1 = 375\,\mathrm{Hz}$, אוקטבה ועוד קווינטה) ולא באוקטבה ($2f_1$).
+          (2) בצעו **שתי בדיקות גבול** על סולמות מספרי הגל הבדידים $k_n^{\mathrm{FF}} = n\pi/L$ ו-$k_n^{\mathrm{FO}} = (n - \tfrac12)\pi/L$: (1) גבול התחום האינסופי $L \to \infty$, תוך הצגה כיצד הסולם הבדיד מתמזג חזרה לספקטרום הגלים המתקדמים הרציף, ו-(2) גבול האופנים הגבוהים $n \to \infty$, תוך חישוב ההפרש היחסי $(f_n^{\mathrm{FF}} - f_n^{\mathrm{FO}})/f_n^{\mathrm{FF}}$ והסבר מדוע פרטי תנאי השפה נעלמים באורכי גל קצרים מאוד ($\lambda_n \ll L$).
+        solution:
+          - kind: law
+            text: >-
+              בצינור באורך $L$, תנאי השפה קובעים את אורך הגל היסודי ($\lambda_1 = 2L$ בחליל, $\lambda_1 = 4L$ בקלרינט) ואת מרווח האופנים $\Delta k = \pi/L$.
+          - kind: manipulation
+            text: >-
+              (1) **הפרש האוקטבה של הקלרינט ושסתום המשלב:** מכיוון שלקלרינט יש נקודת צומת של העתק ב-$x = 0$ ובטן ב-$x = L$, האופן הנמוך ביותר שלו מכניס רק **רבע** אורך גל ($\lambda_1 = 4L$) במקום **חצי** אורך הגל של החליל ($\lambda_1 = 2L$), מה שהופך את $f_{1,\mathrm{B}} = v/(4L) = \tfrac12 f_{1,\mathrm{A}}$ — אוקטבה שלמה נמוך יותר! פתיחת חור קטן ליד $x = L/3$ כופה צומת לחץ (בטן העתק, $y_x = 0$) ב-$x = L/3$. לאופן $n = 1$ ($\sin(\pi x/(2L))$) יש שם $\cos(\pi/6) = \sqrt{3}/2 \ne 0$ ולכן הוא מדוכא, בעוד לאופן $n = 2$ ($\sin(3\pi x/(2L))$) יש $\cos(3\pi/6) = \cos(\pi/2) = 0$ — בטן העתק מדויקת ב-$x = L/3$! מכיוון שבקלרינט אין אופן $2f_1$, דיכוי $f_1$ מקפיץ את הכלי ישירות אל $3f_1 = 375\,\mathrm{Hz}$ (דואודצימה מעל $125\,\mathrm{Hz}$!).
+          - kind: limit
+            text: >-
+              (2) **שתי בדיקות גבול:**
+              - **גבול התחום האינסופי $L \to \infty$:** המרווח בין מספרי גל מותרים סמוכים הוא $\Delta k = k_{n+1} - k_n = \dfrac{\pi}{L}$ (ו-$\Delta f = \dfrac{v}{2L}$ בשני הסולמות!). כאשר $L \to \infty$, מתקיים $\Delta k = \pi/L \to 0$ ו-$\Delta f \to 0$: הערכים העצמיים הבדידים מצטופפים ללא גבול ומשחזרים את ספקטרום מספרי הגל הרציף $k \in (0, \infty)$ של תווך בלתי חסום — הוכחה לכך שהכליאה (אורך סופי $L$), ולא משוואת הגלים עצמה, מקוונטטת את $k$!
+              - **גבול האופנים הגבוהים $n \to \infty$ ($\lambda_n \ll L$):** ההפרש היחסי בין תדירויות קבוע–קבוע לקבוע–חופשי באינדקס $n$ הוא $\dfrac{f_n^{\mathrm{FF}} - f_n^{\mathrm{FO}}}{f_n^{\mathrm{FF}}} = \dfrac{n - (n - 1/2)}{n} = \dfrac{1}{2n} \to 0$. כאשר חצאי אורך גל רבים נכנסים בצינור ($\lambda_n \ll L$), החלפת תנאי שפה בקצה אחד מזיזה את $k_n$ לכל היותר בחצי שלב ($\pi/(2L)$), הזניח ביחס ל-$k_n = n\pi/L$!
+          - kind: result
+            text: >-
+              הקלרינט מכניס $\lambda/4$ לעומת $\lambda/2$ בחליל (אוקטבה מתחת), ופתיחת שסתום ב-$x = L/3$ מדכאת את $f_1$ ומתאימה לבטן של $n = 2$ כך שהצליל קופץ ל-$3f_1 = 375\,\mathrm{Hz}$; ב-$L \to \infty$ מתקיים $\Delta k = \pi/L \to 0$ (שיבה לרצף), וב-$n \to \infty$ ההזזה היחסית של תנאי השפה $1/(2n) \to 0$.
+        rubric:
+          - text: >-
+              מסביר הן את הצליל הנמוך באוקטבה של הקלרינט ($\lambda_1 = 4L$ מול $2L$) והן את קפיצת שסתום המשלב ל-$3f_1$ באמצעות בטן ההעתק של $\sin(3\pi x/(2L))$ ב-$x = L/3$ והיעדר $2f_1$.
+            weight: 3
+          - text: >-
+              בודק את גבול התחום האינסופי $L \to \infty$ באמצעות מרווח האופנים $\Delta k = \pi/L \to 0$, ומראה חזרה חלקה לספקטרום הרציף.
+            weight: 2
+          - text: >-
+              בודק את גבול האופנים הגבוהים $n \to \infty$ באמצעות ההזזה היחסית $1/(2n) \to 0$ ומספק את הפירוש הפיזיקלי ($\lambda_n \ll L$).
+            weight: 3
+
+  - id: Q-11-bagrut-2
+    type: bagrut
+    level: bagrut
+    title: >-
+      פריטה משולשת ב-$x_p = L/3$: מקדמי פורייה, אנרגיית פרסבל וגבול הגשר
+    prompt: >-
+      מיתר גיטרה קבוע–קבוע באורך $L = 0.60\,\mathrm{m}$ ובמתיחות $T = 80\,\mathrm{N}$ נמשך הצדה בנקודה $x_p = L/3 = 0.20\,\mathrm{m}$ לגובה שיא $h = 6.0\,\mathrm{mm}$ ומשוחרר ממנוחה ($y_t(x, 0) = 0$). פרופיל המשולש ההתחלתי שלו הוא $y_0(x) = \dfrac{3h}{L}x$ עבור $0 \le x \le L/3$ ו-$y_0(x) = \dfrac{3h}{2L}(L - x)$ עבור $L/3 \le x \le L$.
+    parts:
+      - label: א
+        type: mc
+        points: 4
+        objectives: [OBJ-11.1-3]
+        prompt: >-
+          אילו הרמוניות נעדרות לחלוטין מתנודת המיתר כאשר פורטים עליו ב-$x_p = L/3$?
+        choices:
+          - text: >-
+              כל כפולה של $3$ ($3f_1, 6f_1, 9f_1, \dots$), משום שלכל אופן $n = 3m$ יש נקודת צומת ב-$x = L/3$, ואילו $f_1, 2f_1, 4f_1, 5f_1, \dots$ מתעוררות כולן.
+            correct: true
+            feedback: >-
+              נכון! מכיוון ש-$c_n \propto \sin(n\pi x_p/L)/n^2 = \sin(n\pi/3)/n^2$, המשרעת מתאפסת אם ורק אם $n$ הוא כפולה של $3$ ($3, 6, 9, \dots$). כל יתר ההרמוניות ($1, 2, 4, 5, \dots$) מצלצלות!
+          - text: >-
+              כל הרמוניה מעל תדירות היסוד $f_1$, משום שמיתר שנפרט מתנודד ב-$f_1$ בלבד.
+            feedback: >-
+              לפריטה משולשת יש פינה חדה ב-$x_p = L/3$ הדורשת אינסוף הרמוניות ($f_1, 2f_1, 4f_1, 5f_1, \dots$) לשחזור! כאן רק $68.4\%$ מן האנרגיה שוכנים ב-$f_1$, ו-$31.6\%$ נמצאים בצלילים העיליים.
+            misconception: MC-pluck-single-frequency
+          - text: >-
+              רק ההרמוניות הזוגיות ($2f_1, 4f_1, 6f_1, \dots$), בדיוק כמו בכל פריטה משולשת.
+            feedback: >-
+              כל ההרמוניות הזוגיות נעלמות רק בפריטה בדיוק ב**נקודת האמצע** $x_p = L/2$! ב-$x_p = L/3$ מתקיים $\sin(2\pi/3) = \sqrt{3}/2 \ne 0$, כך ש-$2f_1$ חזקה בעוד כל כפולה של $3$ נעלמת.
+          - text: >-
+              תדירות היסוד $f_1$ ו-$2f_1$ נעדרות, ואילו $3f_1$ היא ההרמוניה החזקה ביותר משום ש-$x_p = L/3$.
+            feedback: >-
+              פריטה ב-$x_p = L/3$ נופלת בדיוק על **נקודת צומת** של $n = 3$ ($\sin(3\pi/3) = \sin(\pi) = 0$), מה ש**משתיק** את $3f_1$ לחלוטין במקום להגביר אותה!
+
+      - label: ב
+        type: numeric
+        points: 5
+        objectives: [OBJ-11.1-5, OBJ-11.1-3]
+        prompt: >-
+          חשבו את האנרגיה המכנית הכוללת $E_{\mathrm{tot}} = \dfrac{9 T h^2}{4 L}$ האגורה במיתר הנפרט ($L = 0.60\,\mathrm{m}$, $T = 80\,\mathrm{N}$, $h = 6.0\,\mathrm{mm}$), ב-$\mathrm{mJ}$.
+        answer: 10.8
+        unit: mJ
+        tolerance: 0.03
+        correctFeedback: >-
+          עם $h = 6.0 \times 10^{-3}\,\mathrm{m}$ ($h^2 = 3.6 \times 10^{-5}\,\mathrm{m^2}$), מתקבל $E_{\mathrm{tot}} = \dfrac{9(80\,\mathrm{N})(3.6 \times 10^{-5}\,\mathrm{m^2})}{4(0.60\,\mathrm{m})} = \dfrac{2.592 \times 10^{-2}}{2.40}\,\mathrm{J} = 0.0108\,\mathrm{J} = 10.8\,\mathrm{mJ}$ (בדיקה לפי שני המקטעים בנפרד: $7.2\,\mathrm{mJ}$ על $[0, L/3]$ ועוד $3.6\,\mathrm{mJ}$ על $[L/3, L]$ נותנים $10.8\,\mathrm{mJ}$!).
+        wrongFeedback: >-
+          המירו $h = 6.0\,\mathrm{mm} = 6.0 \times 10^{-3}\,\mathrm{m}$, חשבו $E_{\mathrm{tot}} = \dfrac{9 T h^2}{4L}$, והמירו מג׳ול למיליג׳ול ($1\,\mathrm{J} = 1000\,\mathrm{mJ}$).
+        commonWrong:
+          - value: 9.6
+            feedback: >-
+              $9.6\,\mathrm{mJ} = 2 T h^2/L$ משתמש בנוסחת האנרגיה של פריטה ב**אמצע** ($x_p = L/2$) במקום בנוסחת $x_p = L/3$ שהיא $9 T h^2/(4L) = 10.8\,\mathrm{mJ}$! פריטה מחוץ למרכז יוצרת מקטע קצר ותלול יותר ודורשת יותר אנרגיה לאותו גובה $h$.
+          - value: 7.2
+            feedback: >-
+              $7.2\,\mathrm{mJ}$ היא האנרגיה האלסטית של המקטע השמאלי הקצר $[0, L/3]$ לבדו! הוספת $3.6\,\mathrm{mJ}$ האגורים במקטע הימני $[L/3, L]$ נותנת $10.8\,\mathrm{mJ}$.
+          - value: 21.6
+            feedback: >-
+              $21.6\,\mathrm{mJ}$ משמיט את הגורם $\tfrac12$ בצפיפות האנרגיה האלסטית $u_P = \tfrac12 T y_x^2$. חלוקה ב-$2$ נותנת $10.8\,\mathrm{mJ}$.
+
+      - label: ג
+        type: open
+        points: 8
+        objectives: [OBJ-11.1-3, OBJ-11.1-5]
+        prompt: >-
+          (1) חשבו את הטלת הסינוס של פורייה $c_n = \dfrac{2}{L}\int_0^L y_0(x)\sin(k_n x)\,\mathrm{d}x$ ($k_n = n\pi/L$) באמצעות אינטגרציה בחלקים כדי לגזור $c_n = \dfrac{9h}{\pi^2}\,\dfrac{\sin(n\pi/3)}{n^2}$, והראו במפורש מדוע $c_{3m} = 0$ לכל שלם $m \ge 1$.
+          (2) בצעו אינטגרציה על $u_P(x, 0) = \tfrac12 T [y_0'(x)]^2$ בתחום $[0, L]$ כדי לגזור $E_{\mathrm{tot}} = \dfrac{9 T h^2}{4 L}$.
+          (3) באמצעות נוסחת אנרגיית האופן $E_n = \dfrac{\pi^2 T}{4 L}n^2 c_n^2$ והזהות $\sum_{n=1}^\infty 1/n^2 = \pi^2/6$, הוכיחו אנליטית שסכום פרסבל $\sum_{n=1}^\infty E_n$ משחזר במדויק את $\dfrac{9 T h^2}{4 L} = E_{\mathrm{tot}}$, וחשבו את האנרגיות הנומריות $E_1$ ו-$E_2$ (ב-$\mathrm{mJ}$) ואת אחוזיהן מתוך $E_{\mathrm{tot}}$.
+        solution:
+          - kind: law
+            text: >-
+              הפונקציות העצמיות של קבוע–קבוע $\sin(k_n x)$ ($k_n = n\pi/L$) מקיימות $\int_0^L \sin(k_m x)\sin(k_n x)\,\mathrm{d}x = \tfrac{L}{2}\delta_{mn}$, מה שנותן $c_n = \dfrac{2}{L}\int_0^L y_0(x)\sin(k_n x)\,\mathrm{d}x$ ואנרגיות אופנים $E_n = \tfrac14 T L k_n^2 c_n^2 = \dfrac{\pi^2 T}{4 L}n^2 c_n^2$.
+          - kind: manipulation
+            text: >-
+              (1) **מקדמי פורייה $c_n$:** באינטגרציה אחת בחלקים עם $y_0(0) = y_0(L) = 0$:
+              $c_n = \dfrac{2}{L}\left[-\dfrac{y_0(x)\cos(k_n x)}{k_n}\right]_0^L + \dfrac{2}{L k_n}\int_0^L y_0'(x)\cos(k_n x)\,\mathrm{d}x = \dfrac{2}{L k_n}\left[\int_0^{L/3} \dfrac{3h}{L}\cos(k_n x)\,\mathrm{d}x - \int_{L/3}^L \dfrac{3h}{2L}\cos(k_n x)\,\mathrm{d}x\right]$.
+              חישוב אינטגרלי הקוסינוס הפשוטים:
+              $c_n = \dfrac{2}{L k_n}\left[\dfrac{3h}{L k_n}\sin\!\left(\dfrac{k_n L}{3}\right) - \dfrac{3h}{2L k_n}\left(0 - \sin\!\left(\dfrac{k_n L}{3}\right)\right)\right] = \dfrac{2}{L k_n}\cdot\dfrac{9h}{2L k_n}\sin\!\left(\dfrac{n\pi}{3}\right) = \dfrac{9h}{\pi^2}\,\dfrac{\sin(n\pi/3)}{n^2}$.
+              לכל $n = 3m$ מתקיים $\sin(3m\pi/3) = \sin(m\pi) = 0 \implies c_{3m} = 0$ זהותית!
+              (2) **אנרגיה מרחבית ישירה:** מכיוון ש-$y_t(x, 0) = 0$,
+              $E_{\mathrm{tot}} = \int_0^{L/3} \dfrac{1}{2}T\left(\dfrac{3h}{L}\right)^2\mathrm{d}x + \int_{L/3}^L \dfrac{1}{2}T\left(-\dfrac{3h}{2L}\right)^2\mathrm{d}x = \dfrac{3 T h^2}{2 L} + \dfrac{3 T h^2}{4 L} = \dfrac{9 T h^2}{4 L}$.
+              (3) **סכום האופנים של פרסבל:** הצבת $c_n$ בתוך $E_n = \dfrac{\pi^2 T}{4 L}n^2 c_n^2$:
+              $E_n = \dfrac{\pi^2 T}{4 L}n^2\cdot\dfrac{81 h^2}{\pi^4}\dfrac{\sin^2(n\pi/3)}{n^4} = \dfrac{81 T h^2}{4\pi^2 L}\,\dfrac{\sin^2(n\pi/3)}{n^2}$.
+              כאשר $3 \nmid n$ מתקיים $\sin^2(n\pi/3) = 3/4$; כאשר $3 \mid n$ מתקיים $\sin^2(n\pi/3) = 0$. לכן:
+              $\sum_{n=1}^\infty \dfrac{\sin^2(n\pi/3)}{n^2} = \dfrac{3}{4}\left(\sum_{n=1}^\infty \dfrac{1}{n^2} - \sum_{m=1}^\infty \dfrac{1}{(3m)^2}\right) = \dfrac{3}{4}\left(1 - \dfrac{1}{9}\right)\dfrac{\pi^2}{6} = \dfrac{3}{4}\cdot\dfrac{8}{9}\cdot\dfrac{\pi^2}{6} = \dfrac{\pi^2}{9}$.
+              כפל ב-$\dfrac{81 T h^2}{4\pi^2 L}$ נותן $\sum_{n=1}^\infty E_n = \dfrac{81 T h^2}{4\pi^2 L}\cdot\dfrac{\pi^2}{9} = \dfrac{9 T h^2}{4 L} = E_{\mathrm{tot}}$ זהותית!
+          - kind: substitution
+            text: >-
+              עם $E_{\mathrm{tot}} = 10.8\,\mathrm{mJ}$:
+              - $n = 1$: $\dfrac{E_1}{E_{\mathrm{tot}}} = \dfrac{9}{\pi^2}\cdot\dfrac{3/4}{1^2} = \dfrac{27}{4\pi^2} = 0.6839$ ($68.4\%$), ולכן $E_1 = 0.6839 \times 10.8\,\mathrm{mJ} = 7.39\,\mathrm{mJ}$.
+              - $n = 2$: $\dfrac{E_2}{E_{\mathrm{tot}}} = \dfrac{9}{\pi^2}\cdot\dfrac{3/4}{2^2} = \dfrac{27}{16\pi^2} = 0.1710$ ($17.1\%$), ולכן $E_2 = 0.1710 \times 10.8\,\mathrm{mJ} = 1.85\,\mathrm{mJ}$ (בבדיקה $E_2 = E_1/4$).
+          - kind: result
+            text: >-
+              $c_n = \dfrac{9h}{\pi^2}\dfrac{\sin(n\pi/3)}{n^2}$ ($c_{3m} = 0$), $E_{\mathrm{tot}} = \sum_{n=1}^\infty E_n = \dfrac{9 T h^2}{4 L} = 10.8\,\mathrm{mJ}$ זהותית לפי פרסבל, עם $E_1 = 7.39\,\mathrm{mJ}$ ($68.4\%$) ו-$E_2 = 1.85\,\mathrm{mJ}$ ($17.1\%$).
+        rubric:
+          - text: >-
+              גוזר את $c_n = (9h/\pi^2)\sin(n\pi/3)/n^2$ בצורה מסודרת באינטגרציה בחלקים ומוכיח $c_{3m} = 0$.
+            weight: 3
+          - text: >-
+              מחשב את $E_{\mathrm{tot}} = 9 T h^2/(4L)$ ישירות מתוך $\int \tfrac12 T y_x^2\,\mathrm{d}x$.
+            weight: 2
+          - text: >-
+              מוכיח ש-$\sum_{n=1}^\infty E_n = 9 T h^2/(4L)$ באמצעות $\sum 1/n^2 = \pi^2/6$ (החסרת איברי $3m$) ומחשב $E_1 = 7.39\,\mathrm{mJ}$ ($68.4\%$) ו-$E_2 = 1.85\,\mathrm{mJ}$ ($17.1\%$).
+            weight: 3
+
+      - label: ד
+        type: open
+        points: 8
+        objectives: [OBJ-11.1-3]
+        prompt: >-
+          עבור מיקום פריטה כללי $x_p \in (0, L)$ בגובה $h$, מקדמי האופנים והאנרגיה האלסטית הכוללת המדויקים הם $c_n(x_p) = \dfrac{2h L^2}{\pi^2 x_p(L - x_p)}\,\dfrac{\sin(n\pi x_p/L)}{n^2}$ ו-$E_{\mathrm{tot}}(x_p) = \dfrac{T h^2 L}{2 x_p(L - x_p)}$.
+          (1) בדקו את **גבול נקודת האמצע** $x_p = L/2$: השוו את $E_{\mathrm{tot}}(L/2)$ ואת שבר האנרגיה באופן היסוד $E_1/E_{\mathrm{tot}}$ למקרה $x_p = L/3$, והסבירו מדוע פריטה מעל פתח התהודה נשמעת חמה ורכה יותר.
+          (2) בצעו את **גבול הגשר** $x_p \to 0^+$ עבור אופנים המקיימים $n \ll L/(\pi x_p)$, הן בגובה פריטה קבוע $h$ והן בכוח פריטה קבוע $F_p = \dfrac{T h L}{x_p(L - x_p)}$: הראו כיצד דעיכת המשרעת הספקטרלית עוברת מ-$1/n^2$ אל $1/n$, קבעו את התנהגות $E_{\mathrm{tot}}$, והסבירו פיזיקלית מדוע פריטה בקרבת גשר הגיטרה מפיקה גוון בהיר ומתכתי.
+        solution:
+          - kind: law
+            text: >-
+              בשיווי משקל סטטי בגובה שיא $h$, כוח הפריטה הרוחבי של האצבע מאזן את שני שיפועי המתיחות: $F_p = T\left(\dfrac{h}{x_p} + \dfrac{h}{L - x_p}\right) = \dfrac{T h L}{x_p(L - x_p)}$, כך ש-$c_n(x_p) = \dfrac{2 F_p L}{\pi^2 T}\,\dfrac{\sin(n\pi x_p/L)}{n^2}$ ו-$E_{\mathrm{tot}} = \tfrac12 F_p h$.
+          - kind: manipulation
+            text: >-
+              (1) **נקודת האמצע ($x_p = L/2$):** כאן $x_p(L - x_p) = L^2/4$, כך ש-$E_{\mathrm{tot}}(L/2) = \dfrac{2 T h^2}{L}$ (קטן מ-$\dfrac{9 T h^2}{4 L}$ ב-$L/3$, שכן $2 < 2.25$) ו-$c_n = \dfrac{8h}{\pi^2}\dfrac{\sin(n\pi/2)}{n^2}$ (כל ההרמוניות הזוגיות אפס!). לכן $E_1/E_{\mathrm{tot}} = \dfrac{8}{\pi^2} \approx 81.1\%$, לעומת $68.4\%$ ב-$x_p = L/3$: ריכוז מעל $81\%$ מן האנרגיה ב-$f_1$ ללא $2f_1$ מעניק לפריטה באמצע צליל חם ורך יותר באופן ניכר!
+          - kind: limit
+            text: >-
+              (2) **גבול הגשר $x_p \to 0^+$:** לכל האופנים הנמוכים והבינוניים המקיימים $n\pi x_p/L \ll 1$, מתקיים $\sin(n\pi x_p/L) \approx \dfrac{n\pi x_p}{L}$ ו-$L - x_p \approx L$.
+              - **בגובה קבוע $h$:** $c_n \approx \dfrac{2h L^2}{\pi^2 x_p L}\cdot\dfrac{n\pi x_p/L}{n^2} = \dfrac{2h}{\pi n} \propto \dfrac{1}{n}$! בו בזמן $E_{\mathrm{tot}} \approx \dfrac{T h^2}{2 x_p} \to \infty$ משום שמשיכת מיתר ממש ליד הגשר הקשיח לגובה קבוע $h$ יוצרת שיפוע אינסופי $h/x_p$ ודורשת כוח אינסופי $F_p \approx T h/x_p \to \infty$!
+              - **בכוח פריטה קבוע מציאותי $F_p$:** $h \approx F_p x_p/T \to 0$, $E_{\mathrm{tot}} = \tfrac12 F_p h \approx \dfrac{F_p^2 x_p}{2T} \to 0$, ו-$c_n \approx \dfrac{2 F_p x_p}{\pi T}\,\dfrac{1}{n}$ עבור $n \ll L/(\pi x_p)$ (וחוזר לדעיכת $1/n^2$ רק מעל $n \sim L/(\pi x_p)$). לכן החוזק ההרמוני ה**יחסי** $|c_n/c_1| \approx 1/n$ (במקום $1/n^2$!) שומר על צלילים עיליים גבוהים חזקים בהרבה ביחס ל-$f_1$, ומפיק את הגוון הבהיר והמתכתי הנשמע בפריטה ליד הגשר!
+          - kind: result
+            text: >-
+              ב-$x_p = L/2$ מתקבל $E_{\mathrm{tot}} = 2Th^2/L$ עם $81.1\%$ ב-$f_1$ (גוון רך, ללא זוגיות); ב-$x_p \to 0^+$, הקירוב $\sin(n\pi x_p/L) \approx n\pi x_p/L$ מעביר את $|c_n/c_1|$ מ-$1/n^2$ אל $1/n$ עבור $n \ll L/(\pi x_p)$ (גוון מתכתי בהיר), עם $E_{\mathrm{tot}} \approx Th^2/(2x_p) \to \infty$ ב-$h$ קבוע ו-$E_{\mathrm{tot}} \approx F_p^2 x_p/(2T) \to 0$ בכוח $F_p$ קבוע.
+        rubric:
+          - text: >-
+              מחשב את מקרה $x_p = L/2$ ($E_{\mathrm{tot}} = 2Th^2/L$, $E_1/E_{\mathrm{tot}} = 8/\pi^2 = 81.1\%$ מול $68.4\%$) ומסביר את הגוון החם יותר.
+            weight: 3
+          - text: >-
+              מיישם את $\sin(n\pi x_p/L) \approx n\pi x_p/L$ ב-$x_p \to 0^+$ כדי להוכיח את המעבר הספקטרלי מ-$1/n^2$ אל $1/n$ עבור $n \ll L/(\pi x_p)$.
+            weight: 3
+          - text: >-
+              מבחין בין גובה קבוע $h$ ($E_{\mathrm{tot}} \to \infty$, $F_p \to \infty$) לבין כוח קבוע $F_p$ ($E_{\mathrm{tot}} \to 0$, חלש יותר אך עשיר בהרבה בצלילים עיליים גבוהים ליד הגשר).
+            weight: 2
+
+  - id: Q-11-bagrut-3
+    type: bagrut
+    level: bagrut
+    title: >-
+      מאזן אנרגיה של גל עומד ברגע הישר ותאי אנרגיה אטומים באורך רבע אורך גל
+    prompt: >-
+      מיתר מתוח אחיד באורך $L = 1.50\,\mathrm{m}$, במתיחות $T = 100\,\mathrm{N}$ ובצפיפות מסה אורכית $\mu = 0.010\,\mathrm{kg\,m^{-1}}$ (קבוע ב-$x = 0$ וב-$x = L$) מתנודד באופן העומד הטהור ה-$n$ שלו: $y(x, t) = A\sin(k_n x)\cos(\omega_n t)$ עם $k_n = n\pi/L$ ו-$\omega_n = v k_n$. לבדיקות נומריות, קחו $n = 3$ ומשרעת בטן $A = 5.0\,\mathrm{mm}$.
+    parts:
+      - label: א
+        type: mc
+        points: 4
+        objectives: [OBJ-11.1-5]
+        prompt: >-
+          ברגע הישר $t = T_3/4 = 2.50\,\mathrm{ms}$ (כאשר $\cos(\omega_3 t) = 0$ ו-$y(x, t) = 0$ בכל מקום לאורך המיתר), השוו את האנרגיה הקינטית $E_K$, הפוטנציאלית $E_P$ והכוללת $E_{\mathrm{tot}} = E_K + E_P$ לערכיהן ב-$t = 0$.
+        choices:
+          - text: >-
+              $E_P = 0$ ו-$E_K = E_{\mathrm{tot}}$, כך ש-$E_K + E_P = E_{\mathrm{tot}}$ נשאר זהה במדויק לערכו ב-$t = 0$.
+            correct: true
+            feedback: >-
+              נכון! ב-$t = 0$ מתקיים $E_K = 0$ ו-$E_P = E_{\mathrm{tot}}$; רבע מחזור מאוחר יותר ($t = T_3/4$), כל $100\%$ מן האנרגיה האלסטית הומרו לאנרגיה קינטית ($E_K = E_{\mathrm{tot}}, E_P = 0$), כך ש-$E_K(t) + E_P(t) = E_{\mathrm{tot}}$ קבוע במדויק!
+          - text: >-
+              גם $E_K = 0$ וגם $E_P = 0$, כך שהאנרגיה המכנית של המיתר נעלמת רגעית פעמיים בכל מחזור.
+            feedback: >-
+              אף ש-$y(x, t) = 0$ ו-$y_x(x, t) = 0$ מאפסים את $E_P = 0$ ברגע הישר, המהירות הרוחבית $y_t(x, t) = -A\omega_3\sin(k_3 x)$ נמצאת ב**שיאה** בכל מקום בין נקודות הצומת — ואוגרת $100\%$ מ-$E_{\mathrm{tot}}$ כאנרגיה קינטית!
+            misconception: MC-flat-string-no-energy
+          - text: >-
+              $E_K = E_P = \tfrac12 E_{\mathrm{tot}}$, משום שאנרגיה קינטית ופוטנציאלית שוות תמיד בכל רגע של כל גל.
+            feedback: >-
+              חלוקה שווה רגעית ($E_K = E_P$ לכל $t$) מתקיימת בגל **מתקדם** חד-כיווני, **לא** בגל עומד! בגל עומד, $E_K(t) = E_{\mathrm{tot}}\sin^2(\omega_n t)$ ו-$E_P(t) = E_{\mathrm{tot}}\cos^2(\omega_n t)$ מתנודדות בהיפוך מדויק.
+          - text: >-
+              $E_K = 0$ בעוד $E_P = E_{\mathrm{tot}}$, משום שהמתיחות נשארת אגורה בנקודות הצומת גם כשהמיתר ישר.
+            feedback: >-
+              ב-$t = T_3/4$, השיפוע $y_x = A k_3\cos(k_3 x)\cos(\pi/2) = 0$ מתאפס בכל מקום, כולל בנקודות הצומת! לכן $u_P = \tfrac12 T y_x^2 = 0$ בכל מקום, וכל האנרגיה היא קינטית ($E_K = E_{\mathrm{tot}}$).
+
+      - label: ב
+        type: numeric
+        points: 5
+        objectives: [OBJ-11.1-5]
+        prompt: >-
+          עבור $n = 3$, $L = 1.50\,\mathrm{m}$, $T = 100\,\mathrm{N}$, $\mu = 0.010\,\mathrm{kg\,m^{-1}}$ ו-$A = 5.0\,\mathrm{mm}$, חשבו את האנרגיה המכנית הכוללת $E_{\mathrm{tot}}$ של האופן העומד (ב-$\mathrm{mJ}$).
+        answer: 37.0
+        unit: mJ
+        tolerance: 0.03
+        correctFeedback: >-
+          עם $k_3 = 3\pi/L = 3\pi/1.50 = 2\pi\,\mathrm{m^{-1}}$ ו-$A = 5.0 \times 10^{-3}\,\mathrm{m}$, אנרגיית האופן הכוללת היא $E_{\mathrm{tot}} = \tfrac14 T L k_3^2 A^2 = \tfrac14(100)(1.50)(4\pi^2)(25 \times 10^{-6}) = 3.75\pi^2 \times 10^{-3}\,\mathrm{J} = 37.0\,\mathrm{mJ}$. (בדיקה דרך אנרגיה קינטית: $v = 100\,\mathrm{m\,s^{-1}}$, $\omega_3 = 200\pi\,\mathrm{rad\,s^{-1}}$, $\tfrac14\mu L\omega_3^2 A^2 = 3.75\pi^2\,\mathrm{mJ} = 37.0\,\mathrm{mJ}$!)
+        wrongFeedback: >-
+          חשבו $k_3 = 3\pi/L$, הציבו בתוך $E_{\mathrm{tot}} = \tfrac14 T L k_3^2 A^2$ עם $A = 5.0 \times 10^{-3}\,\mathrm{m}$, והמירו מג׳ול למיליג׳ול.
+        commonWrong:
+          - value: 74
+            feedback: >-
+              $74.0\,\mathrm{mJ}$ משמיט את הממוצע המרחבי $\langle\cos^2(k_3 x)\rangle = 1/2$ (חישוב $\tfrac12 T L k_3^2 A^2$ במקום $\tfrac14 T L k_3^2 A^2$). חלוקה ב-$2$ נותנת $37.0\,\mathrm{mJ}$.
+          - value: 18.5
+            feedback: >-
+              $18.5\,\mathrm{mJ}$ היא האנרגיה הקינטית הממוצעת בזמן $\langle E_K \rangle = \tfrac12 E_{\mathrm{tot}}$ (לא האנרגיה הכוללת $E_{\mathrm{tot}} = E_K + E_P = 37.0\,\mathrm{mJ}$).
+          - value: 4.11
+            feedback: >-
+              $4.11\,\mathrm{mJ}$ משתמש ב-$n = 1$ ($k_1 = \pi/L$) במקום ב-$n = 3$ ($k_3 = 3\pi/L$). מכיוון ש-$E_n \propto n^2$, כפל ב-$9$ נותן $37.0\,\mathrm{mJ}$.
+
+      - label: ג
+        type: open
+        points: 8
+        objectives: [OBJ-11.1-5]
+        prompt: >-
+          (1) עבור $y(x, t) = A\sin(k_n x)\cos(\omega_n t)$ ($k_n = n\pi/L$, $\omega_n = v k_n$, $v = \sqrt{T/\mu}$), חשבו את צפיפויות האנרגיה הקינטית והפוטנציאלית $u_K(x, t) = \tfrac12\mu y_t^2$ ו-$u_P(x, t) = \tfrac12 T y_x^2$, בצעו אינטגרציה על שתיהן בתחום $[0, L]$ למציאת $E_K(t)$ ו-$E_P(t)$, והוכיחו ש-$E_{\mathrm{tot}} = E_K(t) + E_P(t) = \tfrac14 T L k_n^2 A^2 = \tfrac14\mu L\omega_n^2 A^2$ קבועה במדויק בזמן (ואמתו $E_{\mathrm{tot}} = 37.0\,\mathrm{mJ}$ עבור $n = 3$).
+          (2) גזרו את שטף האנרגיה הרגעי $P(x, t) = -T y_x y_t = \tfrac14 T A^2 k_n\omega_n\sin(2k_n x)\sin(2\omega_n t)$, אמתו ישירות בגזירה את חוק השימור המקומי $\partial_t u + \partial_x P = 0$, והוכיחו ששטף האנרגיה הממוצע בזמן הוא $\langle P(x, t) \rangle = 0$ בכל מיקום $x$.
+        solution:
+          - kind: law
+            text: >-
+              במיתר אידיאלי מתקיים $u_K = \tfrac12\mu y_t^2$, $u_P = \tfrac12 T y_x^2$, $u = u_K + u_P$, ושטף האנרגיה הוא $P = -T y_x y_t$, המקיים את שימור האנרגיה המקומי $\partial_t u + \partial_x P = 0$.
+          - kind: manipulation
+            text: >-
+              (1) **צפיפויות אנרגיה ואנרגיה כוללת קבועה בזמן:**
+              גזירת $y(x, t) = A\sin(k_n x)\cos(\omega_n t)$:
+              $y_t = -A\omega_n\sin(k_n x)\sin(\omega_n t)$, $\quad y_x = A k_n\cos(k_n x)\cos(\omega_n t)$.
+              באמצעות $\mu\omega_n^2 = \mu(T/\mu)k_n^2 = T k_n^2$:
+              $u_K(x, t) = \tfrac12\mu A^2\omega_n^2\sin^2(k_n x)\sin^2(\omega_n t) = \tfrac12 T A^2 k_n^2\sin^2(k_n x)\sin^2(\omega_n t)$,
+              $u_P(x, t) = \tfrac12 T A^2 k_n^2\cos^2(k_n x)\cos^2(\omega_n t)$.
+              מכיוון ש-$\int_0^L \sin^2(k_n x)\,\mathrm{d}x = \int_0^L \cos^2(k_n x)\,\mathrm{d}x = L/2$:
+              $E_K(t) = \tfrac14\mu L\omega_n^2 A^2\sin^2(\omega_n t) = E_{\mathrm{tot}}\sin^2(\omega_n t)$,
+              $E_P(t) = \tfrac14 T L k_n^2 A^2\cos^2(\omega_n t) = E_{\mathrm{tot}}\cos^2(\omega_n t)$.
+              הסכום נותן $E_K(t) + E_P(t) = E_{\mathrm{tot}}(\sin^2(\omega_n t) + \cos^2(\omega_n t)) = E_{\mathrm{tot}} = \tfrac14 T L k_n^2 A^2 = \tfrac14\mu L\omega_n^2 A^2$, בלתי תלוי במדויק ב-$t$!
+              (2) **שטף אנרגיה, משוואת הרציפות ואפס שטף ממוצע:**
+              $P(x, t) = -T y_x y_t = T A^2 k_n\omega_n\sin(k_n x)\cos(k_n x)\sin(\omega_n t)\cos(\omega_n t) = \tfrac14 T A^2 k_n\omega_n\sin(2k_n x)\sin(2\omega_n t)$.
+              בדיקה ישירה בגזירה של $\partial_t u + \partial_x P$:
+              $\partial_t u = \tfrac12 T A^2 k_n^2\omega_n\left[\sin^2(k_n x) - \cos^2(k_n x)\right]\sin(2\omega_n t) = -\tfrac12 T A^2 k_n^2\omega_n\cos(2k_n x)\sin(2\omega_n t)$,
+              $\partial_x P = +\tfrac12 T A^2 k_n^2\omega_n\cos(2k_n x)\sin(2\omega_n t)$,
+              ולכן $\partial_t u + \partial_x P = 0$ זהותית!
+              מיצוע על מחזור אחד $T_n = 2\pi/\omega_n$:
+              $\langle P(x, t) \rangle = \tfrac14 T A^2 k_n\omega_n\sin(2k_n x)\cdot\dfrac{1}{T_n}\int_0^{T_n}\sin(2\omega_n t)\,\mathrm{d}t = 0$ לכל $x \in [0, L]$!
+          - kind: substitution
+            text: >-
+              עבור $n = 3$, $L = 1.50\,\mathrm{m}$, $T = 100\,\mathrm{N}$, $\mu = 0.010\,\mathrm{kg\,m^{-1}}$, $A = 5.0 \times 10^{-3}\,\mathrm{m}$:
+              $v = \sqrt{100/0.010} = 100\,\mathrm{m\,s^{-1}}$, $k_3 = 3\pi/1.50 = 2\pi\,\mathrm{m^{-1}}$, $\omega_3 = 200\pi\,\mathrm{rad\,s^{-1}}$ ($f_3 = 100\,\mathrm{Hz}$),
+              $E_{\mathrm{tot}} = \tfrac14(100)(1.50)(2\pi)^2(5.0 \times 10^{-3})^2 = 3.75\pi^2\,\mathrm{mJ} = 37.0\,\mathrm{mJ}$.
+          - kind: result
+            text: >-
+              $E_K(t) = E_{\mathrm{tot}}\sin^2(\omega_n t)$, $E_P(t) = E_{\mathrm{tot}}\cos^2(\omega_n t)$, $E_{\mathrm{tot}} = \tfrac14 T L k_n^2 A^2 = 37.0\,\mathrm{mJ}$ (קבועה); $P(x, t) = \tfrac14 T A^2 k_n\omega_n\sin(2k_n x)\sin(2\omega_n t)$ מקיים $\partial_t u + \partial_x P = 0$ זהותית ו-$\langle P \rangle = 0$ בכל מקום.
+        rubric:
+          - text: >-
+              גוזר את $u_K$, $u_P$, $E_K(t) = E_{\mathrm{tot}}\sin^2(\omega_n t)$ ו-$E_P(t) = E_{\mathrm{tot}}\cos^2(\omega_n t)$, ומוכיח ש-$E_{\mathrm{tot}} = \tfrac14 T L k_n^2 A^2$ קבועה בזמן.
+            weight: 3
+          - text: >-
+              גוזר את $P(x, t) = \tfrac14 T A^2 k_n\omega_n\sin(2k_n x)\sin(2\omega_n t)$, מאמת במפורש את $\partial_t u + \partial_x P = 0$ ומוכיח $\langle P \rangle = 0$ בכל מקום.
+            weight: 3
+          - text: >-
+              מציב את נתוני $n = 3$ בצורה מסודרת לאימות $v = 100\,\mathrm{m\,s^{-1}}$, $k_3 = 2\pi\,\mathrm{m^{-1}}$, $\omega_3 = 200\pi\,\mathrm{rad\,s^{-1}}$ ו-$E_{\mathrm{tot}} = 37.0\,\mathrm{mJ}$.
+            weight: 2
+
+      - label: ד
+        type: open
+        points: 8
+        objectives: [OBJ-11.1-5]
+        prompt: >-
+          (1) הראו מתוך $P(x, t) = \tfrac14 T A^2 k_n\omega_n\sin(2k_n x)\sin(2\omega_n t)$ ששטף האנרגיה מתאפס זהותית **הן** בנקודות הצומת והן בבטנים, ומחלק את המיתר ל-$2n$ תאי אנרגיה אטומים באורך רבע אורך גל ($\lambda_n/4$); ציינו את אורך התא והאנרגיה בתא עבור $n = 3$, וחשבו את שטף האנרגיה הרגעי המרבי $P_{\max}$ בתוך תא (ב-$\mathrm{W}$).
+          (2) בצעו **שתי בדיקות גבול** על $E_{\mathrm{tot}} = \tfrac14 T L k_n^2 A^2 = \tfrac14\mu L\omega_n^2 A^2$, $P_{\max} = \tfrac14 T A^2 k_n\omega_n$ וגודל התא $\lambda_n/4 = L/(2n)$: (1) גבול האופנים הגבוהים $n \to \infty$ במשרעת קבועה $A$ (כולל היכן נשבר מודל השיפועים הקטנים הליניארי), ו-(2) גבול תדירות האפס / הגבול הסטטי $\omega \to 0$ (למשל $T \to 0$ עבור $\mu, k_n, A$ קבועים, או $k \to 0$ עבור $T, A$ קבועים).
+        solution:
+          - kind: law
+            text: >-
+              $P(x, t) = \tfrac14 T A^2 k_n\omega_n\sin(2k_n x)\sin(2\omega_n t)$ מתאפס לכל $t$ בכל מקום שבו $\sin(2k_n x) = 0$, כלומר $x = m\pi/(2k_n) = m\lambda_n/4$.
+          - kind: manipulation
+            text: >-
+              (1) **תאי רבע אורך גל ושטף מרבי:** בכל **נקודת צומת** ($x = m\lambda_n/2$) מתקיים $y_t = 0$; בכל **בטן** ($x = (m + \tfrac12)\lambda_n/2$) מתקיים $y_x = 0$. לכן $P = -T y_x y_t = 0$ אוטם את שני הקצוות של כל קטע $\lambda_n/4$! לאורך $0 \le x \le L = n\lambda_n/2$ קיימים בדיוק $2n$ תאים אטומים, שכל אחד מהם משמר את האנרגיה שלו $E_{\mathrm{cell}} = E_{\mathrm{tot}}/(2n)$ בעודה זורמת מקצה הצומת (שיא $u_P$ ב-$t = 0$) אל קצה הבטן (שיא $u_K$ ב-$t = T_n/4$) ובחזרה פעמיים במחזור.
+              עבור $n = 3$: קיימים $2n = 6$ תאים אטומים, כל אחד באורך $\lambda_3/4 = L/6 = 1.50/6 = 0.25\,\mathrm{m} = 25\,\mathrm{cm}$ ובאנרגיה $E_{\mathrm{cell}} = 37.0/6 = 6.17\,\mathrm{mJ}$.
+              שטף האנרגיה הרגעי המרבי במרכזי התאים ($2k_3 x = \pi/2$, $2\omega_3 t = \pi/2$):
+              $P_{\max} = \dfrac{1}{4} T A^2 k_3\omega_3 = \dfrac{1}{4}(100\,\mathrm{N})(5.0 \times 10^{-3}\,\mathrm{m})^2(2\pi\,\mathrm{m^{-1}})(200\pi\,\mathrm{s^{-1}}) = 0.25\pi^2\,\mathrm{W} \approx 2.47\,\mathrm{W}$!
+          - kind: limit
+            text: >-
+              (2) **שתי בדיקות גבול:**
+              - **גבול האופנים הגבוהים $n \to \infty$ במשרעת קבועה $A$:** מכיוון ש-$k_n = n\pi/L$ ו-$\omega_n = n\pi v/L$, מתקיים $E_{\mathrm{tot}} \propto n^2 \to \infty$ ו-$P_{\max} \propto n^2 \to \infty$ בעוד כל תא אטום מתכווץ כ-$\lambda_n/4 = L/(2n) \to 0$. פיזיקלית, שמירת משרעת קבועה $A$ תוך דחיסת יותר ויותר תנודות בתוך $L$ מעלה את השיפוע המרבי $|y_x|_{\max} = k_n A = n\pi A/L \to \infty$, כך שמודל הגל הליניארי בשיפועים קטנים ($|y_x| \ll 1$) נשבר כאשר $n \gtrsim L/(\pi A)$!
+              - **גבול תדירות האפס $\omega \to 0$:** השאפת $T \to 0$ עבור $\mu, k_n, A$ קבועים נותנת $v = \sqrt{T/\mu} \to 0$, $\omega_n \to 0$, $E_{\mathrm{tot}} = \tfrac14 T L k_n^2 A^2 \to 0$ ו-$P_{\max} = \tfrac14 T A^2 k_n\omega_n \to 0$ (למיתר רפוי חסר מתיחות אין קשיחות מחזירה והוא אינו אוגר אנרגיה אלסטית!). באופן שקול, השאפת $k \to 0$ עבור $T, A$ קבועים ($\lambda \to \infty$) נותנת שיפוע אפס $y_x \to 0$ ו-$\omega \to 0$, כך ש-$E_{\mathrm{tot}} \to 0$ ו-$P_{\max} \to 0$ (הזזה ישרה קשיחה).
+          - kind: result
+            text: >-
+              $P = 0$ בכל נקודות הצומת והבטנים יוצר $2n = 6$ תאים אטומים באורך $25\,\mathrm{cm}$, באנרגיה $6.17\,\mathrm{mJ}$ ובשטף פנימי מרבי $P_{\max} = 2.47\,\mathrm{W}$; ב-$n \to \infty$ מתקיים $E_{\mathrm{tot}}, P_{\max} \propto n^2 \to \infty$ ו-$\lambda_n/4 \to 0$ (שבירת $|k_n A| \ll 1$), ואילו ב-$\omega \to 0$ גם $E_{\mathrm{tot}} \to 0$ וגם $P_{\max} \to 0$.
+        rubric:
+          - text: >-
+              מראה ש-$P = 0$ הן בנקודות הצומת ($y_t = 0$) והן בבטנים ($y_x = 0$) אוטם $2n = 6$ תאים באורך $25\,\mathrm{cm}$ ובאנרגיה $E_{\mathrm{cell}} = 6.17\,\mathrm{mJ}$, ומחשב $P_{\max} = 0.25\pi^2 = 2.47\,\mathrm{W}$.
+            weight: 3
+          - text: >-
+              בודק את גבול $n \to \infty$ ($E_{\mathrm{tot}}, P_{\max} \propto n^2 \to \infty$, גודל תא $L/(2n) \to 0$) ומזהה את שבירת הנחת השיפועים הקטנים $|k_n A| \ll 1$.
+            weight: 3
+          - text: >-
+              בודק את גבול $\omega \to 0$ ($T \to 0$ או $k \to 0$), ומראה $E_{\mathrm{tot}} \to 0$ ו-$P_{\max} \to 0$ עם פירוש פיזיקלי בהיר.
+            weight: 2
+
+  - id: Q-11-bagrut-4
+    type: bagrut
+    level: bagrut
+    title: >-
+      מיתר פסנתר מוכה: תנאי התחלה של מהירות, דיכוי ההרמוניה ה-7 והשוואת מכה מול פריטה
+    prompt: >-
+      מיתר פסנתר קבוע–קבוע באורך $L = 0.70\,\mathrm{m}$, במתיחות $T = 490\,\mathrm{N}$ ובצפיפות מסה אורכית $\mu = 4.0\,\mathrm{g\,m^{-1}}$ מתחיל ישר לחלוטין ($y(x, 0) = 0$) וסופג מכה מפטיש לבד הממורכז ב-$x_h = L/7 = 0.10\,\mathrm{m}$. מיד לאחר הפגיעה ($t = 0$), הפטיש מקנה מהירות רוחבית אחידה $v_0(x) = V_0$ על פני קטע מגע צר $[x_h - w/2, x_h + w/2]$ ($w \ll L$) ו-$v_0(x) = 0$ בכל מקום אחר.
+    parts:
+      - label: א
+        type: mc
+        points: 4
+        objectives: [OBJ-11.1-3, OBJ-11.1-4]
+        prompt: >-
+          מדוע בוני פסנתרים ממקמים את הפטיש כך שיכה בסביבת $x_h = L/7$ ולא בנקודת האמצע של המיתר $L/2$?
+        choices:
+          - text: >-
+              משום שלהרמוניה ה-7 הצורמנית יש נקודת צומת ב-$x = L/7$ והיא מדוכאת ($b_7 = 0$), בעוד שש ההרמוניות הנמוכות יותר ($n = 1, \dots, 6$) נשארות פעילות (בעוד $L/2$ היה משתיק את כל ההרמוניות הזוגיות כולל האוקטבה $2f_1$).
+            correct: true
+            feedback: >-
+              נכון! בסולם המוזיקלי המערבי, $7f_1$ מתנגשת בצרימה עם צלילי האקורד הקונסוננטיים ($1, 2, 3, 4, 5, 6$). הצבת הפטיש ב-$x_h = L/7$ מניחה נקודת צומת של $n = 7$ (ושל $14, 21, \dots$) מתחת למכה, ושומרת על ההרמוניות הנמוכות החמות!
+          - text: >-
+              משום שהכאה ב-$L/7$ מעוררת אך ורק את תדירות היסוד $f_1$ ללא שום צלילים עיליים.
+            feedback: >-
+              הכאה ב-$L/7$ מעוררת סולם עשיר של הרמוניות ($f_1, 2f_1, 3f_1, 4f_1, 5f_1, 6f_1, 8f_1, \dots$)! רק כפולות של $7$ נעלמות.
+            misconception: MC-pluck-single-frequency
+          - text: >-
+              משום ש-$x_h = L/7$ היא בטן של ההרמוניה ה-7, וכך $7f_1$ מוגברת והפסנתר נשמע חזק יותר.
+            feedback: >-
+              בדקו $\sin(7\pi(L/7)/L) = \sin(\pi) = 0$: הנקודה $x = L/7$ היא **נקודת צומת** של $n = 7$, כך שהכאה שם **מבטלת** את $7f_1$ ולא מגבירה אותה!
+          - text: >-
+              משום שלמיתר פסנתר יש קצה חופשי בלוח התהודה, כך ש-$L/7$ הוא המקום היחיד שבו ניתן לעורר הרמוניות אי-זוגיות.
+            feedback: >-
+              מיתר פסנתר מרותק בשני קצותיו (קבוע–קבוע, התומך הן בהרמוניות זוגיות והן באי-זוגיות), והרמוניות אי-זוגיות שונות מאפס כמעט בכל נקודה לאורך המיתר.
+
+      - label: ב
+        type: numeric
+        points: 5
+        objectives: [OBJ-11.1-2, OBJ-11.1-3]
+        prompt: >-
+          עבור מיתר הפסנתר הזה ($L = 0.70\,\mathrm{m}$, $T = 490\,\mathrm{N}$, $\mu = 4.0\,\mathrm{g\,m^{-1}}$), חשבו את התדירות $f_7$ של ההרמוניה הנמוכה ביותר המושתקת בעקבות הכאה ב-$x_h = L/7$ (ב-$\mathrm{Hz}$).
+        answer: 1750
+        unit: Hz
+        tolerance: 0.03
+        correctFeedback: >-
+          בהמרה $\mu = 4.0\,\mathrm{g\,m^{-1}} = 0.0040\,\mathrm{kg\,m^{-1}}$, מהירות הגל היא $v = \sqrt{T/\mu} = \sqrt{490/0.0040} = \sqrt{122{,}500} = 350\,\mathrm{m\,s^{-1}}$. תדירות היסוד היא $f_1 = \dfrac{v}{2L} = \dfrac{350}{1.40} = 250\,\mathrm{Hz}$, וההרמוניה הנמוכה ביותר המושתקת ב-$x_h = L/7$ היא $n = 7$: $f_7 = 7 f_1 = 7(250) = 1750\,\mathrm{Hz}$.
+        wrongFeedback: >-
+          המירו את $\mu$ ל-$\mathrm{kg\,m^{-1}}$, חשבו $v = \sqrt{T/\mu}$ ו-$f_1 = v/(2L)$, ואז כפלו ב-$n = 7$ (האופן הנמוך ביותר שנקודת צומת שלו ב-$L/7$).
+        commonWrong:
+          - value: 250
+            feedback: >-
+              $250\,\mathrm{Hz}$ היא תדירות ה**יסוד** $f_1$. ההרמוניה הנמוכה ביותר המושתקת ב-$x_h = L/7$ היא $n = 7$, ולכן $f_7 = 7 f_1 = 1750\,\mathrm{Hz}$.
+          - value: 875
+            feedback: >-
+              $875\,\mathrm{Hz} = 7v/(4L)$ משתמש בנוסחת קבוע–חופשי במקום בנוסחת קבוע–קבוע $f_n = n v/(2L)$, הנותנת $1750\,\mathrm{Hz}$.
+          - value: 3500
+            feedback: >-
+              $3500\,\mathrm{Hz} = 7v/L$ משמיט את הגורם $2$ בנוסחה $f_n = n v/(2L)$. חלוקה ב-$2$ נותנת $1750\,\mathrm{Hz}$.
+          - value: 55.3
+            feedback: >-
+              $55.3\,\mathrm{Hz}$ שוכח להמיר את $\mu$ מ-$\mathrm{g\,m^{-1}}$ ל-$\mathrm{kg\,m^{-1}}$ ($0.0040\,\mathrm{kg\,m^{-1}}$). ביחידות ⁦SI⁩ מקבלים $v = 350\,\mathrm{m\,s^{-1}}$ ו-$f_7 = 1750\,\mathrm{Hz}$.
+
+      - label: ג
+        type: open
+        points: 8
+        objectives: [OBJ-11.1-3, OBJ-11.1-4]
+        prompt: >-
+          (1) החל מן הסכום הכללי של אופני קבוע–קבוע $y(x, t) = \sum_{n=1}^\infty \left[a_n\cos(\omega_n t) + b_n\sin(\omega_n t)\right]\sin(k_n x)$ ($k_n = n\pi/L$, $\omega_n = n\pi v/L$), הציבו $y(x, 0) = 0$ ו-$y_t(x, 0) = v_0(x)$ באמצעות אורתוגונליות כדי לגזור $a_n = 0$ ו-$b_n = \dfrac{2}{\omega_n L}\int_0^L v_0(x)\sin(k_n x)\,\mathrm{d}x$.
+          (2) חשבו אינטגרל זה עבור מהירות המלבן האחידה $v_0(x) = V_0$ על $[x_h - w/2, x_h + w/2]$ כדי לגזור
+          $$b_n = \frac{2 V_0 w}{\pi v}\,\frac{\sin(n\pi x_h/L)}{n}\,\frac{\sin(n\pi w/(2L))}{n\pi w/(2L)}.$$
+          (3) אמתו ש-$b_{7m} = 0$ עבור $x_h = L/7$, וחשבו את יחס המשרעות $|b_2/b_1|$ בתחום הפטיש הצר ($w \ll L/2$) עבור $x_h = L/7$, תוך השוואה אל $|c_2/c_1|$ של **פריטה** משולשת באותה נקודה בדיוק $x_p = L/7$.
+        solution:
+          - kind: law
+            text: >-
+              כל אופן $n$ מקיים $\ddot q_n + \omega_n^2 q_n = 0$ עם $q_n(t) = a_n\cos(\omega_n t) + b_n\sin(\omega_n t)$, ומתקיים $\int_0^L \sin(k_m x)\sin(k_n x)\,\mathrm{d}x = \tfrac{L}{2}\delta_{mn}$.
+          - kind: manipulation
+            text: >-
+              (1) **הטלה לאופנים עבור תנאי התחלה של מהירות:**
+              הצבת $t = 0$ נותנת $y(x, 0) = \sum_{n=1}^\infty a_n\sin(k_n x) = 0 \implies a_n = 0$ לכל $n$ (כל אופן מוכה מתקדם בזמן אך ורק כ-$\sin(\omega_n t)$!).
+              גזירה לפי הזמן והצבת $t = 0$: $y_t(x, 0) = \sum_{n=1}^\infty \omega_n b_n\sin(k_n x) = v_0(x)$. כפל ב-$\sin(k_m x)$ ואינטגרציה על $[0, L]$ נותנים $\tfrac{L}{2}\omega_m b_m = \int_0^L v_0(x)\sin(k_m x)\,\mathrm{d}x$, ולכן:
+              $b_n = \dfrac{2}{\omega_n L}\int_0^L v_0(x)\sin(k_n x)\,\mathrm{d}x$.
+              (2) **חישוב עבור פטיש מלבני:**
+              $\int_{x_h - w/2}^{x_h + w/2} \sin(k_n x)\,\mathrm{d}x = \left[-\dfrac{\cos(k_n x)}{k_n}\right]_{x_h - w/2}^{x_h + w/2} = \dfrac{\cos(k_n x_h - k_n w/2) - \cos(k_n x_h + k_n w/2)}{k_n} = \dfrac{2\sin(k_n x_h)\sin(k_n w/2)}{k_n}$.
+              באמצעות $\omega_n L = n\pi v$ ו-$k_n = n\pi/L$, בכפל וחלוקה ב-$w$:
+              $b_n = \dfrac{2 V_0}{n\pi v}\cdot\dfrac{2\sin(n\pi x_h/L)\sin(n\pi w/(2L))}{n\pi/L} = \dfrac{2 V_0 w}{\pi v}\,\dfrac{\sin(n\pi x_h/L)}{n}\,\dfrac{\sin(n\pi w/(2L))}{n\pi w/(2L)}$.
+          - kind: substitution
+            text: >-
+              (3) **הכאה ב-$x_h = L/7$:** לכל $n = 7m$ מתקיים $\sin(7m\pi/7) = \sin(m\pi) = 0 \implies b_{7m} = 0$ זהותית!
+              עבור $w \ll L/2$, מתקיים $\dfrac{\sin(n\pi w/(2L))}{n\pi w/(2L)} \approx 1$ עבור $n = 1, 2$, ולכן:
+              $\left|\dfrac{b_2}{b_1}\right| = \dfrac{\sin(2\pi/7)/2}{\sin(\pi/7)/1} = \dfrac{2\sin(\pi/7)\cos(\pi/7)}{2\sin(\pi/7)} = \cos\!\left(\dfrac{\pi}{7}\right) \approx 0.901$!
+              לעומת זאת, **פריטה** משולשת ב-$x_p = L/7$ דועכת כ-$\sin(n\pi/7)/n^2$, ונותנת $\left|\dfrac{c_2}{c_1}\right| = \dfrac{\sin(2\pi/7)/4}{\sin(\pi/7)/1} = \dfrac{1}{2}\cos\!\left(\dfrac{\pi}{7}\right) \approx 0.450$ — מיתר הפסנתר המוכה מעורר אוקטבה **חזקה פי שניים** ביחס ל-$f_1$ לעומת פריטה באותו מיקום!
+          - kind: result
+            text: >-
+              $a_n = 0$, $b_n = \dfrac{2 V_0 w}{\pi v}\dfrac{\sin(n\pi x_h/L)}{n}\dfrac{\sin(n\pi w/(2L))}{n\pi w/(2L)}$ ($b_{7m} = 0$ ב-$x_h = L/7$); לפטיש צר, $|b_2/b_1| = \cos(\pi/7) \approx 0.901$, בדיוק כפול מיחס הפריטה $|c_2/c_1| = 0.450$.
+        rubric:
+          - text: >-
+              מוכיח $a_n = 0$ (התפתחות טהורה של $\sin(\omega_n t)$) ו-$b_n = \dfrac{2}{\omega_n L}\int_0^L v_0(x)\sin(k_n x)\,\mathrm{d}x$ מתנאי ההתחלה והאורתוגונליות.
+            weight: 2
+          - text: >-
+              מחשב את אינטגרל המלבן בצורה מסודרת באמצעות זהות הפרש הקוסינוסים לקבלת הנוסחה המדויקת ל-$b_n$.
+            weight: 3
+          - text: >-
+              מאמת $b_{7m} = 0$ ב-$x_h = L/7$ ומחשב $|b_2/b_1| = \cos(\pi/7) \approx 0.901$ לעומת יחס הפריטה $\tfrac12\cos(\pi/7) \approx 0.450$.
+            weight: 3
+
+      - label: ד
+        type: open
+        points: 8
+        objectives: [OBJ-11.1-3, OBJ-11.1-4]
+        prompt: >-
+          (1) השוו את קצב הדעיכה של המשרעת הספקטרלית במיתר מוכה ($b_n$) לעומת מיתר שנפרט ($c_n \propto 1/n^2$), תוך הבחנה בין תחום האופנים הנמוכים ($n \ll L/w$, שבו $|b_n| \propto 1/n$) לתחום האופנים הגבוהים ($n \gg L/w$, שבו $|b_n| \propto 1/n^2$) — והסבירו מדוע פטישי לבד רכים ורחבים נשמעים חמים יותר מפטישים קשים וצרים.
+          (2) בצעו **שתי בדיקות גבול** על $b_n$: (1) **גבול המתקף הנקודתי** $w \to 0$ במתקף פטיש קבוע $J = \mu V_0 w$ (בדקו מה קורה הן ל-$b_n$ והן לאנרגיה הקינטית הכוללת $\sum_{n=1}^\infty E_n$), ו-(2) **בעיטה אחידה על כל המיתר** $w \to L$ עם $x_h = L/2$ (בדקו את $b_n$ עבור $n$ זוגי ואי-זוגי ישירות מול $\dfrac{2}{\omega_n L}\int_0^L V_0\sin(k_n x)\,\mathrm{d}x$).
+        solution:
+          - kind: law
+            text: >-
+              $b_n = \dfrac{2 V_0 w}{\pi v}\,\dfrac{\sin(n\pi x_h/L)}{n}\,\dfrac{\sin(n\pi w/(2L))}{n\pi w/(2L)}$, ואנרגיית האופן היא $E_n = \tfrac14\mu L\omega_n^2 b_n^2 = \tfrac14\mu L v_n^2$ (כאשר $v_n = \omega_n b_n$).
+          - kind: manipulation
+            text: >-
+              (1) **שני תחומי דעיכה ספקטרלית ($1/n$ מול $1/n^2$):**
+              - עבור $n \ll L/(\pi w)$ ($\lambda_n \gg w$), מתקיים $\dfrac{\sin(n\pi w/(2L))}{n\pi w/(2L)} \approx 1$, כך שמעטפת המשרעת דועכת לאט כ-**$|b_n| \propto 1/n$** (בהירה בהרבה מדעיכת $1/n^2$ של פריטה משולשת!).
+              - עבור $n \gg L/(\pi w)$ ($\lambda_n \lesssim w$), גורם הרוחב הסופי צונח כ-$\dfrac{2L}{n\pi w}$, כך שמעטפת המשרעת הכוללת עוברת לדעיכת **$|b_n| \propto 1/n^2$**! פטיש לבד רחב ורך יותר מנמיך את תדירות המעבר $n_c \sim L/(\pi w)$, מדכא צלילים עיליים חריפים מעל $n_c$ ומפיק צליל חם יותר, בעוד פטיש קשה וצר דוחף את $n_c$ מעלה ונשמע בהיר ומתכתי.
+          - kind: limit
+            text: >-
+              (2) **שתי בדיקות גבול:**
+              - **גבול המתקף הנקודתי $w \to 0$ במתקף קבוע $J = \mu V_0 w$:** כאן $V_0 w = J/\mu$ נשאר סופי ו-$\dfrac{\sin(n\pi w/(2L))}{n\pi w/(2L)} \to 1$ לכל $n$, מה שנותן $b_n \to \dfrac{2J}{\pi\mu v}\,\dfrac{\sin(n\pi x_h/L)}{n} = \dfrac{2J}{\pi Z}\,\dfrac{\sin(n\pi x_h/L)}{n}$ ($1/n$ לכל $n$!). כתוצאה מכך אנרגיית האופן $E_n = \tfrac14\mu L\omega_n^2 b_n^2 = \dfrac{J^2}{\mu L}\sin^2(n\pi x_h/L)$ **אינה** דועכת עם $n$, ולכן $\sum_{n=1}^\infty E_n \to \infty$: בעיטת דלתא אידיאלית בעלת רוחב אפס מקנה אנרגיה קינטית אינסופית ($E_K = \tfrac12 J^2/(\mu w) \to \infty$), מה שמוכיח מדוע לפטישים פיזיקליים חייב להיות רוחב מגע סופי $w > 0$!
+              - **בעיטה אחידה על כל המיתר ($w \to L$, $x_h = L/2$):** הצבת $w = L$ ו-$x_h = L/2$ נותנת $b_n = \dfrac{2 V_0 L}{\pi v}\,\dfrac{\sin(n\pi/2)}{n}\,\dfrac{\sin(n\pi/2)}{n\pi/2} = \dfrac{4 V_0 L}{\pi^2 v}\,\dfrac{\sin^2(n\pi/2)}{n^2} = \dfrac{4 V_0}{\pi\omega_1 n^2}\sin^2(n\pi/2)$: אפס זהותית לכל $n$ זוגי, ו-$\dfrac{4 V_0}{\pi\omega_1 n^2}$ לכל $n$ אי-זוגי — בהתאמה זהה לאינטגרציה ישירה $\dfrac{2}{\omega_n L}\int_0^L V_0\sin(n\pi x/L)\,\mathrm{d}x = \dfrac{2 V_0}{\omega_n n\pi}[1 - (-1)^n]$!
+          - kind: result
+            text: >-
+              מיתר מוכה דועך כ-$1/n$ עבור $n \ll L/(\pi w)$ ועובר ל-$1/n^2$ עבור $n \gg L/(\pi w)$ (לבד רחב יותר מנמיך את הסף $n_c$); גבול $w \to 0$ ב-$J$ קבוע נותן $b_n \propto 1/n$ עם אנרגיה מתבדרת $\sum E_n \to \infty$, ואילו $w \to L$ ב-$x_h = L/2$ נותן $b_n = 0$ (זוגיים) ו-$4V_0/(\pi\omega_1 n^2)$ (אי-זוגיים).
+        rubric:
+          - text: >-
+              משווה את תחומי ה-$1/n$ ($n \ll L/(\pi w)$) וה-$1/n^2$ ($n \gg L/(\pi w)$) מול חוק ה-$1/n^2$ של פריטה ומסביר את ההשפעה האקוסטית של רוחב פטיש הלבד $w$.
+            weight: 3
+          - text: >-
+              בודק את גבול המתקף הנקודתי $w \to 0$ ב-$J = \mu V_0 w$ קבוע, מקבל $b_n = (2J/(\pi Z))\sin(n\pi x_h/L)/n$ ומסביר מדוע $\sum E_n$ מתבדר.
+            weight: 3
+          - text: >-
+              בודק את גבול הבעיטה האחידה $w \to L, x_h = L/2$ ($b_{2m} = 0$, $b_{2m-1} = 4V_0/(\pi\omega_1(2m-1)^2)$) ומאמת מול אינטגרציה ישירה.
+            weight: 2

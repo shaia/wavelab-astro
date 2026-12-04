@@ -1,9 +1,14 @@
 /**
- * Waves on a one-dimensional string: leapfrog FDTD solver, d'Alembert exact solution,
- * energy densities, energy flux, local conservation diagnostics, mean sinusoidal power,
- * impedance, and lossless junction reflection/transmission coefficients.
- * Ported from wavelab/src/wavelab/waves.py (serves Modules 08, 09, and 10).
+ * Waves on a one-dimensional string and dispersive 1-D media:
+ * - Part III (Modules 08–10): leapfrog FDTD solver, d'Alembert exact solution, energy densities,
+ *   energy flux, local conservation diagnostics, mean sinusoidal power, impedance, and junctions.
+ * - Part IV (Modules 11–13): cavity standing modes, modal decomposition/synthesis, wave packets,
+ *   dispersion-relation families, FFT spectral propagator, and envelope/spreading trackers.
+ *
+ * Sign convention: psi(x, t) = Re[A exp(i(k x - omega t))], so positive-k components travel toward +x.
  */
+
+import { fftRadix2 } from './fourier';
 
 export const COURANT_TOLERANCE = 1e-12;
 
@@ -284,4 +289,356 @@ export function topGridModeAmplitude(y: readonly number[] | Float64Array): numbe
     proj += y[i] * sign * Math.sin((Math.PI * i) / cells);
   }
   return Math.abs(proj) * (2 / cells);
+}
+
+/* =================================================== Part IV: Standing waves, packets & dispersion */
+
+export type CavityBoundary = 'fixed-fixed' | 'fixed-free' | 'free-free';
+export type DispersionFn = (k: number) => number;
+
+/**
+ * Allowed wavenumbers k_m on [0, L] for each boundary family:
+ * - fixed-fixed: k_n = n pi / L           (n = 1 .. nModes)
+ * - fixed-free:  k_n = (n - 1/2) pi / L   (n = 1 .. nModes)
+ * - free-free:   k_m = m pi / L           (m = 0 .. nModes - 1, including rigid-translation m = 0)
+ */
+export function modeWavenumbers(nModes: number, length: number, boundary: CavityBoundary): Float64Array {
+  if (!Number.isInteger(nModes) || nModes < 1) throw new Error('nModes must be >= 1');
+  if (!(length > 0)) throw new Error('length must be positive');
+  const k = new Float64Array(nModes);
+  const base = Math.PI / length;
+  for (let i = 0; i < nModes; i++) {
+    if (boundary === 'fixed-fixed') k[i] = (i + 1) * base;
+    else if (boundary === 'fixed-free') k[i] = (i + 0.5) * base;
+    else k[i] = i * base;
+  }
+  return k;
+}
+
+/**
+ * L^2-orthonormal eigenfunction phi_n(x) on [0, L] (integral_0^L phi_n phi_m dx = delta_nm):
+ * - fixed-fixed: mode n >= 1 -> sqrt(2/L) sin(n pi x / L)
+ * - fixed-free:  mode n >= 1 -> sqrt(2/L) sin((n - 1/2) pi x / L)
+ * - free-free:   mode n = 0  -> sqrt(1/L), mode n >= 1 -> sqrt(2/L) cos(n pi x / L)
+ */
+export function modeShape(
+  x: readonly number[] | Float64Array,
+  mode: number,
+  length: number,
+  boundary: CavityBoundary,
+): Float64Array {
+  if (!(length > 0)) throw new Error('length must be positive');
+  if (!Number.isInteger(mode)) throw new Error('mode must be an integer');
+  if (boundary !== 'free-free' && mode < 1) throw new Error('mode must be >= 1 for fixed-fixed / fixed-free');
+  if (boundary === 'free-free' && mode < 0) throw new Error('mode must be >= 0 for free-free');
+
+  const out = new Float64Array(x.length);
+  if (boundary === 'free-free' && mode === 0) {
+    out.fill(Math.sqrt(1 / length));
+    return out;
+  }
+  const norm = Math.sqrt(2 / length);
+  const k =
+    boundary === 'fixed-fixed'
+      ? (mode * Math.PI) / length
+      : boundary === 'fixed-free'
+        ? ((mode - 0.5) * Math.PI) / length
+        : (mode * Math.PI) / length;
+  const useCos = boundary === 'free-free';
+  for (let i = 0; i < x.length; i++) {
+    out[i] = norm * (useCos ? Math.cos(k * x[i]) : Math.sin(k * x[i]));
+  }
+  return out;
+}
+
+/** Triangular plucked-string profile of height h at x_p in (0, L), zero at x = 0 and x = L. */
+export function pluckShape(
+  x: readonly number[] | Float64Array,
+  length: number,
+  pluckPoint: number,
+  height: number,
+): Float64Array {
+  if (!(length > 0)) throw new Error('length must be positive');
+  if (!(pluckPoint > 0 && pluckPoint < length)) throw new Error('pluckPoint must lie strictly inside (0, length)');
+  const out = new Float64Array(x.length);
+  for (let i = 0; i < x.length; i++) {
+    const xi = x[i];
+    if (xi <= 0 || xi >= length) out[i] = 0;
+    else if (xi <= pluckPoint) out[i] = (height * xi) / pluckPoint;
+    else out[i] = (height * (length - xi)) / (length - pluckPoint);
+  }
+  return out;
+}
+
+/** Exact sine-basis coefficient c_n (so psi0 = sum c_n sin(n pi x / L)) for a triangular pluck. */
+export function pluckSineCoeff(n: number, length: number, pluckPoint: number, height: number): number {
+  if (!Number.isInteger(n) || n < 1) throw new Error('n must be >= 1');
+  if (!(pluckPoint > 0 && pluckPoint < length)) throw new Error('pluckPoint must lie strictly inside (0, length)');
+  const denom = n * n * Math.PI * Math.PI * pluckPoint * (length - pluckPoint);
+  return ((2 * height * length * length) / denom) * Math.sin((n * Math.PI * pluckPoint) / length);
+}
+
+/** Project initial profile psi0(x) onto the first nModes orthonormal eigenfunctions by trapezoid rule. */
+export function modalDecompose(
+  psi0: readonly number[] | Float64Array,
+  x: readonly number[] | Float64Array,
+  length: number,
+  nModes: number,
+  boundary: CavityBoundary,
+): Float64Array {
+  const nPts = x.length;
+  if (nPts < 2 || psi0.length !== nPts) throw new Error('psi0 and x must match with length >= 2');
+  const coeffs = new Float64Array(nModes);
+  for (let i = 0; i < nModes; i++) {
+    const mode = boundary === 'free-free' ? i : i + 1;
+    const phi = modeShape(x, mode, length, boundary);
+    let integral = 0;
+    for (let j = 0; j < nPts - 1; j++) {
+      const dx = x[j + 1] - x[j];
+      integral += 0.5 * dx * (psi0[j] * phi[j] + psi0[j + 1] * phi[j + 1]);
+    }
+    coeffs[i] = integral;
+  }
+  return coeffs;
+}
+
+/**
+ * Reconstruct psi(x, t) = sum_n [a_n cos(omega_n t) + (b_n / omega_n) sin(omega_n t)] phi_n(x)
+ * (with b_0 * t for the free-free zero mode), where omega_n = v k_n.
+ */
+export function modalSynthesize(
+  coeffs: readonly number[] | Float64Array,
+  x: readonly number[] | Float64Array,
+  t: number,
+  length: number,
+  v: number,
+  boundary: CavityBoundary,
+  velCoeffs?: readonly number[] | Float64Array,
+): Float64Array {
+  if (!(v > 0)) throw new Error('v must be positive');
+  const nModes = coeffs.length;
+  const k = modeWavenumbers(nModes, length, boundary);
+  const out = new Float64Array(x.length);
+  for (let i = 0; i < nModes; i++) {
+    const mode = boundary === 'free-free' ? i : i + 1;
+    const phi = modeShape(x, mode, length, boundary);
+    const omega = v * k[i];
+    const bn = velCoeffs ? velCoeffs[i] : 0;
+    const amp =
+      omega === 0 ? coeffs[i] + bn * t : coeffs[i] * Math.cos(omega * t) + (bn / omega) * Math.sin(omega * t);
+    for (let j = 0; j < x.length; j++) out[j] += amp * phi[j];
+  }
+  return out;
+}
+
+/** Time-independent energy E_n = (1/2) mu (omega_n^2 a_n^2 + b_n^2) in each orthonormal mode [J]. */
+export function modalEnergies(
+  coeffs: readonly number[] | Float64Array,
+  k: readonly number[] | Float64Array,
+  v: number,
+  mu: number,
+  velCoeffs?: readonly number[] | Float64Array,
+): Float64Array {
+  if (coeffs.length !== k.length) throw new Error('coeffs and k must match in length');
+  if (!(v > 0) || !(mu > 0)) throw new Error('v and mu must be positive');
+  const out = new Float64Array(coeffs.length);
+  for (let i = 0; i < coeffs.length; i++) {
+    const omega = v * k[i];
+    const bn = velCoeffs ? velCoeffs[i] : 0;
+    out[i] = 0.5 * mu * (omega * omega * coeffs[i] * coeffs[i] + bn * bn);
+  }
+  return out;
+}
+
+/* ------------------------------------------- Dispersion families & wave packets */
+
+/** Nondispersive linear medium: omega(k) = v |k|. */
+export function omegaNondispersive(k: number, v: number): number {
+  if (!(v > 0)) throw new Error('v must be positive');
+  return v * Math.abs(k);
+}
+
+/** 1-D monatomic lattice dispersion: omega(k) = omega_max |sin(k a / 2)|. */
+export function omegaLattice(k: number, omegaMax: number, a: number): number {
+  if (!(omegaMax > 0) || !(a > 0)) throw new Error('omegaMax and a must be positive');
+  return omegaMax * Math.abs(Math.sin(0.5 * k * a));
+}
+
+/** Deep-water gravity-wave dispersion: omega(k) = sqrt(g |k|) (exact v_g = v_p / 2). */
+export function omegaDeepWater(k: number, g = 9.81): number {
+  if (!(g > 0)) throw new Error('g must be positive');
+  return Math.sqrt(g * Math.abs(k));
+}
+
+/** Plasma / hollow-waveguide / Klein-Gordon dispersion: omega(k) = sqrt(omega_c^2 + c^2 k^2) (v_p v_g = c^2). */
+export function omegaPlasma(k: number, omegaC: number, c = 1): number {
+  if (omegaC < 0 || !(c > 0)) throw new Error('omegaC must be >= 0 and c must be positive');
+  return Math.sqrt(omegaC * omegaC + c * c * k * k);
+}
+
+/**
+ * Lossless Lorentz-oscillator lower polariton branch (transparent normal-dispersion band omega < omega0),
+ * solving c^2 k^2 = omega^2 (1 + omega_p^2 / (omega0^2 - omega^2)) exactly for omega(k).
+ */
+export function omegaMaterialSketch(k: number, omega0: number, omegaP: number, c = 1): number {
+  if (!(omega0 > 0) || !(omegaP >= 0) || !(c > 0)) throw new Error('omega0, c > 0 and omegaP >= 0 required');
+  const ck2 = c * c * k * k;
+  const w02 = omega0 * omega0;
+  const sum = w02 + omegaP * omegaP + ck2;
+  const disc = Math.max(0, sum * sum - 4 * w02 * ck2);
+  const w2 = 0.5 * (sum - Math.sqrt(disc));
+  return Math.sqrt(Math.max(0, w2));
+}
+
+/** Phase velocity v_p(k) = omega(k) / k for k != 0. */
+export function phaseVelocity(omegaOfK: DispersionFn, k: number): number {
+  if (k === 0) throw new Error('phase velocity is undefined at k = 0');
+  return omegaOfK(k) / k;
+}
+
+/** Group velocity v_g(k) = d omega / dk by centred O(dk^2) finite difference. */
+export function groupVelocity(omegaOfK: DispersionFn, k: number, dk = 1e-4): number {
+  if (!(dk > 0)) throw new Error('dk must be positive');
+  return (omegaOfK(k + dk) - omegaOfK(k - dk)) / (2 * dk);
+}
+
+/** Group-velocity dispersion omega''(k) = d^2 omega / dk^2 by centred O(dk^2) second difference. */
+export function groupVelocityDispersion(omegaOfK: DispersionFn, k: number, dk = 1e-3): number {
+  if (!(dk > 0)) throw new Error('dk must be positive');
+  return (omegaOfK(k + dk) - 2 * omegaOfK(k) + omegaOfK(k - dk)) / (dk * dk);
+}
+
+/**
+ * Characteristic Gaussian spreading time tau = 2 sigma0^2 / |omega''(k0)|, where sigma0 is the
+ * initial RMS intensity width of |psi|^2 so sigma(t) = sigma0 sqrt(1 + (t / tau)^2).
+ */
+export function spreadingTime(sigma0: number, omegaOfK: DispersionFn, k0: number, dk = 1e-3): number {
+  if (!(sigma0 > 0)) throw new Error('sigma0 must be positive');
+  const w2 = Math.abs(groupVelocityDispersion(omegaOfK, k0, dk));
+  if (w2 === 0) return Infinity;
+  return (2 * sigma0 * sigma0) / w2;
+}
+
+/**
+ * Complex narrowband Gaussian wave packet:
+ *   psi(x) = exp(-(x - x0)^2 / (4 sigma0^2)) * exp(i k0 (x - x0))
+ * Normalized so |psi(x)|^2 = exp(-(x - x0)^2 / (2 sigma0^2)) has exact RMS intensity width sigma0.
+ */
+export function gaussianPacket(
+  x: readonly number[] | Float64Array,
+  k0: number,
+  sigma0: number,
+  x0 = 0,
+): { re: Float64Array; im: Float64Array } {
+  if (!(sigma0 > 0)) throw new Error('sigma0 must be positive');
+  const n = x.length;
+  const re = new Float64Array(n);
+  const im = new Float64Array(n);
+  const inv4s2 = 1 / (4 * sigma0 * sigma0);
+  for (let i = 0; i < n; i++) {
+    const dx = x[i] - x0;
+    const env = Math.exp(-dx * dx * inv4s2);
+    const phi = k0 * dx;
+    re[i] = env * Math.cos(phi);
+    im[i] = env * Math.sin(phi);
+  }
+  return { re, im };
+}
+
+/**
+ * Exact spectral propagator on a periodic power-of-2 grid of spacing dx:
+ *   FFT(psi0) -> multiply each wavenumber k_m by exp(-i omega(k_m) t) -> IFFT.
+ * Preserves L^2 norm and |A(k)| to machine precision; positive-k waves travel toward +x.
+ */
+export function propagateDispersive(
+  psiRe: Float64Array,
+  psiIm: Float64Array,
+  dx: number,
+  omegaOfK: DispersionFn,
+  t: number,
+): { re: Float64Array; im: Float64Array } {
+  const n = psiRe.length;
+  if (n === 0 || (n & (n - 1)) !== 0) throw new Error('grid length must be a power of 2');
+  if (psiIm.length !== n) throw new Error('psiRe and psiIm must have the same length');
+  if (!(dx > 0)) throw new Error('dx must be positive');
+
+  const re = psiRe.slice();
+  const im = psiIm.slice();
+  fftRadix2(re, im, false);
+
+  const dk = (2 * Math.PI) / (n * dx);
+  const half = n >> 1;
+  for (let m = 0; m < n; m++) {
+    const k = (m <= half ? m : m - n) * dk;
+    const phase = -omegaOfK(k) * t;
+    const c = Math.cos(phase);
+    const s = Math.sin(phase);
+    const fr = re[m];
+    const fi = im[m];
+    re[m] = fr * c - fi * s;
+    im[m] = fr * s + fi * c;
+  }
+
+  fftRadix2(re, im, true);
+  return { re, im };
+}
+
+/** Envelope magnitude |psi(x)| = sqrt(re^2 + im^2). */
+export function envelopeMagnitude(re: Float64Array, im: Float64Array): Float64Array {
+  const out = new Float64Array(re.length);
+  for (let i = 0; i < re.length; i++) out[i] = Math.hypot(re[i], im[i]);
+  return out;
+}
+
+/** Intensity-weighted centroid <x> = sum(x |psi|^2) / sum(|psi|^2). */
+export function envelopeCentroid(
+  x: readonly number[] | Float64Array,
+  re: Float64Array,
+  im: Float64Array,
+): number {
+  let wSum = 0;
+  let xSum = 0;
+  for (let i = 0; i < x.length; i++) {
+    const p = re[i] * re[i] + im[i] * im[i];
+    wSum += p;
+    xSum += x[i] * p;
+  }
+  return wSum > 0 ? xSum / wSum : 0;
+}
+
+/** Intensity-weighted RMS width sigma = sqrt(<(x - <x>)^2>) of |psi|^2. */
+export function envelopeRmsWidth(
+  x: readonly number[] | Float64Array,
+  re: Float64Array,
+  im: Float64Array,
+): number {
+  const xc = envelopeCentroid(x, re, im);
+  let wSum = 0;
+  let vSum = 0;
+  for (let i = 0; i < x.length; i++) {
+    const p = re[i] * re[i] + im[i] * im[i];
+    const d = x[i] - xc;
+    wSum += p;
+    vSum += d * d * p;
+  }
+  return wSum > 0 ? Math.sqrt(vSum / wSum) : 0;
+}
+
+/** Propagate a packet over `times` and record its envelope centroid x_c(t) and RMS width sigma(t). */
+export function trackEnvelope(
+  psiRe: Float64Array,
+  psiIm: Float64Array,
+  x: readonly number[] | Float64Array,
+  dx: number,
+  omegaOfK: DispersionFn,
+  times: readonly number[],
+): { centroid: Float64Array; width: Float64Array } {
+  const centroid = new Float64Array(times.length);
+  const width = new Float64Array(times.length);
+  for (let i = 0; i < times.length; i++) {
+    const state = propagateDispersive(psiRe, psiIm, dx, omegaOfK, times[i]);
+    centroid[i] = envelopeCentroid(x, state.re, state.im);
+    width[i] = envelopeRmsWidth(x, state.re, state.im);
+  }
+  return { centroid, width };
 }

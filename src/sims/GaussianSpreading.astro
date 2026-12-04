@@ -1,0 +1,7 @@
+---
+/** Interactive dispersive Gaussian wave-packet spreading, chirp, and norm conservation figure for lesson MDX: <Spread figure={GaussianSpreading} figureProps={{ sigma0: 2.0, timeRatio: 1.0 }}>. */
+import GaussianSpreading, { type GaussianSpreadingProps } from './GaussianSpreading';
+type Props = GaussianSpreadingProps;
+---
+
+<GaussianSpreading client:visible {...Astro.props} />

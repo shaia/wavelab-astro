@@ -1,0 +1,558 @@
+# Module 11 review problems (Standing waves: boundaries quantize).
+# Ids, points, objectives, answer keys, solution step kinds and rubric weights match the Hebrew file identically.
+lang: en
+chapter: 11
+questions:
+  - id: Q-11-bagrut-1
+    type: bagrut
+    level: bagrut
+    title: >-
+      Counter-propagating superposition, boundary-condition quantization, and flute vs clarinet spectra
+    prompt: >-
+      Two cylindrical wind pipes each have length $L = 0.68\,\mathrm{m}$ and air sound speed $v = 340\,\mathrm{m\,s^{-1}}$. Pipe A (flute model) is open at both ends, enforcing free–free boundary conditions on longitudinal air displacement ($y_x(0, t) = y_x(L, t) = 0$; equivalently fixed–fixed on acoustic pressure excess). Pipe B (clarinet model) is closed at $x = 0$ (displacement node, $y(0, t) = 0$) and open at $x = L$ (displacement antinode, $y_x(L, t) = 0$). Inside each pipe, a standing mode arises from the superposition of two equal counter-propagating travelling waves of amplitude $A$.
+    parts:
+      - label: a
+        type: mc
+        points: 4
+        objectives: [OBJ-11.1-2]
+        prompt: >-
+          Compare the lowest three non-zero resonant frequencies of Pipe A (flute, $L = 0.68\,\mathrm{m}$) and Pipe B (clarinet, $L = 0.68\,\mathrm{m}$) at sound speed $v = 340\,\mathrm{m\,s^{-1}}$.
+        choices:
+          - text: >-
+              Flute: $250\,\mathrm{Hz}$, $500\,\mathrm{Hz}$, $750\,\mathrm{Hz}$ (all harmonics $n f_{1,\mathrm{A}}$); Clarinet: $125\,\mathrm{Hz}$, $375\,\mathrm{Hz}$, $625\,\mathrm{Hz}$ (odd harmonics $(2n - 1)f_{1,\mathrm{B}}$ only).
+            correct: true
+            feedback: >-
+              Right. For Pipe A (free–free), $f_n = n v/(2L) = 250n\,\mathrm{Hz}$, giving $250, 500, 750\,\mathrm{Hz}$. For Pipe B (fixed–free), $\cos(kL) = 0$ forces $f_n = (2n - 1)v/(4L) = 125(2n - 1)\,\mathrm{Hz}$, giving $125, 375, 625\,\mathrm{Hz}$ — an octave lower with all even harmonics missing!
+          - text: >-
+              Flute: $250\,\mathrm{Hz}$, $500\,\mathrm{Hz}$, $750\,\mathrm{Hz}$; Clarinet: $125\,\mathrm{Hz}$, $250\,\mathrm{Hz}$, $375\,\mathrm{Hz}$ (all integer multiples of $125\,\mathrm{Hz}$).
+            feedback: >-
+              A fixed–free pipe does **not** support even multiples of $f_1$! At $f = 2 f_{1,\mathrm{B}} = 250\,\mathrm{Hz}$, $\sin(kL) = \sin(\pi) = 0$, placing a node rather than an antinode at the open end $x = L$. Only odd harmonics ($125, 375, 625\,\mathrm{Hz}, \dots$) fit.
+            misconception: MC-fixed-free-has-all-harmonics
+          - text: >-
+              Both pipes share the exact same fundamental $250\,\mathrm{Hz}$ and overtone ladder $250, 500, 750\,\mathrm{Hz}$, differing only in loudness.
+            feedback: >-
+              Closing one end changes the boundary condition from $y_x(0, t) = 0$ to $y(0, t) = 0$, doubling the fundamental wavelength from $\lambda_1 = 2L$ to $\lambda_1 = 4L$ (halving $f_1$ to $125\,\mathrm{Hz}$) and eliminating all even harmonics!
+          - text: >-
+              Clarinet: $250\,\mathrm{Hz}$, $500\,\mathrm{Hz}$, $1000\,\mathrm{Hz}$; Flute: $125\,\mathrm{Hz}$, $375\,\mathrm{Hz}$, $625\,\mathrm{Hz}$.
+            feedback: >-
+              The two instruments are swapped! The **clarinet** (closed–open) fits only $\lambda/4$ in its length ($f_1 = v/(4L) = 125\,\mathrm{Hz}$, odd harmonics only), whereas the **flute** (open–open) fits $\lambda/2$ ($f_1 = v/(2L) = 250\,\mathrm{Hz}$, all integer harmonics).
+
+      - label: b
+        type: numeric
+        points: 5
+        objectives: [OBJ-11.1-2]
+        prompt: >-
+          What is the resonant frequency $f_3$ of the **third** allowed standing mode ($n = 3$, second overtone) of the clarinet (Pipe B, $L = 0.68\,\mathrm{m}$, $v = 340\,\mathrm{m\,s^{-1}}$), in $\mathrm{Hz}$?
+        answer: 625
+        unit: Hz
+        tolerance: 0.03
+        correctFeedback: >-
+          For fixed–free boundaries, $k_n = (n - \tfrac12)\pi/L$ and $f_n = \dfrac{(2n - 1)v}{4L}$. The fundamental ($n = 1$) is $f_1 = \dfrac{340}{4(0.68)} = 125\,\mathrm{Hz}$, the second mode ($n = 2$) is $3 f_1 = 375\,\mathrm{Hz}$, and the third allowed mode ($n = 3$) is the fifth harmonic: $f_3 = 5 f_1 = 625\,\mathrm{Hz}$.
+        wrongFeedback: >-
+          Use the fixed–free frequency ladder $f_n = \dfrac{(2n - 1)v}{4L}$ with $n = 3$ (the third allowed mode is $5 f_1$, not $3 f_1$!).
+        commonWrong:
+          - value: 375
+            feedback: >-
+              $375\,\mathrm{Hz} = 3 f_1$ is the **second** allowed mode ($n = 2$, first overtone) — or what you get by assuming all integers fit ($3 \times 125$). Because even multiples are forbidden, the third allowed mode ($n = 3$) is $5 f_1 = 625\,\mathrm{Hz}$.
+            misconception: MC-fixed-free-has-all-harmonics
+          - value: 750
+            feedback: >-
+              $750\,\mathrm{Hz} = 3v/(2L)$ uses the open–open flute formula instead of the closed–open clarinet formula $f_n = (2n - 1)v/(4L)$, which gives $625\,\mathrm{Hz}$.
+          - value: 125
+            feedback: >-
+              $125\,\mathrm{Hz}$ is the fundamental ($n = 1$). Multiply by $2n - 1 = 5$ for the third allowed mode ($n = 3$): $f_3 = 625\,\mathrm{Hz}$.
+
+      - label: c
+        type: open
+        points: 8
+        objectives: [OBJ-11.1-1, OBJ-11.1-2]
+        prompt: >-
+          (1) Using the course phase convention, derive $y(x, t) = 2A\sin(kx)\sin(\omega t)$ from the counter-propagating superposition $y(x, t) = \Real\!\left[A e^{\ii(kx - \omega t)} - A e^{\ii(-kx - \omega t)}\right]$, and read the node spacing and antinode amplitude off the pointwise phasor sum.
+          (2) Independently, insert the separable ansatz $y(x, t) = \phi(x)\cos(\omega t)$ into $y_{tt} = v^2 y_{xx}$ to obtain $\phi'' + k^2\phi = 0$ ($k = \omega/v$), and impose fixed–fixed ($\phi(0) = \phi(L) = 0$) and fixed–free ($\phi(0) = 0$, $\phi'(L) = 0$) boundary conditions to derive $k_n$, $\phi_n(x)$, and $f_n$ for both ladders.
+          (3) Reconcile the two pictures explicitly via round-trip reflection phase (using $r = -1$ at a fixed end and $r = +1$ at a free end), and verify the lowest three frequencies of Pipe A (flute) and Pipe B (clarinet) numerically.
+        solution:
+          - kind: law
+            text: >-
+              Linearity permits superposing counter-propagating solutions $A e^{\ii(\pm kx - \omega t)}$ of $y_{tt} = v^2 y_{xx}$ with $\omega = v k$; equivalently, separable modes $y(x, t) = \phi(x)\cos(\omega t)$ obey the spatial eigenvalue equation $\phi''(x) + k^2\phi(x) = 0$ subject to endpoint constraints ($y = 0$ fixed, $y_x = 0$ free).
+          - kind: manipulation
+            text: >-
+              (1) **Superposition & pointwise phasor sum:** Factoring out $e^{-\ii\omega t}$:
+              $A e^{\ii(kx - \omega t)} - A e^{\ii(-kx - \omega t)} = A(e^{\ii kx} - e^{-\ii kx})e^{-\ii\omega t} = 2\ii A\sin(kx)e^{-\ii\omega t}$.
+              Taking the real part with $\Real[\ii e^{-\ii\omega t}] = \Real[\ii(\cos\omega t - \ii\sin\omega t)] = \sin(\omega t)$ gives:
+              $y(x, t) = 2A\sin(kx)\sin(\omega t)$.
+              At each fixed $x$, the two travelling phasors of length $A$ have fixed relative phase $2kx - \pi$, summing to resultant amplitude $2A|\sin(kx)|$: nodes stay pinned at $kx = m\pi$ (spacing $\Delta x = \pi/k = \lambda/2$), and antinodes midway between them reach amplitude $2A$.
+              (2) **Eigenvalue boundary-value problem:** General solution $\phi(x) = C_1\sin(kx) + C_2\cos(kx)$.
+              - **Fixed–fixed:** $\phi(0) = C_2 = 0 \implies \phi(x) = C_1\sin(kx)$; $\phi(L) = C_1\sin(kL) = 0 \implies k_n = \dfrac{n\pi}{L}$, $\phi_n(x) = \sin\!\left(\dfrac{n\pi x}{L}\right)$, $f_n = \dfrac{n v}{2L}$ ($n = 1, 2, 3, \dots$). (Free–free gives $\phi'(0) = 0 \implies \phi_n(x) = \cos(n\pi x/L)$ with the exact same non-zero ladder $k_n = n\pi/L$, plus $n = 0$.)
+              - **Fixed–free:** $\phi(0) = 0 \implies \phi(x) = C_1\sin(kx)$; $\phi'(L) = k C_1\cos(kL) = 0 \implies k_n = \left(n - \dfrac{1}{2}\right)\dfrac{\pi}{L}$, $\phi_n(x) = \sin\!\left[\left(n - \dfrac{1}{2}\right)\dfrac{\pi x}{L}\right]$, $f_n = \dfrac{(2n - 1)v}{4L}$ ($n = 1, 2, 3, \dots$).
+              (3) **Reconciliation:** On one round trip of distance $2L$, the travelling wave accumulates propagation phase $2kL$ plus two end-reflection phases. For fixed–fixed ($r = -1$ at both ends, phase $\pi + \pi = 2\pi$): $2kL + 2\pi = 2(n + 1)\pi \implies k_n = n\pi/L$. For fixed–free ($r = -1$ at $x = 0$, $r = +1$ at $x = L$, phase $\pi + 0 = \pi$): $2kL + \pi = 2n\pi \implies k_n = (n - \tfrac12)\pi/L$! Both pictures give the exact same eigenvalues!
+          - kind: substitution
+            text: >-
+              With $L = 0.68\,\mathrm{m}$ and $v = 340\,\mathrm{m\,s^{-1}}$:
+              - **Pipe A (flute, free–free):** $f_{1,\mathrm{A}} = \dfrac{340}{2(0.68)} = 250\,\mathrm{Hz} \implies f_1 = 250\,\mathrm{Hz},\; f_2 = 500\,\mathrm{Hz},\; f_3 = 750\,\mathrm{Hz}$.
+              - **Pipe B (clarinet, fixed–free):** $f_{1,\mathrm{B}} = \dfrac{340}{4(0.68)} = 125\,\mathrm{Hz} \implies f_1 = 125\,\mathrm{Hz},\; f_2 = 375\,\mathrm{Hz},\; f_3 = 625\,\mathrm{Hz}$.
+          - kind: result
+            text: >-
+              $y(x, t) = 2A\sin(kx)\sin(\omega t)$ (nodes spaced by $\lambda/2$, antinodes $2A$); fixed–fixed/free–free yield $k_n = n\pi/L$ (flute: $250, 500, 750\,\mathrm{Hz}$) and fixed–free yields $k_n = (n - \tfrac12)\pi/L$ (clarinet: $125, 375, 625\,\mathrm{Hz}$), reconciled identically by the round-trip reflection phase $2kL + \Delta\phi_{\mathrm{ref}} = 2n\pi$.
+        rubric:
+          - text: >-
+              Derives $2A\sin(kx)\sin(\omega t)$ from the complex superposition and explains node spacing $\lambda/2$ and antinode amplitude $2A$ via pointwise phasor addition.
+            weight: 2
+          - text: >-
+              Derives $k_n$, $\phi_n(x)$, and $f_n$ cleanly from $\phi'' + k^2\phi = 0$ for both fixed–fixed (and free–free) and fixed–free boundary conditions.
+            weight: 3
+          - text: >-
+              Reconciles the eigenvalue ladder with round-trip reflection phase ($r = -1$ vs $r = +1$) and verifies the lowest three frequencies of both pipes numerically ($250, 500, 750\,\mathrm{Hz}$ vs $125, 375, 625\,\mathrm{Hz}$).
+            weight: 3
+
+      - label: d
+        type: open
+        points: 8
+        objectives: [OBJ-11.1-1, OBJ-11.1-2]
+        prompt: >-
+          (1) Explain physically why a clarinet of length $L$ plays one full octave lower than a flute of the exact same length $L$, and why opening a clarinet's register key (a small vent near $x = L/3$ forcing a pressure node / displacement antinode there) jumps the pitch by a musical **twelfth** ($3f_1 = 375\,\mathrm{Hz}$, an octave plus a fifth) rather than an octave ($2f_1$).
+          (2) Perform **two limit checks** on the discrete wavenumber ladders $k_n^{\mathrm{FF}} = n\pi/L$ and $k_n^{\mathrm{FO}} = (n - \tfrac12)\pi/L$: (i) the infinite-domain limit $L \to \infty$, showing how the discrete ladder merges back into the continuous travelling-wave spectrum, and (ii) the high-mode limit $n \to \infty$, computing the fractional frequency difference $(f_n^{\mathrm{FF}} - f_n^{\mathrm{FO}})/f_n^{\mathrm{FF}}$ and explaining why boundary details fade for ultra-short wavelengths ($\lambda_n \ll L$).
+        solution:
+          - kind: law
+            text: >-
+              In a pipe of length $L$, boundary conditions fix the fundamental wavelength ($\lambda_1 = 2L$ for flute, $\lambda_1 = 4L$ for clarinet) and the mode spacing $\Delta k = \pi/L$.
+          - kind: manipulation
+            text: >-
+              (1) **Clarinet octave shift and register key:** Because the clarinet has a displacement node at $x = 0$ and antinode at $x = L$, its lowest mode fits only a **quarter** wavelength ($\lambda_1 = 4L$) instead of the flute's **half** wavelength ($\lambda_1 = 2L$), making $f_{1,\mathrm{B}} = v/(4L) = \tfrac12 f_{1,\mathrm{A}}$ — one full octave lower! Opening a vent near $x = L/3$ forces an acoustic pressure node (displacement antinode, $y_x = 0$) at $x = L/3$. Mode $n = 1$ ($\sin(\pi x/(2L))$) has $\cos(\pi/6) = \sqrt{3}/2 \ne 0$ there and is suppressed, whereas mode $n = 2$ ($\sin(3\pi x/(2L))$) has $\cos(3\pi/6) = \cos(\pi/2) = 0$ — an exact displacement antinode at $x = L/3$! Because no $2f_1$ mode exists in the clarinet, suppressing $f_1$ jumps the instrument straight to $3f_1 = 375\,\mathrm{Hz}$ (a musical twelfth above $125\,\mathrm{Hz}$!).
+          - kind: limit
+            text: >-
+              (2) **Two limit checks:**
+              - **Infinite-domain limit $L \to \infty$:** Adjacent allowed wavenumbers are spaced by $\Delta k = k_{n+1} - k_n = \dfrac{\pi}{L}$ (and $\Delta f = \dfrac{v}{2L}$ for both ladders!). As $L \to \infty$, $\Delta k = \pi/L \to 0$ and $\Delta f \to 0$: the discrete eigenvalues pack infinitely densely and recover the continuous wavenumber spectrum $k \in (0, \infty)$ of an unbounded medium — proving that confinement (finite $L$), not the wave equation itself, quantizes $k$!
+              - **High-mode limit $n \to \infty$ ($\lambda_n \ll L$):** The fractional difference between fixed–fixed and fixed–free frequencies at index $n$ is $\dfrac{f_n^{\mathrm{FF}} - f_n^{\mathrm{FO}}}{f_n^{\mathrm{FF}}} = \dfrac{n - (n - 1/2)}{n} = \dfrac{1}{2n} \to 0$. When many half-wavelengths fit inside the pipe ($\lambda_n \ll L$), flipping one boundary shifts $k_n$ by at most half a rung ($\pi/(2L)$), which is negligible relative to $k_n = n\pi/L$!
+          - kind: result
+            text: >-
+              The clarinet fits $\lambda/4$ vs the flute's $\lambda/2$ (an octave lower), and venting at $x = L/3$ suppresses $f_1$ while matching $n = 2$'s antinode to jump to $3f_1 = 375\,\mathrm{Hz}$; as $L \to \infty$, $\Delta k = \pi/L \to 0$ recovers the continuum, and as $n \to \infty$, the fractional boundary shift $1/(2n) \to 0$.
+        rubric:
+          - text: >-
+              Explains both the clarinet's octave-lower pitch ($\lambda_1 = 4L$ vs $2L$) and the register-key jump to $3f_1$ via the displacement antinode of $\sin(3\pi x/(2L))$ at $x = L/3$ and absence of $2f_1$.
+            weight: 3
+          - text: >-
+              Evaluates the infinite-domain limit $L \to \infty$ via mode spacing $\Delta k = \pi/L \to 0$, showing smooth recovery of the continuous spectrum.
+            weight: 2
+          - text: >-
+              Evaluates the high-mode limit $n \to \infty$ via fractional shift $1/(2n) \to 0$ and gives its physical interpretation ($\lambda_n \ll L$).
+            weight: 3
+
+  - id: Q-11-bagrut-2
+    type: bagrut
+    level: bagrut
+    title: >-
+      Triangular guitar pluck at $x_p = L/3$: Fourier coefficients, Parseval energy, and the bridge limit
+    prompt: >-
+      A fixed–fixed guitar string of length $L = 0.60\,\mathrm{m}$ and tension $T = 80\,\mathrm{N}$ is pulled sideways at $x_p = L/3 = 0.20\,\mathrm{m}$ to peak height $h = 6.0\,\mathrm{mm}$ and released from rest ($y_t(x, 0) = 0$). Its initial triangular profile is $y_0(x) = \dfrac{3h}{L}x$ on $0 \le x \le L/3$ and $y_0(x) = \dfrac{3h}{2L}(L - x)$ on $L/3 \le x \le L$.
+    parts:
+      - label: a
+        type: mc
+        points: 4
+        objectives: [OBJ-11.1-3]
+        prompt: >-
+          Which harmonics are completely absent from the string's vibration when it is plucked at $x_p = L/3$?
+        choices:
+          - text: >-
+              Every multiple of $3$ ($3f_1, 6f_1, 9f_1, \dots$), because every $n = 3m$ mode has a node at $x = L/3$, whereas $f_1, 2f_1, 4f_1, 5f_1, \dots$ are all excited.
+            correct: true
+            feedback: >-
+              Right! Since $c_n \propto \sin(n\pi x_p/L)/n^2 = \sin(n\pi/3)/n^2$, the amplitude vanishes if and only if $n$ is a multiple of $3$ ($3, 6, 9, \dots$). All other harmonics ($1, 2, 4, 5, \dots$) ring out!
+          - text: >-
+              Every harmonic above the fundamental $f_1$, because a plucked string vibrates only at $f_1$.
+            feedback: >-
+              A triangular pluck has a sharp corner at $x_p = L/3$ that requires infinitely many harmonics ($f_1, 2f_1, 4f_1, 5f_1, \dots$) to reconstruct! Here only $68.4\%$ of the energy sits in $f_1$, while $31.6\%$ resides in overtones.
+            misconception: MC-pluck-single-frequency
+          - text: >-
+              Only the even harmonics ($2f_1, 4f_1, 6f_1, \dots$), just as for any triangular pluck.
+            feedback: >-
+              All even harmonics vanish only when the string is plucked at its exact **midpoint** $x_p = L/2$! At $x_p = L/3$, $\sin(2\pi/3) = \sqrt{3}/2 \ne 0$, so $2f_1$ is strong while every multiple of $3$ vanishes.
+          - text: >-
+              The fundamental $f_1$ and $2f_1$ are absent, while $3f_1$ is the loudest harmonic because $x_p = L/3$.
+            feedback: >-
+              Plucking at $x_p = L/3$ puts the pluck right on a **node** of $n = 3$ ($\sin(3\pi/3) = \sin(\pi) = 0$), which **silences** $3f_1$ completely rather than boosting it!
+
+      - label: b
+        type: numeric
+        points: 5
+        objectives: [OBJ-11.1-5, OBJ-11.1-3]
+        prompt: >-
+          Compute the total mechanical energy $E_{\mathrm{tot}} = \dfrac{9 T h^2}{4 L}$ stored in this plucked string ($L = 0.60\,\mathrm{m}$, $T = 80\,\mathrm{N}$, $h = 6.0\,\mathrm{mm}$), in $\mathrm{mJ}$.
+        answer: 10.8
+        unit: mJ
+        tolerance: 0.03
+        correctFeedback: >-
+          With $h = 6.0 \times 10^{-3}\,\mathrm{m}$ ($h^2 = 3.6 \times 10^{-5}\,\mathrm{m^2}$), $E_{\mathrm{tot}} = \dfrac{9(80\,\mathrm{N})(3.6 \times 10^{-5}\,\mathrm{m^2})}{4(0.60\,\mathrm{m})} = \dfrac{2.592 \times 10^{-2}}{2.40}\,\mathrm{J} = 0.0108\,\mathrm{J} = 10.8\,\mathrm{mJ}$ (checking the two segments separately: $7.2\,\mathrm{mJ}$ on $[0, L/3]$ plus $3.6\,\mathrm{mJ}$ on $[L/3, L]$ equals $10.8\,\mathrm{mJ}$!).
+        wrongFeedback: >-
+          Convert $h = 6.0\,\mathrm{mm} = 6.0 \times 10^{-3}\,\mathrm{m}$, evaluate $E_{\mathrm{tot}} = \dfrac{9 T h^2}{4L}$, and convert joules to millijoules ($1\,\mathrm{J} = 1000\,\mathrm{mJ}$).
+        commonWrong:
+          - value: 9.6
+            feedback: >-
+              $9.6\,\mathrm{mJ} = 2 T h^2/L$ uses the **midpoint** pluck energy formula ($x_p = L/2$) instead of the $x_p = L/3$ formula $9 T h^2/(4L) = 10.8\,\mathrm{mJ}$! Plucking off-centre creates a steeper short segment and costs more energy for the same height $h$.
+          - value: 7.2
+            feedback: >-
+              $7.2\,\mathrm{mJ}$ is the elastic energy of the shorter left segment $[0, L/3]$ alone! Adding the $3.6\,\mathrm{mJ}$ stored in the right segment $[L/3, L]$ gives $10.8\,\mathrm{mJ}$.
+          - value: 21.6
+            feedback: >-
+              $21.6\,\mathrm{mJ}$ omits the factor of $\tfrac12$ in elastic energy density $u_P = \tfrac12 T y_x^2$. Dividing by $2$ gives $10.8\,\mathrm{mJ}$.
+
+      - label: c
+        type: open
+        points: 8
+        objectives: [OBJ-11.1-3, OBJ-11.1-5]
+        prompt: >-
+          (1) Evaluate the Fourier sine projection $c_n = \dfrac{2}{L}\int_0^L y_0(x)\sin(k_n x)\,\mathrm{d}x$ ($k_n = n\pi/L$) by integration by parts to derive $c_n = \dfrac{9h}{\pi^2}\,\dfrac{\sin(n\pi/3)}{n^2}$, showing explicitly why $c_{3m} = 0$ for every integer $m \ge 1$.
+          (2) Integrate $u_P(x, 0) = \tfrac12 T [y_0'(x)]^2$ over $[0, L]$ to derive $E_{\mathrm{tot}} = \dfrac{9 T h^2}{4 L}$.
+          (3) Using the modal energy formula $E_n = \dfrac{\pi^2 T}{4 L}n^2 c_n^2$ and the identity $\sum_{n=1}^\infty 1/n^2 = \pi^2/6$, prove analytically that Parseval's sum $\sum_{n=1}^\infty E_n$ reproduces $\dfrac{9 T h^2}{4 L} = E_{\mathrm{tot}}$ identically, and compute the numerical energies $E_1$ and $E_2$ (in $\mathrm{mJ}$) along with their percentages of $E_{\mathrm{tot}}$.
+        solution:
+          - kind: law
+            text: >-
+              Fixed–fixed eigenfunctions $\sin(k_n x)$ ($k_n = n\pi/L$) satisfy $\int_0^L \sin(k_m x)\sin(k_n x)\,\mathrm{d}x = \tfrac{L}{2}\delta_{mn}$, giving $c_n = \dfrac{2}{L}\int_0^L y_0(x)\sin(k_n x)\,\mathrm{d}x$ and modal energies $E_n = \tfrac14 T L k_n^2 c_n^2 = \dfrac{\pi^2 T}{4 L}n^2 c_n^2$.
+          - kind: manipulation
+            text: >-
+              (1) **Fourier coefficients $c_n$:** Integrating by parts once with $y_0(0) = y_0(L) = 0$:
+              $c_n = \dfrac{2}{L}\left[-\dfrac{y_0(x)\cos(k_n x)}{k_n}\right]_0^L + \dfrac{2}{L k_n}\int_0^L y_0'(x)\cos(k_n x)\,\mathrm{d}x = \dfrac{2}{L k_n}\left[\int_0^{L/3} \dfrac{3h}{L}\cos(k_n x)\,\mathrm{d}x - \int_{L/3}^L \dfrac{3h}{2L}\cos(k_n x)\,\mathrm{d}x\right]$.
+              Evaluating the elementary cosine integrals:
+              $c_n = \dfrac{2}{L k_n}\left[\dfrac{3h}{L k_n}\sin\!\left(\dfrac{k_n L}{3}\right) - \dfrac{3h}{2L k_n}\left(0 - \sin\!\left(\dfrac{k_n L}{3}\right)\right)\right] = \dfrac{2}{L k_n}\cdot\dfrac{9h}{2L k_n}\sin\!\left(\dfrac{n\pi}{3}\right) = \dfrac{9h}{\pi^2}\,\dfrac{\sin(n\pi/3)}{n^2}$.
+              Whenever $n = 3m$, $\sin(3m\pi/3) = \sin(m\pi) = 0 \implies c_{3m} = 0$ identically!
+              (2) **Direct spatial energy:** Since $y_t(x, 0) = 0$,
+              $E_{\mathrm{tot}} = \int_0^{L/3} \dfrac{1}{2}T\left(\dfrac{3h}{L}\right)^2\mathrm{d}x + \int_{L/3}^L \dfrac{1}{2}T\left(-\dfrac{3h}{2L}\right)^2\mathrm{d}x = \dfrac{3 T h^2}{2 L} + \dfrac{3 T h^2}{4 L} = \dfrac{9 T h^2}{4 L}$.
+              (3) **Parseval modal sum:** Substituting $c_n$ into $E_n = \dfrac{\pi^2 T}{4 L}n^2 c_n^2$:
+              $E_n = \dfrac{\pi^2 T}{4 L}n^2\cdot\dfrac{81 h^2}{\pi^4}\dfrac{\sin^2(n\pi/3)}{n^4} = \dfrac{81 T h^2}{4\pi^2 L}\,\dfrac{\sin^2(n\pi/3)}{n^2}$.
+              For $3 \nmid n$, $\sin^2(n\pi/3) = 3/4$; for $3 \mid n$, $\sin^2(n\pi/3) = 0$. Therefore:
+              $\sum_{n=1}^\infty \dfrac{\sin^2(n\pi/3)}{n^2} = \dfrac{3}{4}\left(\sum_{n=1}^\infty \dfrac{1}{n^2} - \sum_{m=1}^\infty \dfrac{1}{(3m)^2}\right) = \dfrac{3}{4}\left(1 - \dfrac{1}{9}\right)\dfrac{\pi^2}{6} = \dfrac{3}{4}\cdot\dfrac{8}{9}\cdot\dfrac{\pi^2}{6} = \dfrac{\pi^2}{9}$.
+              Multiplying by $\dfrac{81 T h^2}{4\pi^2 L}$ gives $\sum_{n=1}^\infty E_n = \dfrac{81 T h^2}{4\pi^2 L}\cdot\dfrac{\pi^2}{9} = \dfrac{9 T h^2}{4 L} = E_{\mathrm{tot}}$ identically!
+          - kind: substitution
+            text: >-
+              With $E_{\mathrm{tot}} = 10.8\,\mathrm{mJ}$:
+              - $n = 1$: $\dfrac{E_1}{E_{\mathrm{tot}}} = \dfrac{9}{\pi^2}\cdot\dfrac{3/4}{1^2} = \dfrac{27}{4\pi^2} = 0.6839$ ($68.4\%$), so $E_1 = 0.6839 \times 10.8\,\mathrm{mJ} = 7.39\,\mathrm{mJ}$.
+              - $n = 2$: $\dfrac{E_2}{E_{\mathrm{tot}}} = \dfrac{9}{\pi^2}\cdot\dfrac{3/4}{2^2} = \dfrac{27}{16\pi^2} = 0.1710$ ($17.1\%$), so $E_2 = 0.1710 \times 10.8\,\mathrm{mJ} = 1.85\,\mathrm{mJ}$ (checking $E_2 = E_1/4$).
+          - kind: result
+            text: >-
+              $c_n = \dfrac{9h}{\pi^2}\dfrac{\sin(n\pi/3)}{n^2}$ ($c_{3m} = 0$), $E_{\mathrm{tot}} = \sum_{n=1}^\infty E_n = \dfrac{9 T h^2}{4 L} = 10.8\,\mathrm{mJ}$ identically by Parseval, with $E_1 = 7.39\,\mathrm{mJ}$ ($68.4\%$) and $E_2 = 1.85\,\mathrm{mJ}$ ($17.1\%$).
+        rubric:
+          - text: >-
+              Derives $c_n = (9h/\pi^2)\sin(n\pi/3)/n^2$ cleanly via integration by parts and proves $c_{3m} = 0$.
+            weight: 3
+          - text: >-
+              Computes $E_{\mathrm{tot}} = 9 T h^2/(4L)$ directly from $\int \tfrac12 T y_x^2\,\mathrm{d}x$.
+            weight: 2
+          - text: >-
+              Proves $\sum_{n=1}^\infty E_n = 9 T h^2/(4L)$ using $\sum 1/n^2 = \pi^2/6$ (subtracting the $3m$ terms) and computes $E_1 = 7.39\,\mathrm{mJ}$ ($68.4\%$) and $E_2 = 1.85\,\mathrm{mJ}$ ($17.1\%$).
+            weight: 3
+
+      - label: d
+        type: open
+        points: 8
+        objectives: [OBJ-11.1-3]
+        prompt: >-
+          For a general pluck position $x_p \in (0, L)$ at height $h$, the exact modal coefficients and total elastic energy are $c_n(x_p) = \dfrac{2h L^2}{\pi^2 x_p(L - x_p)}\,\dfrac{\sin(n\pi x_p/L)}{n^2}$ and $E_{\mathrm{tot}}(x_p) = \dfrac{T h^2 L}{2 x_p(L - x_p)}$.
+          (1) Evaluate the **midpoint limit** $x_p = L/2$: compare $E_{\mathrm{tot}}(L/2)$ and the fundamental energy fraction $E_1/E_{\mathrm{tot}}$ with $x_p = L/3$, explaining why plucking over the sound hole sounds warmer and mellower.
+          (2) Perform the **bridge limit** $x_p \to 0^+$ for modes obeying $n \ll L/(\pi x_p)$, both at fixed pluck height $h$ and at fixed plucking force $F_p = \dfrac{T h L}{x_p(L - x_p)}$: show how the spectral amplitude decay shifts from $1/n^2$ to $1/n$, determine the behaviour of $E_{\mathrm{tot}}$, and explain physically why picking near the guitar bridge produces a bright, metallic timbre.
+        solution:
+          - kind: law
+            text: >-
+              In static equilibrium at peak height $h$, the finger's transverse plucking force balances the two tension slopes: $F_p = T\left(\dfrac{h}{x_p} + \dfrac{h}{L - x_p}\right) = \dfrac{T h L}{x_p(L - x_p)}$, so $c_n(x_p) = \dfrac{2 F_p L}{\pi^2 T}\,\dfrac{\sin(n\pi x_p/L)}{n^2}$ and $E_{\mathrm{tot}} = \tfrac12 F_p h$.
+          - kind: manipulation
+            text: >-
+              (1) **Midpoint ($x_p = L/2$):** Here $x_p(L - x_p) = L^2/4$, giving $E_{\mathrm{tot}}(L/2) = \dfrac{2 T h^2}{L}$ (smaller than $\dfrac{9 T h^2}{4 L}$ at $L/3$, since $2 < 2.25$) and $c_n = \dfrac{8h}{\pi^2}\dfrac{\sin(n\pi/2)}{n^2}$ (all even harmonics zero!). Thus $E_1/E_{\mathrm{tot}} = \dfrac{8}{\pi^2} \approx 81.1\%$, compared with $68.4\%$ at $x_p = L/3$: concentrating over $81\%$ of the energy in $f_1$ with zero $2f_1$ makes a midpoint pluck sound noticeably warmer and mellower!
+          - kind: limit
+            text: >-
+              (2) **Bridge limit $x_p \to 0^+$:** For all low-to-mid modes satisfying $n\pi x_p/L \ll 1$, $\sin(n\pi x_p/L) \approx \dfrac{n\pi x_p}{L}$ and $L - x_p \approx L$.
+              - **At fixed height $h$:** $c_n \approx \dfrac{2h L^2}{\pi^2 x_p L}\cdot\dfrac{n\pi x_p/L}{n^2} = \dfrac{2h}{\pi n} \propto \dfrac{1}{n}$! Meanwhile $E_{\mathrm{tot}} \approx \dfrac{T h^2}{2 x_p} \to \infty$ because pulling a string right next to the rigid bridge to fixed height $h$ creates an infinite slope $h/x_p$ and demands infinite force $F_p \approx T h/x_p \to \infty$!
+              - **At realistic fixed plucking force $F_p$:** $h \approx F_p x_p/T \to 0$, $E_{\mathrm{tot}} = \tfrac12 F_p h \approx \dfrac{F_p^2 x_p}{2T} \to 0$, and $c_n \approx \dfrac{2 F_p x_p}{\pi T}\,\dfrac{1}{n}$ for $n \ll L/(\pi x_p)$ (crossing back to $1/n^2$ only above $n \sim L/(\pi x_p)$). Hence the **relative** harmonic strength $|c_n/c_1| \approx 1/n$ (instead of $1/n^2$!) keeps high overtones dramatically louder relative to $f_1$, producing the bright, twangy, metallic tone heard when picking near the bridge!
+          - kind: result
+            text: >-
+              At $x_p = L/2$, $E_{\mathrm{tot}} = 2Th^2/L$ with $81.1\%$ in $f_1$ (mellow, no even harmonics); as $x_p \to 0^+$, $\sin(n\pi x_p/L) \approx n\pi x_p/L$ shifts $|c_n/c_1|$ from $1/n^2$ to $1/n$ for $n \ll L/(\pi x_p)$ (bright metallic timbre), with $E_{\mathrm{tot}} \approx Th^2/(2x_p) \to \infty$ at fixed $h$ and $E_{\mathrm{tot}} \approx F_p^2 x_p/(2T) \to 0$ at fixed force $F_p$.
+        rubric:
+          - text: >-
+              Evaluates $x_p = L/2$ ($E_{\mathrm{tot}} = 2Th^2/L$, $E_1/E_{\mathrm{tot}} = 8/\pi^2 = 81.1\%$ vs $68.4\%$) and explains the warmer timbre.
+            weight: 3
+          - text: >-
+              Applies $\sin(n\pi x_p/L) \approx n\pi x_p/L$ as $x_p \to 0^+$ to prove the $1/n^2 \to 1/n$ spectral shift for $n \ll L/(\pi x_p)$.
+            weight: 3
+          - text: >-
+              Distinguishes fixed-$h$ ($E_{\mathrm{tot}} \to \infty$, $F_p \to \infty$) from fixed-force $F_p$ ($E_{\mathrm{tot}} \to 0$, quieter yet richer in high overtones near the bridge).
+            weight: 2
+
+  - id: Q-11-bagrut-3
+    type: bagrut
+    level: bagrut
+    title: >-
+      Standing-wave energy bookkeeping at the flat instant and sealed quarter-wavelength energy cells
+    prompt: >-
+      A uniform taut string of length $L = 1.50\,\mathrm{m}$, tension $T = 100\,\mathrm{N}$, and linear mass density $\mu = 0.010\,\mathrm{kg\,m^{-1}}$ (fixed at $x = 0$ and $x = L$) vibrates in its $n$-th pure standing mode $y(x, t) = A\sin(k_n x)\cos(\omega_n t)$ with $k_n = n\pi/L$ and $\omega_n = v k_n$. For numerical checks, take $n = 3$ and antinode amplitude $A = 5.0\,\mathrm{mm}$.
+    parts:
+      - label: a
+        type: mc
+        points: 4
+        objectives: [OBJ-11.1-5]
+        prompt: >-
+          At the flat instant $t = T_3/4 = 2.50\,\mathrm{ms}$ (when $\cos(\omega_3 t) = 0$ and $y(x, t) = 0$ everywhere along the string), compare the kinetic energy $E_K$, potential energy $E_P$, and total energy $E_{\mathrm{tot}} = E_K + E_P$ with their values at $t = 0$.
+        choices:
+          - text: >-
+              $E_P = 0$ and $E_K = E_{\mathrm{tot}}$, keeping $E_K + E_P = E_{\mathrm{tot}}$ strictly identical to its $t = 0$ value.
+            correct: true
+            feedback: >-
+              Right! At $t = 0$, $E_K = 0$ and $E_P = E_{\mathrm{tot}}$; a quarter-period later ($t = T_3/4$), all $100\%$ of the elastic energy has converted into kinetic energy ($E_K = E_{\mathrm{tot}}, E_P = 0$), keeping $E_K(t) + E_P(t) = E_{\mathrm{tot}}$ strictly constant!
+          - text: >-
+              Both $E_K = 0$ and $E_P = 0$, so the string's mechanical energy momentarily disappears twice each period.
+            feedback: >-
+              Although $y(x, t) = 0$ and $y_x(x, t) = 0$ make $E_P = 0$ at the flat instant, the transverse velocity $y_t(x, t) = -A\omega_3\sin(k_3 x)$ is at its **peak** everywhere between nodes — holding $100\%$ of $E_{\mathrm{tot}}$ as kinetic energy!
+            misconception: MC-flat-string-no-energy
+          - text: >-
+              $E_K = E_P = \tfrac12 E_{\mathrm{tot}}$, because kinetic and potential energies are always equal at every instant of any wave.
+            feedback: >-
+              Instantaneous equipartition ($E_K = E_P$ at all $t$) holds for a one-way **travelling** wave, **not** a standing wave! In a standing wave, $E_K(t) = E_{\mathrm{tot}}\sin^2(\omega_n t)$ and $E_P(t) = E_{\mathrm{tot}}\cos^2(\omega_n t)$ oscillate in exact opposition.
+          - text: >-
+              $E_K = 0$ while $E_P = E_{\mathrm{tot}}$, because tension remains stored at the nodes even when the string is flat.
+            feedback: >-
+              At $t = T_3/4$, the slope $y_x = A k_3\cos(k_3 x)\cos(\pi/2) = 0$ vanishes everywhere, including at the nodes! Thus $u_P = \tfrac12 T y_x^2 = 0$ everywhere, and all the energy is kinetic ($E_K = E_{\mathrm{tot}}$).
+
+      - label: b
+        type: numeric
+        points: 5
+        objectives: [OBJ-11.1-5]
+        prompt: >-
+          For $n = 3$, $L = 1.50\,\mathrm{m}$, $T = 100\,\mathrm{N}$, $\mu = 0.010\,\mathrm{kg\,m^{-1}}$, and $A = 5.0\,\mathrm{mm}$, compute the total mechanical energy $E_{\mathrm{tot}}$ of the standing mode (in $\mathrm{mJ}$).
+        answer: 37.0
+        unit: mJ
+        tolerance: 0.03
+        correctFeedback: >-
+          With $k_3 = 3\pi/L = 3\pi/1.50 = 2\pi\,\mathrm{m^{-1}}$ and $A = 5.0 \times 10^{-3}\,\mathrm{m}$, the total mode energy is $E_{\mathrm{tot}} = \tfrac14 T L k_3^2 A^2 = \tfrac14(100)(1.50)(4\pi^2)(25 \times 10^{-6}) = 3.75\pi^2 \times 10^{-3}\,\mathrm{J} = 37.0\,\mathrm{mJ}$. (Checking via kinetic energy: $v = 100\,\mathrm{m\,s^{-1}}$, $\omega_3 = 200\pi\,\mathrm{rad\,s^{-1}}$, $\tfrac14\mu L\omega_3^2 A^2 = 3.75\pi^2\,\mathrm{mJ} = 37.0\,\mathrm{mJ}$!)
+        wrongFeedback: >-
+          Compute $k_3 = 3\pi/L$, substitute into $E_{\mathrm{tot}} = \tfrac14 T L k_3^2 A^2$ with $A = 5.0 \times 10^{-3}\,\mathrm{m}$, and convert joules to millijoules.
+        commonWrong:
+          - value: 74
+            feedback: >-
+              $74.0\,\mathrm{mJ}$ omits the spatial average $\langle\cos^2(k_3 x)\rangle = 1/2$ (computing $\tfrac12 T L k_3^2 A^2$ instead of $\tfrac14 T L k_3^2 A^2$). Dividing by $2$ gives $37.0\,\mathrm{mJ}$.
+          - value: 18.5
+            feedback: >-
+              $18.5\,\mathrm{mJ}$ is the time-averaged kinetic energy $\langle E_K \rangle = \tfrac12 E_{\mathrm{tot}}$ (not total energy $E_{\mathrm{tot}} = E_K + E_P = 37.0\,\mathrm{mJ}$).
+          - value: 4.11
+            feedback: >-
+              $4.11\,\mathrm{mJ}$ uses $n = 1$ ($k_1 = \pi/L$) instead of $n = 3$ ($k_3 = 3\pi/L$). Since $E_n \propto n^2$, multiplying by $9$ gives $37.0\,\mathrm{mJ}$.
+
+      - label: c
+        type: open
+        points: 8
+        objectives: [OBJ-11.1-5]
+        prompt: >-
+          (1) For $y(x, t) = A\sin(k_n x)\cos(\omega_n t)$ ($k_n = n\pi/L$, $\omega_n = v k_n$, $v = \sqrt{T/\mu}$), compute the kinetic and potential energy densities $u_K(x, t) = \tfrac12\mu y_t^2$ and $u_P(x, t) = \tfrac12 T y_x^2$, integrate both over $[0, L]$ to find $E_K(t)$ and $E_P(t)$, and prove that $E_{\mathrm{tot}} = E_K(t) + E_P(t) = \tfrac14 T L k_n^2 A^2 = \tfrac14\mu L\omega_n^2 A^2$ is strictly constant in time (verifying $E_{\mathrm{tot}} = 37.0\,\mathrm{mJ}$ for $n = 3$).
+          (2) Derive the instantaneous energy flux $P(x, t) = -T y_x y_t = \tfrac14 T A^2 k_n\omega_n\sin(2k_n x)\sin(2\omega_n t)$, verify the local conservation law $\partial_t u + \partial_x P = 0$ directly by differentiation, and prove that the time-averaged flux $\langle P(x, t) \rangle = 0$ at every position $x$.
+        solution:
+          - kind: law
+            text: >-
+              On an ideal string, $u_K = \tfrac12\mu y_t^2$, $u_P = \tfrac12 T y_x^2$, $u = u_K + u_P$, and energy flux is $P = -T y_x y_t$, obeying local energy conservation $\partial_t u + \partial_x P = 0$.
+          - kind: manipulation
+            text: >-
+              (1) **Energy densities and time-independent total energy:**
+              Differentiating $y(x, t) = A\sin(k_n x)\cos(\omega_n t)$:
+              $y_t = -A\omega_n\sin(k_n x)\sin(\omega_n t)$, $\quad y_x = A k_n\cos(k_n x)\cos(\omega_n t)$.
+              Using $\mu\omega_n^2 = \mu(T/\mu)k_n^2 = T k_n^2$:
+              $u_K(x, t) = \tfrac12\mu A^2\omega_n^2\sin^2(k_n x)\sin^2(\omega_n t) = \tfrac12 T A^2 k_n^2\sin^2(k_n x)\sin^2(\omega_n t)$,
+              $u_P(x, t) = \tfrac12 T A^2 k_n^2\cos^2(k_n x)\cos^2(\omega_n t)$.
+              Since $\int_0^L \sin^2(k_n x)\,\mathrm{d}x = \int_0^L \cos^2(k_n x)\,\mathrm{d}x = L/2$:
+              $E_K(t) = \tfrac14\mu L\omega_n^2 A^2\sin^2(\omega_n t) = E_{\mathrm{tot}}\sin^2(\omega_n t)$,
+              $E_P(t) = \tfrac14 T L k_n^2 A^2\cos^2(\omega_n t) = E_{\mathrm{tot}}\cos^2(\omega_n t)$.
+              Summing yields $E_K(t) + E_P(t) = E_{\mathrm{tot}}(\sin^2(\omega_n t) + \cos^2(\omega_n t)) = E_{\mathrm{tot}} = \tfrac14 T L k_n^2 A^2 = \tfrac14\mu L\omega_n^2 A^2$, strictly independent of $t$!
+              (2) **Energy flux, continuity equation, and zero mean flux:**
+              $P(x, t) = -T y_x y_t = T A^2 k_n\omega_n\sin(k_n x)\cos(k_n x)\sin(\omega_n t)\cos(\omega_n t) = \tfrac14 T A^2 k_n\omega_n\sin(2k_n x)\sin(2\omega_n t)$.
+              Direct differentiation check of $\partial_t u + \partial_x P$:
+              $\partial_t u = \tfrac12 T A^2 k_n^2\omega_n\left[\sin^2(k_n x) - \cos^2(k_n x)\right]\sin(2\omega_n t) = -\tfrac12 T A^2 k_n^2\omega_n\cos(2k_n x)\sin(2\omega_n t)$,
+              $\partial_x P = +\tfrac12 T A^2 k_n^2\omega_n\cos(2k_n x)\sin(2\omega_n t)$,
+              so $\partial_t u + \partial_x P = 0$ identically!
+              Averaging over one period $T_n = 2\pi/\omega_n$:
+              $\langle P(x, t) \rangle = \tfrac14 T A^2 k_n\omega_n\sin(2k_n x)\cdot\dfrac{1}{T_n}\int_0^{T_n}\sin(2\omega_n t)\,\mathrm{d}t = 0$ for every $x \in [0, L]$!
+          - kind: substitution
+            text: >-
+              For $n = 3$, $L = 1.50\,\mathrm{m}$, $T = 100\,\mathrm{N}$, $\mu = 0.010\,\mathrm{kg\,m^{-1}}$, $A = 5.0 \times 10^{-3}\,\mathrm{m}$:
+              $v = \sqrt{100/0.010} = 100\,\mathrm{m\,s^{-1}}$, $k_3 = 3\pi/1.50 = 2\pi\,\mathrm{m^{-1}}$, $\omega_3 = 200\pi\,\mathrm{rad\,s^{-1}}$ ($f_3 = 100\,\mathrm{Hz}$),
+              $E_{\mathrm{tot}} = \tfrac14(100)(1.50)(2\pi)^2(5.0 \times 10^{-3})^2 = 3.75\pi^2\,\mathrm{mJ} = 37.0\,\mathrm{mJ}$.
+          - kind: result
+            text: >-
+              $E_K(t) = E_{\mathrm{tot}}\sin^2(\omega_n t)$, $E_P(t) = E_{\mathrm{tot}}\cos^2(\omega_n t)$, $E_{\mathrm{tot}} = \tfrac14 T L k_n^2 A^2 = 37.0\,\mathrm{mJ}$ (constant); $P(x, t) = \tfrac14 T A^2 k_n\omega_n\sin(2k_n x)\sin(2\omega_n t)$ obeys $\partial_t u + \partial_x P = 0$ identically and has $\langle P \rangle = 0$ everywhere.
+        rubric:
+          - text: >-
+              Derives $u_K$, $u_P$, $E_K(t) = E_{\mathrm{tot}}\sin^2(\omega_n t)$, and $E_P(t) = E_{\mathrm{tot}}\cos^2(\omega_n t)$, proving $E_{\mathrm{tot}} = \tfrac14 T L k_n^2 A^2$ is constant in time.
+            weight: 3
+          - text: >-
+              Derives $P(x, t) = \tfrac14 T A^2 k_n\omega_n\sin(2k_n x)\sin(2\omega_n t)$, verifies $\partial_t u + \partial_x P = 0$ explicitly, and proves $\langle P \rangle = 0$ everywhere.
+            weight: 3
+          - text: >-
+              Substitutes $n = 3$ parameters cleanly to verify $v = 100\,\mathrm{m\,s^{-1}}$, $k_3 = 2\pi\,\mathrm{m^{-1}}$, $\omega_3 = 200\pi\,\mathrm{rad\,s^{-1}}$, and $E_{\mathrm{tot}} = 37.0\,\mathrm{mJ}$.
+            weight: 2
+
+      - label: d
+        type: open
+        points: 8
+        objectives: [OBJ-11.1-5]
+        prompt: >-
+          (1) Show from $P(x, t) = \tfrac14 T A^2 k_n\omega_n\sin(2k_n x)\sin(2\omega_n t)$ that energy flux vanishes identically at **both** nodes and antinodes, partitioning the string into $2n$ sealed quarter-wavelength ($\lambda_n/4$) energy cells; state the cell length and energy per cell for $n = 3$, and compute the peak instantaneous energy flux $P_{\max}$ inside a cell (in $\mathrm{W}$).
+          (2) Perform **two limit checks** on $E_{\mathrm{tot}} = \tfrac14 T L k_n^2 A^2 = \tfrac14\mu L\omega_n^2 A^2$, $P_{\max} = \tfrac14 T A^2 k_n\omega_n$, and the cell size $\lambda_n/4 = L/(2n)$: (i) the high-mode limit $n \to \infty$ at fixed amplitude $A$ (including where the linear small-slope model breaks down), and (ii) the zero-frequency / static limit $\omega \to 0$ (e.g. $T \to 0$ at fixed $\mu, k_n, A$, or $k \to 0$ at fixed $T, A$).
+        solution:
+          - kind: law
+            text: >-
+              $P(x, t) = \tfrac14 T A^2 k_n\omega_n\sin(2k_n x)\sin(2\omega_n t)$ vanishes at all $t$ whenever $\sin(2k_n x) = 0$, i.e. $x = m\pi/(2k_n) = m\lambda_n/4$.
+          - kind: manipulation
+            text: >-
+              (1) **Quarter-wavelength cells and peak flux:** At every **node** ($x = m\lambda_n/2$), $y_t = 0$; at every **antinode** ($x = (m + \tfrac12)\lambda_n/2$), $y_x = 0$. Therefore $P = -T y_x y_t = 0$ seals both endpoints of every $\lambda_n/4$ interval! Over $0 \le x \le L = n\lambda_n/2$, there are exactly $2n$ sealed cells, each conserving its own energy $E_{\mathrm{cell}} = E_{\mathrm{tot}}/(2n)$ as energy flows from the node end ($u_P$ peak at $t = 0$) to the antinode end ($u_K$ peak at $t = T_n/4$) and back twice per period.
+              For $n = 3$: $2n = 6$ sealed cells, each of length $\lambda_3/4 = L/6 = 1.50/6 = 0.25\,\mathrm{m} = 25\,\mathrm{cm}$ and energy $E_{\mathrm{cell}} = 37.0/6 = 6.17\,\mathrm{mJ}$.
+              Peak instantaneous flux at cell midpoints ($2k_3 x = \pi/2$, $2\omega_3 t = \pi/2$):
+              $P_{\max} = \dfrac{1}{4} T A^2 k_3\omega_3 = \dfrac{1}{4}(100\,\mathrm{N})(5.0 \times 10^{-3}\,\mathrm{m})^2(2\pi\,\mathrm{m^{-1}})(200\pi\,\mathrm{s^{-1}}) = 0.25\pi^2\,\mathrm{W} \approx 2.47\,\mathrm{W}$!
+          - kind: limit
+            text: >-
+              (2) **Two limit checks:**
+              - **High-mode limit $n \to \infty$ at fixed $A$:** Since $k_n = n\pi/L$ and $\omega_n = n\pi v/L$, $E_{\mathrm{tot}} \propto n^2 \to \infty$ and $P_{\max} \propto n^2 \to \infty$ while each sealed cell shrinks as $\lambda_n/4 = L/(2n) \to 0$. Physically, holding fixed amplitude $A$ while cramming more oscillations into $L$ drives the maximum slope $|y_x|_{\max} = k_n A = n\pi A/L \to \infty$, so the linear small-slope wave model ($|y_x| \ll 1$) breaks down once $n \gtrsim L/(\pi A)$!
+              - **Zero-frequency limit $\omega \to 0$:** Taking $T \to 0$ at fixed $\mu, k_n, A$ gives $v = \sqrt{T/\mu} \to 0$, $\omega_n \to 0$, $E_{\mathrm{tot}} = \tfrac14 T L k_n^2 A^2 \to 0$, and $P_{\max} = \tfrac14 T A^2 k_n\omega_n \to 0$ (a limp string with zero tension has zero restoring stiffness and stores no elastic energy!). Equivalently, taking $k \to 0$ at fixed $T, A$ ($\lambda \to \infty$) gives zero slope $y_x \to 0$ and $\omega \to 0$, so $E_{\mathrm{tot}} \to 0$ and $P_{\max} \to 0$ (rigid flat translation).
+          - kind: result
+            text: >-
+              $P = 0$ at all nodes and antinodes forms $2n = 6$ sealed cells of length $25\,\mathrm{cm}$, energy $6.17\,\mathrm{mJ}$, and peak internal flux $P_{\max} = 2.47\,\mathrm{W}$; as $n \to \infty$, $E_{\mathrm{tot}}, P_{\max} \propto n^2 \to \infty$ and $\lambda_n/4 \to 0$ (breaking $|k_n A| \ll 1$), while as $\omega \to 0$, both $E_{\mathrm{tot}} \to 0$ and $P_{\max} \to 0$.
+        rubric:
+          - text: >-
+              Shows that $P = 0$ at both nodes ($y_t = 0$) and antinodes ($y_x = 0$) seals $2n = 6$ cells of length $25\,\mathrm{cm}$ and $E_{\mathrm{cell}} = 6.17\,\mathrm{mJ}$, and computes $P_{\max} = 0.25\pi^2 = 2.47\,\mathrm{W}$.
+            weight: 3
+          - text: >-
+              Evaluates the $n \to \infty$ limit ($E_{\mathrm{tot}}, P_{\max} \propto n^2 \to \infty$, cell size $L/(2n) \to 0$) and identifies breakdown of the small-slope assumption $|k_n A| \ll 1$.
+            weight: 3
+          - text: >-
+              Evaluates the $\omega \to 0$ limit ($T \to 0$ or $k \to 0$), showing $E_{\mathrm{tot}} \to 0$ and $P_{\max} \to 0$ with clear physical interpretation.
+            weight: 2
+
+  - id: Q-11-bagrut-4
+    type: bagrut
+    level: bagrut
+    title: >-
+      Struck piano string: velocity initial data, suppressing the 7th harmonic, and struck vs plucked spectra
+    prompt: >-
+      A fixed–fixed piano string of length $L = 0.70\,\mathrm{m}$, tension $T = 490\,\mathrm{N}$, and linear mass density $\mu = 4.0\,\mathrm{g\,m^{-1}}$ starts completely flat ($y(x, 0) = 0$) and is struck by a felt hammer centred at $x_h = L/7 = 0.10\,\mathrm{m}$. Immediately after impact ($t = 0$), the hammer imparts a uniform transverse velocity $v_0(x) = V_0$ across a narrow contact interval $[x_h - w/2, x_h + w/2]$ ($w \ll L$) and $v_0(x) = 0$ everywhere else.
+    parts:
+      - label: a
+        type: mc
+        points: 4
+        objectives: [OBJ-11.1-3, OBJ-11.1-4]
+        prompt: >-
+          Why do piano builders position the hammer to strike near $x_h = L/7$ rather than at the string's midpoint $L/2$?
+        choices:
+          - text: >-
+              Because the dissonant 7th harmonic has a node at $x = L/7$ and is suppressed ($b_7 = 0$), while all six lower harmonics ($n = 1, \dots, 6$) remain active (whereas $L/2$ would silence all even harmonics including the octave $2f_1$).
+            correct: true
+            feedback: >-
+              Right! In the Western musical scale, $7f_1$ clashes noticeably with the consonant chord tones ($1, 2, 3, 4, 5, 6$). Placing the hammer at $x_h = L/7$ puts a node of $n = 7$ (and $14, 21, \dots$) under the strike, keeping the warm lower harmonics intact!
+          - text: >-
+              Because striking at $L/7$ excites only the fundamental frequency $f_1$ with zero overtones.
+            feedback: >-
+              Striking at $L/7$ excites an entire rich ladder of harmonics ($f_1, 2f_1, 3f_1, 4f_1, 5f_1, 6f_1, 8f_1, \dots$)! Only multiples of $7$ vanish.
+            misconception: MC-pluck-single-frequency
+          - text: >-
+              Because $x_h = L/7$ is an antinode of the 7th harmonic, boosting $7f_1$ to make the piano sound louder.
+            feedback: >-
+              Check $\sin(7\pi(L/7)/L) = \sin(\pi) = 0$: $x = L/7$ is a **node** of $n = 7$, so striking there **eliminates** $7f_1$ rather than boosting it!
+          - text: >-
+              Because a piano string has a free end at the soundboard, so $L/7$ is the only location where odd harmonics can be excited.
+            feedback: >-
+              A piano string is clamped at both ends (fixed–fixed, supporting both even and odd harmonics), and odd harmonics are non-zero almost everywhere along the string.
+
+      - label: b
+        type: numeric
+        points: 5
+        objectives: [OBJ-11.1-2, OBJ-11.1-3]
+        prompt: >-
+          For this piano string ($L = 0.70\,\mathrm{m}$, $T = 490\,\mathrm{N}$, $\mu = 4.0\,\mathrm{g\,m^{-1}}$), compute the frequency $f_7$ of the lowest harmonic silenced by striking at $x_h = L/7$ (in $\mathrm{Hz}$).
+        answer: 1750
+        unit: Hz
+        tolerance: 0.03
+        correctFeedback: >-
+          Converting $\mu = 4.0\,\mathrm{g\,m^{-1}} = 0.0040\,\mathrm{kg\,m^{-1}}$, the wave speed is $v = \sqrt{T/\mu} = \sqrt{490/0.0040} = \sqrt{122{,}500} = 350\,\mathrm{m\,s^{-1}}$. The fundamental is $f_1 = \dfrac{v}{2L} = \dfrac{350}{1.40} = 250\,\mathrm{Hz}$, and the lowest harmonic silenced at $x_h = L/7$ is $n = 7$: $f_7 = 7 f_1 = 7(250) = 1750\,\mathrm{Hz}$.
+        wrongFeedback: >-
+          Convert $\mu$ to $\mathrm{kg\,m^{-1}}$, compute $v = \sqrt{T/\mu}$ and $f_1 = v/(2L)$, then multiply by $n = 7$ (the lowest mode with a node at $L/7$).
+        commonWrong:
+          - value: 250
+            feedback: >-
+              $250\,\mathrm{Hz}$ is the **fundamental** frequency $f_1$. The lowest silenced harmonic at $x_h = L/7$ is $n = 7$, so $f_7 = 7 f_1 = 1750\,\mathrm{Hz}$.
+          - value: 875
+            feedback: >-
+              $875\,\mathrm{Hz} = 7v/(4L)$ uses the fixed–free formula instead of the fixed–fixed formula $f_n = n v/(2L)$, which gives $1750\,\mathrm{Hz}$.
+          - value: 3500
+            feedback: >-
+              $3500\,\mathrm{Hz} = 7v/L$ omits the factor of $2$ in $f_n = n v/(2L)$. Dividing by $2$ gives $1750\,\mathrm{Hz}$.
+          - value: 55.3
+            feedback: >-
+              $55.3\,\mathrm{Hz}$ omits converting $\mu$ from $\mathrm{g\,m^{-1}}$ to $\mathrm{kg\,m^{-1}}$ ($0.0040\,\mathrm{kg\,m^{-1}}$). Using SI units gives $v = 350\,\mathrm{m\,s^{-1}}$ and $f_7 = 1750\,\mathrm{Hz}$.
+
+      - label: c
+        type: open
+        points: 8
+        objectives: [OBJ-11.1-3, OBJ-11.1-4]
+        prompt: >-
+          (1) Starting from the general fixed–fixed modal sum $y(x, t) = \sum_{n=1}^\infty \left[a_n\cos(\omega_n t) + b_n\sin(\omega_n t)\right]\sin(k_n x)$ ($k_n = n\pi/L$, $\omega_n = n\pi v/L$), impose $y(x, 0) = 0$ and $y_t(x, 0) = v_0(x)$ using orthogonality to derive $a_n = 0$ and $b_n = \dfrac{2}{\omega_n L}\int_0^L v_0(x)\sin(k_n x)\,\mathrm{d}x$.
+          (2) Evaluate this integral for the uniform boxcar velocity $v_0(x) = V_0$ on $[x_h - w/2, x_h + w/2]$ to derive
+          $$b_n = \frac{2 V_0 w}{\pi v}\,\frac{\sin(n\pi x_h/L)}{n}\,\frac{\sin(n\pi w/(2L))}{n\pi w/(2L)}.$$
+          (3) Confirm that $b_{7m} = 0$ for $x_h = L/7$, and compute the amplitude ratio $|b_2/b_1|$ in the narrow-hammer regime ($w \ll L/2$) for $x_h = L/7$, comparing it with $|c_2/c_1|$ for a triangular **pluck** at the exact same point $x_p = L/7$.
+        solution:
+          - kind: law
+            text: >-
+              Each mode $n$ obeys $\ddot q_n + \omega_n^2 q_n = 0$ with $q_n(t) = a_n\cos(\omega_n t) + b_n\sin(\omega_n t)$, and $\int_0^L \sin(k_m x)\sin(k_n x)\,\mathrm{d}x = \tfrac{L}{2}\delta_{mn}$.
+          - kind: manipulation
+            text: >-
+              (1) **Modal projection for velocity initial data:**
+              Setting $t = 0$ gives $y(x, 0) = \sum_{n=1}^\infty a_n\sin(k_n x) = 0 \implies a_n = 0$ for every $n$ (every struck mode evolves purely as $\sin(\omega_n t)$!).
+              Differentiating in time and setting $t = 0$: $y_t(x, 0) = \sum_{n=1}^\infty \omega_n b_n\sin(k_n x) = v_0(x)$. Multiplying by $\sin(k_m x)$ and integrating over $[0, L]$ yields $\tfrac{L}{2}\omega_m b_m = \int_0^L v_0(x)\sin(k_m x)\,\mathrm{d}x$, hence:
+              $b_n = \dfrac{2}{\omega_n L}\int_0^L v_0(x)\sin(k_n x)\,\mathrm{d}x$.
+              (2) **Boxcar hammer evaluation:**
+              $\int_{x_h - w/2}^{x_h + w/2} \sin(k_n x)\,\mathrm{d}x = \left[-\dfrac{\cos(k_n x)}{k_n}\right]_{x_h - w/2}^{x_h + w/2} = \dfrac{\cos(k_n x_h - k_n w/2) - \cos(k_n x_h + k_n w/2)}{k_n} = \dfrac{2\sin(k_n x_h)\sin(k_n w/2)}{k_n}$.
+              Using $\omega_n L = n\pi v$ and $k_n = n\pi/L$, multiply and divide by $w$:
+              $b_n = \dfrac{2 V_0}{n\pi v}\cdot\dfrac{2\sin(n\pi x_h/L)\sin(n\pi w/(2L))}{n\pi/L} = \dfrac{2 V_0 w}{\pi v}\,\dfrac{\sin(n\pi x_h/L)}{n}\,\dfrac{\sin(n\pi w/(2L))}{n\pi w/(2L)}$.
+          - kind: substitution
+            text: >-
+              (3) **Strike at $x_h = L/7$:** Whenever $n = 7m$, $\sin(7m\pi/7) = \sin(m\pi) = 0 \implies b_{7m} = 0$ identically!
+              For $w \ll L/2$, $\dfrac{\sin(n\pi w/(2L))}{n\pi w/(2L)} \approx 1$ for $n = 1, 2$, so:
+              $\left|\dfrac{b_2}{b_1}\right| = \dfrac{\sin(2\pi/7)/2}{\sin(\pi/7)/1} = \dfrac{2\sin(\pi/7)\cos(\pi/7)}{2\sin(\pi/7)} = \cos\!\left(\dfrac{\pi}{7}\right) \approx 0.901$!
+              By contrast, a triangular **pluck** at $x_p = L/7$ decays as $\sin(n\pi/7)/n^2$, giving $\left|\dfrac{c_2}{c_1}\right| = \dfrac{\sin(2\pi/7)/4}{\sin(\pi/7)/1} = \dfrac{1}{2}\cos\!\left(\dfrac{\pi}{7}\right) \approx 0.450$ — the struck piano string excites an octave **twice as strong** relative to $f_1$ as a pluck at the same location!
+          - kind: result
+            text: >-
+              $a_n = 0$, $b_n = \dfrac{2 V_0 w}{\pi v}\dfrac{\sin(n\pi x_h/L)}{n}\dfrac{\sin(n\pi w/(2L))}{n\pi w/(2L)}$ ($b_{7m} = 0$ at $x_h = L/7$); for narrow $w$, $|b_2/b_1| = \cos(\pi/7) \approx 0.901$, exactly twice the plucked ratio $|c_2/c_1| = 0.450$.
+        rubric:
+          - text: >-
+              Proves $a_n = 0$ (pure $\sin(\omega_n t)$ evolution) and $b_n = \dfrac{2}{\omega_n L}\int_0^L v_0(x)\sin(k_n x)\,\mathrm{d}x$ from initial conditions and orthogonality.
+            weight: 2
+          - text: >-
+              Evaluates the boxcar integral cleanly using the cosine-difference identity to obtain the exact formula for $b_n$.
+            weight: 3
+          - text: >-
+              Verifies $b_{7m} = 0$ at $x_h = L/7$ and computes $|b_2/b_1| = \cos(\pi/7) \approx 0.901$ versus the plucked ratio $\tfrac12\cos(\pi/7) \approx 0.450$.
+            weight: 3
+
+      - label: d
+        type: open
+        points: 8
+        objectives: [OBJ-11.1-3, OBJ-11.1-4]
+        prompt: >-
+          (1) Compare the spectral amplitude decay of a struck string ($b_n$) with a plucked string ($c_n \propto 1/n^2$), distinguishing the low-mode regime ($n \ll L/w$, where $|b_n| \propto 1/n$) from the high-mode regime ($n \gg L/w$, where $|b_n| \propto 1/n^2$) — and explain why soft, wide felt hammers sound warmer than hard, narrow hammers.
+          (2) Perform **two limit checks** on $b_n$: (i) the **point-impulse limit** $w \to 0$ at fixed hammer impulse $J = \mu V_0 w$ (checking what happens to both $b_n$ and the total kinetic energy $\sum_{n=1}^\infty E_n$), and (ii) the **full-string uniform kick** $w \to L$ with $x_h = L/2$ (checking $b_n$ for even and odd $n$ directly against $\dfrac{2}{\omega_n L}\int_0^L V_0\sin(k_n x)\,\mathrm{d}x$).
+        solution:
+          - kind: law
+            text: >-
+              $b_n = \dfrac{2 V_0 w}{\pi v}\,\dfrac{\sin(n\pi x_h/L)}{n}\,\dfrac{\sin(n\pi w/(2L))}{n\pi w/(2L)}$, and modal energy is $E_n = \tfrac14\mu L\omega_n^2 b_n^2 = \tfrac14\mu L v_n^2$ (with $v_n = \omega_n b_n$).
+          - kind: manipulation
+            text: >-
+              (1) **Two spectral decay regimes ($1/n$ vs $1/n^2$):**
+              - For $n \ll L/(\pi w)$ ($\lambda_n \gg w$), $\dfrac{\sin(n\pi w/(2L))}{n\pi w/(2L)} \approx 1$, so the amplitude envelope decays slowly as **$|b_n| \propto 1/n$** (much brighter than a triangular pluck's $1/n^2$!).
+              - For $n \gg L/(\pi w)$ ($\lambda_n \lesssim w$), the finite-width factor drops as $\dfrac{2L}{n\pi w}$, so the combined amplitude envelope rolls over to **$|b_n| \propto 1/n^2$**! A wider, softer felt hammer lowers the crossover $n_c \sim L/(\pi w)$, suppressing harsh high partials above $n_c$ and yielding a warmer tone, whereas a hard narrow hammer pushes $n_c$ high and sounds bright and metallic.
+          - kind: limit
+            text: >-
+              (2) **Two limit checks:**
+              - **Point-impulse limit $w \to 0$ at fixed impulse $J = \mu V_0 w$:** Here $V_0 w = J/\mu$ stays finite and $\dfrac{\sin(n\pi w/(2L))}{n\pi w/(2L)} \to 1$ for every $n$, giving $b_n \to \dfrac{2J}{\pi\mu v}\,\dfrac{\sin(n\pi x_h/L)}{n} = \dfrac{2J}{\pi Z}\,\dfrac{\sin(n\pi x_h/L)}{n}$ ($1/n$ for all $n$!). Consequently the modal energy $E_n = \tfrac14\mu L\omega_n^2 b_n^2 = \dfrac{J^2}{\mu L}\sin^2(n\pi x_h/L)$ does **not** decay with $n$, so $\sum_{n=1}^\infty E_n \to \infty$: an ideal zero-width $\delta$-kick imparts infinite kinetic energy ($E_K = \tfrac12 J^2/(\mu w) \to \infty$), proving why physical hammers must have finite width $w > 0$!
+              - **Full-string uniform kick ($w \to L$, $x_h = L/2$):** Substituting $w = L$ and $x_h = L/2$ gives $b_n = \dfrac{2 V_0 L}{\pi v}\,\dfrac{\sin(n\pi/2)}{n}\,\dfrac{\sin(n\pi/2)}{n\pi/2} = \dfrac{4 V_0 L}{\pi^2 v}\,\dfrac{\sin^2(n\pi/2)}{n^2} = \dfrac{4 V_0}{\pi\omega_1 n^2}\sin^2(n\pi/2)$: identically $0$ for all even $n$, and $\dfrac{4 V_0}{\pi\omega_1 n^2}$ for odd $n$ — matching direct integration $\dfrac{2}{\omega_n L}\int_0^L V_0\sin(n\pi x/L)\,\mathrm{d}x = \dfrac{2 V_0}{\omega_n n\pi}[1 - (-1)^n]$ identically!
+          - kind: result
+            text: >-
+              A struck string decays as $1/n$ for $n \ll L/(\pi w)$ and crosses to $1/n^2$ for $n \gg L/(\pi w)$ (wider felt lowers the cutoff $n_c$); $w \to 0$ at fixed $J$ gives $b_n \propto 1/n$ with divergent energy $\sum E_n \to \infty$, while $w \to L$ at $x_h = L/2$ gives $b_n = 0$ (even) and $4V_0/(\pi\omega_1 n^2)$ (odd).
+        rubric:
+          - text: >-
+              Contrasts the $1/n$ ($n \ll L/(\pi w)$) and $1/n^2$ ($n \gg L/(\pi w)$) regimes against the plucked $1/n^2$ law and explains the acoustic effect of felt hammer width $w$.
+            weight: 3
+          - text: >-
+              Evaluates the point-impulse limit $w \to 0$ at fixed $J = \mu V_0 w$, obtaining $b_n = (2J/(\pi Z))\sin(n\pi x_h/L)/n$ and explaining why $\sum E_n$ diverges.
+            weight: 3
+          - text: >-
+              Evaluates the full-string uniform kick limit $w \to L, x_h = L/2$ ($b_{2m} = 0$, $b_{2m-1} = 4V_0/(\pi\omega_1(2m-1)^2)$) and verifies against direct integration.
+            weight: 2

@@ -1,0 +1,39 @@
+# Terms introduced in lesson 11.1 (standing waves and cavities).
+- id: standing-wave
+  term: { en: standing wave, he: גל עומד }
+  definition:
+    en: 'A stationary oscillation pattern $y(x,t) = 2A\sin(kx)\sin(\omega t)$ formed by superposing two equal counter-propagating travelling waves; its nodes stay fixed and its time-averaged energy flux is zero everywhere.'
+    he: 'תבנית תנודה נייחת $y(x,t) = 2A\sin(kx)\sin(\omega t)$ הנוצרת מסופרפוזיציה של שני גלים מתקדמים שווים בכיוונים מנוגדים; נקודות הצומת שלה נייחות ושטף האנרגיה הממוצע בזמן שלה הוא אפס בכל מקום.'
+  lesson: '11.1'
+- id: node
+  term: { en: node, he: נקודת צומת }
+  definition:
+    en: 'A fixed position along a standing wave where destructive interference holds displacement identically zero ($y(x_0,t) = 0$ for all $t$); adjacent nodes are spaced by $\lambda/2$ and block energy flow across them.'
+    he: 'מיקום קבוע לאורך גל עומד שבו התאבכות הורסת מקבעת את ההעתק לאפס זהותית ($y(x_0,t) = 0$ לכל $t$); נקודות צומת סמוכות מרוחקות $\lambda/2$ זו מזו וחוסמות מעבר אנרגיה דרכן.'
+  lesson: '11.1'
+- id: antinode
+  term: { en: antinode, he: בטן }
+  definition:
+    en: 'A position halfway between adjacent nodes of a standing wave where the oscillation amplitude reaches its spatial maximum ($2A$) and the spatial slope $y_x$ vanishes identically.'
+    he: 'מיקום באמצע הדרך בין שתי נקודות צומת סמוכות של גל עומד, שבו משרעת התנודה מגיעה למקסימום המרחבי שלה ($2A$) והשיפוע המרחבי $y_x$ מתאפס זהותית.'
+  lesson: '11.1'
+- id: boundary-condition
+  term: { en: boundary condition, he: תנאי שפה }
+  definition:
+    en: 'A physical constraint imposed at the ends of a finite domain — such as $y = 0$ (fixed) or $y_x = 0$ (free) — that selects a discrete ladder of allowed wavenumbers $k_n$ and eigenfunctions.'
+    he: 'אילוץ פיזיקלי המוכתב בקצות תחום סופי — כגון $y = 0$ (קצה קבוע) או $y_x = 0$ (קצה חופשי) — הבורר סולם בדיד של מספרי גל מותרים $k_n$ ופונקציות עצמיות.'
+  lesson: '11.1'
+- id: overtone
+  term: { en: overtone, he: צליל עילי }
+  reject: ['אוברטון']
+  definition:
+    en: 'Any standing mode above the fundamental frequency $f_1$; on a fixed–fixed string the overtones are all integer harmonics $2f_1, 3f_1, \dots$, whereas a fixed–free cavity supports only odd harmonics $3f_1, 5f_1, \dots$.'
+    he: 'כל אופן עומד מעל תדירות היסוד $f_1$; במיתר קבוע–קבוע הצלילים העיליים הם כל ההרמוניות השלמות $2f_1, 3f_1, \dots$, ואילו בחלל קבוע–חופשי מתקיימות רק הרמוניות אי-זוגיות $3f_1, 5f_1, \dots$.'
+  lesson: '11.1'
+- id: eigenfunction
+  term: { en: eigenfunction, he: פונקציה עצמית }
+  symbol: '\phi_n(x)'
+  definition:
+    en: 'A spatial mode shape $\phi_n(x)$ satisfying the boundary-value problem $\phi_n'''' = -k_n^2\phi_n$ and the endpoint constraints, forming an orthonormal basis for expanding any initial string profile.'
+    he: 'צורת אופן מרחבית $\phi_n(x)$ המקיימת את בעיית השפה $\phi_n'''' = -k_n^2\phi_n$ ואת אילוצי הקצוות, ומהווה בסיס אורתונורמלי לפיתוח כל צורה התחלתית של המיתר.'
+  lesson: '11.1'

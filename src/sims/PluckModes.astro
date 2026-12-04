@@ -1,0 +1,7 @@
+---
+/** Interactive plucked-string modal synthesis and harmonic spectrum figure for lesson MDX: <Spread figure={PluckModes} figureProps={{ pluckFrac: 0.5, nModes: 12 }}>. */
+import PluckModes, { type PluckModesProps } from './PluckModes';
+type Props = PluckModesProps;
+---
+
+<PluckModes client:visible {...Astro.props} />

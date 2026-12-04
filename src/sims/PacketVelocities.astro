@@ -1,0 +1,7 @@
+---
+/** Interactive dispersive wave-packet phase & group velocity figure for lesson MDX: <Spread figure={PacketVelocities} figureProps={{ family: 'water', k0: 4.0, sigma0: 3.0 }}>. */
+import PacketVelocities, { type PacketVelocitiesProps } from './PacketVelocities';
+type Props = PacketVelocitiesProps;
+---
+
+<PacketVelocities client:visible {...Astro.props} />

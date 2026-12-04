@@ -1,0 +1,7 @@
+---
+/** Interactive two-wavenumber spatial beat packet & space-time worldline figure for lesson MDX: <Spread figure={SpatialBeatPacket} figureProps={{ dk: 0.4, vRatio: 0.5 }}>. */
+import SpatialBeatPacket, { type SpatialBeatPacketProps } from './SpatialBeatPacket';
+type Props = SpatialBeatPacketProps;
+---
+
+<SpatialBeatPacket client:visible {...Astro.props} />

@@ -1,0 +1,36 @@
+# Terms introduced in lesson 13.1 (dispersion: how media sort waves).
+# Note: dispersion-relation (7.1) is already deposited and cited here.
+- id: dispersion
+  term: { en: dispersion, he: נפיצה }
+  reject: ['דיספרסיה']
+  definition:
+    en: 'Dependence of wave phase velocity $v_{\mathrm{p}} = \omega(k)/k$ on wavenumber $k$, causing different spectral components of a pulse to travel at different speeds and sort out in space without dissipating energy.'
+    he: 'תלות של מהירות הפאזה $v_{\mathrm{p}} = \omega(k)/k$ במספר הגל $k$, הגורמת לרכיבים ספקטרליים שונים של פולס לנוע במהירויות שונות ולהתמיין במרחב מבלי לאבד אנרגיה.'
+  lesson: '13.1'
+- id: group-velocity-dispersion
+  term: { en: group-velocity dispersion, he: נפיצת מהירות חבורה }
+  symbol: '\omega''''(k_0)'
+  definition:
+    en: 'The curvature $\omega''''(k_0) = \mathrm{d}v_{\mathrm{g}}/\mathrm{d}k$ of the dispersion curve, governing how rapidly a wave packet broadens and acquires a frequency chirp ($\tau = 2\sigma_0^2/|\omega''''(k_0)|$).'
+    he: 'העקמומיות $\omega''''(k_0) = \mathrm{d}v_{\mathrm{g}}/\mathrm{d}k$ של עקומת הנפיצה, הקובעת באיזו מהירות חבילת גלים מתרחבת ורוכשת צ׳ירפ תדירות ($\tau = 2\sigma_0^2/|\omega''''(k_0)|$).'
+  lesson: '13.1'
+- id: chirp
+  term: { en: chirp, he: צ׳ירפ }
+  definition:
+    en: 'A sweep of local spatial or temporal frequency across a dispersed pulse — fast components leading at the front and slow components trailing at the rear — produced by quadratic spectral phase.'
+    he: 'השתנות רציפה של התדירות המרחבית או הזמנית המקומית לאורך פולס שעבר נפיצה — רכיבים מהירים בחזית ואיטיים בזנב — הנוצרת מפאזה ספקטרלית ריבועית.'
+  lesson: '13.1'
+- id: dispersion-time
+  term: { en: dispersion time, he: זמן נפיצה }
+  symbol: '\tau'
+  definition:
+    en: 'The characteristic time $\tau = 2\sigma_0^2 / |\omega''''(k_0)|$ in which a Gaussian packet of initial RMS intensity width $\sigma_0$ broadens by $\sqrt{2}$; halving $\sigma_0$ shortens $\tau$ by a factor of four.'
+    he: 'הזמן האופייני $\tau = 2\sigma_0^2 / |\omega''''(k_0)|$ שבו חבילה גאוסית בעלת רוחב עוצמה התחלתי $\sigma_0$ מתרחבת פי $\sqrt{2}$; הקטנת $\sigma_0$ בחצי מקצרת את $\tau$ פי ארבעה.'
+  lesson: '13.1'
+- id: spectral-propagator
+  term: { en: spectral propagator, he: אופרטור קידום ספקטרלי }
+  symbol: 'e^{-\ii\omega(k)t}'
+  definition:
+    en: 'The exact linear evolution algorithm FFT $\to$ multiply by $e^{-\ii\omega(k)t}$ $\to$ inverse FFT, which advances any wave packet under any real $\omega(k)$ while conserving its $L^2$ norm and magnitude spectrum identically.'
+    he: 'אלגוריתם ההתפתחות הליניארי המדויק ⁦FFT⁩ ← כפל ב-$e^{-\ii\omega(k)t}$ ← ⁦FFT⁩ הפוך, המקדם כל חבילת גלים תחת כל $\omega(k)$ ממשי תוך שימור מדויק של נורמת $L^2$ ושל ספקטרום הגודל.'
+  lesson: '13.1'

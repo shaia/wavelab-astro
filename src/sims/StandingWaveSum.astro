@@ -1,0 +1,7 @@
+---
+/** Interactive standing wave as counter-propagating sum, boundary families, and kinetic/potential energy cycle figure for lesson MDX: <Spread figure={StandingWaveSum} figureProps={{ boundary: 'fixed-fixed', n: 2 }}>. */
+import StandingWaveSum, { type StandingWaveSumProps } from './StandingWaveSum';
+type Props = StandingWaveSumProps;
+---
+
+<StandingWaveSum client:visible {...Astro.props} />

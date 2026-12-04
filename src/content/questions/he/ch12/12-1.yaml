@@ -1,0 +1,552 @@
+# מאגר השאלות של שיעור 12.1 (חבילות גלים: מהירות פאזה ומהירות חבורה).
+# שאלות הליבה Q-12.1-01 … Q-12.1-05 הן שאלות הבדיקה <Check> בשיעור;
+# המזהים, מפתחות התשובה ומיקומי המסיחים של תפיסות שגויות זהים במדויק למאגר באנגלית.
+lang: he
+chapter: 12
+questions:
+  - id: Q-12.1-01
+    type: mc
+    level: basic
+    qualitative: true
+    objectives: [OBJ-12.1-1, OBJ-12.1-4]
+    prompt: >-
+      אתם משליכים אבן לבריכה עמוקה ושקטה ומצלמים בהילוך איטי את טבעת גלי הכבידה המתפשטת ($\omega = \sqrt{gk}$, ולכן $v_{\mathrm{g}} = \tfrac12 v_{\mathrm{p}}$). אם מצמידים נקודה כתומה לפסגה בודדת אחת ונקודה ירוקה למרכז (מרכז הכובד) של מעטפת הטבעת, מה רואים?
+    choices:
+      - text: >-
+          הפסגות הבודדות מתקדמות במהירות $v_{\mathrm{p}} = 2v_{\mathrm{g}}$ — כפולה ממהירות המעטפת — כך שהפסגות נולדות בשפה האחורית של הטבעת, צועדות קדימה דרך החבורה וגוועות בשפה הקדמית.
+        correct: true
+        feedback: >-
+          נכון! במים עמוקים, $\omega = \sqrt{gk}$ נותן $v_{\mathrm{p}} = \omega/k = \sqrt{g/k}$ ו-$v_{\mathrm{g}} = \mathrm{d}\omega/\mathrm{d}k = \tfrac12\sqrt{g/k} = \tfrac12 v_{\mathrm{p}}$. מכיוון שכל פסגה נעה מהר פי שניים מן המעטפת הממוקדת, נקודת הפסגה הכתומה עוקפת את מרכז הכובד הירוק, מגיחה בזנב הטבעת ודועכת בחזיתה.
+      - text: >-
+          הפסגות הבודדות ומעטפת הטבעת נעות יחד באותה מהירות פאזה $v_{\mathrm{p}} = \omega/k$, כך שהנקודה הכתומה והנקודה הירוקה נשארות צמודות זו לזו.
+        feedback: >-
+          זה קורה **רק** בתווך חסר נפיצה ($\omega = v k$, שבו $v_{\mathrm{g}} = v_{\mathrm{p}}$). במים עמוקים ($\omega = \sqrt{gk}$), מתקיים $v_{\mathrm{g}} = \tfrac12 v_{\mathrm{p}}$: המעטפת והאנרגיה שלה נעות בחצי ממהירות הפסגה, כך שהנקודה הכתומה והירוקה נפרדות לעין מיד!
+        misconception: MC-packet-at-phase-velocity
+      - text: >-
+          מעטפת הטבעת עוקפת את הפסגות במהירות $v_{\mathrm{g}} = 2v_{\mathrm{p}}$, כך שהפסגות מופיעות בשפה הקדמית ונעלמות בשפה האחורית.
+        feedback: >-
+          היחס הפוך! עבור $\omega = \sqrt{gk} = g^{1/2}k^{1/2}$, הגזירה מורידה את המעריך $\tfrac12$ ונותנת $v_{\mathrm{g}} = \tfrac12 v_{\mathrm{p}} < v_{\mathrm{p}}$ (לא $2v_{\mathrm{p}}$). הפסגות הן שעוקפות את המעטפת מאחור קדימה.
+      - text: >-
+          הפסגות הבודדות נשארות נייחות במרחב כמו בגל עומד בעוד רק מעטפת הטבעת מתרחבת החוצה.
+        feedback: >-
+          שתי המהירויות חיוביות ושונות מאפס במים עמוקים: $v_{\mathrm{p}} = \sqrt{g/k} > 0$ ו-$v_{\mathrm{g}} = \tfrac12 v_{\mathrm{p}} > 0$. הפסגות הבודדות צועדות החוצה במהירות **כפולה** ממהירות הטבעת, ואינן עומדות במקום.
+
+  - id: Q-12.1-02
+    type: numeric
+    level: basic
+    objectives: [OBJ-12.1-1]
+    prompt: >-
+      לחבילת גלי כבידה צרת-סרט במים עמוקים ($\omega = \sqrt{gk}$, עם $g = 9.8\,\mathrm{m\,s^{-2}}$) יש מספר גל נושא $k_0 = 0.20\,\mathrm{rad\,m^{-1}}$. מהי מהירות החבורה $v_{\mathrm{g}}$ שלה (ב-$\mathrm{m\,s^{-1}}$)?
+    answer: 3.5
+    unit: m/s
+    tolerance: 0.03
+    correctFeedback: >-
+      מתוך $\omega(k) = \sqrt{gk}$, מהירות הפאזה היא $v_{\mathrm{p}} = \sqrt{g/k_0} = \sqrt{9.8/0.20} = \sqrt{49} = 7.0\,\mathrm{m\,s^{-1}}$, ומהירות החבורה היא $v_{\mathrm{g}} = \dfrac{\mathrm{d}\omega}{\mathrm{d}k} = \dfrac{1}{2}\sqrt{\dfrac{g}{k_0}} = \dfrac{1}{2}v_{\mathrm{p}} = 3.5\,\mathrm{m\,s^{-1}}$. (בדיקה: $\omega_0 = \sqrt{9.8 \times 0.20} = 1.4\,\mathrm{rad\,s^{-1}}$, ולכן $\omega_0/k_0 = 7.0\,\mathrm{m\,s^{-1}}$.)
+    wrongFeedback: >-
+      גזרו את $\omega(k) = \sqrt{gk}$ לפי $k$ כדי לקבל $v_{\mathrm{g}} = \tfrac12\sqrt{g/k_0}$, ואז הציבו $g = 9.8\,\mathrm{m\,s^{-2}}$ ו-$k_0 = 0.20\,\mathrm{rad\,m^{-1}}$.
+    commonWrong:
+      - value: 7
+        feedback: >-
+          $7.0\,\mathrm{m\,s^{-1}} = \sqrt{g/k_0}$ היא **מהירות הפאזה** $v_{\mathrm{p}}$ של פסגה בודדת, לא מהירות החבורה! במים עמוקים מתקיים $v_{\mathrm{g}} = \tfrac12 v_{\mathrm{p}} = 3.5\,\mathrm{m\,s^{-1}}$.
+        misconception: MC-packet-at-phase-velocity
+      - value: 14
+        feedback: >-
+          $14\,\mathrm{m\,s^{-1}} = 2v_{\mathrm{p}}$ כופל ב-$2$ במקום לחלק ב-$2$! מכיוון ש-$\omega \propto k^{1/2}$, מתקיים $v_{\mathrm{g}} = \tfrac12 v_{\mathrm{p}} = 3.5\,\mathrm{m\,s^{-1}}$.
+      - value: 1.4
+        feedback: >-
+          $1.4\,\mathrm{rad\,s^{-1}} = \sqrt{g k_0}$ היא התדירות הזוויתית $\omega_0$, לא מהירות החבורה! חלקו ב-$2k_0$: $v_{\mathrm{g}} = \omega_0/(2k_0) = 1.4/0.40 = 3.5\,\mathrm{m\,s^{-1}}$.
+
+  - id: Q-12.1-03
+    type: numeric
+    level: basic
+    objectives: [OBJ-12.1-2]
+    prompt: >-
+      שני גלים הרמוניים שווי-משרעת מחוברים בסופרפוזיציה בתווך בעל נפיצה: $k_1 = 3.8\,\mathrm{rad\,m^{-1}}$ ב-$\omega_1 = 23.4\,\mathrm{rad\,s^{-1}}$, ו-$k_2 = 4.2\,\mathrm{rad\,m^{-1}}$ ב-$\omega_2 = 24.6\,\mathrm{rad\,s^{-1}}$. מהי מהירות מעטפת הפעימה המרחבית $v_{\mathrm{env}}$ (ב-$\mathrm{m\,s^{-1}}$)?
+    answer: 3
+    unit: m/s
+    tolerance: 0.03
+    correctFeedback: >-
+      ברישום $\cos(k_1 x - \omega_1 t) + \cos(k_2 x - \omega_2 t) = 2\cos(\Delta k\,x - \Delta\omega\,t)\cos(k_0 x - \omega_0 t)$ עם $\Delta k = (k_2 - k_1)/2 = 0.20\,\mathrm{rad\,m^{-1}}$ ו-$\Delta\omega = (\omega_2 - \omega_1)/2 = 0.60\,\mathrm{rad\,s^{-1}}$, מקבלים שמהירות המעטפת היא $v_{\mathrm{env}} = \dfrac{\Delta\omega}{\Delta k} = \dfrac{\omega_2 - \omega_1}{k_2 - k_1} = \dfrac{24.6 - 23.4}{4.2 - 3.8} = \dfrac{1.20}{0.40} = 3.0\,\mathrm{m\,s^{-1}}$ (בעוד פסגות הגל הנושא נעות ב-$v_{\mathrm{p}} = \omega_0/k_0 = 24.0/4.0 = 6.0\,\mathrm{m\,s^{-1}}$!).
+    wrongFeedback: >-
+      מעטפת הפעימה $\cos(\Delta k\,x - \Delta\omega\,t)$ מתקדמת במהירות $v_{\mathrm{env}} = \dfrac{\Delta\omega}{\Delta k} = \dfrac{\omega_2 - \omega_1}{k_2 - k_1}$.
+    commonWrong:
+      - value: 6
+        feedback: >-
+          $6.0\,\mathrm{m\,s^{-1}} = \omega_0/k_0 = 24.0/4.0$ היא **מהירות הפאזה של הגל הנושא** $v_{\mathrm{p}}$, לא מהירות המעטפת! מעטפת הפעימה נעה לפי השיפוע $\Delta\omega/\Delta k = (24.6 - 23.4)/(4.2 - 3.8) = 3.0\,\mathrm{m\,s^{-1}}$.
+        misconception: MC-packet-at-phase-velocity
+      - value: 1.5
+        feedback: >-
+          $1.5\,\mathrm{m\,s^{-1}}$ מחלק את חצי ההפרש $\Delta\omega = 0.60$ בהפרש המלא $k_2 - k_1 = 0.40$! השתמשו בהפרשים עקביים: $(\omega_2 - \omega_1)/(k_2 - k_1) = 1.20/0.40 = 3.0\,\mathrm{m\,s^{-1}}$ או $\Delta\omega/\Delta k = 0.60/0.20 = 3.0\,\mathrm{m\,s^{-1}}$.
+      - value: 12
+        feedback: >-
+          $12\,\mathrm{m\,s^{-1}}$ כופל את $v_{\mathrm{p}}$ ב-$2$ (או מחלק בחצי הפרש שגוי). חשבו $(\omega_2 - \omega_1)/(k_2 - k_1) = 1.20/0.40 = 3.0\,\mathrm{m\,s^{-1}}$.
+
+  - id: Q-12.1-04
+    type: mc
+    level: basic
+    qualitative: true
+    objectives: [OBJ-12.1-2, OBJ-12.1-3]
+    prompt: >-
+      בפעימה מרחבית של שני מספרי גל $\psi(x, t) = 2A\cos(\Delta k\,x - \Delta\omega\,t)\cos(k_0 x - \omega_0 t)$ (או בחבילת גלים גאוסית צרת-סרט שרוחבה הספקטרלי $\Delta k$), מקטינים בחצי את פיזור מספרי הגל $\Delta k \to \Delta k/2$ סביב אותו מספר גל נושא $k_0$. כיצד משתנה האורך המרחבי של כל חבילת מעטפת?
+    choices:
+      - text: >-
+          הוא **מוכפל פי שניים** במרחב (אורך כל אונת פעימה הוא $L_{\mathrm{env}} = \pi/\Delta k$, ובחבילה גאוסית $\sigma_0 = 1/(2\Delta k)$), מפני שמספרי גל קרובים יותר דורשים מרחק כפול כדי לצאת ממופע ולבטל זה את זה.
+        correct: true
+        feedback: >-
+          נכון! זהו משפט רוחב הסרט המרחבי של פורייה ($\Delta x\,\Delta k \ge \tfrac12$). שני רכיבים הנבדלים ב-$2\Delta k$ זקוקים למרחק $L_{\mathrm{env}} = \pi/\Delta k$ כדי לצבור הפרש מופע של $\pi$ רדיאנים ולהגיע לצומת מעטפת; הקטנת $\Delta k$ בחצי מכפילה את אורך החבילה!
+      - text: >-
+          הוא **קטן בחצי** במרחב, משום שצמצום תחום מספרי הגל $\Delta k$ כולא את חבילת הגלים במעטפת צרה וקצרה יותר ב-$x$.
+        feedback: >-
+          המרחב ומספר הגל קשורים ביחס **הפוך** לפי משפט רוחב הסרט של פורייה ($\Delta x \propto 1/\Delta k$), לעולם לא ביחס ישר! הצרת תחום מספרי הגל $\Delta k$ הופכת את החבילה למונוכרומטית **יותר** ולכן **ארוכה יותר** במרחב: הקטנת $\Delta k$ בחצי מכפילה את $L_{\mathrm{env}} = \pi/\Delta k$.
+        misconception: MC-narrow-band-means-short-packet
+      - text: >-
+          הוא נשאר **ללא שינוי**, משום שמספר הגל הנושא $k_0$ — ולכן אורך הגל $\lambda_0 = 2\pi/k_0$ — לא השתנה.
+        feedback: >-
+          מספר הגל הנושא $k_0$ קובע את המרחק $\lambda_0 = 2\pi/k_0$ בין פסגות סמוכות **בתוך** החבילה, לא את אורך המעטפת! אורך המעטפת $L_{\mathrm{env}} = \pi/\Delta k$ נשלט כולו על ידי $\Delta k$ ומוכפל כשהוא מוקטן בחצי.
+      - text: >-
+          הוא **גדל פי ארבעה** במרחב, משום שאורך המעטפת יחסי הפוך ל-$(\Delta k)^2$.
+        feedback: >-
+          אורך המעטפת $L_{\mathrm{env}} = \pi/\Delta k$ יחסי ל-$1/\Delta k$ (בחזקה ראשונה, לא בריבוע!). הקטנת $\Delta k$ בחצי כופלת את $L_{\mathrm{env}}$ ב-$2$, לא ב-$4$.
+
+  - id: Q-12.1-05
+    type: mc
+    level: basic
+    qualitative: true
+    objectives: [OBJ-12.1-5]
+    prompt: >-
+      גלים אלקטרומגנטיים בתוך מוביל גל מתכתי חלול או בפלזמת היונוספרה מקיימים $\omega^2 = \omega_c^2 + c^2 k^2$ (עבור $\omega > \omega_c$), הנותן מהירות פאזה $v_{\mathrm{p}} = \omega/k > c$ ב**כל** תדירות מתפשטת. האם עובדה זו סותרת את תורת היחסות הפרטית?
+    choices:
+      - text: >-
+          **לא** — גל סינוס אינסופי בלתי מאופנן אינו נושא שום מידע חדש; כל פולס ממוקד או סימון על פסגה הוא אפנון המתפשט במהירות החבורה $v_{\mathrm{g}} = \mathrm{d}\omega/\mathrm{d}k = c^2/v_{\mathrm{p}} < c$.
+        correct: true
+        feedback: >-
+          נכון! גזירת $\omega^2 = \omega_c^2 + c^2 k^2$ נותנת $2\omega\,\mathrm{d}\omega = 2c^2 k\,\mathrm{d}k$, ולכן $v_{\mathrm{p}} v_{\mathrm{g}} = c^2$. בכל פעם ש-$v_{\mathrm{p}} > c$, מהירות החבורה מקיימת $v_{\mathrm{g}} = c^2/v_{\mathrm{p}} < c$ במדויק! מכיוון שהאנרגיה והמסרים רוכבים על המעטפת ולא על פסגה אינסופית בלתי מאופננת, הסיבתיות נשמרת במלואה.
+      - text: >-
+          **כן** — מכיוון שתורת היחסות הפרטית אוסרת על כל מהירות גל לעלות על $c$, יחס נפיצה זה חייב להיות לא פיזיקלי או להפר סיבתיות.
+        feedback: >-
+          תורת היחסות הפרטית אוסרת על **אנרגיה, חומר ואותות (מידע)** לעבור את $c$ — היא **אינה** אוסרת על תבנית פאזה גאומטרית $v_{\mathrm{p}} = \omega/k$ לעלות על $c$! מובילי גל של מכ״ם והיונוספרה של כדור הארץ מקיימים $\omega^2 = \omega_c^2 + c^2 k^2$ מדי יום עם $v_{\mathrm{p}} > c$ ו-$v_{\mathrm{g}} = c^2/v_{\mathrm{p}} < c$.
+        misconception: MC-superluminal-vp-breaks-relativity
+      - text: >-
+          **כן** — אם צובעים סימון על פסגה אחת בתוך מוביל הגל, פסגה זו נושאת את המסר לאורך הצינור מהר מן האור במהירות $v_{\mathrm{p}} > c$.
+        feedback: >-
+          אי אפשר לסמן פסגה מבלי להפוך את גל הסינוס האינסופי לחבילת גלים ממוקדת! אפנון ממוקד זה ניתק מיד מן הפסגה ונע במהירות $v_{\mathrm{g}} = c^2/v_{\mathrm{p}} < c$, בעוד פסגות בלתי מסומנות דוהרות דרך החבילה במהירות $v_{\mathrm{p}} > c$.
+        misconception: MC-packet-at-phase-velocity
+      - text: >-
+          **לא**, משום שגלים אלקטרומגנטיים הכלואים בין דפנות מתכת פטורים ממגבלת המהירות $c$ של תורת היחסות הפרטית.
+        feedback: >-
+          שום דבר בפיזיקה אינו פטור מתורת היחסות הפרטית! מוביל הגל מציית ליחסות בדיוק משום שכל אות וחבילת אנרגיה אמיתיים מתפשטים במהירות $v_{\mathrm{g}} < c$ (וכל חזית חדה חסומה על ידי $c$).
+
+  - id: Q-12.1-06
+    type: mc
+    level: basic
+    qualitative: true
+    objectives: [OBJ-12.1-1]
+    prompt: >-
+      נתון גרף של עקומת הנפיצה $\omega(k)$ של תווך כפונקציה של מספר הגל $k$. כיצד קוראים גאומטרית מן הגרף את מהירות הפאזה $v_{\mathrm{p}}(k_0)$ ואת מהירות החבורה $v_{\mathrm{g}}(k_0)$ בנקודה נבחרת $(k_0, \omega(k_0))$?
+    choices:
+      - text: >-
+          $v_{\mathrm{p}}(k_0) = \omega(k_0)/k_0$ היא שיפוע ה**מיתר** מן הראשית $(0, 0)$ אל $(k_0, \omega(k_0))$, ואילו $v_{\mathrm{g}}(k_0) = \mathrm{d}\omega/\mathrm{d}k\big|_{k_0}$ היא שיפוע ה**משיק** לעקומה ב-$k_0$.
+        correct: true
+        feedback: >-
+          נכון! תמונת המיתר-והמשיק מאפשרת לסווג כל עקומת נפיצה במבט אחד: עקומות קעורות מטה דרך הראשית (מים עמוקים, סריג) הן בעלות משיק שטוח מן המיתר ($v_{\mathrm{g}} < v_{\mathrm{p}}$), עקומות קעורות מעלה דרך הראשית (אדוות נימיות) הן בעלות משיק תלול מן המיתר ($v_{\mathrm{g}} > v_{\mathrm{p}}$), וקווים ישרים דרך הראשית נותנים מיתר ומשיק זהים ($v_{\mathrm{g}} = v_{\mathrm{p}}$).
+      - text: >-
+          $v_{\mathrm{g}}(k_0)$ היא שיפוע המיתר מן הראשית אל $(k_0, \omega(k_0))$, ו-$v_{\mathrm{p}}(k_0)$ היא שיפוע המשיק ב-$k_0$.
+        feedback: >-
+          שני התפקידים הגאומטריים התחלפו! היחס $\omega_0/k_0$ הוא עלייה חלקי התקדמות מ-$(0, 0)$ אל $(k_0, \omega_0)$ (**מיתר** = $v_{\mathrm{p}}$), ואילו הנגזרת $\mathrm{d}\omega/\mathrm{d}k$ היא השיפוע המקומי (**משיק** = $v_{\mathrm{g}}$).
+      - text: >-
+          הן $v_{\mathrm{p}}(k_0)$ והן $v_{\mathrm{g}}(k_0)$ שוות לשיפוע המשיק ב-$k_0$, ונבדלות רק בגורם של $2\pi$.
+        feedback: >-
+          הן ב-$v_{\mathrm{p}} = \omega/k = f\lambda$ והן ב-$v_{\mathrm{g}} = \mathrm{d}\omega/\mathrm{d}k = \mathrm{d}f/\mathrm{d}(1/\lambda)$ אותם גורמי $2\pi$ מצטמצמים במדויק! הן מתלכדות רק כאשר $\omega(k) = v k$ ישר דרך הראשית.
+      - text: >-
+          $v_{\mathrm{p}}(k_0)$ היא הגובה האנכי $\omega(k_0)$ ו-$v_{\mathrm{g}}(k_0)$ היא השטח שמתחת לעקומה מ-$0$ עד $k_0$.
+        feedback: >-
+          בדקו ממדים! $[\omega] = \mathrm{s^{-1}}$ ו-$[\int\omega\,\mathrm{d}k] = \mathrm{m^{-1}\,s^{-1}}$ — אף אחד מהם אינו מהירות ($\mathrm{m\,s^{-1}}$)! רק ליחסים $\omega/k$ (שיפוע מיתר) ו-$\mathrm{d}\omega/\mathrm{d}k$ (שיפוע משיק) יש יחידות של $\mathrm{m\,s^{-1}}$.
+
+  - id: Q-12.1-07
+    type: numeric
+    level: basic
+    objectives: [OBJ-12.1-4]
+    prompt: >-
+      בניסוי באמבט גלים נמדד מיקום מרכז הכובד של המעטפת $x_c(t)$ של חבילת מים עמוקים צרת-סרט בארבעה רגעים: $t = 0\,\mathrm{s}: x_c = 1.20\,\mathrm{m}$; $t = 2.0\,\mathrm{s}: x_c = 4.60\,\mathrm{m}$; $t = 4.0\,\mathrm{s}: x_c = 8.00\,\mathrm{m}$; $t = 6.0\,\mathrm{s}: x_c = 11.40\,\mathrm{m}$. מהי מהירות החבורה הנמדדת $v_{\mathrm{g}}$ (ב-$\mathrm{m\,s^{-1}}$)?
+    answer: 1.7
+    unit: m/s
+    tolerance: 0.03
+    correctFeedback: >-
+      בהתאמת שיפוע $x_c(t)$ כפונקציה של $t$: בכל פרק זמן $\Delta t = 2.0\,\mathrm{s}$ מתקדם מרכז הכובד ב-$\Delta x_c = 3.40\,\mathrm{m}$, ולכן $v_{\mathrm{g}} = \dfrac{\Delta x_c}{\Delta t} = \dfrac{11.40 - 1.20}{6.0 - 0} = \dfrac{10.20}{6.0} = 1.70\,\mathrm{m\,s^{-1}}$ (כאשר $x_c(t) = 1.20 + 1.70\,t$, ואילו הפסגות הבודדות מתקדמות ב-$v_{\mathrm{p}} = 2v_{\mathrm{g}} = 3.40\,\mathrm{m\,s^{-1}}$).
+    wrongFeedback: >-
+      מהירות החבורה היא השיפוע $\Delta x_c/\Delta t$ של מיקום מרכז הכובד כתלות בזמן — זכרו להחסיר את המיקום ההתחלתי $x_c(0) = 1.20\,\mathrm{m}$!
+    commonWrong:
+      - value: 1.9
+        feedback: >-
+          $1.90\,\mathrm{m\,s^{-1}} = 11.40/6.0$ מחלק את המיקום הסופי $x_c(6.0)$ ב-$6.0\,\mathrm{s}$ בלי להחסיר את המיקום ההתחלתי $x_c(0) = 1.20\,\mathrm{m}$! החסרה נותנת $(11.40 - 1.20)/6.0 = 1.70\,\mathrm{m\,s^{-1}}$.
+      - value: 3.4
+        feedback: >-
+          $3.40\,\mathrm{m\,s^{-1}}$ היא או $\Delta x_c$ לכל צעד של $2.0\,\mathrm{s}$ (שכחת חלוקה ב-$\Delta t = 2.0\,\mathrm{s}$) או **מהירות הפאזה** במים עמוקים $v_{\mathrm{p}} = 2v_{\mathrm{g}}$! שיפוע מרכז הכובד עצמו הוא $v_{\mathrm{g}} = 1.70\,\mathrm{m\,s^{-1}}$.
+      - value: 0.85
+        feedback: >-
+          $0.85\,\mathrm{m\,s^{-1}}$ מחלק את שיפוע מרכז הכובד ב-$2$ שלא לצורך! מרכז הכובד **כבר** נע במהירות $v_{\mathrm{g}} = 1.70\,\mathrm{m\,s^{-1}}$ (רק שיפוע מעקב אחר פסגה צריך להתחלק ב-$2$ כדי לתת את $v_{\mathrm{g}}$).
+
+  - id: Q-12.1-08
+    type: numeric
+    level: basic
+    objectives: [OBJ-12.1-2]
+    prompt: >-
+      שני גלי קוסינוס שווי-משרעת בעלי מספרי גל $k_1 = 9.5\,\mathrm{rad\,m^{-1}}$ ו-$k_2 = 10.5\,\mathrm{rad\,m^{-1}}$ מחוברים בסופרפוזיציה ב-$t = 0$. מהו המרחק $L_{\mathrm{env}}$ בין אפסים (צמתים) עוקבים של מעטפת הפעימה המרחבית $|\cos(\Delta k\,x)|$ (ב-$\mathrm{m}$)?
+    answer: 6.28
+    unit: m
+    tolerance: 0.03
+    correctFeedback: >-
+      בעזרת $\cos(k_1 x) + \cos(k_2 x) = 2\cos(\Delta k\,x)\cos(k_0 x)$ עם $k_0 = (k_1 + k_2)/2 = 10.0\,\mathrm{rad\,m^{-1}}$ ו-$\Delta k = (k_2 - k_1)/2 = 0.50\,\mathrm{rad\,m^{-1}}$: אפסים עוקבים של $\cos(\Delta k\,x)$ מופרדים ב-$\Delta k\,L_{\mathrm{env}} = \pi$, ולכן $L_{\mathrm{env}} = \dfrac{\pi}{\Delta k} = \dfrac{\pi}{0.50} = 2\pi \approx 6.28\,\mathrm{m}$ (המכיל $L_{\mathrm{env}}/\lambda_0 = 10$ אורכי גל של הגל הנושא!).
+    wrongFeedback: >-
+      מצאו את חצי ההפרש $\Delta k = (k_2 - k_1)/2$, ושימו לב ש-$|\cos(\Delta k\,x)|$ מתאפס בכל פעם ש-$\Delta k\,x$ גדל ב-$\pi$: $L_{\mathrm{env}} = \pi/\Delta k = 2\pi/(k_2 - k_1)$.
+    commonWrong:
+      - value: 3.14
+        feedback: >-
+          $3.14\,\mathrm{m} = \pi/(k_2 - k_1)$ מציב את ההפרש ה**מלא** $k_2 - k_1 = 1.0\,\mathrm{rad\,m^{-1}}$ בתוך $\pi/\Delta k$ במקום **חצי** ההפרש $\Delta k = (k_2 - k_1)/2 = 0.50\,\mathrm{rad\,m^{-1}}$! עם $\Delta k = 0.50$ מקבלים $L_{\mathrm{env}} = \pi/0.50 = 2\pi \approx 6.28\,\mathrm{m}$.
+      - value: 12.57
+        feedback: >-
+          $12.57\,\mathrm{m} = 2\pi/\Delta k = 4\pi$ הוא מחזור שלם אחד של $\cos(\Delta k\,x)$, המכיל **שתי** חבילות מעטפת זהות (אונה חיובית ואונה שלילית באותו גובה $|\cos(\Delta k\,x)|$)! אורך חבילת מעטפת אחת בין שני אפסים עוקבים הוא $\pi/\Delta k = 6.28\,\mathrm{m}$.
+      - value: 0.628
+        feedback: >-
+          $0.628\,\mathrm{m} = 2\pi/k_0$ הוא **אורך הגל הנושא** $\lambda_0$, לא אורך מעטפת הפעימה $L_{\mathrm{env}} = \pi/\Delta k = 6.28\,\mathrm{m}$!
+
+  - id: Q-12.1-09
+    type: twotier
+    level: mid
+    qualitative: true
+    objectives: [OBJ-12.1-3]
+    prompt: >-
+      לחבילת גלים צרת-סרט $\psi(x, t) = \dfrac{1}{2\pi}\int_{-\infty}^{\infty} A(k)\,e^{\ii(kx - \omega(k)t)}\,\mathrm{d}k$ יש ספקטרום $A(k)$ המרוכז בתחום צר $\Delta k \ll k_0$ סביב $k_0$. כאשר שומרים רק את פיתוח טיילור הליניארי $\omega(k) \approx \omega_0 + v_{\mathrm{g}}(k - k_0)$, כיצד מתפתחת $\psi(x, t)$?
+    choices:
+      - text: >-
+          $\psi(x, t) \approx e^{\ii(k_0 x - \omega_0 t)}\,F(x - v_{\mathrm{g}} t)$: פאזת הגל הנושא מתקדמת במהירות $v_{\mathrm{p}} = \omega_0/k_0$ בעוד המעטפת $F$ נעה בקשיחות ללא עיוות במהירות $v_{\mathrm{g}} = \mathrm{d}\omega/\mathrm{d}k\big|_{k_0}$.
+        correct: true
+        feedback: >-
+          נכון! החלפת $\omega(k)$ ב-$\omega_0 + v_{\mathrm{g}}(k - k_0)$ מוציאה מחוץ לאינטגרל את גורם הגל הנושא $e^{\ii(k_0 x - \omega_0 t)}$ (הנע ב-$v_{\mathrm{p}} = \omega_0/k_0$) כפול $F(x - v_{\mathrm{g}} t) = \tfrac{1}{2\pi}\int A(k)\,e^{\ii(k - k_0)(x - v_{\mathrm{g}} t)}\,\mathrm{d}k$ (הנע בקשיחות ב-$v_{\mathrm{g}}$).
+      - text: >-
+          $\psi(x, t) \approx e^{\ii(k_0 x - \omega_0 t)}\,F(x - v_{\mathrm{p}} t)$: הן הגל הנושא והן המעטפת נעים יחד בקשיחות במהירות הפאזה $v_{\mathrm{p}} = \omega_0/k_0$.
+        feedback: >-
+          רק גורם הגל הנושא $e^{\ii(k_0 x - \omega_0 t)}$ תלוי ב-$x - v_{\mathrm{p}} t$! בתוך האינטגרל, הפאזה של $(k - k_0)$ אוספת $(k - k_0)x - v_{\mathrm{g}}(k - k_0)t = (k - k_0)(x - v_{\mathrm{g}} t)$, כך שהמעטפת נעה ב-$v_{\mathrm{g}}$, **לא** ב-$v_{\mathrm{p}}$.
+        misconception: MC-packet-at-phase-velocity
+      - text: >-
+          $\psi(x, t) \approx e^{\ii(k_0 x - v_{\mathrm{g}} k_0 t)}\,F(x - v_{\mathrm{p}} t)$: הגל הנושא מתקדם ב-$v_{\mathrm{g}}$ בעוד המעטפת נעה ב-$v_{\mathrm{p}}$.
+        feedback: >-
+          שתי המהירויות התחלפו! האיבר הקבוע $\omega_0$ ב-$\omega(k) \approx \omega_0 + v_{\mathrm{g}}(k - k_0)$ נשאר בגל הנושא ($v_{\mathrm{p}} = \omega_0/k_0$), בעוד השיפוע $v_{\mathrm{g}}$ כופל את $(k - k_0)$ ומזיז את המעטפת אל $F(x - v_{\mathrm{g}} t)$.
+    reasonPrompt: >-
+      מדוע המעטפת נעה בקשיחות במהירות $v_{\mathrm{g}}$ בקירוב זה, ואיזה איבר מוזנח גורם לחבילה להתרחב בזמנים מאוחרים יותר?
+    reasons:
+      - text: >-
+          הוצאת $e^{\ii(k_0 x - \omega_0 t)}$ משאירה בתוך האינטגרל את הפאזה $(k - k_0)(x - v_{\mathrm{g}} t)$, התלויה ב-$(x, t)$ אך ורק דרך $x - v_{\mathrm{g}} t$; האיבר הריבועי המוזנח $\tfrac12\omega''(k_0)(k - k_0)^2 t$ מוציא רכיבי $k$ שונים ממופע ומרחיב את המעטפת ברגע ש-$\tfrac12|\omega''(k_0)|(\Delta k)^2 t \sim 1$.
+        correct: true
+        feedback: >-
+          בדיוק! נפיצה ליניארית מזיזה את כל רכיבי הספקטרום באותו העתק $v_{\mathrm{g}} t$ בלי לשנות את מופעיהם היחסיים; עקמומיות $\omega''(k_0) \ne 0$ מכניסה מהירות חבורה תלוית-$k$, הגורמת להתרחבות בסקאלת הזמן $\tau = 2\sigma_0^2/|\omega''(k_0)|$.
+      - text: >-
+          מכיוון שלכל רכיבי הספקטרום יש אותה מהירות פאזה $v_{\mathrm{p}} = \omega_0/k_0$, ורק חיכוך צמיג בתווך גורם למעטפת להתרחב בזמנים מאוחרים.
+        feedback: >-
+          לרכיבי $k$ שונים יש מהירויות פאזה **שונות** בתווך בעל נפיצה, וההתרחבות מתרחשת גם בתווך **חסר הפסדים** לחלוטין בגלל איבר הפאזה הריבועי $\tfrac12\omega''(k_0)(k - k_0)^2 t$!
+      - text: >-
+          מכיוון שהאינטגרל דוגם את $A(k)$ רק ב-$k = 0$, והאיבר המעוקב המוזנח $\tfrac16\omega'''(k_0)(k - k_0)^3 t$ הוא האיבר הראשון שיכול לשנות את רוחב המעטפת.
+        feedback: >-
+          $A(k)$ מרוכז סביב $k_0$ (לא סביב $0$), והאיבר ה**ריבועי** $\tfrac12\omega''(k_0)(k - k_0)^2 t$ כבר מספיק כדי להרחיב חבילה גאוסית בצורה סימטרית בזמן!
+
+  - id: Q-12.1-10
+    type: numeric
+    level: mid
+    objectives: [OBJ-12.1-1, OBJ-12.1-5]
+    prompt: >-
+      חבילת גלים אלקטרומגנטית מתפשטת בתוך מוביל גל מתכתי חלול המקיים $\omega^2 = \omega_c^2 + c^2 k^2$ בתדירות גל נושא $\omega = \tfrac{5}{3}\omega_c$ (כך ש-$ck = \tfrac{4}{3}\omega_c$ ו-$v_{\mathrm{p}} = 1.25\,c$). מהי מהירות החבורה חסרת הממד $v_{\mathrm{g}}/c$?
+    answer: 0.8
+    unit: ''
+    tolerance: 0.03
+    correctFeedback: >-
+      גזירת $\omega^2 = \omega_c^2 + c^2 k^2$ נותנת $v_{\mathrm{g}} = \dfrac{c^2 k}{\omega} = \dfrac{c^2}{v_{\mathrm{p}}}$. עם $\omega = \tfrac{5}{3}\omega_c$ ו-$ck = \tfrac{4}{3}\omega_c$, מקבלים $\dfrac{v_{\mathrm{g}}}{c} = \dfrac{ck}{\omega} = \dfrac{4/3}{5/3} = \dfrac{4}{5} = 0.80$ (בבדיקה: $v_{\mathrm{p}} v_{\mathrm{g}} = (1.25\,c)(0.80\,c) = c^2$ ו-$v_{\mathrm{g}} < c$!).
+    wrongFeedback: >-
+      השתמשו ב-$v_{\mathrm{p}} v_{\mathrm{g}} = c^2$ (או ב-$v_{\mathrm{g}}/c = ck/\omega = \sqrt{1 - (\omega_c/\omega)^2}$) עם $\omega = \tfrac{5}{3}\omega_c$.
+    commonWrong:
+      - value: 1.25
+        feedback: >-
+          $1.25 = \omega/(ck)$ היא מהירות ה**פאזה** $v_{\mathrm{p}}/c > 1$, לא מהירות החבורה! שימוש ב-$v_{\mathrm{p}} v_{\mathrm{g}} = c^2$ נותן $v_{\mathrm{g}}/c = 1/1.25 = 0.80 < 1$.
+        misconception: MC-packet-at-phase-velocity
+      - value: 0.6
+        feedback: >-
+          $0.60 = \omega_c/\omega$ הוא יחס התדירויות, לא $v_{\mathrm{g}}/c$! חשבו $v_{\mathrm{g}}/c = \sqrt{1 - (\omega_c/\omega)^2} = \sqrt{1 - 0.36} = 0.80$.
+      - value: 0.64
+        feedback: >-
+          $0.64 = 1 - (\omega_c/\omega)^2$ משמיט את השורש הריבועי! הוצאת שורש מ-$0.64$ נותנת $v_{\mathrm{g}}/c = 0.80$.
+
+  - id: Q-12.1-11
+    type: mc
+    level: mid
+    qualitative: true
+    objectives: [OBJ-12.1-1, OBJ-12.1-3]
+    prompt: >-
+      אדוות מתח-פנים זעירות (גלים נימיים) על פני מים מקיימות $\omega(k) = \sqrt{(\gamma/\rho)\,k^3} \propto k^{3/2}$. כיצד משתווה מהירות החבורה $v_{\mathrm{g}}$ למהירות הפאזה $v_{\mathrm{p}}$, וכיצד נעות הפסגות הבודדות בתוך חבילת גלים נימית?
+    choices:
+      - text: >-
+          $v_{\mathrm{g}} = \tfrac32 v_{\mathrm{p}} > v_{\mathrm{p}}$: הפסגות נעות **לאט יותר** מן החבילה, כך שהן מגיחות בשפה ה**קדמית** (החזית), נסחפות לאחור דרך החבורה ונעלמות בשפה ה**אחורית** (הזנב).
+        correct: true
+        feedback: >-
+          נכון! גזירת $\omega = (\gamma/\rho)^{1/2}k^{3/2}$ מורידה את המעריך $\tfrac32$, ונותנת $v_{\mathrm{g}} = \tfrac32(\gamma/\rho)^{1/2}k^{1/2} = \tfrac32 v_{\mathrm{p}} > v_{\mathrm{p}}$. מכיוון שהמעטפת עוקפת את הפסגות, הפסגות גולשות לאחור יחסית לחבילה — ההיפך הגמור מגלי כבידה במים עמוקים!
+      - text: >-
+          $v_{\mathrm{g}} = \tfrac12 v_{\mathrm{p}} < v_{\mathrm{p}}$: הפסגות נעות מהר יותר מן החבילה, נולדות בזנב וגוועות בחזית בדיוק כמו גלי כבידה במים עמוקים.
+        feedback: >-
+          זו התוצאה של גלי **כבידה** במים עמוקים ($\omega \propto k^{1/2}$). עבור אדוות נימיות $\omega \propto k^{3/2}$, המעריך הוא $3/2 > 1$, כך ש-$v_{\mathrm{g}} = \tfrac32 v_{\mathrm{p}} > v_{\mathrm{p}}$ והפסגות נסחפות לאחור מן החזית אל הזנב!
+      - text: >-
+          $v_{\mathrm{g}} = v_{\mathrm{p}}$: הפסגות הבודדות נשארות נעולות בתוך מעטפת האדווה בכל עת.
+        feedback: >-
+          הפסגות נשארות נעולות במעטפת **רק** כאשר $\omega \propto k^1$ (חסר נפיצה). עבור $\omega \propto k^{3/2}$ מתקיים $v_{\mathrm{g}} = \tfrac32 v_{\mathrm{p}} \ne v_{\mathrm{p}}$, כך שהמעטפת עוקפת בעקביות את הפסגות הבודדות!
+        misconception: MC-packet-at-phase-velocity
+      - text: >-
+          $v_{\mathrm{g}} = 3v_{\mathrm{p}}$: הפסגות נעות בשליש ממהירות המעטפת משום ש-$k$ מופיע בחזקה שלישית תחת השורש.
+        feedback: >-
+          השורש הריבועי חוצה את המעריך לשניים: $\sqrt{k^3} = k^{3/2}$, כך שהגזירה נותנת $\tfrac32 k^{1/2}$ — כלומר $v_{\mathrm{g}} = \tfrac32 v_{\mathrm{p}}$, לא $3v_{\mathrm{p}}$.
+
+  - id: Q-12.1-12
+    type: numeric
+    level: mid
+    objectives: [OBJ-12.1-1, OBJ-12.1-4]
+    prompt: >-
+      סופה בלב ים במרחק $d = 504\,\mathrm{km}$ מן החוף מחוללת גלי כבידה של מים עמוקים ($\omega = \sqrt{gk}$, $g = 9.8\,\mathrm{m\,s^{-2}}$) המרוכזים סביב מספר גל נושא $k_0 = 0.050\,\mathrm{rad\,m^{-1}}$ (אורך גל $\lambda_0 \approx 126\,\mathrm{m}$). כעבור כמה **שעות** מן הסופה מגיעה חבילת הגלים (האנרגיה) אל החוף?
+    answer: 20
+    unit: h
+    tolerance: 0.03
+    correctFeedback: >-
+      תחילה מוצאים $v_{\mathrm{p}} = \sqrt{g/k_0} = \sqrt{9.8/0.050} = \sqrt{196} = 14.0\,\mathrm{m\,s^{-1}}$, כך שאנרגיית הגלים נעה במהירות החבורה $v_{\mathrm{g}} = \tfrac12 v_{\mathrm{p}} = 7.0\,\mathrm{m\,s^{-1}} = 25.2\,\mathrm{km\,h^{-1}}$. חציית $d = 504\,\mathrm{km} = 5.04 \times 10^5\,\mathrm{m}$ אורכת לכן $t_{\mathrm{arr}} = \dfrac{d}{v_{\mathrm{g}}} = \dfrac{5.04 \times 10^5\,\mathrm{m}}{7.0\,\mathrm{m\,s^{-1}}} = 72{,}000\,\mathrm{s} = 20.0\,\mathrm{h}$.
+    wrongFeedback: >-
+      חשבו את $v_{\mathrm{g}} = \tfrac12\sqrt{g/k_0}$, חלקו את המרחק $d = 504{,}000\,\mathrm{m}$ ב-$v_{\mathrm{g}}$ והמירו שניות לשעות ($\div 3600$).
+    commonWrong:
+      - value: 10
+        feedback: >-
+          $10.0\,\mathrm{h} = d/v_{\mathrm{p}}$ מחלק את מרחק הסופה ב**מהירות הפאזה** $v_{\mathrm{p}} = 14.0\,\mathrm{m\,s^{-1}}$! אנרגיית גלי הסופה מגיעה ב**מהירות החבורה** $v_{\mathrm{g}} = \tfrac12 v_{\mathrm{p}} = 7.0\,\mathrm{m\,s^{-1}}$, ולכן לוקח לה פי שניים זמן: $20.0\,\mathrm{h}$.
+        misconception: MC-packet-at-phase-velocity
+      - value: 40
+        feedback: >-
+          $40.0\,\mathrm{h}$ מחלק את $v_{\mathrm{p}}$ ב-$4$ במקום ב-$2$! עם $v_{\mathrm{g}} = \tfrac12 v_{\mathrm{p}} = 7.0\,\mathrm{m\,s^{-1}}$, זמן ההגעה הוא $20.0\,\mathrm{h}$.
+      - value: 72
+        feedback: >-
+          $72$ מחלק $504\,\mathrm{km}$ ב-$7.0\,\mathrm{m\,s^{-1}}$ בלי להשוות יחידות ($504{,}000\,\mathrm{m} / 7.0\,\mathrm{m\,s^{-1}} = 72{,}000\,\mathrm{s}$)! חלוקת $72{,}000\,\mathrm{s}$ ב-$3600\,\mathrm{s\,h^{-1}}$ נותנת $20.0\,\mathrm{h}$.
+
+  - id: Q-12.1-13
+    type: multi
+    level: mid
+    qualitative: true
+    objectives: [OBJ-12.1-1, OBJ-12.1-3, OBJ-12.1-5]
+    prompt: >-
+      אילו מן ההיגדים הבאים על חבילות גלים חד-ממדיות צרות-סרט בתווך ליניארי וחסר הפסדים בעל יחס נפיצה $\omega(k)$ הם **נכונים**?
+    choices:
+      - text: >-
+          תווך הוא **חסר נפיצה** ($v_{\mathrm{g}} = v_{\mathrm{p}} = \mathrm{const}$ לכל $k$) אם ורק אם $\omega(k) = v|k|$ הוא קו ישר העובר בראשית.
+        correct: true
+        feedback: >-
+          נכון. דרישת $\mathrm{d}\omega/\mathrm{d}k = \omega/k$ נותנת באינטגרציה ישירות $\omega(k) = v k$ (עבור $k > 0$), כך שהמיתר והמשיק מתלכדים בכל מקום אם ורק אם $\omega(k)$ ליניארי דרך הראשית.
+      - text: >-
+          בקירוב טיילור הליניארי $\omega(k) \approx \omega_0 + v_{\mathrm{g}}(k - k_0)$, המעטפת נעה בקשיחות במהירות $v_{\mathrm{g}}$ בעוד פסגות הגל הנושא הבודדות מתקדמות במהירות $v_{\mathrm{p}} = \omega_0/k_0$.
+        correct: true
+        feedback: >-
+          נכון. הרישום $\psi(x, t) \approx e^{\ii(k_0 x - \omega_0 t)} F(x - v_{\mathrm{g}} t)$ מפריד בצורה נקייה בין תנועת הגל הנושא ($v_{\mathrm{p}} = \omega_0/k_0$) לבין הזזת המעטפת ($v_{\mathrm{g}}$).
+      - text: >-
+          בקצה אזור ברילואן $k = \pi/a$ של סריג מסות וקפיצים חד-ממדי ($\omega(k) = \omega_{\max}|\sin(ka/2)|$), המשיק אופקי ולכן $v_{\mathrm{g}} = 0$: החבילה נשארת במקומה כגל עומד אף על פי ש-$v_{\mathrm{p}} = \omega/k > 0$.
+        correct: true
+        feedback: >-
+          נכון! ב-$ka = \pi$ מתקיים $\cos(ka/2) = 0 \implies v_{\mathrm{g}} = \tfrac12\omega_{\max}a\cos(\pi/2) = 0$ (אפס הסעת אנרגיה, מסות סמוכות מתנודדות במופע מנוגד כמו בגל עומד!) אף ש-$v_{\mathrm{p}} = \omega_{\max}a/\pi > 0$.
+      - text: >-
+          הצרת רוחב סרט מספרי הגל $\Delta k$ של חבילה הופכת את חבילת הגלים לקצרה וחדה יותר במרחב $x$.
+        correct: false
+        feedback: >-
+          לא נכון! לפי משפט רוחב הסרט של פורייה ($\sigma_0\,\Delta k \ge \tfrac12$), הצרת $\Delta k$ **מותחת** את החבילה במרחב, הופכת אותה לארוכה יותר ומכילה יותר מחזורים של הגל הנושא!
+        misconception: MC-narrow-band-means-short-packet
+
+  - id: Q-12.1-14
+    type: rank
+    level: mid
+    qualitative: true
+    objectives: [OBJ-12.1-1]
+    prompt: >-
+      דרגו את ארבעת תווכי הגל החד-ממדיים הבאים לפי יחס המהירויות חסר הממד $v_{\mathrm{g}}/v_{\mathrm{p}}$ מן ה**גדול** אל ה**קטן**, וצמדו בשוויון תווכים בעלי אותו יחס בדיוק.
+    items:
+      - id: m1
+        label: >-
+          אדוות נימיות על מים: $\omega(k) = \sqrt{(\gamma/\rho)\,k^3}$
+      - id: m2
+        label: >-
+          מיתר מתוח אידיאלי: $\omega(k) = \sqrt{T/\mu}\,k$
+      - id: m3
+        label: >-
+          גלי כבידה במים רדודים ($kh \ll 1$): $\omega(k) = \sqrt{gh}\,k$
+      - id: m4
+        label: >-
+          גלי כבידה במים עמוקים ($kh \gg 1$): $\omega(k) = \sqrt{gk}$
+    order:
+      - m1
+      - [m2, m3]
+      - m4
+    correctFeedback: >-
+      מדויק! לכל יחס נפיצה מסוג חוק חזקה $\omega \propto k^p$, הגזירה נותנת $v_{\mathrm{g}}/v_{\mathrm{p}} = p$ זהותית: אדוות נימיות ($p = 3/2 = 1.5$) ראשונות, המיתר האידיאלי וגלי מים רדודים שווים ב-$p = 1.0$ (שניהם חסרי נפיצה!), וגלי מים עמוקים ($p = 1/2 = 0.5$) אחרונים.
+    wrongFeedback: >-
+      שימו לב שכל תווך כאן מקיים חוק חזקה $\omega = C k^p$, שעבורו $v_{\mathrm{p}} = C k^{p-1}$ ו-$v_{\mathrm{g}} = p C k^{p-1} = p\,v_{\mathrm{p}}$ — כך ש-$v_{\mathrm{g}}/v_{\mathrm{p}}$ פשוט שווה למעריך $p$!
+
+  - id: Q-12.1-15
+    type: twotier
+    level: mid
+    qualitative: true
+    objectives: [OBJ-12.1-5]
+    prompt: >-
+      בתוך מוביל גל מתכתי חלול ($\omega^2 = \omega_c^2 + c^2 k^2$), גל נושא פועל בתדירות שבה $v_{\mathrm{p}} = 1.5\,c$. אליס מנסה לשלוח לבוב מסר מהר מן האור על ידי רכיבה על גל הסינוס הרציף הזה והבהרה רגעית (״סימון״) של פסגה נבחרת אחת ב-$t = 0$. באיזו מהירות מתקדם הסימון של אליס בפועל לאורך מוביל הגל אל בוב?
+    choices:
+      - text: >-
+          במהירות $v_{\mathrm{g}} = c^2/v_{\mathrm{p}} = \tfrac{2}{3}c < c$ (כשכל חזית חדה חסומה במדויק על ידי $c$): הסימון ניתק מיד מן הפסגה ומפגר אחריה.
+        correct: true
+        feedback: >-
+          נכון! עם $v_{\mathrm{p}} = \tfrac32 c$, הזהות $v_{\mathrm{p}} v_{\mathrm{g}} = c^2$ כופה $v_{\mathrm{g}} = \tfrac23 c < c$. ברגע שאליס משנה פסגה אחת, ההפרעה מתפשטת כחבילת גלים במהירות $v_{\mathrm{g}} = \tfrac23 c$, בעוד פסגות גל נושא בלתי מסומנות חולפות ישר דרך הבליטה המוארת במהירות $1.5\,c$!
+      - text: >-
+          במהירות $v_{\mathrm{p}} = 1.5\,c$, משום שההבהרה יושבת על גבי אותה פסגה מסוימת ונעה לכל מקום שאליו הפסגה מגיעה.
+        feedback: >-
+          לפסגה אין זהות חומרית שיכולה לשאת צבע! סימון של פסגה אחת משנה את מעטפת הגל, והמעטפת נעה במהירות $v_{\mathrm{g}} = c^2/v_{\mathrm{p}} = \tfrac23 c < c$, **לא** במהירות $v_{\mathrm{p}} = 1.5\,c$.
+        misconception: MC-packet-at-phase-velocity
+      - text: >-
+          שום גל אלקטרומגנטי אינו יכול להתפשט ב-$v_{\mathrm{p}} = 1.5\,c$ באף מוביל גל אמיתי, מפני שיחסות אוסרת על מהירויות פאזה מעל $c$.
+        feedback: >-
+          מובילי גל של מיקרוגל פועלים דרך קבע עם $v_{\mathrm{p}} = 1.5\,c$ (בתדירות $\omega = \tfrac{3}{\sqrt{5}}\omega_c \approx 1.34\,\omega_c$)! היחסות מגבילה את **מהירות האות והאנרגיה** ($v_{\mathrm{g}} = \tfrac23 c < c$), לעולם לא את $v_{\mathrm{p}}$.
+        misconception: MC-superluminal-vp-breaks-relativity
+    reasonPrompt: >-
+      מדוע סימון פסגה אחת נכשל מלנוע במהירות הפאזה $v_{\mathrm{p}}$?
+    reasons:
+      - text: >-
+          שינוי פסגה אחת הופך גל מונוכרומטי טהור לאפנון ממוקד — סופרפוזיציה של תחום מספרי גל $\Delta k$ סביב $k_0$ — ושיא ההתאבכות הבונה של תחום זה נע במהירות $v_{\mathrm{g}} = \mathrm{d}\omega/\mathrm{d}k < c$.
+        correct: true
+        feedback: >-
+          בדיוק! לפי משפט פורייה, מיקוד תכונה במרחב או בזמן **מחייב** הוספת פסי-צד של מספרי גל סביב $k_0$; רכיבים אלה נשארים מיושרים במופע רק לאורך $x = v_{\mathrm{g}} t$ ($\partial(kx - \omega t)/\partial k = 0$), מה שחוסם את האות הרחק מתחת ל-$c$.
+      - text: >-
+          משום שההתנגדות החשמלית בדפנות הנחושת של מוביל הגל מאטה את הפסגה המוארת מ-$1.5\,c$ ל-$\tfrac23 c$.
+        feedback: >-
+          אפילו מוביל גל חלול על-מוליך אידיאלי חסר התנגדות מקיים $\omega^2 = \omega_c^2 + c^2 k^2$ ושולח את הסימון במהירות $v_{\mathrm{g}} = \tfrac23 c < c$ — זו נפיצה ליניארית טהורה, לא התנגדות!
+      - text: >-
+          משום שהתקצרות לורנץ היחסותית מכווצת את מוביל הגל של בוב ב-$4/9$, ומורידה את מהירות הפסגה הנראית מ-$1.5\,c$ ל-$\tfrac23 c$.
+        feedback: >-
+          אליס ובוב נמצאים שניהם במנוחה במערכת המעבדה יחד עם מוביל הגל! ההפרדה בין $v_{\mathrm{p}} = 1.5\,c$ ל-$v_{\mathrm{g}} = \tfrac23 c$ נובעת ישירות מ-$\omega(k) = \sqrt{\omega_c^2 + c^2 k^2}$ בתוך מערכת ייחוס יחידה.
+
+  - id: Q-12.1-16
+    type: numeric
+    level: bagrut
+    objectives: [OBJ-12.1-1, OBJ-12.1-4]
+    prompt: >-
+      סריג חד-ממדי של מסות וקפיצים במרווח $a = 0.20\,\mathrm{m}$ ובתדירות מרבית $\omega_{\max} = 40\,\mathrm{rad\,s^{-1}}$ מקיים את יחס הנפיצה $\omega(k) = \omega_{\max}\sin(ka/2)$ עבור $0 < k \le \pi/a$. מהי מהירות החבורה $v_{\mathrm{g}}$ של חבילה צרת-סרט המרוכזת ב-$k_0 = \dfrac{2\pi}{3a}$ (כך ש-$k_0 a/2 = \pi/3$) (ב-$\mathrm{m\,s^{-1}}$)?
+    answer: 2
+    unit: m/s
+    tolerance: 0.03
+    correctFeedback: >-
+      גזירת $\omega(k) = \omega_{\max}\sin(ka/2)$ מניבה $v_{\mathrm{g}}(k) = \dfrac{\mathrm{d}\omega}{\mathrm{d}k} = \dfrac{1}{2}\omega_{\max} a\cos\!\left(\dfrac{ka}{2}\right) = v_0\cos\!\left(\dfrac{ka}{2}\right)$, כאשר מהירות הקול באורכי גל ארוכים היא $v_0 = \tfrac12(40)(0.20) = 4.0\,\mathrm{m\,s^{-1}}$. ב-$k_0 a/2 = \pi/3$ מתקיים $\cos(\pi/3) = 0.50$, הנותן $v_{\mathrm{g}} = 4.0 \times 0.50 = 2.0\,\mathrm{m\,s^{-1}}$ (בעוד $v_{\mathrm{p}} = \omega/k_0 = 4.0\,\dfrac{\sin(\pi/3)}{\pi/3} = 3.31\,\mathrm{m\,s^{-1}}$!).
+    wrongFeedback: >-
+      גזרו את $\omega(k) = \omega_{\max}\sin(ka/2)$ לפי כלל השרשרת כדי לקבל $v_{\mathrm{g}} = \tfrac12\omega_{\max} a\cos(ka/2)$, ואז הציבו $k_0 a/2 = \pi/3$.
+    commonWrong:
+      - value: 3.31
+        feedback: >-
+          $3.31\,\mathrm{m\,s^{-1}} = \omega(k_0)/k_0$ היא **מהירות הפאזה** $v_{\mathrm{p}}$, לא מהירות החבורה! הגזירה נותנת $v_{\mathrm{g}} = \tfrac12\omega_{\max}a\cos(\pi/3) = 2.0\,\mathrm{m\,s^{-1}}$.
+        misconception: MC-packet-at-phase-velocity
+      - value: 4
+        feedback: >-
+          $4.0\,\mathrm{m\,s^{-1}} = \tfrac12\omega_{\max}a$ הוא גבול אורכי הגל הארוכים ($k \to 0$) $v_0$, המשמיט את גורם הנפיצה $\cos(k_0 a/2) = \cos(\pi/3) = 0.50$! כפל ב-$0.50$ נותן $2.0\,\mathrm{m\,s^{-1}}$.
+      - value: 3.46
+        feedback: >-
+          $3.46\,\mathrm{m\,s^{-1}} = 4.0\sin(\pi/3)$ השתמש ב-$\sin(ka/2)$ במקום בנגזרת $\cos(ka/2)$! מכיוון ש-$\mathrm{d}[\sin(ka/2)]/\mathrm{d}k = (a/2)\cos(ka/2)$, מתקיים $v_{\mathrm{g}} = 4.0\cos(\pi/3) = 2.0\,\mathrm{m\,s^{-1}}$.
+
+  - id: Q-12.1-17
+    type: numeric
+    level: bagrut
+    objectives: [OBJ-12.1-3]
+    prompt: >-
+      לחבילת גלים גאוסית צרת-סרט יש מספר גל נושא $k_0 = 20\,\mathrm{rad\,m^{-1}}$ ורוחב ⁦RMS⁩ מרחבי של העוצמה $\sigma_0 = 2.5\,\mathrm{m}$ (הממצה את יחס רוחב הסרט של פורייה $\sigma_0\,\Delta k = \tfrac12$). מהו רוחב הסרט היחסי של מספרי הגל $\Delta k / k_0$, מבוטא ב**אחוזים** (ב-$\%$)?
+    answer: 1
+    unit: '%'
+    tolerance: 0.03
+    correctFeedback: >-
+      מתוך $\sigma_0\,\Delta k = \tfrac12$, רוחב סרט מספרי הגל הוא $\Delta k = \dfrac{1}{2\sigma_0} = \dfrac{1}{2(2.5\,\mathrm{m})} = 0.20\,\mathrm{rad\,m^{-1}}$. חלוקה ב-$k_0 = 20\,\mathrm{rad\,m^{-1}}$ נותנת $\dfrac{\Delta k}{k_0} = \dfrac{0.20}{20} = 0.010 = 1.0\% \ll 1$, המאשרת שהחבילה צרת-סרט לחלוטין.
+    wrongFeedback: >-
+      חשבו $\Delta k = 1/(2\sigma_0)$, חלקו ב-$k_0 = 20\,\mathrm{rad\,m^{-1}}$ וכפלו ב-$100$ כדי לבטא באחוזים.
+    commonWrong:
+      - value: 2
+        feedback: >-
+          $2.0\%$ משתמש ב-$\Delta k = 1/\sigma_0 = 0.40\,\mathrm{rad\,m^{-1}}$ במקום ביחס העוצמה הגאוסי המדויק $\Delta k = 1/(2\sigma_0) = 0.20\,\mathrm{rad\,m^{-1}}$! עם $\Delta k = 0.20$ מקבלים $\Delta k/k_0 = 1.0\%$.
+      - value: 0.01
+        feedback: >-
+          $0.010$ הוא היחס חסר הממד $\Delta k/k_0$, לא אחוז! כפלו ב-$100$ לקבלת $1.0\%$.
+      - value: 0.2
+        feedback: >-
+          $0.20\,\mathrm{rad\,m^{-1}}$ הוא $\Delta k$ עצמו! חלקו ב-$k_0 = 20\,\mathrm{rad\,m^{-1}}$ וכפלו ב-$100$ לקבלת $1.0\%$.
+
+  - id: Q-12.1-18
+    type: numeric
+    level: bagrut
+    objectives: [OBJ-12.1-1, OBJ-12.1-4]
+    prompt: >-
+      גלי שטח במים עמוקים המונעים הן על ידי כבידה ($g = 9.8\,\mathrm{m\,s^{-2}}$) והן על ידי מתח פנים ($\gamma/\rho = 7.2 \times 10^{-5}\,\mathrm{m^3\,s^{-2}}$) מקיימים $\omega^2 = gk + (\gamma/\rho)k^3$. במספר הגל הקריטי $k_* = \sqrt{\rho g/\gamma}$ שבו $v_{\mathrm{p}}(k)$ מגיעה למינימום (ו-$v_{\mathrm{g}} = v_{\mathrm{p}}$), מהי מהירות הפאזה המינימלית $v_{\min} = (4 g\gamma/\rho)^{1/4}$ (ב-$\mathrm{cm\,s^{-1}}$)?
+    answer: 23.05
+    unit: cm/s
+    tolerance: 0.03
+    correctFeedback: >-
+      חישוב $v_{\min} = \left(\dfrac{4g\gamma}{\rho}\right)^{1/4}$: מתקיים $4 g(\gamma/\rho) = 4(9.8)(7.2 \times 10^{-5}) = 2.8224 \times 10^{-3}\,\mathrm{m^4\,s^{-4}}$, ששורשו הריבועי הוא $0.05313\,\mathrm{m^2\,s^{-2}}$, והוצאת שורש נוספת נותנת $v_{\min} = 0.2305\,\mathrm{m\,s^{-1}} = 23.05\,\mathrm{cm\,s^{-1}}$ (באורך גל $\lambda_* = 2\pi/k_* = 1.70\,\mathrm{cm}$)! שום גל מים מתמיד בשום אורך גל אינו יכול לנוע לאט מ-$\approx 23\,\mathrm{cm\,s^{-1}}$.
+    wrongFeedback: >-
+      חשבו $4 g(\gamma/\rho)$, הוציאו שורש רביעי (שני שורשים ריבועיים בזה אחר זה) כדי לקבל $v_{\min}$ ב-$\mathrm{m\,s^{-1}}$, וכפלו ב-$100$ להמרה ל-$\mathrm{cm\,s^{-1}}$.
+    commonWrong:
+      - value: 0.23
+        feedback: >-
+          $0.2305$ הוא ב-$\mathrm{m\,s^{-1}}$, לא ב-$\mathrm{cm\,s^{-1}}$! כפלו ב-$100$ לקבלת $23.05\,\mathrm{cm\,s^{-1}}$.
+      - value: 16.3
+        feedback: >-
+          $16.3\,\mathrm{cm\,s^{-1}} = (g\gamma/\rho)^{1/4}$ משמיט את הגורם $4$ בתוך $(4 g\gamma/\rho)^{1/4}$ (הנובע מ-$v_{\mathrm{p}}^2(k_*) = g/k_* + (\gamma/\rho)k_* = 2\sqrt{g\gamma/\rho}$, ששורשו כופל ב-$\sqrt{2}$!). כפל ב-$\sqrt{2}$ נותן $23.05\,\mathrm{cm\,s^{-1}}$.
+      - value: 11.5
+        feedback: >-
+          $11.5\,\mathrm{cm\,s^{-1}}$ מחלק את $v_{\min}$ ב-$2$! במינימום של $v_{\mathrm{p}}(k)$, הכבידה ומתח הפנים מתאזנים כך ש-$v_{\mathrm{g}}(k_*) = v_{\mathrm{p}}(k_*) = 23.05\,\mathrm{cm\,s^{-1}}$ (לא חצי!).
+
+  - id: Q-12.1-19
+    type: mc
+    level: bagrut
+    qualitative: true
+    objectives: [OBJ-12.1-4, OBJ-12.1-3]
+    prompt: >-
+      בסימולציית אמבט גלים של חבילת מים עמוקים צרת-סרט ($\omega = \sqrt{gk}$), סטודנט עוקב אחר החבילה בשתי דרכים: (1) התאמת מרכז הכובד של המעטפת משוקלל בעוצמה $x_c(t) = \int x|\psi|^2\,\mathrm{d}x / \int |\psi|^2\,\mathrm{d}x$, ו-(2) רישום המיקום $x_{\mathrm{peak}}(t)$ של הפסגה הגבוהה ביותר בכל תמונה. מדוע $x_{\mathrm{peak}}(t)$ מתקדם במהירות $v_{\mathrm{p}} = 2v_{\mathrm{g}}$ לזמן קצר ואז **קופץ לאחור בחדות ב-$\lambda_0$** אחת למספר תמונות, בעוד $x_c(t)$ מתקדם בצורה חלקה במהירות $v_{\mathrm{g}}$?
+    choices:
+      - text: >-
+          כל פסגה נעה במהירות $v_{\mathrm{p}} = 2v_{\mathrm{g}}$, עוברת את שיא המעטפת וקטנה לקראת החזית עד שהפסגה ה**באה** העולה מאחוריה עוברת אותה כמקסימום הגלובלי החדש, מה שיוצר ב-$x_{\mathrm{peak}}(t)$ שן-מסור הקופצת לאחור ב-$\lambda_0$ סביב הישר החלק $x_c(t) = x_0 + v_{\mathrm{g}} t$.
+        correct: true
+        feedback: >-
+          נכון! מכיוון שפסגות בודדות נעות מהר מן המעטפת ($v_{\mathrm{p}} = 2v_{\mathrm{g}}$), כל פסגה נשארת הגבוהה ביותר רק בעודה חוצה את אורך הגל המרכזי $\lambda_0$ סביב שיא המעטפת; אז הפסגה שאחריה (במרחק $\lambda_0$ מאחור) תופסת את הפיקוד ויוצרת עקומת שן-מסור ששיפועה הממוצע הוא $v_{\mathrm{g}}$ ושיפוע שיניה הוא $v_{\mathrm{p}}$!
+      - text: >-
+          קיפול מחזורי של שפת ה-⁦FFT⁩ מקפיץ את הפסגה הגבוהה ביותר לאחור אחת למספר תמונות בכל פעם שהחבילה מתקרבת לקצה הרשת.
+        feedback: >-
+          קפיצת שן-המסור ב-$\lambda_0$ מתרחשת ממש באמצע בריכה אינסופית ללא שום גבולות! זוהי תוצאה פיזיקלית טהורה של $v_{\mathrm{p}} = 2v_{\mathrm{g}}$, שגורמת לפסגות להעביר זו לזו את תואר ״הפסגה הגבוהה ביותר״ בכל $\lambda_0/(v_{\mathrm{p}} - v_{\mathrm{g}}) = 2T_0$.
+      - text: >-
+          אנרגיית החבילה באמת נעה במהירות $v_{\mathrm{p}}$, ורק רעש מדידה אקראי גורם לפסגה הגבוהה ביותר להיראות כאילו היא מחליקה לאחור יחסית ל-$x_c(t)$.
+        feedback: >-
+          אפילו בסימולציה אנליטית חסרת רעש לחלוטין, $x_{\mathrm{peak}}(t)$ קופץ לאחור מחזורית ב-$\lambda_0$ בעוד $x_c(t)$ עוקב בצורה חלקה אחר מהירות האנרגיה האמיתית $v_{\mathrm{g}} = \tfrac12 v_{\mathrm{p}}$!
+        misconception: MC-packet-at-phase-velocity
+      - text: >-
+          המים מתנודדים בין משטר מים עמוקים למשטר מים רדודים בכל חצי אורך גל, ומחליפים את מהירות הגל הלוך ושוב בין $v_{\mathrm{p}}$ ל-$v_{\mathrm{g}}$.
+        feedback: >-
+          עומק המים $h$ קבוע ועמוק בכל מקום! ההחלפה מתרחשת אך ורק מפני שפסגות הגל הנושא ($v_{\mathrm{p}}$) צועדות דרך מעטפת איטית יותר ($v_{\mathrm{g}}$).
+
+  - id: Q-12.1-20
+    type: mc
+    level: bagrut
+    qualitative: true
+    objectives: [OBJ-12.1-2, OBJ-12.1-3, OBJ-12.1-5]
+    prompt: >-
+      גזירת $\omega(k) = k\,v_{\mathrm{p}}(k)$ לפי $k$ נותנת את הזהות האוניברסלית $v_{\mathrm{g}}(k) = v_{\mathrm{p}}(k) + k\,\dfrac{\mathrm{d}v_{\mathrm{p}}}{\mathrm{d}k}$. מה מבטיחה זהות זו בכל מספר גל $k_*$ שבו $v_{\mathrm{p}}(k)$ משיגה **מינימום** מקומי (כגון $k_* = \sqrt{\rho g/\gamma}$ בגלי כבידה–נימיות על מים)?
+    choices:
+      - text: >-
+          ב-$k = k_*$, ההתאפסות $\mathrm{d}v_{\mathrm{p}}/\mathrm{d}k = 0$ כופה **$v_{\mathrm{g}}(k_*) = v_{\mathrm{p}}(k_*)$ במדויק**, ומפרידה בין המשטר $v_{\mathrm{g}} < v_{\mathrm{p}}$ ($k < k_*$, שבו $\mathrm{d}v_{\mathrm{p}}/\mathrm{d}k < 0$) לבין המשטר $v_{\mathrm{g}} > v_{\mathrm{p}}$ ($k > k_*$, שבו $\mathrm{d}v_{\mathrm{p}}/\mathrm{d}k > 0$).
+        correct: true
+        feedback: >-
+          נכון! בכל פעם ש-$\mathrm{d}v_{\mathrm{p}}/\mathrm{d}k = 0$, האיבר $k\,\mathrm{d}v_{\mathrm{p}}/\mathrm{d}k$ מתאפס וכופה $v_{\mathrm{g}}(k_*) = v_{\mathrm{p}}(k_*)$ זהותית — הפסגות אינן עוקפות את המעטפת ואינן מפגרות אחריה ב-$k_*$! שימו לב ש-$\omega''(k_*) = k_*\,\mathrm{d}^2 v_{\mathrm{p}}/\mathrm{d}k^2\big|_{k_*} > 0$, ולכן חבילה ב-$k_*$ עדיין מתרחבת עם הזמן!
+      - text: >-
+          ב-$k = k_*$, מהירות החבורה מתאפסת ($v_{\mathrm{g}}(k_*) = 0$) משום ש-$\mathrm{d}v_{\mathrm{p}}/\mathrm{d}k = 0$ הופך את עקומת הנפיצה לאופקית.
+        feedback: >-
+          $\mathrm{d}v_{\mathrm{p}}/\mathrm{d}k = 0$ מאפס את שיפוע $v_{\mathrm{p}}(k)$, **לא** את השיפוע $\mathrm{d}\omega/\mathrm{d}k$ של $\omega(k)$! הצבת $\mathrm{d}v_{\mathrm{p}}/\mathrm{d}k = 0$ ב-$v_{\mathrm{g}} = v_{\mathrm{p}} + k\,\mathrm{d}v_{\mathrm{p}}/\mathrm{d}k$ משאירה $v_{\mathrm{g}}(k_*) = v_{\mathrm{p}}(k_*) > 0$.
+      - text: >-
+          ב-$k = k_*$, מתקיים $v_{\mathrm{g}}(k_*) = \tfrac12 v_{\mathrm{p}}(k_*)$ משום שהכבידה ומתח הפנים תורמים שווה בשווה ל-$\omega^2$.
+        feedback: >-
+          תרומה שווה של כבידה ונימיות פירושה $g/k_* = (\gamma/\rho)k_*$, המעמידה את היחס על $\tfrac12(1 + 3)/(1 + 1) = 1$, כלומר $v_{\mathrm{g}}(k_*) = v_{\mathrm{p}}(k_*)$ — לא $\tfrac12 v_{\mathrm{p}}$!
+      - text: >-
+          מכיוון ש-$v_{\mathrm{g}}(k_*) = v_{\mathrm{p}}(k_*)$, גם העקמומיות $\omega''(k_*)$ מתאפסת וחבילה צרת-סרט המרוכזת ב-$k_*$ אינה מתרחבת לעולם.
+        feedback: >-
+          זהירות! גזירה נוספת של $v_{\mathrm{g}} = v_{\mathrm{p}} + k\,\mathrm{d}v_{\mathrm{p}}/\mathrm{d}k$ נותנת $\omega''(k) = \mathrm{d}v_{\mathrm{g}}/\mathrm{d}k = 2\,\mathrm{d}v_{\mathrm{p}}/\mathrm{d}k + k\,\mathrm{d}^2 v_{\mathrm{p}}/\mathrm{d}k^2$. במינימום של $v_{\mathrm{p}}$ מתקיים $\mathrm{d}^2 v_{\mathrm{p}}/\mathrm{d}k^2 > 0$, ולכן $\omega''(k_*) > 0$ והחבילה **כן** מתרחבת!

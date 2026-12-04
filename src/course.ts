@@ -631,10 +631,151 @@ export const chapters: Chapter[] = [
       },
     ],
   },
-  // Planned modules from WaveLab's plans/README.md
-  planned(11, 'dispersion', 'Standing waves and cavities', 'גלים עומדים ומהודים'),
-  planned(12, 'dispersion', 'Wave packets and group velocity', 'חבילות גלים ומהירות חבורה'),
-  planned(13, 'dispersion', 'Dispersion', 'נפיצה'),
+  {
+    n: 11,
+    part: 'dispersion',
+    title: { en: 'Standing waves: boundaries quantize', he: 'גלים עומדים: תנאי שפה מקוונטטים' },
+    lessons: [
+      {
+        id: '11.1',
+        title: { en: 'Standing waves: boundaries quantize', he: 'גלים עומדים: תנאי שפה מקוונטטים' },
+        objectives: [
+          {
+            id: 'OBJ-11.1-1',
+            text: {
+              en: 'Derive the standing wave 2A sin(kx) sin(omega t) as the superposition of two counter-propagating travelling waves and read nodes and antinodes off the pointwise phasor sum.',
+              he: `לגזור את הגל העומד ${f('2A sin(kx) sin(omega t)')} כסופרפוזיציה של שני גלים מתקדמים בכיוונים מנוגדים ולקרוא נקודות צומת ובטנים מסכום הפאזורים הנקודתי.`,
+            },
+          },
+          {
+            id: 'OBJ-11.1-2',
+            text: {
+              en: 'Impose fixed-fixed, fixed-free, and free-free boundary conditions and derive the allowed wavenumbers (k_n = n pi/L; (n - 1/2) pi/L; n pi/L) and mode shapes, explaining why boundaries make the spectrum discrete.',
+              he: `להציב תנאי שפה קבוע–קבוע, קבוע–חופשי וחופשי–חופשי ולגזור את מספרי הגל המותרים (${f('k_n = n pi/L; (n − 1/2) pi/L; n pi/L')}) וצורות האופנים, ולהסביר מדוע תנאי השפה הופכים את הספקטרום לבדיד.`,
+            },
+          },
+          {
+            id: 'OBJ-11.1-3',
+            text: {
+              en: 'Decompose an arbitrary initial shape into modes via a_n = <psi0, phi_n> and predict from the pluck position which harmonics are loud and which are absent.',
+              he: `לפרק צורה התחלתית שרירותית לאופנים באמצעות ${f('a_n = <psi0, phi_n>')} ולחזות ממיקום הפריטה אילו הרמוניות חזקות ואילו חסרות.`,
+            },
+          },
+          {
+            id: 'OBJ-11.1-4',
+            text: {
+              en: 'Evolve psi(x,t) = sum a_n phi_n(x) cos(omega_n t) and explain why each mode is an independent harmonic oscillator.',
+              he: `לקדם בזמן את ${f('psi(x,t) = sum a_n phi_n(x) cos(omega_n t)')} ולהסביר מדוע כל אופן הוא מתנד הרמוני בלתי תלוי.`,
+            },
+          },
+          {
+            id: 'OBJ-11.1-5',
+            text: {
+              en: "Show that a standing wave's time-averaged energy flux is zero while energy oscillates between kinetic and potential within quarter-wavelength cells.",
+              he: 'להראות ששטף האנרגיה הממוצע בזמן של גל עומד הוא אפס, בעוד האנרגיה מתנודדת בין אנרגיה קינטית לפוטנציאלית בתוך תאים באורך רבע אורך גל.',
+            },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    n: 12,
+    part: 'dispersion',
+    title: { en: 'Wave packets: phase and group velocity', he: 'חבילות גלים: מהירות פאזה ומהירות חבורה' },
+    lessons: [
+      {
+        id: '12.1',
+        title: { en: 'Wave packets: phase and group velocity', he: 'חבילות גלים: מהירות פאזה ומהירות חבורה' },
+        objectives: [
+          {
+            id: 'OBJ-12.1-1',
+            text: {
+              en: 'Compute v_p = omega/k and v_g = d omega/dk for a given dispersion relation omega(k) and state which observable each velocity describes.',
+              he: `לחשב את ${f('v_p = omega/k')} ואת ${f('v_g = d omega/dk')} עבור יחס נפיצה נתון ${f('omega(k)')} ולקבוע איזה גודל מדיד מתארת כל מהירות.`,
+            },
+          },
+          {
+            id: 'OBJ-12.1-2',
+            text: {
+              en: 'Derive the two-wavenumber beat in space: superposing k0 +/- dk gives a carrier at (k0, omega0) under an envelope moving at d omega/dk.',
+              he: `לגזור את הפעימה המרחבית של שני מספרי גל: סופרפוזיציה של ${f('k0 ± dk')} נותנת גל נושא ב-${f('(k0, omega0)')} תחת מעטפת הנעה במהירות ${f('d omega/dk')}.`,
+            },
+          },
+          {
+            id: 'OBJ-12.1-3',
+            text: {
+              en: 'Construct a narrowband packet as a superposition of e^(i(kx - omega(k) t)) components and show via omega(k) ~ omega0 + v_g (k - k0) that the envelope translates rigidly at v_g.',
+              he: `לבנות חבילת גלים צרת-סרט כסופרפוזיציה של רכיבי ${f('e^(i(kx − omega(k) t))')} ולהראות באמצעות ${f('omega(k) ~ omega0 + v_g (k − k0)')} שהמעטפת נעה בקשיחות במהירות ${f('v_g')}.`,
+            },
+          },
+          {
+            id: 'OBJ-12.1-4',
+            text: {
+              en: 'Extract v_g from envelope-centroid versus time measurements and verify the deep-water ratio v_g / v_p = 1/2.',
+              he: `לחלץ את ${f('v_g')} ממדידות מרכז הכובד של המעטפת כפונקציה של הזמן ולאמת את היחס במים עמוקים ${f('v_g / v_p = 1/2')}.`,
+            },
+          },
+          {
+            id: 'OBJ-12.1-5',
+            text: {
+              en: 'Explain why a phase velocity above c does not violate relativity, and identify which velocity carries energy and information.',
+              he: `להסביר מדוע מהירות פאזה גבוהה מ-${f('c')} אינה סותרת את תורת היחסות, ולזהות איזו מהירות נושאת אנרגיה ומידע.`,
+            },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    n: 13,
+    part: 'dispersion',
+    title: { en: 'Dispersion: how media sort waves', he: 'נפיצה: כיצד תווכים ממיינים גלים' },
+    lessons: [
+      {
+        id: '13.1',
+        title: { en: 'Dispersion: how media sort waves', he: 'נפיצה: כיצד תווכים ממיינים גלים' },
+        objectives: [
+          {
+            id: 'OBJ-13.1-1',
+            text: {
+              en: 'Classify a medium from its omega(k): compute v_p(k) and v_g(k) for the nondispersive, lattice, deep-water, and material-sketch families and read both off the curve as chord and tangent.',
+              he: `לסווג תווך על פי ${f('omega(k)')}: לחשב את ${f('v_p(k)')} ואת ${f('v_g(k)')} עבור המשפחה חסרת הנפיצה, הסריג, מים עמוקים ומתאר החומר, ולקרוא את שתיהן מן העקומה כמיתר וכמשיק.`,
+            },
+          },
+          {
+            id: 'OBJ-13.1-2',
+            text: {
+              en: "Derive the Gaussian spreading law sigma(t) = sigma0 sqrt(1 + (t/tau)^2) with tau = 2 sigma0^2 / |omega''(k0)| from the quadratic spectral phase.",
+              he: `לגזור את חוק ההתרחבות הגאוסית ${f('sigma(t) = sigma0 sqrt(1 + (t/tau)^2)')} עם ${f("tau = 2 sigma0^2 / |omega''(k0)|")} מתוך הפאזה הספקטרלית הריבועית.`,
+            },
+          },
+          {
+            id: 'OBJ-13.1-3',
+            text: {
+              en: 'Propagate an arbitrary packet under an arbitrary omega(k) by FFT -> multiply by e^(-i omega(k) t) -> inverse FFT, and justify each step.',
+              he: `לקדם חבילת גלים שרירותית תחת ${f('omega(k)')} שרירותי באמצעות ${f('FFT')} ← כפל ב-${f('e^(−i omega(k) t)')} ← ${f('FFT')} הפוך, ולנמק כל שלב.`,
+            },
+          },
+          {
+            id: 'OBJ-13.1-4',
+            text: {
+              en: "Apply the bandwidth theorem to spreading: shorter pulses have wider bands and spread faster; estimate spreading for a fiber-like medium from |omega''|.",
+              he: `ליישם את משפט רוחב הסרט להתרחבות: לפולסים קצרים יותר יש רוחב סרט רחב יותר והם מתרחבים מהר יותר; להעריך התרחבות בתווך דמוי סיב אופטי מתוך ${f("|omega''|")}.`,
+            },
+          },
+          {
+            id: 'OBJ-13.1-5',
+            text: {
+              en: 'Verify that dispersion conserves the norm and the magnitude spectrum, and describe the resulting chirp: the pulse is rearranged, never dissipated.',
+              he: 'לאמת שנפיצה משמרת את הנורמה ואת ספקטרום הגודל, ולתאר את הצ׳ירפ המתקבל: הפולס מסודר מחדש ולעולם אינו מאבד אנרגיה בבליעה.',
+            },
+          },
+        ],
+      },
+    ],
+  },
+  // Planned modules from WaveLab's plans/README.md (Part V onward)
   planned(14, 'dispersion', 'Electromagnetic waves', 'גלים אלקטרומגנטיים'),
   planned(15, 'dispersion', 'Electromagnetic energy and momentum', 'אנרגיה ותנע אלקטרומגנטיים'),
   planned(16, 'dispersion', 'Light in matter', 'אור בחומר'),

@@ -1,0 +1,509 @@
+---
+lang: en
+id: '13.1'
+chapter: 13
+order: 1
+title: 'Dispersion: how media sort waves'
+subtitle: Curvature of the dispersion curve omega''(k) turns a medium into a sorting machine — stretching Gaussian packets by sigma(t) = sigma0 sqrt(1 + (t/tau)^2), imprinting a linear chirp, and conserving every joule under the universal FFT spectral propagator
+minutes: 85
+objectives:
+  - id: OBJ-13.1-1
+    text: 'Classify a medium from its omega(k): compute v_p(k) and v_g(k) for the nondispersive, lattice, deep-water, and material-sketch families and read both off the curve as chord and tangent.'
+  - id: OBJ-13.1-2
+    text: "Derive the Gaussian spreading law sigma(t) = sigma0 sqrt(1 + (t/tau)^2) with tau = 2 sigma0^2 / |omega''(k0)| from the quadratic spectral phase."
+  - id: OBJ-13.1-3
+    text: 'Propagate an arbitrary packet under an arbitrary omega(k) by FFT -> multiply by e^(-i omega(k) t) -> inverse FFT, and justify each step.'
+  - id: OBJ-13.1-4
+    text: "Apply the bandwidth theorem to spreading: shorter pulses have wider bands and spread faster; estimate spreading for a fiber-like medium from |omega''|."
+  - id: OBJ-13.1-5
+    text: 'Verify that dispersion conserves the norm and the magnitude spectrum, and describe the resulting chirp: the pulse is rearranged, never dissipated.'
+prerequisites: ['4.1', '7.1', '12.1']
+figures: [fig-13-1a, fig-13-1b]
+---
+
+import DispersionMuseum from '~/sims/DispersionMuseum.astro';
+import GaussianSpreading from '~/sims/GaussianSpreading.astro';
+
+<Spread
+  fig="fig-13-1a"
+  n="13.1a"
+  caption="The dispersion museum — four $\omega(k)$ families with a draggable operating wavenumber $k_0$, live chord ($v_{\mathrm{p}} = \omega/k$) and tangent ($v_{\mathrm{g}} = \mathrm{d}\omega/\mathrm{d}k$) slopes, curvature readout $\omega''(k_0)$, and a packet evolving under each curve: compare a nondispersive straight line ($\omega'' = 0$), deep water ($\omega = \sqrt{g|k|}$, $\omega'' < 0$), a 1-D crystal lattice near its Brillouin band edge ($v_{\mathrm{g}} \to 0$), and the lossless Lorentz material sketch."
+  figure={DispersionMuseum}
+  figureProps={{ family: 'water', k0: 2.5, tasks: ['museum-nondispersive', 'museum-water', 'museum-lattice-edge', 'museum-material'] }}
+>
+
+<Hook title="A lightning click that arrives as a haunting whistle">
+
+Somewhere in the Southern Hemisphere, a lightning bolt strikes the ocean and fires a razor-sharp radio click lasting less than a few microseconds. That electromagnetic burst couples into Earth’s magnetosphere — a tenuous plasma threaded by the planet’s magnetic field lines — and rides a magnetic field arch tens of thousands of kilometres into space before descending to a very-low-frequency (VLF) radio receiver in the Northern Hemisphere. When the operator puts on headphones, they do not hear a click. They hear a clear, eerie, descending musical glissando lasting more than a full second: *wheeeeee-oooo-uuuuu* — a **whistler**.
+
+Module 12 kept only the first-order tangent $\omega(k) \approx \omega_0 + v_{\mathrm{g}}(k - k_0)$ and proved that a narrowband <Term id="wave-packet">wave packet</Term> translates rigidly at $v_{\mathrm{g}}$. A lightning click is the exact opposite of narrowband: it packs frequencies from hundreds of hertz to tens of kilohertz into one instant. Once a medium bends $\omega(k)$ away from a straight line, different frequencies acquire different group velocities, and the medium acts like a giant sorting machine — sending the fast pitches out ahead and leaving the slow pitches trailing behind. That puzzle anchors the finale of Part IV:
+
+**What property of a medium turns a click into a glissando — and why does a shorter pulse fall apart faster than a longer one?**
+
+<Note>
+
+**Sorting, not destroying:** The phenomenon that stretches a lightning click into a descending whistle — or turns white sunlight into a rainbow — is <Term id="dispersion">dispersion</Term>. Because a lossless dispersive medium changes only the *phases* of a wave’s Fourier components while leaving their magnitudes untouched, it never steals a single joule of energy. Instead, it rearranges the wave’s existing frequencies in space and time, converting a sharp pulse into a sweeping <Term id="chirp">chirp</Term>.
+
+</Note>
+
+</Hook>
+
+<Predict
+  id="pred-13-1"
+  title="Predict before you watch"
+  prompt="A localized wave packet travels through a lossless dispersive medium (real omega(k), zero absorption). Over time, you observe that the peak height of its envelope drops noticeably. What has happened to the packet's energy?"
+  choices={[
+    'Total energy and the wave norm stay strictly conserved; different wavelengths have sorted out across a wider, chirped pulse.',
+    'The medium absorbs the high-frequency components as heat, so the wave gradually loses energy as it propagates.',
+    'The medium continuously reflects energy backward into a trailing echo that drains amplitude from the main peak.',
+    'The wave energy leaks sideways into higher spatial dimensions as soon as the packet leaves its source.',
+  ]}
+  answer={0}
+>
+
+Lock in your prediction before exploring the simulations. Watching a peak shrink on screen strongly mimics the damped oscillations of Module 02, tempting many students to treat dispersive spreading as energy loss. Watch both the envelope width and the conserved norm readout as you explore Figures 13.1a and 13.1b.
+
+</Predict>
+
+<Explore title="Walking the dispersion museum: four media, four sorting machines">
+
+Figure 13.1a puts four canonical <Term id="dispersion-relation">dispersion relations</Term> $\omega(k)$ on display side by side. Dragging $k_0$ plots both the chord from the origin (the <Term id="phase-velocity">phase velocity</Term> $v_{\mathrm{p}} = \omega/k$) and the local tangent (the <Term id="group-velocity">group velocity</Term> $v_{\mathrm{g}} = \mathrm{d}\omega/\mathrm{d}k$), reports the curvature $\omega''(k_0) = \mathrm{d}v_{\mathrm{g}}/\mathrm{d}k$, and runs a packet under that exact curve. Visit all four exhibits below.
+
+<Step fig="fig-13-1a" set={{ family: 'nondispersive', k0: 2.5 }} id="museum-nondispersive">
+
+**Exhibit 1 — Nondispersive medium ($\omega = v|k|$, $k_0 = 2.5$).** The graph of $\omega(k)$ is a straight line through the origin. Chord and tangent coincide at every $k$ ($v_{\mathrm{p}} = v_{\mathrm{g}} = v$), and the curvature vanishes identically ($\omega''(k) = 0$). Watch the packet race across the lane: every Fourier component moves at the same speed, so the envelope never broadens, the peak never drops, and the pulse never chirps.
+
+</Step>
+
+<Step fig="fig-13-1a" set={{ family: 'water', k0: 2.5 }} id="museum-water">
+
+**Exhibit 2 — Deep water ($\omega = \sqrt{g|k|}$, $k_0 = 2.5$).** Even though $\omega(k)$ increases smoothly and monotonically with $k$, the curve bends downward ($\omega''(k_0) < 0$). Immediately the tangent lies below the chord ($v_{\mathrm{g}} = \frac{1}{2}v_{\mathrm{p}}$), and because $\mathrm{d}v_{\mathrm{g}}/\mathrm{d}k < 0$, smaller wavenumbers (longer wavelengths) move faster than larger wavenumbers. Watch the packet stretch while long wavelengths race to its leading edge and short chop lags behind.
+
+</Step>
+
+<Step fig="fig-13-1a" set={{ family: 'lattice', k0: 5.5 }} id="museum-lattice-edge">
+
+**Exhibit 3 — 1-D crystal lattice near the band edge ($\omega = \omega_{\max}|\sin(ka/2)|$, $k_0 = 5.5$).** At small $k$, Module 07’s discrete chain looks nearly straight and nondispersive. Push $k_0$ toward the Brillouin <Term id="band-edge">band edge</Term> $k = \pi/a$: the curve flattens horizontally, $v_{\mathrm{g}} \to 0$, and the downward curvature $|\omega''(k)|$ grows to its maximum! A packet near the band edge barely drifts forward, yet spreads dramatically as its spectral components peel away in opposite directions relative to a <Term id="standing-wave">standing wave</Term>.
+
+</Step>
+
+<Step fig="fig-13-1a" set={{ family: 'material', k0: 2.5 }} id="museum-material">
+
+**Exhibit 4 — Lossless Lorentz material sketch ($c^2 k^2 = \omega^2[1 + \omega_p^2/(\omega_0^2 - \omega^2)]$, $k_0 = 2.5$).** Below an atomic resonance $\omega_0$, bound electrons slow light below $c$ and bend the curve downward as $\omega$ climbs toward $\omega_0$ — stronger curvature means stronger sorting of colours (a prism!). Keep in mind that this curve is a lossless preview of Module 16, where atomic damping and absorption enter honestly.
+
+</Step>
+
+<Note>
+
+**Model specification for lossless dispersive propagation:** The system is an arbitrary 1-D localized wave packet $\psi(x,0)$ evolving in an infinite linear, lossless medium specified by a real, even dispersion relation $\omega(k) = \omega(-k)$. Dynamics are exact linear phase evolution of every Fourier mode, $A(k,t) = A(k,0)e^{-\ii\omega(k)t}$, computed numerically on a periodic FFT grid large enough that the packet never wraps around the boundaries. The model **ignores** absorption ($\Imag\,\omega = 0$, treated in Module 16) and amplitude-dependent nonlinearity (Module 51). The closed-form Gaussian spreading law derived below additionally truncates $\omega(k)$ at second order in $(k - k_0)$ (valid while cubic dispersion $\frac{1}{6}|\omega'''|(\Delta k)^3 t \ll 1$), whereas the spectral propagator keeps *all* orders of $\omega(k)$ exactly. **Failure modes** are wrap-around re-entry on too small a grid, aliasing when a chirped packet approaches Nyquist, and trusting the quadratic law near a zero-dispersion point where $\omega'' = 0$ and $\omega'''$ dominates.
+
+</Note>
+
+</Explore>
+
+<Explain title="The four dispersion families and the universal spectral propagator" id="museum-and-propagator">
+
+**Reading curvature off the dispersion museum.** Module 12 showed that the *first* derivative $v_{\mathrm{g}} = \mathrm{d}\omega/\mathrm{d}k$ tells a packet’s centre where to go. The *second* derivative — the curvature of $\omega(k)$ — tells the packet how fast its different wavenumbers separate from one another, and is called <Term id="group-velocity-dispersion">group-velocity dispersion</Term> (GVD):
+
+$$
+\omega''(k_0) = \left.\frac{\mathrm{d}^2\omega}{\mathrm{d}k^2}\right|_{k_0} = \left.\frac{\mathrm{d}v_{\mathrm{g}}}{\mathrm{d}k}\right|_{k_0}
+$$
+
+Whenever $\omega''(k_0) \neq 0$, wavenumbers across the packet’s bandwidth $\Delta k$ travel at group velocities spanning $\Delta v_{\mathrm{g}} \approx |\omega''(k_0)|\,\Delta k$. Compare all four museum exhibits at a glance:
+
+1. **Nondispersive ($\omega = v|k|$):** The *only* dispersion relation for which $v_{\mathrm{p}}(k) = v_{\mathrm{g}}(k) = v$ for all $k$ and $\omega''(k) = 0$ identically. Ideal taut strings (Module 08), acoustic sound in uniform air, and electromagnetic waves in vacuum (Module 14) belong here. Every pulse translates rigidly as d’Alembert’s $f(x - vt)$.
+
+2. **Deep-water gravity waves ($\omega = \sqrt{g|k|}$):** Here $v_{\mathrm{p}} = \sqrt{g/k}$ and $v_{\mathrm{g}} = \frac{1}{2}\sqrt{g/k}$, so the curvature is strictly negative everywhere: $\omega''(k) = -\frac{1}{4}\sqrt{g}\,k^{-3/2} < 0$. Because $\mathrm{d}v_{\mathrm{g}}/\mathrm{d}k < 0$, **longer wavelengths** (smaller $k$) move faster and outrun shorter wavelengths — which is why long, slow-period swells from a distant ocean storm always arrive on a beach hours before the short chop.
+
+3. **1-D discrete lattice ($\omega = \omega_{\max}|\sin(ka/2)|$):** Inherited directly from Module 07’s $N$-mass chain ($c_s = \omega_{\max} a/2$), its group velocity is $v_{\mathrm{g}} = c_s\cos(ka/2)$ and its curvature is $\omega''(k) = -\frac{1}{4}\omega_{\max} a^2 \sin(ka/2) < 0$ across $0 < k \le \pi/a$. In the continuum limit $ka \to 0$, $\omega'' \to 0$ and the lattice recovers the nondispersive string; at the Brillouin band edge $k = \pi/a$, $v_{\mathrm{g}} = 0$ while $|\omega''|$ hits its peak $\frac{1}{4}\omega_{\max} a^2$.
+
+4. **Lossless Lorentz material sketch (trailer to Module 16):** Bound charges in transparent glass or crystal act like Module 02 oscillators of natural frequency $\omega_0$. Away from absorption, light obeys the implicit dispersion relation
+
+$$
+c^2 k^2 = \omega^2\left(1 + \frac{\omega_p^2}{\omega_0^2 - \omega^2}\right) \;\Longleftrightarrow\; k(\omega) = n(\omega)\,\frac{\omega}{c}, \qquad n^2(\omega) = 1 + \frac{\omega_p^2}{\omega_0^2 - \omega^2}
+$$
+
+where $\omega_p$ measures the density of bound electrons. For visible light below an ultraviolet resonance ($\omega < \omega_0$), $n(\omega)$ rises with $\omega$: red light (lower $\omega$, longer $\lambda$) outruns blue light (higher $\omega$, shorter $\lambda$), bending the $\omega(k)$ curve downward ($\omega'' < 0$). We quote this curve as a **model assumption** here — Module 16 will derive it honestly from Maxwell’s equations and driven atomic dipoles, including the damping $\gamma$ that removes the unphysical pole at $\omega = \omega_0$.
+
+| Museum exhibit | Dispersion relation $\omega(k)$ | Phase speed $v_{\mathrm{p}}$ | Group speed $v_{\mathrm{g}}$ | Curvature $\omega''(k)$ | Which wavelengths lead? |
+|---|---|---|---|---|---|
+| Nondispersive | $v\lvert k\rvert$ | $v$ | $v$ | $0$ | All move together (no sorting) |
+| Deep water | $\sqrt{g\lvert k\rvert}$ | $\sqrt{g/k}$ | $\frac{1}{2}\sqrt{g/k}$ | $-\frac{1}{4}\sqrt{g}\,k^{-3/2} < 0$ | Longer wavelengths lead |
+| 1-D lattice ($0 < k \le \pi/a$) | $\omega_{\max}\sin(ka/2)$ | $c_s\frac{\sin(ka/2)}{ka/2}$ | $c_s\cos(ka/2)$ | $-\frac{1}{4}\omega_{\max} a^2\sin(ka/2) < 0$ | Longer wavelengths lead ($v_{\mathrm{g}} \to 0$ at $\pi/a$) |
+| Lorentz sketch ($\omega < \omega_0$) | $c^2 k^2 = \omega^2\!\left(1 + \frac{\omega_p^2}{\omega_0^2 - \omega^2}\right)$ | $c/n(\omega) < c$ | $< v_{\mathrm{p}}$ | $< 0$ (normal glass) | Red leads blue (trailer to Module 16) |
+
+**The spectral propagator: one universal algorithm for every linear wave.** How do we evolve *any* initial packet $\psi_0(x) = \psi(x,0)$ under *any* real dispersion relation $\omega(k)$ — without ever truncating a Taylor series or fighting CFL time-step limits? Remember the exact Fourier integral from Module 12:
+
+$$
+\psi(x,t) = \frac{1}{2\pi}\int_{-\infty}^{\infty} A(k)\,e^{\ii[kx - \omega(k)t]}\,\mathrm{d}k, \qquad A(k) = \int_{-\infty}^{\infty} \psi_0(x)\,e^{-\ii kx}\,\mathrm{d}x
+$$
+
+Read that pair of equations as a three-step computer algorithm — the <Term id="spectral-propagator">spectral propagator</Term>:
+
+1. **Transform to $k$-space:** Sample $\psi_0(x)$ on a spatial grid and run the fast <Term id="fourier-transform">Fourier transform</Term> (`FFT`) to obtain the initial spectrum $A(k) = \mathcal{F}[\psi_0](k)$.
+2. **Advance each wavenumber’s phase independently:** Multiply every spectral bin $k$ by the unimodular phase factor $e^{-\ii\omega(k)t}$ to form $A(k,t) = A(k)\,e^{-\ii\omega(k)t}$. (You can jump straight to *any* time $t$ — one millisecond or one year — in a single multiplication, with zero time-stepping error!)
+3. **Transform back to $x$-space:** Run the inverse `FFT` to synthesize the evolved wave $\psi(x,t) = \mathcal{F}^{-1}[A(k)\,e^{-\ii\omega(k)t}](x)$.
+
+<Formula tex="\psi(x,t) = \mathcal{F}^{-1}\!\Big[\mathcal{F}[\psi_0](k)\,e^{-\ii\omega(k)t}\Big]" label="The spectral propagator: exact linear evolution under any real dispersion relation" />
+
+This three-step pipeline is not merely a numerical trick — it is the *operating engine* of linear wave physics. In Part IX the exact same `FFT` $\to$ phase multiply $\to$ inverse `FFT` will propagate light beams through free space (the angular-spectrum method); in Module 47 it will propagate gigabit pulses down optical fibers; in Part XI it will model the $4f$ optical processor.
+
+**Proof of exact norm and spectrum conservation (why spreading is not damping).** Look closely at Step 2. Because $\omega(k)$ is real in a lossless medium, the phase factor $e^{-\ii\omega(k)t}$ lies on the unit circle for every $k$ and every $t$:
+
+$$
+\left|e^{-\ii\omega(k)t}\right| = 1 \;\Longrightarrow\; \big|A(k,t)\big| = \big|A(k,0)\,e^{-\ii\omega(k)t}\big| = \big|A(k,0)\big|
+$$
+
+The magnitude spectrum $|A(k,t)|$ is **strictly invariant** for all time: dispersion never creates new wavenumbers and never attenuates existing ones. Now apply Parseval’s theorem (Module 04) to connect the spatial $L^2$ norm (total wave energy) directly to the magnitude spectrum:
+
+<Formula tex="\int_{-\infty}^{\infty} |\psi(x,t)|^2\,\mathrm{d}x = \frac{1}{2\pi}\int_{-\infty}^{\infty} |A(k,t)|^2\,\mathrm{d}k = \frac{1}{2\pi}\int_{-\infty}^{\infty} |A(k,0)|^2\,\mathrm{d}k = \int_{-\infty}^{\infty} |\psi(x,0)|^2\,\mathrm{d}x" label="Conservation of magnitude spectrum and total L^2 norm under lossless dispersion" />
+
+This is a **theorem**: under pure dispersion, total wave norm and energy are conserved identically (to machine precision in the FFT propagator). When the packet’s peak drops as it travels, not a single joule has been dissipated as heat. The same conserved energy has simply been spread over a wider interval as different spectral phases drift out of alignment!
+
+</Explain>
+
+</Spread>
+
+<Spread
+  fig="fig-13-1b"
+  n="13.1b"
+  caption="Exact Gaussian wave-packet spreading under quadratic dispersion $\omega''(k_0) \neq 0$: top panel shows the chirped waveform (coloured by local wavenumber $k_{\mathrm{loc}}(x,t)$) inside its widening envelope $\sigma(t) = \sigma_0\sqrt{1 + (t/\tau)^2}$ and falling peak $A_0(1 + (t/\tau)^2)^{-1/4}$ alongside a live conserved-norm meter; bottom panel plots $\sigma(t)$ against the analytic law as you halve $\sigma_0$ or advance to $t = 2\tau$."
+  figure={GaussianSpreading}
+  figureProps={{ sigma0: 2, timeRatio: 1, tasks: ['one-spreading-time', 'half-width-four-times-faster', 'norm-conserved-chirp'] }}
+>
+
+<Explain title="The Gaussian spreading law, bandwidth penalty, and linear chirp" id="spreading-and-chirp">
+
+Use Figure 13.1b to test the three quantitative signatures of quadratic dispersion before we derive every factor of two from the Gaussian integral.
+
+<Step fig="fig-13-1b" set={{ sigma0: 2, timeRatio: 1 }} id="one-spreading-time">
+
+**One dispersion time ($t = \tau$, $\sigma_0 = 2.0$).** At $t = \tau = 2\sigma_0^2/|\omega''(k_0)|$, the <Term id="envelope">envelope</Term> width has expanded by exactly $\sqrt{2}$ (from $2.00$ to $2.83$) while the peak height has dropped to $2^{-1/4} \approx 0.841\,A_0$. Notice how the local colour gradient across the pulse — the chirp — is already unmistakable.
+
+</Step>
+
+<Step fig="fig-13-1b" set={{ sigma0: 1, timeRatio: 1 }} id="half-width-four-times-faster">
+
+**Halve the initial width, cut $\tau$ by four ($\sigma_0 = 1.0$, $t/\tau = 1$).** Cut $\sigma_0$ in half from $2.0$ to $1.0$ inside the exact same medium. Watch the <Term id="dispersion-time">dispersion time</Term> $\tau = 2\sigma_0^2/|\omega''(k_0)|$ plummet by a factor of **four**! A shorter pulse does not stay compact longer — by the Fourier bandwidth theorem, squeezing $\sigma_0$ by $2\times$ doubles its wavenumber spread $\Delta k = 1/(2\sigma_0)$, giving its components twice the speed spread across half the starting width, so it falls apart $4\times$ sooner.
+
+</Step>
+
+<Step fig="fig-13-1b" set={{ sigma0: 2, timeRatio: 2 }} id="norm-conserved-chirp">
+
+**Two dispersion times ($t = 2\tau$, $\sigma_0 = 2.0$): norm locked at $1.000$, chirp fanned out.** Advance to $t = 2\tau$. The packet width grows to $\sigma_0\sqrt{5} \approx 2.24\,\sigma_0$ and its peak sinks to $5^{-1/4} \approx 0.669\,A_0$ — yet check the conserved norm readout: $\int |\psi|^2\,\mathrm{d}x$ stays locked at $1.000$ without budging! Meanwhile the colour coding reveals exactly where the energy went: fast wavenumbers have moved cleanly to the leading edge and slow wavenumbers have settled into the trailing tail.
+
+</Step>
+
+**Exact derivation of the Gaussian spreading law.** Start at $t = 0$ with a minimum-uncertainty Gaussian packet of peak amplitude $A_0$, carrier wavenumber $k_0$, and initial RMS *intensity* width $\sigma_0$ (so $|\psi(x,0)|^2 = A_0^2 e^{-x^2/(2\sigma_0^2)}$ has spatial variance $\langle x^2 \rangle = \sigma_0^2$):
+
+$$
+\psi(x,0) = A_0\,\exp\!\left(-\frac{x^2}{4\sigma_0^2} + \ii k_0 x\right)
+$$
+
+Taking its spatial Fourier transform (Module 04’s Gaussian pair) yields a real, unchirped Gaussian spectrum centred at $k_0$ with RMS intensity width $\Delta k = 1/(2\sigma_0)$:
+
+$$
+A(k) = \int_{-\infty}^{\infty} \psi(x,0)\,e^{-\ii kx}\,\mathrm{d}x = 2\sqrt{\pi}\,\sigma_0 A_0\,\exp\!\big(-\sigma_0^2(k - k_0)^2\big)
+$$
+
+Now expand $\omega(k)$ to **second order** around $k_0$, keeping the group-velocity dispersion term that Module 12 discarded:
+
+$$
+\omega(k) \approx \omega_0 + v_{\mathrm{g}}(k - k_0) + \frac{1}{2}\omega''(k_0)(k - k_0)^2
+$$
+
+Substitute this quadratic dispersion relation into the Fourier synthesis integral, shifting the integration variable to $q = k - k_0$ and writing $\xi = x - v_{\mathrm{g}} t$ for position measured in the frame moving with the packet centre $x_c(t) = v_{\mathrm{g}} t$:
+
+$$
+\psi(x,t) = \frac{\sigma_0 A_0}{\sqrt{\pi}}\,e^{\ii(k_0 x - \omega_0 t)} \int_{-\infty}^{\infty} \exp\!\left[-\left(\sigma_0^2 + \frac{\ii}{2}\omega''(k_0) t\right) q^2 + \ii q\xi\right]\mathrm{d}q
+$$
+
+Look at the coefficient of $-q^2$ inside the exponent: it is simply a **complex squared width** $\alpha(t) = \sigma_0^2 + \frac{\ii}{2}\omega''(k_0) t$. Completing the square in $q$ and using the standard complex Gaussian integral $\int_{-\infty}^{\infty} e^{-\alpha q^2 + \ii q\xi}\,\mathrm{d}q = \sqrt{\pi/\alpha}\,\exp(-\xi^2/(4\alpha))$ gives the exact evolved waveform in one closed line:
+
+$$
+\psi(x,t) = \frac{A_0}{\sqrt{1 + \ii\,\frac{\omega''(k_0) t}{2\sigma_0^2}}}\,e^{\ii(k_0 x - \omega_0 t)}\,\exp\!\left[-\frac{\xi^2}{4\sigma_0^2\left(1 + \ii\,\frac{\omega''(k_0) t}{2\sigma_0^2}\right)}\right]
+$$
+
+Define the characteristic <Term id="dispersion-time">dispersion time</Term> (or spreading time) $\tau = 2\sigma_0^2 / |\omega''(k_0)|$, and rationalize the complex denominator by multiplying top and bottom by $1 - \ii\,\frac{\omega''(k_0) t}{2\sigma_0^2}$:
+
+$$
+-\frac{\xi^2}{4\sigma_0^2\left(1 + \ii\,\frac{\omega''(k_0) t}{2\sigma_0^2}\right)} = -\frac{\xi^2}{4\sigma_0^2\big(1 + (t/\tau)^2\big)} + \ii\,\frac{\omega''(k_0) t}{8\sigma_0^4\big(1 + (t/\tau)^2\big)}\,\xi^2
+$$
+
+Every piece of the physics now drops straight out of the real and imaginary parts of this single expression! From the real part of the exponent and the modulus of the prefactor, the intensity profile $|\psi(x,t)|^2 = A_{\max}(t)^2 \exp(-\xi^2/(2\sigma(t)^2))$ stays strictly Gaussian at all times, with width and peak amplitude governed by the **Gaussian spreading law** (a theorem for any Gaussian packet under quadratic dispersion):
+
+<Formula tex="\sigma(t) = \sigma_0\sqrt{1 + \left(\frac{t}{\tau}\right)^2}, \qquad \tau = \frac{2\sigma_0^2}{|\omega''(k_0)|}, \qquad A_{\max}(t) = \frac{A_0}{\big(1 + (t/\tau)^2\big)^{1/4}}" label="Gaussian spreading law, dispersion time, and conserved-norm peak amplitude" />
+
+Check three immediate properties of this formula:
+
+- **Norm conservation verified explicitly:** Because $A_{\max}(t)^2 \sigma(t) = A_0^2(1 + (t/\tau)^2)^{-1/2}\cdot\sigma_0(1 + (t/\tau)^2)^{1/2} = A_0^2\sigma_0$, the integrated intensity $\int_{-\infty}^{\infty}|\psi(x,t)|^2\,\mathrm{d}x = \sqrt{2\pi}\,A_{\max}(t)^2\sigma(t) = \sqrt{2\pi}\,A_0^2\sigma_0$ is strictly constant for all $t$.
+- **Early versus late regimes:** For $t \ll \tau$, $\sigma(t) \approx \sigma_0(1 + \frac{1}{2}(t/\tau)^2)$ barely changes — justifying Module 12’s rigid-envelope theorem! For $t \gg \tau$, $\sigma(t) \approx (\sigma_0/\tau)t = \frac{|\omega''(k_0)|}{2\sigma_0}\,t = |\omega''(k_0)|\,\Delta k\,t$: the width grows **linearly** with time (late-time scaling exponent $1$) at the exact speed spread $\Delta v_{\mathrm{g}} = |\omega''(k_0)|\,\Delta k$ between the fastest and slowest components of the packet!
+- **The bandwidth theorem’s dynamical payoff:** Because $\sigma_0\,\Delta k = \frac{1}{2}$, squeezing an initial pulse makes its wavenumber band wider ($\Delta k \propto 1/\sigma_0$), which hits $\tau = 2\sigma_0^2/|\omega''(k_0)|$ **quadratically**:
+  - Halving $\sigma_0$ cuts $\tau$ by $4\times$ and *doubles* the late-time spreading speed $\mathrm{d}\sigma/\mathrm{d}t = |\omega''|/(2\sigma_0)$.
+  - In an optical fiber, shrinking a data pulse from $1\,\mathrm{ns}$ to $1\,\mathrm{ps}$ ($10^3\times$ shorter) widens its spectrum by $10^3\times$ and slashes its dispersion length by a factor of $(10^3)^2 = 10^6$ — a million times sooner! A shorter pulse’s own bandwidth is its worst enemy in a dispersive channel.
+
+**Linear spatial chirp: reading the colour sweep.** Now look at the *imaginary* part of the exponent we just derived: $\Phi_{\mathrm{chirp}}(x,t) = \frac{\omega''(k_0) t}{8\sigma_0^2\sigma(t)^2}(x - x_c(t))^2$, where $\sigma(t)^2 = \sigma_0^2(1 + (t/\tau)^2)$. Adding this quadratic phase to the carrier phase $k_0 x - \omega_0 t$ and taking the spatial derivative $\partial\Phi/\partial x$ yields the local spatial wavenumber across the dispersed pulse:
+
+<Formula tex="k_{\mathrm{loc}}(x,t) = \frac{\partial\Phi}{\partial x} = k_0 + \frac{\omega''(k_0)\,t}{4\sigma_0^2\,\sigma(t)^2}\big(x - x_c(t)\big)" label="Linear spatial chirp across a dispersed Gaussian wave packet" />
+
+The local wavenumber varies **linearly** with distance from the packet centre — the mathematical signature of a linear <Term id="chirp">chirp</Term> — and the sign of $\omega''(k_0)$ settles which wavelengths lead:
+
+- **When $\omega''(k_0) > 0$** (e.g. magnetospheric whistlers, capillary ripples, or free quantum particles): higher wavenumbers $k > k_0$ travel faster than lower ones, so $k_{\mathrm{loc}}$ increases toward the front ($x > x_c$) — **short wavelengths / high pitches arrive first** (blue at front, red at rear, producing the descending whistle).
+- **When $\omega''(k_0) < 0$** (e.g. deep-water gravity waves, 1-D lattices, or visible light in normal glass): lower wavenumbers $k < k_0$ travel faster than higher ones, so $k_{\mathrm{loc}}$ decreases toward the front ($x > x_c$) — **long wavelengths lead** (red at front, blue at rear).
+
+In the late-time limit $t \gg \tau$, where $\sigma(t)^2 \approx (\omega'' t)^2/(4\sigma_0^2)$, the chirp formula simplifies to $k_{\mathrm{loc}}(x,t) - k_0 \approx (x - v_{\mathrm{g}} t)/(\omega'' t)$, which rearranges to $v_{\mathrm{g}}(k_0) + \omega''(k_{\mathrm{loc}} - k_0) = x/t$: every wavenumber $k_{\mathrm{loc}}$ has sorted itself to the exact position $x = v_{\mathrm{g}}(k_{\mathrm{loc}})t$ predicted by stationary phase!
+
+<Note>
+
+**Transfer — closing Part IV and looking ahead to Optics & Photonics:** With standing waves (Module 11), group velocity (Module 12), and dispersion (Module 13) in place, Fourier analysis is now fully bolted to wave dynamics. Watch where every single equation from this lesson reappears across the rest of the course:
+
+- **Module 14 (Electromagnetic waves):** Maxwell’s equations in vacuum produce the exact nondispersive line $\omega = c|k|$ ($\omega'' = 0$), our Exhibit 1 benchmark.
+- **Module 16 (Light in matter):** We replace Exhibit 4’s lossless sketch with the full damped Lorentz oscillator model, deriving $n(\omega)$, absorption $\kappa(\omega)$, prism dispersion, and why $v_{\mathrm{g}}$ behaves strangely inside an absorption band.
+- **Module 43 (Gaussian beams):** A focused laser beam diffracting in free space expands its transverse waist $w(z)$ with propagation distance $z$ according to $w(z) = w_0\sqrt{1 + (z/z_R)^2}$ with Rayleigh range $z_R = \pi w_0^2/\lambda$ — the **exact spatial twin** of our temporal spreading law $\sigma(t) = \sigma_0\sqrt{1 + (t/\tau)^2}$ with $\tau = 2\sigma_0^2/|\omega''|$! Diffraction in space and dispersion in time are the same quadratic Fourier phase.
+- **Module 47 (Optical fibers):** Temporal group-velocity dispersion $\beta_2 = \mathrm{d}^2 k/\mathrm{d}\omega^2$ sets the dispersion length $L_D = 2\sigma_t^2/|\beta_2|$ that limits global internet bit rates, and our FFT spectral propagator runs verbatim as the fiber simulator.
+- **Module 51 (Nonlinear optics & solitons):** What ultimately limits how short a usable pulse can be, and can dispersion ever be cancelled? When optical intensity becomes high enough to bend the refractive index itself (the Kerr effect), nonlinear self-phase modulation can balance group-velocity dispersion chirp-for-chirp, locking a short pulse into a self-sustaining **soliton** that travels thousands of kilometres without spreading at all.
+
+</Note>
+
+</Explain>
+
+</Spread>
+
+<Page>
+
+<Example id="ex-13-1-1" title="Classifying deep water: velocities, curvature, and which wavelengths lead">
+
+A narrowband wave packet travels across deep ocean water obeying $\omega(k) = \sqrt{gk}$ ($g = 9.81\,\mathrm{m\,s^{-2}}$) centred at wavenumber $k_0 = 2.50\,\mathrm{rad\,m^{-1}}$ (the exact operating point of Figure 13.1a’s deep-water exhibit).
+
+(a) Compute the angular frequency $\omega_0$, phase velocity $v_{\mathrm{p}}(k_0)$, group velocity $v_{\mathrm{g}}(k_0)$, and group-velocity dispersion curvature $\omega''(k_0) = \mathrm{d}^2\omega/\mathrm{d}k^2|_{k_0}$.
+
+(b) From the sign of $\omega''(k_0)$, determine whether shorter or longer wavelengths move to the front of the packet as it spreads, and verify that $\omega''(k_0) = -v_{\mathrm{p}}(k_0)/(4k_0)$.
+
+<Solution>
+
+**Given:** $\omega(k) = \sqrt{gk}$ for $k > 0$, $g = 9.81\,\mathrm{m\,s^{-2}}$, $k_0 = 2.50\,\mathrm{rad\,m^{-1}}$.
+
+**General law:** $v_{\mathrm{p}} = \omega/k$, $v_{\mathrm{g}} = \mathrm{d}\omega/\mathrm{d}k$, and $\omega''(k) = \mathrm{d}v_{\mathrm{g}}/\mathrm{d}k$; the sign of $\omega''$ sets whether higher $k$ ($\omega'' > 0$) or lower $k$ ($\omega'' < 0$) outruns the packet centre.
+
+**Symbolic result:**
+
+$$
+v_{\mathrm{p}}(k) = \sqrt{\frac{g}{k}}, \qquad v_{\mathrm{g}}(k) = \frac{1}{2}\sqrt{\frac{g}{k}}, \qquad \omega''(k) = -\frac{1}{4}\sqrt{g}\,k^{-3/2} = -\frac{v_{\mathrm{p}}(k)}{4k}
+$$
+
+**Limit check:** as $k \to \infty$ (short wavelengths), $|\omega''(k)| \propto k^{-3/2} \to 0$ (though in real water surface tension takes over before that limit); as $k \to 0$ (long ocean swells), $|\omega''(k)| \propto k^{-3/2}$ grows large until the finite seabed depth $H$ enters and turns $\omega(k) \to \sqrt{gH}\,k$ with $\omega'' \to 0$.
+
+**Units:** $\sqrt{g}$ has units $\mathrm{m^{1/2}\,s^{-1}}$ and $k^{-3/2}$ has units $\mathrm{m^{3/2}}$, so $\omega''(k)$ has units $(\mathrm{m^{1/2}\,s^{-1}})(\mathrm{m^{3/2}}) = \mathrm{m^2\,s^{-1}}$, matching $[\mathrm{d}^2\omega/\mathrm{d}k^2] = (\mathrm{s^{-1}})/(\mathrm{m^{-2}}) = \mathrm{m^2\,s^{-1}}$.
+
+**Substitution:**
+
+(a) Evaluating at $k_0 = 2.50\,\mathrm{rad\,m^{-1}}$ gives $\omega_0 = \sqrt{9.81 \times 2.50} = \sqrt{24.525} = 4.95\,\mathrm{rad\,s^{-1}}$. The phase and group velocities are $v_{\mathrm{p}}(k_0) = \sqrt{9.81/2.50} = 1.98\,\mathrm{m\,s^{-1}}$ and $v_{\mathrm{g}}(k_0) = \frac{1}{2}(1.981) = 0.990\,\mathrm{m\,s^{-1}}$. Differentiating $v_{\mathrm{g}}(k) = \frac{1}{2}g^{1/2}k^{-1/2}$ once more yields $\omega''(k_0) = -\frac{1}{4}\sqrt{9.81}\,(2.50)^{-3/2} = -\frac{3.132}{4 \times 3.953} = -0.198\,\mathrm{m^2\,s^{-1}}$.
+
+(b) Checking the identity gives $-v_{\mathrm{p}}(k_0)/(4k_0) = -1.981/(4 \times 2.50) = -0.198\,\mathrm{m^2\,s^{-1}}$, an exact match. Because $\omega''(k_0) = \mathrm{d}v_{\mathrm{g}}/\mathrm{d}k < 0$, group velocity *decreases* with increasing $k$: components with smaller $k$ — i.e., **longer wavelengths** $\lambda = 2\pi/k$ — travel faster and lead at the front of the dispersing packet, while shorter wavelengths trail behind.
+
+**Result:** (a) $\omega_0 = 4.95\,\mathrm{rad\,s^{-1}}$, $v_{\mathrm{p}} = 1.98\,\mathrm{m\,s^{-1}}$, $v_{\mathrm{g}} = 0.990\,\mathrm{m\,s^{-1}}$, $\omega''(k_0) = -0.198\,\mathrm{m^2\,s^{-1}}$; (b) $\omega'' < 0$, so **longer wavelengths lead** at the front of the packet.
+
+</Solution>
+
+</Example>
+
+<Example id="ex-13-1-2" title="Gaussian spreading time, peak amplitude drop, and norm conservation">
+
+An unchirped Gaussian wave packet of initial RMS intensity width $\sigma_0 = 2.00\,\mathrm{m}$ and initial peak amplitude $A_0 = 1.00$ propagates through a lossless dispersive medium whose group-velocity dispersion at $k_0$ has magnitude $|\omega''(k_0)| = 1.00\,\mathrm{m^2\,s^{-1}}$.
+
+(a) Compute the dispersion time $\tau$, the packet’s RMS width $\sigma(t)$ at $t = \tau$ and at $t = 2\tau$, and the peak amplitude ratio $A_{\max}(t)/A_0$ at both times.
+
+(b) Verify explicitly from your numbers at $t = 2\tau$ that the integrated intensity $\int_{-\infty}^{\infty} |\psi(x,t)|^2\,\mathrm{d}x = \sqrt{2\pi}\,A_{\max}(t)^2 \sigma(t)$ equals its $t = 0$ value.
+
+<Solution>
+
+**Given:** $\sigma_0 = 2.00\,\mathrm{m}$, $A_0 = 1.00$, $|\omega''(k_0)| = 1.00\,\mathrm{m^2\,s^{-1}}$.
+
+**General law:** under quadratic dispersion, a Gaussian packet evolves with $\sigma(t) = \sigma_0\sqrt{1 + (t/\tau)^2}$, $\tau = 2\sigma_0^2/|\omega''(k_0)|$, and $A_{\max}(t) = A_0(1 + (t/\tau)^2)^{-1/4}$.
+
+**Symbolic result:**
+
+$$
+\tau = \frac{2\sigma_0^2}{|\omega''(k_0)|}, \qquad \sigma(t) = \sigma_0\sqrt{1 + \left(\frac{t}{\tau}\right)^2}, \qquad A_{\max}(t)^2 \sigma(t) = A_0^2 \sigma_0
+$$
+
+**Limit check:** in the nondispersive limit $|\omega''(k_0)| \to 0$, $\tau \to \infty$, so $t/\tau \to 0$, $\sigma(t) \to \sigma_0$, and $A_{\max}(t) \to A_0$ (no spreading, no peak drop); for $t \gg \tau$, $\sigma(t) \approx (\sigma_0/\tau)t$ grows linearly while $A_{\max}(t) \propto t^{-1/2}$, keeping $A_{\max}^2 \sigma$ constant.
+
+**Units:** $\tau = 2\sigma_0^2/|\omega''|$ has units $\mathrm{m^2}/(\mathrm{m^2\,s^{-1}}) = \mathrm{s}$; $t/\tau$ is dimensionless, so $\sigma(t)$ stays in $\mathrm{m}$ and $A_{\max}/A_0$ is dimensionless.
+
+**Substitution:**
+
+(a) The dispersion time is $\tau = 2(2.00\,\mathrm{m})^2 / (1.00\,\mathrm{m^2\,s^{-1}}) = 8.00\,\mathrm{s}$. At $t = \tau = 8.00\,\mathrm{s}$ ($t/\tau = 1$), $\sigma(\tau) = 2.00\sqrt{1 + 1^2} = 2\sqrt{2} = 2.83\,\mathrm{m}$ and $A_{\max}(\tau)/A_0 = (1 + 1)^{-1/4} = 2^{-1/4} = 0.841$. At $t = 2\tau = 16.0\,\mathrm{s}$ ($t/\tau = 2$), $\sigma(2\tau) = 2.00\sqrt{1 + 2^2} = 2\sqrt{5} = 4.47\,\mathrm{m}$ and $A_{\max}(2\tau)/A_0 = (1 + 4)^{-1/4} = 5^{-1/4} = 0.669$.
+
+(b) At $t = 0$, $A_0^2 \sigma_0 = (1.00)^2(2.00\,\mathrm{m}) = 2.00\,\mathrm{m}$, giving total norm $\sqrt{2\pi}(2.00) = 5.013\,\mathrm{m}$. At $t = 2\tau$, retaining full intermediate precision ($A_{\max} = 0.66874$, $\sigma = 4.4721\,\mathrm{m}$), we find $A_{\max}(2\tau)^2 \sigma(2\tau) = (0.66874)^2(4.4721\,\mathrm{m}) = 0.44721 \times 4.4721\,\mathrm{m} = 2.000\,\mathrm{m}$, yielding the exact same norm $5.013\,\mathrm{m}$. The $33\%$ drop in peak amplitude reflects pure spatial stretching, not a single joule of energy loss.
+
+**Result:** (a) $\tau = 8.00\,\mathrm{s}$; at $t = \tau$, $\sigma = 2.83\,\mathrm{m}$ and $A_{\max}/A_0 = 0.841$; at $t = 2\tau$, $\sigma = 4.47\,\mathrm{m}$ and $A_{\max}/A_0 = 0.669$; (b) $A_{\max}(2\tau)^2\sigma(2\tau) = 2.00\,\mathrm{m} = A_0^2\sigma_0$ identically.
+
+</Solution>
+
+</Example>
+
+<Example id="ex-13-1-3" title="The optical fiber bandwidth penalty: 1 ns versus 1 ps pulses">
+
+In optical-fiber communications (Module 47), a pulse is launched at $z = 0$ with initial temporal RMS intensity width $\sigma_{t0}$ and propagates down the fiber coordinate $z$. Swapping $(x, t)$ and expanding $k(\omega) \approx k_0 + \beta_1(\omega - \omega_0) + \frac{1}{2}\beta_2(\omega - \omega_0)^2$ gives the exact temporal twin of our spreading law: $\sigma_t(z) = \sigma_{t0}\sqrt{1 + (z/L_D)^2}$, with dispersion length $L_D = 2\sigma_{t0}^2/|\beta_2|$. Standard single-mode silica fiber at $\lambda = 1550\,\mathrm{nm}$ has $|\beta_2| = 20.0\,\mathrm{ps^2\,km^{-1}}$.
+
+(a) Compute the dispersion length $L_D$ for a $\sigma_{t0} = 1.00\,\mathrm{ns}$ pulse and for a $\sigma_{t0} = 1.00\,\mathrm{ps}$ pulse, and find the ratio of the two dispersion lengths.
+
+(b) Calculate the RMS duration $\sigma_t$ of the $1.00\,\mathrm{ps}$ pulse after travelling just $z = 1.00\,\mathrm{km}$ down the fiber, and explain via the bandwidth theorem why shortening a pulse by $10^3\times$ incurs a $10^6\times$ dispersion penalty.
+
+<Solution>
+
+**Given:** $|\beta_2| = 20.0\,\mathrm{ps^2\,km^{-1}}$, $\sigma_{t0,\mathrm{long}} = 1.00\,\mathrm{ns} = 1.00 \times 10^3\,\mathrm{ps}$, $\sigma_{t0,\mathrm{short}} = 1.00\,\mathrm{ps}$, propagation distance $z = 1.00\,\mathrm{km}$.
+
+**General law:** temporal Gaussian spreading obeys $\sigma_t(z) = \sigma_{t0}\sqrt{1 + (z/L_D)^2}$ with $L_D = 2\sigma_{t0}^2/|\beta_2|$, driven by the Fourier bandwidth theorem $\sigma_{t0}\,\Delta\omega = \frac{1}{2}$.
+
+**Symbolic result:**
+
+$$
+L_D = \frac{2\sigma_{t0}^2}{|\beta_2|}, \qquad \frac{L_{D,\mathrm{long}}}{L_{D,\mathrm{short}}} = \left(\frac{\sigma_{t0,\mathrm{long}}}{\sigma_{t0,\mathrm{short}}}\right)^2, \qquad \sigma_t(z) = \sigma_{t0}\sqrt{1 + \left(\frac{z}{L_D}\right)^2}
+$$
+
+**Limit check:** as $\sigma_{t0} \to \infty$ (a narrowband CW tone), $\Delta\omega \to 0$ and $L_D \to \infty$ (no pulse broadening); as $|\beta_2| \to 0$ (a dispersion-shifted fiber operating near its zero-dispersion wavelength), $L_D \to \infty$ until cubic dispersion $\beta_3$ takes over.
+
+**Units:** $\sigma_{t0}^2/|\beta_2|$ has units $\mathrm{ps^2}/(\mathrm{ps^2\,km^{-1}}) = \mathrm{km}$, so $z/L_D$ is dimensionless and $\sigma_t(z)$ has the same time units as $\sigma_{t0}$.
+
+**Substitution:**
+
+(a) For the $1.00\,\mathrm{ps}$ pulse, $L_{D,\mathrm{short}} = 2(1.00\,\mathrm{ps})^2 / (20.0\,\mathrm{ps^2\,km^{-1}}) = 0.100\,\mathrm{km} = 100\,\mathrm{m}$. For the $1.00\,\mathrm{ns} = 1000\,\mathrm{ps}$ pulse, $L_{D,\mathrm{long}} = 2(1000\,\mathrm{ps})^2 / (20.0\,\mathrm{ps^2\,km^{-1}}) = 1.00 \times 10^5\,\mathrm{km}$ (more than twice Earth’s circumference!). The ratio is $L_{D,\mathrm{long}}/L_{D,\mathrm{short}} = (1000/1)^2 = 1.00 \times 10^6$: the picosecond pulse spreads a **million times sooner**.
+
+(b) After $z = 1.00\,\mathrm{km}$, the $1.00\,\mathrm{ps}$ pulse has travelled $z/L_{D,\mathrm{short}} = 1.00/0.100 = 10.0$ dispersion lengths, broadening to $\sigma_t(1\,\mathrm{km}) = (1.00\,\mathrm{ps})\sqrt{1 + 10.0^2} = \sqrt{101}\,\mathrm{ps} = 10.05\,\mathrm{ps}$ — more than ten times its original duration! (By contrast, the $1.00\,\mathrm{ns}$ pulse sits at $z/L_D = 10^{-5}$ and broadens by less than $1$ part in $10^{10}$.) Two factors of $10^3$ multiply together: compressing $\sigma_{t0}$ by $10^3\times$ widens the frequency band $\Delta\omega = 1/(2\sigma_{t0})$ by $10^3\times$ (widening the spread of group arrival delays by $10^3\times$), and that $10^3\times$ larger delay spread only needs to reach a target width $\sigma_{t0}$ that is itself $10^3\times$ smaller — yielding the $(10^3)^2 = 10^6\times$ penalty.
+
+**Result:** (a) $L_D = 100\,\mathrm{m}$ for $1.00\,\mathrm{ps}$ vs. $L_D = 1.00 \times 10^5\,\mathrm{km}$ for $1.00\,\mathrm{ns}$ (a factor of $10^6$); (b) after $1.00\,\mathrm{km}$, the $1.00\,\mathrm{ps}$ pulse stretches to $\sigma_t = 10.05\,\mathrm{ps}$.
+
+</Solution>
+
+</Example>
+
+<Example id="ex-13-1-4" title="Whistlers in Earth's magnetosphere: deriving the descending glissando">
+
+Low-frequency electromagnetic waves (whistlers) guided along Earth’s magnetic field lines through magnetospheric plasma obey the quadratic dispersion relation $\omega(k) = \alpha k^2$, where the positive constant $\alpha$ depends on the local magnetic field strength and electron density.
+
+(a) Express $v_{\mathrm{p}}$, $v_{\mathrm{g}}$, and the curvature $\omega''(k)$ in terms of $\alpha$ and the cyclic frequency $f = \omega/(2\pi)$, and prove that the arrival time $t(f)$ after propagating a path length $D$ obeys $t(f) = C/\sqrt{f}$ for a constant $C$.
+
+(b) A VLF receiver detects a lightning whistler whose $f_1 = 9.00\,\mathrm{kHz}$ component arrives $t_1 = 0.60\,\mathrm{s}$ after the lightning stroke. When does the $f_2 = 1.00\,\mathrm{kHz}$ component arrive, and why does the signal sound like a *descending* whistle?
+
+<Solution>
+
+**Given:** $\omega(k) = \alpha k^2$ ($\alpha > 0$), $\omega = 2\pi f$, path length $D$; $f_1 = 9.00\,\mathrm{kHz}$ arrives at $t_1 = 0.60\,\mathrm{s}$, $f_2 = 1.00\,\mathrm{kHz}$.
+
+**General law:** each frequency component of a broadband lightning click travels at its own group velocity $v_{\mathrm{g}}(k) = \mathrm{d}\omega/\mathrm{d}k$, arriving after $t(f) = D/v_{\mathrm{g}}(f)$.
+
+**Symbolic result:**
+
+$$
+v_{\mathrm{p}} = \sqrt{\alpha\omega}, \qquad v_{\mathrm{g}} = 2\sqrt{\alpha\omega} = 2\sqrt{2\pi\alpha f}, \qquad \omega''(k) = 2\alpha > 0, \qquad t(f) = \frac{D}{2\sqrt{2\pi\alpha}}\,\frac{1}{\sqrt{f}}
+$$
+
+**Limit check:** as $f \to \infty$ (within the low-frequency whistler branch $\omega \ll \omega_{\mathrm{ce}}$), $v_{\mathrm{g}} \propto \sqrt{f}$ grows larger and $t(f) \to 0$; as $f \to 0$, $v_{\mathrm{g}} \to 0$ and the lowest pitches lag arbitrarily far behind (in reality, $v_{\mathrm{g}}$ approaches the ion Alfvén speed at very low frequencies).
+
+**Units:** from $\omega = \alpha k^2$, $[\alpha] = (\mathrm{s^{-1}})/(\mathrm{m^{-2}}) = \mathrm{m^2\,s^{-1}}$; hence $[\sqrt{\alpha\omega}] = \sqrt{(\mathrm{m^2\,s^{-1}})(\mathrm{s^{-1}})} = \mathrm{m\,s^{-1}}$, and $[D/\sqrt{\alpha f}] = \mathrm{m}/(\mathrm{m\,s^{-1}}) = \mathrm{s}$.
+
+**Substitution:**
+
+(a) Differentiating $\omega = \alpha k^2$ gives $v_{\mathrm{p}} = \omega/k = \alpha k$, $v_{\mathrm{g}} = \mathrm{d}\omega/\mathrm{d}k = 2\alpha k = 2 v_{\mathrm{p}}$, and $\omega''(k) = 2\alpha > 0$. Solving $\omega = \alpha k^2$ for $k = \sqrt{\omega/\alpha}$ yields $v_{\mathrm{g}} = 2\sqrt{\alpha\omega} = 2\sqrt{2\pi\alpha f}$. Therefore a component at frequency $f$ reaches the opposite hemisphere at time $t(f) = D/v_{\mathrm{g}}(f) = C/\sqrt{f}$, with dispersion constant $C = D/(2\sqrt{2\pi\alpha})$.
+
+(b) Because $t(f)\sqrt{f} = C$ is constant across the whistler, we read $C = t_1\sqrt{f_1} = (0.60\,\mathrm{s})\sqrt{9.00\,\mathrm{kHz}} = 1.80\,\mathrm{s\,kHz^{1/2}}$ directly from the $9.00\,\mathrm{kHz}$ arrival. The $f_2 = 1.00\,\mathrm{kHz}$ component therefore arrives at $t_2 = C/\sqrt{f_2} = 1.80 / \sqrt{1.00} = 1.80\,\mathrm{s}$ (a $1.20\,\mathrm{s}$ sweep from $9.00\,\mathrm{kHz}$ down to $1.00\,\mathrm{kHz}$). Because $\omega'' = 2\alpha > 0$, higher pitches have larger group velocity and arrive *first*, while lower pitches arrive *later* — turning the simultaneous click into a descending glissando! Plotting $1/t(f)^2$ against $f$ yields a straight line of slope $1/C^2$, letting space physicists measure the magnetospheric electron density from the ground.
+
+**Result:** (a) $v_{\mathrm{g}} = 2\sqrt{2\pi\alpha f}$, $\omega'' = 2\alpha > 0$, and $t(f) = C/\sqrt{f}$; (b) $t_2 = 1.80\,\mathrm{s}$ ($1.20\,\mathrm{s}$ after the $9.00\,\mathrm{kHz}$ pitch), heard as a descending whistle because higher frequencies outrun lower frequencies.
+
+</Solution>
+
+</Example>
+
+<Example id="ex-13-1-5" title="1-D crystal lattice curvature: from the continuum limit to the band edge">
+
+Acoustic waves on Module 07’s one-dimensional monatomic crystal lattice of atomic spacing $a = 0.40\,\mathrm{nm}$ and cutoff frequency $\omega_{\max} = 2.0 \times 10^{13}\,\mathrm{rad\,s^{-1}}$ obey $\omega(k) = \omega_{\max}\sin(ka/2)$ for $0 < k \le \pi/a$.
+
+(a) Derive the exact group-velocity dispersion $\omega''(k)$, show that $\omega''(k) < 0$ without inflection points across the entire first Brillouin zone $(0, \pi/a]$, and find where $|\omega''(k)|$ reaches its maximum.
+
+(b) Evaluate $\omega''(k)$ at mid-band ($ka = \pi/2$) and at the Brillouin zone edge ($ka = \pi$), and compute the dispersion time $\tau$ of a Gaussian phonon packet of width $\sigma_0 = 20\,a = 8.0\,\mathrm{nm}$ launched at mid-band.
+
+<Solution>
+
+**Given:** $\omega(k) = \omega_{\max}\sin(ka/2)$ ($0 < k \le \pi/a$), $a = 0.40\,\mathrm{nm} = 4.0 \times 10^{-10}\,\mathrm{m}$, $\omega_{\max} = 2.0 \times 10^{13}\,\mathrm{rad\,s^{-1}}$, $\sigma_0 = 8.0 \times 10^{-9}\,\mathrm{m}$.
+
+**General law:** $v_{\mathrm{g}}(k) = \mathrm{d}\omega/\mathrm{d}k$, $\omega''(k) = \mathrm{d}^2\omega/\mathrm{d}k^2$, and $\tau = 2\sigma_0^2/|\omega''(k_0)|$.
+
+**Symbolic result:**
+
+$$
+v_{\mathrm{g}}(k) = \frac{\omega_{\max} a}{2}\cos\!\left(\frac{ka}{2}\right), \qquad \omega''(k) = -\frac{1}{4}\omega_{\max} a^2 \sin\!\left(\frac{ka}{2}\right), \qquad |\omega''|_{\max} = \frac{1}{4}\omega_{\max} a^2
+$$
+
+**Limit check:** in the continuum limit $ka \to 0$, $\sin(ka/2) \approx ka/2 \to 0$, so $\omega''(k) \to 0$ and $\tau \to \infty$ (recovering the nondispersive acoustic string of Module 08); as $ka \to \pi$, $v_{\mathrm{g}} \to 0$ while $|\omega''|$ reaches its peak $\frac{1}{4}\omega_{\max} a^2$, so a packet centred at the band edge does not translate yet spreads fastest.
+
+**Units:** $\omega_{\max} a^2$ has units $(\mathrm{rad\,s^{-1}})(\mathrm{m^2}) = \mathrm{m^2\,s^{-1}}$, matching $[\omega'']$; $\tau = 2\sigma_0^2/|\omega''|$ has units $\mathrm{m^2}/(\mathrm{m^2\,s^{-1}}) = \mathrm{s}$.
+
+**Substitution:**
+
+(a) Differentiating $\omega(k) = \omega_{\max}\sin(ka/2)$ twice yields $v_{\mathrm{g}}(k) = \frac{1}{2}\omega_{\max} a\cos(ka/2)$ and $\omega''(k) = -\frac{1}{4}\omega_{\max} a^2\sin(ka/2)$. Because $\sin(ka/2) > 0$ strictly for all $ka \in (0, \pi]$, we have $\omega''(k) < 0$ everywhere inside the zone with no inflection points (pure normal dispersion: longer lattice waves always outrun shorter ones). Since $\sin(ka/2)$ achieves its maximum value of $1$ at $ka = \pi$, $|\omega''(k)|$ peaks right at the Brillouin band edge $k = \pi/a$.
+
+(b) Computing the prefactor gives $\frac{1}{4}\omega_{\max} a^2 = \frac{1}{4}(2.0 \times 10^{13}\,\mathrm{rad\,s^{-1}})(4.0 \times 10^{-10}\,\mathrm{m})^2 = \frac{1}{4}(3.2 \times 10^{-6}) = 8.0 \times 10^{-7}\,\mathrm{m^2\,s^{-1}}$. Thus at the band edge ($ka = \pi$), $\omega''(\pi/a) = -8.0 \times 10^{-7}\,\mathrm{m^2\,s^{-1}}$. At mid-band ($ka = \pi/2$, $\sin(\pi/4) = 1/\sqrt{2} = 0.7071$), $\omega'' = -(8.0 \times 10^{-7})(0.7071) = -5.66 \times 10^{-7}\,\mathrm{m^2\,s^{-1}}$. For a packet of width $\sigma_0 = 8.0 \times 10^{-9}\,\mathrm{m}$ at mid-band, the dispersion time is $\tau = 2(8.0 \times 10^{-9}\,\mathrm{m})^2 / (5.66 \times 10^{-7}\,\mathrm{m^2\,s^{-1}}) = (1.28 \times 10^{-16}) / (5.66 \times 10^{-7}) = 2.26 \times 10^{-10}\,\mathrm{s} = 0.226\,\mathrm{ns}$.
+
+**Result:** (a) $\omega''(k) = -\frac{1}{4}\omega_{\max} a^2\sin(ka/2) < 0$, peaking in magnitude at $k = \pi/a$; (b) $\omega'' = -5.66 \times 10^{-7}\,\mathrm{m^2\,s^{-1}}$ at $ka = \pi/2$, $\omega'' = -8.0 \times 10^{-7}\,\mathrm{m^2\,s^{-1}}$ at $ka = \pi$, and $\tau = 0.226\,\mathrm{ns}$ for $\sigma_0 = 8.0\,\mathrm{nm}$.
+
+</Solution>
+
+</Example>
+
+<Example id="ex-13-1-6" title="Reading the chirp slope and verifying spectral-propagator invariance">
+
+An unchirped Gaussian packet with carrier wavenumber $k_0 = 4.00\,\mathrm{rad\,m^{-1}}$ and initial width $\sigma_0 = 2.00\,\mathrm{m}$ propagates in a lossless medium with positive curvature $\omega''(k_0) = +1.00\,\mathrm{m^2\,s^{-1}}$ ($\tau = 8.00\,\mathrm{s}$).
+
+(a) At $t = \tau = 8.00\,\mathrm{s}$, compute the spatial chirp slope $\mathrm{d}k_{\mathrm{loc}}/\mathrm{d}x$ and the local wavenumber $k_{\mathrm{loc}}$ at the front and rear $1\sigma$ edges $\xi = \pm\sigma(\tau)$, and compare the edge shift $|k_{\mathrm{loc}} - k_0|$ with the packet’s initial spectral width $\Delta k_0 = 1/(2\sigma_0)$.
+
+(b) Show directly from the spectral propagator $A(k,t) = A(k,0)e^{-\ii\omega(k)t}$ why the appearance of shifted wavenumbers $k_{\mathrm{loc}} \neq k_0$ at the front and rear does *not* change the magnitude spectrum $|A(k,t)|$ or the total norm $\int |\psi|^2\,\mathrm{d}x$.
+
+<Solution>
+
+**Given:** $k_0 = 4.00\,\mathrm{rad\,m^{-1}}$, $\sigma_0 = 2.00\,\mathrm{m}$, $\omega''(k_0) = +1.00\,\mathrm{m^2\,s^{-1}}$, $\tau = 8.00\,\mathrm{s}$, evaluated at $t = \tau$ and $\xi = \pm\sigma(\tau)$.
+
+**General law:** $k_{\mathrm{loc}}(x,t) = k_0 + \frac{\omega''(k_0) t}{4\sigma_0^2\sigma(t)^2}\xi$, with $\sigma(t) = \sigma_0\sqrt{1 + (t/\tau)^2}$; under real $\omega(k)$, $A(k,t) = A(k,0)e^{-\ii\omega(k)t}$ is unitary.
+
+**Symbolic result:**
+
+$$
+\left.\frac{\mathrm{d}k_{\mathrm{loc}}}{\mathrm{d}x}\right|_{t=\tau} = \frac{\mathrm{sgn}(\omega'')}{4\sigma_0^2}, \qquad k_{\mathrm{loc}}\big(\pm\sigma(\tau), \tau\big) = k_0 \pm \frac{\mathrm{sgn}(\omega'')}{\sqrt{2}}\,\Delta k_0, \qquad |A(k,t)| = |A(k,0)|
+$$
+
+**Limit check:** at $t = 0$, the chirp slope vanishes identically ($k_{\mathrm{loc}} = k_0$ everywhere, unchirped); as $t \to \infty$, $\sigma(t) \approx \sigma_0(t/\tau)$, so the chirp slope falls as $1/(\omega'' t)$ while the $1\sigma$ edge shift approaches $\pm\Delta k_0 = \pm 1/(2\sigma_0)$ — the entire initial spectrum has sorted itself monotonically across the packet.
+
+**Units:** $\omega'' t / (4\sigma_0^2\sigma^2)$ has units $(\mathrm{m^2\,s^{-1}})(\mathrm{s})/(\mathrm{m^4}) = \mathrm{m^{-2}}$ (i.e. $\mathrm{rad\,m^{-2}}$); multiplying by $\xi$ in $\mathrm{m}$ yields $\mathrm{rad\,m^{-1}}$, matching $k_0$.
+
+**Substitution:**
+
+(a) At $t = \tau = 8.00\,\mathrm{s}$, we have $\sigma(\tau) = \sigma_0\sqrt{2} = 2.828\,\mathrm{m}$ and $\sigma(\tau)^2 = 2\sigma_0^2 = 8.00\,\mathrm{m^2}$. The chirp slope is $\mathrm{d}k_{\mathrm{loc}}/\mathrm{d}x = (+1.00)(8.00) / [4(2.00)^2(8.00)] = +1/16.0 = +0.0625\,\mathrm{rad\,m^{-2}}$. At the front edge $\xi = +\sigma(\tau) = +2.828\,\mathrm{m}$, the local wavenumber shifts up to $k_{\mathrm{loc}} = 4.00 + (0.0625)(2.828) = 4.00 + 0.177 = 4.18\,\mathrm{rad\,m^{-1}}$; at the rear edge $\xi = -2.828\,\mathrm{m}$, it shifts down to $k_{\mathrm{loc}} = 4.00 - 0.177 = 3.82\,\mathrm{rad\,m^{-1}}$. Comparing with the packet’s initial spectral width $\Delta k_0 = 1/(2\sigma_0) = 0.250\,\mathrm{rad\,m^{-1}}$, the edge shift is $0.177/0.250 = 0.707 = 1/\sqrt{2}$ of $\Delta k_0$: every local wavenumber appearing at the edges was already well inside the initial Gaussian band!
+
+(b) In the spectral propagator, each Fourier amplitude evolves strictly by a phase rotation $A(k,t) = A(k,0)e^{-\ii\omega(k)t}$. Since $\omega(k)$ is real, $|e^{-\ii\omega(k)t}| = 1$, so $|A(k,t)| = |A(k,0)|$ at every $k$, and Parseval’s theorem immediately locks the spatial norm $\int_{-\infty}^{\infty} |\psi(x,t)|^2\,\mathrm{d}x = \frac{1}{2\pi}\int_{-\infty}^{\infty}|A(k,t)|^2\,\mathrm{d}k$ to its initial value. Dispersion creates *no* new frequencies — it merely unmixes the frequencies that were already superposed at $t = 0$, sending $k > k_0$ to the front and $k < k_0$ to the rear.
+
+**Result:** (a) $\mathrm{d}k_{\mathrm{loc}}/\mathrm{d}x = +0.0625\,\mathrm{rad\,m^{-2}}$, giving $k_{\mathrm{loc}} = 4.18\,\mathrm{rad\,m^{-1}}$ at $+\sigma(\tau)$ and $3.82\,\mathrm{rad\,m^{-1}}$ at $-\sigma(\tau)$ (a shift of $\pm\Delta k_0/\sqrt{2}$); (b) $|e^{-\ii\omega(k)t}| = 1$ keeps both $|A(k,t)|$ and $\int |\psi|^2\,\mathrm{d}x$ strictly invariant.
+
+</Solution>
+
+</Example>
+
+<Check
+  title="Check your understanding"
+  ids={['Q-13.1-01', 'Q-13.1-02', 'Q-13.1-03', 'Q-13.1-04', 'Q-13.1-05']}
+/>
+
+<Summary title="What we learned">
+
+- **Curvature $\omega''(k)$ is the sorting engine:** Only a straight line through the origin ($\omega = v|k|$, $\omega'' = 0$) is nondispersive. Any curvature ($\omega'' < 0$ in deep water, 1-D lattices, and normal glass; $\omega'' > 0$ in magnetospheric whistlers and capillary ripples) separates group velocities across a packet’s band and sorts wavelengths in space.
+- **The Gaussian spreading law is exact under quadratic dispersion:** Expanding $\omega(k)$ to second order yields $\sigma(t) = \sigma_0\sqrt{1 + (t/\tau)^2}$ with dispersion time $\tau = 2\sigma_0^2/|\omega''(k_0)|$ and peak amplitude $A_{\max}(t) = A_0(1 + (t/\tau)^2)^{-1/4}$ — holding nearly rigid for $t \ll \tau$ and growing linearly as $|\omega''|\,\Delta k\,t$ for $t \gg \tau$.
+- **The bandwidth theorem’s dynamical payoff:** Because $\Delta k = 1/(2\sigma_0)$, shortening a pulse widens its spectrum and slashes $\tau \propto \sigma_0^2$ quadratically — cutting $\sigma_0$ in half makes a pulse spread $4\times$ sooner, and shrinking a fiber pulse from $1\,\mathrm{ns}$ to $1\,\mathrm{ps}$ cuts its dispersion length by $10^6\times$.
+- **The universal spectral propagator:** Sample $\psi_0(x)$ $\to$ `FFT` to $A(k)$ $\to$ multiply each bin by $e^{-\ii\omega(k)t}$ $\to$ inverse `FFT`. It evolves *any* packet under *any* real $\omega(k)$ to all orders with zero time-step error.
+- **Rearranged, never dissipated:** Because $|e^{-\ii\omega(k)t}| = 1$, lossless dispersion conserves $|A(k)|$ and the $L^2$ norm $\int |\psi|^2\,\mathrm{d}x$ identically. The peak drops only because the conserved energy fans out across a wider, linearly chirped waveform $k_{\mathrm{loc}}(x,t) = k_0 + \frac{\omega'' t}{4\sigma_0^2\sigma(t)^2}(x - x_c(t))$.
+
+**Synthesizing Part IV & entering Part V:** Across Chapters 11–13, Fourier analysis became the engine of wave dynamics: boundaries quantized waves into discrete standing modes (Module 11), free narrowband superpositions split wave speed into $v_{\mathrm{p}} = \omega/k$ and $v_{\mathrm{g}} = \mathrm{d}\omega/\mathrm{d}k$ (Module 12), and dispersion curvature $\omega''(k)$ sorted wavelengths under the exact spectral propagator (Module 13). We now enter **Part V — Electromagnetic waves (Chapter 14)**, where Maxwell’s equations lift these exact wave tools from strings and water into electric and magnetic fields travelling through vacuum at $c$ — before Module 16 returns to Exhibit 4 to derive light’s true dispersion and absorption in matter.
+
+<Revisit id="pred-13-1" />
+
+</Summary>
+
+</Page>

@@ -1,0 +1,450 @@
+# חוברת התרגול של שיעור 12.1 (חבילות גלים: מהירות פאזה ומהירות חבורה).
+# שאלות התרגול מבוססות על דף הבעיות של WaveLab (content/en/fourier-waves/12-wave-packets-problems.md);
+# שאלות האתגר מבוססות על MIT 8.03SC Physics III: Vibrations and Waves (OCW, סתיו 2016).
+# המזהים, הרמות, הדגלים האיכותיים, היעדים וסוגי שלבי הפתרון זהים במדויק לחוברת באנגלית.
+lang: he
+lesson: '12.1'
+practice:
+  - id: W-12.1-01
+    level: basic
+    qualitative: true
+    objectives: [OBJ-12.1-1]
+    prompt: >-
+      התבוננו בארבעה תווכי גל חד-ממדיים בעלי יחסי נפיצה מסוג חוק חזקה $\omega(k) = C k^p$ ($k > 0$): (1) מיתר מתוח אידיאלי $\omega = v k$, (2) גלי כבידה במים עמוקים $\omega = \sqrt{gk}$, (3) אדוות נימיות על מים $\omega = \sqrt{(\gamma/\rho)\,k^3}$, ו-(4) גלי כפיפה במוט אלסטי $\omega = \alpha k^2$.
+      (א) גזרו את $v_{\mathrm{p}}(k) = \omega/k$, את $v_{\mathrm{g}}(k) = \mathrm{d}\omega/\mathrm{d}k$ ואת היחס $v_{\mathrm{g}}/v_{\mathrm{p}}$ עבור חוק החזקה הכללי $\omega = C k^p$, ולאחר מכן רכזו את כל ארבעת התווכים.
+      (ב) הסבירו כיצד קוראים את $v_{\mathrm{p}}$ ואת $v_{\mathrm{g}}$ גאומטרית כ**מיתר** וכ**משיק** בגרף $\omega(k)$ מול $k$, וקבעו באילו מארבעת התווכים הפסגות הבודדות עוקפות את המעטפת, מפגרות אחריה או נשארות נעולות אליה.
+    answer: >-
+      (א) עבור $\omega = C k^p$: $v_{\mathrm{p}} = C k^{p-1}$, $v_{\mathrm{g}} = p C k^{p-1}$ ו-$v_{\mathrm{g}}/v_{\mathrm{p}} = p$ זהותית — הנותן $1$ (מיתר), $1/2$ (מים עמוקים), $3/2$ (נימיות) ו-$2$ (מוט כפיפה). (ב) $v_{\mathrm{p}}$ היא שיפוע המיתר מ-$(0, 0)$ אל $(k, \omega)$ ו-$v_{\mathrm{g}}$ היא שיפוע המשיק ב-$k$: הפסגות נעולות במיתר ($p = 1$), עוקפות את המעטפת במים עמוקים ($p < 1$), ומפגרות אחר המעטפת באדוות נימיות ובמוט כפיפה ($p > 1$).
+    solution:
+      - kind: law
+        text: >-
+          לכל יחס נפיצה $\omega(k)$, מהירות הפאזה היא $v_{\mathrm{p}}(k) = \omega(k)/k$ (מהירות פסגות הגל הנושא הבודדות) ומהירות החבורה היא $v_{\mathrm{g}}(k) = \mathrm{d}\omega/\mathrm{d}k$ (מהירות המעטפת והאנרגיה של חבילה צרת-סרט).
+      - kind: manipulation
+        text: >-
+          (א) עבור $\omega(k) = C k^p$ ($k > 0$):
+          $v_{\mathrm{p}}(k) = \dfrac{\omega(k)}{k} = C k^{p-1}$,
+          $v_{\mathrm{g}}(k) = \dfrac{\mathrm{d}\omega}{\mathrm{d}k} = p C k^{p-1} = p\,v_{\mathrm{p}}(k) \implies \dfrac{v_{\mathrm{g}}}{v_{\mathrm{p}}} = p$.
+          חישוב לכל אחד מארבעת התווכים:
+          - **מיתר אידיאלי ($p = 1$, $\omega = v k$):** $v_{\mathrm{p}} = v$, $v_{\mathrm{g}} = v$, $v_{\mathrm{g}}/v_{\mathrm{p}} = 1$.
+          - **מים עמוקים ($p = 1/2$, $\omega = g^{1/2}k^{1/2}$):** $v_{\mathrm{p}} = \sqrt{g/k}$, $v_{\mathrm{g}} = \tfrac12\sqrt{g/k}$, $v_{\mathrm{g}}/v_{\mathrm{p}} = 1/2$.
+          - **אדוות נימיות ($p = 3/2$, $\omega = (\gamma/\rho)^{1/2}k^{3/2}$):** $v_{\mathrm{p}} = \sqrt{(\gamma/\rho)k}$, $v_{\mathrm{g}} = \tfrac32\sqrt{(\gamma/\rho)k}$, $v_{\mathrm{g}}/v_{\mathrm{p}} = 3/2$.
+          - **מוט כפיפה ($p = 2$, $\omega = \alpha k^2$):** $v_{\mathrm{p}} = \alpha k$, $v_{\mathrm{g}} = 2\alpha k$, $v_{\mathrm{g}}/v_{\mathrm{p}} = 2$.
+      - kind: reasoning
+        text: >-
+          (ב) במישור $(k, \omega)$, היחס $\omega(k)/k$ הוא שיפוע ה**מיתר** המחבר את הראשית $(0, 0)$ אל $(k, \omega(k))$, ואילו $\mathrm{d}\omega/\mathrm{d}k$ היא שיפוע ה**משיק** לעקומה ב-$k$.
+          - עבור $p = 1$ (קו ישר דרך הראשית), המיתר והמשיק מתלכדים ($v_{\mathrm{g}} = v_{\mathrm{p}}$): התווך חסר נפיצה והפסגות נשארות נעולות בקשיחות בתוך המעטפת.
+          - עבור $p < 1$ (מים עמוקים, קעור מטה), המשיק שטוח מן המיתר ($v_{\mathrm{g}} < v_{\mathrm{p}}$): פסגות בודדות עוקפות את המעטפת, נולדות בזנב וגוועות בחזית.
+          - עבור $p > 1$ (אדוות נימיות ומוט כפיפה, קעור מעלה), המשיק תלול מן המיתר ($v_{\mathrm{g}} > v_{\mathrm{p}}$): המעטפת עוקפת את הפסגות, כך שפסגות מופיעות בחזית ונסחפות לאחור כדי לגווע בזנב.
+      - kind: result
+        text: >-
+          (א) $v_{\mathrm{g}}/v_{\mathrm{p}} = p$ נותן $1$ (מיתר), $1/2$ (מים עמוקים), $3/2$ (נימיות), $2$ (מוט); (ב) מיתר = $v_{\mathrm{p}}$, משיק = $v_{\mathrm{g}}$, עם פסגות נעולות ב-$p = 1$, עוקפות ב-$p < 1$ ומפגרות ב-$p > 1$.
+
+  - id: W-12.1-02
+    level: basic
+    objectives: [OBJ-12.1-2]
+    prompt: >-
+      שני גלים הרמוניים שווי-משרעת מחוברים בסופרפוזיציה בתווך חד-ממדי בעל נפיצה: $\psi(x, t) = A\cos(k_1 x - \omega_1 t) + A\cos(k_2 x - \omega_2 t)$, עם $k_1 = 7.6\,\mathrm{rad\,m^{-1}}$, $\omega_1 = 30.8\,\mathrm{rad\,s^{-1}}$ ו-$k_2 = 8.4\,\mathrm{rad\,m^{-1}}$, $\omega_2 = 33.2\,\mathrm{rad\,s^{-1}}$.
+      (א) יישמו את זהות סכום-למכפלה כדי לכתוב את $\psi(x, t)$ כגל נושא המאופנן על ידי מעטפת המשתנה לאט, וציינו את $k_0$, $\Delta k$, $\omega_0$ ו-$\Delta\omega$.
+      (ב) חשבו את מהירות הפאזה של הגל הנושא $v_{\mathrm{p}}$, את מהירות המעטפת $v_{\mathrm{env}} = \Delta\omega/\Delta k$, את אורך הגל הנושא $\lambda_0$, את האורך $L_{\mathrm{env}} = \pi/\Delta k$ של אונת מעטפת אחת בין צמתים עוקבים, ואת מספר מחזורי הגל הנושא $N = L_{\mathrm{env}}/\lambda_0$ בכל אונה. מה קורה ל-$L_{\mathrm{env}}$ ול-$N$ אם מקטינים את $\Delta k$ בחצי אל $0.20\,\mathrm{rad\,m^{-1}}$ סביב אותו $k_0$?
+    answer: >-
+      (א) $\psi(x, t) = 2A\cos(\Delta k\,x - \Delta\omega\,t)\cos(k_0 x - \omega_0 t)$ עם $k_0 = 8.0\,\mathrm{rad\,m^{-1}}$, $\Delta k = 0.40\,\mathrm{rad\,m^{-1}}$, $\omega_0 = 32.0\,\mathrm{rad\,s^{-1}}$, $\Delta\omega = 1.20\,\mathrm{rad\,s^{-1}}$. (ב) $v_{\mathrm{p}} = 4.00\,\mathrm{m\,s^{-1}}$, $v_{\mathrm{env}} = 3.00\,\mathrm{m\,s^{-1}}$, $\lambda_0 = 0.785\,\mathrm{m}$, $L_{\mathrm{env}} = 2.5\pi \approx 7.85\,\mathrm{m}$, $N = 10$ מחזורים לאונה; הקטנת $\Delta k$ בחצי ל-$0.20\,\mathrm{rad\,m^{-1}}$ **מכפילה** את שניהם ל-$L_{\mathrm{env}} = 15.7\,\mathrm{m}$ ול-$N = 20$.
+    solution:
+      - kind: law
+        text: >-
+          $\cos\alpha + \cos\beta = 2\cos\!\left(\dfrac{\alpha - \beta}{2}\right)\cos\!\left(\dfrac{\alpha + \beta}{2}\right)$, הנותן מהירות פאזה של הגל הנושא $v_{\mathrm{p}} = \omega_0/k_0$, מהירות מעטפת $v_{\mathrm{env}} = \Delta\omega/\Delta k$ ואורך אונה $L_{\mathrm{env}} = \pi/\Delta k$.
+      - kind: manipulation
+        text: >-
+          (א) בהגדרת $k_0 = (k_1 + k_2)/2$, $\Delta k = (k_2 - k_1)/2$, $\omega_0 = (\omega_1 + \omega_2)/2$ ו-$\Delta\omega = (\omega_2 - \omega_1)/2$:
+          $\psi(x, t) = 2A\cos(\Delta k\,x - \Delta\omega\,t)\cos(k_0 x - \omega_0 t)$.
+          כאן $\cos(k_0 x - \omega_0 t)$ הוא הגל הנושא המהיר ו-$2A\cos(\Delta k\,x - \Delta\omega\,t)$ היא מעטפת הפעימה המרחבית האיטית.
+      - kind: substitution
+        text: >-
+          (ב) נומרית:
+          $k_0 = (7.6 + 8.4)/2 = 8.0\,\mathrm{rad\,m^{-1}}$, $\;\Delta k = (8.4 - 7.6)/2 = 0.40\,\mathrm{rad\,m^{-1}}$;
+          $\omega_0 = (30.8 + 33.2)/2 = 32.0\,\mathrm{rad\,s^{-1}}$, $\;\Delta\omega = (33.2 - 30.8)/2 = 1.20\,\mathrm{rad\,s^{-1}}$.
+          מהירויות:
+          $v_{\mathrm{p}} = \dfrac{\omega_0}{k_0} = \dfrac{32.0}{8.0} = 4.00\,\mathrm{m\,s^{-1}}$,
+          $v_{\mathrm{env}} = \dfrac{\Delta\omega}{\Delta k} = \dfrac{1.20}{0.40} = 3.00\,\mathrm{m\,s^{-1}}$ (איטית מ-$v_{\mathrm{p}}$!).
+          אורכים:
+          $\lambda_0 = \dfrac{2\pi}{k_0} = \dfrac{2\pi}{8.0} = \dfrac{\pi}{4} \approx 0.785\,\mathrm{m}$;
+          $L_{\mathrm{env}} = \dfrac{\pi}{\Delta k} = \dfrac{\pi}{0.40} = 2.5\pi \approx 7.85\,\mathrm{m}$;
+          $N = \dfrac{L_{\mathrm{env}}}{\lambda_0} = \dfrac{\pi/\Delta k}{2\pi/k_0} = \dfrac{k_0}{2\Delta k} = \dfrac{8.0}{0.80} = 10$ מחזורי גל נושא בכל אונת פעימה.
+          הקטנת $\Delta k$ בחצי מ-$0.40$ ל-$0.20\,\mathrm{rad\,m^{-1}}$ **מכפילה** את אורך האונה ל-$L_{\mathrm{env}} = \pi/0.20 = 5\pi \approx 15.7\,\mathrm{m}$ ומכפילה את $N$ ל-$20$ מחזורים לאונה!
+      - kind: result
+        text: >-
+          (א) $k_0 = 8.0$, $\Delta k = 0.40\,\mathrm{rad\,m^{-1}}$, $\omega_0 = 32.0$, $\Delta\omega = 1.20\,\mathrm{rad\,s^{-1}}$; (ב) $v_{\mathrm{p}} = 4.00\,\mathrm{m\,s^{-1}}$, $v_{\mathrm{env}} = 3.00\,\mathrm{m\,s^{-1}}$, $\lambda_0 = 0.785\,\mathrm{m}$, $L_{\mathrm{env}} = 7.85\,\mathrm{m}$, $N = 10$ (מוכפל ל-$15.7\,\mathrm{m}$ ול-$20$ כשמקטינים את $\Delta k$ בחצי).
+
+  - id: W-12.1-03
+    level: basic
+    objectives: [OBJ-12.1-1, OBJ-12.1-4]
+    prompt: >-
+      סופה במרחק $D = 560\,\mathrm{km}$ בלב האוקיינוס העמוק מחוללת גלי כבידה המקיימים $\omega = \sqrt{gk}$ (קחו $g = 9.8\,\mathrm{m\,s^{-2}}$).
+      (א) בטאו את $\lambda_0$, $v_{\mathrm{p}}$ ו-$v_{\mathrm{g}}$ של גל מים עמוקים ישירות במונחי זמן המחזור שלו $T_0 = 2\pi/\omega_0$, וחשבו את שלושתם עבור גל עומק ארוך-מחזור עם $T_0 = 10.0\,\mathrm{s}$.
+      (ב) כעבור כמה שעות מן הסופה מגיע גל ה-$T_0 = 10.0\,\mathrm{s}$ אל החוף? חזרו על החישוב עבור גל קצר ותלול יותר במחזור $T_0' = 5.0\,\mathrm{s}$ מאותה סופה בדיוק, והסבירו מדוע גולשי גלים חשים תמיד בגלים ארוכי-המחזור מגיעים ראשונים.
+    answer: >-
+      (א) $\lambda_0 = g T_0^2/(2\pi)$, $v_{\mathrm{p}} = g T_0/(2\pi)$, $v_{\mathrm{g}} = g T_0/(4\pi)$; עבור $T_0 = 10.0\,\mathrm{s}$: $\lambda_0 = 156\,\mathrm{m}$, $v_{\mathrm{p}} = 15.6\,\mathrm{m\,s^{-1}}$, $v_{\mathrm{g}} = 7.80\,\mathrm{m\,s^{-1}} = 28.1\,\mathrm{km\,h^{-1}}$. (ב) גל ה-$10.0\,\mathrm{s}$ מגיע ב-$19.9\,\mathrm{h} \approx 20.0\,\mathrm{h}$, בעוד גל ה-$5.0\,\mathrm{s}$ נע בחצי המהירות ($3.90\,\mathrm{m\,s^{-1}}$) ומגיע ב-$39.9\,\mathrm{h}$ — כמעט יממה מאוחר יותר!
+    solution:
+      - kind: law
+        text: >-
+          עבור גלי כבידה במים עמוקים, $\omega^2 = gk$, $v_{\mathrm{p}} = \omega/k = \sqrt{g/k}$ ו-$v_{\mathrm{g}} = \tfrac12 v_{\mathrm{p}}$. עם $\omega_0 = 2\pi/T_0$ ו-$k_0 = 2\pi/\lambda_0$ ניתן לחלץ את כל הגדלים כפונקציה של $T_0$.
+      - kind: substitution
+        text: >-
+          (א) מתוך $\omega_0^2 = g k_0$ מקבלים $k_0 = \dfrac{\omega_0^2}{g} = \dfrac{4\pi^2}{g T_0^2}$, ולכן:
+          $\lambda_0 = \dfrac{2\pi}{k_0} = \dfrac{g T_0^2}{2\pi}$,
+          $v_{\mathrm{p}} = \dfrac{\lambda_0}{T_0} = \dfrac{g T_0}{2\pi}$,
+          $v_{\mathrm{g}} = \dfrac{1}{2}v_{\mathrm{p}} = \dfrac{g T_0}{4\pi}$.
+          הצבת $g = 9.8\,\mathrm{m\,s^{-2}}$ ו-$T_0 = 10.0\,\mathrm{s}$:
+          $\lambda_0 = \dfrac{9.8(10.0)^2}{2\pi} = 156.0\,\mathrm{m}$;
+          $v_{\mathrm{p}} = \dfrac{9.8(10.0)}{2\pi} = 15.60\,\mathrm{m\,s^{-1}} = 56.15\,\mathrm{km\,h^{-1}}$;
+          $v_{\mathrm{g}} = \dfrac{1}{2}(15.60) = 7.80\,\mathrm{m\,s^{-1}} = 28.08\,\mathrm{km\,h^{-1}}$.
+          (ב) חציית $D = 560\,\mathrm{km}$ במהירות $v_{\mathrm{g}} = 28.08\,\mathrm{km\,h^{-1}}$:
+          $t_{\mathrm{arr}} = \dfrac{560\,\mathrm{km}}{28.08\,\mathrm{km\,h^{-1}}} = 19.95\,\mathrm{h} \approx 20.0\,\mathrm{h}$ (שימוש ב-$v_{\mathrm{p}}$ היה חוזה בטעות $10.0\,\mathrm{h}$!).
+          עבור $T_0' = 5.0\,\mathrm{s}$ (חצי המחזור): מכיוון ש-$v_{\mathrm{g}} \propto T_0$, מתקיים $v_{\mathrm{g}}' = 3.90\,\mathrm{m\,s^{-1}} = 14.04\,\mathrm{km\,h^{-1}}$, הנותן $t_{\mathrm{arr}}' = 39.9\,\mathrm{h}$ — **זמן כפול**!
+      - kind: reasoning
+        text: >-
+          מכיוון ש-$v_{\mathrm{g}} = g T_0/(4\pi)$ עומדת ביחס ישר לזמן המחזור $T_0$, האוקיינוס משמש ספקטרומטר ענק הממיין את ספקטרום גלי הסופה לפי זמן מחזור: גלי עומק ארוכי-מחזור (⁦10–18⁩ שניות) דוהרים קדימה ומגיעים לחופים רחוקים שעות או ימים לפני הגלים הקצרים והסוערים ($5\,\mathrm{s}$) שנולדו מאותה סופה!
+      - kind: result
+        text: >-
+          (א) $\lambda_0 = 156\,\mathrm{m}$, $v_{\mathrm{p}} = 15.6\,\mathrm{m\,s^{-1}}$, $v_{\mathrm{g}} = 7.80\,\mathrm{m\,s^{-1}}$ עבור $T_0 = 10.0\,\mathrm{s}$; (ב) $t_{\mathrm{arr}} = 20.0\,\mathrm{h}$ עבור $10.0\,\mathrm{s}$ לעומת $39.9\,\mathrm{h}$ עבור $5.0\,\mathrm{s}$ כי $v_{\mathrm{g}} \propto T_0$.
+
+  - id: W-12.1-04
+    level: basic
+    qualitative: true
+    objectives: [OBJ-12.1-3, OBJ-12.1-5]
+    prompt: >-
+      חבר צופה בסרטון הילוך איטי של אבן הנזרקת לבריכה עמוקה ושואל: ״רגע — מהי **ה**מהירות של גל המים? ואם למוביל גל יש מהירות פאזה $v_{\mathrm{p}} = 2c$, מדוע אי אפשר פשוט לצבוע נקודה אדומה על פסגה אחת ולשלוח מסר במהירות כפולה ממהירות האור?״
+      (א) הסבירו בשפה פיזיקלית בהירה מדוע ״מהירות הגל״ היא למעשה **שתי שאלות נפרדות** בתווך בעל נפיצה, וספרו מה קורה לפסגה בודדת אחת בתוך טבעת הבריכה המתפשטת.
+      (ב) הסבירו מדוע גל סינוס אינסופי בלתי מאופנן אינו נושא מידע חדש כלל, ומדוע כל ניסיון ״לסמן״ פסגה יחידה מונע אוטומטית מהסימון לרכוב במהירות $v_{\mathrm{p}}$.
+    answer: >-
+      (א) מהירות הפאזה $v_{\mathrm{p}} = \omega/k$ עוקבת אחר פסגה בודדת של פאזה קבועה, ואילו מהירות החבורה $v_{\mathrm{g}} = \mathrm{d}\omega/\mathrm{d}k$ עוקבת אחר המעטפת הממוקדת הנושאת אנרגיה ומידע; במים עמוקים ($v_{\mathrm{p}} = 2v_{\mathrm{g}}$), פסגות נולדות בזנב הטבעת, צועדות דרכה וגוועות בחזית. (ב) גל סינוס נצחי צפוי במלואו ונושא אפס סיביות חדשות; כל סימון או אפנון הדלקה מוסיף תחום מספרי גל $\Delta k$ שמעטפת ההתאבכות הבונה שלו ניתקת מן הפסגה ונעה במהירות $v_{\mathrm{g}} = c^2/v_{\mathrm{p}} < c$.
+    solution:
+      - kind: law
+        text: >-
+          חבילת גלים ממוקדת היא סופרפוזיציה של גלים הרמוניים על פני תחום מספרי גל $\Delta k$; פסגות בודדות נעות ב-$v_{\mathrm{p}} = \omega/k$, ואילו המעטפת (והאנרגיה) נעה ב-$v_{\mathrm{g}} = \mathrm{d}\omega/\mathrm{d}k$.
+      - kind: reasoning
+        text: >-
+          (א) **שתי מהירויות שונות:** בתווך בעל נפיצה שבו $\omega(k)$ אינה ליניארית, השאלה ״כמה מהר הגל מתקדם?״ אינה מוגדרת היטב עד שקובעים אחר **מה** עוקבים. אם עוקבים אחר פסגת אדווה יחידה, מודדים $v_{\mathrm{p}} = \omega/k$. אם עוקבים אחר צרור האנרגיה הממוקד — הטבעת עצמה — מודדים $v_{\mathrm{g}} = \mathrm{d}\omega/\mathrm{d}k$. במים עמוקים ($\omega = \sqrt{gk}$), $v_{\mathrm{p}} = 2v_{\mathrm{g}}$, כך שפסגה הנולדת בשפה הפנימית (האחורית) של הטבעת צועדת קדימה לרוחב הטבעת במהירות כפולה מהתרחבות הטבעת וגוועת לאפס בשפה החיצונית (הקדמית).
+          (ב) **מדוע פסגה מסומנת אינה יכולה לעבור את האור:** גל סינוס אינסופי ורציף $\cos(k_0 x - \omega_0 t)$ מתנודד באופן זהה מאז $t = -\infty$: ברגע שמקלט צפה במחזור אחד, כל פסגה עתידית צפויה ב-$100\%$, כך שאפס מידע חדש מגיע בלי קשר לגודלה של $v_{\mathrm{p}}$! כדי לשדר ולו סיבית אחת של מידע, חובה **לשנות** את הגל — להבהיר פסגה אחת, להדליק משדר או לחרוץ את המשרעת. לפי משפט פורייה, מיקוד הסימון הזה מחייב הוספת תחום $\Delta k$ של מספרי גל שכנים סביב $k_0$. רכיבים אלה מתאבכים התאבכות בונה **רק** לאורך $x = v_{\mathrm{g}} t$, כך שהסימון מפגר מיד אחר הפסגה ונע במהירות $v_{\mathrm{g}} = c^2/v_{\mathrm{p}} < c$ (וכל חזית הדלקה חדה אינה עולה לעולם על $c$!).
+      - kind: result
+        text: >-
+          (א) פסגות נעות ב-$v_{\mathrm{p}}$ בעוד אנרגיה/מעטפת נעות ב-$v_{\mathrm{g}}$ (במים עמוקים $v_{\mathrm{p}} = 2v_{\mathrm{g}}$, פסגות צועדות מהזנב לחזית ונעלמות); (ב) גל סינוס נצחי נושא אפס מידע, וכל סימון הוא אפנון הבנוי מ-$\Delta k$ הנע ב-$v_{\mathrm{g}} < c$ ולא ב-$v_{\mathrm{p}}$.
+
+  - id: W-12.1-05
+    level: mid
+    objectives: [OBJ-12.1-2, OBJ-12.1-3]
+    prompt: >-
+      חבילת גלים חד-ממדית צרת-סרט כללית נרשמת כ-$\psi(x, t) = \dfrac{1}{2\pi}\int_{-\infty}^{\infty} A(k)\,e^{\ii(kx - \omega(k)t)}\,\mathrm{d}k$, כאשר $A(k)$ זניח מחוץ לתחום $|k - k_0| \lesssim \Delta k \ll k_0$.
+      (א) פתחו $\omega(k) \approx \omega_0 + v_{\mathrm{g}}(k - k_0)$ סביב $k_0$ והוכיחו ש-$\psi(x, t) \approx e^{\ii(k_0 x - \omega_0 t)} F(x - v_{\mathrm{g}} t)$, תוך הדגמה כיצד תוצאה זו מכלילה את נוסחת הפעימה של שני מספרי גל משאלה ⁦W-12.1-02⁩ לצורה צרת-סרט שרירותית.
+      (ב) לחבילה גאוסית יש אורך גל נושא $\lambda_0 = 0.50\,\mathrm{m}$ ורוחב ⁦RMS⁩ מרחבי של העוצמה $\sigma_0 = 1.25\,\mathrm{m}$ (המקיים $\sigma_0\,\Delta k = \tfrac12$). חשבו את $k_0$, את $\Delta k$ ואת רוחב הסרט היחסי $\Delta k/k_0$. חזרו על החישוב אם דוחסים את החבילה ל-$\sigma_0' = 0.25\,\mathrm{m}$, והסבירו מדוע הקירוב צר-הסרט נחלש עבור החבילה הקצרה יותר.
+    answer: >-
+      (א) הוצאת $e^{\ii(k_0 x - \omega_0 t)}$ משאירה את $F(x - v_{\mathrm{g}} t) = \tfrac{1}{2\pi}\int A(k)e^{\ii(k - k_0)(x - v_{\mathrm{g}} t)}\,\mathrm{d}k$, הנעה בקשיחות ב-$v_{\mathrm{g}}$ (ומצטמצמת ל-$2A\cos[\Delta k(x - v_{\mathrm{g}} t)]$ כאשר $A(k) = 2\pi A[\delta(k - k_0 - \Delta k) + \delta(k - k_0 + \Delta k)]$). (ב) $k_0 = 4\pi \approx 12.57\,\mathrm{rad\,m^{-1}}$; עבור $\sigma_0 = 1.25\,\mathrm{m}$: $\Delta k = 0.40\,\mathrm{rad\,m^{-1}}$, $\Delta k/k_0 = 3.18\% \ll 1$; עבור $\sigma_0' = 0.25\,\mathrm{m}$: $\Delta k' = 2.00\,\mathrm{rad\,m^{-1}}$, $\Delta k'/k_0 = 15.9\%$ (רחב פי $5$, כך שהשפעת העקמומיות $\omega''(k_0)$ חזקה פי $25$!).
+    solution:
+      - kind: law
+        text: >-
+          $\psi(x, t) = \dfrac{1}{2\pi}\int_{-\infty}^{\infty} A(k)\,e^{\ii(kx - \omega(k)t)}\,\mathrm{d}k$, עם פיתוח טיילור $\omega(k) \approx \omega(k_0) + \omega'(k_0)(k - k_0) = \omega_0 + v_{\mathrm{g}}(k - k_0)$ ורוחב סרט עוצמה גאוסי $\Delta k = 1/(2\sigma_0)$.
+      - kind: manipulation
+        text: >-
+          (א) נרשום $k = k_0 + (k - k_0)$ ונציב $\omega(k) \approx \omega_0 + v_{\mathrm{g}}(k - k_0)$:
+          $kx - \omega(k)t \approx (k_0 x - \omega_0 t) + (k - k_0)(x - v_{\mathrm{g}} t)$.
+          הוצאת הגל הנושא הבלתי תלוי ב-$k$, $e^{\ii(k_0 x - \omega_0 t)}$, מחוץ לאינטגרל נותנת:
+          $\psi(x, t) \approx e^{\ii(k_0 x - \omega_0 t)}\left[\dfrac{1}{2\pi}\int_{-\infty}^{\infty} A(k)\,e^{\ii(k - k_0)(x - v_{\mathrm{g}} t)}\,\mathrm{d}k\right] = e^{\ii(k_0 x - \omega_0 t)}\,F(x - v_{\mathrm{g}} t)$.
+          בדיקת המקרה הפרטי של שני מספרי גל $A(k) = 2\pi A[\delta(k - k_0 - \Delta k) + \delta(k - k_0 + \Delta k)]$: האינטגרל מחזיר מיד $F(x - v_{\mathrm{g}} t) = A[e^{\ii\Delta k(x - v_{\mathrm{g}} t)} + e^{-\ii\Delta k(x - v_{\mathrm{g}} t)}] = 2A\cos[\Delta k(x - v_{\mathrm{g}} t)]$, ומשחזר את ⁦W-12.1-02⁩ במדויק!
+      - kind: substitution
+        text: >-
+          (ב) עם $\lambda_0 = 0.50\,\mathrm{m}$: $k_0 = \dfrac{2\pi}{\lambda_0} = \dfrac{2\pi}{0.50} = 4\pi \approx 12.57\,\mathrm{rad\,m^{-1}}$.
+          - עבור $\sigma_0 = 1.25\,\mathrm{m}$: $\Delta k = \dfrac{1}{2(1.25)} = 0.40\,\mathrm{rad\,m^{-1}}$, ולכן $\dfrac{\Delta k}{k_0} = \dfrac{0.40}{12.57} = 0.0318 = 3.2\% \ll 1$ (חבילה צרת-סרט מובהקת!).
+          - עבור $\sigma_0' = 0.25\,\mathrm{m}$ (צרה פי $5$ במרחב): $\Delta k' = \dfrac{1}{2(0.25)} = 2.00\,\mathrm{rad\,m^{-1}}$, ולכן $\dfrac{\Delta k'}{k_0} = \dfrac{2.00}{12.57} = 0.159 = 15.9\%$! מכיוון שהפאזה הריבועית המוזנחת $\tfrac12\omega''(k_0)(\Delta k)^2 t$ גדלה עם $(\Delta k)^2$, דחיסת $\sigma_0$ פי $5$ מגדילה פי $25$ את עקמומיות הנפיצה המוזנחת (ומקטינה את $\tau$ פי $25$!).
+      - kind: result
+        text: >-
+          (א) $\psi(x, t) \approx e^{\ii(k_0 x - \omega_0 t)} F(x - v_{\mathrm{g}} t)$, המצטמצמת ל-$2A\cos[\Delta k(x - v_{\mathrm{g}} t)]$ לשתי פונקציות דלתא; (ב) $k_0 = 12.57\,\mathrm{rad\,m^{-1}}$, $\Delta k = 0.40\,\mathrm{rad\,m^{-1}}$ ($3.2\%$) ב-$\sigma_0 = 1.25\,\mathrm{m}$, העולה ל-$\Delta k' = 2.00\,\mathrm{rad\,m^{-1}}$ ($15.9\%$) ב-$\sigma_0' = 0.25\,\mathrm{m}$.
+
+  - id: W-12.1-06
+    level: mid
+    objectives: [OBJ-12.1-4]
+    prompt: >-
+      בניסוי באמבט גלים של מים עמוקים ($g = 9.8\,\mathrm{m\,s^{-2}}$), מצלמים חבילה צרת-סרט ומחלצים מהתמונות שני מסלולים:
+      - מרכז הכובד של המעטפת $x_c(t)$ ב-$t = 0, 1.0, 2.0, 3.0, 4.0\,\mathrm{s}$: $x_c = 1.02, \;2.58, \;4.20, \;5.83, \;7.37\,\mathrm{m}$.
+      - פסגת גל נושא מסומנת אחת $x_{\mathrm{crest}}(t)$ לפני שהיא גוועת בחזית, ב-$t = 0, 1.0, 2.0\,\mathrm{s}$: $x_{\mathrm{crest}} = 0.40, \;3.62, \;6.80\,\mathrm{m}$.
+      (א) חשבו את שיפוע הריבועים הפחותים $v_{\mathrm{g}} = \dfrac{\sum (t_i - \bar t)(x_{c,i} - \bar x_c)}{\sum (t_i - \bar t)^2}$ ואת אי-הוודאות התקנית שלו $\sigma_{v_{\mathrm{g}}} = \sqrt{\dfrac{\sum r_i^2}{(N - 2)\sum (t_i - \bar t)^2}}$ מחמש מדידות מרכז הכובד.
+      (ב) התאימו את $v_{\mathrm{p}}$ משלושת מיקומי הפסגה, חשבו את היחס הניסיוני $v_{\mathrm{g}}/v_{\mathrm{p}}$ כדי לבדוק את תחזית המים העמוקים $0.500$, והסיקו מתוך $v_{\mathrm{p}}$ הנמדדת את מספר הגל הנושא $k_0$ ואת אורך הגל $\lambda_0$ של החבילה.
+    answer: >-
+      (א) $v_{\mathrm{g}} = 1.595 \pm 0.009\,\mathrm{m\,s^{-1}}$ ($\approx 1.60 \pm 0.01\,\mathrm{m\,s^{-1}}$). (ב) $v_{\mathrm{p}} = 3.20 \pm 0.012\,\mathrm{m\,s^{-1}}$, הנותנת $v_{\mathrm{g}}/v_{\mathrm{p}} = 0.498 \pm 0.003$ — תואם לערך המים העמוקים $0.500$ הרבה מתחת ל-$1\sigma$; ומכאן $k_0 = g/v_{\mathrm{p}}^2 = 0.957\,\mathrm{rad\,m^{-1}}$ ($\lambda_0 = 6.56\,\mathrm{m}$).
+    solution:
+      - kind: law
+        text: >-
+          שיפוע ריבועים פחותים ליניארי $m = \dfrac{\sum (t_i - \bar t)(x_i - \bar x)}{\sum (t_i - \bar t)^2}$, חותך $b = \bar x - m\bar t$, שאריות $r_i = x_i - (b + m t_i)$, ואי-ודאות השיפוע $\sigma_m = \dfrac{s}{\sqrt{\sum (t_i - \bar t)^2}}$ עם $s = \sqrt{\dfrac{\sum r_i^2}{N - 2}}$. במים עמוקים $v_{\mathrm{p}} = \sqrt{g/k_0} \implies k_0 = g/v_{\mathrm{p}}^2$.
+      - kind: substitution
+        text: >-
+          (א) **התאמת מרכז הכובד ($N = 5$):**
+          $\bar t = 2.0\,\mathrm{s}$, $\;\sum (t_i - \bar t)^2 = (-2)^2 + (-1)^2 + 0 + 1^2 + 2^2 = 10.0\,\mathrm{s^2}$;
+          $\bar x_c = (1.02 + 2.58 + 4.20 + 5.83 + 7.37)/5 = 21.00/5 = 4.20\,\mathrm{m}$.
+          מונה:
+          $\sum (t_i - \bar t)(x_{c,i} - \bar x_c) = (-2)(-3.18) + (-1)(-1.62) + 0 + (1)(1.63) + (2)(3.17) = 6.36 + 1.62 + 1.63 + 6.34 = 15.95\,\mathrm{m\,s}$.
+          לכן $v_{\mathrm{g}} = \dfrac{15.95}{10.0} = 1.595\,\mathrm{m\,s^{-1}}$ והחותך $b = 4.20 - 1.595(2.0) = 1.010\,\mathrm{m}$.
+          שאריות $r_i = x_{c,i} - (1.010 + 1.595\,t_i)$: $+0.010, -0.025, 0.000, +0.035, -0.020\,\mathrm{m}$, הנותנות
+          $\sum r_i^2 = (0.010)^2 + (-0.025)^2 + 0 + (0.035)^2 + (-0.020)^2 = 0.00235\,\mathrm{m^2}$,
+          $s = \sqrt{\dfrac{0.00235}{5 - 2}} = 0.0280\,\mathrm{m}$, ו-
+          $\sigma_{v_{\mathrm{g}}} = \dfrac{0.0280}{\sqrt{10.0}} = 0.0089 \approx 0.009\,\mathrm{m\,s^{-1}}$.
+          לפיכך $v_{\mathrm{g}} = 1.595 \pm 0.009\,\mathrm{m\,s^{-1}}$.
+          (ב) **התאמת הפסגה ($N = 3$):**
+          $\bar t = 1.0\,\mathrm{s}$, $\;\sum (t_i - \bar t)^2 = (-1)^2 + 0 + 1^2 = 2.0\,\mathrm{s^2}$, $\;\bar x_{\mathrm{crest}} = 10.82/3 = 3.607\,\mathrm{m}$.
+          מונה: $(-1)(0.40 - 3.607) + 0 + (1)(6.80 - 3.607) = 6.40\,\mathrm{m\,s}$, הנותן $v_{\mathrm{p}} = 6.40/2.0 = 3.20\,\mathrm{m\,s^{-1}}$ (עם $s = 0.016\,\mathrm{m}$, $\sigma_{v_{\mathrm{p}}} \approx 0.012\,\mathrm{m\,s^{-1}}$).
+          יחס: $\dfrac{v_{\mathrm{g}}}{v_{\mathrm{p}}} = \dfrac{1.595}{3.20} = 0.498 \pm 0.003$.
+          מספר גל נושא ואורך גל: $k_0 = \dfrac{g}{v_{\mathrm{p}}^2} = \dfrac{9.8}{(3.20)^2} = \dfrac{9.8}{10.24} = 0.957\,\mathrm{rad\,m^{-1}}$ ו-$\lambda_0 = \dfrac{2\pi}{k_0} = 6.56\,\mathrm{m}$.
+      - kind: reasoning
+        text: >-
+          שימו לב מדוע מסלול הפסגה נמדד רק בתחום $0 \le t \le 2.0\,\mathrm{s}$ בעוד מרכז הכובד נמדד עד $4.0\,\mathrm{s}$: מכיוון שהפסגה מתקדמת במהירות יחסית $v_{\mathrm{p}} - v_{\mathrm{g}} = +1.60\,\mathrm{m\,s^{-1}}$ בתוך המעטפת, היא צועדת היישר אל מעבר לחזית החבילה וגוועת, בעוד מרכז הכובד שורד בצורה נקייה! היחס הנמדד $0.498 \pm 0.003$ תואם לערך התאורטי $0.500$ בסטייה של כ-$0.5\sigma$ בלבד.
+      - kind: result
+        text: >-
+          (א) $v_{\mathrm{g}} = 1.595 \pm 0.009\,\mathrm{m\,s^{-1}}$; (ב) $v_{\mathrm{p}} = 3.20 \pm 0.012\,\mathrm{m\,s^{-1}}$, $v_{\mathrm{g}}/v_{\mathrm{p}} = 0.498 \pm 0.003$ (מאמת $0.500$), $k_0 = 0.957\,\mathrm{rad\,m^{-1}}$, $\lambda_0 = 6.56\,\mathrm{m}$.
+
+  - id: W-12.1-07
+    level: mid
+    qualitative: true
+    objectives: [OBJ-12.1-1, OBJ-12.1-3]
+    prompt: >-
+      שרשרת חד-אטומית חד-ממדית של מסות וקפיצים במרווח סריג $a$ ובתדירות זוויתית מרבית $\omega_{\max} = 2\sqrt{k_s/m}$ מקיימת את יחס הנפיצה $\omega(k) = \omega_{\max}|\sin(ka/2)|$ לאורך אזור ברילואן הראשון $0 < k \le \pi/a$ (משיעור 7.1).
+      (א) גזרו את $v_{\mathrm{p}}(k)$ ואת $v_{\mathrm{g}}(k)$ במונחי מהירות הקול באורכי גל ארוכים $v_0 = \tfrac12\omega_{\max} a = a\sqrt{k_s/m}$, והוכיחו ש-$v_{\mathrm{g}}(k) \le v_{\mathrm{p}}(k) \le v_0$ בכל נקודה באזור.
+      (ב) חשבו הן את $v_{\mathrm{p}}$ והן את $v_{\mathrm{g}}$ ב-(1) $ka \to 0^+$ (גבול הרצף), (2) $ka = \pi/2$, ו-(3) $ka = \pi$ (קצה האזור), והסבירו פיזיקלית מדוע $v_{\mathrm{g}}(\pi/a) = 0$ אף על פי ש-$v_{\mathrm{p}}(\pi/a) > 0$, תוך קישור חזרה לשיעור 11.1.
+    answer: >-
+      (א) $v_{\mathrm{p}}(k) = v_0\,\dfrac{\sin(ka/2)}{ka/2}$ ו-$v_{\mathrm{g}}(k) = v_0\cos(ka/2)$; מכיוון ש-$\cos u \le (\sin u)/u \le 1$ עבור $u \in (0, \pi/2]$, מתקיים $v_{\mathrm{g}} \le v_{\mathrm{p}} \le v_0$ בכל מקום. (ב) ב-$ka \to 0^+$: $v_{\mathrm{p}} = v_{\mathrm{g}} = v_0$; ב-$ka = \pi/2$: $v_{\mathrm{p}} = \tfrac{2\sqrt{2}}{\pi}v_0 \approx 0.900\,v_0$, $v_{\mathrm{g}} = \tfrac{\sqrt{2}}{2}v_0 \approx 0.707\,v_0$; ב-$ka = \pi$: $v_{\mathrm{p}} = \tfrac{2}{\pi}v_0 \approx 0.637\,v_0$ בעוד $v_{\mathrm{g}} = 0$ (מסות סמוכות מתנודדות במופע מנוגד לחלוטין כגל עומד של בראג עם אפס שטף אנרגיה!).
+    solution:
+      - kind: law
+        text: >-
+          עבור $\omega(k) = \omega_{\max}\sin(ka/2)$ ($0 < k \le \pi/a$), נגדיר $u \equiv ka/2 \in (0, \pi/2]$ ו-$v_0 \equiv \tfrac12\omega_{\max} a$.
+      - kind: manipulation
+        text: >-
+          (א) חישוב $v_{\mathrm{p}}$ ו-$v_{\mathrm{g}}$:
+          $v_{\mathrm{p}}(k) = \dfrac{\omega_{\max}\sin(ka/2)}{k} = \left(\dfrac{\omega_{\max} a}{2}\right)\dfrac{\sin(ka/2)}{ka/2} = v_0\,\dfrac{\sin u}{u}$,
+          $v_{\mathrm{g}}(k) = \dfrac{\mathrm{d}\omega}{\mathrm{d}k} = \left(\dfrac{\omega_{\max} a}{2}\right)\cos\!\left(\dfrac{ka}{2}\right) = v_0\cos u$.
+          מכיוון ש-$\sin u < u$ ו-$\tan u > u$ (ולכן $\cos u < (\sin u)/u < 1$) לכל $u \in (0, \pi/2]$, נובע ש-$v_{\mathrm{g}}(k) < v_{\mathrm{p}}(k) < v_0$ בכל פנים אזור ברילואן!
+      - kind: limit
+        text: >-
+          (ב) **שלוש נקודות בוחן:**
+          (1) **גבול הרצף ($ka \to 0^+$, $u \to 0^+$):** $(\sin u)/u \to 1$ ו-$\cos u \to 1$, כך ש-$v_{\mathrm{p}} \to v_0$ ו-$v_{\mathrm{g}} \to v_0$ — הסריג הבדיד הופך למיתר רציף חסר נפיצה במהירות $v_0 = a\sqrt{k_s/m}$!
+          (2) **אמצע האזור ($ka = \pi/2$, $u = \pi/4$):** $v_{\mathrm{p}} = v_0\,\dfrac{\sin(\pi/4)}{\pi/4} = \dfrac{2\sqrt{2}}{\pi}v_0 \approx 0.900\,v_0$, ו-$v_{\mathrm{g}} = v_0\cos(\pi/4) = \dfrac{\sqrt{2}}{2}v_0 \approx 0.707\,v_0$.
+          (3) **קצה האזור ($ka = \pi$, $u = \pi/2$, $\lambda = 2a$):** $v_{\mathrm{p}} = v_0\,\dfrac{1}{\pi/2} = \dfrac{2}{\pi}v_0 \approx 0.637\,v_0 > 0$, ואילו $v_{\mathrm{g}} = v_0\cos(\pi/2) = 0$!
+      - kind: reasoning
+        text: >-
+          בקצה האזור $k = \pi/a$, קידום המופע ממסה לשכנתה הוא $ka = \pi$ ($180^\circ$): $y_n(t) \propto \cos(n\pi - \omega_{\max} t) = (-1)^n\cos(\omega_{\max} t)$. שימו לב ש-$+k = +\pi/a$ ו-$-k = -\pi/a$ יוצרים את אותם ההעתקים בדיוק על המסות הבדידות ($e^{\ii n\pi} = e^{-\ii n\pi} = (-1)^n$)! הגל הוא פיזיקלית **גל עומד** טהור (שיעור 11.1) — המוחזר ברציפות בהחזרת בראג מן הסריג המחזורי — ולכן שטף האנרגיה הממוצע שלו מתאפס זהותית ($v_{\mathrm{g}} = 0$), אף על פי ששיפוע המיתר הפורמלי $\omega_{\max}/(\pi/a)$ שונה מאפס!
+      - kind: result
+        text: >-
+          (א) $v_{\mathrm{p}} = v_0(\sin u)/u$, $v_{\mathrm{g}} = v_0\cos u$ ($u = ka/2$), $v_{\mathrm{g}} \le v_{\mathrm{p}} \le v_0$; (ב) $v_0, v_0$ ב-$ka \to 0^+$; $0.900\,v_0, 0.707\,v_0$ ב-$ka = \pi/2$; $0.637\,v_0, 0$ ב-$ka = \pi$ (גל עומד נייח של בראג).
+
+  - id: W-12.1-08
+    level: bagrut
+    objectives: [OBJ-12.1-1, OBJ-12.1-5]
+    prompt: >-
+      פולסי רדיו מפולסר מרוחק עוברים מרחק $L = 3.0 \times 10^{19}\,\mathrm{m}$ ($\approx 1.0\,\mathrm{kpc}$) דרך הפלזמה הבין-כוכבית, שבה גלי רדיו מקיימים $\omega^2 = \omega_c^2 + c^2 k^2$ עם תדירות קטעון של פלזמה $f_c = \omega_c/(2\pi) = 2.0\,\mathrm{kHz}$ ($c = 3.00 \times 10^8\,\mathrm{m\,s^{-1}}$).
+      (א) הוכיחו ש-$v_{\mathrm{p}}\,v_{\mathrm{g}} = c^2$ ובטאו הן את $v_{\mathrm{p}}/c$ והן את $v_{\mathrm{g}}/c$ במונחי $f_c/f$.
+      (ב) בתדירות תצפית $f = 400\,\mathrm{MHz}$ ($f_c/f \ll 1$), פתחו את $t_{\mathrm{arr}} = L/v_{\mathrm{g}}$ עד הסדר המוביל ב-$(f_c/f)^2$ כדי להוכיח שעיכוב ההגעה של הפולס ביחס לאור בריק הוא $\Delta t \equiv \dfrac{L}{v_{\mathrm{g}}} - \dfrac{L}{c} \approx \dfrac{L}{2c}\left(\dfrac{f_c}{f}\right)^2$, אמתו את יחידות ה-⁦SI⁩ שלו בניתוח ממדי, וחשבו את $\Delta t$ (ב-$\mathrm{s}$). האם $v_{\mathrm{p}} > c$ גורמת לפולס הפולסר להקדים?
+    answer: >-
+      (א) $v_{\mathrm{p}} v_{\mathrm{g}} = c^2$, $v_{\mathrm{p}}/c = [1 - (f_c/f)^2]^{-1/2} > 1$, $v_{\mathrm{g}}/c = [1 - (f_c/f)^2]^{1/2} < 1$. (ב) $\Delta t \approx \dfrac{L}{2c}\left(\dfrac{f_c}{f}\right)^2 = 1.25\,\mathrm{s}$ (מגיע ב**איחור**, לעולם לא מוקדם, משום שפולסי הפולסר נעים במהירות $v_{\mathrm{g}} < c$, לא ב-$v_{\mathrm{p}} > c$!).
+    solution:
+      - kind: law
+        text: >-
+          בפלזמה קרה מתקיים $\omega^2 = \omega_c^2 + c^2 k^2$ עם $\omega/2\pi = f$ ו-$\omega_c/2\pi = f_c$. פולס הפולסר (חבילת גלים אלקטרומגנטית ממוקדת) מתפשט במהירות החבורה $v_{\mathrm{g}} = \mathrm{d}\omega/\mathrm{d}k$.
+      - kind: manipulation
+        text: >-
+          (א) גזירת $\omega^2 = \omega_c^2 + c^2 k^2$ נותנת $2\omega\,\mathrm{d}\omega = 2c^2 k\,\mathrm{d}k \implies v_{\mathrm{g}} = \dfrac{c^2 k}{\omega}$, בעוד $v_{\mathrm{p}} = \dfrac{\omega}{k}$, כך ש-$v_{\mathrm{p}}\,v_{\mathrm{g}} = c^2$ זהותית. מכיוון ש-$ck/\omega = \sqrt{1 - (\omega_c/\omega)^2} = \sqrt{1 - (f_c/f)^2}$:
+          $\dfrac{v_{\mathrm{p}}}{c} = \dfrac{1}{\sqrt{1 - (f_c/f)^2}} > 1, \qquad \dfrac{v_{\mathrm{g}}}{c} = \sqrt{1 - \left(\dfrac{f_c}{f}\right)^2} < 1$.
+          (ב) זמן ההגעה של הפולס על פני מרחק $L$ הוא $t_{\mathrm{arr}} = \dfrac{L}{v_{\mathrm{g}}} = \dfrac{L}{c}\left[1 - \left(\dfrac{f_c}{f}\right)^2\right]^{-1/2}$. בעזרת $(1 - \epsilon)^{-1/2} \approx 1 + \tfrac12\epsilon$ עבור $\epsilon = (f_c/f)^2 \ll 1$:
+          $t_{\mathrm{arr}} \approx \dfrac{L}{c}\left[1 + \dfrac{1}{2}\left(\dfrac{f_c}{f}\right)^2\right] \implies \Delta t = t_{\mathrm{arr}} - \dfrac{L}{c} \approx \dfrac{L}{2c}\left(\dfrac{f_c}{f}\right)^2 > 0$.
+      - kind: substitution
+        text: >-
+          עם $f_c = 2.0 \times 10^3\,\mathrm{Hz}$, $f = 4.00 \times 10^8\,\mathrm{Hz}$, $L = 3.0 \times 10^{19}\,\mathrm{m}$ ו-$c = 3.00 \times 10^8\,\mathrm{m\,s^{-1}}$:
+          $\dfrac{f_c}{f} = \dfrac{2.0 \times 10^3}{4.00 \times 10^8} = 5.0 \times 10^{-6} \implies \left(\dfrac{f_c}{f}\right)^2 = 2.5 \times 10^{-11}$,
+          $\dfrac{L}{2c} = \dfrac{3.0 \times 10^{19}}{6.00 \times 10^8} = 5.0 \times 10^{10}\,\mathrm{s}$,
+          $\Delta t = (5.0 \times 10^{10}\,\mathrm{s})(2.5 \times 10^{-11}) = 1.25\,\mathrm{s}$!
+          אף על פי ש-$v_{\mathrm{p}} > c$ ($v_{\mathrm{p}} - c \approx +3.75\,\mathrm{mm\,s^{-1}}$), פולס הפולסר מגיע ב**איחור** של $1.25\,\mathrm{s}$ (לעולם לא מוקדם יותר!), משום שפרץ הרדיו הממוקד שלו נע ב-$v_{\mathrm{g}} < c$ ($c - v_{\mathrm{g}} \approx 3.75\,\mathrm{mm\,s^{-1}}$). מדידת העיכוב $\Delta t \propto 1/f^2$ בין תחומי רדיו היא הדרך שבה אסטרונומים ממפים את צפיפות האלקטרונים החופשיים בשביל החלב!
+      - kind: units
+        text: >-
+          $[\Delta t] = [L/c]\cdot[f_c/f]^2 = (\mathrm{m}/(\mathrm{m\,s^{-1}}))\cdot 1 = \mathrm{s}$.
+      - kind: result
+        text: >-
+          (א) $v_{\mathrm{p}} v_{\mathrm{g}} = c^2$, $v_{\mathrm{p}}/c = [1 - (f_c/f)^2]^{-1/2}$, $v_{\mathrm{g}}/c = [1 - (f_c/f)^2]^{1/2}$; (ב) $\Delta t \approx \dfrac{L}{2c}(f_c/f)^2 = 1.25\,\mathrm{s}$ באיחור (החבילה נעה ב-$v_{\mathrm{g}} < c$).
+
+  - id: W-12.1-09
+    level: bagrut
+    qualitative: true
+    objectives: [OBJ-12.1-1, OBJ-12.1-3]
+    prompt: >-
+      טבלאות נתונים רבות באופטיקה ובאקוסטיקה מפרטות את מהירות הפאזה $v_{\mathrm{p}}(\lambda)$ או את מקדם השבירה $n(\lambda_0) = c/v_{\mathrm{p}}$ כפונקציה של אורך הגל ולא כ-$\omega(k)$.
+      (א) החל מ-$\omega = k\,v_{\mathrm{p}}(k)$ ומ-$k = 2\pi/\lambda$, הוכיחו את שתי הזהויות האוניברסליות
+      $$v_{\mathrm{g}} = v_{\mathrm{p}} + k\,\frac{\mathrm{d}v_{\mathrm{p}}}{\mathrm{d}k} = v_{\mathrm{p}} - \lambda\,\frac{\mathrm{d}v_{\mathrm{p}}}{\mathrm{d}\lambda},$$
+      ונסחו את קריטריון הסימן על $\mathrm{d}v_{\mathrm{p}}/\mathrm{d}\lambda$ המבחין בין נפיצה רגילה ($v_{\mathrm{g}} < v_{\mathrm{p}}$) לבין נפיצה אנומלית ($v_{\mathrm{g}} > v_{\mathrm{p}}$).
+      (ב) בתווך אופטי שקוף בעל מקדם שבירה $n(\omega) = ck/\omega$, הגדירו את **מקדם החבורה** $n_{\mathrm{g}} \equiv c/v_{\mathrm{g}}$ והוכיחו ש-$n_{\mathrm{g}} = n + \omega\,\dfrac{\mathrm{d}n}{\mathrm{d}\omega} = n - \lambda_0\,\dfrac{\mathrm{d}n}{\mathrm{d}\lambda_0}$ (כאשר $\lambda_0 = 2\pi c/\omega$ הוא אורך הגל בריק). עבור זכוכית סיליקה מותכת ב-$\lambda_0 = 589\,\mathrm{nm}$ שבה $n = 1.458$ ו-$\mathrm{d}n/\mathrm{d}\lambda_0 = -0.036\,\mu\mathrm{m}^{-1}$, חשבו את $n_{\mathrm{g}}$ ואת $v_{\mathrm{g}}/v_{\mathrm{p}}$.
+    answer: >-
+      (א) כלל המכפלה נותן $v_{\mathrm{g}} = v_{\mathrm{p}} + k\,\mathrm{d}v_{\mathrm{p}}/\mathrm{d}k = v_{\mathrm{p}} - \lambda\,\mathrm{d}v_{\mathrm{p}}/\mathrm{d}\lambda$; $\mathrm{d}v_{\mathrm{p}}/\mathrm{d}\lambda > 0$ (אורכי גל ארוכים מהירים יותר) נותן $v_{\mathrm{g}} < v_{\mathrm{p}}$, ואילו $\mathrm{d}v_{\mathrm{p}}/\mathrm{d}\lambda < 0$ נותן $v_{\mathrm{g}} > v_{\mathrm{p}}$. (ב) $n_{\mathrm{g}} = n + \omega\,\mathrm{d}n/\mathrm{d}\omega = n - \lambda_0\,\mathrm{d}n/\mathrm{d}\lambda_0$; בסיליקה מותכת ב-$589\,\mathrm{nm}$: $n_{\mathrm{g}} = 1.479$ ו-$v_{\mathrm{g}}/v_{\mathrm{p}} = n/n_{\mathrm{g}} = 0.986$ ($v_{\mathrm{g}}$ איטית ב-$1.4\%$ מ-$v_{\mathrm{p}}$).
+    solution:
+      - kind: law
+        text: >-
+          $v_{\mathrm{g}} = \mathrm{d}\omega/\mathrm{d}k = (\mathrm{d}k/\mathrm{d}\omega)^{-1}$, עם $\omega = k v_{\mathrm{p}}$, $k = 2\pi/\lambda$, ובאופטיקה $k(\omega) = n(\omega)\omega/c$ ו-$\lambda_0 = 2\pi c/\omega$.
+      - kind: manipulation
+        text: >-
+          (א) גזירת $\omega(k) = k\,v_{\mathrm{p}}(k)$ לפי כלל המכפלה:
+          $v_{\mathrm{g}} = \dfrac{\mathrm{d}\omega}{\mathrm{d}k} = v_{\mathrm{p}} + k\,\dfrac{\mathrm{d}v_{\mathrm{p}}}{\mathrm{d}k}$.
+          שימוש בכלל השרשרת עם $k = 2\pi/\lambda \implies \dfrac{\mathrm{d}\lambda}{\mathrm{d}k} = -\dfrac{2\pi}{k^2} = -\dfrac{\lambda}{k}$:
+          $k\,\dfrac{\mathrm{d}v_{\mathrm{p}}}{\mathrm{d}k} = k\,\dfrac{\mathrm{d}v_{\mathrm{p}}}{\mathrm{d}\lambda}\dfrac{\mathrm{d}\lambda}{\mathrm{d}k} = -\lambda\,\dfrac{\mathrm{d}v_{\mathrm{p}}}{\mathrm{d}\lambda} \implies v_{\mathrm{g}} = v_{\mathrm{p}} - \lambda\,\dfrac{\mathrm{d}v_{\mathrm{p}}}{\mathrm{d}\lambda}$.
+          (ב) גזירת $k(\omega) = \dfrac{\omega\,n(\omega)}{c}$ לפי $\omega$:
+          $\dfrac{1}{v_{\mathrm{g}}} = \dfrac{\mathrm{d}k}{\mathrm{d}\omega} = \dfrac{1}{c}\left(n + \omega\,\dfrac{\mathrm{d}n}{\mathrm{d}\omega}\right) \implies n_{\mathrm{g}} \equiv \dfrac{c}{v_{\mathrm{g}}} = n + \omega\,\dfrac{\mathrm{d}n}{\mathrm{d}\omega}$.
+          מכיוון ש-$\omega = 2\pi c/\lambda_0 \implies \omega\,\dfrac{\mathrm{d}}{\mathrm{d}\omega} = -\lambda_0\,\dfrac{\mathrm{d}}{\mathrm{d}\lambda_0}$:
+          $n_{\mathrm{g}} = n - \lambda_0\,\dfrac{\mathrm{d}n}{\mathrm{d}\lambda_0}$.
+      - kind: substitution
+        text: >-
+          עבור סיליקה מותכת ב-$\lambda_0 = 589\,\mathrm{nm} = 0.589\,\mu\mathrm{m}$ עם $n = 1.458$ ו-$\mathrm{d}n/\mathrm{d}\lambda_0 = -0.036\,\mu\mathrm{m}^{-1}$:
+          $n_{\mathrm{g}} = 1.458 - (0.589\,\mu\mathrm{m})(-0.036\,\mu\mathrm{m}^{-1}) = 1.458 + 0.0212 = 1.479$,
+          $\dfrac{v_{\mathrm{g}}}{v_{\mathrm{p}}} = \dfrac{c/n_{\mathrm{g}}}{c/n} = \dfrac{n}{n_{\mathrm{g}}} = \dfrac{1.458}{1.479} = 0.986$ ($v_{\mathrm{g}} = 2.028 \times 10^8\,\mathrm{m\,s^{-1}}$ לעומת $v_{\mathrm{p}} = 2.058 \times 10^8\,\mathrm{m\,s^{-1}}$).
+      - kind: reasoning
+        text: >-
+          בזכוכית שקופה בתחום הנראה, אור כחול נשבר יותר מאור אדום ($\mathrm{d}n/\mathrm{d}\lambda_0 < 0 \iff \mathrm{d}v_{\mathrm{p}}/\mathrm{d}\lambda > 0$: נפיצה רגילה). כתוצאה מכך $n_{\mathrm{g}} > n$ ו-$v_{\mathrm{g}} < v_{\mathrm{p}}$: פולסי לייזר בסיבי זכוכית מתקדמים תמיד מעט לאט יותר ממהירות הפאזה של הגל הנושא $c/n$!
+      - kind: result
+        text: >-
+          (א) $v_{\mathrm{g}} = v_{\mathrm{p}} + k\,\mathrm{d}v_{\mathrm{p}}/\mathrm{d}k = v_{\mathrm{p}} - \lambda\,\mathrm{d}v_{\mathrm{p}}/\mathrm{d}\lambda$ ($\mathrm{d}v_{\mathrm{p}}/\mathrm{d}\lambda > 0 \iff v_{\mathrm{g}} < v_{\mathrm{p}}$); (ב) $n_{\mathrm{g}} = n + \omega\,\mathrm{d}n/\mathrm{d}\omega = n - \lambda_0\,\mathrm{d}n/\mathrm{d}\lambda_0$, הנותן $n_{\mathrm{g}} = 1.479$ ו-$v_{\mathrm{g}}/v_{\mathrm{p}} = 0.986$ בסיליקה מותכת ב-$589\,\mathrm{nm}$.
+
+  - id: W-12.1-10
+    level: bagrut
+    objectives: [OBJ-12.1-1, OBJ-12.1-4]
+    prompt: >-
+      גלי כבידה על פני מים בעומק סופי אחיד $h$ מקיימים $\omega^2(k) = gk\tanh(kh)$.
+      (א) בגזירת $\omega^2 = gk\tanh(kh)$ לפי $k$, הוכיחו את היחס הסגור המדויק
+      $$\frac{v_{\mathrm{g}}(k)}{v_{\mathrm{p}}(k)} = \frac{1}{2}\left[1 + \frac{2kh}{\sinh(2kh)}\right],$$
+      ואמתו הן את גבול המים הרדודים ($kh \ll 1$) והן את גבול המים העמוקים ($kh \gg 1$).
+      (ב) באוקיינוס בעומק $h = 4.0\,\mathrm{km}$ ($g = 9.8\,\mathrm{m\,s^{-2}}$), חשבו את $kh$, $v_{\mathrm{p}}$, $v_{\mathrm{g}}$ ו-$v_{\mathrm{g}}/v_{\mathrm{p}}$ עבור (1) צונאמי באורך גל $\lambda = 200\,\mathrm{km}$, (2) גל סופה באורך גל $\lambda = 156\,\mathrm{m}$, ו-(3) גל בעומק ביניים עם $kh = 1.0$.
+    answer: >-
+      (א) $v_{\mathrm{g}}/v_{\mathrm{p}} = \tfrac12[1 + 2kh/\sinh(2kh)]$, הנותן $1$ ב-$kh \to 0$ (רדודים, $v_{\mathrm{p}} = v_{\mathrm{g}} = \sqrt{gh}$) ו-$1/2$ ב-$kh \to \infty$ (עמוקים, $v_{\mathrm{g}} = \tfrac12\sqrt{g/k}$). (ב) בעומק $h = 4.0\,\mathrm{km}$: (1) צונאמי $kh = 0.126 \ll 1 \implies v_{\mathrm{p}} \approx v_{\mathrm{g}} \approx 198\,\mathrm{m\,s^{-1}}$ ($713\,\mathrm{km\,h^{-1}}$, $v_{\mathrm{g}}/v_{\mathrm{p}} = 0.995$); (2) גל סופה $kh = 161 \gg 1 \implies v_{\mathrm{p}} = 15.6\,\mathrm{m\,s^{-1}}$, $v_{\mathrm{g}} = 7.80\,\mathrm{m\,s^{-1}}$, $v_{\mathrm{g}}/v_{\mathrm{p}} = 0.500$; (3) ב-$kh = 1.0$: $v_{\mathrm{g}}/v_{\mathrm{p}} = 0.776$.
+    solution:
+      - kind: law
+        text: >-
+          $\omega^2 = gk\tanh(kh)$, $v_{\mathrm{p}} = \omega/k = \sqrt{(g/k)\tanh(kh)}$ ו-$2\omega v_{\mathrm{g}} = \mathrm{d}(\omega^2)/\mathrm{d}k$, יחד עם $\mathrm{d}(\tanh u)/\mathrm{d}u = \operatorname{sech}^2 u = 1/\cosh^2 u$ ו-$\sinh(2u) = 2\sinh u\cosh u$.
+      - kind: manipulation
+        text: >-
+          (א) גזירת $\omega^2 = gk\tanh(kh)$ לפי $k$:
+          $2\omega\,v_{\mathrm{g}} = g\tanh(kh) + gkh\,\dfrac{1}{\cosh^2(kh)} = g\tanh(kh)\left[1 + \dfrac{kh}{\sinh(kh)\cosh(kh)}\right] = \dfrac{\omega^2}{k}\left[1 + \dfrac{2kh}{\sinh(2kh)}\right]$.
+          חלוקת שני האגפים ב-$2\omega\,v_{\mathrm{p}} = 2\omega^2/k$ מצמצמת את $\omega^2/k$ בצורה נקייה:
+          $\dfrac{v_{\mathrm{g}}(k)}{v_{\mathrm{p}}(k)} = \dfrac{1}{2}\left[1 + \dfrac{2kh}{\sinh(2kh)}\right]$.
+      - kind: limit
+        text: >-
+          - **גבול מים רדודים ($kh \ll 1$):** $\sinh(2kh) \approx 2kh \implies \dfrac{2kh}{\sinh(2kh)} \to 1$, כך ש-$v_{\mathrm{g}}/v_{\mathrm{p}} \to \tfrac12(1 + 1) = 1$ עם $v_{\mathrm{p}} = v_{\mathrm{g}} = \sqrt{gh}$ (חסר נפיצה!).
+          - **גבול מים עמוקים ($kh \gg 1$):** $\sinh(2kh) \approx \tfrac12 e^{2kh} \to \infty \implies \dfrac{2kh}{\sinh(2kh)} \to 0$, כך ש-$v_{\mathrm{g}}/v_{\mathrm{p}} \to \tfrac12(1 + 0) = \tfrac12$ עם $v_{\mathrm{p}} = \sqrt{g/k}$ ו-$v_{\mathrm{g}} = \tfrac12\sqrt{g/k}$.
+      - kind: substitution
+        text: >-
+          (ב) בעומק אוקיינוס $h = 4000\,\mathrm{m}$ ו-$g = 9.8\,\mathrm{m\,s^{-2}}$:
+          (1) **צונאמי ($\lambda = 200\,\mathrm{km}$):** $kh = \dfrac{2\pi(4.0\,\mathrm{km})}{200\,\mathrm{km}} = 0.04\pi = 0.1257 \ll 1$ (גל מים רדודים אפילו באוקיינוס בעומק $4\,\mathrm{km}$!). לכן $v_{\mathrm{p}} \approx \sqrt{gh} = \sqrt{9.8 \times 4000} = \sqrt{39{,}200} = 198.0\,\mathrm{m\,s^{-1}} = 713\,\mathrm{km\,h^{-1}}$, עם $2kh/\sinh(2kh) = 0.2513/\sinh(0.2513) = 0.9896 \implies v_{\mathrm{g}}/v_{\mathrm{p}} = 0.995$ ($v_{\mathrm{g}} = 197\,\mathrm{m\,s^{-1}}$).
+          (2) **גל סופה ($\lambda = 156\,\mathrm{m}$):** $kh = \dfrac{2\pi(4000)}{156} = 161 \gg 1$ (גל מים עמוקים!). לכן $\tanh(161) = 1$, $v_{\mathrm{p}} = \sqrt{9.8 \times 156/(2\pi)} = 15.6\,\mathrm{m\,s^{-1}}$, $v_{\mathrm{g}} = 7.80\,\mathrm{m\,s^{-1}}$, $v_{\mathrm{g}}/v_{\mathrm{p}} = 0.500$.
+          (3) **עומק ביניים ($kh = 1.0$):** $\sinh(2.0) = (e^2 - e^{-2})/2 = 3.6269$, כך ש-$\dfrac{v_{\mathrm{g}}}{v_{\mathrm{p}}} = \dfrac{1}{2}\left(1 + \dfrac{2.0}{3.6269}\right) = \dfrac{1}{2}(1 + 0.5514) = 0.776$ (באופן חלק באמצע הדרך בין עמוקים לרדודים!).
+      - kind: result
+        text: >-
+          (א) $v_{\mathrm{g}}/v_{\mathrm{p}} = \tfrac12[1 + 2kh/\sinh(2kh)]$ ($\to 1$ רדודים, $\to 1/2$ עמוקים); (ב) צונאמי: $kh = 0.126$, $v_{\mathrm{p}} \approx v_{\mathrm{g}} \approx 198\,\mathrm{m\,s^{-1}}$, יחס $0.995$; גל סופה: $kh = 161$, $v_{\mathrm{p}} = 15.6$, $v_{\mathrm{g}} = 7.80\,\mathrm{m\,s^{-1}}$, יחס $0.500$; $kh = 1.0$: יחס $0.776$.
+
+challenge:
+  - id: W-12.1-c1
+    stars: 1
+    objectives: [OBJ-12.1-1, OBJ-12.1-3, OBJ-12.1-4]
+    prompt: >-
+      התזה חד-ממדית ממוקדת ב-$x = 0, t = 0$ על מים עמוקים ($\omega(k) = \sqrt{gk}$ עבור $k > 0$) מעוררת ספקטרום רחב-סרט $A(k)$, כך שהגבהת פני המים המתקדמת ימינה עבור $x > 0, t > 0$ נתונה באינטגרל פורייה
+      $$\psi(x, t) = \frac{1}{2\pi}\int_{0}^{\infty} A(k)\,e^{\ii[kx - \omega(k)t]}\,\mathrm{d}k.$$
+      בזמנים מאוחרים, תנודות מהירות של $e^{\ii\Phi(k)}$ ($\Phi(k) \equiv kx - \omega(k)t$) מבטלות זו את זו בכל מקום פרט לסביבת **מספר הגל בעל הפאזה הסטציונרית** $k^*(x, t)$ שבו $\Phi'(k^*) = 0$.
+      (א) הציבו $\partial\Phi/\partial k = 0$ כדי לגזור $v_{\mathrm{g}}(k^*) = x/t$, חלצו במפורש $k^*(x, t) = \dfrac{g t^2}{4x^2}$, והראו שאורך הגל המקומי $\lambda(x, t) = 2\pi/k^*$ גדל כ-$\lambda \propto x^2/t^2$ (הסבירו הן מדוע גלים ארוכים מקדימים גלים קצרים ב-$t$ קבוע, והן מדוע מצוף נייח ב-$x$ קבוע רואה קודם גלים ארוכים ואחריהם אדוות הולכות ומתקצרות).
+      (ב) פתחו $\Phi(k) \approx \Phi(k^*) + \tfrac12\Phi''(k^*)(k - k^*)^2$ סביב $k^*$ (תוך חישוב $\Phi(k^*) = -\dfrac{g t^2}{4x}$ ו-$\Phi''(k^*) = -\omega''(k^*)t = +\dfrac{g^{1/2} t}{4(k^*)^{3/2}} > 0$) וחשבו את אינטגרל פרנל/הגאוסיאן המתקבל $\int_{-\infty}^{\infty} e^{\ii\beta u^2}\,\mathrm{d}u = \sqrt{\dfrac{\pi}{\beta}}\,e^{\ii\pi/4}$ ($\beta > 0$) כדי להוכיח
+      $$\psi(x, t) \approx \frac{A(k^*)}{\sqrt{2\pi\,|\omega''(k^*)|\,t}}\,\exp\!\left[\ii\left(-\frac{g t^2}{4x} + \frac{\pi}{4}\right)\right].$$
+      (ג) מתוך שדה אסימפטוטי זה, הוכיחו שלאורך כל קרן של מהירות חבורה קבועה ($x/t = v_{\mathrm{g}}(k^*) = \mathrm{const}$), מעטפת המשרעת דועכת כ-$|\psi| \propto t^{-1/2}$, נמקו פיזיקלית חוק $t^{-1/2}$ זה מתוך שימור האנרגיה בפרוסת מספרי גל מתרחבת $\Delta k$, ובדקו בניתוח ממדי שהפאזה $-g t^2/(4x)$ חסרת ממד.
+    answer: >-
+      (א) $\Phi'(k^*) = x - \tfrac12\sqrt{g/k^*}\,t = 0 \implies k^*(x, t) = \dfrac{g t^2}{4x^2}$ ו-$\lambda(x, t) = \dfrac{8\pi x^2}{g t^2} \propto x^2/t^2$. (ב) $\Phi(k^*) = -g t^2/(4x)$ ו-$\beta = \tfrac12|\omega''(k^*)|t$ נותנים $\psi(x, t) \approx \dfrac{A(k^*)}{\sqrt{2\pi|\omega''(k^*)|t}}\,e^{\ii[-g t^2/(4x) + \pi/4]}$. (ג) לאורך $x/t$ קבוע ($k^*$ קבוע), $|\psi| \propto t^{-1/2}$ משום שהאנרגיה בתחום ספקטרלי $\Delta k$ מתפזרת על פרוסה מרחבית $\Delta x = |\omega''(k^*)|\,t\,\Delta k \propto t$, השומרת על $|\psi|^2\Delta x$ קבוע; $[g t^2/x] = (\mathrm{m\,s^{-2}})(\mathrm{s^2})/\mathrm{m} = 1$.
+    solution:
+      - kind: law
+        text: >-
+          שיטת הפאזה הסטציונרית: עבור $\psi(x, t) = \tfrac{1}{2\pi}\int A(k)\,e^{\ii\Phi(k)}\,\mathrm{d}k$ עם $\Phi(k) = kx - \omega(k)t$, ההתאבכות הבונה מתרכזת סביב $k^*$ שבו $\Phi'(k^*) = 0$, ומחושבת על ידי פיתוח $\Phi(k)$ לסדר ריבועי סביב $k^*$ ושימוש ב-$\int_{-\infty}^{\infty} e^{\ii\beta u^2}\,\mathrm{d}u = \sqrt{\pi/\beta}\,e^{\ii\pi/4}$ ($\beta > 0$).
+      - kind: manipulation
+        text: >-
+          (א) **מספר הגל של הפאזה הסטציונרית ואורך הגל המקומי:**
+          עבור $\omega(k) = g^{1/2}k^{1/2}$:
+          $\Phi'(k) = x - \omega'(k)t = x - \dfrac{1}{2}\sqrt{\dfrac{g}{k}}\,t = 0 \implies v_{\mathrm{g}}(k^*) = \dfrac{1}{2}\sqrt{\dfrac{g}{k^*}} = \dfrac{x}{t}$.
+          העלאה בריבוע וחילוץ $k^*$:
+          $\dfrac{g}{4k^*} = \dfrac{x^2}{t^2} \implies k^*(x, t) = \dfrac{g t^2}{4 x^2}$.
+          לכן אורך הגל המקומי ב-$(x, t)$ הוא:
+          $\lambda(x, t) = \dfrac{2\pi}{k^*(x, t)} = \dfrac{8\pi x^2}{g t^2} \propto \dfrac{x^2}{t^2}$.
+          (ב) **אינטגרל הגאוסיאן של הפאזה הסטציונרית:**
+          חישוב $\Phi(k^*)$:
+          $\Phi(k^*) = k^* x - \sqrt{g k^*}\,t = \dfrac{g t^2}{4x} - \sqrt{g\cdot\dfrac{g t^2}{4x^2}}\,t = \dfrac{g t^2}{4x} - \dfrac{g t^2}{2x} = -\dfrac{g t^2}{4x}$.
+          (בדיקת עקביות עצמית: $\partial\Phi/\partial x = +g t^2/(4x^2) = k^*$ ו-$-\partial\Phi/\partial t = +g t/(2x) = \sqrt{g k^*} = \omega(k^*)$!)
+          גזירה נוספת של $\omega'(k) = \tfrac12 g^{1/2}k^{-1/2}$:
+          $\omega''(k) = -\dfrac{1}{4}g^{1/2}k^{-3/2} < 0 \implies \Phi''(k^*) = -\omega''(k^*)t = +|\omega''(k^*)|t = \dfrac{g^{1/2} t}{4(k^*)^{3/2}} > 0$.
+          פיתוח $\Phi(k) \approx \Phi(k^*) + \beta(k - k^*)^2$ עם $\beta \equiv \dfrac{1}{2}|\omega''(k^*)|t > 0$, הוצאת $A(k^*)$ המשתנה לאט החוצה והרחבת $u = k - k^*$ אל $(-\infty, \infty)$:
+          $\psi(x, t) \approx \dfrac{A(k^*)}{2\pi}\,e^{\ii\Phi(k^*)}\int_{-\infty}^{\infty} e^{\ii\beta u^2}\,\mathrm{d}u = \dfrac{A(k^*)}{2\pi}\,e^{\ii\Phi(k^*)}\sqrt{\dfrac{\pi}{\beta}}\,e^{\ii\pi/4}$.
+          הצבת $\beta = \tfrac12|\omega''(k^*)|t$ נותנת $\dfrac{1}{2\pi}\sqrt{\dfrac{2\pi}{|\omega''(k^*)|t}} = \dfrac{1}{\sqrt{2\pi|\omega''(k^*)|t}}$, המוכיחה:
+          $\psi(x, t) \approx \dfrac{A(k^*)}{\sqrt{2\pi\,|\omega''(k^*)|\,t}}\,\exp\!\left[\ii\left(-\dfrac{g t^2}{4x} + \dfrac{\pi}{4}\right)\right]$.
+      - kind: reasoning
+        text: >-
+          (ג) **משמעות פיזיקלית של $\lambda \propto x^2/t^2$ ושל הדעיכה $t^{-1/2}$:**
+          - בצילום בזמן קבוע $t$, $\lambda \propto x^2$ גדל ריבועית עם המרחק מהתזת המים: גלים ארוכים ($v_{\mathrm{g}}$ מהירה יותר) מובילים בחזית ואילו אדוות קצרות מפגרות קרוב לראשית. במצוף נייח ב-$x$ קבוע, $\lambda \propto 1/t^2$ מתקצר עם הזמן: גלים ארוכים מגיעים ראשונים, ואחריהם אדוות הולכות ומתקצרות!
+          - עקבו אחר קרן של מהירות חבורה קבועה $x/t = v_{\mathrm{g}}(k^*) = \mathrm{const}$: $k^*$, $A(k^*)$ ו-$|\omega''(k^*)|$ קבועים כולם לאורך הקרן, מה שמשאיר $|\psi(x, t)| \propto t^{-1/2}$! מדוע? פרוסה ספקטרלית צרה $\Delta k$ סביב $k^*$ פורשת מהירויות חבורה בטווח $\Delta v_{\mathrm{g}} = |\mathrm{d}v_{\mathrm{g}}/\mathrm{d}k|\,\Delta k = |\omega''(k^*)|\,\Delta k$, כך שעד זמן $t$ האנרגיה שלה מתפזרת על פני אורך מרחבי $\Delta x = |\omega''(k^*)|\,t\,\Delta k \propto t$. שימור אנרגיית הגל $|\psi|^2\Delta x = \mathrm{const}$ כופה $|\psi|^2 \propto t^{-1} \implies |\psi| \propto t^{-1/2}$!
+      - kind: units
+        text: >-
+          בדיקת פאזה בניתוח ממדי: $\left[\dfrac{g t^2}{4x}\right] = \dfrac{(\mathrm{m\,s^{-2}})(\mathrm{s^2})}{\mathrm{m}} = 1$ (חסר ממד); בדיקת מספר גל: $\left[\dfrac{g t^2}{4x^2}\right] = \mathrm{m^{-1}} = [k]$; בדיקת מכנה המשרעת: $[|\omega''|t] = (\mathrm{m^2\,s^{-1}})(\mathrm{s}) = \mathrm{m^2} \implies [\sqrt{|\omega''|t}] = \mathrm{m}$, בהתאמה ל-$[A(k)]/[\psi] = \mathrm{m}$!
+      - kind: result
+        text: >-
+          (א) $k^*(x, t) = g t^2/(4x^2)$, $\lambda(x, t) = 8\pi x^2/(g t^2) \propto x^2/t^2$; (ב) $\psi(x, t) \approx \dfrac{A(k^*)}{\sqrt{2\pi|\omega''(k^*)|t}}\,e^{\ii[-g t^2/(4x) + \pi/4]}$; (ג) $|\psi| \propto t^{-1/2}$ לאורך קרני $x/t$ קבוע משקף ישירות שימור אנרגיה $|\psi|^2\Delta x = \mathrm{const}$ עם $\Delta x \propto t$.
+    source:
+      name: 'MIT 8.03SC Physics III: Vibrations and Waves (OpenCourseWare)'
+      year: 2016
+      problem: 'Unit II, Lecture 11 & Problem Set 6: Dispersive Wave Packets and the Method of Stationary Phase on Deep Water'
+      url: 'https://ocw.mit.edu/courses/8-03sc-physics-iii-vibrations-and-waves-fall-2016/'
+      verified: '2026-12-04'
+      adapted: true
+
+  - id: W-12.1-c2
+    stars: 2
+    objectives: [OBJ-12.1-1, OBJ-12.1-3, OBJ-12.1-5]
+    prompt: >-
+      במכניקת הקוונטים, חלקיק חופשי בעל מסה $m$, תנע $p = \hbar k$ ואנרגיה $E = \hbar\omega$ מתואר על ידי חבילת גלי חומר ממוקדת של דה ברויי.
+      (א) **גל חומר לא-יחסותי של שרדינגר:** מתוך $E = p^2/(2m)$, רשמו את יחס הנפיצה $\omega(k) = \dfrac{\hbar k^2}{2m}$, חשבו את $v_{\mathrm{p}}$ ואת $v_{\mathrm{g}}$, והוכיחו ש-$v_{\mathrm{g}} = \dfrac{p}{m} = v_{\mathrm{particle}} = 2v_{\mathrm{p}}$ — תוך הדגמה מדוע מהירות החלקיק תואמת למהירות ה**חבורה**, לא למהירות הפאזה.
+      (ב) **גל דה ברויי יחסותי:** מתוך יחס האנרגיה–תנע של איינשטיין $E^2 = (mc^2)^2 + (pc)^2$, גזרו את יחס הנפיצה של קליין–גורדון $\omega^2 = \omega_C^2 + c^2 k^2$ (בהגדרת תדירות קומפטון הזוויתית $\omega_C \equiv mc^2/\hbar$ — התאום המתמטי המדויק של יחס הנפיצה של פלזמה ומוביל גל!). באמצעות $E = \gamma mc^2$ ו-$p = \gamma mv$, הוכיחו ש-$v_{\mathrm{g}} = v < c$, $v_{\mathrm{p}} = \dfrac{c^2}{v} > c$ ו-$v_{\mathrm{p}}\,v_{\mathrm{g}} = c^2$ זהותית.
+      (ג) **שתי בדיקות גבולות ובדיקה נומרית:** (1) קחו את הגבול הלא-יחסותי $ck \ll \omega_C$ ($v \ll c$) של $\omega(k) = \sqrt{\omega_C^2 + c^2 k^2}$ ופתרו את החידה המפתיעה: מדוע $v_{\mathrm{g}}$ מתלכדת בצורה חלקה עם סעיף (א), בעוד $v_{\mathrm{p}} = c^2/v \to \infty$ היחסותית סותרת לחלוטין את $v_{\mathrm{p}} = v/2$ של שרדינגר? (2) קחו את הגבול חסר המסה $m \to 0$ (פוטונים). (3) חשבו את $v_{\mathrm{g}}$ ואת $v_{\mathrm{p}}$ (ככפולות של $c$ וב-$\mathrm{m\,s^{-1}}$) עבור אלקטרון יחסותי הנע במהירות $v = 0.60\,c$.
+    answer: >-
+      (א) $\omega = \hbar k^2/(2m) \implies v_{\mathrm{p}} = \hbar k/(2m) = v_{\mathrm{particle}}/2$ ו-$v_{\mathrm{g}} = \hbar k/m = p/m = v_{\mathrm{particle}} = 2v_{\mathrm{p}}$. (ב) $\omega^2 = (mc^2/\hbar)^2 + c^2 k^2 \implies v_{\mathrm{g}} = c^2 k/\omega = pc^2/E = v < c$, $v_{\mathrm{p}} = \omega/k = E/p = c^2/v > c$ ו-$v_{\mathrm{p}} v_{\mathrm{g}} = c^2$. (ג) פיתוח $\omega \approx mc^2/\hbar + \hbar k^2/(2m)$ מראה ששרדינגר מחסיר את תדירות אנרגיית המנוחה הקבועה $\omega_C = mc^2/\hbar$, המשנה את $v_{\mathrm{p}} = \omega/k$ באופן דרמטי אך משאירה את $v_{\mathrm{g}} = \mathrm{d}\omega/\mathrm{d}k$ בלתי משתנה לחלוטין! הגבול $m \to 0$ נותן $\omega = ck$, $v_{\mathrm{p}} = v_{\mathrm{g}} = c$; ב-$v = 0.60\,c$, $v_{\mathrm{g}} = 0.60\,c = 1.80 \times 10^8\,\mathrm{m\,s^{-1}}$ ו-$v_{\mathrm{p}} = \tfrac53 c \approx 1.667\,c = 5.00 \times 10^8\,\mathrm{m\,s^{-1}}$.
+    solution:
+      - kind: law
+        text: >-
+          יחסי דה ברויי–פלאנק $E = \hbar\omega$ ו-$p = \hbar k$, בצירוף $v_{\mathrm{p}} = \omega/k = E/p$ ו-$v_{\mathrm{g}} = \mathrm{d}\omega/\mathrm{d}k = \mathrm{d}E/\mathrm{d}p$.
+      - kind: manipulation
+        text: >-
+          (א) **חלקיק חופשי לא-יחסותי של שרדינגר:**
+          הצבת $E = \hbar\omega$ ו-$p = \hbar k$ ב-$E = \dfrac{p^2}{2m}$ נותנת:
+          $\omega(k) = \dfrac{\hbar k^2}{2m}$.
+          מכאן:
+          $v_{\mathrm{p}} = \dfrac{\omega}{k} = \dfrac{\hbar k}{2m} = \dfrac{p}{2m} = \dfrac{1}{2}v_{\mathrm{particle}}$,
+          $v_{\mathrm{g}} = \dfrac{\mathrm{d}\omega}{\mathrm{d}k} = \dfrac{\hbar k}{m} = \dfrac{p}{m} = v_{\mathrm{particle}} = 2v_{\mathrm{p}}$.
+          מכיוון שחלקיק ממוקד מיוצג על ידי חבילת גלים שצפיפות ההסתברות שלה $|\psi(x, t)|^2$ נעה עם המעטפת, החלקיק הפיזיקלי נע במהירות $v_{\mathrm{g}} = p/m$, **לא** ב-$v_{\mathrm{p}} = p/(2m)$!
+          (ב) **גל דה ברויי יחסותי:**
+          הצבת $E = \hbar\omega$ ו-$p = \hbar k$ ב-$E^2 = (mc^2)^2 + (pc)^2$ וחלוקה ב-$\hbar^2$:
+          $\omega^2 = \left(\dfrac{mc^2}{\hbar}\right)^2 + c^2 k^2 = \omega_C^2 + c^2 k^2$,
+          עם $\omega_C \equiv mc^2/\hbar$.
+          גזירת $2\omega\,\mathrm{d}\omega = 2c^2 k\,\mathrm{d}k$ נותנת:
+          $v_{\mathrm{g}} = \dfrac{\mathrm{d}\omega}{\mathrm{d}k} = \dfrac{c^2 k}{\omega} = \dfrac{p c^2}{E} = \dfrac{(\gamma mv)c^2}{\gamma m c^2} = v < c$,
+          בעוד מהירות הפאזה היא:
+          $v_{\mathrm{p}} = \dfrac{\omega}{k} = \dfrac{E}{p} = \dfrac{\gamma m c^2}{\gamma m v} = \dfrac{c^2}{v} > c$.
+          כפל נותן $v_{\mathrm{p}}\,v_{\mathrm{g}} = (c^2/v)(v) = c^2$ זהותית! בדיוק כמו בפלזמה או במוביל גל חלול, פסגות הפאזה המהירות מן האור ($v_{\mathrm{p}} > c$) אינן נושאות חומר או מידע; חבילת החלקיק עצמה נעה במהירות $v_{\mathrm{g}} = v < c$.
+      - kind: limit
+        text: >-
+          (ג) **גבול (1) הגבול הלא-יחסותי ($ck \ll \omega_C$, כלומר $v \ll c$):**
+          פיתוח $\omega(k) = \omega_C\sqrt{1 + (ck/\omega_C)^2}$ עד סדר ריבועי:
+          $\omega(k) \approx \omega_C\left[1 + \dfrac{1}{2}\left(\dfrac{ck}{\omega_C}\right)^2\right] = \omega_C + \dfrac{c^2 k^2}{2\omega_C} = \dfrac{mc^2}{\hbar} + \dfrac{\hbar k^2}{2m}$.
+          גזירה לפי $k$ מאפסת את היסט אנרגיית המנוחה הקבוע $\omega_C = mc^2/\hbar$, ומניבה $v_{\mathrm{g}} = \hbar k/m = v$ — התאמה זהותית לשרדינגר! לעומת זאת, $v_{\mathrm{p}} = \omega/k \approx \dfrac{mc^2}{\hbar k} + \dfrac{\hbar k}{2m} \approx \dfrac{c^2}{v} \to \infty$ כוללת את $\omega_C/k$, בעוד משוואת שרדינגר הלא-יחסותית קובעת את אפס האנרגיה ב-$E_0 = mc^2$ (הזזה $\omega \to \omega - \omega_C$). הזזת אנרגיה חיבורית זו אינה מדידה כלל ב-$|\psi|^2$ ומשאירה את $v_{\mathrm{g}} = \mathrm{d}\omega/\mathrm{d}k$ בלתי משתנה, בעוד היא משנה לחלוטין את $v_{\mathrm{p}} = \omega/k$ — ומוכיחה פעם נוספת ש-**$v_{\mathrm{g}}$, ולא $v_{\mathrm{p}}$, היא מהירות החלקיק הפיזיקלית**!
+          **גבול (2) הגבול חסר המסה ($m \to 0$, פוטונים):** $\omega_C = mc^2/\hbar \to 0$, המצמצם את היחס ל-$\omega^2 = c^2 k^2 \implies \omega = ck$, כך ש-$v_{\mathrm{p}} = v_{\mathrm{g}} = c$ (אור חסר נפיצה בריק!).
+      - kind: substitution
+        text: >-
+          (3) **אלקטרון יחסותי ב-$v = 0.60\,c$ ($c = 3.00 \times 10^8\,\mathrm{m\,s^{-1}}$):**
+          $v_{\mathrm{g}} = v = 0.60\,c = 1.80 \times 10^8\,\mathrm{m\,s^{-1}} < c$;
+          $v_{\mathrm{p}} = \dfrac{c^2}{v} = \dfrac{c}{0.60} = \dfrac{5}{3}c \approx 1.667\,c = 5.00 \times 10^8\,\mathrm{m\,s^{-1}} > c$.
+          בדיקה: $v_{\mathrm{p}}\,v_{\mathrm{g}} = \left(\dfrac{5}{3}c\right)\left(\dfrac{3}{5}c\right) = c^2$!
+      - kind: result
+        text: >-
+          (א) שרדינגר: $v_{\mathrm{g}} = p/m = v_{\mathrm{particle}} = 2v_{\mathrm{p}}$; (ב) יחסותי: $\omega^2 = (mc^2/\hbar)^2 + c^2 k^2 \implies v_{\mathrm{g}} = v < c$, $v_{\mathrm{p}} = c^2/v > c$, $v_{\mathrm{p}} v_{\mathrm{g}} = c^2$; (ג) חיסור $mc^2/\hbar$ משנה את $v_{\mathrm{p}}$ ($c^2/v \to v/2$) אך שומר את $v_{\mathrm{g}} = v$ בלתי משתנה; $m \to 0$ נותן $v_{\mathrm{p}} = v_{\mathrm{g}} = c$; ב-$v = 0.60\,c$, $v_{\mathrm{g}} = 0.60\,c = 1.80 \times 10^8\,\mathrm{m\,s^{-1}}$ ו-$v_{\mathrm{p}} = 1.667\,c = 5.00 \times 10^8\,\mathrm{m\,s^{-1}}$.
+    source:
+      name: 'MIT 8.03SC Physics III: Vibrations and Waves (OpenCourseWare)'
+      year: 2016
+      problem: 'Unit II, Lecture 11 & Problem Set 6: Phase and Group Velocities of Non-Relativistic and Relativistic de Broglie Matter Waves'
+      url: 'https://ocw.mit.edu/courses/8-03sc-physics-iii-vibrations-and-waves-fall-2016/'
+      verified: '2026-12-04'
+      adapted: true

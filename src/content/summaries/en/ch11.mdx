@@ -1,0 +1,51 @@
+---
+lang: en
+chapter: 11
+title: 'Module 11 in one page: standing waves and boundaries'
+---
+
+## The big idea
+
+Confining a linear wave between two boundaries transforms a continuous spectrum of travelling solutions into a discrete ladder of standing eigenmodes — and the exact same mode can be understood in two equivalent ways: as two counter-propagating travelling waves superposed phasor-by-phasor at every point ($2A\sin(kx)\sin(\omega t)$, supplied by Module 10’s $r = \pm 1$ reflections), or as an eigenvalue boundary-value problem $\phi'' = -k^2\phi$ whose endpoint constraints enforce round-trip phase closure $e^{\ii(2kL)} r_0 r_L = 1$. Fixed–fixed ends select all integer harmonics ($k_n = n\pi/L$), fixed–free ends select only odd harmonics ($k_n = (n - \frac{1}{2})\pi/L$, explaining the clarinet’s twelfth), and free–free ends select all integers plus the $m = 0$ rigid-translation mode. By orthonormality, any initial pluck decomposes as a spatial Fourier series $a_n = \langle \psi_0, \phi_n \rangle$ whose modes evolve as independent harmonic oscillators with individually conserved energies $E = \sum E_n$, while every standing mode carries zero time-averaged energy flux — trapping energy inside sealed quarter-wavelength cells where kinetic and potential energy trade $100\%$ twice per cycle.
+
+## What to remember
+
+<Formula tex="y(x,t) = 2A\sin(kx)\sin(\omega t), \qquad A_{\mathrm{loc}}(x) = 2A\,|\sin(kx)|" label="Standing wave as the superposition of two counter-propagating waves and its pointwise phasor amplitude" />
+
+<Formula tex="k_n^{\mathrm{FF}} = \frac{n\pi}{L}, \qquad k_n^{\mathrm{FO}} = \frac{\left(n - \tfrac{1}{2}\right)\pi}{L}, \qquad k_m^{\mathrm{OO}} = \frac{m\pi}{L} \quad (n = 1,2,\dots;\; m = 0,1,2,\dots)" label="Quantized wavenumbers for fixed–fixed, fixed–free, and free–free boundary conditions" />
+
+<Formula tex="a_n = \langle \psi_0, \phi_n \rangle = \int_0^L \psi_0(x)\,\phi_n(x)\,\mathrm{d}x, \qquad c_n = \frac{2h L^2}{n^2 \pi^2\, x_p(L - x_p)}\sin\!\left(\frac{n\pi x_p}{L}\right)" label="Modal projection formula and exact sine amplitudes of a triangular pluck at x_p" />
+
+<Formula tex="\psi(x,t) = \sum_{n=1}^{\infty} a_n\,\phi_n(x)\cos(\omega_n t) = \sum_{n=1}^{\infty} c_n\sin(k_n x)\cos(\omega_n t), \qquad \ddot{q}_n = -\omega_n^2 q_n" label="Time evolution of a plucked string released from rest as independent modal oscillators" />
+
+<Formula tex="E = \sum_{n=1}^{\infty} E_n, \qquad E_n = \frac{1}{2}\mu\omega_n^2 a_n^2 = \frac{1}{4} T L k_n^2 c_n^2" label="Parseval modal energy decomposition with each mode's energy separately conserved" />
+
+<Formula tex="P(x,t) = -T y_x y_t = \frac{1}{4} T A^2 k_n \omega_n \sin(2 k_n x)\sin(2\omega_n t), \qquad \langle P(x,t)\rangle_t = 0" label="Instantaneous energy flux of a standing wave and zero net time-averaged transport" />
+
+- **One standing wave, two pictures:** Every eigenmode is two equal counter-propagating waves whose boundary reflections ($r = -1$ fixed, $r = +1$ free) close in phase after a $2L$ round trip ($e^{\ii(2kL)} r_0 r_L = 1$). Nodes sit $\lambda/2$ apart; antinodes sit midway between them at amplitude $2A$. See <LessonLink id="11.1" anchor="two-wave-sum">two travelling partners making a standing wave</LessonLink> and <LessonLink id="11.1" anchor="derive">reconciling the two pictures</LessonLink>.
+- **Plucking and touching are opposite harmonic filters:** Plucking at $x_p$ inserts $\sin(n\pi x_p/L)$, silencing every harmonic with a node at $x_p$ while leaving all others active; lightly touching a vibrating string at $x$ damps every moving mode and isolates *only* harmonics with a node at $x$. See <LessonLink id="11.1" anchor="modal-decomposition">modal decomposition and musical acoustics</LessonLink>.
+- **Smoothness sets modal convergence:** A triangular pluck has a slope discontinuity (corner), forcing $|c_n| \propto 1/n^2$ and an $L^2$ truncation error scaling as $N^{-3/2}$ — Module 03’s smoothness ladder moved from time to space.
+
+## Common mistakes
+
+- **"A plucked string vibrates only at its fundamental frequency $f_1$."** A triangular pluck has a sharp corner whose spatial Fourier series $c_n \propto \sin(n\pi x_p/L)/n^2$ excites an entire ladder of harmonics at once; at the midpoint $x_p = L/2$, the fundamental carries $8/\pi^2 = 81.1\%$ of the energy while odd overtones ($3f_1, 5f_1, \dots$) hold the remaining $18.9\%$. See <LessonLink id="11.1" anchor="midpoint-pluck">midpoint pluck spectrum</LessonLink>.
+- **"When a vibrating string passes through flat ($y \equiv 0$), its energy momentarily drops to zero."** At the flat instant $t = T_n/4$, elastic potential energy $E_P = E_{\mathrm{tot}}\cos^2(\omega_n t)$ vanishes, yet every non-node segment whips through zero at peak speed so kinetic energy $E_K = E_{\mathrm{tot}}\sin^2(\omega_n t)$ holds $100\%$ of $E_{\mathrm{tot}}$ — total energy never changes. See <LessonLink id="11.1" anchor="flat-instant-energy">flat-instant kinetic and potential swap</LessonLink>.
+- **"A fixed–free tube supports all integer harmonics $f_1, 2f_1, 3f_1, \dots$"** Enforcing a node at $x = 0$ and zero slope (antinode) at $x = L$ forces $\cos(kL) = 0 \implies k_n = (n - \frac{1}{2})\pi/L$ and $f_n = (2n - 1)f_1$: even harmonics vanish, so a clarinet’s first overtone is $3f_1$ (a twelfth) rather than $2f_1$ (an octave). See <LessonLink id="11.1" anchor="fixed-free-ladder">fixed–free odd-harmonic ladder</LessonLink>.
+- **"Adjacent nodes of a standing wave are one full wavelength $\lambda$ apart."** Because $\sin(kx)$ hits zero every $\pi$ radians, adjacent nodes (and adjacent antinodes) are spaced by **half a wavelength** $\lambda/2$, while nodes and adjacent antinodes are $\lambda/4$ apart.
+- **"Moving the pluck point changes the frequencies the string can play, or truncating a pluck sum means the wave equation failed."** Boundary conditions and wave speed $v = \sqrt{T/\mu}$ fix the allowed frequencies $f_n$ completely; moving $x_p$ only re-weights the modal amplitudes $c_n$ (<LessonLink id="11.1" anchor="quarter-pluck">quarter-length pluck</LessonLink>), and corner rounding at small $N$ is ordinary $N^{-3/2}$ Fourier truncation (<LessonLink id="11.1" anchor="truncation-corner">truncation at the pluck corner</LessonLink>).
+
+## How to solve
+
+1. **Identify the boundary family first:** Read off whether each end is fixed ($\phi = 0$) or free ($\phi' = 0$), write the matching wavenumber ladder ($n\pi/L$ for FF; $(n-\frac{1}{2})\pi/L$ for FO; $m\pi/L$ with $m \ge 0$ for OO), and compute $\omega_n = v k_n$ and $f_n = v k_n/(2\pi)$ with $v = \sqrt{T/\mu}$.
+2. **Project initial conditions onto the eigenbasis:** For a release from rest ($\dot{\psi}_0 = 0$), compute $a_n = \langle \psi_0, \phi_n \rangle$ (or $c_n = \frac{2}{L}\int_0^L \psi_0\sin(k_n x)\,\mathrm{d}x$ for FF; use the triangular pluck formula directly when $\psi_0$ is a single triangle). Check symmetry before integrating — e.g. symmetric about $L/2$ kills every even sine mode immediately!
+3. **Evolve each mode as an independent oscillator:** Multiply each spatial mode by $\cos(\omega_n t)$ for initial displacement (pluck) or by $(b_n/\omega_n)\sin(\omega_n t)$ for initial velocity (strike), and sum to evaluate $\psi(x,t)$ at any requested $(x, t)$ (<LessonLink id="11.1" anchor="modal-decomposition">independent modal oscillators</LessonLink>).
+4. **Compute energies mode by mode and audit flux:** Evaluate $E_n = \frac{1}{2}\mu\omega_n^2 a_n^2 = \frac{1}{4} T L k_n^2 c_n^2$ (note the $n^2$ weighting!) and check Parseval’s identity $\sum E_n = E_{\mathrm{tot}}$ against the direct spatial integral at $t = 0$. For a single mode, verify $E_K(t) = E_{\mathrm{tot}}\sin^2(\omega_n t)$, $E_P(t) = E_{\mathrm{tot}}\cos^2(\omega_n t)$, and $\langle P\rangle_t = 0$.
+5. **Run limit checks and unit checks:** Check $x_p = L/2$ ($c_{2m} = 0$, $E_1/E_{\mathrm{tot}} = 8/\pi^2$), $t = 0$ (recovers $\psi_0$) and $t = T_n/4$ (flat instant, $100\%$ kinetic), and verify dimensions ($k_n$ in $\mathrm{rad\,m^{-1}}$, $c_n$ in $\mathrm{m}$, $E_n$ in $\mathrm{J}$, $P$ in $\mathrm{W}$).
+
+## Checklist before an exam
+
+- I can derive $y(x,t) = 2A\sin(kx)\sin(\omega t)$ from two counter-propagating travelling waves and read node/antinode locations ($\Delta x_{\mathrm{node}} = \lambda/2$) and local amplitude $2A|\sin(kx)|$ off the pointwise phasor sum.
+- I can solve $\phi'' = -k^2\phi$ for fixed–fixed, fixed–free, and free–free boundaries (including the $m = 0$ rigid-translation mode), reconcile eigenmodes with round-trip $r = \pm 1$ reflections ($e^{\ii(2kL)} r_0 r_L = 1$), and explain the clarinet’s odd-only harmonic ladder.
+- I can project an initial shape onto $\phi_n(x)$, derive the triangular pluck coefficients $c_n \propto \sin(n\pi x_p/L)/n^2$, predict silenced harmonics from pluck position versus isolated harmonics from touch-nodes, and state the $1/n^2$ decay and $N^{-3/2}$ truncation scaling.
+- I can evolve a multi-mode superposition $\psi(x,t) = \sum c_n\sin(k_n x)\cos(\omega_n t)$, verify non-identical intermediate shapes and exact revival at $T_1$, and compute individually conserved modal energies $E_n = \frac{1}{4} T L k_n^2 c_n^2$ satisfying Parseval’s theorem $E = \sum E_n$.
+- I can integrate $u_K$ and $u_P$ for a standing mode to prove $E_K + E_P = \frac{1}{4} T k_n^2 A^2 L$ stays constant through the flat instant, and derive $P(x,t) = \frac{1}{4} T A^2 k_n \omega_n \sin(2k_n x)\sin(2\omega_n t)$ to show zero time-averaged flux and sealed $\lambda_n/4$ energy cells.

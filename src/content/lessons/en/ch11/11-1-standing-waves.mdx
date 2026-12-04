@@ -1,0 +1,463 @@
+---
+lang: en
+id: '11.1'
+chapter: 11
+order: 1
+title: 'Standing waves: boundaries quantize'
+subtitle: Confining a wave between two boundaries turns a continuum of travelling solutions into a discrete ladder of eigenmodes — where every pluck is a spatial Fourier series, every mode is an independent oscillator, and energy sloshes inside sealed quarter-wavelength cells with zero net flux
+minutes: 85
+objectives:
+  - id: OBJ-11.1-1
+    text: 'Derive the standing wave 2A sin(kx) sin(omega t) as the superposition of two counter-propagating travelling waves and read nodes and antinodes off the pointwise phasor sum.'
+  - id: OBJ-11.1-2
+    text: 'Impose fixed-fixed, fixed-free, and free-free boundary conditions and derive the allowed wavenumbers (k_n = n pi/L; (n - 1/2) pi/L; n pi/L) and mode shapes, explaining why boundaries make the spectrum discrete.'
+  - id: OBJ-11.1-3
+    text: 'Decompose an arbitrary initial shape into modes via a_n = <psi0, phi_n> and predict from the pluck position which harmonics are loud and which are absent.'
+  - id: OBJ-11.1-4
+    text: 'Evolve psi(x,t) = sum a_n phi_n(x) cos(omega_n t) and explain why each mode is an independent harmonic oscillator.'
+  - id: OBJ-11.1-5
+    text: "Show that a standing wave's time-averaged energy flux is zero while energy oscillates between kinetic and potential within quarter-wavelength cells."
+prerequisites: ['3.1', '7.1', '8.1', '9.1']
+figures: [fig-11-1a, fig-11-1b]
+---
+
+import StandingWaveSum from '~/sims/StandingWaveSum.astro';
+import PluckModes from '~/sims/PluckModes.astro';
+
+<Spread
+  fig="fig-11-1a"
+  n="11.1a"
+  caption="Standing modes of a confined 1-D wave: toggle the two equal counter-propagating travelling partners behind a standing wave, switch between fixed–fixed ($k_n = n\pi/L$), fixed–free ($k_n = (n - \frac{1}{2})\pi/L$), and free–free ($k_m = m\pi/L$) boundary ladders, and watch kinetic and potential energy swap $100\%$ at the flat instant while total energy stays constant."
+  figure={StandingWaveSum}
+  figureProps={{ boundary: 'fixed-fixed', n: 2, showPartners: true }}
+>
+
+<Hook title="Who told the string about integers?">
+
+Pull a guitar string aside with your finger and you can bend it into infinitely many shapes — a sharp triangle near the bridge, a smooth arch near the middle, an asymmetric kink anywhere along the neck. Yet the moment you let go, the string refuses to sing arbitrary frequencies. It rings exclusively on one discrete harmonic ladder: $f_1, 2f_1, 3f_1, 4f_1, \dots$ Lightly touch the exact midpoint of the vibrating string with a fingertip and lift away: the fundamental vanishes and the pitch leaps **exactly one octave** ($2f_1$).
+
+Now pick up a clarinet of the very same length. Press its register key to suppress the lowest note, and the pitch does *not* jump an octave — it jumps a **twelfth** ($3f_1$), skipping $2f_1$ altogether as if even integers did not exist. Meanwhile, on the infinite string of Module 08, *every* wavenumber $k$ and every frequency $\omega = vk$ propagated freely without restriction.
+
+**Who told the string about integers — and why did the clarinet hear only the odd ones?**
+
+<Note>
+
+**Part IV bolts the course together:** Up to now, WaveLab built three machines separately — complex phasors and Fourier series (Modules 00 and 03), normal coordinates for discrete oscillators (Modules 01 and 07), and the wave equation with energy flux and boundary reflections (Modules 08–10). Starting right here, **Fourier analysis stops being merely a description of signals and becomes the physics of how waves move**: boundaries quantize travelling waves into eigenmodes, every pluck is a physical Fourier series on the string, and every mode rings as an independent oscillator.
+
+</Note>
+
+</Hook>
+
+<Predict
+  id="pred-11-1"
+  title="Predict before you explore"
+  prompt="You pull a guitar string fixed at both ends ($x = 0$ and $x = L$) aside at its exact midpoint $x_p = L/2$ into a symmetric triangle and release it from rest. Which harmonics vibrate in the resulting motion?"
+  choices={[
+    'The fundamental and all odd harmonics ($f_1, 3f_1, 5f_1, ...$), while every even harmonic ($2f_1, 4f_1, ...$) is strictly absent.',
+    'Only the fundamental sine wave at $f_1$; higher harmonics require touching a fret or bowing.',
+    'Every integer harmonic ($f_1, 2f_1, 3f_1, 4f_1, ...$) with equal amplitude.',
+    'Only the even harmonics ($2f_1, 4f_1, 6f_1, ...$) because the midpoint is an axis of symmetry.',
+  ]}
+  answer={0}
+>
+
+Commit to a choice before running Figure 11.1a and Figure 11.1b. Almost everyone’s first instinct is either that a single pluck excites a pure sine at $f_1$, or that every harmonic rings together. Neither is right: a triangular pluck has a sharp corner that demands infinitely many overtones, yet placing that corner at $L/2$ puts it directly on top of a zero-crossing of every even harmonic — silencing the entire even ladder at once.
+
+</Predict>
+
+<Explore title="Watching two travelling waves lock into a ladder of modes">
+
+Figure 11.1a lets you inspect a single confined mode from both sides of the coin: as two counter-propagating travelling waves interfering at every point, and as a quantized spatial eigenfunction with its live kinetic and potential energy bars. Work through the three states below before deriving the mathematics.
+
+<Step fig="fig-11-1a" set={{ boundary: 'fixed-fixed', n: 2, showPartners: true }} id="two-wave-sum">
+
+**Two travelling partners making a <Term id="standing-wave">standing wave</Term> ($n = 2$, fixed–fixed).** With the partner waves visible, watch the rightward wave and leftward wave glide past one another at speed $v$ while their sum refuses to travel anywhere. At the interior midpoint $x = L/2$ (and both pinned ends $x = 0, L$), the two travelling waves always arrive equal and opposite, cancelling identically into a stationary <Term id="node">node</Term>. Halfway between adjacent nodes, at $x = L/4$ and $x = 3L/4$, the two partners arrive strictly in phase twice per period, swinging up to twice the individual amplitude at each <Term id="antinode">antinode</Term>.
+
+</Step>
+
+<Step fig="fig-11-1a" set={{ boundary: 'fixed-free', n: 2, showPartners: false }} id="fixed-free-ladder">
+
+**Switching the <Term id="boundary-condition">boundary condition</Term> to fixed–free ($n = 2$).** Pin the left end as a <Term id="fixed-end">fixed end</Term> ($y(0,t) = 0$) and release the right end onto a frictionless sliding ring — a <Term id="free-end">free end</Term> with horizontal slope $y_x(L,t) = 0$. The string must now start at a node and finish at an antinode, so an odd number of quarter-wavelengths fits in $L$. For $n = 2$, exactly three quarter-wavelengths span the domain ($k_2 = 1.5\pi/L = 3 k_1$): the first <Term id="overtone">overtone</Term> sits at $3 f_1$ rather than $2 f_1$, matching the clarinet’s odd-only harmonic ladder ($f_1, 3f_1, 5f_1, \dots$).
+
+</Step>
+
+<Step fig="fig-11-1a" set={{ boundary: 'fixed-fixed', n: 1, showPartners: false }} id="flat-instant-energy">
+
+**The flat instant is peak motion, not zero energy ($n = 1$, fixed–fixed).** Watch the fundamental mode pass through $y(x,t) = 0$ everywhere — twice per period the string looks completely straight and unstretched, so its elastic potential energy $E_P$ momentarily hits zero. Look directly at the energy bars at that exact instant: the kinetic energy $E_K$ peaks at $100\%$ of the total energy, because every non-node piece of string is whipping through equilibrium at maximum transverse speed! Total energy $E_K + E_P$ never budges.
+
+</Step>
+
+<Note>
+
+**Model specification for the confined ideal string:** The system is a uniform flexible string of length $L$, tension $T$, and linear mass density $\mu$ ($v = \sqrt{T/\mu}$) on $[0, L]$, governed by the linear wave equation $y_{tt} = v^2 y_{xx}$ with fixed–fixed ($y = 0$), fixed–free ($y(0) = 0$, $y_x(L) = 0$), or free–free ($y_x = 0$) endpoint constraints. The model **ignores** bending stiffness (which slightly sharpens high piano partials), damping, air loading, and large-amplitude tension changes. It is **valid when** slopes stay small ($|y_x| \ll 1$) and boundaries are ideal rigid walls or massless frictionless rings. Its **failure modes** are applying one boundary family’s eigenbasis to another, reading truncation rounding at a pluck corner as physical error, and mistaking stiff-string inharmonicity for a failure of linearity.
+
+</Note>
+
+</Explore>
+
+<Explain title="Deriving the standing wave twice — and reconciling the two pictures" id="derive">
+
+A standing wave can be built from two completely different starting points: by superposing travelling waves from Module 08, or by solving a boundary-value problem in the spirit of Module 07. Both routes are short, both reveal different physics, and placing them side by side answers our opening puzzle completely.
+
+**Picture 1 — Superposition of two counter-propagating travelling waves.** Take two sinusoidal waves of identical amplitude $A$, wavenumber $k$, and angular frequency $\omega = vk$, travelling in opposite directions along a string with opposite signs (the exact partner wave returned by a fixed wall with $r = -1$). Using the course phasor convention ($e^{-\ii\omega t}$):
+
+$$
+y(x,t) = \Real\!\left[A\,e^{\ii(kx - \omega t)}\right] - \Real\!\left[A\,e^{\ii(-kx - \omega t)}\right] = \Real\!\left[A\left(e^{\ii kx} - e^{-\ii kx}\right)e^{-\ii\omega t}\right] = 2A\sin(kx)\sin(\omega t)
+$$
+
+Check the algebra cleanly: $e^{\ii kx} - e^{-\ii kx} = 2\ii\sin(kx)$, and $\Real[2\ii A\sin(kx)(\cos\omega t - \ii\sin\omega t)] = 2A\sin(kx)\sin(\omega t)$. Space and time have completely factored apart! Read the result pointwise as Module 00 phasor arithmetic at each fixed station $x$: the two complex amplitudes at $x$ are $A e^{\ii kx}$ and $-A e^{-\ii kx}$, separated in phase by $2kx - \pi$, so their resultant local oscillation amplitude is $|A e^{\ii kx} - A e^{-\ii kx}| = 2A|\sin(kx)|$:
+
+<Formula tex="y(x,t) = 2A\sin(kx)\sin(\omega t), \qquad A_{\mathrm{loc}}(x) = 2A\,|\sin(kx)|" label="Standing wave from two counter-propagating waves and its pointwise phasor amplitude" />
+
+Every spatial feature drops straight out of $A_{\mathrm{loc}}(x)$:
+
+- **Nodes** sit where $\sin(kx) = 0$, i.e. $kx = m\pi$ ($x_m = m\lambda/2$ for integer $m$). Adjacent nodes are spaced by exactly $\lambda/2$ — never $\lambda$ — and stay fixed at $y = 0$ for all $t$.
+- **Antinodes** sit halfway between nodes, where $|\sin(kx)| = 1$, i.e. $kx = (m + \frac{1}{2})\pi$ ($x = (m + \frac{1}{2})\lambda/2$). Here the string swings with maximum amplitude $2A$ and zero spatial slope ($y_x = 0$).
+- **Piecewise-constant phase:** Unlike a travelling wave, whose phase glides continuously with $x$, every point inside one half-wavelength loop moves strictly **in phase** with its neighbours, while adjacent loops across a node move strictly $\pi$ out of phase (opposite signs).
+
+Notice what Picture 1 has *not* done yet: $k$ can still be any positive real number. On an infinite string, standing waves exist at every wavenumber.
+
+**Picture 2 — Separation of variables and the eigenvalue boundary-value problem.** Now confine the string to $[0, L]$ and look for synchronous motions in which every point shares one time dependence, $y(x,t) = \phi(x)\,q(t)$ — the exact continuum version of a Module 07 normal mode. Substituting into $y_{tt} = v^2 y_{xx}$ and dividing by $v^2 \phi(x) q(t)$ puts all time dependence on the left and all space dependence on the right, so both sides must equal a single separation constant $-k^2$ (positive constants would grow exponentially and cannot match oscillatory boundaries):
+
+$$
+\frac{\ddot{q}(t)}{v^2 q(t)} = \frac{\phi''(x)}{\phi(x)} = -k^2 \quad\Longrightarrow\quad \phi''(x) = -k^2\phi(x), \qquad \ddot{q}(t) = -\omega^2 q(t) \quad (\omega = vk)
+$$
+
+The spatial equation $\phi'' = -k^2\phi$ has general solution $\phi(x) = C\sin(kx) + D\cos(kx)$. Each nontrivial solution satisfying the endpoint constraints is an <Term id="eigenfunction">eigenfunction</Term> $\phi_n(x)$, and its squared wavenumber $k_n^2$ is the corresponding eigenvalue. Imposing each canonical boundary pair quantizes $k$ in three lines:
+
+1. **Fixed–fixed ($\phi(0) = 0$, $\phi(L) = 0$):** $\phi(0) = 0 \implies D = 0$. Then $\phi(L) = C\sin(kL) = 0$ with $C \neq 0$ forces $\sin(kL) = 0$, so $k_n = n\pi/L$ ($n = 1, 2, 3, \dots$). Normalized on $[0, L]$, $\phi_n(x) = \sqrt{2/L}\sin(n\pi x/L)$ and $f_n = n v/(2L) = n f_1$.
+2. **Fixed–free ($\phi(0) = 0$, $\phi'(L) = 0$):** $\phi(0) = 0 \implies D = 0$. Now the free right end enforces zero slope $\phi'(L) = Ck\cos(kL) = 0$, forcing $\cos(kL) = 0$, so $k_n = (n - \frac{1}{2})\pi/L = (2n - 1)\pi/(2L)$ ($n = 1, 2, 3, \dots$). Normalized, $\phi_n(x) = \sqrt{2/L}\sin\!\left((n - \frac{1}{2})\pi x/L\right)$ and $f_n = (2n - 1) v/(4L) = (2n - 1) f_1$ — **only odd harmonics survive!**
+3. **Free–free ($\phi'(0) = 0$, $\phi'(L) = 0$):** $\phi'(0) = Ck = 0 \implies C = 0$ (for $k > 0$). Then $\phi'(L) = -Dk\sin(kL) = 0$ forces $k_m = m\pi/L$ with $\phi_m(x) = \sqrt{2/L}\cos(m\pi x/L)$ for $m = 1, 2, 3, \dots$, giving the exact same integer frequency ladder $f_m = m v/(2L)$ as fixed–fixed — *plus* the special **$m = 0$ rigid-translation mode** ($k_0 = 0$, $\omega_0 = 0$, $\phi_0(x) = 1/\sqrt{L}$), in which an unanchored string or rod slides sideways uniformly at constant velocity!
+
+<Formula tex="k_n^{\mathrm{FF}} = \frac{n\pi}{L}, \qquad k_n^{\mathrm{FO}} = \frac{\left(n - \tfrac{1}{2}\right)\pi}{L}, \qquad k_m^{\mathrm{OO}} = \frac{m\pi}{L} \quad (n = 1,2,\dots;\; m = 0,1,2,\dots)" label="Quantized wavenumbers for fixed–fixed (FF), fixed–free (FO), and free–free (OO) boundaries" />
+
+| Boundary family | Endpoint conditions | Allowed $k$ | Orthonormal eigenfunction $\phi(x)$ | Frequency ladder | Physical examples |
+|---|---|---|---|---|---|
+| Fixed–fixed (FF) | $\phi(0)=0,\;\phi(L)=0$ | $n\pi/L$ ($n \ge 1$) | $\sqrt{2/L}\sin(n\pi x/L)$ | $f_1, 2f_1, 3f_1, \dots$ | Guitar, violin, piano string |
+| Fixed–free (FO) | $\phi(0)=0,\;\phi'(L)=0$ | $(n-\tfrac{1}{2})\pi/L$ ($n \ge 1$) | $\sqrt{2/L}\sin\!\left((n-\tfrac{1}{2})\pi x/L\right)$ | $f_1, 3f_1, 5f_1, \dots$ | Clarinet, stopped organ pipe |
+| Free–free (OO) | $\phi'(0)=0,\;\phi'(L)=0$ | $m\pi/L$ ($m \ge 0$) | $1/\sqrt{L}$ ($m=0$); $\sqrt{2/L}\cos(m\pi x/L)$ | $0, f_1, 2f_1, 3f_1, \dots$ | Flute, open organ pipe, free rod |
+
+<Note>
+
+**Theorem — Reconciling the two pictures:** Every boundary eigenmode *is* a two-wave superposition, and the boundaries supply the reflected partner wave through Module 10’s exact reflection coefficients ($r = -1$ at a fixed end, $r = +1$ at a free end). Follow one travelling component across the cavity and back (distance $2L$): to constructively reinforce itself into a persistent standing mode, its total round-trip factor must equal unity: $e^{\ii(2kL)}\,r_0 r_L = 1$. When both ends match ($r_0 r_L = (-1)(-1) = +1$ for fixed–fixed, or $(+1)(+1) = +1$ for free–free), $2kL = 2n\pi \implies k_n = n\pi/L$. When the ends differ ($r_0 r_L = (-1)(+1) = -1$ for fixed–free), the extra $\pi$ reflection phase shift forces $2kL = (2n - 1)\pi \implies k_n = (n - \frac{1}{2})\pi/L$. **The string never knew about integers — round-trip phase closure between the two boundaries enforced them.** The exact same round-trip condition returns in Module 26 (Fabry–Pérot cavities) and Module 44 (laser resonators).
+
+</Note>
+
+</Explain>
+
+</Spread>
+
+<Spread
+  fig="fig-11-1b"
+  n="11.1b"
+  caption="Triangular pluck decomposition on a fixed–fixed string: move the pluck position $x_p/L$ and change the mode cutoff $N$ to watch the Fourier sine synthesis reconstruct the corner, see harmonics vanish whenever $x_p$ lands on their node ($\sin(n\pi x_p/L) = 0$), and observe the $1/n^2$ spectral decay and corner rounding at low $N$."
+  figure={PluckModes}
+  figureProps={{ pluckFrac: 0.5, nModes: 12 }}
+>
+
+<Explain title="Modal decomposition, independent oscillators, and standing-wave energy" id="modal-decomposition">
+
+**Orthogonality turns any initial shape into a spatial Fourier series.** Just like the $M$-orthogonal eigenvectors of Module 07’s $N$-mass chain, the continuous eigenfunctions of any symmetric boundary family are strictly orthonormal on $[0, L]$: $\langle \phi_m, \phi_n \rangle \equiv \int_0^L \phi_m(x)\phi_n(x)\,\mathrm{d}x = \delta_{mn}$ (a theorem guaranteed because the second-derivative operator is self-adjoint under fixed or free endpoints). Multiplying $\psi_0(x) = \sum_{n=1}^\infty a_n \phi_n(x)$ by $\phi_m(x)$ and integrating kills every term except $n = m$. For a fixed–fixed string, it is often convenient to keep both the orthonormal coordinate $a_n$ (units $\mathrm{m}^{3/2}$) and the physical sine-series amplitude $c_n = \sqrt{2/L}\,a_n$ (units $\mathrm{m}$, so $\psi_0(x) = \sum_{n=1}^\infty c_n \sin(n\pi x/L)$):
+
+<Formula tex="a_n = \langle \psi_0, \phi_n \rangle = \int_0^L \psi_0(x)\,\phi_n(x)\,\mathrm{d}x, \qquad c_n = \sqrt{\frac{2}{L}}\,a_n = \frac{2}{L}\int_0^L \psi_0(x)\sin\!\left(\frac{n\pi x}{L}\right)\mathrm{d}x" label="Modal projection coefficients for an arbitrary initial shape (Module 03's Fourier series in space)" />
+
+**Musical acoustics derived: the triangular pluck.** Pull a fixed–fixed string sideways by height $h$ at pluck point $x_p \in (0, L)$: the initial shape rises linearly from $0$ to $h$ on $[0, x_p]$ and falls linearly back to $0$ on $[x_p, L]$. Integrating by parts twice turns the jump in slope at $x_p$ into one remarkably compact closed form:
+
+<Formula tex="c_n = \frac{2h L^2}{n^2 \pi^2\, x_p(L - x_p)}\sin\!\left(\frac{n\pi x_p}{L}\right)" label="Exact harmonic amplitudes of a triangular pluck at position x_p" />
+
+Read two musical laws directly off that numerator and denominator:
+
+- **Pluck position is a graphic equalizer:** The factor $\sin(n\pi x_p/L)$ vanishes identically whenever mode $n$ has a **node** at $x_p$! Pluck at $L/2$ and every even harmonic ($n = 2, 4, 6, \dots$) is silent; pluck at $L/3$ and every third harmonic ($n = 3, 6, 9, \dots$) drops out. Pluck very close to the bridge ($x_p \ll L$), where $\sin(n\pi x_p/L) \approx n\pi x_p/L$, and the low overtones decay only as $1/n$ instead of $1/n^2$ — giving the bright, metallic *sul ponticello* tone of a guitar or violin. Conversely, lightly **touching** a vibrating string at $L/2$ or $L/3$ enforces the *opposite* filter: your finger damps every mode that moves there and leaves *only* the harmonics that have a node under your fingertip (an octave $2f_1$ at $L/2$, a twelfth $3f_1$ at $L/3$).
+- **Smoothness sets the spectral decay:** A triangular pluck is continuous, but its first derivative $\psi_0'(x)$ jumps abruptly at the pluck corner $x_p$. By Module 03’s smoothness ladder moved from time to space, a corner forces $|c_n| \propto 1/n^2$. Truncating the modal sum at $N$ modes leaves an $L^2$ reconstruction error $\sqrt{\sum_{n > N} |a_n|^2} \propto \sqrt{\sum_{n > N} n^{-4}} \propto N^{-3/2}$ — converging smoothly without the $8.9\%$ jump overshoot of a square wave, though visibly rounding the sharp corner when $N$ is small.
+
+Use the three steps in Figure 11.1b to see all three effects live.
+
+<Step fig="fig-11-1b" set={{ pluckFrac: 0.5, nModes: 12 }} id="midpoint-pluck">
+
+**Midpoint pluck ($x_p/L = 0.50$, $N = 12$).** Every even bar ($n = 2, 4, 6, 8, 10, 12$) drops identically to zero because $\sin(n\pi/2) = 0$ for even $n$: a midpoint pluck is strictly an odd-harmonic wave, with $c_1 = 8h/\pi^2 \approx 0.811 h$ and $c_3 = -c_1/9$. Because the fundamental alone carries $8/\pi^2 = 81.1\%$ of the pluck’s total energy and all even overtones are gone, plucking over the twelfth fret produces a warm, hollow, mellow tone.
+
+</Step>
+
+<Step fig="fig-11-1b" set={{ pluckFrac: 0.25, nModes: 12 }} id="quarter-pluck">
+
+**Quarter-length pluck ($x_p/L = 0.25$, $N = 12$).** Slide the pluck point to $L/4$. Immediately the second harmonic ($n = 2$, the octave) surges into view — its antinode sits right at $L/4$ — while modes $n = 4, 8, 12$ vanish instead because $\sin(n\pi/4) = 0$ whenever $4 \mid n$. Watch how the exact same triangular geometry redistributes energy across the harmonic comb purely by shifting the corner.
+
+</Step>
+
+<Step fig="fig-11-1b" set={{ pluckFrac: 0.5, nModes: 3 }} id="truncation-corner">
+
+**Truncation at the pluck corner ($x_p/L = 0.50$, $N = 3$).** Cut the sum back to just $N = 3$ modes (so only $n = 1$ and $n = 3$ are nonzero!). Smooth away from the apex, the partial sum already hugs the straight flanks closely, yet it visibly rounds off the sharp kink at $x_p = L/2$ with gentle spatial oscillation — high-wavenumber modes are what build sharp spatial curvature, and increasing $N$ tightens the corner at the $N^{-3/2}$ rate.
+
+</Step>
+
+**Time evolution: infinitely many independent oscillators.** Once the initial shape is projected onto the eigenbasis, the wave equation decouples completely: substituting $\psi(x,t) = \sum_{n=1}^\infty q_n(t)\phi_n(x)$ into $\psi_{tt} = v^2\psi_{xx}$ and using $\phi_n'' = -k_n^2\phi_n$ gives $\ddot{q}_n(t) = -\omega_n^2 q_n(t)$ for every $n$ independently — Module 01’s simple harmonic oscillator repeated once per mode, and Module 07’s normal-coordinate miracle extended to $N \to \infty$! For a **pluck** released from rest ($\dot{q}_n(0) = 0$), every mode simply oscillates as a cosine:
+
+<Formula tex="\psi(x,t) = \sum_{n=1}^{\infty} a_n\,\phi_n(x)\cos(\omega_n t) = \sum_{n=1}^{\infty} c_n\sin(k_n x)\cos(\omega_n t), \qquad \ddot{q}_n = -\omega_n^2 q_n" label="Modal time evolution of a string released from rest and independent oscillator equations" />
+
+(And for a **struck** string — a piano hammer imparting an initial velocity profile $v_0(x)$ to a flat string $\psi_0 = 0$ — the cosine becomes $(b_n/\omega_n)\sin(\omega_n t)$ where $b_n = \langle v_0, \phi_n \rangle$. The extra factor $1/\omega_n \propto 1/n$ explains why a hammer strike with a velocity jump still rolls off gracefully, and why pianos strike near $L/7$ to suppress the dissonant seventh harmonic!)
+
+**Parseval’s modal energy and settling Module 09’s energy account.** Substitute $\psi(x,t) = \sum_n q_n(t)\phi_n(x)$ into Module 09’s total string energy. Because both $\{\phi_n\}$ and $\{\phi_n'/k_n\}$ are orthogonal on $[0, L]$, every cross term between distinct modes integrates to zero:
+
+$$
+E = \int_0^L \left(\frac{1}{2}\mu\,\psi_t^2 + \frac{1}{2}T\,\psi_x^2\right)\mathrm{d}x = \sum_{n=1}^{\infty} \left(\frac{1}{2}\mu\,\dot{q}_n^2 + \frac{1}{2}T k_n^2 q_n^2\right) = \sum_{n=1}^{\infty} E_n
+$$
+
+Each modal energy $E_n = \frac{1}{2}\mu\omega_n^2 a_n^2 = \frac{1}{4} T L k_n^2 c_n^2$ is **individually conserved** for all time — modes on a linear string never trade energy with one another, and their sum equals the initial elastic energy stored by pulling the string aside (Parseval’s theorem for the string).
+
+Finally, evaluate Module 09’s instantaneous energy flux $P(x,t) = -T y_x y_t$ on a single standing mode $y(x,t) = A\sin(k_n x)\cos(\omega_n t)$. With $y_x = A k_n\cos(k_n x)\cos(\omega_n t)$ and $y_t = -A\omega_n\sin(k_n x)\sin(\omega_n t)$, the double-angle identity $2\sin\theta\cos\theta = \sin(2\theta)$ yields:
+
+<Formula tex="P(x,t) = -T y_x y_t = \frac{1}{4} T A^2 k_n \omega_n \sin(2 k_n x)\sin(2\omega_n t), \qquad \langle P(x,t)\rangle_t = 0" label="Instantaneous energy flux of a standing wave and zero time-averaged transport" />
+
+This theorem settles the account opened in Module 09 completely:
+
+1. **Zero net transport:** Averaged over a period, $\langle\sin(2\omega_n t)\rangle_t = 0$ at every point $x$. The two counter-propagating partner waves carry equal and opposite powers that cancel identically on average.
+2. **Sealed quarter-wavelength cells:** The spatial factor $\sin(2 k_n x)$ vanishes identically at *both* every **node** ($y_t \equiv 0$, so $P \equiv 0$) and every **antinode** ($y_x \equiv 0$, so $P \equiv 0$), spaced by $\lambda_n/4$. No joule ever crosses a node or an antinode! Instead, inside each quarter-wavelength cell, energy sloshes back and forth twice per cycle between **potential energy** concentrated near the node (where slope $y_x$ is steepest at $t = 0$) and **kinetic energy** concentrated near the antinode (where speed $y_t$ is fastest at the flat instant $t = T_n/4$).
+
+<Note>
+
+**Beyond strings — from microwave ovens to quantum mechanics:** Everything derived here reappears whenever waves are boxed in. Inside a $2.45\,\mathrm{GHz}$ microwave oven ($\lambda = c/f \approx 12.2\,\mathrm{cm}$), the metal walls enforce fixed-end nodes for the tangential electric field, carving the cavity into standing hot spots (antinodes) and cold spots (nodes) separated by $\lambda/2 \approx 6.1\,\mathrm{cm}$ — the exact reason microwave ovens need rotating turntables. In optics, two facing mirrors turn light into standing cavity modes (Module 26) and laser longitudinal modes (Module 44). And in quantum mechanics, a particle trapped in an infinite 1-D box obeys the exact same eigenvalue equation $\phi'' = -k^2\phi$ with $\phi(0) = \phi(L) = 0$, quantizing momentum $p_n = \hbar k_n = n\pi\hbar/L$ by the very same boundary geometry.
+
+</Note>
+
+</Explain>
+
+</Spread>
+
+<Page>
+
+<Example id="ex-11-1-1" title="Counter-propagating superposition: pointwise phasor sum, nodes, and antinodes">
+
+Two identical sinusoidal waves of amplitude $A = 4.0\,\mathrm{mm}$, wavelength $\lambda = 0.80\,\mathrm{m}$, and frequency $f = 50.0\,\mathrm{Hz}$ propagate in opposite directions along a taut string, superposing with opposite signs as $y(x,t) = \Real[A e^{\ii(kx - \omega t)}] - \Real[A e^{\ii(-kx - \omega t)}]$.
+
+(a) Express $y(x,t)$ in factored standing-wave form, calculate $k$, $\omega$, wave speed $v$, peak antinode amplitude $2A$, and list all nodes and antinodes on the interval $0 \le x \le 1.20\,\mathrm{m}$.
+
+(b) Use the pointwise phasor sum $A_{\mathrm{loc}}(x) = |A e^{\ii kx} - A e^{-\ii kx}| = 2A|\sin(kx)|$ to compute the oscillation amplitude at $x = 0.10\,\mathrm{m}$, and verify it geometrically from the relative phase $2kx$ between the two phasors.
+
+<Solution>
+
+**Given:** $A = 4.0\,\mathrm{mm}$, $\lambda = 0.80\,\mathrm{m}$, $f = 50.0\,\mathrm{Hz}$, interval $[0, 1.20\,\mathrm{m}]$, test station $x = 0.10\,\mathrm{m}$.
+
+**General law:** $k = 2\pi/\lambda$, $\omega = 2\pi f$, $v = \lambda f$; subtracting counter-propagating waves gives $y(x,t) = 2A\sin(kx)\sin(\omega t)$ with local amplitude $A_{\mathrm{loc}}(x) = 2A|\sin(kx)|$, nodes at $x_m = m\lambda/2$, and antinodes at $x = (m + \frac{1}{2})\lambda/2$.
+
+**Symbolic result:**
+
+$$
+y(x,t) = 2A\sin(kx)\sin(\omega t), \qquad A_{\mathrm{loc}}(x) = 2A\,|\sin(kx)|, \qquad \Delta x_{\mathrm{node}} = \frac{\lambda}{2}
+$$
+
+**Limit check:** setting $x = 0$ or $x = m\lambda/2$ gives $kx = m\pi$, so $\sin(kx) = 0$ and $A_{\mathrm{loc}} = 0$ (destructive cancellation for all $t$). Setting $x = \lambda/4$ gives $kx = \pi/2$, so $A_{\mathrm{loc}} = 2A$ (full constructive addition of both waves). Sending $\lambda \to \infty$ ($k \to 0$) pushes the first interior node out to infinity.
+
+**Units:** $k$ is in $\mathrm{rad\,m^{-1}}$, $\omega$ in $\mathrm{rad\,s^{-1}}$, $v = \lambda f$ in $\mathrm{m\,s^{-1}}$, positions in $\mathrm{m}$, and amplitudes $2A$ and $A_{\mathrm{loc}}$ in $\mathrm{mm}$.
+
+**Substitution:**
+
+(a) The wave parameters are $k = 2\pi/0.80 = 2.5\pi \approx 7.85\,\mathrm{rad\,m^{-1}}$, $\omega = 2\pi(50.0) = 100\pi \approx 314\,\mathrm{rad\,s^{-1}}$, and $v = (0.80)(50.0) = 40.0\,\mathrm{m\,s^{-1}}$, with peak antinode amplitude $2A = 8.0\,\mathrm{mm}$. Because adjacent nodes are spaced by $\lambda/2 = 0.40\,\mathrm{m}$, the nodes on $[0, 1.20\,\mathrm{m}]$ lie at $x = 0,\; 0.40,\; 0.80,\; 1.20\,\mathrm{m}$, and the antinodes lie halfway between them at $x = 0.20,\; 0.60,\; 1.00\,\mathrm{m}$.
+
+(b) At $x = 0.10\,\mathrm{m}$, we have $kx = (2.5\pi)(0.10) = \pi/4$, so $A_{\mathrm{loc}}(0.10\,\mathrm{m}) = 2(4.0\,\mathrm{mm})|\sin(\pi/4)| = 8.0 \times \frac{\sqrt{2}}{2} = 4\sqrt{2}\,\mathrm{mm} \approx 5.66\,\mathrm{mm}$. Checking geometrically: the two phasors $A e^{+\ii\pi/4}$ and $A e^{-\ii\pi/4}$ have equal length $A = 4.0\,\mathrm{mm}$ and meet at angle $2kx = \pi/2$ ($90^\circ$), so their vector difference is the hypotenuse of an isosceles right triangle of length $\sqrt{A^2 + A^2} = \sqrt{2}\,A = 4\sqrt{2}\,\mathrm{mm} \approx 5.66\,\mathrm{mm}$.
+
+**Result:** (a) $y(x,t) = (8.0\,\mathrm{mm})\sin(2.5\pi x)\sin(100\pi t)$, $k = 7.85\,\mathrm{rad\,m^{-1}}$, $\omega = 314\,\mathrm{rad\,s^{-1}}$, $v = 40.0\,\mathrm{m\,s^{-1}}$, nodes at $0, 0.40, 0.80, 1.20\,\mathrm{m}$, antinodes at $0.20, 0.60, 1.00\,\mathrm{m}$; (b) $A_{\mathrm{loc}}(0.10\,\mathrm{m}) = 4\sqrt{2}\,\mathrm{mm} \approx 5.66\,\mathrm{mm}$.
+
+</Solution>
+
+</Example>
+
+<Example id="ex-11-1-2" title="Guitar string versus clarinet bore: equal length, different boundary ladders">
+
+Compare two musical resonators of identical length $L = 0.65\,\mathrm{m}$: (1) a fixed–fixed top guitar string with wave speed $v_{\mathrm{s}} = 429\,\mathrm{m\,s^{-1}}$, and (2) a cylindrical clarinet bore modelled as a fixed–free air column (displacement node at the closed reed mouthpiece, displacement antinode at the open bell) with sound speed $c = 343\,\mathrm{m\,s^{-1}}$.
+
+(a) Calculate the first three allowed wavenumbers $k_1, k_2, k_3$ and frequencies $f_1, f_2, f_3$ for the fixed–fixed guitar string and for the fixed–free clarinet bore.
+
+(b) Compute the frequency ratio $f_2/f_1$ (first overtone to fundamental) for each instrument and explain physically why a clarinet’s register key jumps a musical twelfth ($3:1$) instead of an octave ($2:1$) and why a clarinet plays an octave lower than an open–open flute of the exact same length.
+
+<Solution>
+
+**Given:** $L = 0.65\,\mathrm{m}$, $v_{\mathrm{s}} = 429\,\mathrm{m\,s^{-1}}$ (fixed–fixed), $c = 343\,\mathrm{m\,s^{-1}}$ (fixed–free).
+
+**General law:** fixed–fixed boundaries impose $k_n = n\pi/L$ and $f_n = n v/(2L)$ ($n = 1, 2, 3, \dots$); fixed–free boundaries impose $k_n = (n - \frac{1}{2})\pi/L$ and $f_n = (2n - 1)c/(4L)$ ($n = 1, 2, 3, \dots$).
+
+**Symbolic result:**
+
+$$
+f_n^{\mathrm{FF}} = \frac{n v_{\mathrm{s}}}{2L} = n f_1^{\mathrm{FF}}, \qquad f_n^{\mathrm{FO}} = \frac{(2n - 1)c}{4L} = (2n - 1) f_1^{\mathrm{FO}}, \qquad \frac{f_2^{\mathrm{FF}}}{f_1^{\mathrm{FF}}} = 2, \qquad \frac{f_2^{\mathrm{FO}}}{f_1^{\mathrm{FO}}} = 3
+$$
+
+**Limit check:** doubling the resonator length $L \to 2L$ halves every mode frequency in both families (longer strings and longer pipes always sound lower). In the fixed–free ladder, $n = 1$ fits one quarter-wavelength ($\lambda_1 = 4L$), twice the wavelength of a fixed–fixed or open–open resonator of the same length ($\lambda_1 = 2L$), immediately halving the fundamental frequency when wave speeds are equal.
+
+**Units:** $k_n$ has units $\mathrm{rad\,m^{-1}}$; $v/L$ and $c/L$ have units $(\mathrm{m\,s^{-1}})/\mathrm{m} = \mathrm{s^{-1}} = \mathrm{Hz}$; frequency ratios are dimensionless.
+
+**Substitution:**
+
+(a) For the fixed–fixed guitar string ($2L = 1.30\,\mathrm{m}$): $k_1 = \pi/0.65 = 4.83\,\mathrm{rad\,m^{-1}}$, $k_2 = 9.67\,\mathrm{rad\,m^{-1}}$, $k_3 = 14.5\,\mathrm{rad\,m^{-1}}$; the frequencies are $f_1 = 429/1.30 = 330.0\,\mathrm{Hz}$ ($\mathrm{E}_4$), $f_2 = 2(330.0) = 660.0\,\mathrm{Hz}$, and $f_3 = 3(330.0) = 990.0\,\mathrm{Hz}$. For the fixed–free clarinet bore ($4L = 2.60\,\mathrm{m}$): $k_1 = \pi/1.30 = 2.42\,\mathrm{rad\,m^{-1}}$, $k_2 = 3\pi/1.30 = 7.25\,\mathrm{rad\,m^{-1}}$, $k_3 = 5\pi/1.30 = 12.1\,\mathrm{rad\,m^{-1}}$; the frequencies are $f_1 = 343/2.60 = 131.9\,\mathrm{Hz}$, $f_2 = 3 f_1 = 395.8\,\mathrm{Hz}$, and $f_3 = 5 f_1 = 659.6\,\mathrm{Hz}$.
+
+(b) On the guitar string, $f_2/f_1 = 2$ (an octave); on the clarinet, $f_2/f_1 = 3$ (a twelfth — an octave plus a fifth) because $\cos(kL) = 0$ forbids even multiples of $\pi/(2L)$: an even harmonic would place a displacement node at the open bell, violating the free-end boundary condition. An open–open flute of the same length $L = 0.65\,\mathrm{m}$ is free–free, so its lowest vibrating mode has $\lambda_1 = 2L$ and $f_1^{\mathrm{flute}} = 343/1.30 = 263.8\,\mathrm{Hz} = 2 f_1^{\mathrm{clarinet}}$ — exactly one octave higher than the clarinet!
+
+**Result:** (a) Guitar: $k_{1,2,3} = 4.83, 9.67, 14.5\,\mathrm{rad\,m^{-1}}$, $f_{1,2,3} = 330.0, 660.0, 990.0\,\mathrm{Hz}$; clarinet: $k_{1,2,3} = 2.42, 7.25, 12.1\,\mathrm{rad\,m^{-1}}$, $f_{1,2,3} = 131.9, 395.8, 659.6\,\mathrm{Hz}$; (b) $f_2/f_1 = 2$ (guitar) vs. $3$ (clarinet, twelfth jump), and $f_1^{\mathrm{clarinet}} = \frac{1}{2} f_1^{\mathrm{flute}}$ (one octave lower).
+
+</Solution>
+
+</Example>
+
+<Example id="ex-11-1-3" title="Triangular midpoint pluck: deriving c_n and proving the fundamental holds 81.1% of the energy">
+
+A fixed–fixed string of length $L$, tension $T$, and linear mass density $\mu$ is pulled sideways by height $h$ at its exact midpoint $x_p = L/2$ and released from rest at $t = 0$.
+
+(a) Project the triangular initial profile $\psi_0(x)$ onto $\sin(n\pi x/L)$ to derive $c_n$, prove that every even harmonic vanishes identically, and evaluate $c_1, c_2, c_3, c_5$ as multiples of $h$.
+
+(b) Compute the total initial elastic energy $E_{\mathrm{tot}}$ directly from the triangular slope and compare it with the fundamental modal energy $E_1 = \frac{1}{4} T L k_1^2 c_1^2$, proving $E_1/E_{\mathrm{tot}} = 8/\pi^2 \approx 81.1\%$, and find the energy fraction $E_3/E_{\mathrm{tot}}$ in the third harmonic.
+
+<Solution>
+
+**Given:** fixed–fixed string of length $L$ and tension $T$; symmetric triangular pluck of height $h$ at $x_p = L/2$, released from rest ($\dot{\psi}_0 = 0$).
+
+**General law:** $c_n = \frac{2}{L}\int_0^L \psi_0(x)\sin(n\pi x/L)\,\mathrm{d}x$; total initial energy is $E_{\mathrm{tot}} = \int_0^L \frac{1}{2} T (\psi_0')^2\,\mathrm{d}x$; modal energy is $E_n = \frac{1}{4} T L k_n^2 c_n^2$ with $k_n = n\pi/L$.
+
+**Symbolic result:**
+
+$$
+c_n = \frac{8h}{n^2\pi^2}\sin\!\left(\frac{n\pi}{2}\right), \qquad E_{\mathrm{tot}} = \frac{2 T h^2}{L}, \qquad \frac{E_n}{E_{\mathrm{tot}}} = \frac{8}{\pi^2 n^2}\sin^2\!\left(\frac{n\pi}{2}\right)
+$$
+
+**Limit check:** summing $E_n/E_{\mathrm{tot}}$ over all odd $n = 1, 3, 5, \dots$ yields $(8/\pi^2)(1 + 1/9 + 1/25 + \dots) = (8/\pi^2)(\pi^2/8) = 1$, confirming Parseval’s identity to $100\%$. Sending $h \to 0$ drives both $c_n \to 0$ and $E_{\mathrm{tot}} \to 0$ quadratically in $h$, while the ratio $E_n/E_{\mathrm{tot}}$ depends neither on $h$, $T$, nor $L$.
+
+**Units:** $c_n$ carries the length unit of $h$ ($\mathrm{m}$); $T h^2/L$ has units $\mathrm{N\,m^2/m} = \mathrm{N\,m} = \mathrm{J}$; $E_n/E_{\mathrm{tot}}$ is dimensionless.
+
+**Substitution:**
+
+(a) Because $\psi_0(L - x) = \psi_0(x)$ is symmetric around $L/2$ while $\sin(n\pi(L - x)/L) = (-1)^{n+1}\sin(n\pi x/L)$, for every even $n$ the integrand is antisymmetric around $L/2$ and integrates identically to $c_{2m} = 0$. For odd $n$, both halves contribute equally with $\psi_0(x) = (2h/L)x$ on $[0, L/2]$: integrating by parts gives $c_n = \frac{4}{L}\int_0^{L/2} (2h/L)x\sin(n\pi x/L)\,\mathrm{d}x = \frac{8h}{L^2}\left[-\frac{xL}{n\pi}\cos(n\pi x/L) + \frac{L^2}{n^2\pi^2}\sin(n\pi x/L)\right]_0^{L/2}$. Since $\cos(n\pi/2) = 0$ for odd $n$, this collapses to $c_n = \frac{8h}{n^2\pi^2}\sin(n\pi/2)$. Evaluating the first modes: $c_1 = +8h/\pi^2 \approx +0.811 h$, $c_2 = 0$, $c_3 = -8h/(9\pi^2) \approx -0.0901 h$, and $c_5 = +8h/(25\pi^2) \approx +0.0324 h$.
+
+(b) Everywhere except the apex $x = L/2$, the initial slope has constant magnitude $|\psi_0'(x)| = 2h/L$, so $E_{\mathrm{tot}} = \frac{1}{2} T (2h/L)^2 L = 2 T h^2/L$. For any odd mode $n$, substituting $c_n^2 = 64 h^2/(n^4\pi^4)$ and $k_n^2 = n^2\pi^2/L^2$ gives $E_n = \frac{1}{4} T L (n^2\pi^2/L^2)(64 h^2/(n^4\pi^4)) = 16 T h^2/(\pi^2 L n^2)$. Dividing by $E_{\mathrm{tot}} = 2 T h^2/L$ yields $E_n/E_{\mathrm{tot}} = 8/(\pi^2 n^2)$: thus $E_1/E_{\mathrm{tot}} = 8/\pi^2 \approx 0.8106 = 81.1\%$ and $E_3/E_{\mathrm{tot}} = 8/(9\pi^2) \approx 0.0901 = 9.01\%$. Just two modes ($n = 1$ and $n = 3$) already hold $90.1\%$ of the pluck’s energy.
+
+**Result:** (a) $c_n = \frac{8h}{n^2\pi^2}\sin(n\pi/2)$ ($c_{2m} = 0$ identically; $c_1 = +0.811 h$, $c_2 = 0$, $c_3 = -0.0901 h$, $c_5 = +0.0324 h$); (b) $E_{\mathrm{tot}} = 2Th^2/L$, $E_1/E_{\mathrm{tot}} = 8/\pi^2 = 81.1\%$, $E_3/E_{\mathrm{tot}} = 8/(9\pi^2) = 9.01\%$.
+
+</Solution>
+
+</Example>
+
+<Example id="ex-11-1-4" title="Pluck position as a graphic equalizer versus natural touch-harmonics">
+
+A guitar string of length $L = 0.65\,\mathrm{m}$ is tuned to fundamental frequency $f_1 = 110\,\mathrm{Hz}$ ($\mathrm{A}_2$).
+
+(a) Where should a guitarist pluck to silence the fifth harmonic ($550\,\mathrm{Hz}$) completely, and which other harmonics vanish at the same pluck point? Contrast this with lightly touching the string at $x = L/3$ immediately after a general pluck: which harmonics survive and what pitch rings out?
+
+(b) Now pluck near the bridge at $x_p = L/20 = 3.25\,\mathrm{cm}$. Compute the amplitude ratios $|c_n/c_1|$ and energy ratios $E_n/E_1$ for $n = 2, 3, 4$, plus the fundamental energy share $E_1/E_{\mathrm{tot}}$, explaining quantitatively why a bridge pluck sounds bright and metallic.
+
+<Solution>
+
+**Given:** $L = 0.65\,\mathrm{m}$, $f_1 = 110\,\mathrm{Hz}$, pluck points $x_p = L/5$ and $x_p = L/20$, touch point $x = L/3$.
+
+**General law:** $c_n = \frac{2h L^2}{n^2\pi^2 x_p(L - x_p)}\sin(n\pi x_p/L)$, $E_n = \frac{\pi^2 T}{4L} n^2 c_n^2$, and $E_{\mathrm{tot}} = \frac{T h^2 L}{2 x_p(L - x_p)}$.
+
+**Symbolic result:**
+
+$$
+\left|\frac{c_n}{c_1}\right| = \frac{1}{n^2}\left|\frac{\sin(n\pi x_p/L)}{\sin(\pi x_p/L)}\right|, \qquad \frac{E_n}{E_1} = \frac{1}{n^2}\left(\frac{\sin(n\pi x_p/L)}{\sin(\pi x_p/L)}\right)^2, \qquad \frac{E_1}{E_{\mathrm{tot}}} = \frac{2 L^2}{\pi^2 x_p(L - x_p)}\sin^2\!\left(\frac{\pi x_p}{L}\right)
+$$
+
+**Limit check:** setting $x_p = L/2$ recovers $E_2/E_1 = 0$, $E_3/E_1 = 1/9$, and $E_1/E_{\mathrm{tot}} = 8/\pi^2 = 81.1\%$. Sending $x_p/L \to 0$ (pluck right against the bridge) gives $\sin(n\pi x_p/L)/\sin(\pi x_p/L) \to n$ for fixed $n$, driving $|c_n/c_1| \to 1/n$ and $E_n/E_1 \to 1$ while $E_1/E_{\mathrm{tot}} \approx 2(x_p/L) \to 0$ — energy spreads across high overtones!
+
+**Units:** $x_p$ is in $\mathrm{m}$ (or $\mathrm{cm}$), $f_n$ in $\mathrm{Hz}$; all amplitude and energy ratios are dimensionless.
+
+**Substitution:**
+
+(a) Setting $\sin(5\pi x_p/L) = 0$ selects $x_p = L/5 = 0.130\,\mathrm{m}$ (or $2L/5, 3L/5, 4L/5$ — any interior node of mode $5$). At $x_p = L/5$, $\sin(n\pi/5) = 0$ kills every multiple of $5$ simultaneously: $n = 5, 10, 15, \dots$ all vanish, while modes $1, 2, 3, 4, 6, \dots$ keep ringing. Lightly touching the vibrating string at $x = L/3$ ($0.217\,\mathrm{m}$) reverses the filter: the finger damps every mode that moves at $L/3$, allowing *only* modes with a node there ($\sin(n\pi/3) = 0 \implies n = 3, 6, 9, \dots$) to survive, so the audible pitch jumps to $f_3 = 3(110\,\mathrm{Hz}) = 330\,\mathrm{Hz}$ ($\mathrm{E}_4$).
+
+(b) At $x_p = L/20$ ($\pi x_p/L = \pi/20 = 9^\circ$, $\sin 9^\circ = 0.1564$): for $n = 2$, $\sin 18^\circ/\sin 9^\circ = 2\cos 9^\circ = 1.975$, giving $|c_2/c_1| = 1.975/4 = 0.494$ and $E_2/E_1 = (1.975)^2/4 = 0.976$; for $n = 3$, $\sin 27^\circ/\sin 9^\circ = 2.902$, giving $|c_3/c_1| = 2.902/9 = 0.322$ and $E_3/E_1 = (2.902)^2/9 = 0.936$; for $n = 4$, $\sin 36^\circ/\sin 9^\circ = 3.757$, giving $|c_4/c_1| = 3.757/16 = 0.235$ and $E_4/E_1 = (3.757)^2/16 = 0.882$. Meanwhile, $x_p(L - x_p)/L^2 = (1/20)(19/20) = 0.0475$, so $E_1/E_{\mathrm{tot}} = \frac{2}{\pi^2(0.0475)}(0.1564)^2 = 0.104 = 10.4\%$. Nearly $90\%$ of the pluck’s energy resides in overtones (with modes $2, 3, 4$ each almost as energetic as the fundamental!), creating the bright metallic timbre.
+
+**Result:** (a) Pluck at $x_p = L/5 = 0.130\,\mathrm{m}$ to silence $n = 5, 10, 15, \dots$; touching at $x = L/3$ isolates $n = 3, 6, 9, \dots$ and sounds $f_3 = 330\,\mathrm{Hz}$; (b) at $x_p = L/20$, $|c_{2,3,4}/c_1| = 0.494, 0.322, 0.235$, $E_{2,3,4}/E_1 = 0.976, 0.936, 0.882$, and $E_1/E_{\mathrm{tot}} = 10.4\%$.
+
+</Solution>
+
+</Example>
+
+<Example id="ex-11-1-5" title="Two-mode evolution: dephasing, exact revival, and constant modal energies">
+
+A fixed–fixed string of length $L = 1.00\,\mathrm{m}$, tension $T = 16.0\,\mathrm{N}$, and linear density $\mu = 0.010\,\mathrm{kg\,m^{-1}}$ is released from rest at $t = 0$ with initial profile $\psi(x,0) = A_1\sin(\pi x/L) + A_2\sin(2\pi x/L)$, where $A_1 = 6.0\,\mathrm{mm}$ and $A_2 = 3.0\,\mathrm{mm}$.
+
+(a) Write $\psi(x,t)$ for all $t$, compute the fundamental period $T_1$, and evaluate the string shape $\psi(x,t)$ and displacement at $x = L/4$ and $x = L/2$ at $t = T_1/4$, $t = T_1/2$, and $t = T_1$.
+
+(b) Compute the constant modal energies $E_1$ and $E_2$ and the total energy $E_{\mathrm{tot}}$, showing why mode $2$ carries the exact same energy as mode $1$ despite having half the amplitude, and describe how kinetic and potential energy split at $t = T_1/4$.
+
+<Solution>
+
+**Given:** $L = 1.00\,\mathrm{m}$, $T = 16.0\,\mathrm{N}$, $\mu = 0.010\,\mathrm{kg\,m^{-1}}$, $A_1 = 6.0\,\mathrm{mm}$, $A_2 = 3.0\,\mathrm{mm}$, released from rest.
+
+**General law:** $v = \sqrt{T/\mu}$, $\omega_n = n\pi v/L = n\omega_1$, $T_1 = 2L/v$; each mode evolves independently as $A_n\sin(k_n x)\cos(\omega_n t)$ with constant modal energy $E_n = \frac{\pi^2 T}{4L} n^2 A_n^2$ and $E_{\mathrm{tot}} = E_1 + E_2$.
+
+**Symbolic result:**
+
+$$
+\psi(x,t) = A_1\sin\!\left(\frac{\pi x}{L}\right)\cos(\omega_1 t) + A_2\sin\!\left(\frac{2\pi x}{L}\right)\cos(2\omega_1 t), \qquad E_n = \frac{\pi^2 T}{4L}\,n^2 A_n^2
+$$
+
+**Limit check:** setting $A_2 = 0$ reduces the motion to a single pure standing mode whose spatial shape stays identical at every instant (merely scaled by $\cos(\omega_1 t)$) and goes completely flat at $t = T_1/4$. When both $A_1$ and $A_2$ are nonzero, the two modes oscillate at different frequencies ($\omega_2 = 2\omega_1$), so the string *never* repeats the exact shape of $t = 0$ until $t = T_1$, when both cosines return to $+1$ together.
+
+**Units:** $v$ is in $\mathrm{m\,s^{-1}}$, $T_1$ in $\mathrm{s}$ (or $\mathrm{ms}$), $\psi$ in $\mathrm{mm}$, and $E_n \propto T A_n^2/L$ has units $\mathrm{N\,m^2/m} = \mathrm{J}$ (or $\mathrm{mJ}$).
+
+**Substitution:**
+
+(a) The wave speed is $v = \sqrt{16.0/0.010} = 40.0\,\mathrm{m\,s^{-1}}$, giving $f_1 = v/(2L) = 20.0\,\mathrm{Hz}$, $T_1 = 0.050\,\mathrm{s} = 50.0\,\mathrm{ms}$, $\omega_1 = 40\pi\,\mathrm{rad\,s^{-1}}$, and $\omega_2 = 80\pi\,\mathrm{rad\,s^{-1}}$. At $t = 0$, $\psi(L/4, 0) = 6.0(\sqrt{2}/2) + 3.0(1) = +7.24\,\mathrm{mm}$ and $\psi(L/2, 0) = +6.0\,\mathrm{mm}$. At $t = T_1/4 = 12.5\,\mathrm{ms}$ ($\omega_1 t = \pi/2$, $2\omega_1 t = \pi$): $\psi(x, T_1/4) = -A_2\sin(2\pi x/L)$ — a pure inverted second harmonic! — giving $\psi(L/4, T_1/4) = -3.00\,\mathrm{mm}$ and $\psi(L/2, T_1/4) = 0$. At $t = T_1/2 = 25.0\,\mathrm{ms}$ ($\omega_1 t = \pi$, $2\omega_1 t = 2\pi$): $\psi(x, T_1/2) = -A_1\sin(\pi x/L) + A_2\sin(2\pi x/L)$, giving $\psi(L/4, T_1/2) = -4.24 + 3.00 = -1.24\,\mathrm{mm}$ and $\psi(L/2, T_1/2) = -6.00\,\mathrm{mm}$. At $t = T_1 = 50.0\,\mathrm{ms}$ ($\omega_1 t = 2\pi$, $2\omega_1 t = 4\pi$), both cosines equal $+1$ and $\psi(x, T_1) = \psi(x, 0)$ revives identically!
+
+(b) For mode $1$: $E_1 = \frac{\pi^2(16.0)}{4(1.00)}(1)^2(6.0 \times 10^{-3})^2 = 4\pi^2(3.6 \times 10^{-5}) = 1.42\,\mathrm{mJ}$. For mode $2$: $E_2 = \frac{\pi^2(16.0)}{4(1.00)}(2)^2(3.0 \times 10^{-3})^2 = 4\pi^2(4)(9.0 \times 10^{-6}) = 1.42\,\mathrm{mJ}$. Because modal energy scales as $n^2 A_n^2$ (twice the spatial slope and twice the speed at fixed amplitude!), halving the amplitude while doubling $n$ keeps $E_2 = E_1 = 1.42\,\mathrm{mJ}$ identically, giving $E_{\mathrm{tot}} = 2.84\,\mathrm{mJ}$ at all $t$. At $t = T_1/4$, mode $1$ is flat ($100\%$ kinetic: $1.42\,\mathrm{mJ}$) while mode $2$ is at its turning point ($100\%$ potential: $1.42\,\mathrm{mJ}$), splitting total energy $50\%/50\%$ between kinetic and potential!
+
+**Result:** (a) $T_1 = 50.0\,\mathrm{ms}$; at $t = T_1/4$, $\psi(x, T_1/4) = -(3.0\,\mathrm{mm})\sin(2\pi x/L)$ with $\psi(L/4) = -3.00\,\mathrm{mm}, \psi(L/2) = 0$; at $t = T_1/2$, $\psi(L/4) = -1.24\,\mathrm{mm}, \psi(L/2) = -6.00\,\mathrm{mm}$; at $t = T_1$, exact revival; (b) $E_1 = E_2 = 1.42\,\mathrm{mJ}$, $E_{\mathrm{tot}} = 2.84\,\mathrm{mJ}$ (strictly constant).
+
+</Solution>
+
+</Example>
+
+<Example id="ex-11-1-6" title="Flat-instant energy audit and sealed quarter-wavelength flux cells">
+
+A fixed–fixed string of length $L = 0.80\,\mathrm{m}$, tension $T = 25.0\,\mathrm{N}$, and linear mass density $\mu = 0.010\,\mathrm{kg\,m^{-1}}$ vibrates in its second standing mode $y(x,t) = A\sin(k_2 x)\cos(\omega_2 t)$ with $A = 5.0\,\mathrm{mm}$.
+
+(a) Integrate $u_K = \frac{1}{2}\mu y_t^2$ and $u_P = \frac{1}{2} T y_x^2$ over $[0, L]$ to prove that $E_K(t) = E_{\mathrm{tot}}\sin^2(\omega_n t)$, $E_P(t) = E_{\mathrm{tot}}\cos^2(\omega_n t)$, and $E_K + E_P = E_{\mathrm{tot}} = \frac{1}{4} T k_n^2 A^2 L$ is strictly constant. Evaluate $E_{\mathrm{tot}}$, $E_K$, $E_P$, and the peak antinode transverse speed at the flat instant $t = T_2/4$.
+
+(b) Compute the instantaneous energy flux $P(x,t) = -T y_x y_t$, find its peak magnitude $P_{\max}$, prove $\langle P(x,t)\rangle_t = 0$ everywhere, and list every position $x \in [0, 0.80\,\mathrm{m}]$ where $P(x,t) \equiv 0$ identically for all $t$.
+
+<Solution>
+
+**Given:** $n = 2$, $L = 0.80\,\mathrm{m}$, $T = 25.0\,\mathrm{N}$, $\mu = 0.010\,\mathrm{kg\,m^{-1}}$, $A = 5.0\,\mathrm{mm}$.
+
+**General law:** $u_K = \frac{1}{2}\mu y_t^2$, $u_P = \frac{1}{2} T y_x^2$, $P = -T y_x y_t$; $\int_0^L \sin^2(k_n x)\,\mathrm{d}x = \int_0^L \cos^2(k_n x)\,\mathrm{d}x = L/2$ for $k_n = n\pi/L$, and $\mu\omega_n^2 = T k_n^2$.
+
+**Symbolic result:**
+
+$$
+E_K(t) = E_{\mathrm{tot}}\sin^2(\omega_n t), \qquad E_P(t) = E_{\mathrm{tot}}\cos^2(\omega_n t), \qquad E_{\mathrm{tot}} = \frac{1}{4} T k_n^2 A^2 L, \qquad P(x,t) = \frac{1}{4} T A^2 k_n \omega_n \sin(2 k_n x)\sin(2\omega_n t)
+$$
+
+**Limit check:** at $t = 0$ ($\cos = 1, \sin = 0$), the string pauses at peak stretch, giving $E_P = E_{\mathrm{tot}}$, $E_K = 0$, and $P \equiv 0$. At $t = T_n/4$ ($\cos = 0, \sin = 1$), the string passes through flat ($y \equiv 0$), giving $E_P = 0$, $E_K = E_{\mathrm{tot}}$ ($100\%$ kinetic!), and $P \equiv 0$. At every $t$, $E_K + E_P = E_{\mathrm{tot}}(\sin^2 + \cos^2) = E_{\mathrm{tot}}$, refuting any claim that energy vanishes at the flat instant.
+
+**Units:** $T k_n^2 A^2 L$ has units $\mathrm{N \cdot m^{-2} \cdot m^2 \cdot m} = \mathrm{N\,m} = \mathrm{J}$; $T A^2 k_n \omega_n$ has units $\mathrm{N \cdot m^2 \cdot m^{-1} \cdot s^{-1}} = \mathrm{J\,s^{-1}} = \mathrm{W}$; $A\omega_2$ is in $\mathrm{m\,s^{-1}}$.
+
+**Substitution:**
+
+(a) Differentiating $y = A\sin(k_n x)\cos(\omega_n t)$ gives $y_t = -A\omega_n\sin(k_n x)\sin(\omega_n t)$ and $y_x = A k_n\cos(k_n x)\cos(\omega_n t)$. Integrating over $[0, L]$ uses $\int_0^L \sin^2(k_n x)\,\mathrm{d}x = \int_0^L \cos^2(k_n x)\,\mathrm{d}x = L/2$ and $\mu\omega_n^2 = T k_n^2$: $E_K(t) = \frac{1}{2}\mu A^2\omega_n^2 (L/2)\sin^2(\omega_n t) = \frac{1}{4} T k_n^2 A^2 L \sin^2(\omega_n t)$ and $E_P(t) = \frac{1}{2} T A^2 k_n^2 (L/2)\cos^2(\omega_n t) = \frac{1}{4} T k_n^2 A^2 L \cos^2(\omega_n t)$, summing strictly to $E_{\mathrm{tot}} = \frac{1}{4} T k_n^2 A^2 L$. For our numbers: $v = \sqrt{25.0/0.010} = 50.0\,\mathrm{m\,s^{-1}}$, $k_2 = 2\pi/0.80 = 2.5\pi \approx 7.85\,\mathrm{rad\,m^{-1}}$, $\omega_2 = v k_2 = 125\pi \approx 393\,\mathrm{rad\,s^{-1}}$ ($f_2 = 62.5\,\mathrm{Hz}$, $T_2 = 16.0\,\mathrm{ms}$), so $E_{\mathrm{tot}} = \frac{1}{4}(25.0)(6.25\pi^2)(5.0 \times 10^{-3})^2(0.80) = 7.71\,\mathrm{mJ}$. At the flat instant $t = T_2/4 = 4.0\,\mathrm{ms}$, $E_P = 0$, $E_K = 7.71\,\mathrm{mJ}$ ($100\%$ kinetic), and the antinodes whip through zero at $|y_t|_{\max} = A\omega_2 = (5.0 \times 10^{-3})(125\pi) = 1.96\,\mathrm{m\,s^{-1}}$.
+
+(b) Multiplying $-T y_x y_t$ yields $P(x,t) = T A^2 k_2 \omega_2 \sin(k_2 x)\cos(k_2 x)\sin(\omega_2 t)\cos(\omega_2 t) = \frac{1}{4} T A^2 k_2 \omega_2 \sin(2 k_2 x)\sin(2\omega_2 t)$. Its peak sloshing flux is $P_{\max} = \frac{1}{4}(25.0)(2.50 \times 10^{-5})(2.5\pi)(125\pi) = 0.482\,\mathrm{W}$, yet its time average is $\langle P(x,t)\rangle_t \propto \langle\sin(2\omega_2 t)\rangle_t = 0$ identically at every $x$. The stations where $P(x,t) \equiv 0$ for all $t$ satisfy $\sin(2 k_2 x) = 0 \implies x_m = m\lambda_2/4 = (0.20\,\mathrm{m})\,m$, namely $x = 0,\; 0.20,\; 0.40,\; 0.60,\; 0.80\,\mathrm{m}$ — all three nodes ($0, 0.40, 0.80\,\mathrm{m}$) and both antinodes ($0.20, 0.60\,\mathrm{m}$), dividing the string into four sealed $0.20\,\mathrm{m}$ cells.
+
+**Result:** (a) $E_K(t) = E_{\mathrm{tot}}\sin^2(\omega_n t)$, $E_P(t) = E_{\mathrm{tot}}\cos^2(\omega_n t)$, $E_{\mathrm{tot}} = 7.71\,\mathrm{mJ}$; at $t = T_2/4$, $E_P = 0$, $E_K = 7.71\,\mathrm{mJ}$, $|y_t|_{\max} = 1.96\,\mathrm{m\,s^{-1}}$; (b) $P_{\max} = 0.482\,\mathrm{W}$, $\langle P\rangle_t = 0$ everywhere, and $P \equiv 0$ at $x = 0, 0.20, 0.40, 0.60, 0.80\,\mathrm{m}$.
+
+</Solution>
+
+</Example>
+
+<Check
+  title="Check your understanding"
+  ids={['Q-11.1-01', 'Q-11.1-02', 'Q-11.1-03', 'Q-11.1-04', 'Q-11.1-05']}
+/>
+
+<Summary title="What we learned">
+
+- **Two travelling waves make one standing wave:** Superposing equal counter-propagating waves produces $y(x,t) = 2A\sin(kx)\sin(\omega t)$ with pointwise phasor amplitude $2A|\sin(kx)|$; nodes sit $\lambda/2$ apart, antinodes sit midway between them at amplitude $2A$, and every point within a loop moves strictly in phase.
+- **Boundaries — not the medium — quantize the spectrum:** Imposing endpoint constraints on $\phi'' = -k^2\phi$ (equivalently, round-trip phase closure $e^{\ii(2kL)} r_0 r_L = 1$ with Module 10’s $r = \pm 1$) selects $k_n = n\pi/L$ for fixed–fixed (all harmonics), $k_n = (n - \frac{1}{2})\pi/L$ for fixed–free (odd harmonics only — the clarinet’s twelfth!), and $k_m = m\pi/L$ including the $m = 0$ rigid translation for free–free.
+- **Every pluck is a spatial Fourier series:** Orthonormality projects any initial shape via $a_n = \langle \psi_0, \phi_n \rangle$; for a triangular pluck at $x_p$, $c_n \propto \sin(n\pi x_p/L)/n^2$ acts as a graphic equalizer (silencing any mode with a node at $x_p$, while touching a node isolates only those modes) and decays as $1/n^2$ ($N^{-3/2}$ truncation error).
+- **Each mode is an independent harmonic oscillator:** Evolving $\psi(x,t) = \sum a_n \phi_n(x)\cos(\omega_n t)$ obeys $\ddot{q}_n = -\omega_n^2 q_n$ independently, conserving every modal energy $E_n = \frac{1}{2}\mu\omega_n^2 a_n^2 = \frac{1}{4} T L k_n^2 c_n^2$ separately with $E = \sum E_n$.
+- **Zero net flux, constant energy at the flat instant:** A standing wave’s flux $P = \frac{1}{4} T A^2 k_n \omega_n \sin(2k_n x)\sin(2\omega_n t)$ averages to zero everywhere and vanishes identically at every node and antinode, trapping energy inside sealed $\lambda_n/4$ cells where $E_K$ and $E_P$ trade $100\%$ twice per cycle.
+
+**From confinement to freedom (next in Module 12):** Boundaries forced a discrete ladder of modes that stay put and transport zero net energy. Now remove the walls and release a localized wave into an infinite medium: the discrete sum $\sum_n a_n \phi_n(x)$ becomes Module 04’s continuous Fourier integral $\int A(k) e^{\ii(kx - \omega(k)t)}\,\mathrm{d}k$ — a **wave packet**. When $\omega(k)$ is no longer linear, individual crests and the packet envelope separate into two distinct speeds, phase velocity $v_p = \omega/k$ and group velocity $v_g = \mathrm{d}\omega/\mathrm{d}k$, launching Chapter 12’s sharpest question: *when a wave travels, what exactly is doing the travelling?*
+
+<Revisit id="pred-11-1" />
+
+</Summary>
+
+</Page>

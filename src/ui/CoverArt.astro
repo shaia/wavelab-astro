@@ -1,0 +1,120 @@
+---
+/**
+ * The cover: a rotating phasor projecting onto a travelling cosine wave, beside a second
+ * phase-shifted wave and their superposition. Drawn at build time as inline SVG so it costs
+ * no script and follows the light/dark paper theme.
+ */
+const W = 520;
+const H = 360;
+const CX = 105;
+const CY = 180;
+const R = 74;
+const phi1 = -0.55; // clockwise phase convention: e^{-i phi}
+const phi2 = -1.65;
+const x1 = CX + R * Math.cos(phi1);
+const y1 = CY - R * Math.sin(phi1);
+const x2 = CX + 0.65 * R * Math.cos(phi2);
+const y2 = CY - 0.65 * R * Math.sin(phi2);
+const xs = CX + R * Math.cos(phi1) + 0.65 * R * Math.cos(phi2);
+const ys = CY - (R * Math.sin(phi1) + 0.65 * R * Math.sin(phi2));
+
+const waveStart = 215;
+const waveLen = 290;
+const samples = 120;
+const wavePath = (fn: (u: number) => number) =>
+  Array.from({ length: samples }, (_, i) => {
+    const u = i / (samples - 1);
+    const x = waveStart + u * waveLen;
+    const y = CY - fn(u);
+    return `${i ? 'L' : 'M'}${x.toFixed(1)},${y.toFixed(1)}`;
+  }).join('');
+
+const k = 2 * Math.PI * 2.1;
+const w1 = wavePath((u) => R * Math.cos(k * u + phi1));
+const w2 = wavePath((u) => 0.65 * R * Math.cos(k * u + phi2));
+const wSum = wavePath((u) => R * Math.cos(k * u + phi1) + 0.65 * R * Math.cos(k * u + phi2));
+---
+
+<svg class="cover-art ltr-space" viewBox={`0 0 ${W} ${H}`} role="img" aria-hidden="true">
+  <g class="guides">
+    <circle cx={CX} cy={CY} r={R} />
+    <line x1={CX - R - 18} y1={CY} x2={CX + R + 18} y2={CY} />
+    <line x1={CX} y1={CY - R - 18} x2={CX} y2={CY + R + 18} />
+    <line x1={waveStart} y1={CY} x2={waveStart + waveLen} y2={CY} />
+    <line class="proj" x1={x1} y1={y1} x2={waveStart} y2={CY - R * Math.cos(phi1)} />
+  </g>
+  <g class="phasors">
+    <line class="p2" x1={CX} y1={CY} x2={x2} y2={y2} />
+    <line class="p1" x1={CX} y1={CY} x2={x1} y2={y1} />
+    <line class="psum" x1={CX} y1={CY} x2={xs} y2={ys} />
+    <circle class="tip1" cx={x1} cy={y1} r="4.5" />
+    <circle class="tip2" cx={x2} cy={y2} r="4" />
+    <circle class="tipsum" cx={xs} cy={ys} r="5" />
+  </g>
+  <g class="waves">
+    <path class="w2" d={w2} />
+    <path class="w1" d={w1} />
+    <path class="wsum" d={wSum} />
+  </g>
+</svg>
+
+<style>
+  .cover-art {
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+  .guides circle,
+  .guides line {
+    fill: none;
+    stroke: var(--rule);
+    stroke-width: 1.5;
+  }
+  .guides .proj {
+    stroke: var(--ink-3);
+    stroke-dasharray: 4 4;
+  }
+  .phasors line {
+    stroke-linecap: round;
+    stroke-width: 2.6;
+  }
+  .phasors .p1 {
+    stroke: var(--cold);
+  }
+  .phasors .p2 {
+    stroke: var(--velocity);
+    stroke-dasharray: 5 4;
+  }
+  .phasors .psum {
+    stroke: var(--hot);
+    stroke-width: 3;
+  }
+  .phasors .tip1 {
+    fill: var(--cold);
+  }
+  .phasors .tip2 {
+    fill: var(--velocity);
+  }
+  .phasors .tipsum {
+    fill: var(--hot);
+  }
+  .waves path {
+    fill: none;
+    stroke-linecap: round;
+  }
+  .waves .w1 {
+    stroke: var(--cold);
+    stroke-width: 2;
+    opacity: 0.72;
+  }
+  .waves .w2 {
+    stroke: var(--velocity);
+    stroke-width: 1.8;
+    stroke-dasharray: 5 4;
+    opacity: 0.7;
+  }
+  .waves .wsum {
+    stroke: var(--hot);
+    stroke-width: 3;
+  }
+</style>

@@ -1,0 +1,156 @@
+/**
+ * The course map: every module of WaveLab, in both languages, and the objectives of every
+ * written lesson.
+ *
+ * WaveLab's built spine covers modules 00–10 in teaching order (phasors, oscillators, Fourier
+ * methods just-in-time, impulse response, coupled oscillators and normal modes, and the wave
+ * equation with energy and impedance), followed by the planned Fourier waves, electromagnetism,
+ * optics and photonics sequence from plans/README.md.
+ *
+ * Each module is a chapter on the platform, and its lesson is <module>.1: module 00 (phasors)
+ * is lesson 0.1, module 10 (impedance) is lesson 10.1.
+ *
+ * Objective texts are plain text (lesson header, progress), no TeX. A formula inside Hebrew is
+ * wrapped in U+2066 … U+2069 so the bidi algorithm keeps it in reading order.
+ */
+
+import type { Lang } from './i18n';
+
+export type Text = Record<Lang, string>;
+
+export interface Objective {
+  id: string;
+  text: Text;
+}
+
+export interface PlannedLesson {
+  id: string;
+  title: Text;
+  objectives: Objective[];
+}
+
+export type Part =
+  | 'foundations'
+  | 'oscillations'
+  | 'fourier'
+  | 'response'
+  | 'modes'
+  | 'waves'
+  | 'dispersion'
+  | 'optics'
+  | 'photonics'
+  | 'advanced';
+
+export interface Chapter {
+  /** the module number */
+  n: number;
+  part: Part;
+  title: Text;
+  lessons: PlannedLesson[];
+}
+
+export const PARTS: Record<Part, Text> = {
+  foundations: { en: 'Foundations', he: 'יסודות' },
+  oscillations: { en: 'Oscillations', he: 'תנודות' },
+  fourier: { en: 'Fourier methods', he: 'שיטות פורייה' },
+  response: { en: 'Linear response', he: 'תגובה ליניארית' },
+  modes: { en: 'Normal modes', he: 'אופני תנודה' },
+  waves: { en: 'Waves', he: 'גלים' },
+  dispersion: { en: 'Fourier waves & electromagnetism', he: 'גלי פורייה ואלקטרומגנטיות' },
+  optics: { en: 'Polarization, interference & diffraction', he: 'קיטוב, התאבכות ועקיפה' },
+  photonics: { en: 'Ray optics, Fourier optics & photonics', he: 'אופטיקה גאומטרית, פורייה ופוטוניקה' },
+  advanced: { en: 'Advanced electives', he: 'נושאים מתקדמים' },
+};
+
+const LRI = '⁦';
+const PDI = '⁩';
+export const f = (formula: string) => `${LRI}${formula}${PDI}`;
+
+/** A module not yet moved to this platform: one planned lesson, titled like the module. */
+const planned = (n: number, part: Part, en: string, he: string): Chapter => ({
+  n,
+  part,
+  title: { en, he },
+  lessons: [{ id: `${n}.1`, title: { en, he }, objectives: [] }],
+});
+
+export const chapters: Chapter[] = [
+  planned(0, 'foundations', 'Phasors: the language of waves', 'פאזורים: שפת הגלים'),
+  planned(1, 'oscillations', 'The simple harmonic oscillator', 'המתנד ההרמוני הפשוט'),
+  planned(2, 'oscillations', 'Damping, resonance and the quality factor', 'דעיכה, תהודה ומקדם האיכות'),
+  planned(3, 'fourier', 'Fourier series', 'טורי פורייה'),
+  planned(4, 'fourier', 'The Fourier transform and convolution', 'התמרת פורייה וקונבולוציה'),
+  planned(5, 'response', 'Impulse response and linear systems', 'תגובת הלם ומערכות ליניאריות'),
+  planned(6, 'modes', 'Coupled oscillators', 'מתנדים מצומדים'),
+  planned(7, 'modes', 'Normal modes and chains', 'אופנים נורמליים ושרשראות'),
+  planned(8, 'waves', 'The wave equation', 'משוואת הגלים'),
+  planned(9, 'waves', 'Wave energy and flux', 'אנרגיית גל ושטף אנרגיה'),
+  planned(10, 'waves', 'Impedance and boundaries', 'עכבה וגבולות'),
+  // Planned modules from WaveLab's plans/README.md
+  planned(11, 'dispersion', 'Standing waves and cavities', 'גלים עומדים ומהודים'),
+  planned(12, 'dispersion', 'Wave packets and group velocity', 'חבילות גלים ומהירות חבורה'),
+  planned(13, 'dispersion', 'Dispersion', 'נפיצה'),
+  planned(14, 'dispersion', 'Electromagnetic waves', 'גלים אלקטרומגנטיים'),
+  planned(15, 'dispersion', 'Electromagnetic energy and momentum', 'אנרגיה ותנע אלקטרומגנטיים'),
+  planned(16, 'dispersion', 'Light in matter', 'אור בחומר'),
+  planned(17, 'dispersion', 'Reflection and refraction', 'החזרה ושבירה'),
+  planned(18, 'dispersion', 'Fresnel equations', 'משוואות פרנל'),
+  planned(19, 'dispersion', 'Total internal reflection and evanescent waves', 'החזרה גמורה וגלים דועכים'),
+  planned(20, 'optics', 'Polarization', 'קיטוב'),
+  planned(21, 'optics', 'Jones calculus', 'חשבון ג׳ונס'),
+  planned(22, 'optics', 'Stokes parameters and the Poincaré sphere', 'פרמטרי סטוקס וספרת פואנקרה'),
+  planned(23, 'optics', 'Two-beam interference', 'התאבכות שתי אלומות'),
+  planned(24, 'optics', 'Thin films', 'שכבות דקות'),
+  planned(25, 'optics', 'Michelson interferometry', 'אינטרפרומטריית מייקלסון'),
+  planned(26, 'optics', 'Fabry–Pérot resonators', 'מהודי פברי–פרו'),
+  planned(27, 'optics', 'Coherence', 'קוהרנטיות'),
+  planned(28, 'optics', 'Huygens–Fresnel principle', 'עקרון הויגנס–פרנל'),
+  planned(29, 'optics', 'Fraunhofer diffraction', 'עקיפת פראונהופר'),
+  planned(30, 'optics', 'Apertures and resolution', 'מפתחים והפרדה'),
+  planned(31, 'optics', 'Diffraction gratings', 'סריגי עקיפה'),
+  planned(32, 'optics', 'Fresnel diffraction', 'עקיפת פרנל'),
+  planned(33, 'photonics', 'Fermat’s principle', 'עקרון פרמה'),
+  planned(34, 'photonics', 'Lenses and mirrors', 'עדשות ומראות'),
+  planned(35, 'photonics', 'ABCD ray matrices', 'מטריצות קרניים ABCD'),
+  planned(36, 'photonics', 'Optical instruments', 'מכשירים אופטיים'),
+  planned(37, 'photonics', 'Aberrations', 'אברציות'),
+  planned(38, 'photonics', 'Spatial frequencies', 'תדרים מרחביים'),
+  planned(39, 'photonics', 'The Fourier-transforming lens', 'העדשה כמתמירת פורייה'),
+  planned(40, 'photonics', 'PSF and OTF', 'פונקציית פיזור נקודה ו-OTF'),
+  planned(41, 'photonics', 'Coherent and incoherent imaging', 'דימות קוהרנטי ולא קוהרנטי'),
+  planned(42, 'photonics', 'The 4f optical processor', 'המעבד האופטי 4f'),
+  planned(43, 'photonics', 'Gaussian beams', 'אלומות גאוסיות'),
+  planned(44, 'photonics', 'Optical resonators', 'מהודים אופטיים'),
+  planned(45, 'photonics', 'Lasers', 'לייזרים'),
+  planned(46, 'photonics', 'Planar waveguides', 'מובילי גל מישוריים'),
+  planned(47, 'photonics', 'Optical fibers', 'סיבים אופטיים'),
+  planned(50, 'advanced', 'Holography', 'הולוגרפיה'),
+  planned(51, 'advanced', 'Nonlinear optics', 'אופטיקה לא-ליניארית'),
+  planned(52, 'advanced', 'Quantum optics', 'אופטיקה קוונטית'),
+  planned(53, 'advanced', 'Computational imaging', 'דימות חישובי'),
+  planned(54, 'advanced', 'Photonic crystals', 'גבישים פוטוניים'),
+  planned(55, 'advanced', 'Ultrafast optics', 'אופטיקה אולטרה-מהירה'),
+];
+
+/** "0.1" → "0-1", the lesson's path segment. */
+export const lessonSlug = (id: string) => id.replace('.', '-');
+
+/** A module number as WaveLab prints it: 4 → "04". */
+export const moduleNumber = (n: number) => String(n).padStart(2, '0');
+
+export function chapterOf(id: string): Chapter | undefined {
+  const n = Number(id.split('.')[0]);
+  return chapters.find((c) => c.n === n);
+}
+
+/** All planned lessons in course order. */
+export const lessonOrder: PlannedLesson[] = chapters.flatMap((c) => c.lessons);
+
+/** Every objective of the course, by id. */
+export const objectiveById: Map<string, Objective & { lesson: string }> = new Map(
+  lessonOrder.flatMap((l) => l.objectives.map((o) => [o.id, { ...o, lesson: l.id }] as const)),
+);
+
+/** The objectives of one chapter, in course order. */
+export const chapterObjectives = (n: number): Objective[] =>
+  (chapters.find((c) => c.n === n)?.lessons ?? []).flatMap((l) => l.objectives);

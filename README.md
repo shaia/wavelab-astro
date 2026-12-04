@@ -21,8 +21,8 @@ The guiding idea, everywhere:
 | 02 Damping, resonance and the quality factor | 2.1 | done |
 | 03 Fourier series | 3.1 | done |
 | 04 The Fourier transform and convolution | 4.1 | done |
-| 05 Impulse response and linear systems | 5.1 | pending |
-| 06 Coupled oscillators | 6.1 | pending |
+| 05 Impulse response and linear systems | 5.1 | done |
+| 06 Coupled oscillators | 6.1 | done |
 | 07 Normal modes and chains | 7.1 | pending |
 | 08 The wave equation | 8.1 | pending |
 | 09 Wave energy and flux | 9.1 | pending |

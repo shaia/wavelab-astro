@@ -1,0 +1,520 @@
+# Module 05 review problems, adapted from WaveLab's problem set
+# (content/en/oscillations/05-impulse-response-problems.md, Problems 1–4 and 7).
+# Ids, points, objectives, answer keys, solution step kinds and rubric weights match the Hebrew file identically.
+lang: en
+chapter: 5
+questions:
+  - id: Q-5-bagrut-1
+    type: bagrut
+    level: bagrut
+    title: >-
+      The step response by convolution and overshoot
+    prompt: >-
+      A damped harmonic oscillator of mass $m$, viscous damping coefficient $b$, and spring constant $k$ (with $\gamma \equiv b/m$, $\wnat = \sqrt{k/m}$, $Q = \wnat/\gamma > 1/2$, and $\omega_d = \sqrt{\wnat^2 - \gamma^2/4}$) starts at rest at equilibrium $x = 0$. At $t = 0$, a constant step force $F(t) = F_0\Theta(t)$ switches on and stays on permanently.
+    parts:
+      - label: a
+        type: mc
+        points: 4
+        objectives: [OBJ-5.1-1]
+        prompt: >-
+          Before evaluating the convolution integral, examine the causal impulse response $G(t) = \dfrac{e^{-\gamma t/2}\sin(\omega_d t)}{m\omega_d}\Theta(t)$ at $t = 0^+$. Which statement correctly gives all three initial properties of $G(t)$?
+        choices:
+          - text: >-
+              $G(0^+) = 0$, the initial slope is $\dot{G}(0^+) = 1/m$, and that slope carries no dependence on either $k$ or $b$.
+            correct: true
+            feedback: >-
+              Right. At $t = 0^+$, $\sin(0) = 0$ gives $G(0^+) = 0$, and differentiating yields $\dot{G}(0^+) = 1/m$: over an infinitesimal unit kick the mass gains momentum $1$ without yet displacing, so neither the spring nor the damper can act during the kick.
+          - text: >-
+              $G(0^+) = 1/k$, the initial slope is $\dot{G}(0^+) = 0$, and both depend on $k$ alone.
+            feedback: >-
+              An instantaneous kick cannot teleport a massive object from $0$ to $1/k$. It leaves position continuous ($G(0^+) = 0$) and imparts an initial **velocity** $\dot{G}(0^+) = 1/m$.
+          - text: >-
+              $G(0^+) = 0$, the initial slope is $\dot{G}(0^+) = 1/(m\omega_d)$, which grows smaller as $k$ increases.
+            feedback: >-
+              Remember the chain rule when differentiating $\sin(\omega_d t)$: a factor of $\omega_d$ pulls out and cancels the $\omega_d$ in the denominator, leaving $\dot{G}(0^+) = 1/m$ independent of $k$.
+          - text: >-
+              $G(0^+) = 0$, the initial slope is $\dot{G}(0^+) = \gamma/(2m)$, vanishing when $b = 0$.
+            feedback: >-
+              Differentiating $e^{-\gamma t/2}\sin(\omega_d t)$ at $t = 0^+$ multiplies $-\gamma/2$ by $\sin(0) = 0$ and $\omega_d$ by $\cos(0) = 1$, leaving $\dot{G}(0^+) = 1/m$ for every $b \ge 0$.
+
+      - label: b
+        type: numeric
+        points: 5
+        objectives: [OBJ-5.1-2]
+        prompt: >-
+          For an underdamped oscillator with $Q = 10$, evaluate the fractional overshoot $\exp\!\big(-\pi\gamma/(2\omega_d)\big) = \exp\!\big(-\pi/\sqrt{4Q^2 - 1}\big)$ of the step response above the new equilibrium $F_0/k$, expressed as a percentage.
+        answer: 85.4
+        unit: '%'
+        tolerance: 0.03
+        correctFeedback: >-
+          At $Q = 10$, $\sqrt{4Q^2 - 1} = \sqrt{399} \approx 19.975$, so $\exp(-\pi/19.975) = \exp(-0.1573) \approx 0.8545 = 85.4\%$. The mass swings nearly twice as far as its final equilibrium $F_0/k$ before ringing down.
+        wrongFeedback: >-
+          Evaluate $\exp\!\big(-\pi/\sqrt{4Q^2 - 1}\big)$ at $Q = 10$ and multiply by $100$ to express the fractional overshoot as a percentage.
+        commonWrong:
+          - value: 0
+            feedback: >-
+              Monotonic glide with zero overshoot occurs only at critical damping ($Q = 1/2$) or heavier. At $Q = 10$ the mass arrives at $F_0/k$ with substantial velocity and overshoots by $85.4\%$.
+            misconception: MC-response-follows-force-shape
+          - value: 185.4
+            feedback: >-
+              $185.4\%$ is the total peak displacement $x_{\max}/(F_0/k) = 1 + 0.854$. The **fractional overshoot** above $F_0/k$ is the excess alone: $85.4\%$.
+          - value: 14.6
+            feedback: >-
+              $14.6\% = 1 - \exp(-\pi/\sqrt{399})$ is the half-period two-kick residual, not the step-response overshoot $\exp(-\pi/\sqrt{399}) = 85.4\%$.
+
+      - label: c
+        type: open
+        points: 8
+        objectives: [OBJ-5.1-1, OBJ-5.1-2]
+        prompt: >-
+          Evaluate the convolution integral $x(t) = \int_0^t G(t - t')F_0\,\mathrm{d}t'$ directly for $t \ge 0$ to prove that
+          $$x(t) = \frac{F_0}{k}\left[1 - e^{-\gamma t/2}\left(\cos\omega_d t + \frac{\gamma}{2\omega_d}\sin\omega_d t\right)\right].$$
+          Check the dimensions of your result and verify the two immediate limits $t \to \infty$ and $\gamma \to 0$.
+        solution:
+          - kind: law
+            text: >-
+              By linearity, time invariance, and causality, $x(t) = \int_0^t G(t - t')F_0\,\mathrm{d}t'$ with $G(u) = \dfrac{e^{-\gamma u/2}\sin(\omega_d u)}{m\omega_d}$ for $u \ge 0$.
+          - kind: manipulation
+            text: >-
+              Substitute $u = t - t'$ ($\mathrm{d}t' = -\mathrm{d}u$, limits $t \to 0$ become $0 \to t$):
+              $x(t) = \dfrac{F_0}{m\omega_d}\int_0^t e^{-au}\sin(\omega_d u)\,\mathrm{d}u$, where $a \equiv \gamma/2$.
+              Using $\int e^{-au}\sin(\omega_d u)\,\mathrm{d}u = \dfrac{e^{-au}(-a\sin\omega_d u - \omega_d\cos\omega_d u)}{a^2 + \omega_d^2}$ (verified directly by differentiation, or via $\Imag\int e^{(-a + \ii\omega_d)u}\,\mathrm{d}u$) together with $a^2 + \omega_d^2 = \dfrac{\gamma^2}{4} + \left(\wnat^2 - \dfrac{\gamma^2}{4}\right) = \wnat^2 = \dfrac{k}{m}$:
+              $x(t) = \dfrac{F_0}{m\omega_d\wnat^2}\left[\omega_d - e^{-\gamma t/2}\left(\omega_d\cos\omega_d t + \dfrac{\gamma}{2}\sin\omega_d t\right)\right] = \dfrac{F_0}{k}\left[1 - e^{-\gamma t/2}\left(\cos\omega_d t + \dfrac{\gamma}{2\omega_d}\sin\omega_d t\right)\right]$.
+          - kind: units
+            text: >-
+              $[F_0/k] = \mathrm{N}/(\mathrm{N\,m^{-1}}) = \mathrm{m}$, while $\gamma/\omega_d$, $\gamma t$, and $\omega_d t$ are all dimensionless, so $[x(t)] = \mathrm{m}$.
+          - kind: limit
+            text: >-
+              As $t \to \infty$, $e^{-\gamma t/2} \to 0$, giving $x(\infty) = F_0/k$ (static Hooke equilibrium). As $\gamma \to 0$, $\omega_d \to \wnat$ and $\gamma/(2\omega_d) \to 0$, giving $x(t) \to \dfrac{F_0}{k}(1 - \cos\wnat t)$ — an undamped oscillation between $0$ and $2F_0/k$ about $F_0/k$.
+          - kind: result
+            text: >-
+              $x(t) = \dfrac{F_0}{k}\left[1 - e^{-\gamma t/2}\left(\cos\omega_d t + \dfrac{\gamma}{2\omega_d}\sin\omega_d t\right)\right]$, with $[x] = \mathrm{m}$, $x(\infty) = F_0/k$, and undamped limit $(F_0/k)(1 - \cos\wnat t)$.
+        rubric:
+          - text: >-
+              Changes variable to $u = t - t'$ and evaluates $\int_0^t e^{-\gamma u/2}\sin(\omega_d u)\,\mathrm{d}u$ cleanly (by parts or complex exponentials).
+            weight: 3
+          - text: >-
+              Uses $(\gamma/2)^2 + \omega_d^2 = \wnat^2 = k/m$ to simplify the prefactor to $F_0/k$ and obtain the exact bracketed expression.
+            weight: 3
+          - text: >-
+              Checks units ($[F_0/k] = \mathrm{m}$) and verifies both immediate limits $t \to \infty$ ($F_0/k$) and $\gamma \to 0$ ($(F_0/k)(1 - \cos\wnat t)$).
+            weight: 2
+
+      - label: d
+        type: open
+        points: 8
+        objectives: [OBJ-5.1-2]
+        prompt: >-
+          Locate the first maximum $t_1 > 0$ of the step response $x(t)$ and prove that the fractional overshoot $\dfrac{x(t_1) - F_0/k}{F_0/k}$ equals $\exp\!\left(-\dfrac{\pi\gamma}{2\omega_d}\right) = \exp\!\left(-\dfrac{\pi}{\sqrt{4Q^2 - 1}}\right)$, a function of $Q$ alone. A galvanometer needle must reach its final reading as fast as possible without ever passing it: specify the required $Q$, and perform **limit checks** as $Q \to \infty$ (undamped) and $Q \to (1/2)^+$ (approaching critical damping), stating what happens for $Q$ slightly below $1/2$.
+        solution:
+          - kind: law
+            text: >-
+              By the Fundamental Theorem of Calculus on $x(t) = F_0\int_0^t G(u)\,\mathrm{d}u$ (or direct differentiation of part c), the velocity is $\dot{x}(t) = F_0 G(t) = \dfrac{F_0}{m\omega_d}e^{-\gamma t/2}\sin(\omega_d t)$.
+          - kind: manipulation
+            text: >-
+              Extrema occur where $\dot{x}(t) = 0 \implies \sin(\omega_d t) = 0$, so the first positive maximum lands at $\omega_d t_1 = \pi \implies t_1 = \dfrac{\pi}{\omega_d} = \dfrac{T_d}{2}$ (a half damped period).
+              Evaluating $x(t_1)$ with $\cos(\pi) = -1$ and $\sin(\pi) = 0$:
+              $x(t_1) = \dfrac{F_0}{k}\left[1 - e^{-\pi\gamma/(2\omega_d)}(-1 + 0)\right] = \dfrac{F_0}{k}\left[1 + e^{-\pi\gamma/(2\omega_d)}\right]$.
+              Hence the fractional overshoot is $\delta_{\mathrm{os}} = \dfrac{x(t_1) - F_0/k}{F_0/k} = \exp\!\left(-\dfrac{\pi\gamma}{2\omega_d}\right)$.
+              Substituting $\omega_d = \sqrt{\wnat^2 - \gamma^2/4} = \dfrac{\gamma}{2}\sqrt{4Q^2 - 1}$ gives $\dfrac{\pi\gamma}{2\omega_d} = \dfrac{\pi}{\sqrt{4Q^2 - 1}}$, so $\delta_{\mathrm{os}} = \exp\!\left(-\dfrac{\pi}{\sqrt{4Q^2 - 1}}\right)$ depends solely on $Q$.
+              For the galvanometer needle, **critical damping** $Q = 1/2$ ($\gamma = 2\wnat$) gives the fastest possible approach with zero overshoot.
+          - kind: limit
+            text: >-
+              (1) Undamped limit $Q \to \infty$: $\pi/\sqrt{4Q^2 - 1} \to 0$, so $\delta_{\mathrm{os}} \to e^0 = 1$ ($100\%$ overshoot, peaking at $2F_0/k$ as in part c).
+              (2) Critical-damping limit $Q \to (1/2)^+$: $\sqrt{4Q^2 - 1} \to 0^+$, so $\delta_{\mathrm{os}} = \exp(-\pi/\sqrt{4Q^2 - 1}) \to 0$ exponentially fast (faster than any power of $Q - 1/2$); slightly above $1/2$ the overshoot is already tiny (e.g., at $Q = 0.55$, $\delta_{\mathrm{os}} \approx 0.1\%$). For $Q < 1/2$ (overdamped), overshoot remains identically zero, **but** the slow overdamped root $|r_+| < \wnat$ makes the needle sluggishly approach its reading more slowly than at $Q = 1/2$.
+          - kind: result
+            text: >-
+              $t_1 = \pi/\omega_d$ with fractional overshoot $\exp\!\big(-\pi/\sqrt{4Q^2 - 1}\big)$; specify $Q = 1/2$ (critical damping) for the fastest non-overshooting galvanometer, since $Q \to \infty$ gives $100\%$ overshoot, $Q \to (1/2)^+$ sends overshoot rapidly to $0$, and $Q < 1/2$ stays overshoot-free but settles more slowly.
+        rubric:
+          - text: >-
+              Finds $\dot{x}(t) = F_0 G(t)$ (or differentiates $x(t)$) to locate the first maximum at $t_1 = \pi/\omega_d$.
+            weight: 3
+          - text: >-
+              Evaluates $x(t_1)$ to prove fractional overshoot $\exp(-\pi\gamma/(2\omega_d)) = \exp(-\pi/\sqrt{4Q^2 - 1})$ depends on $Q$ alone.
+            weight: 3
+          - text: >-
+              Specifies $Q = 1/2$ for the galvanometer and verifies both limits $Q \to \infty$ ($100\%$) and $Q \to (1/2)^+$ (rapidly vanishing overshoot, sluggish settling for $Q < 1/2$).
+            weight: 2
+
+  - id: Q-5-bagrut-2
+    type: bagrut
+    level: bagrut
+    title: >-
+      Two timed kicks and optimal timing
+    prompt: >-
+      An underdamped oscillator ($m$, $\gamma = b/m$, $\wnat = \sqrt{k/m}$, $Q = \wnat/\gamma > 1/2$, $\omega_d = \sqrt{\wnat^2 - \gamma^2/4}$, $T_d = 2\pi/\omega_d$) starts at rest at equilibrium. It receives two identical brief kicks, each of impulse $J$: the first at $t = 0$ and the second a time $\tau > 0$ later, so $F(t) = J\,\delta(t) + J\,\delta(t - \tau)$.
+    parts:
+      - label: a
+        type: mc
+        points: 4
+        objectives: [OBJ-5.1-2, OBJ-5.1-4]
+        prompt: >-
+          During the interval $0 < t < \tau$, before the second kick arrives, how does the displacement $x(t)$ compare with a single-kick response, and why?
+        choices:
+          - text: >-
+              It is **identically** $J\,G(t)$, completely independent of $\tau$, because causality ($G(t - \tau) = 0$ for $t < \tau$) forbids any influence from the future second kick.
+            correct: true
+            feedback: >-
+              Right. Superposition gives $x(t) = J\,G(t) + J\,G(t - \tau)$, and because $G$ is strictly causal, $G(t - \tau) = 0$ for every $t < \tau$. The mass cannot anticipate the second kick before $t = \tau$.
+          - text: >-
+              It is already slightly smaller than $J\,G(t)$ if $\tau = T_d/2$, because destructive interference begins before $t = \tau$.
+            feedback: >-
+              Destructive interference between the two responses begins **only at $t = \tau$** once the second kick actually happens. Before $t = \tau$, the second term is identically zero by causality.
+          - text: >-
+              It equals $2J\,G(t)$, because the total impulse delivered over all time is $2J$.
+            feedback: >-
+              The total impulse over all time is $2J$, **but** at $t < \tau$ the second kick has not occurred yet; causality allows $x(t)$ to depend only on impulses at $t' \le t$.
+          - text: >-
+              It equals $0$ until $t = \tau$, because the oscillator waits for both impulses before oscillating.
+            feedback: >-
+              The first kick at $t = 0$ immediately starts the causal ringdown $J\,G(t)$ for all $t > 0$.
+
+      - label: b
+        type: numeric
+        points: 5
+        objectives: [OBJ-5.1-2]
+        prompt: >-
+          For $Q = 10$ and full-period spacing $\tau = T_d = 2\pi/\omega_d$, what is the dimensionless ratio $R(T_d)$ of the oscillation envelope immediately after the second kick ($t = T_d^+$) to the envelope of a single kick?
+        answer: 1.73
+        unit: ''
+        tolerance: 0.03
+        correctFeedback: >-
+          After one full period $T_d$, both kicks oscillate in phase ($\sin(\omega_d t - 2\pi) = \sin(\omega_d t)$), while the first kick has decayed by $\exp(-\gamma T_d/2) = \exp(-2\pi/\sqrt{4Q^2 - 1})$. At $Q = 10$, $\exp(-2\pi/\sqrt{399}) \approx 0.730$, giving $R(T_d) = 1 + 0.730 = 1.73$.
+        wrongFeedback: >-
+          Add the unit amplitude of the fresh second kick to the decayed amplitude $\exp(-\gamma T_d/2) = \exp(-2\pi/\sqrt{4Q^2 - 1})$ of the first kick at $Q = 10$.
+        commonWrong:
+          - value: 2
+            feedback: >-
+              $2.0$ ignores damping during the first period $T_d$. At $Q = 10$, the first kick decays to $0.73$ before the second arrives, giving $1 + 0.73 = 1.73$, not $2.0$.
+          - value: 0.73
+            feedback: >-
+              $0.73 = e^{-\gamma T_d/2}$ is the decayed amplitude of the first kick alone. Adding the second kick in phase gives $1 + 0.73 = 1.73$.
+          - value: 0.15
+            feedback: >-
+              $0.15 \approx 1 - e^{-\pi/(2Q)}$ is the **half-period** ($\tau = T_d/2$) antiphase residual, not the full-period ($\tau = T_d$) constructive sum $1 + e^{-\pi/Q} = 1.73$.
+
+      - label: c
+        type: open
+        points: 8
+        objectives: [OBJ-5.1-2]
+        prompt: >-
+          For $t > \tau$, rewrite $x(t) = J\,G(t) + J\,G(t - \tau)$ in terms of $s = t - \tau > 0$ as a single decaying sinusoid $\dfrac{J}{m\omega_d}R(\tau)\,e^{-\gamma s/2}\sin(\omega_d s + \alpha)$, and derive the exact envelope-ratio formula
+          $$R(\tau) = \sqrt{1 + 2e^{-\gamma\tau/2}\cos(\omega_d\tau) + e^{-\gamma\tau}}.$$
+          Evaluate $R(T_d/2)$ at $Q = 10$, explain why half-period spacing never cancels the motion completely at any finite $Q$, and state two distinct ways to achieve exact cancellation for $t > T_d/2$.
+        solution:
+          - kind: law
+            text: >-
+              By superposition and time invariance, $x(t) = J\,G(t) + J\,G(t - \tau)$ for $t > \tau$, where $G(u) = \dfrac{e^{-\gamma u/2}\sin(\omega_d u)}{m\omega_d}$.
+          - kind: manipulation
+            text: >-
+              Set $s = t - \tau > 0$ so $t = s + \tau$, and factor out the common decay $e^{-\gamma s/2}$:
+              $x(s + \tau) = \dfrac{J}{m\omega_d}e^{-\gamma s/2}\left[e^{-\gamma\tau/2}\sin(\omega_d s + \omega_d\tau) + \sin(\omega_d s)\right]$.
+              The bracket is the superposition of two same-frequency sinusoids of amplitudes $A_1 = e^{-\gamma\tau/2}$ and $A_2 = 1$ with phase difference $\delta = \omega_d\tau$. By phasor addition (or expanding $\sin(\omega_d s + \omega_d\tau) = \sin\omega_d s\cos\omega_d\tau + \cos\omega_d s\sin\omega_d\tau$), their combined amplitude is
+              $R(\tau) = \sqrt{(1 + e^{-\gamma\tau/2}\cos\omega_d\tau)^2 + (e^{-\gamma\tau/2}\sin\omega_d\tau)^2} = \sqrt{1 + 2e^{-\gamma\tau/2}\cos(\omega_d\tau) + e^{-\gamma\tau}}$,
+              with phase $\tan\alpha = \dfrac{e^{-\gamma\tau/2}\sin(\omega_d\tau)}{1 + e^{-\gamma\tau/2}\cos(\omega_d\tau)}$.
+          - kind: formula
+            text: >-
+              At $\tau = T_d/2 = \pi/\omega_d$, $\cos(\pi) = -1$, so $R(T_d/2) = \sqrt{(1 - e^{-\gamma T_d/4})^2} = 1 - \exp\!\left(-\dfrac{\pi\gamma}{2\omega_d}\right) = 1 - \exp\!\left(-\dfrac{\pi}{\sqrt{4Q^2 - 1}}\right)$. At $Q = 10$, $R(T_d/2) = 1 - 0.8545 \approx 0.146 \approx 15\%$. Because $e^{-\gamma T_d/4} < 1$ for every finite $Q$, the first kick has already shrunk before the second arrives, so two equal kicks in antiphase cannot subtract to zero. Exact cancellation ($x(t) = 0$ for $t > T_d/2$) occurs either (i) in the undamped limit $Q \to \infty$ ($\gamma = 0$), or (ii) at any finite $Q$ by reducing the second impulse to $J_2 = J\exp\!\big(-\pi\gamma/(2\omega_d)\big)$ to match the decayed amplitude of the first.
+          - kind: result
+            text: >-
+              $R(\tau) = \sqrt{1 + 2e^{-\gamma\tau/2}\cos(\omega_d\tau) + e^{-\gamma\tau}}$, giving $R(T_d/2) = 1 - \exp(-\pi/\sqrt{4Q^2 - 1}) \approx 0.146$ at $Q = 10$; finite damping prevents exact cancellation for equal kicks, which requires either $\gamma \to 0$ or a weaker second kick $J_2 = J\exp(-\pi\gamma/(2\omega_d))$.
+        rubric:
+          - text: >-
+              Factors out $e^{-\gamma(t-\tau)/2}$ and applies phasor/trigonometric addition to derive $R(\tau) = \sqrt{1 + 2e^{-\gamma\tau/2}\cos(\omega_d\tau) + e^{-\gamma\tau}}$.
+            weight: 3
+          - text: >-
+              Evaluates $R(T_d/2) = 1 - \exp(-\pi/\sqrt{4Q^2 - 1}) \approx 0.15$ at $Q = 10$ and explains clearly why finite damping breaks exact cancellation.
+            weight: 3
+          - text: >-
+              Identifies both exact-cancellation conditions: zero damping ($Q \to \infty$) or scaling the second kick down to $J_2 = J\exp(-\pi\gamma/(2\omega_d))$.
+            weight: 2
+
+      - label: d
+        type: open
+        points: 8
+        objectives: [OBJ-5.1-2, OBJ-5.1-4]
+        prompt: >-
+          You may choose $\tau \ge 0$ freely to make the envelope ratio $R(\tau)$ immediately after the second kick as **large** as possible for two kicks of fixed impulse $J$. Is $\tau = T_d$ optimal? Differentiate $R(\tau)^2$ with respect to $\tau$ to prove your answer both **globally** (over all $\tau \ge 0$) and **locally** (near $\tau \approx T_d$), identify the two competing physical effects, and perform **limit checks** as $Q \to \infty$ ($\gamma \to 0$) and as $\tau \to \infty$.
+        solution:
+          - kind: law
+            text: >-
+              Start from $R(\tau)^2 = 1 + 2e^{-\gamma\tau/2}\cos(\omega_d\tau) + e^{-\gamma\tau}$, which balances two competing effects: **phase alignment** $\cos(\omega_d\tau)$ (favouring $\tau = 0, T_d, 2T_d, \dots$) against **exponential decay** $e^{-\gamma\tau/2}$ of the first kick (favouring smaller $\tau$).
+          - kind: manipulation
+            text: >-
+              **Global maximum:** Since $\cos(\omega_d\tau) \le 1$ and $e^{-\gamma\tau/2} \le 1$ for all $\tau \ge 0$ (strictly $< 1$ for $\tau > 0$), $R(\tau) \le 1 + e^{-\gamma\tau/2} \le 2$, with the unique global maximum $R(0) = 2$ at $\tau = 0$ (deliver both kicks together before any energy decays!).
+              **Local behaviour near $\tau = T_d$:** Differentiate $R(\tau)^2$:
+              $\dfrac{\mathrm{d}}{\mathrm{d}\tau}[R(\tau)^2] = -e^{-\gamma\tau/2}\left[\gamma\cos(\omega_d\tau) + 2\omega_d\sin(\omega_d\tau) + \gamma e^{-\gamma\tau/2}\right]$.
+              Evaluate right at $\tau = T_d = 2\pi/\omega_d$ (where $\cos 2\pi = 1$ and $\sin 2\pi = 0$):
+              $\left.\dfrac{\mathrm{d}(R^2)}{\mathrm{d}\tau}\right|_{\tau = T_d} = -\gamma e^{-\gamma T_d/2}\left(1 + e^{-\gamma T_d/2}\right) < 0$.
+              Because the slope is strictly **negative** at $\tau = T_d$, $\tau = T_d$ is **not** even a local maximum! Setting the derivative to zero requires $\sin(\omega_d\tau) = -\dfrac{\gamma}{2\omega_d}\big(\cos(\omega_d\tau) + e^{-\gamma\tau/2}\big) < 0$, placing the local maximum **slightly earlier than $T_d$** (by $\Delta\tau \approx \gamma/\omega_d^2 \sim T_d/(2\pi Q)$ for high $Q$): hitting slightly early sacrifices a second-order cosine loss in phase alignment to gain a first-order saving in decay!
+          - kind: limit
+            text: >-
+              (1) Undamped limit $Q \to \infty$ ($\gamma \to 0$): the decay penalty disappears, $\left.\mathrm{d}(R^2)/\mathrm{d}\tau\right|_{T_d} \to 0$, the local maximum moves onto $\tau = T_d$, and every integer period $\tau = n T_d$ ties the global maximum $R = 2$.
+              (2) Long-delay limit $\tau \to \infty$ ($\gamma\tau \gg 1$): $e^{-\gamma\tau/2} \to 0$, so $R(\tau) \to 1$ regardless of phase — the first kick has died out completely before the second arrives, leaving only a single fresh kick.
+          - kind: result
+            text: >-
+              $\tau = T_d$ is neither globally nor locally optimal: the global maximum is $\tau = 0$ ($R = 2$), and the local peak near one period sits strictly earlier than $T_d$ because $\left.\mathrm{d}(R^2)/\mathrm{d}\tau\right|_{T_d} = -\gamma e^{-\gamma T_d/2}(1 + e^{-\gamma T_d/2}) < 0$; as $Q \to \infty$ all $\tau = nT_d$ tie at $R = 2$, while as $\tau \to \infty$, $R \to 1$.
+        rubric:
+          - text: >-
+              Identifies the two competing effects (phase alignment vs decay) and proves $\tau = 0$ ($R = 2$) is the unique global maximum for $\gamma > 0$.
+            weight: 3
+          - text: >-
+              Differentiates $R(\tau)^2$ to show $\left.\mathrm{d}(R^2)/\mathrm{d}\tau\right|_{T_d} < 0$, proving the local peak lies strictly earlier than $T_d$.
+            weight: 3
+          - text: >-
+              Performs both limit checks: $Q \to \infty$ (local peak returns to $T_d$ with $R = 2$) and $\tau \to \infty$ ($R \to 1$, first kick forgotten).
+            weight: 2
+
+  - id: Q-5-bagrut-3
+    type: bagrut
+    level: bagrut
+    title: >-
+      Frequency response, the conjugate sign, and the series RLC circuit
+    prompt: >-
+      A series $RLC$ circuit with inductance $L = 10\,\mathrm{mH}$, resistance $R = 2.0\,\Omega$, and capacitance $C = 1.0\,\mu\mathrm{F}$ is driven by a voltage source $V(t)$, so the capacitor charge $q(t)$ satisfies $L\ddot{q} + R\dot{q} + (1/C)q = V(t)$ — identical in form to the mechanical oscillator $m\ddot{x} + b\dot{x} + kx = F(t)$. Throughout, use the course forward Fourier convention $\hat{f}(\omega) = \int_{-\infty}^{\infty} f(t)e^{-\ii\omega t}\,\mathrm{d}t$.
+    parts:
+      - label: a
+        type: mc
+        points: 4
+        objectives: [OBJ-5.1-3]
+        prompt: >-
+          The Fourier transform of the mechanical impulse response is $H(\omega) = \hat{G}(\omega) = \dfrac{1/m}{\wnat^2 - \omega^2 + \ii\gamma\omega}$, whereas Module 02's steady-state phasor for $F(t) = \Real[F_0 e^{-\ii\omega t}]$ is $X(\omega) = \dfrac{F_0/m}{\wnat^2 - \omega^2 - \ii\gamma\omega}$. Which statement correctly connects $X(\omega)$ and $H(\omega)$?
+        choices:
+          - text: >-
+              $X(\omega) = F_0 H(\omega)^* = F_0 H(-\omega)$, because the course time factor $e^{-\ii\omega t}$ occupies the $-\omega$ half of the forward Fourier spectrum and reality of $G(t)$ enforces $H(-\omega) = H(\omega)^*$.
+            correct: true
+            feedback: >-
+              Right. Under $\hat{f}(\omega) = \int f(t)e^{-\ii\omega t}\,\mathrm{d}t$, a harmonic signal $e^{-\ii\omega_1 t}$ produces a delta spike at $\omega = -\omega_1$, so $\hat{x} = H\hat{F}$ weights the course phasor by $H(-\omega_1) = H(\omega_1)^*$.
+          - text: >-
+              $X(\omega) = F_0 H(\omega)$ directly, and the opposite sign on $\ii\gamma\omega$ is a negligible approximation.
+            feedback: >-
+              The opposite sign flips the phase lag into a phase **lead** — a qualitative error that turns a causal response into an acausal one! The exact relation is $X(\omega) = F_0 H(\omega)^*$.
+          - text: >-
+              $X(\omega) = -F_0 H(\omega)$, because the restoring force $-kx$ carries a minus sign.
+            feedback: >-
+              Multiplying by $-1$ flips the real part $\wnat^2 - \omega^2$ as well as $\ii\gamma\omega$. Comparing denominators shows only $\ii\gamma\omega$ changes sign, which is complex conjugation: $X(\omega) = F_0 H(\omega)^*$.
+          - text: >-
+              $X(\omega)$ and $H(\omega)$ are unrelated because $X(\omega)$ applies to periodic drives while $H(\omega)$ applies only to aperiodic pulses.
+            feedback: >-
+              They describe the exact same LTI system! Sinusoidal steady state is simply evaluating the transfer function at a single frequency, giving $X(\omega) = F_0 H(-\omega) = F_0 H(\omega)^*$.
+
+      - label: b
+        type: numeric
+        points: 5
+        objectives: [OBJ-5.1-5]
+        prompt: >-
+          For the series $RLC$ circuit ($L = 10\,\mathrm{mH}$, $R = 2.0\,\Omega$, $C = 1.0\,\mu\mathrm{F}$), compute the natural cyclic resonant frequency $f_0 = \wnat/(2\pi)$ in $\mathrm{kHz}$.
+        answer: 1.59
+        unit: kHz
+        tolerance: 0.03
+        correctFeedback: >-
+          Translating $\wnat = \sqrt{k/m}$ gives $\wnat = \dfrac{1}{\sqrt{LC}} = \dfrac{1}{\sqrt{(1.0 \times 10^{-2}\,\mathrm{H})(1.0 \times 10^{-6}\,\mathrm{F})}} = 1.0 \times 10^4\,\mathrm{rad\,s^{-1}}$, so $f_0 = \dfrac{1.0 \times 10^4}{2\pi} \approx 1592\,\mathrm{Hz} = 1.59\,\mathrm{kHz}$.
+        wrongFeedback: >-
+          Compute $\wnat = 1/\sqrt{LC}$ in $\mathrm{rad\,s^{-1}}$, divide by $2\pi$ to obtain $f_0$ in $\mathrm{Hz}$, and express the result in $\mathrm{kHz}$.
+        commonWrong:
+          - value: 10
+            feedback: >-
+              $10 \times 10^3\,\mathrm{rad\,s^{-1}} = 1/\sqrt{LC}$ is the **angular** frequency $\wnat$. Divide by $2\pi$ to convert to cyclic frequency $f_0 = 1.59\,\mathrm{kHz}$.
+          - value: 1592
+            feedback: >-
+              $1592\,\mathrm{Hz}$ is the frequency in hertz. Divide by $1000$ to express the answer in $\mathrm{kHz}$: $1.59\,\mathrm{kHz}$.
+          - value: 3.18
+            feedback: >-
+              $3.18\,\mathrm{kHz} = 1/(\pi\sqrt{LC})$ divides by $\pi$ instead of $2\pi$. Divide $\wnat$ by $2\pi$ to get $1.59\,\mathrm{kHz}$.
+
+      - label: c
+        type: open
+        points: 8
+        objectives: [OBJ-5.1-3]
+        prompt: >-
+          Evaluate the forward Fourier integral $H(\omega) = \hat{G}(\omega) = \int_0^\infty G(t)e^{-\ii\omega t}\,\mathrm{d}t$ directly from $G(t) = \dfrac{e^{-\gamma t/2}\sin(\omega_d t)}{m\omega_d}\Theta(t)$ by splitting $\sin(\omega_d t)$ into complex exponentials and applying Module 04's one-sided exponential transform pair twice. Confirm the $+\ii\gamma\omega$ sign in the denominator and verify the SI units of $H(\omega)$.
+        solution:
+          - kind: law
+            text: >-
+              Use Euler's identity $\sin(\omega_d t) = \dfrac{e^{+\ii\omega_d t} - e^{-\ii\omega_d t}}{2\ii}$ and the one-sided exponential pair $\int_0^\infty e^{-\alpha t}\,\mathrm{d}t = \dfrac{1}{\alpha}$ for $\Real(\alpha) > 0$.
+          - kind: manipulation
+            text: >-
+              Substitute $\sin(\omega_d t)$ into the forward transform:
+              $H(\omega) = \dfrac{1}{2\ii m\omega_d}\int_0^\infty \left[e^{-(\gamma/2 + \ii(\omega - \omega_d))t} - e^{-(\gamma/2 + \ii(\omega + \omega_d))t}\right]\mathrm{d}t$.
+              Since $\gamma/2 > 0$, both exponentials vanish as $t \to \infty$, giving
+              $H(\omega) = \dfrac{1}{2\ii m\omega_d}\left(\dfrac{1}{\gamma/2 + \ii(\omega - \omega_d)} - \dfrac{1}{\gamma/2 + \ii(\omega + \omega_d)}\right)$.
+              Combine over the common denominator: the numerator is $[\gamma/2 + \ii(\omega + \omega_d)] - [\gamma/2 + \ii(\omega - \omega_d)] = 2\ii\omega_d$, which cancels $2\ii\omega_d$ outside leaving $1/m$. The denominator is
+              $\left(\dfrac{\gamma}{2} + \ii\omega\right)^2 - (\ii\omega_d)^2 = \dfrac{\gamma^2}{4} + \ii\gamma\omega - \omega^2 + \omega_d^2 = \wnat^2 - \omega^2 + \ii\gamma\omega$,
+              using $\omega_d^2 + \gamma^2/4 = \wnat^2$. The $+\ii\gamma\omega$ sign comes directly from the minus sign in $e^{-\ii\omega t}$ producing $+\ii\omega$ inside $\alpha = \gamma/2 + \ii\omega$.
+          - kind: units
+            text: >-
+              $[H(\omega)] = \left[\dfrac{1}{m\wnat^2}\right] = \dfrac{1}{\mathrm{kg\,s^{-2}}} = \dfrac{\mathrm{m}}{\mathrm{N}}$, matching $[\int G(t)\,\mathrm{d}t] = [G]\cdot\mathrm{s} = (\mathrm{m\,N^{-1}\,s^{-1}})\cdot\mathrm{s} = \mathrm{m\,N^{-1}}$.
+          - kind: result
+            text: >-
+              $H(\omega) = \dfrac{1/m}{\wnat^2 - \omega^2 + \ii\gamma\omega}$, with $+\ii\gamma\omega$ fixed by the forward kernel $e^{-\ii\omega t}$ and SI units $\mathrm{m\,N^{-1}}$.
+        rubric:
+          - text: >-
+              Splits $\sin(\omega_d t) = (e^{\ii\omega_d t} - e^{-\ii\omega_d t})/(2\ii)$ and evaluates both one-sided exponential integrals cleanly.
+            weight: 3
+          - text: >-
+              Combines the fractions, cancels $2\ii\omega_d$, and uses $\omega_d^2 + \gamma^2/4 = \wnat^2$ to obtain $(1/m)/(\wnat^2 - \omega^2 + \ii\gamma\omega)$.
+            weight: 3
+          - text: >-
+              Confirms the $+\ii\gamma\omega$ sign from the $e^{-\ii\omega t}$ kernel and verifies $[H(\omega)] = \mathrm{m\,N^{-1}}$.
+            weight: 2
+
+      - label: d
+        type: open
+        points: 8
+        objectives: [OBJ-5.1-3, OBJ-5.1-5]
+        prompt: >-
+          Using the dictionary $m \leftrightarrow L$, $b \leftrightarrow R$, $k \leftrightarrow 1/C$, $x \leftrightarrow q$, $F \leftrightarrow V$, write the exact charge frequency response $H_q(\omega) = \hat{q}(\omega)/\hat{V}(\omega)$ and compute $Q$ together with the mechanical parameters $(m, b, k)$ that yield the numerically identical $G(t)$ (with $x$ in metres, $F$ in newtons, $q$ in coulombs, $V$ in volts). Perform **three limit checks** on $H_q(\omega)$ — at $\omega \to 0$, $\omega = \wnat$, and $\omega \to \infty$ — and interpret each physically in terms of the circuit elements $L$, $R$, and $C$.
+        solution:
+          - kind: law
+            text: >-
+              Applying $m \to L$, $b \to R$, $k \to 1/C$ to $H(\omega) = (1/m)/(\wnat^2 - \omega^2 + \ii\gamma\omega)$ gives $H_q(\omega) = \dfrac{1/L}{\wnat^2 - \omega^2 + \ii\gamma\omega} = \dfrac{1}{1/C - L\omega^2 + \ii R\omega}$, with $\wnat = 1/\sqrt{LC}$, $\gamma = R/L$, and $Q = \wnat/\gamma = \sqrt{L/C}/R$.
+          - kind: substitution
+            text: >-
+              With $L = 10\,\mathrm{mH} = 0.010\,\mathrm{H}$, $R = 2.0\,\Omega$, and $C = 1.0\,\mu\mathrm{F} = 1.0 \times 10^{-6}\,\mathrm{F}$:
+              $\wnat = 1.0 \times 10^4\,\mathrm{rad\,s^{-1}}$, $\gamma = R/L = 2.0 / 0.010 = 200\,\mathrm{s^{-1}}$, and $Q = 10^4 / 200 = 50$.
+              The numerically identical mechanical oscillator has $m = 0.010\,\mathrm{kg}$ ($10\,\mathrm{g}$), $b = 2.0\,\mathrm{kg\,s^{-1}}$, and $k = 1/C = 1.0 \times 10^6\,\mathrm{N\,m^{-1}}$ (checking: $\sqrt{k/m} = 10^4\,\mathrm{rad\,s^{-1}}$ and $\sqrt{mk}/b = 100/2.0 = 50$).
+          - kind: limit
+            text: >-
+              (1) DC limit $\omega \to 0$: $H_q(0) = C = 1.0\,\mu\mathrm{C\,V^{-1}}$ — at zero frequency the inductor acts as a short circuit, zero steady current flows through the resistor, and the full voltage sits across the capacitor ($q = C V$).
+              (2) Resonance $\omega = \wnat$: $H_q(\wnat) = \dfrac{1}{\ii R\wnat}$, so $|H_q(\wnat)| = Q C = 50\,\mu\mathrm{C\,V^{-1}}$ — inductive and capacitive voltages cancel ($L\wnat^2 = 1/C$), only $R$ limits the current, and the capacitor charge is amplified by $Q = 50$.
+              (3) High-frequency limit $\omega \to \infty$: $H_q(\omega) \sim -\dfrac{1}{L\omega^2} \to 0$ — the inductor's back-EMF ($L\ddot{q}$, electrical inertia) blocks rapid current reversals so negligible charge accumulates on the capacitor.
+          - kind: result
+            text: >-
+              $H_q(\omega) = (1/C - L\omega^2 + \ii R\omega)^{-1}$, $Q = 50$, equivalent $(m, b, k) = (0.010\,\mathrm{kg}, 2.0\,\mathrm{kg\,s^{-1}}, 1.0 \times 10^6\,\mathrm{N\,m^{-1}})$, with limits $H_q(0) = C$, $|H_q(\wnat)| = Q C = 50\,\mu\mathrm{C\,V^{-1}}$, and $H_q(\omega) \sim -1/(L\omega^2) \to 0$ as $\omega \to \infty$.
+        rubric:
+          - text: >-
+              Writes $H_q(\omega) = (1/C - L\omega^2 + \ii R\omega)^{-1}$ accurately from the mechanical–electrical dictionary.
+            weight: 3
+          - text: >-
+              Computes $Q = 50$ and identifies $(m, b, k) = (0.010\,\mathrm{kg}, 2.0\,\mathrm{kg\,s^{-1}}, 1.0 \times 10^6\,\mathrm{N\,m^{-1}})$ with correct units.
+            weight: 3
+          - text: >-
+              Checks and physically interprets all three frequency limits ($\omega \to 0$, $\omega = \wnat$, $\omega \to \infty$) in terms of $C$, $R$, and $L$.
+            weight: 2
+
+  - id: Q-5-bagrut-4
+    type: bagrut
+    level: bagrut
+    title: >-
+      Causality, the advanced Green function, and deconvolution limits
+    prompt: >-
+      A damped mechanical oscillator obeys $m\ddot{x} + b\dot{x} + kx = F(t)$ with $\gamma = b/m > 0$, $\wnat = \sqrt{k/m}$, $Q = \wnat/\gamma > 1/2$, causal Green function $G(t)$ ($G(t) = 0$ for $t < 0$), and frequency response $H(\omega) = \hat{G}(\omega) = \dfrac{1/m}{\wnat^2 - \omega^2 + \ii\gamma\omega}$.
+    parts:
+      - label: a
+        type: mc
+        points: 4
+        objectives: [OBJ-5.1-4]
+        prompt: >-
+          An experimentalist strikes a mechanical resonator and reports a small nonzero signal at $t < 0$ in the recorded impulse response. Before invoking new physics that breaks causality, which pair of mundane experimental artefacts best accounts for a precursor at $t < 0$?
+        choices:
+          - text: >-
+              A trigger-timing offset (assigning $t = 0$ slightly after the finite-width impact began) or acausal digital post-processing (such as a symmetric zero-phase filter or circular FFT wrap-around).
+            correct: true
+            feedback: >-
+              Right. Real hammer impacts have finite duration (so placing $t = 0$ at the peak force puts the rising edge at $t < 0$), and symmetric smoothing filters or periodic FFT deconvolution routinely leak ringing into $t < 0$.
+          - text: >-
+              High quality factor $Q \gg 1$ or strong viscous damping $\gamma > 2\wnat$, either of which lets the mass anticipate the strike.
+            feedback: >-
+              Every passive $(m, b, k)$ system satisfies $G(t) = 0$ for $t < 0$ regardless of $Q$ or damping regime; neither high $Q$ nor overdamping produces motion before the force starts.
+          - text: >-
+              Ringing that persists for $t > 0$ after the hammer has left, which violates causality and leaks backward into $t < 0$.
+            feedback: >-
+              Post-strike ringing for $t > 0$ is ordinary causal memory and never leaks backward into $t < 0$ in a real physical measurement.
+            misconception: MC-memory-violates-causality
+          - text: >-
+              Choosing the $e^{-\ii\omega t}$ Fourier sign convention instead of $e^{+\ii\omega t}$, which reverses the arrow of time.
+            feedback: >-
+              A Fourier sign convention is pure mathematical bookkeeping and cannot move physical motion from $t > 0$ to $t < 0$; both conventions represent the exact same causal $G(t)$.
+
+      - label: b
+        type: numeric
+        points: 5
+        objectives: [OBJ-5.1-3]
+        prompt: >-
+          An engineer attempts naive deconvolution $\hat{F}_{\mathrm{rec}}(\omega) = \hat{x}_{\mathrm{meas}}(\omega)/H(\omega)$ on noisy displacement data from an oscillator with $m = 1.0\,\mathrm{kg}$, $\wnat = 10\,\mathrm{rad\,s^{-1}}$, and $Q = 10$ ($\gamma = 1.0\,\mathrm{s^{-1}}$). Relative to the DC noise amplification factor $1/|H(0)|$, by what dimensionless factor $|H(0)|/|H(\omega)|$ is measurement noise amplified at $\omega = 10\wnat = 100\,\mathrm{rad\,s^{-1}}$?
+        answer: 99
+        unit: ''
+        tolerance: 0.03
+        correctFeedback: >-
+          Since $|H(0)|/|H(\omega)| = \sqrt{\big(1 - (\omega/\wnat)^2\big)^2 + \big(\omega/(Q\wnat)\big)^2}$, setting $\omega/\wnat = 10$ and $Q = 10$ gives $\sqrt{(1 - 100)^2 + 1^2} = \sqrt{9802} \approx 99.0$ — nearly a hundredfold blow-up of high-frequency noise!
+        wrongFeedback: >-
+          Evaluate $|H(0)|/|H(\omega)| = \dfrac{\sqrt{(\wnat^2 - \omega^2)^2 + \gamma^2\omega^2}}{\wnat^2}$ at $\omega = 10\wnat = 100\,\mathrm{rad\,s^{-1}}$, $\wnat = 10\,\mathrm{rad\,s^{-1}}$, and $\gamma = 1.0\,\mathrm{s^{-1}}$.
+        commonWrong:
+          - value: 10
+            feedback: >-
+              $10 = \omega/\wnat$ assumes $|H(\omega)|$ falls off as $1/\omega$ instead of $1/\omega^2$. Because inertia scales with $\omega^2$, the noise amplification grows as $(\omega/\wnat)^2 \approx 99$.
+          - value: 990
+            feedback: >-
+              $990$ multiplies by an extra factor of $Q = 10$. Comparing against **DC** ($|H(0)| = 1/k$, not resonance $Q/k$) gives $|H(0)|/|H(10\wnat)| \approx 99.0$.
+          - value: 0.0101
+            feedback: >-
+              $0.0101 = |H(\omega)|/|H(0)|$ is the attenuation of the **forward** response, not its reciprocal $|H(0)|/|H(\omega)| \approx 99.0$ that amplifies noise during deconvolution.
+
+      - label: c
+        type: open
+        points: 8
+        objectives: [OBJ-5.1-4]
+        prompt: >-
+          First show concisely how the causality condition $G(u) = 0$ for $u < 0$ sets the upper limit $t$ in the convolution integral $x(t) = \int_{-\infty}^{t} G(t - t')F(t')\,\mathrm{d}t'$. Then find the **advanced** Green function $G_{\mathrm{adv}}(t)$ satisfying $m\ddot{G}_{\mathrm{adv}} + b\dot{G}_{\mathrm{adv}} + k G_{\mathrm{adv}} = \delta(t)$ with $G_{\mathrm{adv}}(t) = 0$ for all $t > 0$, and describe the physical motion $G_{\mathrm{adv}}(t)$ represents (both for $\gamma = 0$ and for $\gamma > 0$).
+        solution:
+          - kind: law
+            text: >-
+              The general LTI convolution is $x(t) = \int_{-\infty}^{\infty} G(t - t')F(t')\,\mathrm{d}t'$. Causality requires $G(u) = 0$ whenever $u < 0$.
+          - kind: manipulation
+            text: >-
+              Setting $u = t - t'$, the condition $u < 0$ is equivalent to $t' > t$. Hence the integrand $G(t - t')F(t')$ vanishes identically on $(t, +\infty)$, capping the upper limit at $t$:
+              $x(t) = \int_{-\infty}^{t} G(t - t')F(t')\,\mathrm{d}t'$.
+              Now construct the **advanced** solution with $G_{\mathrm{adv}}(t) = 0$ for $t > 0$ (so $G_{\mathrm{adv}}(0^+) = 0$ and $\dot{G}_{\mathrm{adv}}(0^+) = 0$). Integrating $m\ddot{G}_{\mathrm{adv}} + b\dot{G}_{\mathrm{adv}} + k G_{\mathrm{adv}} = \delta(t)$ across $t = 0$ imposes continuity $G_{\mathrm{adv}}(0^-) = 0$ and the velocity jump $m[\dot{G}_{\mathrm{adv}}(0^+) - \dot{G}_{\mathrm{adv}}(0^-)] = 1 \implies \dot{G}_{\mathrm{adv}}(0^-) = -\dfrac{1}{m}$.
+              For $t < 0$, $G_{\mathrm{adv}}(t)$ satisfies the exact same homogeneous equation $m\ddot{G} + b\dot{G} + kG = 0$, whose general underdamped solution is $e^{-\gamma t/2}(A\cos\omega_d t + B\sin\omega_d t)$. Matching $G_{\mathrm{adv}}(0^-) = 0$ sets $A = 0$, and matching $\dot{G}_{\mathrm{adv}}(0^-) = B\omega_d = -1/m$ gives $B = -\dfrac{1}{m\omega_d}$.
+          - kind: formula
+            text: >-
+              Therefore $G_{\mathrm{adv}}(t) = -\dfrac{e^{-\gamma t/2}\sin(\omega_d t)}{m\omega_d}\Theta(-t) = \dfrac{e^{+\gamma|t|/2}\sin(\omega_d|t|)}{m\omega_d}\Theta(-t)$.
+              Physically, this represents a mass that is **already oscillating before $t = 0$**, timed so that it crosses $x = 0$ at $t = 0^-$ with downward velocity $-1/m$ just as the positive unit kick at $t = 0$ stops it dead at rest for all $t > 0$! For $\gamma = 0$ it oscillates steadily for $t < 0$ and freezes at $t = 0$; for $\gamma > 0$, because damping still removes energy forward in time, its amplitude diverges exponentially as $t \to -\infty$ ($e^{+\gamma|t|/2}$). Using $G_{\mathrm{adv}}$ in convolution makes $x(t)$ depend solely on **future** forces ($t' > t$) — allowing a machine that warns of future kicks without violating energy conservation (it violates causality, not energy).
+          - kind: result
+            text: >-
+              $G(t - t') = 0$ for $t' > t$ caps the convolution at $t$; the advanced Green function is $G_{\mathrm{adv}}(t) = -\dfrac{e^{-\gamma t/2}\sin(\omega_d t)}{m\omega_d}\Theta(-t)$, representing pre-existing oscillation for $t < 0$ (diverging as $t \to -\infty$ when $\gamma > 0$) that the unit kick at $t = 0$ brings to an exact halt for all $t > 0$.
+        rubric:
+          - text: >-
+              Shows cleanly that $G(t - t') = 0$ for $t - t' < 0$ ($t' > t$) truncates the convolution integral at upper limit $t$.
+            weight: 3
+          - text: >-
+              Imposes $G_{\mathrm{adv}}(0^-) = 0$ and $\dot{G}_{\mathrm{adv}}(0^-) = -1/m$ on the homogeneous solution for $t < 0$ to obtain $G_{\mathrm{adv}}(t) = -\dfrac{e^{-\gamma t/2}\sin(\omega_d t)}{m\omega_d}\Theta(-t)$.
+            weight: 3
+          - text: >-
+              Describes the acausal physical motion for $t < 0$ (pre-existing ringing halted at $t = 0$, diverging as $t \to -\infty$ when $\gamma > 0$).
+            weight: 2
+
+      - label: d
+        type: open
+        points: 8
+        objectives: [OBJ-5.1-3, OBJ-5.1-4]
+        prompt: >-
+          Suppose a noisy displacement record has spectrum $\hat{x}_{\mathrm{meas}}(\omega) = H(\omega)\hat{F}(\omega) + \hat{n}(\omega)$, where $\hat{n}(\omega)$ is broadband white measurement noise. Derive the naive deconvolution error $\Delta\hat{F}(\omega) = \hat{F}_{\mathrm{rec}}(\omega) - \hat{F}(\omega)$ under $\hat{F}_{\mathrm{rec}} = \hat{x}_{\mathrm{meas}}/H$, explain why thresholding (zeroing all frequencies where $|H(\omega)| < H_{\min}$) rescues stability, and state precisely what true signal information is sacrificed alongside the noise. Perform **limit checks** on the noise amplification factor $1/|H(\omega)|$ at $\omega \to 0$, $\omega = \wnat$, and $\omega \to \infty$.
+        solution:
+          - kind: law
+            text: >-
+              In frequency space, forward filtering is $\hat{x} = H\hat{F}$, so naive spectral division yields $\hat{F}_{\mathrm{rec}}(\omega) = \dfrac{\hat{x}_{\mathrm{meas}}(\omega)}{H(\omega)} = \hat{F}(\omega) + \dfrac{\hat{n}(\omega)}{H(\omega)}$.
+          - kind: manipulation
+            text: >-
+              The recovered force error is $\Delta\hat{F}(\omega) = \dfrac{\hat{n}(\omega)}{H(\omega)}$, whose magnitude is
+              $|\Delta\hat{F}(\omega)| = \dfrac{|\hat{n}(\omega)|}{|H(\omega)|} = m\sqrt{(\wnat^2 - \omega^2)^2 + \gamma^2\omega^2}\,|\hat{n}(\omega)|$.
+              Because $1/|H(\omega)|$ grows without bound at high $\omega$, dividing even tiny broadband noise by $H(\omega)$ explodes the high-frequency band and buries the true force completely (in the time domain, inverting $m\ddot{x} + b\dot{x} + kx = F$ requires differentiating noisy data **twice**).
+              Zeroing every bin where $|H(\omega)| < H_{\min}$ (effectively applying a cutoff $|\omega| \le \omega_{\max}$) caps the amplification at $1/H_{\min}$ so the recovered force stays bounded — **but** it simultaneously discards all true high-frequency content of $F(t)$ above $\omega_{\max}$, smoothing out sharp edges, rapid corners, and brief impulses shorter than $\sim 1/\omega_{\max}$. (Doing better requires prior knowledge of the signal-to-noise ratio across frequency, as in Wiener filtering / regularisation.)
+          - kind: limit
+            text: >-
+              (1) Low-frequency limit $\omega \to 0$: $1/|H(0)| = m\wnat^2 = k$ — moderate amplification set by static stiffness.
+              (2) Resonance $\omega = \wnat$: $1/|H(\wnat)| = m\gamma\wnat = k/Q$ — the **minimum** noise amplification ($Q$ times quieter than DC), because the resonator strongly amplifies signal near $\wnat$.
+              (3) High-frequency limit $\omega \to \infty$: $1/|H(\omega)| \approx m\omega^2 \to \infty$ — quadratic blow-up driven by the mass inertia term $m\ddot{x}$, which is the frequency band that destroys naive deconvolution.
+          - kind: result
+            text: >-
+              $\Delta\hat{F}(\omega) = \hat{n}(\omega)/H(\omega)$ blows up quadratically as $m\omega^2$ for $\omega \gg \wnat$ (while sitting at $k$ for $\omega \to 0$ and a minimum $k/Q$ at $\omega = \wnat$); thresholding $|H(\omega)| \ge H_{\min}$ bounds the noise at the cost of erasing genuine force variations faster than $\sim 1/\omega_{\max}$.
+        rubric:
+          - text: >-
+              Derives $\Delta\hat{F}(\omega) = \hat{n}(\omega)/H(\omega)$ and expresses $|\Delta\hat{F}|/|\hat{n}| = m\sqrt{(\wnat^2 - \omega^2)^2 + \gamma^2\omega^2}$.
+            weight: 3
+          - text: >-
+              Performs all three limit checks on $1/|H(\omega)|$: $k$ at $\omega \to 0$, minimum $k/Q$ at $\omega = \wnat$, and quadratic blow-up $m\omega^2$ as $\omega \to \infty$.
+            weight: 3
+          - text: >-
+              Explains how thresholding bounds the noise error and identifies precisely what true force features (fast edges / short impulses above $\omega_{\max}$) are lost.
+            weight: 2

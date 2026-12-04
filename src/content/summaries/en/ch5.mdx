@@ -1,0 +1,49 @@
+---
+lang: en
+chapter: 5
+title: 'Module 05 in one page: impulse response and linear systems'
+---
+
+## The big idea
+
+A linear time-invariant (LTI) oscillator is completely characterised by a single curve: its causal impulse response (Green function) $G(t)$, the motion after one unit impulse at $t = 0$. Every arbitrary force $F(t)$ is a train of infinitesimal kicks, so by superposition the response is the causal convolution $x(t) = \int_{-\infty}^{t} G(t - t')\,F(t')\,\mathrm{d}t'$. Taking the Fourier transform converts $G(t)$ into the complex frequency response $H(\omega) = \hat{G}(\omega)$ — Module 02's entire resonance curve in one strike — and turns convolution into multiplication $\hat{x}(\omega) = H(\omega)\hat{F}(\omega)$. The exact same equations transfer unchanged to a series $\mathrm{RLC}$ circuit and, in later modules, to optical imaging and wavelets.
+
+## What to remember
+
+<Formula tex="G(t) = \begin{cases} \dfrac{e^{-\gamma t/2}}{m\,\omega_d}\,\sin(\omega_d t), & t \ge 0, \\ 0, & t < 0 \end{cases}, \qquad \omega_d = \sqrt{\wnat^2 - \frac{\gamma^2}{4}}" label="Causal impulse response (Green function) of the underdamped oscillator" />
+
+<Formula tex="x(t) = \int_{-\infty}^{t} G(t - t')\,F(t')\,\mathrm{d}t' = (G * F)(t), \qquad \hat{x}(\omega) = H(\omega)\,\hat{F}(\omega)" label="Causal convolution in time and pointwise multiplication in frequency" />
+
+<Formula tex="H(\omega) = \hat{G}(\omega) = \frac{1/m}{\wnat^2 - \omega^2 + \ii\gamma\omega}, \qquad X(\omega) = F_0\,H^{*}(\omega) = F_0\,H(-\omega)" label="Frequency response and conjugate link to Module 02's swept complex amplitude" />
+
+<Formula tex="x_{\mathrm{step}}(t) = \frac{F_0}{k}\!\left[1 - e^{-\gamma t/2}\!\left(\cos\omega_d t + \frac{\gamma}{2\omega_d}\sin\omega_d t\right)\right], \qquad M_p = \exp\!\left(-\frac{\pi\gamma}{2\omega_d}\right)" label="Step response for t >= 0 and fractional overshoot (function of Q alone)" />
+
+<Formula tex="L\ddot{q} + R\dot{q} + \frac{q}{C} = V(t) \quad\Longleftrightarrow\quad m \leftrightarrow L,\;\; b \leftrightarrow R,\;\; k \leftrightarrow \frac{1}{C},\;\; x \leftrightarrow q,\;\; F \leftrightarrow V" label="Mechanical-to-electrical dictionary for a series RLC circuit" />
+
+- **Four features of $G(t)$:** it vanishes for $t < 0$ (causality), starts at $G(0^+) = 0$ (a kick does not teleport the mass), leaves at slope $\dot{G}(0^+) = 1/m$ (independent of $k$ and $b$), and rings at $\omega_d$ inside the envelope $e^{-\gamma t/2}$ for $\sim Q/\pi$ cycles. See <LessonLink id="5.1" anchor="derive">deriving $G(t)$ and $H(\omega)$</LessonLink>.
+- **One strike equals one full sweep:** because a unit impulse carries every frequency equally, the Fourier transform of a single ringdown gives $|H(\omega)|$ and $\arg H(\omega)$ at every frequency simultaneously. Remember the conjugate $X(\omega) = F_0 H^*(\omega)$ from the course convention $e^{-\ii\omega t}$. See <LessonLink id="5.1" anchor="green-to-spectrum">ringdown to frequency response</LessonLink>.
+- **Series $\mathrm{RLC}$ and universal transfers:** under $m \leftrightarrow L$, $b \leftrightarrow R$, $k \leftrightarrow 1/C$, $x \leftrightarrow q$, $F \leftrightarrow V$, we get $\wnat = 1/\sqrt{LC}$, $\gamma = R/L$, and $Q = \sqrt{L/C}/R$ unchanged. Replacing $t$ with $(x,y)$ turns $G$ into an optical lens's PSF and $H$ into its OTF (Module 40). See <LessonLink id="5.1" anchor="convolution-and-rlc">convolution, step response and the RLC dictionary</LessonLink>.
+
+## Common mistakes
+
+- **"A constant step force makes the mass glide smoothly to $F_0/k$ without overshoot."** An underdamped oscillator answers every sudden edge at its own frequency $\omega_d$, overshooting $F_0/k$ by $M_p = \exp(-\pi\gamma/(2\omega_d))$ ($85.4\%$ at $Q = 10$, $44.4\%$ at $Q = 2$). Only critical damping ($Q = 1/2$) or heavier eliminates overshoot. Watch <LessonLink id="5.1" anchor="step-overshoot">step overshoot at $Q = 10$</LessonLink>.
+- **"Hitting a bell harder raises its pitch."** Once a brief strike ends, the motion is free decay $J\,G(t)$. Linearity ensures $J$ scales only the amplitude while $\omega_d$ and $\gamma/2$ belong exclusively to the oscillator. Check <LessonLink id="5.1" anchor="kick-ringdown">single-kick ringdown</LessonLink>.
+- **"Two equal kicks half a period apart cancel the ringing completely."** During the half-period delay $T_d/2$, damping shrinks the first kick by $e^{-\gamma T_d/4} \approx e^{-\pi/(2Q)}$ (for $Q \gg 1$), leaving a nonzero residual ratio $1 - e^{-\gamma T_d/4} \approx 1 - e^{-\pi/(2Q)}$ ($\approx 15\%$ at $Q = 10$). Exact cancellation requires a smaller second kick $J_2 = J e^{-\gamma T_d/4}$. Inspect <LessonLink id="5.1" anchor="double-kick-cancel">half-period double-kick residual</LessonLink>.
+- **"Ringing after the force turns off violates causality."** Causality forbids dependence on the future ($t' > t$), enforced by $G(t) = 0$ for $t < 0$; ringing for $t > 0$ is memory of past kicks lasting $\sim 2/\gamma$. See <LessonLink id="5.1" anchor="train-of-kicks">strictly causal superposition of kicks</LessonLink>.
+- **Dropping the conjugate between $H(\omega)$ and $X(\omega)$, or dividing blindly by $H(\omega)$ on noisy data.** Flipping $+\ii\gamma\omega$ and $-\ii\gamma\omega$ reverses every phase lag into a non-causal phase lead; naive deconvolution $\hat{F} = \hat{x}/H$ blows up noise wherever $|H(\omega)|$ is small.
+
+## How to solve
+
+1. **Check LTI and causality first:** confirm the equation is linear with constant coefficients and starts at rest before forcing begins; immediately cap the convolution integral at $t' = t$.
+2. **Choose time domain or frequency domain:** for discrete impulses, sum shifted copies $\sum_n J_n G(t - t_n)$; for smooth forces with known transforms (like $F_0 e^{-\alpha t}\Theta(t)$), multiply $\hat{x}(\omega) = H(\omega)\hat{F}(\omega)$ and invert via partial fractions or known pairs.
+3. **Evaluate step-response metrics directly:** use $x_{\mathrm{eq}} = F_0/k$, first peak time $t_1 = \pi/\omega_d$, and overshoot $M_p = \exp(-\pi/\sqrt{4Q^2 - 1})$; for fastest zero-overshoot settling, pick critical damping $Q = 1/2$ (<LessonLink id="5.1" anchor="step-critical">critical damping step response</LessonLink>).
+4. **Watch the course sign convention:** use $H(\omega) = (1/m)/(\wnat^2 - \omega^2 + \ii\gamma\omega)$ under $e^{-\ii\omega t}$, and convert to Module 02's swept phasor with $X(\omega) = F_0 H^*(\omega) = F_0 H(-\omega)$.
+5. **Translate circuits by dictionary and check limits:** map $(L, R, 1/C, q, V) \leftrightarrow (m, b, k, x, F)$, verify $G(0^+) = 0$, $\dot{G}(0^+) = 1/m$, $H(0) = 1/k$, and check the $\gamma \to 0$ and critical-damping limits.
+
+## Checklist before an exam
+
+- I can derive $G(t)$ from a unit impulse ($x(0^+) = 0$, $\dot{x}(0^+) = 1/m$) and explain all four of its physical features including causality ($G = 0$ for $t < 0$).
+- I can read $x(t) = \int_{-\infty}^{t} G(t - t')\,F(t')\,\mathrm{d}t'$ as a superposition of causal kicks and compute two-kick amplitude ratios $1 + e^{-\gamma T_d/2} \approx 1 + e^{-\pi/Q}$ (full period) and $1 - e^{-\gamma T_d/4} \approx 1 - e^{-\pi/(2Q)}$ (half period, for $Q \gg 1$).
+- I can compute the step response and derive the fractional overshoot $M_p = \exp(-\pi\gamma/(2\omega_d))$, explaining why $Q = 1/2$ gives the fastest settling without overshoot.
+- I can derive $H(\omega) = \hat{G}(\omega) = (1/m)/(\wnat^2 - \omega^2 + \ii\gamma\omega)$, explain the conjugate link $X(\omega) = F_0 H^*(\omega)$ to Module 02, and apply $\hat{x}(\omega) = H(\omega)\hat{F}(\omega)$.
+- I can translate any mechanical oscillator formula directly into a series $\mathrm{RLC}$ circuit using $m \leftrightarrow L$, $b \leftrightarrow R$, $k \leftrightarrow 1/C$, $x \leftrightarrow q$, and $F \leftrightarrow V$.

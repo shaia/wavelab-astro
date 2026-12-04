@@ -1,0 +1,498 @@
+# Lesson 6.1 question bank (Coupled oscillators: the sympathy of pendulums).
+# Core items adapt WaveLab's assessment/quizzes/06-coupled.en.yml (Q-06-1 … Q-06-6);
+# ids, answer keys and misconception indices are shared identically with the Hebrew bank.
+lang: en
+chapter: 6
+questions:
+  - id: Q-6.1-01
+    type: mc
+    level: basic
+    qualitative: true
+    objectives: [OBJ-6.1-2]
+    prompt: >-
+      Two identical pendulums hang from a shared support, weakly coupled. You start pendulum 1 swinging and leave pendulum 2 hanging still, then watch for several minutes. There is no friction. What happens to the energy?
+    choices:
+      - text: >-
+          It travels completely to the second pendulum, then completely back to the first, over and over.
+        correct: true
+        feedback: >-
+          Right. Starting one pendulum excites the symmetric and antisymmetric normal modes with equal amplitudes. Because they run at slightly different frequencies, they drift out of step and back into step: at $T_{\mathrm{ex}}/2$ the first pendulum's energy drops below $0.1\%$ while the second takes over completely, and at $T_{\mathrm{ex}}$ it returns.
+      - text: >-
+          Most of it stays in the first pendulum, with only a small amount leaking back and forth.
+        feedback: >-
+          This is the intuition to give up. Nothing limits the transfer between identical weakly coupled oscillators: both normal modes start with equal amplitudes, so their beat goes all the way to zero on mass 1 and all the way to full amplitude on mass 2 before returning.
+        misconception: MC-energy-stays-in-excited-pendulum
+      - text: >-
+          It settles into an even 50–50 split, with both pendulums swinging at equal amplitude forever.
+        feedback: >-
+          Settling into a permanent even split would require dissipation to remove the difference between the two modes, and this model is strictly conservative. The beat envelope is periodic (the full trajectory is periodic or quasi-periodic): it passes through an equal split twice per exchange period and keeps going.
+        misconception: MC-energy-stays-in-excited-pendulum
+      - text: >-
+          The first pendulum gradually stops and stays stopped, its energy lost to the support.
+        feedback: >-
+          It really does come to a stop — that is the surprise — **but** nothing is lost. There is no damping anywhere in the model, and total energy is constant: wait one more half exchange period and the first pendulum swings as widely as when you released it.
+
+  - id: Q-6.1-02
+    type: numeric
+    level: basic
+    objectives: [OBJ-6.1-3]
+    prompt: >-
+      A weakly coupled pair of identical oscillators has normal-mode angular frequencies $\omega_s = 4.000\,\mathrm{rad\,s^{-1}}$ and $\omega_a = 4.195\,\mathrm{rad\,s^{-1}}$. How long does it take (in $\mathrm{s}$) for the energy to pass from oscillator 1 to oscillator 2 and return completely to oscillator 1?
+    answer: 32.2
+    unit: s
+    tolerance: 0.03
+    correctFeedback: >-
+      The full energy-exchange period is $T_{\mathrm{ex}} = \dfrac{2\pi}{\omega_a - \omega_s} = \dfrac{2\pi}{0.195\,\mathrm{rad\,s^{-1}}} = 32.2\,\mathrm{s}$. Only the mode splitting $\Delta\omega = 0.195\,\mathrm{rad\,s^{-1}}$ enters — full handover to oscillator 2 happens at $T_{\mathrm{ex}}/2 \approx 16.1\,\mathrm{s}$, and full return at $32.2\,\mathrm{s}$.
+    wrongFeedback: >-
+      Compute the mode splitting $\Delta\omega = \omega_a - \omega_s$ and substitute it into $T_{\mathrm{ex}} = 2\pi/\Delta\omega$.
+    commonWrong:
+      - value: 16.1
+        feedback: >-
+          $16.1\,\mathrm{s} = \pi/\Delta\omega = T_{\mathrm{ex}}/2$ is the time for the energy to reach oscillator 2, not to return to oscillator 1. Double it to get the full exchange period $T_{\mathrm{ex}} = 2\pi/\Delta\omega = 32.2\,\mathrm{s}$.
+      - value: 1.53
+        feedback: >-
+          $1.53\,\mathrm{s} = 2\pi/\bar\omega$ is the fast carrier oscillation period at the mean frequency $\bar\omega = 4.098\,\mathrm{rad\,s^{-1}}$, not the slow energy-exchange period $2\pi/\Delta\omega = 32.2\,\mathrm{s}$.
+      - value: 5.13
+        feedback: >-
+          $5.13\,\mathrm{s} = 1/\Delta\omega$ omits the factor of $2\pi$. Because $\Delta\omega$ is an angular frequency in $\mathrm{rad\,s^{-1}}$, the full exchange period is $2\pi/\Delta\omega = 32.2\,\mathrm{s}$.
+
+  - id: Q-6.1-03
+    type: mc
+    level: basic
+    qualitative: true
+    objectives: [OBJ-6.1-1]
+    prompt: >-
+      Two identical masses $m$ sit on a frictionless track, each anchored to its outer wall by a spring of stiffness $k$ and joined to each other by a coupling spring of stiffness $k_c$. In the matrix equation $M\ddot{\mathbf{x}} + K\mathbf{x} = \mathbf{0}$, what is the stiffness matrix $K$, and which entries reveal that the two oscillators are coupled?
+    choices:
+      - text: >-
+          $K = \begin{pmatrix} k + k_c & -k_c \\ -k_c & k + k_c \end{pmatrix}$; the off-diagonal entries $-k_c$ are the coupling (setting $k_c = 0$ makes $K$ diagonal and separates the equations).
+        correct: true
+        feedback: >-
+          Right. Mass 1 obeys $m\ddot{x}_1 = -kx_1 - k_c(x_1 - x_2) = -(k + k_c)x_1 + k_c x_2$, and symmetrically for mass 2. Moving all terms to the left gives $K_{11} = K_{22} = k + k_c$ on the diagonal and $K_{12} = K_{21} = -k_c$ off the diagonal; the off-diagonal terms are what couple $x_1$ and $x_2$.
+      - text: >-
+          $K = \begin{pmatrix} k & -k_c \\ -k_c & k \end{pmatrix}$; the coupling spring appears only off the diagonal because the diagonal belongs solely to the wall springs.
+        feedback: >-
+          The coupling spring also resists moving mass 1 even when mass 2 is held fixed ($x_2 = 0$), contributing $-k_c x_1$ to the restoring force on mass 1. Therefore $k_c$ appears on the diagonal ($k + k_c$) as well as off it ($-k_c$).
+      - text: >-
+          $K = \begin{pmatrix} k + k_c & k_c \\ k_c & k + k_c \end{pmatrix}$; the off-diagonal entries are $+k_c$ because the coupling spring pulls both masses in the same direction.
+        feedback: >-
+          Check the sign: moving mass 2 in the $+x$ direction pulls mass 1 in the $+x$ direction ($+k_c x_2$ on the right of $m\ddot{x}_1 = \dots$). Moving $+k_c x_2$ to the left-hand side of $M\ddot{\mathbf{x}} + K\mathbf{x} = \mathbf{0}$ produces $-k_c$, not $+k_c$.
+      - text: >-
+          $K = \begin{pmatrix} k + 2k_c & 0 \\ 0 & k + 2k_c \end{pmatrix}$; a diagonal matrix represents symmetric coupling between identical masses.
+        feedback: >-
+          A diagonal matrix $K$ in site coordinates $(x_1, x_2)$ means each mass's equation contains only its own coordinate — **zero** coupling! Coupling in site coordinates always produces nonzero off-diagonal entries.
+
+  - id: Q-6.1-04
+    type: mc
+    level: mid
+    qualitative: true
+    objectives: [OBJ-6.1-4]
+    prompt: >-
+      For two identical spring-coupled masses ($m$, anchor stiffness $k$, coupling stiffness $k_c$), introducing the normal coordinates $q_+ = (x_1 + x_2)/\sqrt{2}$ and $q_- = (x_1 - x_2)/\sqrt{2}$ transforms the coupled equations into $\ddot{q}_+ + \omega_s^2 q_+ = 0$ and $\ddot{q}_- + \omega_a^2 q_- = 0$. What are $\omega_s^2$ and $\omega_a^2$, and what has this transformation achieved?
+    choices:
+      - text: >-
+          $\omega_s^2 = k/m$ and $\omega_a^2 = (k + 2k_c)/m$; it diagonalizes $K$ without adding or removing physical information, turning two coupled equations into two independent single oscillators.
+        correct: true
+        feedback: >-
+          Right. Adding the two equations cancels the equal-and-opposite coupling forces to give $m\ddot{q}_+ = -k q_+$; subtracting them reinforces the coupling forces to give $m\ddot{q}_- = -(k + 2k_c)q_-$. The map is invertible — it simply chooses coordinates in which the two motions no longer refer to each other.
+      - text: >-
+          $\omega_s^2 = (k + k_c)/m$ and $\omega_a^2 = (k + 2k_c)/m$; both coordinates feel the added stiffness of the coupling spring.
+        feedback: >-
+          When you add the two equations of motion, $-k_c(x_1 - x_2)$ and $-k_c(x_2 - x_1)$ cancel **identically**, leaving $\omega_s^2 = k/m$ completely independent of $k_c$. Only the antisymmetric coordinate $q_-$ feels the coupling spring.
+        misconception: MC-coupling-shifts-both-modes
+      - text: >-
+          $\omega_s^2 = k/m$ and $\omega_a^2 = (k + k_c)/m$; subtracting the equations transfers the coupling spring to $q_-$ alone.
+        feedback: >-
+          Check the subtraction carefully: $-k_c(x_1 - x_2) - [-k_c(x_2 - x_1)] = -2k_c(x_1 - x_2)$, giving a factor of $2$! Because both masses move in opposite directions in $q_-$, the coupling spring stretches twice as much as either mass moves, so $\omega_a^2 = (k + 2k_c)/m$.
+      - text: >-
+          $\omega_s^2 = k/m$ and $\omega_a^2 = (k - 2k_c)/m$; opposite motion reduces the restoring force on $q_-$.
+        feedback: >-
+          Moving the masses in opposite directions stretches or compresses the coupling spring, which **adds** restoring force rather than subtracting it. Hence $\omega_a^2 = (k + 2k_c)/m > \omega_s^2$.
+
+  - id: Q-6.1-05
+    type: numeric
+    level: basic
+    objectives: [OBJ-6.1-5]
+    prompt: >-
+      Two identical oscillators with natural angular frequency $\wnat = 10.0\,\mathrm{rad\,s^{-1}}$ are weakly coupled with $k_c/k = 0.040$. Using the weak-coupling estimate, what is the mode splitting $\Delta\omega = \omega_a - \omega_s$ (in $\mathrm{rad\,s^{-1}}$)?
+    answer: 0.4
+    unit: rad/s
+    tolerance: 0.03
+    correctFeedback: >-
+      In the weak-coupling limit ($k_c \ll k$), $\Delta\omega \approx \wnat\dfrac{k_c}{k} = 10.0 \times 0.040 = 0.40\,\mathrm{rad\,s^{-1}}$. (The exact value $10.0(\sqrt{1.08} - 1) = 0.392\,\mathrm{rad\,s^{-1}}$ is just $1.9\%$ lower, confirming weak coupling; the exchange time is $T_{\mathrm{ex}} \approx 2\pi/0.40 = 15.7\,\mathrm{s}$, about $25$ fast cycles.)
+    wrongFeedback: >-
+      Apply the weak-coupling splitting formula $\Delta\omega = \omega_a - \omega_s \approx \wnat(k_c/k)$ derived from $\sqrt{1 + 2k_c/k} \approx 1 + k_c/k$.
+    commonWrong:
+      - value: 0.8
+        feedback: >-
+          $0.80\,\mathrm{rad\,s^{-1}}$ uses $2k_c/k$ instead of $k_c/k$. Expanding $\sqrt{1 + 2k_c/k} \approx 1 + \tfrac12(2k_c/k) = 1 + k_c/k$ cancels the factor of $2$, giving $\Delta\omega \approx 0.40\,\mathrm{rad\,s^{-1}}$.
+      - value: 0.2
+        feedback: >-
+          $0.20\,\mathrm{rad\,s^{-1}}$ uses $\tfrac12 k_c/k$ instead of $k_c/k$. Because the square root contains $1 + 2k_c/k$, the binomial factor $\tfrac12$ cancels the $2$ to leave $\Delta\omega \approx \wnat k_c/k = 0.40\,\mathrm{rad\,s^{-1}}$.
+      - value: 10.4
+        feedback: >-
+          $10.4\,\mathrm{rad\,s^{-1}}$ is the antisymmetric mode frequency $\omega_a$, not the splitting. Subtract $\omega_s = 10.0\,\mathrm{rad\,s^{-1}}$ to obtain $\Delta\omega = 0.40\,\mathrm{rad\,s^{-1}}$.
+
+  - id: Q-6.1-06
+    type: mc
+    level: basic
+    qualitative: true
+    objectives: [OBJ-6.1-2]
+    prompt: >-
+      For two identical coupled oscillators released from rest, how many distinct initial-displacement patterns produce a single-frequency motion in which **no** energy is ever exchanged between the two masses, and what are they?
+    choices:
+      - text: >-
+          Two — displace both equally in the same direction, $(1, 1)$, or displace both equally in opposite directions, $(1, -1)$.
+        correct: true
+        feedback: >-
+          Right: two masses have exactly two normal modes. In $(1, 1)$ the coupling spring keeps constant length so the pair oscillates at $\omega_s = \wnat$; in $(1, -1)$ it stretches and compresses symmetrically so the pair oscillates at $\omega_a = \sqrt{(k + 2k_c)/m}$. Every other start is a mixture that exchanges energy.
+      - text: >-
+          One — displace both equally in the same direction, $(1, 1)$, because that is the only motion that leaves the coupling spring unstretched.
+        feedback: >-
+          The in-phase start $(1, 1)$ is one normal mode, **but** the antiphase start $(1, -1)$ is a second normal mode! Even though the coupling spring works hard in $(1, -1)$, both masses feel identical-magnitude restoring forces and oscillate forever at the single frequency $\omega_a$ with zero energy exchange.
+        misconception: MC-only-one-normal-mode
+      - text: >-
+          Infinitely many — any start with a fixed ratio $x_2/x_1$ will oscillate without exchanging energy.
+        feedback: >-
+          Only two ratios work: $x_2/x_1 = +1$ and $x_2/x_1 = -1$. Every other ratio excites **both** normal modes simultaneously, and their different frequencies produce beats that slosh energy between the two masses.
+      - text: >-
+          None — because the coupling spring connects the two masses, any initial displacement will eventually exchange energy.
+        feedback: >-
+          The two normal modes genuinely never exchange energy for all time — that is precisely why they are special and why finding them reduces the coupled pair to two independent oscillators.
+
+  - id: Q-6.1-07
+    type: mc
+    level: basic
+    qualitative: true
+    objectives: [OBJ-6.1-2, OBJ-6.1-5]
+    prompt: >-
+      Two identical masses $m$ are anchored by wall springs $k$ and linked by a coupling spring $k_c$. You replace the coupling spring with one $4$ times stiffer ($4k_c$) while leaving $m$ and $k$ untouched. What happens to the symmetric and antisymmetric normal-mode frequencies $\omega_s$ and $\omega_a$?
+    choices:
+      - text: >-
+          $\omega_s$ is strictly unchanged ($\omega_s = \sqrt{k/m}$), while $\omega_a$ increases from $\sqrt{(k + 2k_c)/m}$ to $\sqrt{(k + 8k_c)/m}$.
+        correct: true
+        feedback: >-
+          Right. In the symmetric mode $x_1(t) = x_2(t)$, the coupling spring never stretches or compresses and exerts zero force, so replacing it with any spring whatsoever leaves $\omega_s = \wnat$ untouched. In the antisymmetric mode the coupling spring works hardest, so stiffening it raises $\omega_a$.
+      - text: >-
+          Both $\omega_s$ and $\omega_a$ increase, because making the coupling spring stiffer makes the entire coupled system stiffer.
+        feedback: >-
+          Stiffening $k_c$ raises **only** $\omega_a$. In the symmetric mode both masses move in lockstep ($x_1 = x_2$), so the coupling spring never changes length and cannot alter $\omega_s = \sqrt{k/m}$ at all.
+        misconception: MC-coupling-shifts-both-modes
+      - text: >-
+          $\omega_a$ increases while $\omega_s$ decreases by the same amount, keeping their average equal to $\wnat$.
+        feedback: >-
+          The mode frequencies do **not** split symmetrically around $\wnat$: $\omega_s$ stays pinned at $\wnat$ while $\omega_a$ moves strictly upward, raising the mean frequency $\bar\omega = (\omega_s + \omega_a)/2$.
+      - text: >-
+          Neither $\omega_s$ nor $\omega_a$ changes, because the wall springs $k$ and masses $m$ are unchanged.
+        feedback: >-
+          Only $\omega_s$ is unaffected by $k_c$. The antisymmetric frequency $\omega_a = \sqrt{(k + 2k_c)/m}$ depends directly on $k_c$ and increases whenever $k_c$ increases.
+
+  - id: Q-6.1-08
+    type: twotier
+    level: mid
+    qualitative: true
+    objectives: [OBJ-6.1-3, OBJ-6.1-5]
+    prompt: >-
+      Two identical weakly coupled pendulums exchange energy completely every $T_{\mathrm{ex}} = 40\,\mathrm{s}$ when started with one pendulum alone. You double the coupling spring stiffness ($k_c \to 2k_c$) while remaining in the weak-coupling regime ($k_c \ll k$). What happens to the energy-exchange period $T_{\mathrm{ex}}$?
+    choices:
+      - text: >-
+          It becomes **shorter** — roughly halved to $T_{\mathrm{ex}} \approx 20\,\mathrm{s}$.
+        correct: true
+        feedback: >-
+          Right. Doubling $k_c$ doubles the weak-coupling mode splitting $\Delta\omega \approx \wnat k_c/k$, which cuts $T_{\mathrm{ex}} = 2\pi/\Delta\omega$ in half — stiffer coupling drives faster energy exchange.
+      - text: >-
+          It becomes **longer** — roughly doubled to $T_{\mathrm{ex}} \approx 80\,\mathrm{s}$.
+        feedback: >-
+          Stiffer coupling does **not** slow the transfer down — it speeds it up! Stronger coupling widens the splitting $\Delta\omega = \omega_a - \omega_s$, and since $T_{\mathrm{ex}} = 2\pi/\Delta\omega$, wider splitting means a **shorter** exchange period.
+        misconception: MC-stiffer-coupling-slower-exchange
+      - text: >-
+          It stays $40\,\mathrm{s}$, because the natural period of each pendulum has not changed.
+        feedback: >-
+          Although $\omega_s = \wnat$ is unchanged, $\omega_a$ rises with $k_c$, widening $\Delta\omega = \omega_a - \omega_s$ and shortening $T_{\mathrm{ex}} = 2\pi/\Delta\omega$.
+    reasonPrompt: >-
+      Why does stiffening the coupling spring $k_c$ change $T_{\mathrm{ex}}$ in this direction?
+    reasons:
+      - text: >-
+          Stiffening $k_c$ raises $\omega_a$ while leaving $\omega_s = \wnat$ fixed, widening the beat splitting $\Delta\omega \approx \wnat k_c/k$ by a factor of $2$ and halving $T_{\mathrm{ex}} = 2\pi/\Delta\omega$.
+        correct: true
+        feedback: >-
+          Exactly. Physically, a stiffer spring transmits a larger kick per cycle between the two masses; mathematically, it increases $\omega_a - \omega_s \propto k_c$, so $T_{\mathrm{ex}} \propto 1/k_c$.
+      - text: >-
+          A stiffer spring resists relative displacement more strongly, blocking energy from flowing quickly across the bridge.
+        feedback: >-
+          A stiffer coupling spring exerts a **stronger** coupling force $k_c(x_2 - x_1)$ on the resting mass, accelerating it sooner and making the energy transfer faster, not slower.
+      - text: >-
+          Doubling $k_c$ shifts both $\omega_s$ and $\omega_a$ upward by the same amount, leaving $\Delta\omega$ unchanged.
+        feedback: >-
+          Only $\omega_a$ increases with $k_c$; $\omega_s = \wnat$ is strictly unchanged, so $\Delta\omega$ grows directly with $k_c$.
+
+  - id: Q-6.1-09
+    type: numeric
+    level: basic
+    objectives: [OBJ-6.1-1]
+    prompt: >-
+      Two masses $m_1 = 2.0\,\mathrm{kg}$ and $m_2 = 2.0\,\mathrm{kg}$ sit on a frictionless track. Mass 1 is anchored to the left wall by a spring $k_1 = 30\,\mathrm{N\,m^{-1}}$, mass 2 to the right wall by $k_2 = 50\,\mathrm{N\,m^{-1}}$, and the two masses to each other by a coupling spring $k_c = 15\,\mathrm{N\,m^{-1}}$. In $M\ddot{\mathbf{x}} + K\mathbf{x} = \mathbf{0}$, what is the diagonal stiffness entry $K_{11}$ (in $\mathrm{N\,m^{-1}}$)?
+    answer: 45
+    unit: N/m
+    tolerance: 0.03
+    correctFeedback: >-
+      Newton's law for mass 1 is $m_1\ddot{x}_1 = -k_1 x_1 - k_c(x_1 - x_2) = -(k_1 + k_c)x_1 + k_c x_2$, so $K_{11} = k_1 + k_c = 30 + 15 = 45\,\mathrm{N\,m^{-1}}$ (the total stiffness felt by mass 1 when mass 2 is held fixed).
+    wrongFeedback: >-
+      Write $m_1\ddot{x}_1 + (k_1 + k_c)x_1 - k_c x_2 = 0$ and read off the coefficient $K_{11}$ multiplying $x_1$.
+    commonWrong:
+      - value: 30
+        feedback: >-
+          $30\,\mathrm{N\,m^{-1}} = k_1$ includes only the wall spring and forgets that the coupling spring $k_c$ also resists displacing mass 1. Add them: $K_{11} = k_1 + k_c = 45\,\mathrm{N\,m^{-1}}$.
+      - value: 15
+        feedback: >-
+          $15\,\mathrm{N\,m^{-1}} = |K_{12}| = k_c$ is the magnitude of the off-diagonal coupling entry, not the diagonal entry $K_{11} = k_1 + k_c = 45\,\mathrm{N\,m^{-1}}$.
+      - value: 65
+        feedback: >-
+          $65\,\mathrm{N\,m^{-1}} = k_2 + k_c$ is the second diagonal entry $K_{22}$. Mass 1 has wall spring $k_1 = 30\,\mathrm{N\,m^{-1}}$, giving $K_{11} = 30 + 15 = 45\,\mathrm{N\,m^{-1}}$.
+
+  - id: Q-6.1-10
+    type: numeric
+    level: mid
+    objectives: [OBJ-6.1-1, OBJ-6.1-2]
+    prompt: >-
+      Two identical masses $m = 0.50\,\mathrm{kg}$ are each anchored to a rigid wall by a spring of stiffness $k = 18\,\mathrm{N\,m^{-1}}$ and connected to each other by a coupling spring $k_c = 7.0\,\mathrm{N\,m^{-1}}$. What is the exact angular frequency $\omega_a$ of the antisymmetric normal mode (in $\mathrm{rad\,s^{-1}}$)?
+    answer: 8
+    unit: rad/s
+    tolerance: 0.03
+    correctFeedback: >-
+      From $\det(K - \omega^2 M) = 0$, the exact antisymmetric frequency is $\omega_a = \sqrt{\dfrac{k + 2k_c}{m}} = \sqrt{\dfrac{18 + 2(7.0)}{0.50}} = \sqrt{64} = 8.0\,\mathrm{rad\,s^{-1}}$ (while $\omega_s = \sqrt{18/0.50} = 6.0\,\mathrm{rad\,s^{-1}}$).
+    wrongFeedback: >-
+      Use the exact antisymmetric normal-mode frequency $\omega_a = \sqrt{(k + 2k_c)/m}$ — note that $k_c/k = 7/18 \approx 0.39$ is not in the weak-coupling regime.
+    commonWrong:
+      - value: 7.07
+        feedback: >-
+          $7.07\,\mathrm{rad\,s^{-1}} = \sqrt{(k + k_c)/m}$ omits the factor of $2$ multiplying $k_c$. In antiphase motion both ends of the coupling spring move oppositely, so $\omega_a = \sqrt{(k + 2k_c)/m} = 8.0\,\mathrm{rad\,s^{-1}}$.
+      - value: 6
+        feedback: >-
+          $6.0\,\mathrm{rad\,s^{-1}} = \sqrt{k/m}$ is the **symmetric** mode frequency $\omega_s$. The antisymmetric mode is stiffer and faster: $\omega_a = \sqrt{(k + 2k_c)/m} = 8.0\,\mathrm{rad\,s^{-1}}$.
+      - value: 8.33
+        feedback: >-
+          $8.33\,\mathrm{rad\,s^{-1}} = \wnat(1 + k_c/k)$ applies the linear weak-coupling approximation where $k_c/k = 0.39$ is too large ($> 4\%$ error). Evaluate the exact square root $\sqrt{(k + 2k_c)/m} = 8.0\,\mathrm{rad\,s^{-1}}$.
+
+  - id: Q-6.1-11
+    type: numeric
+    level: mid
+    objectives: [OBJ-6.1-3]
+    prompt: >-
+      Two identical weakly coupled pendulums have normal-mode frequencies $\omega_s = 5.00\,\mathrm{rad\,s^{-1}}$ and $\omega_a = 5.20\,\mathrm{rad\,s^{-1}}$. At $t = 0$ you release pendulum 1 from rest at $x_1(0) = A$ and pendulum 2 from rest at $x_2(0) = 0$. What is the **earliest** positive time $t_1$ (in $\mathrm{s}$) at which pendulum 1 stops momentarily and virtually all the energy resides in pendulum 2?
+    answer: 15.7
+    unit: s
+    tolerance: 0.03
+    correctFeedback: >-
+      The mode splitting is $\Delta\omega = 5.20 - 5.00 = 0.20\,\mathrm{rad\,s^{-1}}$, giving full exchange period $T_{\mathrm{ex}} = 2\pi/\Delta\omega = 31.4\,\mathrm{s}$. Because $x_1(t) = A\cos(\Delta\omega\,t/2)\cos(\bar\omega t)$ and $x_2(t) = A\sin(\Delta\omega\,t/2)\sin(\bar\omega t)$, the first full handover to pendulum 2 occurs when $\Delta\omega\,t_1/2 = \pi/2$, i.e. $t_1 = T_{\mathrm{ex}}/2 = \pi/\Delta\omega = 15.7\,\mathrm{s}$.
+    wrongFeedback: >-
+      Find $T_{\mathrm{ex}} = 2\pi/(\omega_a - \omega_s)$ and remember that complete transfer to pendulum 2 occurs at **half** an exchange period, $t_1 = T_{\mathrm{ex}}/2 = \pi/\Delta\omega$.
+    commonWrong:
+      - value: 31.4
+        feedback: >-
+          $31.4\,\mathrm{s} = T_{\mathrm{ex}} = 2\pi/\Delta\omega$ is when the energy has returned completely to pendulum 1. The first full transfer to pendulum 2 happens halfway through, at $t_1 = T_{\mathrm{ex}}/2 = 15.7\,\mathrm{s}$.
+      - value: 7.85
+        feedback: >-
+          $7.85\,\mathrm{s} = T_{\mathrm{ex}}/4$ is when $\cos^2(\Delta\omega\,t/2) = \sin^2(\Delta\omega\,t/2) = \tfrac12$ — an equal 50–50 split. Full transfer to pendulum 2 takes $T_{\mathrm{ex}}/2 = 15.7\,\mathrm{s}$.
+      - value: 0.62
+        feedback: >-
+          $0.62\,\mathrm{s} = \pi/\bar\omega$ is half a fast carrier swing of pendulum 1, during which its slow beat envelope $\cos(\Delta\omega\,t/2)$ has barely moved.
+
+  - id: Q-6.1-12
+    type: multi
+    level: mid
+    qualitative: true
+    objectives: [OBJ-6.1-1, OBJ-6.1-4]
+    prompt: >-
+      Which of the following statements about the stiffness matrix $K$ and normal coordinates $q_\pm = (x_1 \pm x_2)/\sqrt{2}$ of two identical coupled oscillators are **true**?
+    choices:
+      - text: >-
+          $K$ is symmetric ($K_{12} = K_{21} = -k_c$), which follows from Newton's third law and guarantees a single scalar potential energy $U(x_1, x_2)$.
+        correct: true
+        feedback: >-
+          True. Because the coupling spring pulls mass 1 and mass 2 with equal and opposite forces, $K_{12} = K_{21} = \partial^2 U/(\partial x_1\partial x_2) = -k_c$, ensuring real normal-mode frequencies and orthogonal mode shapes.
+      - text: >-
+          Written in terms of $(q_+, q_-)$, the potential energy $U = \tfrac12 k q_+^2 + \tfrac12(k + 2k_c)q_-^2$ contains no cross term $q_+ q_-$, so the stiffness matrix is diagonal in normal coordinates.
+        correct: true
+        feedback: >-
+          True. Eliminating the $q_+ q_-$ cross term is the exact algebraic meaning of decoupling the pair into two independent harmonic oscillators.
+      - text: >-
+          The modal energies $E_+ = \tfrac12 m\dot{q}_+^2 + \tfrac12 k q_+^2$ and $E_- = \tfrac12 m\dot{q}_-^2 + \tfrac12(k + 2k_c)q_-^2$ are each separately conserved for **every** initial condition, even while the site energies slosh back and forth.
+        correct: true
+        feedback: >-
+          True. Because $q_+$ and $q_-$ satisfy independent conservative oscillator equations, $E_+$ and $E_-$ stay constant forever; site-energy sloshing is simply the interference cross term $2q_+ q_-$ when you transform back to $x_1^2$ and $x_2^2$.
+      - text: >-
+          Switching from $(x_1, x_2)$ to $(q_+, q_-)$ physically removes the coupling spring so that starting mass 1 alone no longer transfers energy to mass 2.
+        correct: false
+        feedback: >-
+          False. A change of coordinates changes our **description**, never the physical motion! Starting mass 1 alone still excites both $q_+$ and $q_-$ equally, and transforming back to $(x_1, x_2)$ reproduces the exact same energy exchange.
+
+  - id: Q-6.1-13
+    type: numeric
+    level: mid
+    objectives: [OBJ-6.1-4]
+    prompt: >-
+      Two identical coupled masses are released from rest with initial displacements $x_1(0) = 6.0\,\mathrm{cm}$ and $x_2(0) = 2.0\,\mathrm{cm}$. Using the normalized normal coordinates $q_+ = (x_1 + x_2)/\sqrt{2}$ and $q_- = (x_1 - x_2)/\sqrt{2}$, what is the initial symmetric normal coordinate $q_+(0)$ (in $\mathrm{cm}$)?
+    answer: 5.66
+    unit: cm
+    tolerance: 0.03
+    correctFeedback: >-
+      $q_+(0) = \dfrac{x_1(0) + x_2(0)}{\sqrt{2}} = \dfrac{6.0 + 2.0}{\sqrt{2}} = \dfrac{8.0}{\sqrt{2}} = 5.66\,\mathrm{cm}$ (while $q_-(0) = 4.0/\sqrt{2} = 2.83\,\mathrm{cm}$). The $1/\sqrt{2}$ normalization preserves the form of the kinetic energy $\tfrac12 m(\dot{q}_+^2 + \dot{q}_-^2) = \tfrac12 m(\dot{x}_1^2 + \dot{x}_2^2)$.
+    wrongFeedback: >-
+      Substitute $x_1(0) = 6.0\,\mathrm{cm}$ and $x_2(0) = 2.0\,\mathrm{cm}$ into $q_+(0) = (x_1(0) + x_2(0))/\sqrt{2}$.
+    commonWrong:
+      - value: 8
+        feedback: >-
+          $8.0\,\mathrm{cm} = x_1(0) + x_2(0)$ omits the normalization factor $1/\sqrt{2}$. Dividing by $\sqrt{2}$ gives $q_+(0) = 5.66\,\mathrm{cm}$.
+      - value: 4
+        feedback: >-
+          $4.0\,\mathrm{cm} = (x_1 + x_2)/2$ divides by $2$ (the center-of-mass average) instead of $\sqrt{2}$. The orthogonal normal coordinate uses $1/\sqrt{2}$, giving $5.66\,\mathrm{cm}$.
+      - value: 2.83
+        feedback: >-
+          $2.83\,\mathrm{cm} = (6.0 - 2.0)/\sqrt{2}$ is the **antisymmetric** coordinate $q_-(0)$. Add the two displacements for $q_+(0)$: $(6.0 + 2.0)/\sqrt{2} = 5.66\,\mathrm{cm}$.
+
+  - id: Q-6.1-14
+    type: rank
+    level: mid
+    qualitative: true
+    objectives: [OBJ-6.1-3, OBJ-6.1-5]
+    prompt: >-
+      Four weakly coupled pairs of identical oscillators all share the same natural angular frequency $\wnat = \sqrt{k/m} = 10\,\mathrm{rad\,s^{-1}}$. Rank them by their energy-exchange period $T_{\mathrm{ex}}$, from **longest** (slowest exchange) to **shortest** (fastest exchange), tying any pairs that have the same $T_{\mathrm{ex}}$.
+    items:
+      - id: p1
+        label: >-
+          Pair 1: $k_c/k = 0.005$ (masses $m$, wall springs $k$)
+      - id: p2
+        label: >-
+          Pair 2: $k_c/k = 0.020$ (masses $m$, wall springs $k$)
+      - id: p3
+        label: >-
+          Pair 3: $k_c/k = 0.050$ (masses $m$, wall springs $k$)
+      - id: p4
+        label: >-
+          Pair 4: $k_c/k = 0.020$ (both masses and all springs doubled: $2m$, $2k$, $2k_c$)
+    order:
+      - p1
+      - [p2, p4]
+      - p3
+    correctFeedback: >-
+      Exact! Because $T_{\mathrm{ex}} = \dfrac{2\pi}{\wnat\left(\sqrt{1 + 2k_c/k} - 1\right)} \approx \dfrac{2\pi}{\wnat}\,\dfrac{k}{k_c}$, smaller $k_c/k$ gives a **longer** exchange period. Scaling $m$, $k$, and $k_c$ all by $2$ leaves both $\wnat = \sqrt{k/m}$ and $k_c/k$ strictly unchanged, so Pair 2 and Pair 4 tie.
+    wrongFeedback: >-
+      Remember that $T_{\mathrm{ex}}$ scales **inversely** with the dimensionless ratio $k_c/k$ (weaker coupling means slower exchange) and depends on $m$, $k$, $k_c$ only through $\wnat = \sqrt{k/m}$ and $k_c/k$.
+
+  - id: Q-6.1-15
+    type: mc
+    level: bagrut
+    qualitative: true
+    objectives: [OBJ-6.1-5]
+    prompt: >-
+      Pair A consists of two identical masses with wall springs $k = 1000\,\mathrm{N\,m^{-1}}$ and coupling spring $k_c = 20\,\mathrm{N\,m^{-1}}$. Pair B consists of two identical masses with wall springs $k = 10\,\mathrm{N\,m^{-1}}$ and coupling spring $k_c = 8.0\,\mathrm{N\,m^{-1}}$. Which pair is **more strongly coupled**, and why?
+    choices:
+      - text: >-
+          Pair B — coupling strength is set by the dimensionless ratio $\Delta\omega/\wnat$ (equivalently $k_c/k$): Pair B has $k_c/k = 0.80$ ($\Delta\omega/\wnat = \sqrt{2.6} - 1 \approx 0.61$, strong coupling), whereas Pair A has $k_c/k = 0.020$ ($\Delta\omega/\wnat \approx 0.020$, weak coupling).
+        correct: true
+        feedback: >-
+          Right. Raw stiffness $k_c$ in $\mathrm{N\,m^{-1}}$ means nothing until compared with the anchor stiffness $k$. In Pair A the modes sit only $2\%$ apart, giving clean, slow, $>99.9\%$ beats; in Pair B the modes sit $61\%$ apart, so the slow-envelope beat picture and complete energy transfer both break down.
+      - text: >-
+          Pair A — because its coupling spring $k_c = 20\,\mathrm{N\,m^{-1}}$ is more than twice as stiff as Pair B's $8.0\,\mathrm{N\,m^{-1}}$.
+        feedback: >-
+          Comparing raw $k_c$ values ignores how stiffly each mass is already anchored! Against $k = 1000\,\mathrm{N\,m^{-1}}$, a $20\,\mathrm{N\,m^{-1}}$ coupling spring is a tiny $2\%$ perturbation; against $k = 10\,\mathrm{N\,m^{-1}}$, an $8.0\,\mathrm{N\,m^{-1}}$ spring is $80\%$ as stiff as the anchor.
+      - text: >-
+          Pair A — because a stiffer coupling spring resists energy transfer more strongly, producing a much longer exchange period.
+        feedback: >-
+          Two errors here: first, coupling strength is set by the dimensionless ratio $k_c/k$ (so Pair B is far more strongly coupled); second, stronger coupling produces a **shorter**, faster exchange period, not a longer one.
+        misconception: MC-stiffer-coupling-slower-exchange
+      - text: >-
+          Both pairs are weakly coupled, because $k_c < k$ in both cases, so both exchange more than $99.9\%$ of their energy cleanly.
+        feedback: >-
+          Weak coupling requires $k_c \ll k$ ($\Delta\omega \ll \wnat$), not merely $k_c < k$. At $k_c/k = 0.80$, $\Delta\omega/\wnat \approx 0.61$ is comparable to $1$: the weak-coupling approximation errs by over $25\%$ and energy handover is noticeably incomplete.
+
+  - id: Q-6.1-16
+    type: numeric
+    level: bagrut
+    objectives: [OBJ-6.1-3, OBJ-6.1-5]
+    prompt: >-
+      In a coupled-pendulum apparatus with two identical pendulums, the symmetric normal mode has oscillation period $T_s = 1.50\,\mathrm{s}$, and when one pendulum is started alone the energy travels to the other and back in $T_{\mathrm{ex}} = 12.0\,\mathrm{s}$. What is the exact antisymmetric normal-mode angular frequency $\omega_a$ (in $\mathrm{rad\,s^{-1}}$)?
+    answer: 4.71
+    unit: rad/s
+    tolerance: 0.03
+    correctFeedback: >-
+      From the two measured periods, $\omega_s = \dfrac{2\pi}{1.50\,\mathrm{s}} = \dfrac{4\pi}{3} \approx 4.189\,\mathrm{rad\,s^{-1}}$ and $\Delta\omega = \dfrac{2\pi}{12.0\,\mathrm{s}} = \dfrac{\pi}{6} \approx 0.524\,\mathrm{rad\,s^{-1}}$. Since $\omega_a > \omega_s$, we get $\omega_a = \omega_s + \Delta\omega = \dfrac{3\pi}{2} \approx 4.71\,\mathrm{rad\,s^{-1}}$.
+    wrongFeedback: >-
+      Compute $\omega_s = 2\pi/T_s$ and the mode splitting $\Delta\omega = 2\pi/T_{\mathrm{ex}}$, then add them: $\omega_a = \omega_s + \Delta\omega$.
+    commonWrong:
+      - value: 4.19
+        feedback: >-
+          $4.19\,\mathrm{rad\,s^{-1}} = 2\pi/T_s$ is the symmetric mode frequency $\omega_s$. Add the mode splitting $\Delta\omega = 2\pi/T_{\mathrm{ex}} = 0.524\,\mathrm{rad\,s^{-1}}$ to get $\omega_a = 4.71\,\mathrm{rad\,s^{-1}}$.
+      - value: 3.67
+        feedback: >-
+          $3.67\,\mathrm{rad\,s^{-1}} = \omega_s - \Delta\omega$ subtracts the splitting instead of adding it. For positive spring coupling ($k_c > 0$), the antisymmetric mode is always the **higher** frequency: $\omega_a = \omega_s + \Delta\omega = 4.71\,\mathrm{rad\,s^{-1}}$.
+      - value: 5.24
+        feedback: >-
+          $5.24\,\mathrm{rad\,s^{-1}}$ adds $2\Delta\omega = 2\pi/(T_{\mathrm{ex}}/2)$ instead of $\Delta\omega = 2\pi/T_{\mathrm{ex}}$. The full return period $T_{\mathrm{ex}} = 12.0\,\mathrm{s}$ corresponds to $\Delta\omega = 2\pi/12.0 = 0.524\,\mathrm{rad\,s^{-1}}$, giving $\omega_a = 4.71\,\mathrm{rad\,s^{-1}}$.
+
+  - id: Q-6.1-17
+    type: mc
+    level: bagrut
+    qualitative: true
+    objectives: [OBJ-6.1-1, OBJ-6.1-2]
+    prompt: >-
+      Two equal masses $m$ are coupled by a spring $k_c > 0$. Mass 1 has fixed anchor spring $k$, while mass 2 has a tunable anchor spring $k_2 = k(1 + \delta)$. As you sweep the detuning $\delta$ smoothly from negative through $\delta = 0$ to positive, what do the two normal-mode frequencies $\omega_-(\delta)$ and $\omega_+(\delta)$ do?
+    choices:
+      - text: >-
+          They display an **avoided crossing**: they approach each other, stay separated by a nonzero gap $\Delta\omega(0) = \sqrt{(k + 2k_c)/m} - \sqrt{k/m}$ at $\delta = 0$, and repel without ever intersecting.
+        correct: true
+        feedback: >-
+          Right. Solving $\det(K - \omega^2 M) = 0$ gives $\omega_+^2 - \omega_-^2 = 2\wnat^2\sqrt{(\delta/2)^2 + (k_c/k)^2} \ge 2\wnat^2 k_c/k > 0$, minimizing the squared-frequency gap exactly at $\delta = 0$ (and $\Delta\omega$ at $\delta = 0$ in the weak-coupling limit). Whenever $k_c > 0$, the off-diagonal coupling prevents the two branches from crossing — this avoided crossing recurs in molecules, photonic crystals, and coupled optical cavities.
+      - text: >-
+          They cross cleanly at $\delta = 0$, because when the two uncoupled oscillators are identical they must share a single degenerate frequency.
+        feedback: >-
+          They cross only when $k_c = 0$ (uncoupled). With any nonzero coupling $k_c > 0$, the symmetric and antisymmetric modes split apart at $\delta = 0$ by $\Delta\omega_{\min} > 0$ so the branches never intersect.
+      - text: >-
+          The lower frequency stays pinned at $\wnat$ for every value of $\delta$, while the upper frequency rises linearly with $\delta$.
+        feedback: >-
+          $\omega_- = \wnat$ holds **only** at $\delta = 0$ (where the symmetric mode $(1, 1)$ leaves $k_c$ unstretched). For $\delta < 0$, mass 2's softer anchor pulls $\omega_-$ **below** $\wnat$; for $\delta > 0$, the stiffer anchor pulls $\omega_-$ **above** $\wnat$.
+      - text: >-
+          They merge into one shared frequency over a finite interval of $\delta$ around zero (frequency locking), then separate again.
+        feedback: >-
+          Frequency locking requires nonlinear coupling and damping (as in Huygens' driven escapement clocks). In a linear conservative coupled pair, the two eigenvalues are strictly distinct ($\omega_+ > \omega_-$) for every $\delta$.
+
+  - id: Q-6.1-18
+    type: twotier
+    level: bagrut
+    qualitative: true
+    objectives: [OBJ-6.1-4, OBJ-6.1-2]
+    prompt: >-
+      Two identical weakly coupled pendulums (with exchange period $T_{\mathrm{ex}}$) are released from rest in exact antiphase: $x_1(0) = +A$ and $x_2(0) = -A$. Half an exchange period later, at $t = T_{\mathrm{ex}}/2$, how is the mechanical energy distributed between pendulum 1 and pendulum 2?
+    choices:
+      - text: >-
+          Pendulum 1 and pendulum 2 still hold equal shares of the energy — **no** energy is ever exchanged between them at any time.
+        correct: true
+        feedback: >-
+          Right. Releasing the pair in antiphase $(+A, -A)$ excites **only** the antisymmetric normal mode; both pendulums oscillate forever at the single frequency $\omega_a$ with equal amplitudes and zero energy exchange.
+      - text: >-
+          Virtually all the energy has shifted to pendulum 2, because only the in-phase start $(+A, +A)$ avoids energy exchange.
+        feedback: >-
+          Both $(+A, +A)$ **and** $(+A, -A)$ are exact normal modes! Starting in antiphase never sloshes energy between the pendulums, even though the coupling spring stretches maximally every half cycle.
+        misconception: MC-only-one-normal-mode
+      - text: >-
+          Most of the energy stays in pendulum 1 with a tiny periodic leak into pendulum 2 and back.
+        feedback: >-
+          Neither partial leaking nor complete sloshing happens here: by symmetry both masses start with equal energy and remain in exact antiphase forever, exchanging zero net energy.
+        misconception: MC-energy-stays-in-excited-pendulum
+    reasonPrompt: >-
+      How do the normal coordinates $q_\pm = (x_1 \pm x_2)/\sqrt{2}$ prove this result in one line?
+    reasons:
+      - text: >-
+          At $t = 0$, $q_+(0) = (A - A)/\sqrt{2} = 0$ and $\dot{q}_+(0) = 0$, so $q_+(t) \equiv 0$ forever; only $q_-(t) = \sqrt{2}\,A\cos(\omega_a t)$ oscillates, leaving no second frequency to beat against it.
+        correct: true
+        feedback: >-
+          Exactly. Transforming back gives $x_1(t) = -x_2(t) = A\cos(\omega_a t)$ for all $t$, so the site cross term $2q_+ q_-$ vanishes identically and no energy ever trades.
+      - text: >-
+          Both $q_+(0)$ and $q_-(0)$ start with magnitude $A/\sqrt{2}$, so their beat envelope transfers all energy at $t = T_{\mathrm{ex}}/2$.
+        feedback: >-
+          Equal excitation $q_+(0) = q_-(0) = A/\sqrt{2}$ happens when you start **one** mass alone ($x_1 = A, x_2 = 0$), not when you start them in antiphase ($x_1 = A, x_2 = -A$), where $q_+(0) = 0$.
+      - text: >-
+          In antiphase motion the coupling spring never changes length, so the two pendulums act as uncoupled oscillators at $\wnat$.
+        feedback: >-
+          You swapped the two modes! The coupling spring stays unstretched in the **in-phase** mode $(+A, +A)$; in antiphase $(+A, -A)$ the coupling spring stretches by $2A$, raising the frequency to $\omega_a = \sqrt{(k + 2k_c)/m}$.

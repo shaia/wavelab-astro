@@ -1,0 +1,7 @@
+---
+/** Convolution explorer: step, ramp, resonant burst, and train of kicks for lesson MDX: <Spread figure={ConvolutionExplorer} figureProps={{ drive: 'step', Q: 10, burstCycles: 3 }}>. */
+import ConvolutionExplorer, { type ConvolutionExplorerProps } from './ConvolutionExplorer';
+type Props = ConvolutionExplorerProps;
+---
+
+<ConvolutionExplorer client:visible {...Astro.props} />

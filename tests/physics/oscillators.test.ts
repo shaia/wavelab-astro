@@ -1,11 +1,13 @@
 import { describe, expect, it } from 'vitest';
-import { cAbs } from '~/physics/phasors';
+import { cAbs, cConj } from '~/physics/phasors';
 import {
   amplitudePhase,
+  convolutionResponse,
   dampedPosition,
   dampingRegime,
   drivenTotalPosition,
   energies,
+  frequencyResponse,
   impulseResponse,
   lorentzianPower,
   naturalFrequency,
@@ -22,6 +24,7 @@ import {
   simulateVerlet,
   steadyStatePhaseLag,
   steadyStateResponse,
+  stepOvershootFraction,
   stepResponse,
 } from '~/physics/oscillators';
 
@@ -158,5 +161,36 @@ describe('oscillators physics (modules 01, 02, 05)', () => {
     expect(maxQ20 - 1).toBeCloseTo(0.924, 2);
     expect(maxQ2 - 1).toBeCloseTo(0.444, 2);
     expect(maxCrit).toBeLessThanOrEqual(1 + 1e-12);
+    expect(stepOvershootFraction(1, 16, 4 / 10)).toBeCloseTo(0.854, 3);
+    expect(stepOvershootFraction(1, 16, 4 / 2)).toBeCloseTo(0.444, 3);
+    expect(stepOvershootFraction(1, 16, 8)).toBe(0);
+  });
+
+  it('frequencyResponse is the exact conjugate of steadyStateResponse and convolution matches stepResponse at O(dt^2)', () => {
+    const m = 0.5;
+    const k = 8.0; // w0 = 4
+    const b = 0.4; // gamma = 0.8, Q = 5
+    for (const w of [0.5, 2.5, 4.0, 6.5]) {
+      const H = frequencyResponse(w, m, k, b);
+      const X = steadyStateResponse(w, m, k, b, 1);
+      const Xc = cConj(X);
+      expect(H.re).toBeCloseTo(Xc.re, 12);
+      expect(H.im).toBeCloseTo(Xc.im, 12);
+    }
+
+    const errAt = (dt: number) => {
+      const n = Math.round(8.0 / dt);
+      const force = new Array<number>(n).fill(1.0);
+      const conv = convolutionResponse(force, dt, m, k, b);
+      let maxErr = 0;
+      for (let i = 0; i < n; i++) {
+        maxErr = Math.max(maxErr, Math.abs(conv[i] - stepResponse(i * dt, m, k, b, 1.0)));
+      }
+      return maxErr;
+    };
+    const eCoarse = errAt(0.04);
+    const eFine = errAt(0.02);
+    expect(eFine).toBeLessThan(2e-4);
+    expect(eCoarse / eFine).toBeGreaterThan(3.5);
   });
 });

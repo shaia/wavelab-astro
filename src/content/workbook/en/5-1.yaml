@@ -1,0 +1,386 @@
+# Lesson 5.1 workbook (Impulse response: the oscillator as a linear system).
+# Challenge problems are adapted from MIT 8.03SC Physics III: Vibrations and Waves (OCW, Fall 2016).
+# Ids, levels, qualitative flags, objectives and solution step kinds match the Hebrew workbook identically.
+lang: en
+lesson: '5.1'
+practice:
+  - id: W-5.1-01
+    level: basic
+    qualitative: true
+    objectives: [OBJ-5.1-1]
+    prompt: >-
+      Inspect the damped oscillator's causal impulse response $G(t) = \dfrac{e^{-\gamma t/2}\sin(\omega_d t)}{m\omega_d}\Theta(t)$.
+      (a) Account physically for each of its four features: why $G(0^+) = 0$, why $\dot{G}(0^+) = 1/m$ depends on neither $k$ nor $b$, why it rings at $\omega_d$, and why it decays at rate $\gamma/2$.
+      (b) Explain why doubling the hammer impulse $J \to 2J$ leaves $\omega_d$ and $\gamma/2$ unchanged.
+      (c) Take the critical-damping limit $\omega_d \to 0$ ($\gamma \to 2\wnat$) to obtain the critically damped impulse response $G_{\mathrm{crit}}(t)$.
+    answer: >-
+      (a) An infinitesimal unit kick imparts momentum $\Delta p = 1$ ($\dot{G}(0^+) = 1/m$) before the mass can displace ($G(0^+) = 0$), so neither $-kG$ nor $-b\dot{G}$ contributes during the kick; for $t > 0$ the motion is free damped decay at $\omega_d$ inside $e^{-\gamma t/2}$. (b) By linearity $x(t) = J\,G(t)$ scales amplitude only, while $(m, b, k)$ alone set $\omega_d$ and $\gamma/2$. (c) $G_{\mathrm{crit}}(t) = \dfrac{t}{m}e^{-\wnat t}\Theta(t)$.
+    solution:
+      - kind: law
+        text: >-
+          $G(t)$ solves $m\ddot{G} + b\dot{G} + kG = \delta(t)$ with $G(t) = 0$ for $t < 0$. Integrating across $t = 0$ imposes continuity $G(0^+) = 0$ and the velocity jump $m\dot{G}(0^+) = 1$.
+      - kind: reasoning
+        text: >-
+          (a) Because $G(0^+) = 0$, the spring force $-kG$ is zero during the instant of impact, and because $\dot{G}$ stays finite, $\int_{0^-}^{0^+} b\dot{G}\,\mathrm{d}t = 0$. Thus inertia alone absorbs the unit impulse, giving $\dot{G}(0^+) = 1/m$ independent of $k$ and $b$. For every $t > 0$, $\delta(t) = 0$, so the oscillator simply executes free damped decay from $(x_0, v_0) = (0, 1/m)$: ringing at $\omega_d = \sqrt{\wnat^2 - \gamma^2/4}$ inside the amplitude envelope $e^{-\gamma t/2}$.
+          (b) Linearity guarantees $x(t) = J\,G(t)$: doubling $J$ multiplies the displacement at every instant by $2$ while leaving the homogeneous coefficients $(m, b, k)$ — and hence $\omega_d$ and $\gamma/2$ — strictly untouched.
+      - kind: limit
+        text: >-
+          (c) As $\gamma \to 2\wnat^-$, we have $\gamma/2 \to \wnat$ and $\omega_d \to 0$. Using $\lim_{\omega_d \to 0} \dfrac{\sin(\omega_d t)}{\omega_d} = t$ for any fixed $t \ge 0$:
+          $G_{\mathrm{crit}}(t) = \lim_{\omega_d \to 0} \dfrac{e^{-\gamma t/2}\sin(\omega_d t)}{m\omega_d}\Theta(t) = \dfrac{t}{m}e^{-\wnat t}\Theta(t)$.
+          Check: $G_{\mathrm{crit}}(0^+) = 0$ and $\dot{G}_{\mathrm{crit}}(0^+) = 1/m$ survive unchanged, with no ringing and a single peak at $t = 1/\wnat$.
+      - kind: result
+        text: >-
+          $G(0^+) = 0$ and $\dot{G}(0^+) = 1/m$ follow from inertia absorbing the unit impulse before spring or damper act; free decay fixes $\omega_d$ and $\gamma/2$ independently of $J$; at critical damping $G_{\mathrm{crit}}(t) = (t/m)e^{-\wnat t}\Theta(t)$.
+
+  - id: W-5.1-02
+    level: basic
+    objectives: [OBJ-5.1-1]
+    prompt: >-
+      A damped cart-spring oscillator has mass $m = 0.40\,\mathrm{kg}$, spring constant $k = 160\,\mathrm{N\,m^{-1}}$, and damping coefficient $b = 0.80\,\mathrm{kg\,s^{-1}}$. Starting from rest at $x = 0$, it receives a brief impulse $J = 0.60\,\mathrm{N\,s}$ at $t = 0$.
+      (a) Compute $\wnat$, $\gamma$, $Q$, and $\omega_d$.
+      (b) Write the full motion $x(t) = J\,G(t)$ for $t \ge 0$ with explicit numerical coefficients, and determine the initial velocity $\dot{x}(0^+)$, the time $t_1$ of the first peak, and the peak displacement $x(t_1)$.
+    answer: >-
+      (a) $\wnat = 20\,\mathrm{rad\,s^{-1}}$, $\gamma = 2.0\,\mathrm{s^{-1}}$, $Q = 10$, $\omega_d = 19.975\,\mathrm{rad\,s^{-1}}$. (b) $x(t) = (0.0751\,\mathrm{m})e^{-1.0\,t}\sin(19.975\,t)$, $\dot{x}(0^+) = 1.50\,\mathrm{m\,s^{-1}}$, $t_1 = 76.1\,\mathrm{ms}$, $x(t_1) = 6.95\,\mathrm{cm}$.
+    solution:
+      - kind: law
+        text: >-
+          $\wnat = \sqrt{k/m}$, $\gamma = b/m$, $Q = \wnat/\gamma$, $\omega_d = \sqrt{\wnat^2 - \gamma^2/4}$, and $x(t) = J\,G(t) = \dfrac{J}{m\omega_d}e^{-\gamma t/2}\sin(\omega_d t)$ for $t \ge 0$.
+      - kind: substitution
+        text: >-
+          (a) $\wnat = \sqrt{160 / 0.40} = \sqrt{400} = 20\,\mathrm{rad\,s^{-1}}$; $\gamma = 0.80 / 0.40 = 2.0\,\mathrm{s^{-1}}$; $Q = 20 / 2.0 = 10$; $\omega_d = \sqrt{400 - 1.0^2} = \sqrt{399} \approx 19.975\,\mathrm{rad\,s^{-1}}$.
+          (b) The initial velocity is $\dot{x}(0^+) = J/m = 0.60 / 0.40 = 1.50\,\mathrm{m\,s^{-1}}$, and the prefactor is $\dfrac{J}{m\omega_d} = \dfrac{1.50}{19.975} = 0.0751\,\mathrm{m}$, giving $x(t) = (0.0751\,\mathrm{m})e^{-1.0\,t}\sin(19.975\,t)$ (with $t$ in seconds).
+          Setting $\dot{x}(t_1) = 0$ yields $\omega_d\cos(\omega_d t_1) - \dfrac{\gamma}{2}\sin(\omega_d t_1) = 0 \implies \tan(\omega_d t_1) = \dfrac{2\omega_d}{\gamma} = 19.975$, so $\omega_d t_1 = \arctan(19.975) = 1.5208\,\mathrm{rad}$ and $t_1 = \dfrac{1.5208}{19.975} = 0.0761\,\mathrm{s} = 76.1\,\mathrm{ms}$ (just shy of $T_d/4 = 78.6\,\mathrm{ms}$ because damping shifts the peak slightly earlier).
+          At $t_1$, $\sin(\omega_d t_1) = \omega_d/\wnat = 19.975/20 = 0.9988$ and $e^{-1.0(0.0761)} = 0.9267$, giving $x(t_1) = (0.0751\,\mathrm{m})(0.9267)(0.9988) = 0.0695\,\mathrm{m} = 6.95\,\mathrm{cm}$.
+      - kind: units
+        text: >-
+          $[J/(m\omega_d)] = (\mathrm{kg\,m\,s^{-1}})/(\mathrm{kg\,s^{-1}}) = \mathrm{m}$; $[\dot{x}(0^+)] = [J/m] = \mathrm{m\,s^{-1}}$.
+      - kind: result
+        text: >-
+          (a) $\wnat = 20\,\mathrm{rad\,s^{-1}}$, $\gamma = 2.0\,\mathrm{s^{-1}}$, $Q = 10$, $\omega_d = 19.975\,\mathrm{rad\,s^{-1}}$; (b) $x(t) = (0.0751\,\mathrm{m})e^{-1.0\,t}\sin(19.975\,t)$, $\dot{x}(0^+) = 1.50\,\mathrm{m\,s^{-1}}$, $t_1 = 76.1\,\mathrm{ms}$, $x(t_1) = 6.95\,\mathrm{cm}$.
+
+  - id: W-5.1-03
+    level: basic
+    objectives: [OBJ-5.1-5]
+    prompt: >-
+      A series $RLC$ circuit has $L = 25\,\mathrm{mH}$, $C = 0.40\,\mu\mathrm{F}$, and $R = 25\,\Omega$, and starts uncharged with zero current.
+      (a) Using the mechanical–electrical dictionary $m \leftrightarrow L$, $b \leftrightarrow R$, $k \leftrightarrow 1/C$, compute $\wnat$, $f_0 = \wnat/(2\pi)$, $\gamma$, and $Q$.
+      (b) Find the critical resistance $R_c$ needed to eliminate step-response overshoot completely.
+      (c) Returning to $R = 25\,\Omega$, a constant voltage step $V_0 = 10\,\mathrm{V}$ switches on at $t = 0$. Compute the final capacitor charge $q_\infty$ and the peak charge $q_{\max}$ at the first overshoot.
+    answer: >-
+      (a) $\wnat = 1.0 \times 10^4\,\mathrm{rad\,s^{-1}}$ ($f_0 = 1.59\,\mathrm{kHz}$), $\gamma = 1000\,\mathrm{s^{-1}}$, $Q = 10$. (b) $R_c = 500\,\Omega$. (c) $q_\infty = 4.0\,\mu\mathrm{C}$, $q_{\max} = 7.42\,\mu\mathrm{C}$.
+    solution:
+      - kind: law
+        text: >-
+          Under $m \leftrightarrow L$, $b \leftrightarrow R$, $k \leftrightarrow 1/C$, $x \leftrightarrow q$, $F \leftrightarrow V$: $\wnat = 1/\sqrt{LC}$, $\gamma = R/L$, $Q = \wnat/\gamma = \sqrt{L/C}/R$, $R_c = 2\sqrt{L/C}$, $q_\infty = C V_0$, and $q_{\max} = q_\infty\left[1 + \exp\!\big(-\pi/\sqrt{4Q^2 - 1}\big)\right]$.
+      - kind: substitution
+        text: >-
+          (a) $LC = (25 \times 10^{-3}\,\mathrm{H})(0.40 \times 10^{-6}\,\mathrm{F}) = 1.0 \times 10^{-8}\,\mathrm{s^2} \implies \wnat = 1.0 \times 10^4\,\mathrm{rad\,s^{-1}}$, so $f_0 = 10^4/(2\pi) = 1.59\,\mathrm{kHz}$.
+          $\gamma = R/L = 25 / 0.025 = 1000\,\mathrm{s^{-1}}$, and $Q = \wnat/\gamma = 10^4 / 1000 = 10$ (check: $\sqrt{L/C} = \sqrt{0.025 / (4.0 \times 10^{-7})} = 250\,\Omega$, so $Q = 250 / 25 = 10$).
+          (b) Critical damping ($Q = 1/2$) requires $R_c = 2\sqrt{L/C} = 2(250\,\Omega) = 500\,\Omega$.
+          (c) With $R = 25\,\Omega$ ($Q = 10$) and $V_0 = 10\,\mathrm{V}$: $q_\infty = C V_0 = (0.40\,\mu\mathrm{F})(10\,\mathrm{V}) = 4.0\,\mu\mathrm{C}$. The fractional overshoot is $\exp(-\pi/\sqrt{399}) = 0.8545$, so $q_{\max} = (4.0\,\mu\mathrm{C})(1 + 0.8545) = 7.42\,\mu\mathrm{C}$ (corresponding to a transient capacitor voltage peak of $18.5\,\mathrm{V}$ — nearly double the $10\,\mathrm{V}$ supply!).
+      - kind: units
+        text: >-
+          $[\sqrt{L/C}] = \sqrt{\mathrm{H}/\mathrm{F}} = \Omega$; $[C V_0] = \mathrm{F\,V} = \mathrm{C}$.
+      - kind: result
+        text: >-
+          (a) $\wnat = 1.0 \times 10^4\,\mathrm{rad\,s^{-1}}$ ($f_0 = 1.59\,\mathrm{kHz}$), $\gamma = 1000\,\mathrm{s^{-1}}$, $Q = 10$; (b) $R_c = 500\,\Omega$; (c) $q_\infty = 4.0\,\mu\mathrm{C}$ and $q_{\max} = 7.42\,\mu\mathrm{C}$.
+
+  - id: W-5.1-04
+    level: mid
+    qualitative: true
+    objectives: [OBJ-5.1-2, OBJ-5.1-4]
+    prompt: >-
+      A constant step force $F_0\Theta(t)$ switches on at $t = 0$ on a $Q = 10$ oscillator starting at rest.
+      (a) Explain physically why the displacement overshoots $F_0/k$ by $85\%$ even though the applied force never exceeds $F_0$.
+      (b) Explain how the convolution integral $x(t) = \int_0^t G(t - t')F_0\,\mathrm{d}t'$ builds the step response out of infinitesimal kicks, and why $x(t)$ is zero for $t < 0$.
+      (c) Explain qualitatively why ramping the force smoothly from $0$ to $F_0$ over a long rise time $T_r \gg T_0 = 2\pi/\wnat$ suppresses the overshoot almost completely.
+    answer: >-
+      (a) As the mass moves from $0$ to $F_0/k$, net force $F_0 - kx > 0$ accelerates it continuously, so it crosses $F_0/k$ at peak speed and inertia carries it well past equilibrium. (b) Each slice $F_0\,\mathrm{d}t'$ launches a causal ringdown $G(t - t')F_0\,\mathrm{d}t'$ that starts only at $t' \ge 0$, so nothing moves for $t < 0$; the sum of positive first half-cycles builds up to $1.85\,F_0/k$ at $t = T_d/2$. (c) Over a slow ramp ($T_r \gg T_0$), kicks launched across many periods arrive at uniformly spread phases and interfere destructively (equivalently the ramp's spectrum falls off rapidly above $1/T_r \ll \wnat$, missing the resonance).
+    solution:
+      - kind: law
+        text: >-
+          Causal convolution: $x(t) = \int_{-\infty}^{t} G(t - t')F(t')\,\mathrm{d}t'$, where $G(u) = 0$ for $u < 0$, and in frequency space $\hat{x}(\omega) = H(\omega)\hat{F}(\omega)$.
+      - kind: reasoning
+        text: >-
+          (a) For every position $0 \le x < F_0/k$, the applied force $F_0$ exceeds the spring restoring force $kx$, so the net force accelerates the mass forward all the way to $x = F_0/k$. When the mass arrives at the new equilibrium $x = F_0/k$, it carries maximum kinetic energy (almost equal to the work done against the spring, with very little lost to damping at $Q = 10$), so inertia carries it nearly another $F_0/k$ past equilibrium ($85\%$ overshoot).
+          (b) Treating $F_0\Theta(t')$ as a continuous train of tiny impulses $J = F_0\,\mathrm{d}t'$ starting at $t' = 0$, each slice spawns a strictly causal tail $G(t - t')F_0\,\mathrm{d}t'$ existing only for $t \ge t'$; hence $x(t) = 0$ identically for $t < 0$. Up to $t = T_d/2$, every slice has $0 \le t - t' \le T_d/2$, where $\sin(\omega_d(t - t')) \ge 0$, so all kicks add constructively to produce the first maximum $1.85\,F_0/k$; past $T_d/2$, older slices enter their negative half-cycle and pull $x(t)$ back down.
+          (c) For a slow ramp of duration $T_r \gg T_0$, the force increases gradually so the mass stays near instantaneous quasi-static equilibrium $F(t)/k$ with tiny velocity $\dot{x} \approx F_0/(kT_r)$ when the ramp finishes. In frequency space, smoothing the corner over $T_r$ narrows $\hat{F}(\omega)$ to $|\omega| \lesssim 1/T_r \ll \wnat$, starving the oscillator's resonance peak at $\wnat$ of drive energy.
+      - kind: limit
+        text: >-
+          As $T_r \to 0$ the ramp collapses back into the abrupt step with full $85\%$ overshoot; as $T_r \to \infty$ the overshoot vanishes as $\sim T_0/T_r \to 0$ (adiabatic limit).
+      - kind: result
+        text: >-
+          Inertia carries the mass past $F_0/k$ on an abrupt step (all causal kicks in $[0, T_d/2]$ add constructively), whereas a slow ramp ($T_r \gg T_0$) keeps kinetic energy negligible and starves the $\wnat$ resonance, suppressing overshoot.
+
+  - id: W-5.1-05
+    level: mid
+    objectives: [OBJ-5.1-2]
+    prompt: >-
+      An undamped oscillator ($\gamma = 0$, mass $m$, natural frequency $\wnat$, stiffness $k = m\wnat^2$) starts at rest and is subjected to a rectangular force pulse of height $F_0$ and duration $T_p$: $F(t) = F_0$ for $0 \le t \le T_p$, and $F(t) = 0$ otherwise.
+      (a) Express $F(t)$ as a difference of two step forces and use the undamped step response $x_{\mathrm{step}}(t) = \dfrac{F_0}{k}(1 - \cos\wnat t)\Theta(t)$ to find $x(t)$ for $t > T_p$.
+      (b) Combine the two cosines into a single sinusoid for $t > T_p$ and find the residual ringing amplitude $A(T_p)$.
+      (c) For which pulse durations $T_p$ does the mass come to a **complete stop** after the pulse ends? Also check the brief-impulse limit $\wnat T_p \ll 1$ with fixed total impulse $J = F_0 T_p$.
+    answer: >-
+      (a) $x(t) = \dfrac{F_0}{k}\left[\cos(\wnat(t - T_p)) - \cos(\wnat t)\right]$ for $t > T_p$. (b) $x(t) = \dfrac{2F_0}{k}\sin\!\left(\dfrac{\wnat T_p}{2}\right)\sin\!\left(\wnat\!\left(t - \dfrac{T_p}{2}\right)\right)$, with $A(T_p) = \dfrac{2F_0}{k}\left|\sin\!\left(\dfrac{\wnat T_p}{2}\right)\right|$. (c) Complete stop whenever $T_p = n T_0 = 2\pi n/\wnat$ ($n = 1, 2, 3, \dots$); as $\wnat T_p \ll 1$, $x(t) \to \dfrac{J}{m\wnat}\sin(\wnat t) = J\,G_0(t)$.
+    solution:
+      - kind: law
+        text: >-
+          Decompose the rectangular pulse as $F(t) = F_0\Theta(t) - F_0\Theta(t - T_p)$. By linearity and time invariance, $x(t) = x_{\mathrm{step}}(t) - x_{\mathrm{step}}(t - T_p)$.
+      - kind: manipulation
+        text: >-
+          (a) For $t > T_p$, both step functions equal $1$, so the constant $F_0/k$ cancels:
+          $x(t) = \dfrac{F_0}{k}(1 - \cos\wnat t) - \dfrac{F_0}{k}\big(1 - \cos[\wnat(t - T_p)]\big) = \dfrac{F_0}{k}\big[\cos(\wnat(t - T_p)) - \cos(\wnat t)\big]$.
+          (b) Apply $\cos(B - A) - \cos(B + A) = 2\sin A\sin B$ with $A = \dfrac{\wnat T_p}{2}$ and $B = \wnat\!\left(t - \dfrac{T_p}{2}\right)$:
+          $x(t) = \dfrac{2F_0}{k}\sin\!\left(\dfrac{\wnat T_p}{2}\right)\sin\!\left(\wnat\!\left(t - \dfrac{T_p}{2}\right)\right)$,
+          so the residual amplitude is $A(T_p) = \dfrac{2F_0}{k}\left|\sin\!\left(\dfrac{\wnat T_p}{2}\right)\right|$.
+          (c) Residual ringing vanishes identically ($A(T_p) = 0$) whenever $\sin(\wnat T_p/2) = 0$, i.e. $\wnat T_p = 2\pi n \implies T_p = n T_0$ ($n = 1, 2, 3, \dots$): the force switches off at the exact instant the oscillator returns to $x = 0$ with $\dot{x} = 0$! (By contrast, $T_p = (n + \tfrac12)T_0$ maximises the residual amplitude at $2F_0/k$.)
+      - kind: limit
+        text: >-
+          In the brief-impulse limit $\wnat T_p \ll 1$ with fixed $J = F_0 T_p$: $\sin(\wnat T_p/2) \approx \wnat T_p/2$ and $t - T_p/2 \approx t$, giving
+          $x(t) \approx \dfrac{2F_0}{k}\cdot\dfrac{\wnat T_p}{2}\sin(\wnat t) = \dfrac{(F_0 T_p)\wnat}{m\wnat^2}\sin(\wnat t) = \dfrac{J}{m\wnat}\sin(\wnat t) = J\,G_0(t)$ — recovering the ideal impulse response!
+      - kind: result
+        text: >-
+          For $t > T_p$, $x(t) = \dfrac{2F_0}{k}\sin\!\left(\dfrac{\wnat T_p}{2}\right)\sin\!\left(\wnat\!\left(t - \dfrac{T_p}{2}\right)\right)$; complete rest occurs for $T_p = n T_0$, and $\wnat T_p \ll 1$ recovers $J\,G_0(t)$.
+
+  - id: W-5.1-06
+    level: mid
+    objectives: [OBJ-5.1-3]
+    prompt: >-
+      An undamped oscillator ($m$, $\wnat$, $k = m\wnat^2$, causal limit $\gamma \to 0^+$) starts at rest and is driven by an exponentially decaying force $F(t) = F_0 e^{-t/\tau}\Theta(t)$ with decay constant $\tau > 0$.
+      (a) Write $\hat{F}(\omega)$ and $H(\omega)$ in frequency space, and decompose the product $\hat{x}(\omega) = H(\omega)\hat{F}(\omega)$ by partial fractions.
+      (b) Invert $\hat{x}(\omega)$ term by term using causal transform pairs to obtain $x(t)$ for $t \ge 0$, and verify $x(0) = 0$ and $\dot{x}(0) = 0$.
+      (c) Verify both extreme limits: $\tau \to \infty$ (constant step) and $\tau \to 0$ with $J = F_0\tau$ fixed (ideal impulse).
+    answer: >-
+      (a) $\hat{x}(\omega) = \dfrac{F_0}{m(\wnat^2 + 1/\tau^2)}\left[\dfrac{1}{1/\tau + \ii\omega} + \dfrac{1/\tau - \ii\omega}{\wnat^2 - \omega^2}\right]$. (b) $x(t) = \dfrac{F_0}{m(\wnat^2 + 1/\tau^2)}\left[e^{-t/\tau} - \cos(\wnat t) + \dfrac{1}{\wnat\tau}\sin(\wnat t)\right]\Theta(t)$. (c) $\tau \to \infty$ gives $(F_0/k)(1 - \cos\wnat t)$; $\tau \to 0$ with $J = F_0\tau$ gives $\dfrac{J}{m\wnat}\sin(\wnat t) = J\,G_0(t)$.
+    solution:
+      - kind: law
+        text: >-
+          In frequency space, $\hat{x}(\omega) = H(\omega)\hat{F}(\omega)$ with $\hat{F}(\omega) = \dfrac{F_0}{1/\tau + \ii\omega}$ and $H(\omega) = \dfrac{1/m}{\wnat^2 - \omega^2}$ (understood with the causal prescription $\wnat^2 - \omega^2 + \ii 0^+\omega$). Causal inverse pairs: $(1/\tau + \ii\omega)^{-1} \leftrightarrow e^{-t/\tau}\Theta(t)$, $(\wnat^2 - \omega^2)^{-1} \leftrightarrow \dfrac{\sin\wnat t}{\wnat}\Theta(t)$, and $\ii\omega(\wnat^2 - \omega^2)^{-1} \leftrightarrow \cos(\wnat t)\Theta(t)$ (by time differentiation).
+      - kind: manipulation
+        text: >-
+          (a) Form the partial-fraction decomposition of $\dfrac{1}{(1/\tau + \ii\omega)(\wnat^2 - \omega^2)} = \dfrac{A}{1/\tau + \ii\omega} + \dfrac{B + C\,\ii\omega}{\wnat^2 - \omega^2}$.
+          Multiplying through gives $1 = A(\wnat^2 - \omega^2) + (1/\tau + \ii\omega)(B + C\,\ii\omega) = (A\wnat^2 + B/\tau) + \ii\omega(B + C/\tau) - \omega^2(A + C)$.
+          Matching powers of $\omega$: $C = -A$, $B = -C/\tau = A/\tau$, and $A(\wnat^2 + 1/\tau^2) = 1 \implies A = \dfrac{1}{\wnat^2 + 1/\tau^2}$.
+          Hence $\hat{x}(\omega) = \dfrac{F_0}{m(\wnat^2 + 1/\tau^2)}\left[\dfrac{1}{1/\tau + \ii\omega} + \dfrac{1/\tau}{\wnat^2 - \omega^2} - \dfrac{\ii\omega}{\wnat^2 - \omega^2}\right]$.
+          (b) Inverting term by term yields for $t \ge 0$:
+          $x(t) = \dfrac{F_0}{m(\wnat^2 + 1/\tau^2)}\left[e^{-t/\tau} + \dfrac{1}{\wnat\tau}\sin(\wnat t) - \cos(\wnat t)\right]$.
+          Check initial conditions: $x(0) \propto 1 + 0 - 1 = 0$, and $\dot{x}(0) \propto -\dfrac{1}{\tau} + \dfrac{1}{\tau} - 0 = 0$.
+      - kind: limit
+        text: >-
+          (c) Step limit $\tau \to \infty$: $1/\tau \to 0$ and $e^{-t/\tau} \to 1$, so $x(t) \to \dfrac{F_0}{m\wnat^2}(1 - \cos\wnat t) = \dfrac{F_0}{k}(1 - \cos\wnat t)$ (exact undamped step response!).
+          Impulse limit $\tau \to 0$ with $J = F_0\tau$ fixed ($F_0 = J/\tau$): for any fixed $t > 0$, $e^{-t/\tau} \to 0$, $\wnat^2 + 1/\tau^2 \approx 1/\tau^2$, and the $\sin$ term dominates $\cos$, giving $x(t) \approx \dfrac{J/\tau}{m/\tau^2}\cdot\dfrac{\sin\wnat t}{\wnat\tau} = \dfrac{J}{m\wnat}\sin(\wnat t) = J\,G_0(t)$!
+      - kind: result
+        text: >-
+          $x(t) = \dfrac{F_0}{m(\wnat^2 + 1/\tau^2)}\left[e^{-t/\tau} - \cos(\wnat t) + \dfrac{1}{\wnat\tau}\sin(\wnat t)\right]\Theta(t)$, smoothly interpolating between the step response ($\tau \to \infty$) and the impulse response ($\tau \to 0$).
+
+  - id: W-5.1-07
+    level: mid
+    qualitative: true
+    objectives: [OBJ-5.1-3, OBJ-5.1-1]
+    prompt: >-
+      An experimentalist strikes an unknown resonator (true $Q = 20$), records the ringdown for $n = 4$ amplitude e-folding times ($T = 2n/\gamma$), takes the FFT, and feeds $|X(\omega)|^2$ into a two-point half-power bandwidth estimator, which systematically under-reports $Q \approx 16$ despite clean data and bug-free code.
+      (a) Prove that the number of FFT frequency bins spanning the full Lorentzian linewidth $\gamma$ is $N_{\mathrm{bins}} = \gamma T/(2\pi) = n/\pi$ — completely independent of $Q$!
+      (b) Evaluate $N_{\mathrm{bins}}$ for $n = 4$, and calculate how many e-foldings $n$ (and what remaining signal amplitude $e^{-n}$) would be needed to obtain $10$ bins across the linewidth.
+      (c) Explain why neither recording much longer nor zero-padding fixes the estimator properly, and name the two reliable methods to measure $Q$ from one ringdown.
+    answer: >-
+      (a) With $T = 2n/\gamma$ and bin spacing $\Delta\omega_{\mathrm{bin}} = 2\pi/T$, $N_{\mathrm{bins}} = \gamma/\Delta\omega_{\mathrm{bin}} = n/\pi$, independent of $Q$. (b) $N_{\mathrm{bins}} = 4/\pi \approx 1.27$ bins at $n = 4$; $10$ bins requires $n = 10\pi \approx 31.4$ e-foldings, where the signal has decayed to $e^{-31.4} \approx 2.3 \times 10^{-14}$ (deep below any noise floor). (c) Fit the full Lorentzian lineshape to all points of $|X(\omega)|^2$, or fit the exponential decay envelope $e^{-\gamma t/2}$ directly in the time domain.
+    solution:
+      - kind: law
+        text: >-
+          A ringdown amplitude decays as $e^{-\gamma t/2}$ (one e-folding time is $2/\gamma$), its power spectrum $|X(\omega)|^2$ has Lorentzian FWHM $\Delta\omega = \gamma$, and a record of duration $T$ has FFT bin spacing $\Delta\omega_{\mathrm{bin}} = 2\pi/T$.
+      - kind: manipulation
+        text: >-
+          (a) A record holding $n$ amplitude e-foldings has duration $T = n\cdot(2/\gamma) = 2n/\gamma$. Dividing the linewidth $\gamma$ by the bin spacing $\Delta\omega_{\mathrm{bin}} = 2\pi/T$ gives
+          $N_{\mathrm{bins}} = \dfrac{\gamma}{\Delta\omega_{\mathrm{bin}}} = \dfrac{\gamma T}{2\pi} = \dfrac{\gamma(2n/\gamma)}{2\pi} = \dfrac{n}{\pi}$.
+          Both $\gamma$ and $\wnat$ cancel completely: $N_{\mathrm{bins}}$ depends **only** on $n$, never on $Q$.
+          (b) At $n = 4$, $N_{\mathrm{bins}} = 4/\pi \approx 1.27$ bins across the entire FWHM — barely one sample! Demanding $N_{\mathrm{bins}} = 10$ requires $n = 10\pi \approx 31.4$ e-foldings, by which time the amplitude has shrunk by $e^{-31.4} \approx 2.3 \times 10^{-14}$ — buried far below any measurement noise floor.
+      - kind: reasoning
+        text: >-
+          (c) Interpolating half-power crossings from barely two points straddling a sharp peak misses the true peak height and overestimates the width, reading $Q$ systematically low. Recording to $31$ e-foldings only collects noise, while zero-padding merely interpolates the same $T$-windowed spectrum onto a finer grid without adding information (and still carries the truncation-sinc broadening). The right fixes use **all** the data: (1) nonlinear least-squares fit of the entire Lorentzian lineshape in frequency space, or (2) fitting the decaying envelope $e^{-\gamma t/2}$ directly in the time domain (which never touches a frequency grid at all).
+      - kind: result
+        text: >-
+          $N_{\mathrm{bins}} = n/\pi$ ($\approx 1.27$ at $n = 4$; $10$ bins needs $n \approx 31.4$ and amplitude $2.3 \times 10^{-14}$); measure $Q$ accurately either by fitting the full Lorentzian spectrum or by fitting the time-domain ringdown envelope.
+
+  - id: W-5.1-08
+    level: bagrut
+    objectives: [OBJ-5.1-2, OBJ-5.1-3]
+    prompt: >-
+      A damped oscillator of natural frequency $\wnat$, stiffness $k$, and quality factor $Q = 12$ is driven by an odd square wave of amplitude $F_0$ and fundamental frequency $\omega_1 = \wnat/3$: $F(t) = \dfrac{4F_0}{\pi}\sum_{n\ \mathrm{odd}} \dfrac{1}{n}\sin(n\omega_1 t)$.
+      (a) Using $|H(\omega)| = \dfrac{1/k}{\sqrt{(1 - (\omega/\wnat)^2)^2 + (\omega/(Q\wnat))^2}}$, compute the steady-state displacement amplitudes $A_1$ (at $\omega_1 = \wnat/3$) and $A_3$ (at $3\omega_1 = \wnat$) in units of $F_0/k$, and find the ratio $A_3/A_1$.
+      (b) If the square wave is written as a complex Fourier series $F(t) = \sum_n c_n e^{+\ii n\omega_1 t}$, show why the $n$th steady-state response coefficient is $d_n = H(n\omega_1)\,c_n = (X(n\omega_1)^*/F_0)\,c_n$ — **not** $(X(n\omega_1)/F_0)\,c_n$ — and state what goes wrong physically if you forget the conjugate.
+    answer: >-
+      (a) $A_1 \approx 1.43\,F_0/k$, $A_3 \approx 5.09\,F_0/k$, so $A_3/A_1 \approx 3.56$ (and power ratio $(A_3/A_1)^2 \approx 12.7$: the resonant 3rd harmonic dominates, making the output sound nearly like a pure tone at $\wnat$). (b) Substituting $e^{+\ii n\omega_1 t}$ into $m\ddot{x} + b\dot{x} + kx$ brings down $+\ii n\omega_1$, yielding $H(n\omega_1) = X(n\omega_1)^*/F_0$; dropping the conjugate reverses the phase lag into a non-causal phase lead!
+    solution:
+      - kind: law
+        text: >-
+          By linearity, each harmonic $n\omega_1$ passes independently with amplitude gain $|H(n\omega_1)| = \dfrac{1/k}{\sqrt{(1 - (n\omega_1/\wnat)^2)^2 + (n\omega_1/(Q\wnat))^2}}$ and complex gain $H(n\omega_1) = \dfrac{1/m}{\wnat^2 - (n\omega_1)^2 + \ii\gamma n\omega_1}$ on $e^{+\ii n\omega_1 t}$.
+      - kind: manipulation
+        text: >-
+          (a) For the fundamental ($n = 1$, $\omega_1/\wnat = 1/3$, $Q = 12$): drive amplitude is $F_1 = \dfrac{4F_0}{\pi} \approx 1.273\,F_0$, and
+          $|H(\wnat/3)| = \dfrac{1/k}{\sqrt{(1 - 1/9)^2 + (1/36)^2}} = \dfrac{1/k}{\sqrt{(8/9)^2 + (1/36)^2}} = \dfrac{1/k}{\sqrt{0.7901 + 0.00077}} = \dfrac{1.1244}{k}$.
+          For the 3rd harmonic ($n = 3$, $3\omega_1/\wnat = 1$, right on resonance!): drive amplitude is $F_3 = \dfrac{4F_0}{3\pi} = \dfrac{F_1}{3} \approx 0.4244\,F_0$, and $|H(\wnat)| = \dfrac{Q}{k} = \dfrac{12}{k}$.
+          (b) Plugging $x_n(t) = d_n e^{+\ii n\omega_1 t}$ into $m\ddot{x} + b\dot{x} + kx = c_n e^{+\ii n\omega_1 t}$ replaces $\mathrm{d}/\mathrm{d}t$ by $+\ii n\omega_1$:
+          $m\big(\wnat^2 - (n\omega_1)^2 + \ii\gamma n\omega_1\big)d_n = c_n \implies d_n = H(n\omega_1)\,c_n = \dfrac{X(n\omega_1)^*}{F_0}\,c_n$,
+          matching Module 03's $e^{+\ii n\omega_1 t}$ term landing at $\omega = +n\omega_1$ in $\hat{x} = H\hat{F}$. Using $X(n\omega_1)$ without conjugating flips $+\ii\gamma n\omega_1$ to $-\ii\gamma n\omega_1$, turning every harmonic's **phase lag** into a **phase lead** — producing a time-reversed, acausal waveform that rises **before** the square-wave edges arrive!
+      - kind: substitution
+        text: >-
+          Numerically, $A_1 = F_1 |H(\wnat/3)| = (1.273)(1.1244)\,\dfrac{F_0}{k} \approx 1.43\,\dfrac{F_0}{k}$ and $A_3 = F_3 |H(\wnat)| = (0.4244)(12)\,\dfrac{F_0}{k} \approx 5.09\,\dfrac{F_0}{k}$, giving the amplitude ratio
+          $\dfrac{A_3}{A_1} = \dfrac{1}{3}\cdot\dfrac{12}{1.1244} = 3.56$
+          (and 5th harmonic $A_5/A_3 < 0.03$), so the oscillator filters the square wave into almost a pure sinusoid at $\wnat$.
+      - kind: result
+        text: >-
+          (a) $A_1 \approx 1.43\,F_0/k$, $A_3 \approx 5.09\,F_0/k$, $A_3/A_1 = 3.56$; (b) each $e^{+\ii n\omega_1 t}$ term takes weight $H(n\omega_1) = X(n\omega_1)^*/F_0$, and omitting the conjugate turns causal phase lag into acausal phase lead.
+
+  - id: W-5.1-09
+    level: bagrut
+    qualitative: true
+    objectives: [OBJ-5.1-4, OBJ-5.1-3]
+    prompt: >-
+      Causality in time ($G(t) = 0$ for $t < 0$) leaves an unmistakable fingerprint in the complex frequency plane. Consider $H(\omega) = \dfrac{1/m}{\wnat^2 - \omega^2 + \ii\gamma\omega}$ ($\gamma > 0$, underdamped) and its inverse Fourier transform $G(t) = \dfrac{1}{2\pi}\int_{-\infty}^{\infty} H(\omega)e^{+\ii\omega t}\,\mathrm{d}\omega$.
+      (a) Factor the denominator to locate the two poles $\omega_\pm$ of $H(\omega)$ and show that both lie strictly in the **upper** half of the complex $\omega$-plane.
+      (b) Using contour closure (Jordan's lemma), explain why closing in the lower half-plane for $t < 0$ guarantees $G(t) = 0$ identically, whereas closing in the upper half-plane for $t > 0$ recovers $G(t) = \dfrac{e^{-\gamma t/2}\sin(\omega_d t)}{m\omega_d}$.
+      (c) What would happen physically if active feedback pushed the poles into the **lower** half-plane ($\gamma < 0$)?
+    answer: >-
+      (a) $\omega_\pm = \pm\omega_d + \ii\gamma/2$, both with $\Imag(\omega_\pm) = +\gamma/2 > 0$ (upper half-plane). (b) For $t < 0$, $e^{+\ii\omega t}$ decays in the lower half-plane where $H(\omega)$ is analytic (zero poles), forcing $G(t) = 0$; for $t > 0$, closing in the upper half-plane encloses both poles whose residues sum to $e^{-\gamma t/2}\sin(\omega_d t)/(m\omega_d)$. (c) Poles in the lower half-plane ($\gamma < 0$) mean an **unstable** causal system whose oscillations grow exponentially as $e^{|\gamma|t/2}$ (no bounded causal impulse response exists).
+    solution:
+      - kind: law
+        text: >-
+          $G(t) = \dfrac{1}{2\pi}\int_{-\infty}^{\infty} H(\omega)e^{+\ii\omega t}\,\mathrm{d}\omega$ with $H(\omega) = \dfrac{1/m}{\wnat^2 - \omega^2 + \ii\gamma\omega}$; for $\omega = \omega_r + \ii\omega_i$, $|e^{+\ii\omega t}| = e^{-\omega_i t}$.
+      - kind: manipulation
+        text: >-
+          (a) Setting $\wnat^2 - \omega^2 + \ii\gamma\omega = 0 \iff \omega^2 - \ii\gamma\omega - \wnat^2 = 0$ gives by the quadratic formula
+          $\omega_\pm = \dfrac{\ii\gamma \pm \sqrt{4\wnat^2 - \gamma^2}}{2} = \pm\omega_d + \ii\dfrac{\gamma}{2}$,
+          so $\wnat^2 - \omega^2 + \ii\gamma\omega = -(\omega - \omega_+)(\omega - \omega_-)$ with $\omega_+ - \omega_- = 2\omega_d$. Since $\gamma > 0$, both poles sit strictly in the upper half-plane ($\Imag\,\omega_\pm = +\gamma/2 > 0$).
+          (b) For $t < 0$, $e^{-\omega_i t}$ decays exponentially when $\omega_i < 0$, so we close the real-axis integral with a giant semicircle in the **lower** half-plane (where the arc vanishes by Jordan's lemma). Because $H(\omega)$ has **zero** poles in the lower half-plane, Cauchy's theorem yields $G(t) = 0$ identically for every $t < 0$!
+          For $t > 0$, $e^{-\omega_i t}$ decays when $\omega_i > 0$, so we close counterclockwise in the **upper** half-plane, enclosing both poles $\omega_\pm$:
+          $G(t) = \dfrac{2\pi\ii}{2\pi}\left[\dfrac{-(1/m)e^{\ii\omega_+ t}}{2\omega_d} + \dfrac{-(1/m)e^{\ii\omega_- t}}{-2\omega_d}\right] = \dfrac{-\ii e^{-\gamma t/2}}{2m\omega_d}\left(e^{\ii\omega_d t} - e^{-\ii\omega_d t}\right) = \dfrac{e^{-\gamma t/2}\sin(\omega_d t)}{m\omega_d}$.
+      - kind: reasoning
+        text: >-
+          (c) Under the course convention ($e^{+\ii\omega t}$ inverse), analyticity of $H(\omega)$ in the lower half-plane is equivalent to a **causal and stable** impulse response. If $\gamma < 0$ (negative damping / energy-pumping feedback), the poles cross into the lower half-plane ($\Imag\,\omega_\pm = -|\gamma|/2 < 0$). A causal solution then grows exponentially as $e^{+|\gamma|t/2}$ (runaway instability, with no ordinary Fourier transform); conversely, taking the inverse Fourier integral of $H(\omega)$ along the real axis picks up those lower-half-plane poles for $t < 0$, yielding an **acausal** response instead!
+      - kind: limit
+        text: >-
+          In the undamped limit $\gamma \to 0^+$, both poles approach the real axis from **above** ($\omega_\pm \to \pm\wnat + \ii 0^+$) — which is precisely why the causal prescription requires the infinitesimal $+\ii 0^+\omega$ term!
+      - kind: result
+        text: >-
+          The poles $\omega_\pm = \pm\omega_d + \ii\gamma/2$ lie in the upper half-plane, forcing $G(t) = 0$ for $t < 0$ (lower-half closure) and giving $e^{-\gamma t/2}\sin(\omega_d t)/(m\omega_d)$ for $t > 0$ (upper-half residues); lower-half-plane poles ($\gamma < 0$) signal causal instability.
+
+  - id: W-5.1-10
+    level: bagrut
+    objectives: [OBJ-5.1-2, OBJ-5.1-5]
+    prompt: >-
+      A series $RLC$ circuit ($L = 10\,\mathrm{mH}$, $C = 1.0\,\mu\mathrm{F}$, $R = 40\,\Omega$) starts uncharged with zero current. At $t = 0$, a brief voltage pulse delivers a flux-linkage impulse $\Phi_1 = \int V_1\,\mathrm{d}t = 1.0\,\mathrm{mV\,s}$.
+      (a) Compute $\wnat$, $\gamma$, $Q$, $\omega_d$, and the damped half-period $T_d/2 = \pi/\omega_d$.
+      (b) A second brief voltage pulse of impulse $\Phi_2$ arrives at $t = T_d/2$ to cancel the ringing **completely** ($q(t) = 0$ for all $t > T_d/2$ — the electrical analogue of crane "input shaping"). Find both the **magnitude** and **sign** of $\Phi_2$.
+      (c) Verify explicitly that both $q(T_d/2^+)$ and current $I(T_d/2^+) = \dot{q}(T_d/2^+)$ vanish simultaneously, and check the undamped limit $R \to 0$.
+    answer: >-
+      (a) $\wnat = 1.0 \times 10^4\,\mathrm{rad\,s^{-1}}$, $\gamma = 4000\,\mathrm{s^{-1}}$, $Q = 2.50$, $\omega_d = 9798\,\mathrm{rad\,s^{-1}}$, $T_d/2 = 0.321\,\mathrm{ms}$. (b) $\Phi_2 = +\Phi_1\exp(-\pi\gamma/(2\omega_d)) = +0.527\,\mathrm{mV\,s}$ (same sign as $\Phi_1$, smaller by $e^{-\pi/\sqrt{24}} \approx 0.527$). (c) Both $q(T_d/2^+) = 0$ and $I(T_d/2^+) = 0$; as $R \to 0$, $\Phi_2 \to +\Phi_1$.
+    solution:
+      - kind: law
+        text: >-
+          By the dictionary $m \leftrightarrow L$, $b \leftrightarrow R$, $k \leftrightarrow 1/C$, $x \leftrightarrow q$, $J \leftrightarrow \Phi$, the charge after two impulses at $t = 0$ and $t = T_d/2$ is $q(t) = \Phi_1 G_q(t) + \Phi_2 G_q(t - T_d/2)$ with $G_q(u) = \dfrac{e^{-\gamma u/2}\sin(\omega_d u)}{L\omega_d}\Theta(u)$.
+      - kind: manipulation
+        text: >-
+          (b) For $t > T_d/2 = \pi/\omega_d$, use $\sin(\omega_d t - \pi) = -\sin(\omega_d t)$:
+          $q(t) = \dfrac{e^{-\gamma t/2}\sin(\omega_d t)}{L\omega_d}\left[\Phi_1 - \Phi_2 e^{+\gamma T_d/4}\right]$.
+          Setting the bracket identically to zero gives
+          $\Phi_2 = +\Phi_1 e^{-\gamma T_d/4} = +\Phi_1 \exp\!\left(-\dfrac{\pi\gamma}{2\omega_d}\right) = +\Phi_1 \exp\!\left(-\dfrac{\pi}{\sqrt{4Q^2 - 1}}\right)$.
+          Notice the **positive** sign: at $t = T_d/2^-$, the capacitor charge has already returned to $q(T_d/2^-) = 0$ while the current is swinging **negatively**, $I(T_d/2^-) = -\dfrac{\Phi_1}{L}e^{-\gamma T_d/4}$. A positive impulse $\Phi_2 > 0$ adds $\Delta I = +\Phi_2/L = +\dfrac{\Phi_1}{L}e^{-\gamma T_d/4}$, bringing $I(T_d/2^+) = 0$ while keeping $q(T_d/2^+) = 0$ — arresting all motion dead!
+      - kind: substitution
+        text: >-
+          (a) $\wnat = 1/\sqrt{(10^{-2})(10^{-6})} = 1.0 \times 10^4\,\mathrm{rad\,s^{-1}}$; $\gamma = R/L = 40 / 0.010 = 4000\,\mathrm{s^{-1}}$; $Q = 10^4 / 4000 = 2.50$; $\omega_d = \sqrt{10^8 - 4.0 \times 10^6} = \sqrt{96}\times 10^3 \approx 9798\,\mathrm{rad\,s^{-1}}$; $T_d/2 = \pi / 9798 = 3.21 \times 10^{-4}\,\mathrm{s} = 0.321\,\mathrm{ms}$.
+          (b) With $4Q^2 - 1 = 4(6.25) - 1 = 24$, $\exp(-\pi/\sqrt{24}) = \exp(-0.6413) = 0.5266$, giving $\Phi_2 = +0.527\,\mathrm{mV\,s}$.
+      - kind: limit
+        text: >-
+          (c) Because $q(T_d/2^+) = 0$ and $I(T_d/2^+) = 0$ with $V(t) = 0$ thereafter, uniqueness guarantees $q(t) = 0$ for all $t > T_d/2$. In the undamped limit $R \to 0$ ($\gamma \to 0$, $Q \to \infty$), $\exp(-\pi\gamma/(2\omega_d)) \to 1$, so $\Phi_2 \to +\Phi_1$ — confirming that two **equal** impulses half a period apart cancel completely **only** when resistance is zero.
+      - kind: result
+        text: >-
+          (a) $\wnat = 1.0 \times 10^4\,\mathrm{rad\,s^{-1}}$, $\gamma = 4000\,\mathrm{s^{-1}}$, $Q = 2.50$, $\omega_d = 9798\,\mathrm{rad\,s^{-1}}$, $T_d/2 = 0.321\,\mathrm{ms}$; (b) $\Phi_2 = +0.527\,\mathrm{mV\,s}$; (c) $q(T_d/2^+) = I(T_d/2^+) = 0$, reducing to $\Phi_2 = +\Phi_1$ as $R \to 0$.
+
+challenge:
+  - id: W-5.1-c1
+    stars: 1
+    objectives: [OBJ-5.1-1, OBJ-5.1-2, OBJ-5.1-4]
+    prompt: >-
+      An undamped oscillator ($m$, $\wnat$, $k = m\wnat^2$, impulse response $G_0(u) = \dfrac{\sin(\wnat u)}{m\wnat}\Theta(u)$) starts at rest at $x = 0$ and is driven by a **ramp-and-hold** force that rises linearly from $0$ to $F_0$ over rise time $T_r > 0$ and then stays constant:
+      $F(t) = F_0(t/T_r)$ for $0 \le t \le T_r$, $F(t) = F_0$ for $t \ge T_r$, and $F(t) = 0$ for $t < 0$.
+      (a) Evaluate $x(t) = \int_0^t G_0(t - t')F(t')\,\mathrm{d}t'$ for $0 \le t \le T_r$, then use linearity and time invariance ($F(t) = \dfrac{F_0}{T_r}[t\,\Theta(t) - (t - T_r)\Theta(t - T_r)]$) to obtain $x(t)$ for $t \ge T_r$.
+      (b) Show that for $t \ge T_r$ the motion simplifies to
+      $$x(t) = \frac{F_0}{k}\left[1 - \operatorname{sinc}\!\left(\frac{\wnat T_r}{2}\right)\cos\!\left(\wnat\!\left(t - \frac{T_r}{2}\right)\right)\right],$$
+      where $\operatorname{sinc}(u) = (\sin u)/u$.
+      (c) Find the exact fractional overshoot above $F_0/k$, identify all rise times $T_r$ that produce **zero** residual ringing even with zero damping, and check both limits $\wnat T_r \to 0$ (abrupt step) and $\wnat T_r \gg 1$ (slow adiabatic ramp).
+    answer: >-
+      (a) $x(t) = \dfrac{F_0}{k T_r}\left(t - \dfrac{\sin\wnat t}{\wnat}\right)$ for $0 \le t \le T_r$, and $x(t) = \dfrac{F_0}{k}\left[1 - \dfrac{\sin(\wnat t) - \sin(\wnat(t - T_r))}{\wnat T_r}\right]$ for $t \ge T_r$. (b) Using $\sin A - \sin B = 2\sin\tfrac{A-B}{2}\cos\tfrac{A+B}{2}$ yields $x(t) = \dfrac{F_0}{k}\left[1 - \operatorname{sinc}(\wnat T_r/2)\cos(\wnat(t - T_r/2))\right]$. (c) Overshoot $= |\operatorname{sinc}(\wnat T_r/2)|$; zero ringing at $T_r = n T_0 = 2\pi n/\wnat$ ($n = 1, 2, \dots$); $\wnat T_r \to 0$ gives $100\%$ step overshoot, while $\wnat T_r \gg 1$ suppresses overshoot as $\le 2/(\wnat T_r) \to 0$.
+    solution:
+      - kind: law
+        text: >-
+          Causal convolution with $G_0(u) = \dfrac{\sin(\wnat u)}{m\wnat}\Theta(u)$ and the ramp decomposition $F(t) = \dfrac{F_0}{T_r}\big[t\,\Theta(t) - (t - T_r)\Theta(t - T_r)\big]$.
+      - kind: manipulation
+        text: >-
+          (a) First compute the causal response $x_{\mathrm{ramp}}(t)$ to a pure ramp $F_{\mathrm{ramp}}(t) = \dfrac{F_0}{T_r}t\,\Theta(t)$ by integrating by parts ($U = t'$, $\mathrm{d}V = \sin[\wnat(t - t')]\,\mathrm{d}t' \implies V = \dfrac{\cos[\wnat(t - t')]}{\wnat}$):
+          $x_{\mathrm{ramp}}(t) = \dfrac{F_0}{m\wnat T_r}\int_0^t t'\sin[\wnat(t - t')]\,\mathrm{d}t' = \dfrac{F_0}{m\wnat T_r}\left(\left[\dfrac{t'\cos[\wnat(t - t')]}{\wnat}\right]_0^t - \dfrac{1}{\wnat}\int_0^t \cos[\wnat(t - t')]\,\mathrm{d}t'\right) = \dfrac{F_0}{k T_r}\left(t - \dfrac{\sin\wnat t}{\wnat}\right)$,
+          where we used $m\wnat^2 = k$. This gives $x(t)$ directly for $0 \le t \le T_r$.
+          For $t \ge T_r$, subtracting the delayed ramp $x_{\mathrm{ramp}}(t - T_r)$ cancels $t$:
+          $x(t) = \dfrac{F_0}{k T_r}\left[t - \dfrac{\sin\wnat t}{\wnat} - (t - T_r) + \dfrac{\sin(\wnat(t - T_r))}{\wnat}\right] = \dfrac{F_0}{k}\left[1 - \dfrac{\sin(\wnat t) - \sin(\wnat(t - T_r))}{\wnat T_r}\right]$.
+          (b) Apply $\sin A - \sin B = 2\sin\!\left(\dfrac{A - B}{2}\right)\cos\!\left(\dfrac{A + B}{2}\right)$ with $A = \wnat t$ and $B = \wnat(t - T_r)$:
+          $\dfrac{\sin(\wnat t) - \sin(\wnat(t - T_r))}{\wnat T_r} = \dfrac{2\sin(\wnat T_r/2)}{\wnat T_r}\cos\!\left(\wnat\!\left(t - \dfrac{T_r}{2}\right)\right) = \operatorname{sinc}\!\left(\dfrac{\wnat T_r}{2}\right)\cos\!\left(\wnat\!\left(t - \dfrac{T_r}{2}\right)\right)$,
+          giving $x(t) = \dfrac{F_0}{k}\left[1 - \operatorname{sinc}\!\left(\dfrac{\wnat T_r}{2}\right)\cos\!\left(\wnat\!\left(t - \dfrac{T_r}{2}\right)\right)\right]$.
+          (c) Since $\cos$ swings between $-1$ and $+1$, the fractional overshoot above $F_0/k$ is exactly $\left|\operatorname{sinc}\!\left(\dfrac{\wnat T_r}{2}\right)\right|$. It vanishes identically whenever $\sin(\wnat T_r/2) = 0$, i.e. $T_r = n T_0 = \dfrac{2\pi n}{\wnat}$ ($n = 1, 2, 3, \dots$): the mass arrives at $x = F_0/k$ with zero velocity right when the ramp finishes!
+      - kind: limit
+        text: >-
+          (1) Abrupt-step limit $\wnat T_r \to 0$: $\operatorname{sinc}(0) = 1$, recovering $x(t) \to \dfrac{F_0}{k}(1 - \cos\wnat t)$ with $100\%$ overshoot.
+          (2) Adiabatic limit $\wnat T_r \gg 1$: $|\operatorname{sinc}(\wnat T_r/2)| \le \dfrac{2}{\wnat T_r} \to 0$, so the mass glides smoothly to $F_0/k$ with vanishing residual ringing.
+      - kind: result
+        text: >-
+          For $t \ge T_r$, $x(t) = \dfrac{F_0}{k}\left[1 - \operatorname{sinc}\!\left(\dfrac{\wnat T_r}{2}\right)\cos\!\left(\wnat\!\left(t - \dfrac{T_r}{2}\right)\right)\right]$; fractional overshoot is $|\operatorname{sinc}(\wnat T_r/2)|$, vanishing at $T_r = n T_0$ and interpolating smoothly from $100\%$ ($\wnat T_r \to 0$) to $0$ ($\wnat T_r \gg 1$).
+    source:
+      name: 'MIT 8.03SC Physics III: Vibrations and Waves (OpenCourseWare)'
+      year: 2016
+      problem: 'Unit I, Lectures 3–4 & Problem Set 2: Impulse Response and Arbitrary Driving Forces'
+      url: 'https://ocw.mit.edu/courses/8-03sc-physics-iii-vibrations-and-waves-fall-2016/'
+      verified: '2026-12-04'
+      adapted: true
+
+  - id: W-5.1-c2
+    stars: 2
+    objectives: [OBJ-5.1-1, OBJ-5.1-3, OBJ-5.1-5]
+    prompt: >-
+      Consider a damped oscillator ($m, b, k$, $\gamma = b/m > 0$, $\wnat = \sqrt{k/m}$) with causal impulse response $G(t)$ and frequency response $H(\omega) = \hat{G}(\omega) = \dfrac{1/m}{\wnat^2 - \omega^2 + \ii\gamma\omega}$. Remarkably, two exact integrals of $|H(\omega)|^2$ over all frequency follow from time-domain energy balance and Parseval's theorem without evaluating a single contour integral.
+      (a) An impulse $J$ at $t = 0$ injects kinetic energy $E_0 = \dfrac{J^2}{2m}$, which is ultimately dissipated entirely in the damper: $E_{\mathrm{diss}} = \int_0^\infty b[\dot{x}(t)]^2\,\mathrm{d}t$. Using $x(t) = J\,G(t)$, $\mathcal{F}[\dot{G}](\omega) = \ii\omega H(\omega)$, and Parseval's theorem, prove the exact sum rule
+      $$\int_{-\infty}^{\infty} \omega^2 |H(\omega)|^2\,\mathrm{d}\omega = \frac{\pi}{mb} = \frac{\pi}{m^2\gamma}.$$
+      (b) Multiply $m\ddot{G} + b\dot{G} + kG = 0$ ($t > 0$) by $G(t)$, integrate from $0^+$ to $\infty$ using integration by parts and $G(0^+) = G(\infty) = 0$, and apply Parseval's theorem to prove the second exact sum rule (valid for **all** damping regimes — underdamped, critical, and overdamped!):
+      $$\int_{-\infty}^{\infty} |H(\omega)|^2\,\mathrm{d}\omega = \frac{\pi}{bk} = \frac{\pi}{m^2\gamma\wnat^2}.$$
+      (c) Translate part (b) to a series $RLC$ circuit driven by thermal Johnson–Nyquist voltage noise of constant two-sided spectral density $S_V(\omega) = 2k_B T R$, where the mean-square capacitor charge is $\langle q^2 \rangle = \dfrac{1}{2\pi}\int_{-\infty}^{\infty} |H_q(\omega)|^2 S_V(\omega)\,\mathrm{d}\omega$. Prove the equipartition theorem $\dfrac{\langle q^2 \rangle}{2C} = \dfrac{1}{2}k_B T$, and check the critical-damping case ($m = 1, \wnat = 1, \gamma = 2$) directly by elementary integration.
+    answer: >-
+      (a) Equating $b J^2\int_0^\infty \dot{G}^2\,\mathrm{d}t = J^2/(2m)$ with Parseval gives $\int_{-\infty}^{\infty} \omega^2|H(\omega)|^2\,\mathrm{d}\omega = \pi/(mb)$. (b) Integrating $G(m\ddot{G} + b\dot{G} + kG) = 0$ gives $k\int_0^\infty G^2\,\mathrm{d}t = m\int_0^\infty \dot{G}^2\,\mathrm{d}t = 1/(2b)$, so Parseval yields $\int_{-\infty}^{\infty} |H(\omega)|^2\,\mathrm{d}\omega = \pi/(bk)$. (c) Substituting $b \to R, k \to 1/C$ gives $\langle q^2 \rangle = \dfrac{2k_B T R}{2\pi}\cdot\dfrac{\pi C}{R} = k_B T C \implies \dfrac{\langle q^2 \rangle}{2C} = \dfrac{1}{2}k_B T$ (independent of $R$ and $L$!).
+    solution:
+      - kind: law
+        text: >-
+          Energy dissipation after an impulse $J$: $E_{\mathrm{diss}} = b\int_0^\infty \dot{x}^2\,\mathrm{d}t = E_0 = \dfrac{J^2}{2m}$; Parseval's theorem: $\int_{-\infty}^{\infty} |f(t)|^2\,\mathrm{d}t = \dfrac{1}{2\pi}\int_{-\infty}^{\infty} |\hat{f}(\omega)|^2\,\mathrm{d}\omega$; derivative property: $\mathcal{F}[\dot{G}](\omega) = \ii\omega H(\omega)$.
+      - kind: manipulation
+        text: >-
+          (a) With $x(t) = J\,G(t)$, energy conservation yields $b J^2\int_0^\infty [\dot{G}(t)]^2\,\mathrm{d}t = \dfrac{J^2}{2m} \implies \int_0^\infty [\dot{G}(t)]^2\,\mathrm{d}t = \dfrac{1}{2mb}$.
+          Applying Parseval to $\dot{G}(t) \leftrightarrow \ii\omega H(\omega)$ (noting $\dot{G}(t) = 0$ for $t < 0$):
+          $\dfrac{1}{2\pi}\int_{-\infty}^{\infty} \omega^2 |H(\omega)|^2\,\mathrm{d}\omega = \int_0^\infty [\dot{G}(t)]^2\,\mathrm{d}t = \dfrac{1}{2mb} \implies \int_{-\infty}^{\infty} \omega^2 |H(\omega)|^2\,\mathrm{d}\omega = \dfrac{\pi}{mb} = \dfrac{\pi}{m^2\gamma}$.
+          (b) Multiply $m\ddot{G} + b\dot{G} + kG = 0$ by $G(t)$ and integrate over $(0^+, \infty)$. Using $G(0^+) = 0$ and $G(\infty) = 0$:
+          $\int_{0^+}^{\infty} m G\ddot{G}\,\mathrm{d}t = \big[m G\dot{G}\big]_{0^+}^{\infty} - m\int_0^\infty \dot{G}^2\,\mathrm{d}t = -\dfrac{m}{2mb} = -\dfrac{1}{2b}$,
+          and $\int_{0^+}^{\infty} b G\dot{G}\,\mathrm{d}t = \left[\dfrac{b}{2}G^2\right]_{0^+}^{\infty} = 0$.
+          Hence $k\int_0^\infty [G(t)]^2\,\mathrm{d}t = +\dfrac{1}{2b} \implies \int_0^\infty [G(t)]^2\,\mathrm{d}t = \dfrac{1}{2bk}$ — exact for **every** $b > 0$ (underdamped, critical, or overdamped)!
+          By Parseval, $\dfrac{1}{2\pi}\int_{-\infty}^{\infty} |H(\omega)|^2\,\mathrm{d}\omega = \dfrac{1}{2bk} \implies \int_{-\infty}^{\infty} |H(\omega)|^2\,\mathrm{d}\omega = \dfrac{\pi}{bk} = \dfrac{\pi}{m^2\gamma\wnat^2}$.
+          (c) Under $m \to L$, $b \to R$, $k \to 1/C$, part (b) becomes $\int_{-\infty}^{\infty} |H_q(\omega)|^2\,\mathrm{d}\omega = \dfrac{\pi}{R(1/C)} = \dfrac{\pi C}{R}$. Substituting $S_V(\omega) = 2k_B T R$:
+          $\langle q^2 \rangle = \dfrac{1}{2\pi}\int_{-\infty}^{\infty} |H_q(\omega)|^2 (2k_B T R)\,\mathrm{d}\omega = \dfrac{2k_B T R}{2\pi}\cdot\dfrac{\pi C}{R} = k_B T C \implies \dfrac{\langle q^2 \rangle}{2C} = \dfrac{1}{2}k_B T$.
+          Both $R$ and $L$ cancel identically! (Similarly, part (a) gives $\dfrac{1}{2}L\langle I^2 \rangle = \dfrac{1}{2}k_B T$.)
+      - kind: limit
+        text: >-
+          Direct check at critical damping ($m = 1, \wnat = 1, \gamma = 2$, so $b = 2, k = 1$): $|H(\omega)|^2 = \dfrac{1}{(1 - \omega^2)^2 + 4\omega^2} = \dfrac{1}{(1 + \omega^2)^2}$. Substituting $\omega = \tan\theta$ ($\mathrm{d}\omega = \sec^2\theta\,\mathrm{d}\theta$):
+          $\int_{-\infty}^{\infty} \dfrac{\mathrm{d}\omega}{(1 + \omega^2)^2} = \int_{-\pi/2}^{\pi/2} \cos^2\theta\,\mathrm{d}\theta = \dfrac{\pi}{2} = \dfrac{\pi}{2 \cdot 1} = \dfrac{\pi}{bk}$,
+          and $\int_{-\infty}^{\infty} \dfrac{\omega^2\,\mathrm{d}\omega}{(1 + \omega^2)^2} = \int_{-\pi/2}^{\pi/2} \sin^2\theta\,\mathrm{d}\theta = \dfrac{\pi}{2} = \dfrac{\pi}{1 \cdot 2} = \dfrac{\pi}{mb}$ — exact agreement!
+      - kind: result
+        text: >-
+          $\int_{-\infty}^{\infty} \omega^2|H(\omega)|^2\,\mathrm{d}\omega = \dfrac{\pi}{mb}$ and $\int_{-\infty}^{\infty} |H(\omega)|^2\,\mathrm{d}\omega = \dfrac{\pi}{bk}$ hold identically in all damping regimes, yielding thermal equipartition $\dfrac{\langle q^2 \rangle}{2C} = \dfrac{1}{2}k_B T$ for the $RLC$ circuit independently of $R$ and $L$.
+    source:
+      name: 'MIT 8.03SC Physics III: Vibrations and Waves (OpenCourseWare)'
+      year: 2016
+      problem: 'Unit I, Lectures 4–5 & Problem Set 3: Driven RLC Circuits, Resonance Power, and Parseval Sum Rules'
+      url: 'https://ocw.mit.edu/courses/8-03sc-physics-iii-vibrations-and-waves-fall-2016/'
+      verified: '2026-12-04'
+      adapted: true

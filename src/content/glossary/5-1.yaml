@@ -1,0 +1,49 @@
+# Terms introduced in lesson 5.1 (impulse response and linear systems).
+# Hebrew spellings and reject lists follow WaveLab's canonical glossary (glossary/terms.yml).
+- id: impulse
+  term: { en: impulse, he: מתקף }
+  symbol: 'J'
+  definition:
+    en: 'The time integral of a brief force, $J = \int F\,\mathrm{d}t$, which changes a mass''s momentum by $m\Delta v = J$ without displacing it.'
+    he: 'אינטגרל הזמן של כוח קצר, $J = \int F\,\mathrm{d}t$, שמשנה את תנע המסה ב-$m\Delta v = J$ מבלי להזיז אותה.'
+  lesson: '5.1'
+- id: impulse-response
+  term: { en: impulse response, he: תגובת מתקף }
+  symbol: 'G(t)'
+  reject: ['תגובת אימפולס']
+  definition:
+    en: 'The causal response $G(t)$ of a linear time-invariant system to a unit impulse at $t = 0$; for a damped oscillator, $G(t) = e^{-\gamma t/2}\sin(\omega_d t)/(m\omega_d)$ for $t \ge 0$ and $0$ for $t < 0$.'
+    he: 'התגובה הסיבתית $G(t)$ של מערכת ליניארית קבועה בזמן למתקף יחידה ב-$t = 0$; עבור מתנד מרוסן, $G(t) = e^{-\gamma t/2}\sin(\omega_d t)/(m\omega_d)$ עבור $t \ge 0$ ו-$0$ עבור $t < 0$.'
+  lesson: '5.1'
+- id: green-function
+  term: { en: Green function, he: פונקציית גרין }
+  symbol: 'G(t)'
+  definition:
+    en: 'The solution of $\mathcal{L}G(t) = \delta(t)$ for a linear differential operator $\mathcal{L}$ with causal boundary conditions, from which every forced solution is built by convolution $x = G * F$.'
+    he: 'הפתרון של $\mathcal{L}G(t) = \delta(t)$ עבור אופרטור דיפרנציאלי ליניארי $\mathcal{L}$ עם תנאי שפה סיבתיים, שממנו נבנה כל פתרון מאולץ בקונבולוציה $x = G * F$.'
+  lesson: '5.1'
+- id: causality
+  term: { en: causality, he: סיבתיות }
+  definition:
+    en: 'The physical requirement that effect never precedes cause: $G(t) = 0$ for $t < 0$, which caps the convolution integral at the present time $t$.'
+    he: 'הדרישה הפיזיקלית שההשפעה לעולם אינה קודמת לסיבה: $G(t) = 0$ עבור $t < 0$, המגבילה את אינטגרל הקונבולוציה לזמן ההווה $t$.'
+  lesson: '5.1'
+- id: linear-time-invariant
+  term: { en: linear time-invariant, he: ליניארית קבועה בזמן }
+  definition:
+    en: 'A system whose response to a sum of inputs is the sum of the responses (linearity) and whose response to a delayed input is simply delayed by the same amount (time invariance).'
+    he: 'מערכת שתגובתה לסכום קלטים היא סכום התגובות (ליניאריות) ושתגובתה לקלט מושהה פשוט מושהית באותו פרק זמן (אינווריאנטיות בזמן).'
+  lesson: '5.1'
+- id: step-response
+  term: { en: step response, he: תגובת מדרגה }
+  definition:
+    en: 'The motion from rest when a constant force $F_0$ switches on at $t = 0$, equal to $(F_0/k)[1 - e^{-\gamma t/2}(\cos\omega_d t + \frac{\gamma}{2\omega_d}\sin\omega_d t)]$ in the underdamped regime, with fractional overshoot $\exp(-\pi\gamma/(2\omega_d))$.'
+    he: 'התנועה ממנוחה כאשר כוח קבוע $F_0$ נדלק ב-$t = 0$, השווה בתחום התת-ריסון ל-$(F_0/k)[1 - e^{-\gamma t/2}(\cos\omega_d t + \frac{\gamma}{2\omega_d}\sin\omega_d t)]$, עם חריגה יחסית $\exp(-\pi\gamma/(2\omega_d))$.'
+  lesson: '5.1'
+- id: frequency-response
+  term: { en: frequency response, he: תגובת תדר }
+  symbol: 'H(\omega)'
+  definition:
+    en: 'The Fourier transform of the impulse response, $H(\omega) = \hat{G}(\omega) = (1/m)/(\wnat^2 - \omega^2 + \ii\gamma\omega)$, satisfying $\hat{x}(\omega) = H(\omega)\hat{F}(\omega)$.'
+    he: 'התמרת פורייה של תגובת המתקף, $H(\omega) = \hat{G}(\omega) = (1/m)/(\wnat^2 - \omega^2 + \ii\gamma\omega)$, המקיימת $\hat{x}(\omega) = H(\omega)\hat{F}(\omega)$.'
+  lesson: '5.1'

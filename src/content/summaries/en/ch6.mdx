@@ -1,0 +1,49 @@
+---
+lang: en
+chapter: 6
+title: 'Module 06 in one page: coupled oscillators'
+---
+
+## The big idea
+
+Two coupled oscillators trade energy completely back and forth with no friction because starting one mass alone excites two independent normal modes at slightly different frequencies — producing beats whose envelopes sit on the two masses. Changing from site coordinates $(x_1, x_2)$ to normal coordinates $q_\pm = (x_1 \pm x_2)/\sqrt{2}$ removes every cross term and reveals two conserved modal energies. Comparing the mode splitting $\Delta\omega$ against $\wnat$ separates weak from strong coupling, and tuning a coupled pair through degeneracy always produces an avoided crossing rather than an intersection.
+
+## What to remember
+
+<Formula tex="M\ddot{\mathbf{x}} + K\mathbf{x} = \mathbf{0}, \qquad M = \begin{pmatrix} m & 0 \\ 0 & m \end{pmatrix}, \qquad K = \begin{pmatrix} k + k_c & -k_c \\ -k_c & k + k_c \end{pmatrix}" label="Matrix equations of motion for two identical spring-coupled oscillators" />
+
+<Formula tex="\left(K - \omega^2 M\right)\mathbf{a} = \mathbf{0}, \qquad \omega_s = \sqrt{\frac{k}{m}} = \wnat, \;\; \mathbf{a}_s \propto \begin{pmatrix} 1 \\ 1 \end{pmatrix}; \qquad \omega_a = \sqrt{\frac{k + 2k_c}{m}}, \;\; \mathbf{a}_a \propto \begin{pmatrix} 1 \\ -1 \end{pmatrix}" label="Normal-mode eigenvalue problem, frequencies and shapes" />
+
+<Formula tex="q_\pm = \frac{x_1 \pm x_2}{\sqrt{2}} \quad\Longrightarrow\quad \ddot{q}_+ + \omega_s^2 q_+ = 0, \qquad \ddot{q}_- + \omega_a^2 q_- = 0" label="Normal coordinates decouple the pair into independent single oscillators" />
+
+<Formula tex="x_1(t) = A\cos\!\left(\frac{\Delta\omega}{2}t\right)\cos(\bar{\omega}t), \qquad x_2(t) = A\sin\!\left(\frac{\Delta\omega}{2}t\right)\sin(\bar{\omega}t), \qquad T_{\mathrm{ex}} = \frac{2\pi}{\Delta\omega}" label="Start-one beat solution and full energy-exchange period" />
+
+<Formula tex="\Delta\omega = \omega_a - \omega_s \approx \wnat\,\frac{k_c}{k} \quad (k_c \ll k), \qquad \omega_\pm^2(\delta) = \wnat^2\!\left[1 + \frac{k_c}{k} + \frac{\delta}{2} \pm \sqrt{\left(\frac{\delta}{2}\right)^2 + \left(\frac{k_c}{k}\right)^2}\right]" label="Weak-coupling splitting and detuned avoided-crossing branches" />
+
+- **Site picture vs mode picture:** Site energies $E_1, E_2$ trade back and forth while modal energies $E_+, E_-$ stay strictly constant — two descriptions of the exact same trajectory. See <LessonLink id="6.1" anchor="site-vs-mode">site energy vs mode energy</LessonLink>.
+- **Why $\omega_s = \wnat$ is exact:** In the symmetric mode $x_1 = x_2$, the coupling spring never changes length and exerts zero force, so $\omega_s$ is untouched by $k_c$. Unequal masses break this symmetry. See <LessonLink id="6.1" anchor="derive">derivation of modes and normal coordinates</LessonLink>.
+- **Universal transfers:** The same $2 \times 2$ matrix governs coupled $LC$ circuits (band-pass filters), $\mathrm{CO}_2$ molecular stretches, cavity-QED Rabi splitting (Module 52), and the $N$-mass chain that leads to the wave equation (Modules 07–08).
+
+## Common mistakes
+
+- **"Most of the energy stays in the pendulum you started (or settles at 50–50)."** With identical weakly coupled oscillators and no damping, starting mass 1 alone excites both modes with equal initial amplitudes, driving a full beat: mass 1’s share drops below $0.1\%$ at $T_{\mathrm{ex}}/2$ and returns at $T_{\mathrm{ex}}$. See <LessonLink id="6.1" anchor="start-one">releasing mass 1 alone</LessonLink>.
+- **"Only the in-phase motion avoids energy exchange."** Two masses have *two* normal modes: both the symmetric mode $(1, 1)^T$ and the antisymmetric mode $(1, -1)^T$ oscillate at a single frequency forever with flat energy bars. Check <LessonLink id="6.1" anchor="anti-mode">the antisymmetric mode</LessonLink>.
+- **"Stiffening the coupling spring raises both mode frequencies."** Only $\omega_a = \sqrt{(k + 2k_c)/m}$ increases with $k_c$; $\omega_s = \wnat$ stays completely fixed because the coupling spring never stretches when $x_1 = x_2$. Review <LessonLink id="6.1" anchor="sym-mode">the symmetric mode</LessonLink>.
+- **"Stiffer coupling slows down the energy exchange."** Stiffer coupling *widens* $\Delta\omega = \omega_a - \omega_s$, which *shortens* $T_{\mathrm{ex}} = 2\pi/\Delta\omega$. Weaker coupling gives a slower, cleaner exchange. See <LessonLink id="6.1" anchor="weak-coupling">weak coupling and scaling</LessonLink>.
+- **Using $\Delta\omega \approx \wnat k_c/k$ when $k_c/k$ is not small, or assuming coupled frequencies can cross under detuning.** Check $\Delta\omega/\wnat \ll 1$ before approximating (at $k_c/k = 0.5$, the linear $\Delta\omega$ is already $20.7\%$ high — $17\%$ low in $T_{\mathrm{ex}}$), and remember any $k_c > 0$ enforces an avoided crossing across $\delta = 0$. Review <LessonLink id="6.1" anchor="avoided-crossing">detuning and the avoided crossing</LessonLink>.
+
+## How to solve
+
+1. **Assemble $M$ and $K$ from Newton’s second law:** check symmetry ($K_{12} = K_{21} = -k_c$), positive diagonal entries, and that $K$ turns diagonal when $k_c = 0$.
+2. **Solve $\det(K - \omega^2 M) = 0$ for the mode frequencies, then substitute each $\omega^2$ back into $(K - \omega^2 M)\mathbf{a} = \mathbf{0}$:** for identical masses, factor the difference of squares immediately; for unequal masses or detuning, solve the quadratic for $\omega^2$ and check $M$-orthogonality $\mathbf{a}_1^T M \mathbf{a}_2 = 0$.
+3. **Project initial conditions onto normal coordinates:** write $q_\pm(0) = (x_1(0) \pm x_2(0))/\sqrt{2}$ (and similarly for velocities), evolve each $q_\pm(t)$ as a Module 01 oscillator, and convert back to $x_1(t), x_2(t)$.
+4. **Extract coupling strength from timing measurements:** compute $\omega_s = 2\pi/T_0$ and $\Delta\omega = 2\pi/T_{\mathrm{ex}}$, test $\Delta\omega/\wnat = T_0/T_{\mathrm{ex}} \ll 1$, and use the exact formula $k_c/k = \frac{1}{2}[(\omega_a/\omega_s)^2 - 1]$ whenever $T_0/T_{\mathrm{ex}}$ is not tiny (<LessonLink id="6.1" anchor="regimes-and-avoided-crossing">weak vs strong coupling</LessonLink>).
+5. **Run limit checks on every result:** test $k_c \to 0$ (uncoupled frequencies, $T_{\mathrm{ex}} \to \infty$, crossing restored), test $k_c \to \infty$ ($\omega_s$ unchanged for identical masses, $\omega_a \to \infty$), and check dimensions ($\omega$ in $\mathrm{rad\,s^{-1}}$, $T_{\mathrm{ex}}$ in $\mathrm{s}$, $k_c/k$ dimensionless).
+
+## Checklist before an exam
+
+- I can assemble $M$ and $K$ for two coupled oscillators (equal or unequal masses, symmetric or detuned anchor springs) and solve $\det(K - \omega^2 M) = 0$ for both frequencies and mode shapes.
+- I can explain without algebra why $\omega_s = \wnat$ is independent of $k_c$ for identical masses — and explain what breaks that argument when $m_1 \neq m_2$.
+- I can decouple the equations of motion and the kinetic and potential energies using $q_\pm = (x_1 \pm x_2)/\sqrt{2}$, showing there is no $q_+ q_-$ cross term and that $E_+, E_-$ are separately conserved.
+- I can derive the start-one beat trajectories $x_1(t), x_2(t)$ and predict $T_{\mathrm{ex}} = 2\pi/\Delta\omega$, the transfer time $T_{\mathrm{ex}}/2$, and the number of carrier cycles $\bar{\omega}/\Delta\omega$.
+- I can classify a pair as weakly or strongly coupled from $\Delta\omega/\wnat$, estimate $k_c/k$ from $T_0$ and $T_{\mathrm{ex}}$ (and verify whether the weak-coupling approximation holds), and sketch an avoided crossing as detuning $\delta$ sweeps through zero.

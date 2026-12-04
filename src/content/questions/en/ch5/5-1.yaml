@@ -1,0 +1,501 @@
+# Lesson 5.1 question bank (Impulse response: the oscillator as a linear system).
+# Core items adapt WaveLab's assessment/quizzes/05-impulse-response.en.yml (Q-05-1 … Q-05-6);
+# ids, answer keys and misconception indices are shared identically with the Hebrew bank.
+lang: en
+chapter: 5
+questions:
+  - id: Q-5.1-01
+    type: mc
+    level: basic
+    qualitative: true
+    objectives: [OBJ-5.1-1]
+    prompt: >-
+      A bell is struck with a felt beater, then with a steel hammer of the same mass moving at the same speed. Compared with the felt strike, what does the steel strike change about the sound?
+    choices:
+      - text: >-
+          The amplitude, and the mixture of the bell's own modes it excites — but not the frequency of any mode.
+        correct: true
+        feedback: >-
+          Right. A brief kick sets an initial velocity and nothing else, so the motion afterwards is free decay: each mode rings at its own $\omega_d$, which belongs strictly to the bell. A harder, shorter strike delivers a larger impulse with a flatter spectrum, feeding higher modes more strongly — brighter and louder, same pitches.
+      - text: >-
+          The frequency of the ringing, because a stiffer impact drives the bell faster.
+        feedback: >-
+          The impact drives nothing once it is over, and it ends almost immediately. After the hammer leaves, the equation of motion has no force term at all, so the bell solves its own free-decay problem at its own $\omega_d$. Nothing about the mallet enters that frequency.
+        misconception: MC-harder-hit-higher-pitch
+      - text: >-
+          The decay rate, because a harder strike puts in more energy and takes longer to dissipate.
+        feedback: >-
+          Decay is exponential, so the time to fall by any given **factor** does not depend on where it started: $\gamma/2$ belongs to the bell. A harder strike remains audible longer only because it starts higher up the same exponential.
+      - text: >-
+          Nothing measurable — the impulse response $G(t)$ is a fixed property of the bell.
+        feedback: >-
+          $G(t)$ itself is fixed, **but** the response is $x(t) = J\,G(t)$ scaled by the impulse $J$, so the amplitude certainly changes. What stays invariant is the **shape** in time, not its scale.
+
+  - id: Q-5.1-02
+    type: mc
+    level: basic
+    qualitative: true
+    objectives: [OBJ-5.1-2, OBJ-5.1-4]
+    prompt: >-
+      A constant force $F_0$ is switched on at $t = 0$ and never changed again. The oscillator has $Q = 10$ and starts at rest. Describe the displacement $x(t)$ afterwards.
+    choices:
+      - text: >-
+          It overshoots the new equilibrium $F_0/k$ by about $85\%$ and rings at $\omega_d$ before settling at $F_0/k$.
+        correct: true
+        feedback: >-
+          Right, and this is the module's central surprise. The force has a single sudden feature, yet the underdamped oscillator answers at its own frequency $\omega_d$: the fractional overshoot $\exp\!\big(-\pi\gamma/(2\omega_d)\big)$ depends only on $Q$ — about $85\%$ at $Q = 10$, $44\%$ at $Q = 2$, and zero at critical damping.
+      - text: >-
+          It glides smoothly up to $F_0/k$ without ever passing it, because the force never decreases.
+        feedback: >-
+          A linear system's displacement does **not** copy the shape of the applied force. Monotonic approach occurs only at critical damping ($Q = 1/2$) or heavier; at $Q = 10$ the mass reaches $F_0/k$ with nonzero velocity that carries it right past equilibrium.
+        misconception: MC-response-follows-force-shape
+      - text: >-
+          It jumps immediately to $F_0/k$ and stays there, since a constant force has a constant response.
+        feedback: >-
+          $F_0/k$ is the **steady-state** equilibrium after the transient dies. Because the mass has inertia, it starts at $x(0) = 0, \dot{x}(0) = 0$ and must ring through a transient of duration $\sim 2/\gamma$ to settle there.
+      - text: >-
+          It oscillates forever around $F_0/k$, since the constant force keeps supplying energy.
+        feedback: >-
+          A constant force supplies no net energy once motion stops, while the damper removes kinetic energy continuously. The ringing decays as $e^{-\gamma t/2}$ around the shifted equilibrium $F_0/k$.
+
+  - id: Q-5.1-03
+    type: mc
+    level: mid
+    qualitative: true
+    objectives: [OBJ-5.1-3]
+    prompt: >-
+      You strike an unknown linear resonator once with a brief impulse, record the resulting ringdown $x(t)$, and take the magnitude $|\hat{x}(\omega)|$ of its Fourier transform. What have you measured?
+    choices:
+      - text: >-
+          The resonator's frequency-response magnitude $|H(\omega)|$ (up to the constant impulse $J$) — Module 02's entire swept resonance curve from a single strike.
+        correct: true
+        feedback: >-
+          Right, which is why engineers test structures with an impact hammer rather than a slow frequency sweep. The transform of $G(t)$ is $H(\omega)$, and an ideal impulse has a flat spectrum $\hat{F}(\omega) = J$, so one ringdown carries the full amplitude and phase response across every frequency at once.
+      - text: >-
+          The spectrum of the hammer blow alone, since that is what put the energy into the resonator.
+        feedback: >-
+          In frequency space the spectra multiply: $\hat{x}(\omega) = H(\omega)\hat{F}(\omega)$. Because a brief impulse has a flat spectrum $\hat{F}(\omega) = J$, the hammer contributes only a constant scale factor, leaving the resonator's own $|H(\omega)|$.
+      - text: >-
+          A single zero-width spike at $\omega_d$, because the ringdown is a sinusoid at that frequency.
+        feedback: >-
+          A zero-width spike requires an eternal sinusoid. The exponential decay $e^{-\gamma t/2}$ broadens the peak into a Lorentzian of full width $\gamma$ — which is precisely the information needed to extract $Q = \wnat/\gamma$.
+      - text: >-
+          Nothing usable without sweeping a sinusoidal shaker, because a transfer function requires measuring steady-state amplitudes one frequency at a time.
+        feedback: >-
+          Because the system is linear and time-invariant, $\hat{x}(\omega) = H(\omega)\hat{F}(\omega)$ holds for **any** input. A unit impulse excites every frequency simultaneously with equal weight, yielding the exact same $|H(\omega)|$ as a point-by-point sweep.
+
+  - id: Q-5.1-04
+    type: mc
+    level: basic
+    qualitative: true
+    objectives: [OBJ-5.1-4]
+    prompt: >-
+      Which of the following observations would be forbidden by **causality alone**, given that the system is linear and time-invariant?
+    choices:
+      - text: >-
+          The mass has already begun moving one second before the force is first applied.
+        correct: true
+        feedback: >-
+          Right. Causality is precisely the requirement $G(t) = 0$ for $t < 0$, which caps the convolution integral at the present time $t$ so $x(t)$ depends only on $F(t')$ for $t' \le t$. Motion before the force starts is forbidden for every causal system.
+      - text: >-
+          The mass is still oscillating ten seconds after the force has been switched off.
+        feedback: >-
+          Completely allowed and characteristic of underdamped systems: the response outlives the force over the memory time $\sim 2/\gamma$. Remembering the **past** is not a violation of causality — depending on the **future** is.
+        misconception: MC-memory-violates-causality
+      - text: >-
+          The displacement reaches its maximum at an instant when the applied force passes through zero.
+        feedback: >-
+          Allowed and routine: at resonance, steady-state displacement lags the force by a quarter cycle ($\pi/2$), so peak displacement lands right when the instantaneous force crosses zero — using only past force history.
+      - text: >-
+          A millisecond force pulse produces ringing that lasts a thousand times longer than the pulse itself.
+        feedback: >-
+          This is the impulse response itself: a brief strike lasts milliseconds while a high-$Q$ bell rings for seconds. Causality restricts the **direction** of influence in time, not its duration.
+
+  - id: Q-5.1-05
+    type: numeric
+    level: basic
+    objectives: [OBJ-5.1-5]
+    prompt: >-
+      A series $RLC$ circuit has inductance $L = 10\,\mathrm{mH}$, resistance $R = 2.0\,\Omega$, and capacitance $C = 1.0\,\mu\mathrm{F}$. Using the dictionary $m \leftrightarrow L$, $b \leftrightarrow R$, $k \leftrightarrow 1/C$, what is the dimensionless quality factor $Q$ of this circuit?
+    answer: 50
+    unit: ''
+    tolerance: 0.03
+    correctFeedback: >-
+      Translating $Q = \sqrt{mk}/b$ gives $Q = \dfrac{1}{R}\sqrt{\dfrac{L}{C}} = \dfrac{1}{2.0}\sqrt{\dfrac{0.010}{1.0 \times 10^{-6}}} = \dfrac{\sqrt{10^4}}{2.0} = \dfrac{100}{2.0} = 50$. Same arithmetic as the mechanical oscillator because it obeys the exact same differential equation.
+    wrongFeedback: >-
+      Substitute $m \to L$, $b \to R$, and $k \to 1/C$ into $Q = \sqrt{mk}/b$ to obtain $Q = \dfrac{1}{R}\sqrt{\dfrac{L}{C}}$, converting $L$ to henries and $C$ to farads.
+    commonWrong:
+      - value: 100
+        feedback: >-
+          $100\,\Omega = \sqrt{L/C}$ is the characteristic impedance of the $LC$ pair. Divide by the resistance $R = 2.0\,\Omega$ to get $Q = 100 / 2.0 = 50$.
+      - value: 200
+        feedback: >-
+          $200$ multiplies $\sqrt{L/C}$ by $R$ instead of dividing by $R$. Larger resistance means heavier damping and a **lower** quality factor: $Q = \sqrt{L/C}/R = 50$.
+      - value: 0.02
+        feedback: >-
+          $0.02 = R/\sqrt{L/C} = 1/Q$ is the reciprocal of the quality factor. Invert it to get $Q = 50$.
+
+  - id: Q-5.1-06
+    type: numeric
+    level: basic
+    objectives: [OBJ-5.1-1]
+    prompt: >-
+      A damped oscillator of mass $m = 0.25\,\mathrm{kg}$, spring constant $k = 100\,\mathrm{N\,m^{-1}}$, and damping coefficient $b = 1.0\,\mathrm{kg\,s^{-1}}$ sits at rest at equilibrium. At $t = 0$, a brief hammer blow delivers an impulse $J = 0.50\,\mathrm{N\,s}$. What is the velocity $\dot{x}(0^+)$ of the mass immediately after the impulse?
+    answer: 2
+    unit: m/s
+    tolerance: 0.03
+    correctFeedback: >-
+      Because $x(t) = J\,G(t)$ and $\dot{G}(0^+) = 1/m$, the impulse delivers velocity $\dot{x}(0^+) = J/m = 0.50 / 0.25 = 2.0\,\mathrm{m\,s^{-1}}$ — completely independent of $k$ and $b$.
+    wrongFeedback: >-
+      Use the impulse–momentum relation $\dot{x}(0^+) = J\,\dot{G}(0^+) = J/m$; neither $k$ nor $b$ enters the initial velocity right after an instantaneous kick.
+    commonWrong:
+      - value: 0.5
+        feedback: >-
+          $0.50\,\mathrm{N\,s}$ is the impulse $J = m\Delta v$. Divide by the mass $m = 0.25\,\mathrm{kg}$ to get $\dot{x}(0^+) = J/m = 2.0\,\mathrm{m\,s^{-1}}$.
+      - value: 0.125
+        feedback: >-
+          $0.125$ multiplies $J$ by $m$ instead of dividing by $m$. A lighter mass picks up a **higher** speed from the same impulse: $\dot{x}(0^+) = J/m = 2.0\,\mathrm{m\,s^{-1}}$.
+      - value: 0.005
+        feedback: >-
+          $0.005 = J/k$ divides by the spring constant $k$ (which has units $\mathrm{m\,s}$, not $\mathrm{m\,s^{-1}}$). Right after the kick $x(0^+) = 0$, so only the mass $m$ opposes the impulse: $\dot{x}(0^+) = J/m = 2.0\,\mathrm{m\,s^{-1}}$.
+
+  - id: Q-5.1-07
+    type: mc
+    level: mid
+    qualitative: true
+    objectives: [OBJ-5.1-1]
+    prompt: >-
+      For the damped oscillator's impulse response $G(t) = \dfrac{e^{-\gamma t/2}\sin(\omega_d t)}{m\omega_d}\Theta(t)$, the initial slope is $\dot{G}(0^+) = 1/m$, containing neither the spring stiffness $k$ nor the damping coefficient $b$. Why do $k$ and $b$ disappear from $\dot{G}(0^+)$?
+    choices:
+      - text: >-
+          During the infinitesimal kick the mass has not yet displaced ($G(0^+) = 0$), so $-kG = 0$, and the finite damping force $-b\dot{G}$ contributes zero impulse over a vanishing duration — leaving only inertia $m\Delta\dot{G} = 1$.
+        correct: true
+        feedback: >-
+          Right. Integrating $m\ddot{G} + b\dot{G} + kG = \delta(t)$ across $t = 0$ gives $m[\dot{G}(0^+) - \dot{G}(0^-)] + 0 + 0 = 1$, because $G$ is continuous ($G(0) = 0$) and $\dot{G}$ has only a finite jump. Stiffness and damping act **after** $t = 0^+$ to curve and decay the trajectory.
+      - text: >-
+          Because $k$ and $b$ cancel each other algebraically inside $\omega_d = \sqrt{k/m - b^2/(4m^2)}$ for all $t > 0$.
+        feedback: >-
+          $k$ and $b$ do **not** cancel for $t > 0$ — they govern both $\omega_d$ and the decay $e^{-\gamma t/2}$. They drop out strictly in the $t \to 0^+$ limit where $\sin(\omega_d t)/\omega_d \to t$ and $e^{-\gamma t/2} \to 1$.
+      - text: >-
+          Because Hooke's law and viscous damping switch on only after one full oscillation period $T_d$.
+        feedback: >-
+          Both forces act continuously from $t = 0^+$ onward (giving an initial negative acceleration $\ddot{G}(0^+) = -\gamma/m$). Only their **time integral** over the zero-width kick vanishes.
+      - text: >-
+          Because $\dot{G}(0^+) = 1/m$ holds only for an undamped oscillator ($b = 0$) and fails when $b > 0$.
+        feedback: >-
+          Check by differentiating $G(t)$ at $t = 0^+$: the product rule gives $\dot{G}(0^+) = \dfrac{1}{m\omega_d}\left[-\tfrac{\gamma}{2}\sin(0) + \omega_d\cos(0)\right] = \dfrac{1}{m}$ for **every** $b$ (underdamped, critical, or overdamped).
+
+  - id: Q-5.1-08
+    type: twotier
+    level: mid
+    qualitative: true
+    objectives: [OBJ-5.1-1]
+    prompt: >-
+      An underdamped linear oscillator at rest is struck at $t = 0$ with impulse $J$. The experiment is repeated with double the impulse, $2J$. How do the peak displacement, ringing frequency $\omega_d$, and amplitude decay time $2/\gamma$ change?
+    choices:
+      - text: >-
+          Peak displacement doubles; both $\omega_d$ and $2/\gamma$ are completely unchanged.
+        correct: true
+        feedback: >-
+          Right. Doubling $J$ scales the entire trajectory $x(t) = J\,G(t)$ vertically by $2$ while leaving every timescale ($\omega_d$ and $2/\gamma$) untouched.
+      - text: >-
+          Peak displacement doubles and $\omega_d$ increases, because the stronger impulse injects more energy into the oscillator.
+        feedback: >-
+          Injecting more energy raises the **amplitude**, not the pitch: $\omega_d = \sqrt{k/m - b^2/(4m^2)}$ contains no trace of $J$.
+        misconception: MC-harder-hit-higher-pitch
+      - text: >-
+          Peak displacement doubles and the decay time $2/\gamma$ doubles, because four times the initial energy takes longer to dissipate.
+        feedback: >-
+          In a linear damper, dissipation power $b\dot{x}^2$ scales with $J^2$ just like the stored energy $\tfrac12 m\dot{x}^2$, so the fractional decay rate $\gamma = b/m$ and decay time $2/\gamma$ are strictly independent of $J$.
+    reasonPrompt: >-
+      Why are $\omega_d$ and $2/\gamma$ unaffected by doubling the impulse $J$?
+    reasons:
+      - text: >-
+          By linearity, $x(t) = J\,G(t)$ scales the response vertically by $J$, while after $t = 0^+$ the free-decay equation $m\ddot{x} + b\dot{x} + kx = 0$ determines $\omega_d$ and $\gamma = b/m$ solely from $(m, b, k)$.
+        correct: true
+        feedback: >-
+          Exactly. Linearity guarantees homogeneity ($J \to 2J$ sends $x(t) \to 2x(t)$), and the homogeneous coefficients $(m, b, k)$ alone fix the frequency and decay rate.
+      - text: >-
+          Because an instantaneous impulse transfers momentum without transferring any kinetic energy to the mass.
+        feedback: >-
+          An impulse certainly transfers kinetic energy ($E_0 = J^2/(2m)$), which quadruples when $J$ doubles — yet linear free decay keeps $\omega_d$ and $\gamma$ invariant regardless of $E_0$.
+      - text: >-
+          Because doubling $J$ doubles $m$ and $k$ by the same factor, keeping their ratio fixed.
+        feedback: >-
+          $m$, $b$, and $k$ are fixed physical parameters of the oscillator and do not change when you change the impulse $J$.
+
+  - id: Q-5.1-09
+    type: mc
+    level: mid
+    qualitative: true
+    objectives: [OBJ-5.1-2]
+    prompt: >-
+      An underdamped oscillator with $Q = 10$ starts at rest and is kicked twice with equal impulses $J$, the second kick landing exactly half a damped period ($T_d/2 = \pi/\omega_d$) after the first. What does the ringing look like after the second kick?
+    choices:
+      - text: >-
+          Almost cancelled, leaving about $15\%$ of a single kick's amplitude — but not exact zero.
+        correct: true
+        feedback: >-
+          Right. Half a period puts the two contributions in antiphase so they subtract, leaving residual ratio $1 - \exp\!\big(-\pi\gamma/(2\omega_d)\big) \approx 1 - e^{-\pi/20} \approx 0.15$ at $Q = 10$. It is not zero because damping has already shrunk the first kick's ringing before the second kick arrives.
+      - text: >-
+          Exactly cancelled to zero — the two responses are in antiphase and destroy each other completely.
+        feedback: >-
+          Antiphase subtraction gives exact zero **only** when the two amplitudes match. At any finite $Q$, the first kick decays by $\exp\!\big(-\pi\gamma/(2\omega_d)\big) \approx 0.85$ during the half period, so the fresher second kick overshoots it by $\approx 15\%$.
+        misconception: MC-half-period-exact-cancel
+      - text: >-
+          Doubled — two identical kicks deliver twice the impulse, so the ringing amplitude is twice as large.
+        feedback: >-
+          Impulses add, **but** responses add as signed functions of time: at $t = T_d/2$ the first response is swinging back in the opposite direction, so the second kick opposes rather than reinforces it.
+      - text: >-
+          Unchanged — the second kick arrives at a turning point where the velocity is zero and does no work.
+        feedback: >-
+          At $t = T_d/2 = \pi/\omega_d$, $\sin(\omega_d t) = 0$ puts the mass back at $x = 0$ moving with **negative** velocity (not at a turning point!), and a kick always changes velocity by $+J/m$ regardless of position.
+
+  - id: Q-5.1-10
+    type: numeric
+    level: mid
+    objectives: [OBJ-5.1-2]
+    prompt: >-
+      An underdamped oscillator with $Q = 2.0$ starts at rest and experiences a constant step force $F_0$ switched on at $t = 0$. Using the exact overshoot formula $\exp\!\big(-\pi/\sqrt{4Q^2 - 1}\big)$, what is the fractional overshoot above the new equilibrium $F_0/k$, expressed as a percentage?
+    answer: 44.4
+    unit: '%'
+    tolerance: 0.03
+    correctFeedback: >-
+      For $Q = 2.0$, $\sqrt{4Q^2 - 1} = \sqrt{15} \approx 3.873$, giving $\exp(-\pi/\sqrt{15}) = \exp(-0.8112) \approx 0.444 = 44.4\%$. Even at modest $Q = 2$, the mass swings nearly halfway past its new equilibrium before settling.
+    wrongFeedback: >-
+      Evaluate $\exp\!\big(-\pi/\sqrt{4Q^2 - 1}\big)$ at $Q = 2.0$ and multiply by $100$ to express the fractional overshoot as a percentage.
+    commonWrong:
+      - value: 0
+        feedback: >-
+          Zero overshoot occurs only at critical damping ($Q = 1/2$) or overdamping ($Q < 1/2$). At $Q = 2.0$ the oscillator is underdamped and overshoots $F_0/k$ by $44.4\%$.
+        misconception: MC-response-follows-force-shape
+      - value: 144.4
+        feedback: >-
+          $144.4\%$ is the total peak ratio $x_{\max}/(F_0/k) = 1 + 0.444$. The **fractional overshoot** above $F_0/k$ is the excess alone: $44.4\%$.
+      - value: 19.7
+        feedback: >-
+          $19.7\% = \exp(-2\pi/\sqrt{15})$ evaluates the decay at a **full** period $T_d$ instead of the first maximum at **half** a period $T_d/2$. Use $\exp(-\pi/\sqrt{4Q^2 - 1}) = 44.4\%$.
+
+  - id: Q-5.1-11
+    type: numeric
+    level: bagrut
+    objectives: [OBJ-5.1-2]
+    prompt: >-
+      Two identical impulses $J$ strike a $Q = 5.0$ oscillator from rest, with the second kick arriving exactly half a damped period ($T_d/2 = \pi/\omega_d$) after the first. Relative to a single kick, what percentage of the single-kick amplitude remains immediately after the second kick?
+    answer: 27.1
+    unit: '%'
+    tolerance: 0.03
+    correctFeedback: >-
+      During $T_d/2$, the first kick decays by $\exp\!\big(-\pi/\sqrt{4Q^2 - 1}\big) = \exp(-\pi/\sqrt{99}) \approx 0.7292$. Antiphase subtraction leaves residual ratio $1 - 0.7292 = 0.2708 \approx 27.1\%$ of a single kick.
+    wrongFeedback: >-
+      Compute the first kick's remaining fraction $\exp\!\big(-\pi/\sqrt{4Q^2 - 1}\big)$ at $Q = 5.0$, subtract it from $1$, and express the result as a percentage.
+    commonWrong:
+      - value: 0
+        feedback: >-
+          Exact cancellation would require $Q \to \infty$ (zero damping). At $Q = 5.0$, the first kick has already decayed to $72.9\%$ before the second kick lands, leaving $100\% - 72.9\% = 27.1\%$.
+        misconception: MC-half-period-exact-cancel
+      - value: 72.9
+        feedback: >-
+          $72.9\% = \exp(-\pi/\sqrt{99})$ is the decayed amplitude of the **first** kick just before the second arrives. Because the two kicks subtract in antiphase, the residual is $100\% - 72.9\% = 27.1\%$.
+      - value: 172.9
+        feedback: >-
+          $172.9\%$ adds the two contributions ($1 + e^{-\pi/\sqrt{99}}$), which corresponds to in-phase reinforcement rather than antiphase half-period spacing ($1 - e^{-\pi/\sqrt{99}} = 27.1\%$).
+
+  - id: Q-5.1-12
+    type: mc
+    level: mid
+    objectives: [OBJ-5.1-3]
+    prompt: >-
+      Under the course convention ($\hat{f}(\omega) = \int_{-\infty}^{\infty} f(t)e^{-\ii\omega t}\,\mathrm{d}t$, harmonic time factor $e^{-\ii\omega t}$), the frequency response is $H(\omega) = \hat{G}(\omega) = \dfrac{1/m}{\wnat^2 - \omega^2 + \ii\gamma\omega}$, whereas Module 02's steady-state phasor for $F(t) = \Real[F_0 e^{-\ii\omega t}]$ is $X(\omega) = \dfrac{F_0/m}{\wnat^2 - \omega^2 - \ii\gamma\omega}$. Why is $X(\omega) = F_0 H(\omega)^*$ the complex conjugate of $F_0 H(\omega)$?
+    choices:
+      - text: >-
+          The course harmonic factor $e^{-\ii\omega t}$ sits at $-\omega$ in the forward Fourier transform, and for real $G(t)$ conjugate symmetry gives $H(-\omega) = H(\omega)^*$, so the response to $F_0 e^{-\ii\omega t}$ is $F_0 H(-\omega) = F_0 H(\omega)^*$.
+        correct: true
+        feedback: >-
+          Right. Replacing $\mathrm{d}/\mathrm{d}t$ on $e^{-\ii\omega t}$ brings down $-\ii\omega$, giving $-\ii\gamma\omega$ in $X(\omega)$, whereas the forward transform kernel $e^{-\ii\omega t}$ integrates by parts to $+\ii\omega$, giving $+\ii\gamma\omega$ in $H(\omega) = \hat{G}(\omega)$. They are exact conjugates: $X(\omega) = F_0 H(-\omega) = F_0 H(\omega)^*$.
+      - text: >-
+          Because $G(t)$ is purely imaginary in the damped regime, forcing a sign flip on the $\ii\gamma\omega$ term.
+        feedback: >-
+          $G(t)$ is a physical displacement and strictly **real**. It is precisely the **reality** of $G(t)$ that forces $H(-\omega) = H(\omega)^*$.
+      - text: >-
+          Because Module 02 neglected the damping force $-b\dot{x}$, whereas Module 05 includes it with the opposite sign.
+        feedback: >-
+          Both modules solve the exact same equation $m\ddot{x} + b\dot{x} + kx = F(t)$ with positive damping $b > 0$; the opposite sign on $\ii\gamma\omega$ comes purely from evaluating $H$ at $-\omega$ (where the course phasor $e^{-\ii\omega t}$ lives) versus $+\omega$.
+      - text: >-
+          Because $X(\omega)$ and $H(\omega)$ have different magnitudes $|X(\omega)| \ne F_0|H(\omega)|$ at every nonzero frequency.
+        feedback: >-
+          Complex conjugation leaves the modulus untouched: $|X(\omega)| = F_0|H(\omega)^*| = F_0|H(\omega)|$ at **every** frequency $\omega$. Only the sign of the phase angle flips.
+
+  - id: Q-5.1-13
+    type: numeric
+    level: mid
+    objectives: [OBJ-5.1-3]
+    prompt: >-
+      A damped harmonic oscillator has mass $m = 0.50\,\mathrm{kg}$, natural angular frequency $\wnat = 20\,\mathrm{rad\,s^{-1}}$, and damping rate $\gamma = 2.0\,\mathrm{s^{-1}}$. What is the magnitude $|H(\wnat)|$ of its frequency response $H(\omega) = \dfrac{1/m}{\wnat^2 - \omega^2 + \ii\gamma\omega}$ right at resonance $\omega = \wnat$, in $\mathrm{m\,N^{-1}}$?
+    answer: 0.05
+    unit: m/N
+    tolerance: 0.03
+    correctFeedback: >-
+      At $\omega = \wnat$, the real part of the denominator vanishes, leaving $H(\wnat) = \dfrac{1/m}{\ii\gamma\wnat}$, so $|H(\wnat)| = \dfrac{1}{m\gamma\wnat} = \dfrac{1}{0.50 \times 2.0 \times 20} = 0.050\,\mathrm{m\,N^{-1}}$ (equivalently $Q/k = 10 / 200 = 0.050\,\mathrm{m\,N^{-1}}$).
+    wrongFeedback: >-
+      Set $\omega = \wnat$ in $H(\omega) = \dfrac{1/m}{\wnat^2 - \omega^2 + \ii\gamma\omega}$ so only the imaginary term $\ii\gamma\wnat$ remains in the denominator, then take the modulus $|H(\wnat)| = 1/(m\gamma\wnat)$.
+    commonWrong:
+      - value: 0.005
+        feedback: >-
+          $0.005\,\mathrm{m\,N^{-1}} = 1/k = |H(0)|$ is the static (DC) response. At resonance $\omega = \wnat$, the response is amplified by $Q = \wnat/\gamma = 10$ to $Q/k = 0.050\,\mathrm{m\,N^{-1}}$.
+      - value: 0.025
+        feedback: >-
+          $0.025 = 1/(\gamma\wnat)$ omits the factor $1/m = 1/0.50 = 2.0\,\mathrm{kg^{-1}}$. Include $m$ to obtain $|H(\wnat)| = 1/(m\gamma\wnat) = 0.050\,\mathrm{m\,N^{-1}}$.
+      - value: 20
+        feedback: >-
+          $20\,\mathrm{N\,m^{-1}} = m\gamma\wnat$ is the **reciprocal** $1/|H(\wnat)|$. Invert it to get $|H(\wnat)| = 0.050\,\mathrm{m\,N^{-1}}$.
+
+  - id: Q-5.1-14
+    type: multi
+    level: bagrut
+    qualitative: true
+    objectives: [OBJ-5.1-3, OBJ-5.1-4]
+    prompt: >-
+      Which of the following statements are **true** of the frequency response $H(\omega) = \hat{G}(\omega) = \dfrac{1/m}{\wnat^2 - \omega^2 + \ii\gamma\omega}$ of a causal damped harmonic oscillator ($\gamma > 0$)?
+    choices:
+      - text: >-
+          It obeys conjugate symmetry $H(-\omega) = H(\omega)^*$ because $G(t)$ is real.
+        correct: true
+        feedback: >-
+          True. Replacing $\omega \to -\omega$ flips only $+\ii\gamma\omega \to -\ii\gamma\omega$, which is the exact complex conjugate $H(\omega)^*$.
+      - text: >-
+          At zero frequency, $H(0) = 1/(m\wnat^2) = 1/k$, recovering Hooke's static compliance $x = F_0/k$.
+        correct: true
+        feedback: >-
+          True. Setting $\omega = 0$ leaves $H(0) = 1/(m\wnat^2) = 1/k$, matching the steady-state displacement under a constant force.
+      - text: >-
+          Both poles of $H(\omega)$ lie strictly in the upper half of the complex $\omega$-plane ($\omega_\pm = \pm\omega_d + \ii\gamma/2$), ensuring $G(t) = 0$ for $t < 0$ under the inverse kernel $e^{+\ii\omega t}$.
+        correct: true
+        feedback: >-
+          True. For $t < 0$, $e^{+\ii\omega t}$ decays in the **lower** half-plane; having no poles there forces $G(t) = 0$ for all $t < 0$ by Cauchy's theorem.
+      - text: >-
+          As $\omega \to \infty$, $|H(\omega)|$ approaches the nonzero constant $1/m$, passing high-frequency forces unattenuated.
+        correct: false
+        feedback: >-
+          False. At high frequencies the $-\omega^2$ inertia term dominates, so $|H(\omega)| \sim 1/(m\omega^2) \to 0$ — the oscillator strongly attenuates high-frequency drives.
+
+  - id: Q-5.1-15
+    type: twotier
+    level: mid
+    qualitative: true
+    objectives: [OBJ-5.1-4]
+    prompt: >-
+      A brief hammer strike ends completely at $t = 5\,\mathrm{ms}$, so $F(t) = 0$ for all $t > 5\,\mathrm{ms}$. Yet at $t = 2.0\,\mathrm{s}$ the bell is still ringing clearly with nonzero displacement and velocity. Does this violate causality?
+    choices:
+      - text: >-
+          No — causality forbids responding to **future** forces ($t' > t$), not remembering **past** forces ($t' < t$).
+        correct: true
+        feedback: >-
+          Right. Ringing after the force stops is causal **memory**, encoded by the nonzero tail of $G(t - t')$ for $t - t' > 0$.
+      - text: >-
+          Yes — nonzero motion at $t = 2.0\,\mathrm{s}$ while $F(2.0\,\mathrm{s}) = 0$ means an effect exists without a cause.
+        feedback: >-
+          The cause was the hammer strike at $t' \in [0, 5\,\mathrm{ms}]$, which lies in the **past** of $t = 2.0\,\mathrm{s}$. Causality does not require the force and the response to happen at the same instant.
+        misconception: MC-memory-violates-causality
+      - text: >-
+          Only when $Q > 10$, because high-$Q$ resonators violate causality during their long ringdown.
+        feedback: >-
+          Every passive oscillator satisfies $G(t) = 0$ for $t < 0$ regardless of how large $Q$ is; larger $Q$ simply lengthens the causal memory time $2/\gamma$.
+    reasonPrompt: >-
+      How does the convolution integral express causality while still permitting ringing after the force stops?
+    reasons:
+      - text: >-
+          Because $G(t - t') = 0$ for $t' > t$, the integral $x(t) = \int_{-\infty}^{t} G(t - t')F(t')\,\mathrm{d}t'$ excludes all future forces ($t' > t$) while continuing to weight past forces ($t' < t$) over the decay time $\sim 2/\gamma$.
+        correct: true
+        feedback: >-
+          Exactly. The upper limit $t$ enforces causality, while the integrand $G(t - t')$ for $t' < t$ carries the system's memory of past kicks.
+      - text: >-
+          Because causality sets $G(t) = 0$ for all $t \ne 0$, forcing $x(t)$ to be strictly proportional to the instantaneous force $F(t)$.
+        feedback: >-
+          If $G(t) \propto \delta(t)$, the system would have **no inertia and no memory** (like a massless spring). Real oscillators have $G(t) \ne 0$ for $t > 0$ and remain strictly causal.
+      - text: >-
+          Because causality sets $G(t) = 0$ for $t > 0$, so the integral runs from $t$ to $+\infty$.
+        feedback: >-
+          Integrating from $t$ to $+\infty$ would make $x(t)$ depend solely on the **future** — that is the **advanced** (acausal) solution, the exact opposite of causality.
+
+  - id: Q-5.1-16
+    type: mc
+    level: bagrut
+    qualitative: true
+    objectives: [OBJ-5.1-4, OBJ-5.1-2]
+    prompt: >-
+      An ideal "brick-wall" low-pass filter has frequency response $H_{\mathrm{ideal}}(\omega) = 1$ for $|\omega| \le \omega_c$ and $0$ for $|\omega| > \omega_c$. Its inverse Fourier transform is the impulse response $h_{\mathrm{ideal}}(t) = \dfrac{\omega_c}{\pi}\operatorname{sinc}(\omega_c t)$ (where $\operatorname{sinc}(u) \equiv (\sin u)/u$). Why is this ideal filter impossible to build in real time?
+    choices:
+      - text: >-
+          Because $h_{\mathrm{ideal}}(t) \ne 0$ for $t < 0$, so the filter would have to start ringing **before** an input impulse arrives, violating causality.
+        correct: true
+        feedback: >-
+          Right. A perfectly sharp cutoff in frequency forces a symmetric $\operatorname{sinc}$ tail stretching back to $t \to -\infty$. Real-time causal filters must accept a gradual roll-off (and phase lag) so that $h(t) = 0$ for all $t < 0$.
+      - text: >-
+          Because $\operatorname{sinc}(\omega_c t)$ has zeros at $t = n\pi/\omega_c$, where the output vanishes.
+        feedback: >-
+          Having zeros at isolated times is completely normal — the causal oscillator impulse response $G(t) \propto \sin(\omega_d t)$ also crosses zero every half period!
+      - text: >-
+          Because $H_{\mathrm{ideal}}(0) = 1$ violates conservation of energy at DC.
+        feedback: >-
+          Unit gain at DC ($H(0) = 1$) simply passes a constant signal unchanged (just like a standard causal $RC$ low-pass filter).
+      - text: >-
+          Because $h_{\mathrm{ideal}}(t)$ keeps oscillating for $t > 0$ after the impulse at $t = 0$ has ended.
+        feedback: >-
+          Ringing for $t > 0$ is ordinary causal memory, shared by every underdamped oscillator. The causality violation lies exclusively in the nonzero precursor for **$t < 0$**.
+        misconception: MC-memory-violates-causality
+
+  - id: Q-5.1-17
+    type: mc
+    level: basic
+    qualitative: true
+    objectives: [OBJ-5.1-5]
+    prompt: >-
+      A series $RLC$ circuit driven by voltage $V(t)$ obeys $L\ddot{q} + R\dot{q} + (1/C)q = V(t)$, matching $m\ddot{x} + b\dot{x} + kx = F(t)$ via $m \leftrightarrow L$, $b \leftrightarrow R$, $k \leftrightarrow 1/C$, $x \leftrightarrow q$, and $F \leftrightarrow V$. Under this dictionary, what electrical quantities correspond to velocity $\dot{x}$, mechanical impulse $J = \int F\,\mathrm{d}t$, and static compliance $1/k$?
+    choices:
+      - text: >-
+          Current $I = \dot{q}$, voltage-time impulse (flux linkage) $\int V\,\mathrm{d}t$, and capacitance $C$.
+        correct: true
+        feedback: >-
+          Right. Differentiating $x \leftrightarrow q$ maps velocity $\dot{x}$ to current $I = \dot{q}$; integrating $F \leftrightarrow V$ maps impulse $\int F\,\mathrm{d}t$ to $\int V\,\mathrm{d}t$ (giving initial current $I(0^+) = (\int V\,\mathrm{d}t)/L$); and $1/k \leftrightarrow C$ maps $x = (1/k)F_0$ to $q = C V_0$.
+      - text: >-
+          Voltage $V$, charge $q$, and inductance $L$.
+        feedback: >-
+          $V$ corresponds to force $F$, $q$ corresponds to displacement $x$, and $L$ corresponds to mass $m$ (inertia), not to compliance $1/k$.
+      - text: >-
+          Current $I = \dot{q}$, charge $q$, and resistance $R$.
+        feedback: >-
+          Current $I = \dot{q}$ matches velocity $\dot{x}$, **but** $q$ matches displacement $x$ (not impulse $\int F\,\mathrm{d}t$), and $R$ matches damping $b$ (not $1/k$).
+      - text: >-
+          Flux linkage $LI$, current $I$, and reciprocal capacitance $1/C$.
+        feedback: >-
+          $LI$ corresponds to momentum $m\dot{x}$ (not velocity $\dot{x}$), and $1/C$ corresponds to stiffness $k$ (not compliance $1/k$).
+
+  - id: Q-5.1-18
+    type: rank
+    level: bagrut
+    qualitative: true
+    objectives: [OBJ-5.1-5, OBJ-5.1-2]
+    prompt: >-
+      Four initially quiet series $RLC$ circuits are driven from rest by a step voltage $V(t) = V_0\Theta(t)$ switched on at $t = 0$. Rank them by the **fractional overshoot** of the capacitor charge $q(t)$ above its final equilibrium $C V_0$, from **largest overshoot** to **smallest overshoot** (tie any that share the same overshoot).
+    items:
+      - id: circA
+        label: >-
+          $L = 40\,\mathrm{mH}$, $C = 1.0\,\mu\mathrm{F}$, $R = 10\,\Omega$
+      - id: circB
+        label: >-
+          $L = 10\,\mathrm{mH}$, $C = 1.0\,\mu\mathrm{F}$, $R = 20\,\Omega$
+      - id: circC
+        label: >-
+          $L = 10\,\mathrm{mH}$, $C = 1.0\,\mu\mathrm{F}$, $R = 200\,\Omega$
+      - id: circD
+        label: >-
+          $L = 10\,\mathrm{mH}$, $C = 1.0\,\mu\mathrm{F}$, $R = 400\,\Omega$
+    order:
+      - circA
+      - circB
+      - [circC, circD]
+    correctFeedback: >-
+      Exact! Using $Q = \dfrac{1}{R}\sqrt{\dfrac{L}{C}}$: Circuit A has $\sqrt{L/C} = 200\,\Omega \implies Q = 20$ (overshoot $\approx 92\%$), Circuit B has $\sqrt{L/C} = 100\,\Omega \implies Q = 5.0$ (overshoot $\approx 73\%$), Circuit C has $Q = 100/200 = 0.50$ (critically damped, overshoot $= 0$), and Circuit D has $Q = 100/400 = 0.25$ (overdamped, also overshoot $= 0$). Both critical and overdamped circuits tie at zero overshoot!
+    wrongFeedback: >-
+      Compute $Q = \dfrac{1}{R}\sqrt{\dfrac{L}{C}}$ for each circuit. Overshoot $\exp\!\big(-\pi/\sqrt{4Q^2 - 1}\big)$ increases monotonically with $Q$ for $Q > 1/2$, and equals **exact zero** for every circuit with $Q \le 1/2$ (both critical and overdamped).

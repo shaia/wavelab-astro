@@ -1,0 +1,520 @@
+# Module 06 review problems, adapted from WaveLab's problem set
+# (content/en/normal-modes/06-coupled-problems.md, Problems 1–5).
+# Ids, points, objectives, answer keys, solution step kinds and rubric weights match the Hebrew file identically.
+lang: en
+chapter: 6
+questions:
+  - id: Q-6-bagrut-1
+    type: bagrut
+    level: bagrut
+    title: >-
+      Coupled oscillators with unequal masses
+    prompt: >-
+      Two blocks of unequal masses $m_1 = m$ and $m_2 = 2m$ slide on a frictionless horizontal track. Each block is anchored to its outer rigid wall by an identical spring of stiffness $k$, and the two blocks are connected to each other by a coupling spring of stiffness $k_c$. For numerical calculations, take $m = 1.0\,\mathrm{kg}$, $k = 10\,\mathrm{N\,m^{-1}}$, and $k_c = 10\,\mathrm{N\,m^{-1}}$.
+    parts:
+      - label: a
+        type: mc
+        points: 4
+        objectives: [OBJ-6.1-1, OBJ-6.1-2]
+        prompt: >-
+          For equal masses, the symmetric mode $(1, 1)$ kept the uncoupled frequency $\wnat = \sqrt{k/m}$ because the coupling spring never stretched. Does that exact mode shape $(1, 1)$ survive when mass 2 is doubled to $2m$?
+        choices:
+          - text: >-
+              No — if both masses start with $x_1 = x_2$, the coupling spring exerts zero force so both feel the same wall force $-kx_1$, giving mass 1 twice the acceleration of mass 2 and immediately stretching the coupling spring.
+            correct: true
+            feedback: >-
+              Right. Equal displacements give equal restoring forces $-kx_1$ but unequal accelerations ($-kx_1/m$ vs $-kx_1/(2m)$). Therefore $x_1(t) = x_2(t)$ cannot persist: the masses immediately fall out of step and both normal modes involve stretching the coupling spring.
+          - text: >-
+              Yes — as long as the two wall springs are identical ($k_1 = k_2 = k$), the coupling spring remains unstretched in $(1, 1)$ and the lower mode stays at $\sqrt{k/m}$.
+            feedback: >-
+              Having identical wall springs gives equal **forces** at $x_1 = x_2$, not equal **accelerations**! Because $m_2 = 2m_1$, mass 2 accelerates half as fast, breaking $x_1 = x_2$ immediately.
+          - text: >-
+              Yes — the $(1, 1)$ shape survives with the coupling spring unstretched, merely shifting its frequency down to $\sqrt{2k/(3m)}$.
+            feedback: >-
+              $\sqrt{2k/(3m)}$ is the rigid-coupling **limit** ($k_c \to \infty$), where an infinitely stiff coupling spring forces $x_1 \approx x_2$ by supplying a huge internal force. For finite $k_c$, the mode shape is never $(1, 1)$.
+          - text: >-
+              No — with unequal masses, normal modes no longer exist and every initial condition exchanges energy between the two blocks.
+            feedback: >-
+              Breaking mass symmetry changes the mode **shapes** away from $(1, \pm 1)$, **not** the existence of normal modes! Because $M$ and $K$ are symmetric and positive definite, there are still two exact normal modes with zero energy exchange.
+
+      - label: b
+        type: numeric
+        points: 5
+        objectives: [OBJ-6.1-1, OBJ-6.1-2]
+        prompt: >-
+          For $m = 1.0\,\mathrm{kg}$, $k = 10\,\mathrm{N\,m^{-1}}$, and $k_c = 10\,\mathrm{N\,m^{-1}}$, compute the lower normal-mode angular frequency $\omega_-$ (in $\mathrm{rad\,s^{-1}}$).
+        answer: 2.52
+        unit: rad/s
+        tolerance: 0.03
+        correctFeedback: >-
+          Solving $\det(K - \omega^2 M) = 0$ with $k_c = k$ gives $\omega_\pm^2 = \dfrac{3 \pm \sqrt{3}}{2}\dfrac{k}{m}$. Hence $\omega_-^2 = \dfrac{3 - \sqrt{3}}{2}(10) = 6.340\,\mathrm{s^{-2}}$ and $\omega_- = \sqrt{6.340} = 2.52\,\mathrm{rad\,s^{-1}}$ (while $\omega_+ = 4.86\,\mathrm{rad\,s^{-1}}$).
+        wrongFeedback: >-
+          Assemble $M = \operatorname{diag}(m, 2m)$ and $K = \begin{pmatrix} k + k_c & -k_c \\ -k_c & k + k_c \end{pmatrix}$, solve $\det(K - \omega^2 M) = 0$ for the smaller root $\omega_-^2$, and take its square root.
+        commonWrong:
+          - value: 3.16
+            feedback: >-
+              $3.16\,\mathrm{rad\,s^{-1}} = \sqrt{k/m}$ is the equal-mass symmetric frequency. Doubling mass 2 lowers the mode frequency below $\sqrt{k/m}$ to $2.52\,\mathrm{rad\,s^{-1}}$.
+          - value: 2.24
+            feedback: >-
+              $2.24\,\mathrm{rad\,s^{-1}} = \sqrt{k/(2m)}$ is the uncoupled frequency of mass 2 alone ($k_c = 0$). Adding the coupling spring $k_c = k$ stiffens the lower mode slightly to $2.52\,\mathrm{rad\,s^{-1}}$.
+          - value: 4.86
+            feedback: >-
+              $4.86\,\mathrm{rad\,s^{-1}}$ is the **upper** normal-mode frequency $\omega_+$. Take the minus sign in $\omega_\pm^2 = \dfrac{3 \pm \sqrt{3}}{2}\dfrac{k}{m}$ to get $\omega_- = 2.52\,\mathrm{rad\,s^{-1}}$.
+
+      - label: c
+        type: open
+        points: 8
+        objectives: [OBJ-6.1-1, OBJ-6.1-2]
+        prompt: >-
+          Write the equations of motion in the matrix form $M\ddot{\mathbf{x}} + K\mathbf{x} = \mathbf{0}$ for general $m, k, k_c$ (with $m_1 = m, m_2 = 2m$). State explicitly which step of the equal-mass derivation used $M = m\mathbf{I}$ and breaks here, then solve $\det(K - \omega^2 M) = 0$ to obtain a closed-form expression for both $\omega_-^2$ and $\omega_+^2$.
+        solution:
+          - kind: law
+            text: >-
+              Newton's second law for the two masses gives $m\ddot{x}_1 = -kx_1 - k_c(x_1 - x_2)$ and $2m\ddot{x}_2 = -kx_2 - k_c(x_2 - x_1)$.
+          - kind: formula
+            text: >-
+              Collecting into $M\ddot{\mathbf{x}} + K\mathbf{x} = \mathbf{0}$ yields
+              $M = \begin{pmatrix} m & 0 \\ 0 & 2m \end{pmatrix}$ and $K = \begin{pmatrix} k + k_c & -k_c \\ -k_c & k + k_c \end{pmatrix}$.
+              In the equal-mass derivation, $M = m\mathbf{I}$ made the two diagonal entries of $K - \omega^2 M$ equal, so the determinant factored immediately as a difference of squares $(k + k_c - m\omega^2)^2 - k_c^2 = 0$, and adding/subtracting the two equations directly decoupled them. With $M \ne m\mathbf{I}$, the diagonal entries differ ($k + k_c - m\omega^2$ vs $k + k_c - 2m\omega^2$), so both that quick factorization and simple $(x_1 \pm x_2)/\sqrt{2}$ normal coordinates break.
+          - kind: manipulation
+            text: >-
+              Substituting $\mathbf{x} = \mathbf{a}\cos(\omega t)$ gives $(K - \omega^2 M)\mathbf{a} = \mathbf{0}$. Setting $\lambda \equiv m\omega^2$, the secular equation $\det(K - \omega^2 M) = 0$ becomes
+              $(k + k_c - \lambda)(k + k_c - 2\lambda) - k_c^2 = 0 \implies 2\lambda^2 - 3(k + k_c)\lambda + k(k + 2k_c) = 0$.
+              Computing the discriminant:
+              $D = 9(k + k_c)^2 - 8k(k + 2k_c) = k^2 + 2kk_c + 9k_c^2 = (k + k_c)^2 + 8k_c^2 > 0$.
+              Therefore $\lambda_\pm = \dfrac{3(k + k_c) \pm \sqrt{(k + k_c)^2 + 8k_c^2}}{4}$.
+          - kind: result
+            text: >-
+              $M = \operatorname{diag}(m, 2m)$, $K = \begin{pmatrix} k + k_c & -k_c \\ -k_c & k + k_c \end{pmatrix}$, and $\omega_\pm^2 = \dfrac{3(k + k_c) \pm \sqrt{(k + k_c)^2 + 8k_c^2}}{4m}$.
+        rubric:
+          - text: >-
+              Assembles $M = \operatorname{diag}(m, 2m)$ and $K = \begin{pmatrix} k + k_c & -k_c \\ -k_c & k + k_c \end{pmatrix}$ accurately from Newton's laws.
+            weight: 3
+          - text: >-
+              Identifies that $M \ne m\mathbf{I}$ breaks the equal-diagonal difference-of-squares factorization and simple $(x_1 \pm x_2)/\sqrt{2}$ decoupling.
+            weight: 2
+          - text: >-
+              Expands $\det(K - \omega^2 M) = 0$ into $2(m\omega^2)^2 - 3(k + k_c)(m\omega^2) + k(k + 2k_c) = 0$ and solves for $\omega_\pm^2 = \dfrac{3(k + k_c) \pm \sqrt{(k + k_c)^2 + 8k_c^2}}{4m}$.
+            weight: 3
+
+      - label: d
+        type: open
+        points: 8
+        objectives: [OBJ-6.1-2, OBJ-6.1-5]
+        prompt: >-
+          Find the amplitude ratio $a_2/a_1$ of each normal mode from $(K - \omega_\pm^2 M)\mathbf{a} = \mathbf{0}$, state which mass (the heavier $2m$ or the lighter $m$) has the larger amplitude in the **lower**-frequency mode, and verify mass-weighted orthogonality $\mathbf{a}_-^T M \mathbf{a}_+ = 0$. Then perform **two limit checks** on your frequencies and mode shapes: (i) $k_c \to 0$ (uncoupled limit) and (ii) $k_c \to \infty$ (infinitely stiff coupling spring).
+        solution:
+          - kind: law
+            text: >-
+              The first row of $(K - \omega_\pm^2 M)\mathbf{a} = \mathbf{0}$ reads $(k + k_c - m\omega_\pm^2)a_1 - k_c a_2 = 0$, giving $\dfrac{a_2}{a_1} = \dfrac{k + k_c - m\omega_\pm^2}{k_c}$.
+          - kind: manipulation
+            text: >-
+              Substituting $m\omega_\pm^2 = \dfrac{3(k + k_c) \pm \sqrt{(k + k_c)^2 + 8k_c^2}}{4}$ yields
+              $\dfrac{a_2}{a_1} = \dfrac{(k + k_c) \mp \sqrt{(k + k_c)^2 + 8k_c^2}}{4k_c}$
+              (upper sign $-$ for $\omega_+$, lower sign $+$ for $\omega_-$).
+              For the lower mode ($\omega_-$), since $\sqrt{(k + k_c)^2 + 8k_c^2} > k + k_c$ and in fact $(k + k_c) + \sqrt{(k + k_c)^2 + 8k_c^2} > 4k_c$ for all $k > 0$, we have $\dfrac{a_2}{a_1} > +1$: both masses move in phase, and the **heavier** mass ($2m$) has the larger amplitude (at $k_c = k$, $a_2/a_1 = (1 + \sqrt{3})/2 \approx +1.366$). For the upper mode ($\omega_+$), $-1/2 < a_2/a_1 < 0$: opposite phases, and the **lighter** mass ($m$) moves farther (at $k_c = k$, $a_2/a_1 = (1 - \sqrt{3})/2 \approx -0.366$).
+              Checking mass-weighted orthogonality with $a_{1,-} = a_{1,+} = 1$:
+              $\mathbf{a}_-^T M \mathbf{a}_+ = m\left(1 + 2\cdot\dfrac{(k + k_c)^2 - [(k + k_c)^2 + 8k_c^2]}{16k_c^2}\right) = m\left(1 - \dfrac{16k_c^2}{16k_c^2}\right) = 0$.
+          - kind: limit
+            text: >-
+              (i) Uncoupled limit $k_c \to 0$: $\sqrt{(k + k_c)^2 + 8k_c^2} \to k + k_c$, so $\omega_-^2 \to \dfrac{2k}{4m} = \dfrac{k}{2m}$ with $a_2/a_1 \to +\infty$ (only mass $2m$ oscillates at its own natural frequency) and $\omega_+^2 \to \dfrac{4k}{4m} = \dfrac{k}{m}$ with $a_2/a_1 \to 0$ (only mass $m$ oscillates at its own natural frequency).
+              (ii) Rigid-coupling limit $k_c \to \infty$: $\sqrt{(k + k_c)^2 + 8k_c^2} \approx 3k_c + \dfrac{k}{3}$, giving $\omega_-^2 \to \dfrac{8k/3}{4m} = \dfrac{2k}{3m}$ with $a_2/a_1 \to +1$ (both masses locked rigidly as total mass $3m$ on total anchor stiffness $2k$!), and $\omega_+^2 \to \dfrac{6k_c}{4m} = \dfrac{3k_c}{2m} = \dfrac{k_c}{\mu}$ (reduced mass $\mu = \dfrac{m\cdot 2m}{3m} = \dfrac{2}{3}m$) with $a_2/a_1 \to -\dfrac{1}{2}$ (center of mass fixed: $m a_1 + 2m a_2 = 0$).
+          - kind: result
+            text: >-
+              $a_2/a_1 = \dfrac{(k + k_c) \mp \sqrt{(k + k_c)^2 + 8k_c^2}}{4k_c}$: the heavier mass $2m$ has the larger amplitude in the lower mode ($a_2/a_1 > 1$), $\mathbf{a}_-^T M\mathbf{a}_+ = 0$ identically, $k_c \to 0$ recovers the independent frequencies $\sqrt{k/(2m)}$ and $\sqrt{k/m}$, and $k_c \to \infty$ recovers rigid translation ($\sqrt{2k/(3m)}$, $a_2/a_1 \to 1$) and fixed-COM stretch ($\sqrt{3k_c/(2m)}$, $a_2/a_1 \to -1/2$).
+        rubric:
+          - text: >-
+              Derives $a_2/a_1 = \dfrac{(k + k_c) \mp \sqrt{(k + k_c)^2 + 8k_c^2}}{4k_c}$ and correctly identifies that the heavier mass $2m$ moves farther in the lower mode ($a_2/a_1 > 1$) while the lighter mass moves farther in the upper mode.
+            weight: 3
+          - text: >-
+              Verifies $M$-orthogonality $\mathbf{a}_-^T M \mathbf{a}_+ = m(a_{1,-}a_{1,+} + 2a_{2,-}a_{2,+}) = 0$.
+            weight: 2
+          - text: >-
+              Checks both physical limits $k_c \to 0$ (independent oscillators $\sqrt{k/(2m)}, \sqrt{k/m}$) and $k_c \to \infty$ (locked total mass $3m$ at $\sqrt{2k/(3m)}$ and reduced-mass stretch $\sqrt{3k_c/(2m)}$ with $a_2/a_1 = -1/2$).
+            weight: 3
+
+  - id: Q-6-bagrut-2
+    type: bagrut
+    level: bagrut
+    title: >-
+      Energy in normal coordinates: constant modes vs sloshing sites
+    prompt: >-
+      Two identical masses $m$ slide on a frictionless track, each anchored to its outer wall by a spring of stiffness $k$ and coupled by a spring of stiffness $k_c$. Define the normalized normal coordinates $q_+ = (x_1 + x_2)/\sqrt{2}$ and $q_- = (x_1 - x_2)/\sqrt{2}$. For numerical calculations, take $m = 0.50\,\mathrm{kg}$, $k = 20\,\mathrm{N\,m^{-1}}$, $k_c = 2.0\,\mathrm{N\,m^{-1}}$, and release the pair from rest with $x_1(0) = 0.10\,\mathrm{m}$ and $x_2(0) = 0$.
+    parts:
+      - label: a
+        type: mc
+        points: 4
+        objectives: [OBJ-6.1-4]
+        prompt: >-
+          After releasing the pair from rest with $x_1(0) = A$ and $x_2(0) = 0$ (with $k_c > 0$), how do the modal energies $E_+$ and $E_-$ behave in time compared with the site energies $E_1(t)$ and $E_2(t)$?
+        choices:
+          - text: >-
+              $E_+$ and $E_-$ are each strictly constant for all $t$, with $E_- > E_+$, while $E_1(t)$ and $E_2(t)$ slosh in antiphase dominantly at the beat angular frequency $\Delta\omega = \omega_a - \omega_s$.
+            correct: true
+            feedback: >-
+              Right. Because $q_+$ and $q_-$ obey independent conservative equations, $E_+$ and $E_-$ never change. Even though $|q_+(0)| = |q_-(0)| = A/\sqrt{2}$, the antisymmetric mode has larger stiffness ($k + 2k_c > k$), so $E_- > E_+$. Meanwhile site energies slosh at $\Delta\omega$.
+          - text: >-
+              $E_+$ and $E_-$ are strictly constant and equal ($E_+ = E_-$), because starting mass 1 alone excites both normal coordinates with equal initial amplitudes $A/\sqrt{2}$.
+            feedback: >-
+              Equal initial **amplitudes** $|q_+(0)| = |q_-(0)|$ do **not** mean equal modal **energies**! Because $E_+ = \tfrac12 k q_+^2(0)$ and $E_- = \tfrac12(k + 2k_c)q_-^2(0)$, the stiffer antisymmetric mode holds strictly more energy: $E_-/E_+ = 1 + 2k_c/k > 1$.
+          - text: >-
+              $E_+$ and $E_-$ trade energy back and forth at angular frequency $\Delta\omega$, mirroring the exchange between mass 1 and mass 2.
+            feedback: >-
+              It is the **site** energies that trade back and forth! In normal coordinates there is no cross term in $T$ or $U$, so the two modes never exchange a single joule of energy.
+          - text: >-
+              Both $E_1(t)$ and $E_+$ remain nearly constant while only a tiny fraction of energy leaks to mass 2.
+            feedback: >-
+              $E_+$ is strictly constant, **but** $E_1(t)$ is not: at weak coupling, $E_1(t)$ drops almost to zero at $T_{\mathrm{ex}}/2$ as virtually all the energy transfers to mass 2 before returning.
+            misconception: MC-energy-stays-in-excited-pendulum
+
+      - label: b
+        type: numeric
+        points: 5
+        objectives: [OBJ-6.1-4]
+        prompt: >-
+          For $m = 0.50\,\mathrm{kg}$, $k = 20\,\mathrm{N\,m^{-1}}$, $k_c = 2.0\,\mathrm{N\,m^{-1}}$, released from rest with $x_1(0) = 0.10\,\mathrm{m}$ and $x_2(0) = 0$, compute the constant energy $E_-$ stored in the antisymmetric normal mode (in $\mathrm{mJ}$).
+        answer: 60
+        unit: mJ
+        tolerance: 0.03
+        correctFeedback: >-
+          At $t = 0$, $q_-(0) = (x_1(0) - x_2(0))/\sqrt{2} = 0.10/\sqrt{2}\,\mathrm{m}$ and $\dot{q}_-(0) = 0$, so $q_-^2(0) = 0.0050\,\mathrm{m^2}$. With effective stiffness $k + 2k_c = 24\,\mathrm{N\,m^{-1}}$, we get $E_- = \tfrac12(k + 2k_c)q_-^2(0) = \tfrac12(24)(0.0050) = 0.060\,\mathrm{J} = 60\,\mathrm{mJ}$ (while $E_+ = 50\,\mathrm{mJ}$ and $E_{\mathrm{tot}} = 110\,\mathrm{mJ}$).
+        wrongFeedback: >-
+          Compute $q_-(0) = (x_1(0) - x_2(0))/\sqrt{2}$ and substitute into $E_- = \tfrac12(k + 2k_c)q_-^2(0)$, converting joules to millijoules ($1\,\mathrm{J} = 1000\,\mathrm{mJ}$).
+        commonWrong:
+          - value: 50
+            feedback: >-
+              $50\,\mathrm{mJ} = \tfrac12 k q_+^2(0)$ is the **symmetric** modal energy $E_+$. For the antisymmetric mode, use stiffness $k + 2k_c = 24\,\mathrm{N\,m^{-1}}$ to get $E_- = 60\,\mathrm{mJ}$.
+          - value: 120
+            feedback: >-
+              $120\,\mathrm{mJ}$ omits the $1/\sqrt{2}$ normalization in $q_- = (x_1 - x_2)/\sqrt{2}$, doubling $q_-^2$. Including $1/\sqrt{2}$ gives $E_- = 60\,\mathrm{mJ}$.
+          - value: 110
+            feedback: >-
+              $110\,\mathrm{mJ} = \tfrac12(k + k_c)x_1^2(0)$ is the **total** energy $E_+ + E_-$. The antisymmetric mode alone holds $E_- = 60\,\mathrm{mJ}$ (and the symmetric mode holds $E_+ = 50\,\mathrm{mJ}$).
+
+      - label: c
+        type: open
+        points: 8
+        objectives: [OBJ-6.1-4]
+        prompt: >-
+          Starting from the inverse transformation $x_1 = (q_+ + q_-)/\sqrt{2}$ and $x_2 = (q_+ - q_-)/\sqrt{2}$, prove algebraically that (i) the kinetic energy retains the exact same form $T = \tfrac12 m(\dot{x}_1^2 + \dot{x}_2^2) = \tfrac12 m(\dot{q}_+^2 + \dot{q}_-^2)$, and (ii) the potential energy $U = \tfrac12 k(x_1^2 + x_2^2) + \tfrac12 k_c(x_1 - x_2)^2$ becomes $\tfrac12 k q_+^2 + \tfrac12(k + 2k_c)q_-^2$ with **no cross term** in $q_+ q_-$. Explain why the absence of a cross term guarantees that $E_+$ and $E_-$ are separately conserved and why the factor $1/\sqrt{2}$ is essential.
+        solution:
+          - kind: law
+            text: >-
+              Total kinetic and potential energies in site coordinates are $T = \tfrac12 m(\dot{x}_1^2 + \dot{x}_2^2)$ and $U = \tfrac12 k(x_1^2 + x_2^2) + \tfrac12 k_c(x_1 - x_2)^2$, with $x_1 = (q_+ + q_-)/\sqrt{2}$ and $x_2 = (q_+ - q_-)/\sqrt{2}$.
+          - kind: manipulation
+            text: >-
+              (i) Squaring and adding the velocities:
+              $\dot{x}_1^2 + \dot{x}_2^2 = \tfrac12(\dot{q}_+ + \dot{q}_-)^2 + \tfrac12(\dot{q}_+ - \dot{q}_-)^2 = \tfrac12(\dot{q}_+^2 + 2\dot{q}_+\dot{q}_- + \dot{q}_-^2 + \dot{q}_+^2 - 2\dot{q}_+\dot{q}_- + \dot{q}_-^2) = \dot{q}_+^2 + \dot{q}_-^2$.
+              Hence $T = \tfrac12 m(\dot{q}_+^2 + \dot{q}_-^2)$ — the $1/\sqrt{2}$ factor makes the transformation an orthogonal $45^\circ$ rotation, preserving the Euclidean norm and keeping the effective mass of both modes equal to $m$.
+              (ii) By the same identity, $x_1^2 + x_2^2 = q_+^2 + q_-^2$, while $x_1 - x_2 = \sqrt{2}\,q_- \implies (x_1 - x_2)^2 = 2q_-^2$. Substituting into $U$ gives
+              $U = \tfrac12 k(q_+^2 + q_-^2) + \tfrac12 k_c(2q_-^2) = \tfrac12 k q_+^2 + \tfrac12(k + 2k_c)q_-^2$,
+              with strictly **zero** $q_+ q_-$ cross term.
+          - kind: formula
+            text: >-
+              Because $E = E_+ + E_-$ splits with no $\dot{q}_+\dot{q}_-$ or $q_+ q_-$ coupling, the forces $-\partial U/\partial q_+ = -k q_+$ and $-\partial U/\partial q_- = -(k + 2k_c)q_-$ depend each only on their own coordinate. Differentiating gives $\dot{E}_+ = \dot{q}_+(m\ddot{q}_+ + k q_+) = 0$ and $\dot{E}_- = \dot{q}_-[m\ddot{q}_- + (k + 2k_c)q_-] = 0$, proving separate conservation of $E_+$ and $E_-$.
+          - kind: result
+            text: >-
+              $T = \tfrac12 m(\dot{q}_+^2 + \dot{q}_-^2)$ and $U = \tfrac12 k q_+^2 + \tfrac12(k + 2k_c)q_-^2$ (zero cross term), so $E_+ = \tfrac12 m\dot{q}_+^2 + \tfrac12 k q_+^2$ and $E_- = \tfrac12 m\dot{q}_-^2 + \tfrac12(k + 2k_c)q_-^2$ are separately conserved with $E_{\mathrm{tot}} = E_+ + E_-$.
+        rubric:
+          - text: >-
+              Proves $T = \tfrac12 m(\dot{q}_+^2 + \dot{q}_-^2)$ by expanding $\dot{x}_1^2 + \dot{x}_2^2$ and notes that $1/\sqrt{2}$ ensures an orthogonal transformation preserving mass $m$.
+            weight: 3
+          - text: >-
+              Proves $U = \tfrac12 k q_+^2 + \tfrac12(k + 2k_c)q_-^2$ using $x_1 - x_2 = \sqrt{2}\,q_-$ and explicitly confirms the vanishing of the $q_+ q_-$ cross term.
+            weight: 3
+          - text: >-
+              Connects the absence of cross terms to independent equations of motion and proves $\dot{E}_+ = 0$ and $\dot{E}_- = 0$ separately.
+            weight: 2
+
+      - label: d
+        type: open
+        points: 8
+        objectives: [OBJ-6.1-4, OBJ-6.1-3]
+        prompt: >-
+          The site energies of masses 1 and 2 are **not** separately conserved, yet $E_+$ and $E_-$ **are** separately conserved — and both statements describe the exact same trajectory. Reconcile them algebraically by expressing $x_1^2$ and $x_2^2$ in terms of $q_+$ and $q_-$ and identifying the exact term responsible for site-to-site energy sloshing. Then perform **two limit checks**: (i) $k_c \to 0$ (uncoupled limit) and (ii) pure-mode initial conditions ($q_-(0) = \dot{q}_-(0) = 0$ or $q_+(0) = \dot{q}_+(0) = 0$).
+        solution:
+          - kind: law
+            text: >-
+              From $x_1 = (q_+ + q_-)/\sqrt{2}$ and $x_2 = (q_+ - q_-)/\sqrt{2}$, squaring gives $x_1^2 = \tfrac12(q_+^2 + q_-^2) + q_+ q_-$ and $x_2^2 = \tfrac12(q_+^2 + q_-^2) - q_+ q_-$ (and identically for $\dot{x}_1^2, \dot{x}_2^2$).
+          - kind: manipulation
+            text: >-
+              The site-1 energy contains the interference cross term $+\left(\tfrac12 m\dot{q}_+\dot{q}_- + \tfrac12 k q_+ q_-\right)$, while the site-2 energy contains the exact **opposite** cross term $-\left(\tfrac12 m\dot{q}_+\dot{q}_- + \tfrac12 k q_+ q_-\right)$. Because $q_+(t) \propto \cos(\omega_s t)$ and $q_-(t) \propto \cos(\omega_a t)$ oscillate at different frequencies, their product $q_+ q_- \propto \tfrac12[\cos(\Delta\omega\,t) + \cos(2\bar\omega t)]$ slowly changes sign at angular frequency $\Delta\omega = \omega_a - \omega_s$, adding energy to site 1 at the exact rate it removes energy from site 2. When you add the two site energies to form $E_{\mathrm{tot}} = E_+ + E_-$, the opposite cross terms cancel identically!
+          - kind: limit
+            text: >-
+              (i) Uncoupled limit $k_c \to 0$: $\omega_a \to \omega_s = \wnat$, so $\Delta\omega \to 0$ and the beat phase $\Delta\omega\,t$ freezes forever ($T_{\mathrm{ex}} \to \infty$); the cross term $\tfrac12(m\dot{q}_+\dot{q}_- + k q_+ q_-)$ becomes constant in time, making the site energies $E_1$ and $E_2$ separately conserved as well, and $E_-/E_+ \to 1$.
+              (ii) Pure-mode starts ($q_-(t) \equiv 0$ or $q_+(t) \equiv 0$): the interference cross terms $q_+ q_-$ and $\dot{q}_+\dot{q}_-$ vanish **identically** for all $t$, so site 1 and site 2 hold equal, non-sloshing energies forever — confirming why pure normal modes never exchange energy.
+          - kind: result
+            text: >-
+              Site energies slosh via equal-and-opposite modal interference cross terms $\pm\tfrac12(m\dot{q}_+\dot{q}_- + k q_+ q_-)$ that beat at $\Delta\omega$ while cancelling in $E_+ + E_-$; both $k_c \to 0$ ($\Delta\omega \to 0$) and pure-mode starts ($q_+ q_- \equiv 0$) freeze or eliminate the cross term so site energies stop exchanging.
+        rubric:
+          - text: >-
+              Expands $x_{1,2}^2 = \tfrac12(q_+^2 + q_-^2) \pm q_+ q_-$ (and velocity counterpart) to identify the equal-and-opposite interference cross term responsible for site-energy sloshing.
+            weight: 3
+          - text: >-
+              Reconciles both pictures cleanly: the cross term oscillates slowly at $\Delta\omega = \omega_a - \omega_s$ between sites 1 and 2 while cancelling identically in $E_{\mathrm{tot}} = E_+ + E_-$.
+            weight: 2
+          - text: >-
+              Verifies both limits: $k_c \to 0$ ($\Delta\omega \to 0$, freezing the cross term so $E_1, E_2$ become conserved) and pure-mode starts ($q_+ q_- \equiv 0$, eliminating sloshing completely).
+            weight: 3
+
+  - id: Q-6-bagrut-3
+    type: bagrut
+    level: bagrut
+    title: >-
+      Reading a coupled-pendulum measurement and the breakdown of weak coupling
+    prompt: >-
+      A student measures two periods on an apparatus of two identical spring-coupled pendulums: (1) when both pendulums are released together in phase (symmetric mode), the oscillation period is $T_s = 1.50\,\mathrm{s}$; (2) when pendulum 1 is released alone from rest, the energy travels completely to pendulum 2 and returns to pendulum 1 in $T_{\mathrm{ex}} = 12.0\,\mathrm{s}$.
+    parts:
+      - label: a
+        type: mc
+        points: 4
+        objectives: [OBJ-6.1-5]
+        prompt: >-
+          Using the measured ratio of periods, how is this apparatus classified quantitatively, and what happens to $\omega_s$ if the student installs a stiffer coupling spring $k_c$?
+        choices:
+          - text: >-
+              $\Delta\omega/\omega_s = T_s/T_{\mathrm{ex}} = 0.125 \ll 1$ (moderately weak coupling, about $8$ fast swings per exchange), and $\omega_s$ remains strictly unchanged when $k_c$ increases.
+            correct: true
+            feedback: >-
+              Right. Since $\Delta\omega = 2\pi/T_{\mathrm{ex}}$ and $\omega_s = 2\pi/T_s$, the dimensionless coupling measure is $\Delta\omega/\omega_s = T_s/T_{\mathrm{ex}} = 1.50/12.0 = 0.125$ — small enough that weak-coupling reasoning works to within $\sim 6\%$. And $\omega_s = \wnat$ is strictly independent of $k_c$.
+          - text: >-
+              $\Delta\omega/\omega_s = T_{\mathrm{ex}}/T_s = 8.0 \gg 1$ (strongly coupled), and stiffening $k_c$ raises both $\omega_s$ and $\omega_a$.
+            feedback: >-
+              Invert the ratio: frequency is **inversely** proportional to period, so $\Delta\omega/\omega_s = T_s/T_{\mathrm{ex}} = 1/8 = 0.125 \ll 1$ (weak coupling). Also, stiffening $k_c$ raises only $\omega_a$, leaving $\omega_s$ untouched.
+            misconception: MC-coupling-shifts-both-modes
+          - text: >-
+              $\Delta\omega/\omega_s = 0.125$ (weak coupling), and installing a stiffer $k_c$ will lengthen $T_{\mathrm{ex}}$ beyond $12.0\,\mathrm{s}$.
+            feedback: >-
+              The ratio $0.125$ is right, **but** stiffening $k_c$ widens $\Delta\omega$ and makes $T_{\mathrm{ex}} = 2\pi/\Delta\omega$ **shorter**, not longer.
+            misconception: MC-stiffer-coupling-slower-exchange
+          - text: >-
+              Coupling strength cannot be determined without knowing the individual pendulum mass $m$ and spring constant $k$ in SI units.
+            feedback: >-
+              Coupling strength is a **dimensionless** ratio ($\Delta\omega/\omega_s$ or $k_c/k$): the ratio of the two measured periods $T_s/T_{\mathrm{ex}}$ determines it completely without needing $m$ or $k$.
+
+      - label: b
+        type: numeric
+        points: 5
+        objectives: [OBJ-6.1-3, OBJ-6.1-5]
+        prompt: >-
+          Using the exact normal-mode frequencies (without the weak-coupling approximation), compute the stiffness ratio $k_c/k$ for $T_s = 1.50\,\mathrm{s}$ and $T_{\mathrm{ex}} = 12.0\,\mathrm{s}$, expressed as a percentage ($\%$).
+        answer: 13.3
+        unit: '%'
+        tolerance: 0.03
+        correctFeedback: >-
+          Because $\omega_a/\omega_s = 1 + \Delta\omega/\omega_s = 1 + T_s/T_{\mathrm{ex}} = 1 + 1/8 = 9/8$, squaring gives $1 + 2k_c/k = (9/8)^2 = 81/64 \implies k_c/k = 17/128 = 0.1328 = 13.3\%$ (about $6.3\%$ higher than the weak-coupling estimate $12.5\%$).
+        wrongFeedback: >-
+          Use $\omega_a/\omega_s = \sqrt{1 + 2k_c/k} = 1 + T_s/T_{\mathrm{ex}}$, square both sides, solve for $k_c/k$, and multiply by $100$ to express as a percentage.
+        commonWrong:
+          - value: 12.5
+            feedback: >-
+              $12.5\% = T_s/T_{\mathrm{ex}}$ is the **weak-coupling approximation**. At $T_s/T_{\mathrm{ex}} = 0.125$, keeping the quadratic term gives the exact value $k_c/k = 0.125 + \tfrac12(0.125)^2 = 13.3\%$.
+          - value: 26.6
+            feedback: >-
+              $26.6\% = (9/8)^2 - 1 = 2k_c/k$ forgets to divide by $2$ in $\omega_a^2/\omega_s^2 = 1 + 2k_c/k$. Dividing by $2$ gives $13.3\%$.
+          - value: 6.25
+            feedback: >-
+              $6.25\% = \tfrac12 T_s/T_{\mathrm{ex}}$ divides by $2$ twice. From $\omega_a/\omega_s = \sqrt{1 + 2k_c/k}$, the exact value is $13.3\%$.
+
+      - label: c
+        type: open
+        points: 8
+        objectives: [OBJ-6.1-3, OBJ-6.1-5]
+        prompt: >-
+          Derive the exact formula for $k_c/k$ in terms of $r \equiv T_s/T_{\mathrm{ex}} = \Delta\omega/\omega_s$ and show how it reduces to the weak-coupling estimate $k_c/k \approx r$ plus a quadratic correction. Then suppose the student wants to shorten the exchange period by a factor of $4$, to $T_{\mathrm{ex}}' = 3.00\,\mathrm{s}$ (keeping $m$ and $k$ fixed): compute the exact required ratio $k_c'/k$ and exact stiffening factor $k_c'/k_c$, explaining why simply quadrupling $k_c$ fails.
+        solution:
+          - kind: law
+            text: >-
+              For identical coupled oscillators, $\omega_s = \sqrt{k/m}$, $\omega_a = \omega_s\sqrt{1 + 2k_c/k}$, and $r \equiv \Delta\omega/\omega_s = (\omega_a - \omega_s)/\omega_s = T_s/T_{\mathrm{ex}}$.
+          - kind: manipulation
+            text: >-
+              From $\omega_a/\omega_s = 1 + r = \sqrt{1 + 2k_c/k}$, squaring both sides yields
+              $1 + \dfrac{2k_c}{k} = (1 + r)^2 = 1 + 2r + r^2 \implies \dfrac{k_c}{k} = r + \dfrac{1}{2}r^2$.
+              The leading term $r$ is the weak-coupling estimate; the exact value exceeds the weak estimate by a relative fraction $\dfrac{r}{2}$ (so at $r = 0.125$, exact exceeds weak by $6.25\%$, i.e. weak coupling underestimates the exact $k_c/k$ by $5.9\%$).
+          - kind: substitution
+            text: >-
+              Originally, $r = 1.50/12.0 = 1/8 = 0.125 \implies k_c/k = 1/8 + 1/128 = 17/128 \approx 0.1328$.
+              For $T_{\mathrm{ex}}' = 3.00\,\mathrm{s}$, the new ratio is $r' = 1.50/3.00 = 0.500$ (strong coupling, no longer $r' \ll 1$!).
+              Exact new stiffness ratio: $\dfrac{k_c'}{k} = 0.500 + \dfrac{1}{2}(0.500)^2 = 0.500 + 0.125 = 0.625$ ($= 5/8$).
+              Exact stiffening factor: $\dfrac{k_c'}{k_c} = \dfrac{5/8}{17/128} = \dfrac{80}{17} \approx 4.71$ (not $4.0$!).
+              Quadrupling $k_c$ fails because $\sqrt{1 + 2k_c/k}$ curves downward below its linear tangent $1 + k_c/k$, so each additional unit of $k_c$ buys less splitting $\Delta\omega$ than in the weak-coupling limit. Meanwhile $\omega_s = 2\pi/1.50 = 4.19\,\mathrm{rad\,s^{-1}}$ stays completely unchanged.
+          - kind: result
+            text: >-
+              $k_c/k = r + \tfrac12 r^2$ (with $r = T_s/T_{\mathrm{ex}}$); achieving $T_{\mathrm{ex}}' = 3.00\,\mathrm{s}$ requires $k_c'/k = 0.625$ — increasing $k_c$ by a factor of $80/17 \approx 4.71$, not $4.0$ — while $\omega_s$ is unchanged.
+        rubric:
+          - text: >-
+              Derives the exact relation $k_c/k = r + \tfrac12 r^2$ from $\sqrt{1 + 2k_c/k} = 1 + r$ and identifies $r$ as the weak-coupling estimate.
+            weight: 3
+          - text: >-
+              Computes $r' = 0.500$, exact $k_c'/k = 0.625$, and exact factor $k_c'/k_c = 80/17 \approx 4.71$.
+            weight: 3
+          - text: >-
+              Explains physically/mathematically why quadrupling $k_c$ under-shoots (sublinear square-root growth of $\omega_a$) and confirms $\omega_s$ is unchanged.
+            weight: 2
+
+      - label: d
+        type: open
+        points: 8
+        objectives: [OBJ-6.1-3, OBJ-6.1-5]
+        prompt: >-
+          Derive the exact energy-exchange period $T_{\mathrm{ex}}(k_c)$ in terms of $T_0 = 2\pi/\wnat$ and $u \equiv k_c/k$ without approximation, and rewrite it in rationalized form to display its departure from the $u^{-1}$ power law. Then perform **two limit checks**: (i) weak coupling $u \ll 1$ (extracting the log-log slope and the sign of the first correction) and (ii) strong coupling $u \gg 1$ (extracting the new asymptotic log-log slope and explaining, using modal energies $E_-$ vs $E_+$, why $T_{\mathrm{ex}} \to 0$ does **not** imply complete energy transfer when mass 1 is started alone).
+        solution:
+          - kind: law
+            text: >-
+              By definition, $T_{\mathrm{ex}} = \dfrac{2\pi}{\omega_a - \omega_s}$ with $\omega_s = \wnat = 2\pi/T_0$ and $\omega_a = \wnat\sqrt{1 + 2u}$ where $u \equiv k_c/k$.
+          - kind: manipulation
+            text: >-
+              Substituting $\omega_s$ and $\omega_a$ and rationalizing the denominator by multiplying top and bottom by $\sqrt{1 + 2u} + 1$:
+              $T_{\mathrm{ex}}(u) = \dfrac{T_0}{\sqrt{1 + 2u} - 1} = T_0\,\dfrac{\sqrt{1 + 2u} + 1}{(1 + 2u) - 1} = \dfrac{T_0}{u}\cdot\dfrac{\sqrt{1 + 2u} + 1}{2}$.
+              Since $\sqrt{1 + 2u} > 1$ for every $u > 0$, the exact factor $\dfrac{\sqrt{1 + 2u} + 1}{2}$ is strictly greater than $1$, so the exact $T_{\mathrm{ex}}(u)$ always lies **above** the weak-coupling power law $T_0/u$.
+          - kind: limit
+            text: >-
+              (i) Weak-coupling limit $u \ll 1$: expanding $\sqrt{1 + 2u} \approx 1 + u$ gives $T_{\mathrm{ex}} \approx \dfrac{T_0}{u}\left(1 + \dfrac{u}{2}\right) \propto u^{-1}$. On a log-log plot the slope is $-1$, and the first correction $+u/2$ curves the exact exchange time slightly upward above the straight line (e.g. $+5\%$ at $u = 0.1$).
+              (ii) Strong-coupling limit $u \gg 1$: $\sqrt{1 + 2u} \approx \sqrt{2u}$, so $T_{\mathrm{ex}} \approx \dfrac{T_0}{\sqrt{2}}\,u^{-1/2} \to 0$: the log-log slope flattens from $-1$ to $-1/2$! Yet starting mass 1 alone from rest ($x_1 = A, x_2 = 0$) puts $E_-/E_+ = 1 + 2u \gg 1$ — almost **all** the energy enters the stiff antisymmetric mode $q_-$ (where $|x_1| = |x_2|$ at all times), with only a tiny fraction $1/(2 + 2u)$ in $q_+$. Without equal energy in both modes (and with $\omega_a \gg \omega_s$, destroying the slow beat envelope), complete transfer fails: mass 1 never stops cleanly and a growing residual energy never leaves it.
+          - kind: result
+            text: >-
+              $T_{\mathrm{ex}}(u) = \dfrac{T_0}{\sqrt{1 + 2u} - 1} = \dfrac{T_0}{u}\,\dfrac{\sqrt{1 + 2u} + 1}{2}$; log-log slope is $-1$ for $u \ll 1$ (with $+u/2$ upward correction) and flattens to $-1/2$ for $u \gg 1$, where $E_-/E_+ = 1 + 2u \gg 1$ breaks complete energy handover even though $T_{\mathrm{ex}} \to 0$.
+        rubric:
+          - text: >-
+              Derives the exact expression $T_{\mathrm{ex}}(u) = \dfrac{T_0}{\sqrt{1 + 2u} - 1}$ and rationalizes it to $\dfrac{T_0}{u}\,\dfrac{\sqrt{1 + 2u} + 1}{2}$.
+            weight: 2
+          - text: >-
+              Verifies the weak-coupling limit $u \ll 1$ (slope $-1$, upward correction $1 + u/2$) and the strong-coupling scaling $T_{\mathrm{ex}} \approx (T_0/\sqrt{2})u^{-1/2}$ (log-log slope $-1/2$).
+            weight: 3
+          - text: >-
+              Explains physically why strong coupling ($u \gg 1$) produces incomplete energy transfer despite $T_{\mathrm{ex}} \to 0$, using $E_-/E_+ = 1 + 2u \gg 1$ and the loss of a slow beat envelope.
+            weight: 3
+
+  - id: Q-6-bagrut-4
+    type: bagrut
+    level: bagrut
+    title: >-
+      Three coupled pendulums by reflection symmetry
+    prompt: >-
+      Three identical masses $m$ sit in a row on a frictionless track. Each mass is anchored to a rigid frame by an identical spring of stiffness $k$. Identical coupling springs of stiffness $k_c$ link neighbouring pairs 1–2 and 2–3, with no direct spring between masses 1 and 3. For numerical calculations, take $m = 1.0\,\mathrm{kg}$, $k = 9.0\,\mathrm{N\,m^{-1}}$, and $k_c = 9.0\,\mathrm{N\,m^{-1}}$.
+    parts:
+      - label: a
+        type: mc
+        points: 4
+        objectives: [OBJ-6.1-2]
+        prompt: >-
+          In one of the three normal modes, the middle mass stays strictly at rest ($x_2(t) \equiv 0$) while the two outer masses oscillate in exact antiphase: $\mathbf{a}_2 = (1, 0, -1)^T$. Without solving a determinant, what is the angular frequency $\omega_2$ of this mode and why?
+        choices:
+          - text: >-
+              $\omega_2 = \sqrt{(k + k_c)/m}$ — because the stationary middle mass acts like a rigid wall, so each outer mass oscillates between two fixed walls held by $k$ and $k_c$ in parallel.
+            correct: true
+            feedback: >-
+              Right. When $x_2 \equiv 0$, mass 1 feels $-k x_1 - k_c x_1 = -(k + k_c)x_1$, and symmetrically mass 3 feels $-(k + k_c)x_3$, while the two equal and opposite forces $+k_c x_1$ and $+k_c x_3 = -k_c x_1$ on mass 2 cancel identically. Thus $\omega_2 = \sqrt{(k + k_c)/m}$ by inspection!
+          - text: >-
+              $\omega_2 = \sqrt{k/m}$ — because the middle mass does not move, so neither coupling spring contributes any restoring force.
+            feedback: >-
+              The middle mass is stationary, **not** detached! As mass 1 moves with $x_2 = 0$, the coupling spring between 1 and 2 stretches by $x_1$ and pulls mass 1 back with $-k_c x_1$ in addition to $-k x_1$, giving $\omega_2 = \sqrt{(k + k_c)/m}$.
+          - text: >-
+              $\omega_2 = \sqrt{(k + 2k_c)/m}$ — because the outer masses move in antiphase, doubling the effect of $k_c$ just as in the two-mass antisymmetric mode.
+            feedback: >-
+              In the two-mass antiphase mode, **both** ends of a single coupling spring moved oppositely so it stretched by $2x_1$. Here the middle mass sits still at the node, so each coupling spring stretches only by $x_1$, contributing $k_c$ (not $2k_c$).
+          - text: >-
+              $\omega_2 = \sqrt{(k + 3k_c)/m}$ — because both coupling springs stretch simultaneously when masses 1 and 3 move oppositely.
+            feedback: >-
+              $\sqrt{(k + 3k_c)/m}$ is the **highest** mode $\mathbf{a}_3 = (1, -2, 1)^T$, where the middle mass moves opposite to the outer two with twice the amplitude so each coupling spring stretches by $3x_1$. With $x_2 = 0$, each stretches by only $x_1$.
+
+      - label: b
+        type: numeric
+        points: 5
+        objectives: [OBJ-6.1-1, OBJ-6.1-2]
+        prompt: >-
+          For $m = 1.0\,\mathrm{kg}$, $k = 9.0\,\mathrm{N\,m^{-1}}$, and $k_c = 9.0\,\mathrm{N\,m^{-1}}$, compute the **highest** normal-mode angular frequency $\omega_3$ of the three-mass system (in $\mathrm{rad\,s^{-1}}$).
+        answer: 6
+        unit: rad/s
+        tolerance: 0.03
+        correctFeedback: >-
+          In the highest mode $\mathbf{a}_3 = (1, -2, 1)^T$, each coupling spring changes length by $1 - (-2) = 3$ times $x_1$, giving $\omega_3 = \sqrt{\dfrac{k + 3k_c}{m}} = \sqrt{\dfrac{9.0 + 3(9.0)}{1.0}} = \sqrt{36} = 6.0\,\mathrm{rad\,s^{-1}}$ (while $\omega_1 = 3.0\,\mathrm{rad\,s^{-1}}$ and $\omega_2 = 4.24\,\mathrm{rad\,s^{-1}}$).
+        wrongFeedback: >-
+          Substitute $\mathbf{a}_3 = (1, -2, 1)^T$ into $(K - \omega_3^2 M)\mathbf{a}_3 = \mathbf{0}$ to find $\omega_3 = \sqrt{(k + 3k_c)/m}$, then evaluate for $m = 1.0\,\mathrm{kg}$ and $k = k_c = 9.0\,\mathrm{N\,m^{-1}}$.
+        commonWrong:
+          - value: 5.2
+            feedback: >-
+              $5.20\,\mathrm{rad\,s^{-1}} = \sqrt{(k + 2k_c)/m}$ applies the two-mass formula $k + 2k_c$. For three masses, the highest mode $(1, -2, 1)^T$ gives $k + 3k_c$, so $\omega_3 = \sqrt{36} = 6.0\,\mathrm{rad\,s^{-1}}$.
+          - value: 4.24
+            feedback: >-
+              $4.24\,\mathrm{rad\,s^{-1}} = \sqrt{(k + k_c)/m}$ is the **middle** mode $\omega_2$ (with $x_2 = 0$). The highest mode has $\omega_3 = \sqrt{(k + 3k_c)/m} = 6.0\,\mathrm{rad\,s^{-1}}$.
+          - value: 3
+            feedback: >-
+              $3.0\,\mathrm{rad\,s^{-1}} = \sqrt{k/m}$ is the **lowest** (in-phase) mode $\omega_1$. The highest mode is $\omega_3 = \sqrt{(k + 3k_c)/m} = 6.0\,\mathrm{rad\,s^{-1}}$.
+
+      - label: c
+        type: open
+        points: 8
+        objectives: [OBJ-6.1-1, OBJ-6.1-2]
+        prompt: >-
+          Assemble the $3 \times 3$ mass and stiffness matrices $M$ and $K$ for the three-mass row. Then, **without** expanding a $3 \times 3$ determinant, use left–right reflection symmetry ($1 \leftrightarrow 3$, $2 \leftrightarrow 2$) to deduce all three mode shapes $\mathbf{a}_1, \mathbf{a}_2, \mathbf{a}_3$, verify each explicitly in $(K - \omega^2 M)\mathbf{a} = \mathbf{0}$ to read off $\omega_1, \omega_2, \omega_3$, and order them from lowest to highest.
+        solution:
+          - kind: law
+            text: >-
+              Newton's second law for each mass gives:
+              $m\ddot{x}_1 = -k x_1 - k_c(x_1 - x_2)$,
+              $m\ddot{x}_2 = -k x_2 - k_c(x_2 - x_1) - k_c(x_2 - x_3)$,
+              $m\ddot{x}_3 = -k x_3 - k_c(x_3 - x_2)$.
+          - kind: formula
+            text: >-
+              In matrix form $M\ddot{\mathbf{x}} + K\mathbf{x} = \mathbf{0}$, we have $M = m\mathbf{I}$ (the $3 \times 3$ identity times $m$) and
+              $K = \begin{pmatrix} k + k_c & -k_c & 0 \\ -k_c & k + 2k_c & -k_c \\ 0 & -k_c & k + k_c \end{pmatrix}$.
+              Note that the middle diagonal entry is $k + 2k_c$ because mass 2 touches **two** coupling springs, while $K_{13} = K_{31} = 0$ because masses 1 and 3 are not directly linked.
+          - kind: manipulation
+            text: >-
+              Because the system is invariant under left–right reflection ($x_1 \leftrightarrow x_3$, $x_2 \leftrightarrow x_2$), every non-degenerate mode must be either **odd** ($a_3 = -a_1, a_2 = -a_2 \implies a_2 = 0$) or **even** ($a_3 = a_1$).
+              (1) Odd mode: $\mathbf{a}_2 = (1, 0, -1)^T$. Multiplying $K\mathbf{a}_2 = (k + k_c, 0, -(k + k_c))^T = (k + k_c)\mathbf{a}_2 \implies \omega_2 = \sqrt{(k + k_c)/m}$.
+              (2) Even modes: try $\mathbf{a} = (1, b, 1)^T$. Row 1 gives $(k + k_c - m\omega^2) - k_c b = 0 \implies m\omega^2 = k + k_c(1 - b)$. Row 2 gives $-2k_c + (k + 2k_c - m\omega^2)b = 0$. Substituting $k - m\omega^2 = k_c(b - 1)$ yields $-2 + (b + 1)b = 0 \implies (b - 1)(b + 2) = 0$, giving $b = +1$ and $b = -2$:
+              - For $b = +1$: $\mathbf{a}_1 = (1, 1, 1)^T$, $K\mathbf{a}_1 = k\mathbf{a}_1 \implies \omega_1 = \sqrt{k/m}$.
+              - For $b = -2$: $\mathbf{a}_3 = (1, -2, 1)^T$, $K\mathbf{a}_3 = (k + 3k_c, -2(k + 3k_c), k + 3k_c)^T = (k + 3k_c)\mathbf{a}_3 \implies \omega_3 = \sqrt{(k + 3k_c)/m}$.
+          - kind: result
+            text: >-
+              The three normal modes in ascending order are: $\omega_1 = \sqrt{k/m}$ with $(1, 1, 1)^T$, $\omega_2 = \sqrt{(k + k_c)/m}$ with $(1, 0, -1)^T$, and $\omega_3 = \sqrt{(k + 3k_c)/m}$ with $(1, -2, 1)^T$ (so $\omega_1 < \omega_2 < \omega_3$ for any $k_c > 0$).
+        rubric:
+          - text: >-
+              Assembles $M = m\mathbf{I}$ and the tridiagonal symmetric matrix $K$ with $K_{22} = k + 2k_c$ and $K_{13} = K_{31} = 0$.
+            weight: 2
+          - text: >-
+              Applies left–right reflection symmetry to separate the odd mode $(1, 0, -1)^T$ from the even ansatz $(1, b, 1)^T$ and obtains $b \in \{+1, -2\}$.
+            weight: 3
+          - text: >-
+              Substitutes all three vectors into $(K - \omega^2 M)\mathbf{a} = \mathbf{0}$ to verify $\omega_1 = \sqrt{k/m} < \omega_2 = \sqrt{(k + k_c)/m} < \omega_3 = \sqrt{(k + 3k_c)/m}$.
+            weight: 3
+
+      - label: d
+        type: open
+        points: 8
+        objectives: [OBJ-6.1-2, OBJ-6.1-4]
+        prompt: >-
+          Normalize the three mode shapes to write the three orthonormal normal coordinates $q_1, q_2, q_3$ in terms of $(x_1, x_2, x_3)$, and verify explicitly that all three mode shapes are mutually orthogonal. Then perform **two limit checks** on the spectrum $\{\omega_1, \omega_2, \omega_3\}$: (i) $k_c \to 0$ (uncoupled limit) and (ii) $k \to 0$ (anchor springs removed, leaving a free linear triatomic chain).
+        solution:
+          - kind: law
+            text: >-
+              Normalizing each eigenvector $\mathbf{e}_j = \mathbf{a}_j/\|\mathbf{a}_j\|$ defines orthogonal normal coordinates $q_j = \mathbf{e}_j \cdot \mathbf{x}$ that keep $T = \tfrac12 m(\dot{q}_1^2 + \dot{q}_2^2 + \dot{q}_3^2)$ diagonal and uncoupled.
+          - kind: manipulation
+            text: >-
+              Computing the Euclidean norms: $\|(1, 1, 1)^T\| = \sqrt{3}$, $\|(1, 0, -1)^T\| = \sqrt{2}$, and $\|(1, -2, 1)^T\| = \sqrt{1 + 4 + 1} = \sqrt{6}$.
+              Hence the orthonormal normal coordinates are:
+              $q_1 = \dfrac{x_1 + x_2 + x_3}{\sqrt{3}}$, $\quad q_2 = \dfrac{x_1 - x_3}{\sqrt{2}}$, $\quad q_3 = \dfrac{x_1 - 2x_2 + x_3}{\sqrt{6}}$.
+              Checking all three pairwise dot products:
+              $\mathbf{a}_1 \cdot \mathbf{a}_2 = 1(1) + 1(0) + 1(-1) = 0$;
+              $\mathbf{a}_1 \cdot \mathbf{a}_3 = 1(1) + 1(-2) + 1(1) = 0$;
+              $\mathbf{a}_2 \cdot \mathbf{a}_3 = 1(1) + 0(-2) + (-1)(1) = 0$.
+              All three are mutually orthogonal, as guaranteed for distinct eigenvalues of a symmetric matrix $K$.
+          - kind: limit
+            text: >-
+              (i) Uncoupled limit $k_c \to 0$: $\omega_1, \omega_2, \omega_3 \to \sqrt{k/m} = \wnat$ simultaneously — all three frequencies collapse into a $3$-fold degeneracy of three independent oscillators, so any linear combination oscillates at $\wnat$.
+              (ii) Free-chain limit $k \to 0$ (no wall springs): $\omega_1 \to 0$ (uniform rigid-body translation of the whole molecule at constant velocity, costing zero elastic energy!), $\omega_2 \to \sqrt{k_c/m}$ (symmetric stretch with stationary center), and $\omega_3 \to \sqrt{3k_c/m}$ (antisymmetric stretch keeping the center of mass fixed, $x_1 + x_2 + x_3 = 0$), giving the exact universal ratio $\omega_3/\omega_2 = \sqrt{3}$ of a symmetric equal-mass triatomic molecule!
+          - kind: result
+            text: >-
+              $q_1 = (x_1 + x_2 + x_3)/\sqrt{3}$, $q_2 = (x_1 - x_3)/\sqrt{2}$, $q_3 = (x_1 - 2x_2 + x_3)/\sqrt{6}$ (all mutually orthogonal); $k_c \to 0$ recovers $3$-fold degenerate $\wnat$, while $k \to 0$ yields a zero-frequency translation mode plus two internal molecular stretch modes in the exact ratio $\omega_3/\omega_2 = \sqrt{3}$.
+        rubric:
+          - text: >-
+              Normalizes all three vectors ($\sqrt{3}, \sqrt{2}, \sqrt{6}$) to write $q_1, q_2, q_3$ accurately.
+            weight: 3
+          - text: >-
+              Verifies all three pairwise dot products $\mathbf{a}_i \cdot \mathbf{a}_j = 0$ ($i \ne j$).
+            weight: 2
+          - text: >-
+              Checks both limits: $k_c \to 0$ ($3$-fold degeneracy at $\wnat$) and $k \to 0$ (zero-frequency rigid translation $\omega_1 = 0$ and internal stretch frequencies $\sqrt{k_c/m}, \sqrt{3k_c/m}$ with ratio $\sqrt{3}$).
+            weight: 3

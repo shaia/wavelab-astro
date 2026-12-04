@@ -1,0 +1,396 @@
+# Lesson 6.1 workbook (Coupled oscillators: the sympathy of pendulums).
+# Challenge problems are adapted from MIT 8.03SC Physics III: Vibrations and Waves (OCW, Fall 2016).
+# Ids, levels, qualitative flags, objectives and solution step kinds match the Hebrew workbook identically.
+lang: en
+lesson: '6.1'
+practice:
+  - id: W-6.1-01
+    level: basic
+    qualitative: true
+    objectives: [OBJ-6.1-2]
+    prompt: >-
+      Two identical frictionless pendulums hang from a shared flexible beam so they are weakly coupled. You pull pendulum 1 aside and release it from rest while pendulum 2 hangs still.
+      (a) Explain in plain physical terms why pendulum 1 comes to a complete stop without any friction, where its energy is at that instant, and how you know it will return.
+      (b) Explain without algebra why the symmetric normal mode swings at **exactly** the frequency $\wnat$ of a single uncoupled pendulum, whereas the antisymmetric normal mode swings faster.
+    answer: >-
+      (a) Starting pendulum 1 alone excites both normal modes with equal initial amplitudes; as their slightly different frequencies drift out of phase by $\pi$ at $T_{\mathrm{ex}}/2$, their sum cancels on pendulum 1 and adds on pendulum 2 — all energy sits in pendulum 2, and because the system is conservative the phase continues drifting to $2\pi$ at $T_{\mathrm{ex}}$, returning all energy to pendulum 1. (b) In the symmetric mode both pendulums move in lockstep so the coupling never stretches and exerts zero force, leaving $\omega_s = \wnat$; in the antisymmetric mode they move against each other, stretching and compressing the coupling maximally and adding restoring force so $\omega_a > \wnat$.
+    solution:
+      - kind: law
+        text: >-
+          A linear conservative pair of identical coupled oscillators has two normal modes — symmetric $(1, 1)$ at $\omega_s$ and antisymmetric $(1, -1)$ at $\omega_a > \omega_s$ — and any free motion is their superposition with conserved total energy.
+      - kind: reasoning
+        text: >-
+          (a) Releasing pendulum 1 alone ($x_1 = A, x_2 = 0$) decomposes into equal amounts of both modes: $(A, 0) = \tfrac{A}{2}(1, 1) + \tfrac{A}{2}(1, -1)$. At $t = 0$ the two modes add on pendulum 1 and cancel on pendulum 2. Because $\omega_a > \omega_s$, the antisymmetric mode gradually advances in phase relative to the symmetric mode. When the phase difference reaches $\pi$ (at $t = T_{\mathrm{ex}}/2$), the antisymmetric mode has flipped sign, so the two modes now **cancel** on pendulum 1 (bringing it to a dead stop without friction) and **add** on pendulum 2, which holds essentially all the mechanical energy. Because there is zero damping, the relative phase keeps advancing to $2\pi$ (at $t = T_{\mathrm{ex}}$), restoring the initial alignment and returning all energy to pendulum 1.
+          (b) In the symmetric mode $x_1(t) = x_2(t)$, the distance between the two pendulums never changes, so the coupling spring never stretches or compresses and exerts zero force at every instant; each pendulum feels only its own restoring force and swings at $\omega_s = \wnat$ identically. In the antisymmetric mode $x_1(t) = -x_2(t)$, the coupling spring stretches by $2x_1$, supplying extra restoring force toward equilibrium and raising the frequency to $\omega_a > \wnat$.
+      - kind: result
+        text: >-
+          Pendulum 1 stops at $T_{\mathrm{ex}}/2$ by destructive interference of the two equally excited normal modes while all energy moves to pendulum 2 (returning at $T_{\mathrm{ex}}$); $\omega_s = \wnat$ because the coupling spring never changes length in phase, while $\omega_a > \wnat$ because it stretches maximally in antiphase.
+
+  - id: W-6.1-02
+    level: basic
+    objectives: [OBJ-6.1-1, OBJ-6.1-2]
+    prompt: >-
+      Two identical blocks of mass $m = 0.25\,\mathrm{kg}$ slide on a frictionless track. Each block is anchored to its outer wall by a spring of stiffness $k = 16\,\mathrm{N\,m^{-1}}$, and the two blocks are joined by a coupling spring of stiffness $k_c = 4.5\,\mathrm{N\,m^{-1}}$.
+      (a) Write the equations of motion and assemble the $2 \times 2$ matrices $M$ and $K$ in $M\ddot{\mathbf{x}} + K\mathbf{x} = \mathbf{0}$.
+      (b) Solve $\det(K - \omega^2 M) = 0$ to find both exact normal-mode angular frequencies $\omega_s$ and $\omega_a$ (in $\mathrm{rad\,s^{-1}}$) and their mode shapes.
+    answer: >-
+      (a) $M = 0.25\,\mathbf{I}\,\mathrm{kg}$, $K = \begin{pmatrix} 20.5 & -4.5 \\ -4.5 & 20.5 \end{pmatrix}\,\mathrm{N\,m^{-1}}$. (b) $\omega_s = 8.00\,\mathrm{rad\,s^{-1}}$ with shape $(1, 1)^T$; $\omega_a = 10.0\,\mathrm{rad\,s^{-1}}$ with shape $(1, -1)^T$.
+    solution:
+      - kind: law
+        text: >-
+          Newton's second law for each mass gives $m\ddot{x}_1 = -kx_1 - k_c(x_1 - x_2)$ and $m\ddot{x}_2 = -kx_2 - k_c(x_2 - x_1)$, or $M\ddot{\mathbf{x}} + K\mathbf{x} = \mathbf{0}$; trying $\mathbf{x} = \mathbf{a}\cos(\omega t)$ gives $(K - \omega^2 M)\mathbf{a} = \mathbf{0}$ and $\det(K - \omega^2 M) = 0$.
+      - kind: manipulation
+        text: >-
+          (a) Collecting terms gives $M = \begin{pmatrix} m & 0 \\ 0 & m \end{pmatrix}$ and $K = \begin{pmatrix} k + k_c & -k_c \\ -k_c & k + k_c \end{pmatrix}$.
+          (b) The determinant factors as a difference of squares:
+          $(k + k_c - m\omega^2)^2 - k_c^2 = 0 \implies k + k_c - m\omega^2 = \pm k_c$.
+          The $+$ root gives $m\omega_s^2 = k \implies \omega_s = \sqrt{k/m}$, and row 1 yields $k_c(a_1 - a_2) = 0 \implies \mathbf{a}_s \propto (1, 1)^T$.
+          The $-$ root gives $m\omega_a^2 = k + 2k_c \implies \omega_a = \sqrt{(k + 2k_c)/m}$, and row 1 yields $-k_c(a_1 + a_2) = 0 \implies \mathbf{a}_a \propto (1, -1)^T$.
+      - kind: substitution
+        text: >-
+          With $m = 0.25\,\mathrm{kg}$, $k = 16\,\mathrm{N\,m^{-1}}$, and $k_c = 4.5\,\mathrm{N\,m^{-1}}$:
+          $k + k_c = 20.5\,\mathrm{N\,m^{-1}}$ and $k + 2k_c = 25.0\,\mathrm{N\,m^{-1}}$.
+          Hence $\omega_s = \sqrt{\dfrac{16}{0.25}} = \sqrt{64} = 8.00\,\mathrm{rad\,s^{-1}}$ and $\omega_a = \sqrt{\dfrac{25.0}{0.25}} = \sqrt{100} = 10.0\,\mathrm{rad\,s^{-1}}$.
+      - kind: units
+        text: >-
+          $[\sqrt{k/m}] = \sqrt{(\mathrm{kg\,m\,s^{-2}\,m^{-1}})/\mathrm{kg}} = \mathrm{s^{-1}} = \mathrm{rad\,s^{-1}}$.
+      - kind: result
+        text: >-
+          (a) $M = \operatorname{diag}(0.25, 0.25)\,\mathrm{kg}$, $K = \begin{pmatrix} 20.5 & -4.5 \\ -4.5 & 20.5 \end{pmatrix}\,\mathrm{N\,m^{-1}}$; (b) $\omega_s = 8.00\,\mathrm{rad\,s^{-1}}$ with $(1, 1)^T$ and $\omega_a = 10.0\,\mathrm{rad\,s^{-1}}$ with $(1, -1)^T$.
+
+  - id: W-6.1-03
+    level: basic
+    objectives: [OBJ-6.1-3, OBJ-6.1-5]
+    prompt: >-
+      Two identical simple pendulums of length $L = 1.00\,\mathrm{m}$ ($g = 9.81\,\mathrm{m\,s^{-2}}$, so $\wnat = \sqrt{g/L} = 3.132\,\mathrm{rad\,s^{-1}}$) are weakly coupled with effective stiffness ratio $k_c/k = 0.0250$.
+      (a) Compute both the weak-coupling estimate and the exact value of the mode splitting $\Delta\omega = \omega_a - \omega_s$, and find the percentage error of the approximation.
+      (b) Compute the exact energy-exchange period $T_{\mathrm{ex}}$ (in $\mathrm{s}$) and the number of fast pendulum swings per complete exchange cycle.
+    answer: >-
+      (a) $\Delta\omega_{\mathrm{weak}} = 0.0783\,\mathrm{rad\,s^{-1}}$ vs $\Delta\omega_{\mathrm{exact}} = 0.0774\,\mathrm{rad\,s^{-1}}$ (weak-coupling estimate is $1.2\%$ high). (b) $T_{\mathrm{ex}} = 81.2\,\mathrm{s}$ ($\approx 80.2\,\mathrm{s}$ in weak coupling), spanning about $40.5$ fast swings per full exchange cycle.
+    solution:
+      - kind: law
+        text: >-
+          Exact frequencies: $\omega_s = \wnat$, $\omega_a = \wnat\sqrt{1 + 2k_c/k}$, and $T_{\mathrm{ex}} = 2\pi/\Delta\omega$. Weak-coupling estimate ($k_c \ll k$): $\Delta\omega \approx \wnat(k_c/k)$ and $T_{\mathrm{ex}}/T_0 \approx k/k_c$.
+      - kind: substitution
+        text: >-
+          (a) Weak-coupling estimate: $\Delta\omega_{\mathrm{weak}} = \wnat(k_c/k) = 3.132 \times 0.0250 = 0.07830\,\mathrm{rad\,s^{-1}}$.
+          Exact frequency: $\omega_a = 3.132\sqrt{1 + 2(0.0250)} = 3.132\sqrt{1.050} = 3.2094\,\mathrm{rad\,s^{-1}}$, giving $\Delta\omega_{\mathrm{exact}} = 3.2094 - 3.1321 = 0.07735\,\mathrm{rad\,s^{-1}}$.
+          Relative error: $\dfrac{0.07830 - 0.07735}{0.07735} = +1.23\%$ (matching the next binomial term $\tfrac12 k_c/k = 1.25\%$).
+          (b) Exact exchange period: $T_{\mathrm{ex}} = \dfrac{2\pi}{0.07735\,\mathrm{rad\,s^{-1}}} = 81.23 \approx 81.2\,\mathrm{s}$ (weak-coupling estimate: $2\pi/0.07830 = 80.2\,\mathrm{s}$).
+          With $T_0 = 2\pi/3.1321 = 2.006\,\mathrm{s}$, the exchange period spans $T_{\mathrm{ex}}/T_0 = 81.23/2.006 = 40.5$ natural periods $T_0$ (or $\bar{\omega}/\Delta\omega \approx 41.0$ carrier swings, close to $k/k_c = 40$).
+      - kind: units
+        text: >-
+          $[\Delta\omega] = \mathrm{rad\,s^{-1}}$; $[T_{\mathrm{ex}}] = [1/\Delta\omega] = \mathrm{s}$; $T_{\mathrm{ex}}/T_0$ is dimensionless.
+      - kind: result
+        text: >-
+          (a) $\Delta\omega_{\mathrm{weak}} = 0.0783\,\mathrm{rad\,s^{-1}}$, $\Delta\omega_{\mathrm{exact}} = 0.0774\,\mathrm{rad\,s^{-1}}$ ($+1.2\%$ error); (b) $T_{\mathrm{ex}} = 81.2\,\mathrm{s}$, about $40.5$ fast oscillations per exchange cycle.
+
+  - id: W-6.1-04
+    level: mid
+    qualitative: true
+    objectives: [OBJ-6.1-1, OBJ-6.1-4]
+    prompt: >-
+      Two equal masses $m$ sit on a frictionless track. Mass 1 is anchored to the left wall by a spring $k_1$, mass 2 to the right wall by a spring $k_2$, and the two masses to each other by a coupling spring $k_c$.
+      (a) Assemble $M$ and $K$, explain why $K$ is always symmetric ($K_{12} = K_{21}$), and explain how you can tell from $K$ alone whether the coordinates are coupled.
+      (b) Substitute $x_1 = (q_+ + q_-)/\sqrt{2}$ and $x_2 = (q_+ - q_-)/\sqrt{2}$ into the potential energy $U = \tfrac12 k_1 x_1^2 + \tfrac12 k_2 x_2^2 + \tfrac12 k_c(x_1 - x_2)^2$, and prove that $q_\pm$ decouple the system **if and only if** $k_1 = k_2$.
+    answer: >-
+      (a) $M = m\mathbf{I}$, $K = \begin{pmatrix} k_1 + k_c & -k_c \\ -k_c & k_2 + k_c \end{pmatrix}$; symmetry follows from $K_{ij} = \partial^2 U/(\partial x_i \partial x_j)$ (Newton's third law), and nonzero off-diagonal entries signal coupling. (b) $U = \tfrac14(k_1 + k_2)q_+^2 + \left[\tfrac14(k_1 + k_2) + k_c\right]q_-^2 + \tfrac12(k_1 - k_2)q_+ q_-$; the cross term $\tfrac12(k_1 - k_2)q_+ q_-$ vanishes if and only if $k_1 = k_2$.
+    solution:
+      - kind: law
+        text: >-
+          $m\ddot{x}_1 = -k_1 x_1 - k_c(x_1 - x_2)$, $m\ddot{x}_2 = -k_2 x_2 - k_c(x_2 - x_1)$, and $U = \tfrac12 k_1 x_1^2 + \tfrac12 k_2 x_2^2 + \tfrac12 k_c(x_1 - x_2)^2 = \tfrac12 \mathbf{x}^T K \mathbf{x}$.
+      - kind: manipulation
+        text: >-
+          (a) Collecting terms yields $M = m\mathbf{I}$ and $K = \begin{pmatrix} k_1 + k_c & -k_c \\ -k_c & k_2 + k_c \end{pmatrix}$. Because $U(x_1, x_2)$ is a single smooth scalar function, mixed second partials commute: $K_{12} = \partial^2 U/(\partial x_1\partial x_2) = \partial^2 U/(\partial x_2\partial x_1) = K_{21} = -k_c$ (physically, Newton's third law on the coupling spring). The equations are coupled if and only if $K$ has nonzero off-diagonal entries.
+          (b) Using $x_1^2 = \tfrac12(q_+^2 + 2q_+ q_- + q_-^2)$, $x_2^2 = \tfrac12(q_+^2 - 2q_+ q_- + q_-^2)$, and $(x_1 - x_2)^2 = 2q_-^2$:
+          $U = \tfrac14 k_1(q_+^2 + 2q_+ q_- + q_-^2) + \tfrac14 k_2(q_+^2 - 2q_+ q_- + q_-^2) + k_c q_-^2 = \tfrac14(k_1 + k_2)q_+^2 + \left[\tfrac14(k_1 + k_2) + k_c\right]q_-^2 + \tfrac12(k_1 - k_2)q_+ q_-$.
+      - kind: reasoning
+        text: >-
+          Because $T = \tfrac12 m(\dot{q}_+^2 + \dot{q}_-^2)$ is already diagonal, $q_+$ and $q_-$ decouple if and only if the potential cross term $\tfrac12(k_1 - k_2)q_+ q_-$ vanishes — which happens **if and only if** $k_1 = k_2$. When $k_1 \ne k_2$, left–right symmetry is broken, so the true normal coordinates are rotated by an angle $\theta \ne 45^\circ$ rather than $(x_1 \pm x_2)/\sqrt{2}$.
+      - kind: result
+        text: >-
+          $K = \begin{pmatrix} k_1 + k_c & -k_c \\ -k_c & k_2 + k_c \end{pmatrix}$ (symmetric by Newton's third law, coupled via off-diagonal $-k_c$), and $U$ acquires the cross term $\tfrac12(k_1 - k_2)q_+ q_-$, proving $(x_1 \pm x_2)/\sqrt{2}$ decouple the system iff $k_1 = k_2$.
+
+  - id: W-6.1-05
+    level: mid
+    objectives: [OBJ-6.1-4, OBJ-6.1-3]
+    prompt: >-
+      Two identical masses $m = 1.0\,\mathrm{kg}$ are anchored by wall springs $k = 16\,\mathrm{N\,m^{-1}}$ and coupled by $k_c = 4.5\,\mathrm{N\,m^{-1}}$ (giving $\omega_s = 4.00\,\mathrm{rad\,s^{-1}}$ and $\omega_a = 5.00\,\mathrm{rad\,s^{-1}}$). Both masses start at equilibrium ($x_1(0) = x_2(0) = 0$), and at $t = 0$ a brief hammer tap gives mass 1 initial velocity $\dot{x}_1(0) = 2.0\,\mathrm{m\,s^{-1}}$ while $\dot{x}_2(0) = 0$.
+      (a) Find $q_+(t)$ and $q_-(t)$, and transform back to write explicit expressions for $x_1(t)$ and $x_2(t)$.
+      (b) Compute the exact modal energies $E_+$ and $E_-$, and explain why a velocity kick puts **equal** energy into both modes even at strong coupling (unlike a displacement start).
+    answer: >-
+      (a) $q_+(t) = \dfrac{\sqrt{2}}{4}\sin(4t)\,\mathrm{m}$, $q_-(t) = \dfrac{\sqrt{2}}{5}\sin(5t)\,\mathrm{m}$; $x_1(t) = \left[\tfrac14\sin(4t) + \tfrac15\sin(5t)\right]\mathrm{m}$, $x_2(t) = \left[\tfrac14\sin(4t) - \tfrac15\sin(5t)\right]\mathrm{m}$. (b) $E_+ = E_- = 1.00\,\mathrm{J}$ ($E_{\mathrm{tot}} = 2.00\,\mathrm{J}$), because at $x = 0$ all initial energy is kinetic and both modes share the same mass $m$.
+    solution:
+      - kind: law
+        text: >-
+          $q_\pm = (x_1 \pm x_2)/\sqrt{2}$ satisfy $\ddot{q}_+ + \omega_s^2 q_+ = 0$ and $\ddot{q}_- + \omega_a^2 q_- = 0$, with inverse $x_1 = (q_+ + q_-)/\sqrt{2}$ and $x_2 = (q_+ - q_-)/\sqrt{2}$.
+      - kind: manipulation
+        text: >-
+          (a) Initial conditions in normal coordinates: $q_+(0) = q_-(0) = 0$, while $\dot{q}_+(0) = \dot{q}_-(0) = \dfrac{2.0\,\mathrm{m\,s^{-1}}}{\sqrt{2}} = \sqrt{2}\,\mathrm{m\,s^{-1}}$.
+          Solving each independent harmonic oscillator with zero initial displacement gives
+          $q_+(t) = \dfrac{\dot{q}_+(0)}{\omega_s}\sin(\omega_s t) = \dfrac{\sqrt{2}}{4.0}\sin(4t)\,\mathrm{m}$ and
+          $q_-(t) = \dfrac{\dot{q}_-(0)}{\omega_a}\sin(\omega_a t) = \dfrac{\sqrt{2}}{5.0}\sin(5t)\,\mathrm{m}$.
+          Transforming back to site coordinates:
+          $x_1(t) = \dfrac{q_+ + q_-}{\sqrt{2}} = \dfrac{1}{4}\sin(4t) + \dfrac{1}{5}\sin(5t)\,\mathrm{m}$,
+          $x_2(t) = \dfrac{q_+ - q_-}{\sqrt{2}} = \dfrac{1}{4}\sin(4t) - \dfrac{1}{5}\sin(5t)\,\mathrm{m}$.
+          Quick check at $t = 0$: $x_1(0) = x_2(0) = 0$, $\dot{x}_1(0) = 1.0 + 1.0 = 2.0\,\mathrm{m\,s^{-1}}$, $\dot{x}_2(0) = 1.0 - 1.0 = 0$.
+      - kind: substitution
+        text: >-
+          (b) At $t = 0$, potential energy is zero, so
+          $E_+ = \tfrac12 m \dot{q}_+^2(0) = \tfrac12(1.0)(\sqrt{2})^2 = 1.00\,\mathrm{J}$,
+          $E_- = \tfrac12 m \dot{q}_-^2(0) = \tfrac12(1.0)(\sqrt{2})^2 = 1.00\,\mathrm{J}$,
+          summing to $E_{\mathrm{tot}} = 2.00\,\mathrm{J} = \tfrac12 m\dot{x}_1^2(0)$.
+          Because the kinetic-energy matrix $M = m\mathbf{I}$ is identical for both modes regardless of $k_c$, equal initial velocities $\dot{q}_+(0) = \dot{q}_-(0)$ always give $E_+ = E_-$ (even at strong coupling), whereas a displacement start puts more energy into the stiffer antisymmetric mode ($E_-/E_+ = 1 + 2k_c/k$).
+      - kind: result
+        text: >-
+          (a) $x_{1,2}(t) = \left[\tfrac14\sin(4t) \pm \tfrac15\sin(5t)\right]\mathrm{m}$; (b) $E_+ = E_- = 1.00\,\mathrm{J}$ identically because both modes share the same kinetic mass $m$.
+
+  - id: W-6.1-06
+    level: mid
+    qualitative: true
+    objectives: [OBJ-6.1-3, OBJ-6.1-5]
+    prompt: >-
+      Two identical lossless $LC$ loops (each with inductance $L$ and capacitance $C$) are coupled by a shared capacitor $C_c$ so that the loop charges $q_1(t)$ and $q_2(t)$ obey
+      $L\ddot{q}_1 + \dfrac{1}{C}q_1 + \dfrac{1}{C_c}(q_1 - q_2) = 0$ and $L\ddot{q}_2 + \dfrac{1}{C}q_2 + \dfrac{1}{C_c}(q_2 - q_1) = 0$.
+      (a) Use the mechanical–electrical dictionary ($m \leftrightarrow L$, $k \leftrightarrow 1/C$, $k_c \leftrightarrow 1/C_c$) to read off both normal-mode frequencies $\omega_s$ and $\omega_a$ and describe the physical current through $C_c$ in each mode.
+      (b) To achieve **weak** coupling and slow energy beats between the two loops, should $C_c$ be much **larger** or much **smaller** than $C$? Explain why without algebra and check your answer against the $C_c \to \infty$ limit.
+    answer: >-
+      (a) $\omega_s = 1/\sqrt{LC}$ (equal loop currents $I_1 = I_2$ cancel in the shared branch, so zero net current flows through $C_c$) and $\omega_a = \dfrac{1}{\sqrt{LC}}\sqrt{1 + 2C/C_c}$ (opposite currents $I_1 = -I_2$ add to $2I_1$ through $C_c$). (b) Weak coupling requires $C_c \gg C$ (much **larger**), because electrical stiffness is $1/C_c$: a huge capacitor builds almost no voltage across the shared branch, acting like a short circuit ($C_c \to \infty \implies k_c \to 0$) that decouples the two loops.
+    solution:
+      - kind: law
+        text: >-
+          Under the module-05/06 dictionary $m \leftrightarrow L$, $k \leftrightarrow 1/C$, $k_c \leftrightarrow 1/C_c$, the loop equations map identically to two identical spring-coupled masses with $\omega_s = \sqrt{k/m}$ and $\omega_a = \sqrt{(k + 2k_c)/m}$.
+      - kind: reasoning
+        text: >-
+          (a) Substituting $m \to L$, $k \to 1/C$, $k_c \to 1/C_c$ immediately yields
+          $\omega_s = \dfrac{1}{\sqrt{LC}}$ (symmetric mode $q_1 = q_2$) and
+          $\omega_a = \sqrt{\dfrac{1}{L}\left(\dfrac{1}{C} + \dfrac{2}{C_c}\right)} = \dfrac{1}{\sqrt{LC}}\sqrt{1 + \dfrac{2C}{C_c}}$ (antisymmetric mode $q_1 = -q_2$).
+          In the symmetric mode, the two loop currents pass through the shared capacitor $C_c$ in opposite directions with equal magnitude, so the net charge on $C_c$ is $q_1 - q_2 = 0$: $C_c$ carries zero voltage and zero current, leaving $\omega_s = 1/\sqrt{LC}$ independent of $C_c$. In the antisymmetric mode, the two currents reinforce through $C_c$ ($q_1 - q_2 = 2q_1$), doubling the restoring voltage across $C_c$ and raising $\omega_a$.
+          (b) Weak coupling requires $k_c/k \ll 1$. Because capacitance is **inverse** stiffness ($k_c/k = (1/C_c)/(1/C) = C/C_c$), weak coupling requires $C/C_c \ll 1$, i.e. $C_c \gg C$! Physically, a very large capacitor absorbs charge with almost zero voltage drop ($V_c = \Delta q/C_c \approx 0$), so loop 1 barely pushes loop 2 and energy transfers slowly over $T_{\mathrm{ex}} \approx 2\pi\sqrt{LC}\,(C_c/C)$.
+      - kind: limit
+        text: >-
+          As $C_c \to \infty$, the shared capacitor behaves like a zero-impedance wire (a short circuit) connecting the two loops' return nodes, so $V_c \to 0$, $\omega_a \to \omega_s = 1/\sqrt{LC}$, and $T_{\mathrm{ex}} \to \infty$ — complete decoupling. Conversely, as $C_c \to 0$, the shared branch becomes an open circuit (infinite stiffness $1/C_c \to \infty$), forcing $q_1 = q_2$ and sending $\omega_a \to \infty$.
+      - kind: result
+        text: >-
+          (a) $\omega_s = 1/\sqrt{LC}$ (zero net current in $C_c$) and $\omega_a = (1/\sqrt{LC})\sqrt{1 + 2C/C_c}$ (double current in $C_c$); (b) weak coupling requires $C_c \gg C$, decoupling as $C_c \to \infty$.
+
+  - id: W-6.1-07
+    level: mid
+    objectives: [OBJ-6.1-3, OBJ-6.1-5]
+    prompt: >-
+      Two identical mechanical resonators each have natural cyclic frequency $f_0 = 100.0\,\mathrm{Hz}$ ($\wnat = 2\pi f_0 = 628.3\,\mathrm{rad\,s^{-1}}$) and are very weakly coupled through their common baseplate. You pluck resonator 1 alone and time $5$ complete energy-exchange cycles taking a total of $100.0\,\mathrm{s}$ (so $T_{\mathrm{ex}} = 20.0\,\mathrm{s}$).
+      (a) Find the cyclic mode splitting $\Delta f = f_a - f_s$ (in $\mathrm{Hz}$) and the angular mode splitting $\Delta\omega$ (in $\mathrm{rad\,s^{-1}}$).
+      (b) Estimate the dimensionless coupling strength $k_c/k$.
+      (c) Explain why a $1.0\,\mathrm{s}$ FFT recording ($\Delta f_{\mathrm{bin}} = 1.0\,\mathrm{Hz}$) could never distinguish the two normal-mode peaks, whereas timing the slow energy exchange resolves $\Delta f$ effortlessly.
+    answer: >-
+      (a) $\Delta f = 0.0500\,\mathrm{Hz}$, $\Delta\omega = 0.314\,\mathrm{rad\,s^{-1}}$. (b) $k_c/k \approx 5.00 \times 10^{-4}$ ($0.050\%$). (c) A $1.0\,\mathrm{s}$ window has Rayleigh resolution $\sim 1/T = 1.0\,\mathrm{Hz}$, $20$ times coarser than $\Delta f = 0.050\,\mathrm{Hz}$, whereas timing $5$ exchange cycles integrates over $100\,\mathrm{s}$ directly measuring $1/T_{\mathrm{ex}} = \Delta f$.
+    solution:
+      - kind: law
+        text: >-
+          $T_{\mathrm{ex}} = \dfrac{2\pi}{\Delta\omega} = \dfrac{1}{\Delta f}$, and in weak coupling $\dfrac{\Delta\omega}{\wnat} = \dfrac{\Delta f}{f_0} \approx \dfrac{k_c}{k}$.
+      - kind: substitution
+        text: >-
+          (a) With $T_{\mathrm{ex}} = 100.0\,\mathrm{s} / 5 = 20.0\,\mathrm{s}$:
+          $\Delta f = \dfrac{1}{T_{\mathrm{ex}}} = \dfrac{1}{20.0\,\mathrm{s}} = 0.0500\,\mathrm{Hz}$,
+          and $\Delta\omega = 2\pi\Delta f = 2\pi(0.0500) = 0.314\,\mathrm{rad\,s^{-1}}$.
+          (b) Since $\Delta f / f_0 = 0.0500 / 100.0 = 5.00 \times 10^{-4} \ll 1$, the weak-coupling formula holds to better than $0.03\%$:
+          $\dfrac{k_c}{k} \approx \dfrac{\Delta f}{f_0} = 5.00 \times 10^{-4}$ ($0.050\%$).
+      - kind: reasoning
+        text: >-
+          (c) By the time–frequency resolution rule of Module 04, a $T = 1.0\,\mathrm{s}$ FFT smears each spectral line to a $\operatorname{sinc}$ width of $\sim 1/T = 1.0\,\mathrm{Hz}$ — $20$ times wider than the $0.050\,\mathrm{Hz}$ gap between $f_s$ and $f_a$, merging them into one unresolved peak. Timing the slow beat exchange directly uses the $100\,\mathrm{s}$ observation baseline to read off $\Delta f = 1/T_{\mathrm{ex}}$ without ever needing to resolve $100.00\,\mathrm{Hz}$ and $100.05\,\mathrm{Hz}$ individually.
+      - kind: units
+        text: >-
+          $[\Delta f] = \mathrm{s^{-1}} = \mathrm{Hz}$; $[\Delta\omega] = \mathrm{rad\,s^{-1}}$; $k_c/k$ is dimensionless.
+      - kind: result
+        text: >-
+          (a) $\Delta f = 0.0500\,\mathrm{Hz}$, $\Delta\omega = 0.314\,\mathrm{rad\,s^{-1}}$; (b) $k_c/k \approx 5.00 \times 10^{-4}$; (c) a $1.0\,\mathrm{s}$ FFT has $1.0\,\mathrm{Hz}$ resolution (too coarse by $20\times$), whereas timing $T_{\mathrm{ex}}$ measures $\Delta f = 1/T_{\mathrm{ex}}$ directly.
+
+  - id: W-6.1-08
+    level: bagrut
+    qualitative: true
+    objectives: [OBJ-6.1-2, OBJ-6.1-4]
+    prompt: >-
+      Consider adding viscous damping to two identical spring-coupled masses in matrix form: $M\ddot{\mathbf{x}} + C\dot{\mathbf{x}} + K\mathbf{x} = \mathbf{0}$, where $M = m\mathbf{I}$ and $K = \begin{pmatrix} k + k_c & -k_c \\ -k_c & k + k_c \end{pmatrix}$.
+      (a) Show that under **Rayleigh damping**, $C = \alpha M + \beta K$ (for real non-negative constants $\alpha, \beta$), transforming to the undamped normal coordinates $q_\pm = (x_1 \pm x_2)/\sqrt{2}$ still decouples the system into two independent damped oscillators, and find the damping rates $\gamma_s, \gamma_a$ and quality factors $Q_s, Q_a$ of both modes. Do the two modes share the same $Q$ in general?
+      (b) Now instead attach a single dashpot $b$ to mass 1 only, so $C = \begin{pmatrix} b & 0 \\ 0 & 0 \end{pmatrix}$. Transform $C$ into the $(q_+, q_-)$ basis and prove that damping now **couples** the normal modes so their modal energies no longer decay independently.
+    answer: >-
+      (a) Since $R^T M R = m\mathbf{I}$ and $R^T K R = m\operatorname{diag}(\omega_s^2, \omega_a^2)$, $R^T C R = m\operatorname{diag}(\gamma_s, \gamma_a)$ is diagonal with $\gamma_j = \alpha + \beta\omega_j^2$ and $Q_j = \dfrac{\omega_j}{\alpha + \beta\omega_j^2}$ ($j \in \{s, a\}$); in general $Q_s \ne Q_a$ (equal only if $\alpha/\beta = \omega_s\omega_a$). (b) $R^T C R = \dfrac{b}{2}\begin{pmatrix} 1 & 1 \\ 1 & 1 \end{pmatrix}$, whose nonzero off-diagonal entry $b/2$ couples $\dot{q}_+$ and $\dot{q}_-$ so energy leaks between modes.
+    solution:
+      - kind: law
+        text: >-
+          Let $R = \dfrac{1}{\sqrt{2}}\begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix}$ be the orthogonal transformation $\mathbf{x} = R\mathbf{q}$ ($R^T R = \mathbf{I}$), which satisfies $R^T M R = m\mathbf{I}$ and $R^T K R = m\operatorname{diag}(\omega_s^2, \omega_a^2)$.
+      - kind: manipulation
+        text: >-
+          (a) Substituting $\mathbf{x} = R\mathbf{q}$ into $M\ddot{\mathbf{x}} + (\alpha M + \beta K)\dot{\mathbf{x}} + K\mathbf{x} = \mathbf{0}$ and left-multiplying by $R^T$ gives
+          $m\ddot{\mathbf{q}} + m\operatorname{diag}(\alpha + \beta\omega_s^2,\, \alpha + \beta\omega_a^2)\dot{\mathbf{q}} + m\operatorname{diag}(\omega_s^2, \omega_a^2)\mathbf{q} = \mathbf{0}$.
+          Each coordinate obeys an independent Module-02 damped oscillator equation $\ddot{q}_j + \gamma_j\dot{q}_j + \omega_j^2 q_j = 0$ with damping rate $\gamma_j = \alpha + \beta\omega_j^2$ and quality factor
+          $Q_j = \dfrac{\omega_j}{\gamma_j} = \dfrac{\omega_j}{\alpha + \beta\omega_j^2} = \dfrac{1}{\alpha/\omega_j + \beta\omega_j}$.
+          Because $\omega_s \ne \omega_a$, $Q_s$ and $Q_a$ are generally **different** (for pure mass damping $\beta = 0$, $Q \propto \omega$, so $Q_a > Q_s$; for pure stiffness damping $\alpha = 0$, $Q \propto 1/\omega$, so $Q_a < Q_s$; equality $Q_s = Q_a$ occurs only at the special balance $\alpha/\beta = \omega_s\omega_a$).
+          (b) For $C = \begin{pmatrix} b & 0 \\ 0 & 0 \end{pmatrix}$, transforming to the normal basis gives
+          $\tilde{C} = R^T C R = \dfrac{1}{2}\begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix}\begin{pmatrix} b & 0 \\ 0 & 0 \end{pmatrix}\begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix} = \dfrac{b}{2}\begin{pmatrix} 1 & 1 \\ 1 & 1 \end{pmatrix}$.
+          The equations become $m\ddot{q}_+ + \tfrac{b}{2}(\dot{q}_+ + \dot{q}_-) + k q_+ = 0$ and $m\ddot{q}_- + \tfrac{b}{2}(\dot{q}_+ + \dot{q}_-) + (k + 2k_c)q_- = 0$.
+      - kind: reasoning
+        text: >-
+          The nonzero off-diagonal term $\tfrac{b}{2}\dot{q}_-$ in the $q_+$ equation (and $\tfrac{b}{2}\dot{q}_+$ in the $q_-$ equation) couples the two undamped modes: even if you start in a pure undamped symmetric mode ($q_- = 0$), the asymmetric drag on mass 1 immediately excites $q_- \ne 0$. Thus real-valued undamped normal modes survive damping only when $R^T C R$ is diagonal (such as Rayleigh damping).
+      - kind: result
+        text: >-
+          (a) Rayleigh damping $C = \alpha M + \beta K$ preserves independent modes with $\gamma_j = \alpha + \beta\omega_j^2$ and $Q_j = \omega_j/(\alpha + \beta\omega_j^2)$ (generally $Q_s \ne Q_a$); (b) damping mass 1 alone produces $\tilde{C} = (b/2)\begin{pmatrix} 1 & 1 \\ 1 & 1 \end{pmatrix}$, whose off-diagonal terms couple the modes.
+
+  - id: W-6.1-09
+    level: bagrut
+    objectives: [OBJ-6.1-2, OBJ-6.1-3, OBJ-6.1-4]
+    prompt: >-
+      A harmonic driving force $F_1(t) = F_0\cos(\omega t)$ acts on mass 1 **only** of an identical coupled pair ($m = 1.0\,\mathrm{kg}$, $k = 100\,\mathrm{N\,m^{-1}}$, $k_c = 10\,\mathrm{N\,m^{-1}}$), with uniform light viscous damping $b$ on both masses ($\gamma = b/m$).
+      (a) Transform $m\ddot{\mathbf{x}} + b\dot{\mathbf{x}} + K\mathbf{x} = (F_0\cos\omega t,\, 0)^T$ into normal coordinates $q_\pm = (x_1 \pm x_2)/\sqrt{2}$, showing that the single-site drive excites **both** modes with equal force amplitude $F_0/\sqrt{2}$.
+      (b) Using the complex-amplitude method from Module 02, write the steady-state complex amplitude $X_1(\omega)$ of mass 1 as a superposition of two modal resonances, and find the exact **antiresonance** frequency $\omega_{\mathrm{anti}}$ (in $\mathrm{rad\,s^{-1}}$) at which $X_1(\omega_{\mathrm{anti}}) = 0$ in the undamped limit $b \to 0$.
+      (c) State the approximate condition on $\gamma$ (and hence on $Q \approx \wnat/\gamma$) for the two resonance peaks in $|X_1(\omega)|$ to appear as two distinct peaks rather than merging into one, and evaluate it numerically.
+    answer: >-
+      (a) $m\ddot{q}_+ + b\dot{q}_+ + k q_+ = \dfrac{F_0}{\sqrt{2}}\cos(\omega t)$ and $m\ddot{q}_- + b\dot{q}_- + (k + 2k_c)q_- = \dfrac{F_0}{\sqrt{2}}\cos(\omega t)$. (b) $X_1(\omega) = \dfrac{F_0}{2m}\left(\dfrac{1}{\omega_s^2 - \omega^2 - \ii\gamma\omega} + \dfrac{1}{\omega_a^2 - \omega^2 - \ii\gamma\omega}\right)$; $\omega_{\mathrm{anti}} = \sqrt{(k + k_c)/m} = 10.5\,\mathrm{rad\,s^{-1}}$. (c) Resolving both peaks requires $\gamma \lesssim \Delta\omega = 0.954\,\mathrm{rad\,s^{-1}}$ ($Q \gtrsim \wnat/\Delta\omega \approx 10.5$).
+    solution:
+      - kind: law
+        text: >-
+          In normal coordinates $\mathbf{q} = R^T\mathbf{x}$, the transformed force vector is $\tilde{\mathbf{F}} = R^T\mathbf{F}$; for a driven damped oscillator under $e^{-\ii\omega t}$, the steady-state complex amplitude is $Q_j(\omega) = \dfrac{\tilde{F}_j/m}{\omega_j^2 - \omega^2 - \ii\gamma\omega}$.
+      - kind: manipulation
+        text: >-
+          (a) Adding and subtracting the two equations (dividing by $\sqrt{2}$) gives $\tilde{F}_+ = (F_0 + 0)/\sqrt{2} = F_0/\sqrt{2}$ and $\tilde{F}_- = (F_0 - 0)/\sqrt{2} = F_0/\sqrt{2}$. Because uniform damping $C = b\mathbf{I} = (b/m)M$ is diagonal in every orthogonal basis, the modes decouple cleanly into
+          $m\ddot{q}_+ + b\dot{q}_+ + k q_+ = \dfrac{F_0}{\sqrt{2}}\cos(\omega t)$ and $m\ddot{q}_- + b\dot{q}_- + (k + 2k_c)q_- = \dfrac{F_0}{\sqrt{2}}\cos(\omega t)$.
+          (b) Solving each mode gives $Q_+(\omega) = \dfrac{F_0/(\sqrt{2}m)}{\omega_s^2 - \omega^2 - \ii\gamma\omega}$ and $Q_-(\omega) = \dfrac{F_0/(\sqrt{2}m)}{\omega_a^2 - \omega^2 - \ii\gamma\omega}$. Transforming back via $X_1 = (Q_+ + Q_-)/\sqrt{2}$ yields
+          $X_1(\omega) = \dfrac{F_0}{2m}\left(\dfrac{1}{\omega_s^2 - \omega^2 - \ii\gamma\omega} + \dfrac{1}{\omega_a^2 - \omega^2 - \ii\gamma\omega}\right)$.
+          In the limit $\gamma \to 0$, combining over a common denominator gives numerator $(\omega_s^2 + \omega_a^2) - 2\omega^2 = 0 \implies \omega_{\mathrm{anti}} = \sqrt{\dfrac{\omega_s^2 + \omega_a^2}{2}} = \sqrt{\dfrac{k + k_c}{m}}$! (At $\omega_{\mathrm{anti}}$, the two modes respond with equal magnitude and opposite signs — below $\omega_a$ in phase, above $\omega_s$ out of phase — cancelling mass 1's motion completely while mass 2 oscillates as a dynamic vibration absorber!)
+      - kind: substitution
+        text: >-
+          For $m = 1.0\,\mathrm{kg}$, $k = 100\,\mathrm{N\,m^{-1}}$, $k_c = 10\,\mathrm{N\,m^{-1}}$:
+          $\omega_s = \sqrt{100} = 10.0\,\mathrm{rad\,s^{-1}}$, $\omega_a = \sqrt{120} = 10.954\,\mathrm{rad\,s^{-1}}$, $\Delta\omega = 0.954\,\mathrm{rad\,s^{-1}}$, and $\omega_{\mathrm{anti}} = \sqrt{110} = 10.49 \approx 10.5\,\mathrm{rad\,s^{-1}}$.
+          (c) Each Lorentzian resonance peak has full width at half maximum $\gamma = b/m$ (Module 02). The two peaks remain visually resolved when their separation exceeds their width: $\Delta\omega \gtrsim \gamma$, i.e. $\gamma \lesssim 0.95\,\mathrm{s^{-1}}$ ($b \lesssim 0.95\,\mathrm{kg\,s^{-1}}$, corresponding to $Q = \omega_s/\gamma \gtrsim 10.5$).
+      - kind: limit
+        text: >-
+          Notice the physical meaning of $\Delta\omega > \gamma$: the mode splitting exceeds the Lorentzian FWHM $\gamma$ (so the pair swaps energy rapidly before damping drains the oscillation) — the exact strong-vs-weak coupling criterion of quantum optics!
+      - kind: result
+        text: >-
+          (a) Both modes are driven by $(F_0/\sqrt{2})\cos(\omega t)$; (b) $X_1(\omega) = \dfrac{F_0}{2m}\left[(\omega_s^2 - \omega^2 - \ii\gamma\omega)^{-1} + (\omega_a^2 - \omega^2 - \ii\gamma\omega)^{-1}\right]$ with antiresonance $\omega_{\mathrm{anti}} = 10.5\,\mathrm{rad\,s^{-1}}$; (c) resolving both peaks requires $\gamma \lesssim \Delta\omega = 0.954\,\mathrm{s^{-1}}$ ($Q \gtrsim 10.5$).
+
+  - id: W-6.1-10
+    level: bagrut
+    objectives: [OBJ-6.1-1, OBJ-6.1-2, OBJ-6.1-5]
+    prompt: >-
+      Two identical simple pendulums (mass $m = 0.50\,\mathrm{kg}$, massless rigid rods of length $L = 1.00\,\mathrm{m}$, $g = 9.80\,\mathrm{m\,s^{-2}}$) are coupled by a light horizontal spring of stiffness $k_c = 2.45\,\mathrm{N\,m^{-1}}$ attached at a distance $h$ below both pivots ($0 < h \le L$). Assume small angles $\theta_1, \theta_2$.
+      (a) Write the small-angle torque equations in matrix form and derive the exact normal-mode frequencies $\omega_s$ and $\omega_a$ as functions of $h$. Identify the effective dimensionless coupling parameter playing the role of $k_c/k$.
+      (b) Compare the coupling strength and exact energy-exchange period $T_{\mathrm{ex}}$ when the spring is attached near the pivot ($h = 0.20\,\mathrm{m}$) versus at the bobs ($h = 1.00\,\mathrm{m}$).
+    answer: >-
+      (a) $\omega_s = \sqrt{g/L}$ and $\omega_a = \sqrt{\dfrac{g}{L} + \dfrac{2k_c h^2}{m L^2}}$, with dimensionless coupling parameter $\dfrac{k_c h^2}{m g L}$. (b) At $h = 0.20\,\mathrm{m}$: coupling ratio $= 0.0200$ (weak coupling), $T_{\mathrm{ex}} = 101\,\mathrm{s}$; at $h = 1.00\,\mathrm{m}$: coupling ratio $= 0.500$ (strong coupling), $T_{\mathrm{ex}} = 4.85\,\mathrm{s}$.
+    solution:
+      - kind: law
+        text: >-
+          For small angles, gravity exerts restoring torque $-m g L \theta_i$ about each pivot, while the spring attached at distance $h$ stretches by $h(\theta_1 - \theta_2)$ and exerts torque $-k_c h^2(\theta_1 - \theta_2)$ on pendulum 1 (and opposite on pendulum 2).
+      - kind: manipulation
+        text: >-
+          (a) The equations of motion $I\ddot{\theta}_i = \tau_i$ with moment of inertia $I = m L^2$ are:
+          $m L^2 \ddot{\theta}_1 + (m g L + k_c h^2)\theta_1 - k_c h^2\theta_2 = 0$,
+          $m L^2 \ddot{\theta}_2 + (m g L + k_c h^2)\theta_2 - k_c h^2\theta_1 = 0$.
+          Dividing by $L^2$, these are identical to the linear spring-mass system with effective anchor stiffness $k_{\mathrm{eff}} = mg/L$ and effective coupling stiffness $k_{c,\mathrm{eff}} = k_c(h/L)^2$.
+          Therefore:
+          $\omega_s = \sqrt{\dfrac{g}{L}}$, $\qquad \omega_a = \sqrt{\dfrac{g}{L} + \dfrac{2k_c h^2}{m L^2}} = \sqrt{\dfrac{g}{L}}\sqrt{1 + \dfrac{2k_c h^2}{m g L}}$.
+          The dimensionless coupling parameter is $u = \dfrac{k_{c,\mathrm{eff}}}{k_{\mathrm{eff}}} = \dfrac{k_c h^2}{m g L}$, scaling as $h^2$!
+      - kind: substitution
+        text: >-
+          (b) With $m = 0.50\,\mathrm{kg}$, $L = 1.00\,\mathrm{m}$, $g = 9.80\,\mathrm{m\,s^{-2}}$, $k_c = 2.45\,\mathrm{N\,m^{-1}}$:
+          $m g L = 4.90\,\mathrm{N\,m}$ and $\omega_s = \sqrt{9.80} = 3.1305\,\mathrm{rad\,s^{-1}}$.
+          - At $h = 0.20\,\mathrm{m}$: $u = \dfrac{2.45(0.20)^2}{4.90} = 0.0200$ (clean weak coupling!). Then $\omega_a = 3.1305\sqrt{1.040} = 3.1925\,\mathrm{rad\,s^{-1}}$, $\Delta\omega = 0.0620\,\mathrm{rad\,s^{-1}}$, and $T_{\mathrm{ex}} = 2\pi/0.0620 = 101\,\mathrm{s}$.
+          - At $h = 1.00\,\mathrm{m}$: $u = \dfrac{2.45(1.00)^2}{4.90} = 0.500$ (strong coupling — $25$ times larger!). Then $\omega_a = 3.1305\sqrt{2.00} = 4.4272\,\mathrm{rad\,s^{-1}}$, $\Delta\omega = 1.2967\,\mathrm{rad\,s^{-1}}$, and $T_{\mathrm{ex}} = 2\pi/1.2967 = 4.85\,\mathrm{s}$.
+      - kind: limit
+        text: >-
+          Check $h \to 0$ (spring moved to the pivot): lever arm vanishes, $u \to 0$, $\omega_a \to \omega_s = \sqrt{g/L}$, and $T_{\mathrm{ex}} \to \infty$ (the pendulums decouple completely even with a stiff spring!).
+      - kind: result
+        text: >-
+          (a) $\omega_s = \sqrt{g/L}$, $\omega_a = \sqrt{g/L + 2k_c h^2/(m L^2)}$, coupling ratio $k_c h^2/(mgL)$; (b) $h = 0.20\,\mathrm{m}$ gives $u = 0.0200$ and $T_{\mathrm{ex}} = 101\,\mathrm{s}$, whereas $h = 1.00\,\mathrm{m}$ gives $u = 0.500$ and $T_{\mathrm{ex}} = 4.85\,\mathrm{s}$.
+
+challenge:
+  - id: W-6.1-c1
+    stars: 1
+    objectives: [OBJ-6.1-1, OBJ-6.1-2, OBJ-6.1-4]
+    prompt: >-
+      Model the longitudinal vibrations of a linear carbon dioxide molecule ($\mathrm{O}-\mathrm{C}-\mathrm{O}$) as two identical outer oxygen atoms of mass $m$ flanking a central carbon atom of mass $M$, connected by two identical bond springs of stiffness $k$, with **no** external anchor springs (free ends). Let $x_1, x_2, x_3$ be their displacements along the molecular axis.
+      (a) Write the $3 \times 3$ matrices $M_{\mathrm{mat}}$ and $K$ in $M_{\mathrm{mat}}\ddot{\mathbf{x}} + K\mathbf{x} = \mathbf{0}$.
+      (b) Using left–right reflection symmetry and total linear momentum conservation ($m x_1 + M x_2 + m x_3 = \mathrm{const}$ for internal vibrations), find all **three** exact normal-mode angular frequencies $\omega_1, \omega_2, \omega_3$ and mode shapes $\mathbf{a}_1, \mathbf{a}_2, \mathbf{a}_3$ without expanding a $3 \times 3$ determinant.
+      (c) Compute the frequency ratio $\omega_3/\omega_2$ for $\mathrm{CO}_2$ ($m = 16\,\mathrm{u}$, $M = 12\,\mathrm{u}$), and check both physical limits $M \gg m$ and $M = m$.
+    answer: >-
+      (a) $M_{\mathrm{mat}} = \operatorname{diag}(m, M, m)$, $K = \begin{pmatrix} k & -k & 0 \\ -k & 2k & -k \\ 0 & -k & k \end{pmatrix}$. (b) Rigid translation: $\omega_1 = 0$, $\mathbf{a}_1 = (1, 1, 1)^T$; symmetric stretch: $\omega_2 = \sqrt{k/m}$, $\mathbf{a}_2 = (1, 0, -1)^T$; antisymmetric stretch: $\omega_3 = \sqrt{\dfrac{k}{m}\left(1 + \dfrac{2m}{M}\right)}$, $\mathbf{a}_3 = \left(1, -\dfrac{2m}{M}, 1\right)^T$. (c) For $\mathrm{CO}_2$, $\omega_3/\omega_2 = \sqrt{11/3} \approx 1.915$.
+    solution:
+      - kind: law
+        text: >-
+          With free ends, Newton's second law gives $m\ddot{x}_1 = -k(x_1 - x_2)$, $M\ddot{x}_2 = -k(x_2 - x_1) - k(x_2 - x_3)$, and $m\ddot{x}_3 = -k(x_3 - x_2)$, with zero net external force so $m\ddot{x}_1 + M\ddot{x}_2 + m\ddot{x}_3 = 0$.
+      - kind: manipulation
+        text: >-
+          (a) In matrix form $M_{\mathrm{mat}}\ddot{\mathbf{x}} + K\mathbf{x} = \mathbf{0}$:
+          $M_{\mathrm{mat}} = \begin{pmatrix} m & 0 & 0 \\ 0 & M & 0 \\ 0 & 0 & m \end{pmatrix}$ and $K = \begin{pmatrix} k & -k & 0 \\ -k & 2k & -k \\ 0 & -k & k \end{pmatrix}$.
+          (b) Classify modes by left–right reflection ($x_1 \leftrightarrow x_3$, $x_2 \leftrightarrow x_2$):
+          (1) **Even rigid translation:** moving all three atoms equally, $\mathbf{a}_1 = (1, 1, 1)^T$, stretches neither bond: $K\mathbf{a}_1 = \mathbf{0} \implies \omega_1 = 0$ (uniform drifting of the whole molecule).
+          (2) **Odd mode (symmetric stretch):** reflection-antisymmetry forces $a_3 = -a_1$ and $a_2 = 0$, so $\mathbf{a}_2 = (1, 0, -1)^T$. Checking $K\mathbf{a}_2 = (k, 0, -k)^T = (k/m)M_{\mathrm{mat}}\mathbf{a}_2 \implies \omega_2 = \sqrt{k/m}$. Because the central carbon sits motionless, each oxygen simply oscillates on a bond spring anchored to a stationary wall!
+          (3) **Even vibrational mode (antisymmetric stretch):** reflection-symmetry gives $\mathbf{a}_3 = (1, b, 1)^T$, and any vibrational mode ($\omega_3 > 0$) must keep the center of mass fixed ($M$-orthogonal to $\mathbf{a}_1$): $m(1) + M(b) + m(1) = 0 \implies b = -\dfrac{2m}{M}$, so $\mathbf{a}_3 = \left(1, -\dfrac{2m}{M}, 1\right)^T$.
+          Substituting into row 1 of $(K - \omega_3^2 M_{\mathrm{mat}})\mathbf{a}_3 = \mathbf{0}$:
+          $k(1) - k\left(-\dfrac{2m}{M}\right) = \omega_3^2 m (1) \implies \omega_3^2 = \dfrac{k}{m}\left(1 + \dfrac{2m}{M}\right)$
+          (and checking row 2: $-k - \dfrac{4mk}{M} - k = -2k\left(1 + \dfrac{2m}{M}\right) = \omega_3^2 M\left(-\dfrac{2m}{M}\right)$, exact!).
+      - kind: substitution
+        text: >-
+          (c) For $\mathrm{CO}_2$ ($m = 16\,\mathrm{u}$, $M = 12\,\mathrm{u}$):
+          $\dfrac{\omega_3}{\omega_2} = \sqrt{1 + \dfrac{2m}{M}} = \sqrt{1 + \dfrac{32}{12}} = \sqrt{\dfrac{11}{3}} \approx 1.915$
+          (remarkably close to the measured spectroscopic ratio $2349\,\mathrm{cm^{-1}}/1333\,\mathrm{cm^{-1}} \approx 1.76$, with the difference due to a small bond–bond cross coupling; crucially, only $\omega_3$ creates an oscillating electric dipole moment and absorbs infrared radiation, making $\mathrm{CO}_2$ a greenhouse gas!).
+      - kind: limit
+        text: >-
+          (i) Heavy central atom $M \gg m$: $b = -2m/M \to 0$ and $\omega_3 \to \sqrt{k/m} = \omega_2$ — an immovable central wall decouples the two outer oxygens completely.
+          (ii) Equal masses $M = m$: $\mathbf{a}_3 = (1, -2, 1)^T$ and $\omega_3/\omega_2 = \sqrt{3}$, matching the $k \to 0$ free-chain limit of three identical coupled masses.
+      - kind: result
+        text: >-
+          $\omega_1 = 0$ with $(1, 1, 1)^T$, $\omega_2 = \sqrt{k/m}$ with $(1, 0, -1)^T$, and $\omega_3 = \sqrt{(k/m)(1 + 2m/M)}$ with $(1, -2m/M, 1)^T$; for $\mathrm{CO}_2$, $\omega_3/\omega_2 = \sqrt{11/3} \approx 1.915$.
+    source:
+      name: 'MIT 8.03SC Physics III: Vibrations and Waves (OpenCourseWare)'
+      year: 2016
+      problem: 'Unit I, Lecture 5 & Problem Set 2: Longitudinal Normal Modes of a Linear Triatomic Molecule (CO2)'
+      url: 'https://ocw.mit.edu/courses/8-03sc-physics-iii-vibrations-and-waves-fall-2016/'
+      verified: '2026-12-04'
+      adapted: true
+
+  - id: W-6.1-c2
+    stars: 2
+    objectives: [OBJ-6.1-1, OBJ-6.1-2, OBJ-6.1-3, OBJ-6.1-5]
+    prompt: >-
+      Two equal masses $m$ are coupled by a spring $k_c > 0$. Mass 1 has anchor spring $k_1 = k$, while mass 2 has a detuned anchor spring $k_2 = k(1 + \delta)$, where $\delta$ is a dimensionless detuning parameter ($\wnat = \sqrt{k/m}$).
+      (a) Solve $\det(K - \omega^2 M) = 0$ to prove that the exact normal-mode frequencies satisfy
+      $\omega_\pm^2(\delta) = \wnat^2\left(1 + \dfrac{\delta}{2} + \dfrac{k_c}{k} \pm \sqrt{\left(\dfrac{\delta}{2}\right)^2 + \left(\dfrac{k_c}{k}\right)^2}\right)$,
+      and deduce that the two branches exhibit an **avoided crossing** whose squared-frequency gap $\omega_+^2 - \omega_-^2$ reaches its minimum at $\delta = 0$.
+      (b) Defining the mixing angle $\theta \in (0, \pi/2)$ by $\cos(2\theta) = \dfrac{\delta/2}{\sqrt{(\delta/2)^2 + (k_c/k)^2}}$ and $\sin(2\theta) = \dfrac{k_c/k}{\sqrt{(\delta/2)^2 + (k_c/k)^2}}$, verify that the orthonormal mode shapes are $\mathbf{e}_- = (\cos\theta, \sin\theta)^T$ and $\mathbf{e}_+ = (-\sin\theta, \cos\theta)^T$.
+      (c) Release mass 1 alone from rest with $x_1(0) = A$, $x_2(0) = 0$ in the weak-coupling, small-detuning regime ($k_c \ll k, |\delta| \ll 1$). Compute $x_2(t)$ and prove that the maximum fraction of energy transferred to mass 2 is the Lorentzian resonance curve $\eta_{\max} = \sin^2(2\theta) = \dfrac{1}{1 + [k\delta/(2k_c)]^2}$. Check the tuned ($\delta = 0$), half-transfer, and far-detuned ($|k\delta| \gg 2k_c$) limits.
+    answer: >-
+      (a) $\omega_+^2 - \omega_-^2 = 2\wnat^2\sqrt{(\delta/2)^2 + (k_c/k)^2} \ge 2\wnat^2 k_c/k > 0$, reaching its strict minimum at $\delta = 0$ (avoided crossing). (b) Row 1 of $(K - \omega_-^2 M)\mathbf{e}_- = \mathbf{0}$ yields $e_{2,-}/e_{1,-} = (1 - \cos 2\theta)/\sin 2\theta = \tan\theta$. (c) $x_2(t) = A\sin(2\theta)\sin(\Delta\omega\,t/2)\sin(\bar\omega t)$, giving $\eta_{\max} = \sin^2(2\theta) = \dfrac{1}{1 + [k\delta/(2k_c)]^2}$ ($1$ at $\delta = 0$, $1/2$ at $|k\delta| = 2k_c$, and $\to 0$ as $|k\delta| \gg 2k_c$).
+    solution:
+      - kind: law
+        text: >-
+          $M = m\mathbf{I}$ and $K = \begin{pmatrix} k + k_c & -k_c \\ -k_c & k(1 + \delta) + k_c \end{pmatrix}$; the eigenvalues of any symmetric $2 \times 2$ matrix $\begin{pmatrix} A & C \\ C & B \end{pmatrix}$ are $\dfrac{A + B}{2} \pm \sqrt{\left(\dfrac{A - B}{2}\right)^2 + C^2}$.
+      - kind: manipulation
+        text: >-
+          (a) Identifying $A = k + k_c$, $B = k + k\delta + k_c$, and $C = -k_c$, we have $\dfrac{A + B}{2} = k\left(1 + \dfrac{\delta}{2} + \dfrac{k_c}{k}\right)$ and $\dfrac{A - B}{2} = -\dfrac{k\delta}{2}$. Dividing by $m$ gives
+          $\omega_\pm^2(\delta) = \wnat^2\left(1 + \dfrac{\delta}{2} + \dfrac{k_c}{k} \pm \sqrt{\left(\dfrac{\delta}{2}\right)^2 + \left(\dfrac{k_c}{k}\right)^2}\right)$.
+          Subtracting gives $\omega_+^2 - \omega_-^2 = 2\wnat^2\sqrt{(\delta/2)^2 + (k_c/k)^2} \ge 2\wnat^2(k_c/k) > 0$: the two branches never intersect for any $k_c > 0$, minimizing $\omega_+^2 - \omega_-^2$ strictly at $\delta = 0$ (and $\Delta\omega$ at $\delta = 0$ in the weak-coupling limit).
+          (b) Let $R \equiv \sqrt{(\delta/2)^2 + (k_c/k)^2}$. Row 1 of $(K - \omega_-^2 M)\mathbf{a} = \mathbf{0}$ reads
+          $\left(-\dfrac{k\delta}{2} + kR\right)a_1 - k_c a_2 = 0 \implies \dfrac{a_2}{a_1} = \dfrac{R - \delta/2}{k_c/k} = \dfrac{1 - \cos(2\theta)}{\sin(2\theta)} = \dfrac{2\sin^2\theta}{2\sin\theta\cos\theta} = \tan\theta$.
+          Hence the unit lower eigenvector is $\mathbf{e}_- = (\cos\theta, \sin\theta)^T$, and by symmetry of $K$ the orthogonal upper unit eigenvector is $\mathbf{e}_+ = (-\sin\theta, \cos\theta)^T$ (satisfying $\mathbf{e}_- \cdot \mathbf{e}_+ = 0$).
+          (c) Projecting $\mathbf{x}(0) = (A, 0)^T$ (released from rest) onto the orthonormal basis gives $q_-(0) = \mathbf{e}_- \cdot \mathbf{x}(0) = A\cos\theta$ and $q_+(0) = \mathbf{e}_+ \cdot \mathbf{x}(0) = -A\sin\theta$. Thus
+          $x_2(t) = q_-(t)\sin\theta + q_+(t)\cos\theta = A\cos\theta\sin\theta\left[\cos(\omega_- t) - \cos(\omega_+ t)\right] = A\sin(2\theta)\sin\!\left(\dfrac{\Delta\omega}{2}t\right)\sin(\bar\omega t)$,
+          where we used $2\cos\theta\sin\theta = \sin(2\theta)$ and $\cos\alpha - \cos\beta = 2\sin\tfrac{\beta - \alpha}{2}\sin\tfrac{\beta + \alpha}{2}$.
+          In the weak-coupling, small-detuning regime ($\omega_- \approx \omega_+ \approx \wnat$), energy scales as amplitude squared, so the peak amplitude $A_2 = A\sin(2\theta)$ gives maximum energy transfer fraction
+          $\eta_{\max} = \left(\dfrac{A_2}{A}\right)^2 = \sin^2(2\theta) = \dfrac{(k_c/k)^2}{(\delta/2)^2 + (k_c/k)^2} = \dfrac{1}{1 + \left(\dfrac{k\delta}{2k_c}\right)^2}$.
+      - kind: limit
+        text: >-
+          (1) Tuned ($\delta = 0$): $2\theta = \pi/2 \implies \theta = \pi/4$ ($\mathbf{e}_\pm = (1, \mp 1)^T/\sqrt{2}$) and $\eta_{\max} = 1$ ($100\%$ energy handover, recovering the identical-pair result).
+          (2) Half-transfer detuning ($|k\delta| = 2k_c$): the uncoupled frequency mismatch equals the on-resonance coupling splitting, giving $\eta_{\max} = \tfrac12$ (the FWHM of the transfer resonance is $\Delta\delta_{\mathrm{FWHM}} = 4k_c/k$).
+          (3) Far detuned ($|k\delta| \gg 2k_c$): $\sin(2\theta) \approx 2k_c/(k|\delta|) \to 0$, $\mathbf{e}_- \to (1, 0)^T$ or $(0, 1)^T$ (modes localize onto individual masses), and $\eta_{\max} \approx [2k_c/(k\delta)]^2 \to 0$ — mistuned pendulums refuse to share energy!
+      - kind: result
+        text: >-
+          $\omega_\pm^2 = \wnat^2\left(1 + \tfrac{\delta}{2} + \tfrac{k_c}{k} \pm \sqrt{(\delta/2)^2 + (k_c/k)^2}\right)$ (avoided crossing at $\delta = 0$), $\mathbf{e}_- = (\cos\theta, \sin\theta)^T$, $\mathbf{e}_+ = (-\sin\theta, \cos\theta)^T$, and maximum energy transfer $\eta_{\max} = \sin^2(2\theta) = \dfrac{1}{1 + [k\delta/(2k_c)]^2}$.
+    source:
+      name: 'MIT 8.03SC Physics III: Vibrations and Waves (OpenCourseWare)'
+      year: 2016
+      problem: 'Unit I, Lectures 4–5 & Problem Set 3: Coupled Oscillators, Normal Modes, and Detuned Energy Transfer'
+      url: 'https://ocw.mit.edu/courses/8-03sc-physics-iii-vibrations-and-waves-fall-2016/'
+      verified: '2026-12-04'
+      adapted: true

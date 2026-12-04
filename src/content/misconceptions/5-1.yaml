@@ -1,0 +1,68 @@
+# Misconceptions lesson 5.1 is built to catch. Preserves WaveLab's MC-response-follows-force-shape.
+- id: MC-response-follows-force-shape
+  title:
+    en: The oscillator's displacement copies the shape of the applied force
+    he: העתק המתנד מחקה את צורת הכוח המופעל עליו
+  belief:
+    en: A smooth or constant step force switched on at t = 0 makes the mass glide monotonically to its new equilibrium F0/k without overshooting or ringing.
+    he: כוח מדרגה קבוע או חלק הנדלק ב-⁦t = 0⁩ גורם למסה לגלוש באופן מונוטוני אל שיווי המשקל החדש ⁦F0/k⁩ בלי לחרוג מעליו ובלי לצלצל.
+  truth:
+    en: 'An underdamped linear oscillator answers every sudden feature at its own frequency omega_d: a featureless step force overshoots F0/k by exp(-pi gamma / (2 omega_d)) — 85% at Q = 10 and 44% at Q = 2 — and rings for ~ 2/gamma. Only critical or heavier damping eliminates overshoot.'
+    he: 'מתנד ליניארי בתת-ריסון משיב לכל שינוי חד בתדירותו שלו ⁦omega_d⁩: כוח מדרגה חסר תכונות חורג מעל ⁦F0/k⁩ בשיעור ⁦exp(−pi gamma / (2 omega_d))⁩ — ⁦85%⁩ ב-⁦Q = 10⁩ ו-⁦44%⁩ ב-⁦Q = 2⁩ — ומצלצל במשך כ-⁦2/gamma⁩. רק ריסון קריטי או כבד ממנו מבטל את החריגה.'
+  remedy:
+    lesson: '5.1'
+    anchor: step-overshoot
+    label:
+      en: Watch a constant step force trigger 85% overshoot and ringing at Q = 10
+      he: צפו בכוח מדרגה קבוע גורם לחריגה של ⁦85%⁩ ולצלצול ב-⁦Q = 10⁩
+
+- id: MC-harder-hit-higher-pitch
+  title:
+    en: Striking a bell harder raises its pitch
+    he: מכה חזקה יותר בפעמון מעלה את גובה הצליל שלו
+  belief:
+    en: Delivering a larger or faster impulse makes the oscillator ring at a higher frequency because the hammer injects more energy.
+    he: מתן מתקף גדול או מהיר יותר גורם למתנד לצלצל בתדירות גבוהה יותר מפני שהפטיש מזריק יותר אנרגיה.
+  truth:
+    en: 'Once the brief strike ends, the equation of motion is free decay with initial velocity J/m. Linearity guarantees the response is simply J times G(t): the impulse scales the amplitude only, while omega_d and gamma/2 belong strictly to the oscillator.'
+    he: 'מרגע שהמכה הקצרה הסתיימה, משוואת התנועה היא דעיכה חופשית עם מהירות התחלתית ⁦J/m⁩. הליניאריות מבטיחה שהתגובה היא פשוט ⁦J⁩ כפול ⁦G(t)⁩: המתקף משנה רק את המשרעת, בעוד ⁦omega_d⁩ ו-⁦gamma/2⁩ שייכים למתנד בלבד.'
+  remedy:
+    lesson: '5.1'
+    anchor: kick-ringdown
+    label:
+      en: Inspect G(t) and verify that only m, b, k set the frequency and decay
+      he: בחנו את ⁦G(t)⁩ וודאו שרק ⁦m, b, k⁩ קובעים את התדירות והדעיכה
+
+- id: MC-half-period-exact-cancel
+  title:
+    en: Two equal kicks half a period apart cancel the ringing completely
+    he: שתי בעיטות שוות במרווח חצי מחזור מבטלות את הצלצול לחלוטין
+  belief:
+    en: Because the second identical kick arrives half a period later in antiphase with the first, the two responses subtract to exact zero.
+    he: מכיוון שהבעיטה הזהה השנייה מגיעה חצי מחזור מאוחר יותר במופע הפוך לראשונה, שתי התגובות מתחסרות לאפס מדויק.
+  truth:
+    en: 'Antiphase subtraction leaves exact zero only when both amplitudes match. At any finite Q the first kick decays by exp(-pi gamma / (2 omega_d)) (approx exp(-pi/(2Q)) for high Q) during the half period, leaving a residual ratio 1 - exp(-pi gamma / (2 omega_d)) (about 15% at Q = 10).'
+    he: 'חיסור במופע הפוך נותן אפס מדויק רק כששתי המשרעות שוות. בכל ⁦Q⁩ סופי הבעיטה הראשונה דועכת בגורם ⁦exp(−pi gamma / (2 omega_d))⁩ (בקירוב ⁦exp(−pi/(2Q))⁩ ב-⁦Q⁩ גבוה) במשך חצי המחזור, ומשאירה שארית יחסית ⁦1 − exp(−pi gamma / (2 omega_d))⁩ (כ-⁦15%⁩ ב-⁦Q = 10⁩).'
+  remedy:
+    lesson: '5.1'
+    anchor: double-kick-cancel
+    label:
+      en: Slide the second kick to half a period and inspect the residual ringing
+      he: הזיזו את הבעיטה השנייה לחצי מחזור ובחנו את שארית הצלצול
+
+- id: MC-memory-violates-causality
+  title:
+    en: Ringing after the force stops violates causality
+    he: צלצול לאחר שהכוח נפסק מפר את הסיבתיות
+  belief:
+    en: If the oscillator keeps moving long after F(t) has returned to zero, causality is broken because effect exists without a present force.
+    he: אם המתנד ממשיך לנוע זמן רב לאחר ש-⁦F(t)⁩ חזר לאפס, הסיבתיות מופרת מפני שיש תוצאה ללא כוח בהווה.
+  truth:
+    en: 'Causality forbids dependence on the future (t'' > t), not memory of the past (t'' < t). G(t) = 0 for t < 0 ensures nothing moves before the force begins, while G(t) != 0 for t > 0 encodes the oscillator''s ~ 2/gamma memory of past kicks.'
+    he: 'הסיבתיות אוסרת תלות בעתיד (⁦t'' > t⁩), לא זיכרון של העבר (⁦t'' < t⁩). התנאי ⁦G(t) = 0⁩ עבור ⁦t < 0⁩ מבטיח ששום דבר אינו נע לפני תחילת הכוח, בעוד ⁦G(t) ≠ 0⁩ עבור ⁦t > 0⁩ מקודד את זיכרון המתנד (כ-⁦2/gamma⁩) מבעיטות העבר.'
+  remedy:
+    lesson: '5.1'
+    anchor: train-of-kicks
+    label:
+      en: See each kick spawn a strictly causal tail only to the right of its arrow
+      he: ראו כל בעיטה מצמיחה זנב סיבתי אך ורק מימין לחץ שלה

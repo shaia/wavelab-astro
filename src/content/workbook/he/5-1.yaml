@@ -1,0 +1,386 @@
+# חוברת התרגול של שיעור 5.1 (תגובת מתקף: המתנד כמערכת ליניארית).
+# שאלות האתגר מבוססות על MIT 8.03SC Physics III: Vibrations and Waves (OCW, סתיו 2016).
+# המזהים, הרמות, הדגלים האיכותיים, היעדים וסוגי שלבי הפתרון זהים במדויק לחוברת באנגלית.
+lang: he
+lesson: '5.1'
+practice:
+  - id: W-5.1-01
+    level: basic
+    qualitative: true
+    objectives: [OBJ-5.1-1]
+    prompt: >-
+      בחנו את תגובת המתקף הסיבתית של המתנד המרוסן $G(t) = \dfrac{e^{-\gamma t/2}\sin(\omega_d t)}{m\omega_d}\Theta(t)$.
+      (א) הסבירו פיזיקלית כל אחת מארבע התכונות שלה: מדוע $G(0^+) = 0$, מדוע $\dot{G}(0^+) = 1/m$ אינו תלוי לא ב-$k$ ולא ב-$b$, מדוע היא מצלצלת ב-$\omega_d$, ומדוע היא דועכת בקצב $\gamma/2$.
+      (ב) הסבירו מדוע הכפלת מתקף הפטיש $J \to 2J$ משאירה את $\omega_d$ ואת $\gamma/2$ ללא שינוי.
+      (ג) קחו את גבול הריסון הקריטי $\omega_d \to 0$ ($\gamma \to 2\wnat$) כדי לקבל את תגובת המתקף בריסון קריטי $G_{\mathrm{crit}}(t)$.
+    answer: >-
+      (א) מתקף יחידה אינפיניטסימלי מעניק תנע $\Delta p = 1$ ($\dot{G}(0^+) = 1/m$) לפני שהמסה מספיקה לזוז ($G(0^+) = 0$), כך שלא $-kG$ ולא $-b\dot{G}$ תורמים בזמן הבעיטה; עבור $t > 0$ התנועה היא דעיכה חופשית ב-$\omega_d$ בתוך $e^{-\gamma t/2}$. (ב) מליניאריות $x(t) = J\,G(t)$ משנה את המשרעת בלבד, בעוד ש-$(m, b, k)$ לבדם קובעים את $\omega_d$ ו-$\gamma/2$. (ג) $G_{\mathrm{crit}}(t) = \dfrac{t}{m}e^{-\wnat t}\Theta(t)$.
+    solution:
+      - kind: law
+        text: >-
+          $G(t)$ פותרת את $m\ddot{G} + b\dot{G} + kG = \delta(t)$ עם $G(t) = 0$ עבור $t < 0$. אינטגרציה על פני $t = 0$ כופה רציפות $G(0^+) = 0$ וקפיצת מהירות $m\dot{G}(0^+) = 1$.
+      - kind: reasoning
+        text: >-
+          (א) מכיוון ש-$G(0^+) = 0$, כוח הקפיץ $-kG$ מתאפס ברגע הפגיעה, ומכיוון ש-$\dot{G}$ נשארת סופית, $\int_{0^-}^{0^+} b\dot{G}\,\mathrm{d}t = 0$. לפיכך ההתמדה לבדה סופגת את מתקף היחידה ונותנת $\dot{G}(0^+) = 1/m$ ללא תלות ב-$k$ או ב-$b$. לכל $t > 0$ מתקיים $\delta(t) = 0$, כך שהמתנד פשוט מבצע דעיכה חופשית מתנאי ההתחלה $(x_0, v_0) = (0, 1/m)$: צלצול ב-$\omega_d = \sqrt{\wnat^2 - \gamma^2/4}$ בתוך מעטפת המשרעת $e^{-\gamma t/2}$.
+          (ב) ליניאריות מבטיחה $x(t) = J\,G(t)$: הכפלת $J$ מכפילה את ההעתק בכל רגע פי $2$ ומשאירה את המקדמים ההומוגניים $(m, b, k)$ — ומכאן את $\omega_d$ ו-$\gamma/2$ — ללא כל שינוי.
+      - kind: limit
+        text: >-
+          (ג) כאשר $\gamma \to 2\wnat^-$, מתקיים $\gamma/2 \to \wnat$ ו-$\omega_d \to 0$. בעזרת $\lim_{\omega_d \to 0} \dfrac{\sin(\omega_d t)}{\omega_d} = t$ לכל $t \ge 0$ קבוע:
+          $G_{\mathrm{crit}}(t) = \lim_{\omega_d \to 0} \dfrac{e^{-\gamma t/2}\sin(\omega_d t)}{m\omega_d}\Theta(t) = \dfrac{t}{m}e^{-\wnat t}\Theta(t)$.
+          בדיקה: $G_{\mathrm{crit}}(0^+) = 0$ ו-$\dot{G}_{\mathrm{crit}}(0^+) = 1/m$ נשמרים ללא שינוי, בלי צלצול ועם שיא יחיד ב-$t = 1/\wnat$.
+      - kind: result
+        text: >-
+          $G(0^+) = 0$ ו-$\dot{G}(0^+) = 1/m$ נובעים מספיגת מתקף היחידה בהתמדה לפני שהקפיץ או הבולם פועלים; דעיכה חופשית קובעת את $\omega_d$ ו-$\gamma/2$ ללא תלות ב-$J$; בריסון קריטי $G_{\mathrm{crit}}(t) = (t/m)e^{-\wnat t}\Theta(t)$.
+
+  - id: W-5.1-02
+    level: basic
+    objectives: [OBJ-5.1-1]
+    prompt: >-
+      למתנד עגלה–קפיץ מרוסן יש מסה $m = 0.40\,\mathrm{kg}$, קבוע קפיץ $k = 160\,\mathrm{N\,m^{-1}}$ ומקדם ריסון $b = 0.80\,\mathrm{kg\,s^{-1}}$. החל ממנוחה ב-$x = 0$, הוא מקבל מתקף קצר $J = 0.60\,\mathrm{N\,s}$ ב-$t = 0$.
+      (א) חשבו את $\wnat$, $\gamma$, $Q$ ו-$\omega_d$.
+      (ב) רשמו את התנועה המלאה $x(t) = J\,G(t)$ עבור $t \ge 0$ עם מקדמים מספריים מפורשים, וקבעו את המהירות ההתחלתית $\dot{x}(0^+)$, את רגע השיא הראשון $t_1$ ואת ההעתק השיאי $x(t_1)$.
+    answer: >-
+      (א) $\wnat = 20\,\mathrm{rad\,s^{-1}}$, $\gamma = 2.0\,\mathrm{s^{-1}}$, $Q = 10$, $\omega_d = 19.975\,\mathrm{rad\,s^{-1}}$. (ב) $x(t) = (0.0751\,\mathrm{m})e^{-1.0\,t}\sin(19.975\,t)$, $\dot{x}(0^+) = 1.50\,\mathrm{m\,s^{-1}}$, $t_1 = 76.1\,\mathrm{ms}$, $x(t_1) = 6.95\,\mathrm{cm}$.
+    solution:
+      - kind: law
+        text: >-
+          $\wnat = \sqrt{k/m}$, $\gamma = b/m$, $Q = \wnat/\gamma$, $\omega_d = \sqrt{\wnat^2 - \gamma^2/4}$, ו-$x(t) = J\,G(t) = \dfrac{J}{m\omega_d}e^{-\gamma t/2}\sin(\omega_d t)$ עבור $t \ge 0$.
+      - kind: substitution
+        text: >-
+          (א) $\wnat = \sqrt{160 / 0.40} = \sqrt{400} = 20\,\mathrm{rad\,s^{-1}}$; $\gamma = 0.80 / 0.40 = 2.0\,\mathrm{s^{-1}}$; $Q = 20 / 2.0 = 10$; $\omega_d = \sqrt{400 - 1.0^2} = \sqrt{399} \approx 19.975\,\mathrm{rad\,s^{-1}}$.
+          (ב) המהירות ההתחלתית היא $\dot{x}(0^+) = J/m = 0.60 / 0.40 = 1.50\,\mathrm{m\,s^{-1}}$, והמקדם הוא $\dfrac{J}{m\omega_d} = \dfrac{1.50}{19.975} = 0.0751\,\mathrm{m}$, מה שנותן $x(t) = (0.0751\,\mathrm{m})e^{-1.0\,t}\sin(19.975\,t)$ (כש-$t$ בשניות).
+          הדרישה $\dot{x}(t_1) = 0$ מניבה $\omega_d\cos(\omega_d t_1) - \dfrac{\gamma}{2}\sin(\omega_d t_1) = 0 \implies \tan(\omega_d t_1) = \dfrac{2\omega_d}{\gamma} = 19.975$, כך ש-$\omega_d t_1 = \arctan(19.975) = 1.5208\,\mathrm{rad}$ ו-$t_1 = \dfrac{1.5208}{19.975} = 0.0761\,\mathrm{s} = 76.1\,\mathrm{ms}$ (מעט מוקדם מ-$T_d/4 = 78.6\,\mathrm{ms}$ משום שהריסון מזיז את השיא מעט אחורה בזמן).
+          ב-$t_1$, $\sin(\omega_d t_1) = \omega_d/\wnat = 19.975/20 = 0.9988$ ו-$e^{-1.0(0.0761)} = 0.9267$, ולכן $x(t_1) = (0.0751\,\mathrm{m})(0.9267)(0.9988) = 0.0695\,\mathrm{m} = 6.95\,\mathrm{cm}$.
+      - kind: units
+        text: >-
+          $[J/(m\omega_d)] = (\mathrm{kg\,m\,s^{-1}})/(\mathrm{kg\,s^{-1}}) = \mathrm{m}$; $[\dot{x}(0^+)] = [J/m] = \mathrm{m\,s^{-1}}$.
+      - kind: result
+        text: >-
+          (א) $\wnat = 20\,\mathrm{rad\,s^{-1}}$, $\gamma = 2.0\,\mathrm{s^{-1}}$, $Q = 10$, $\omega_d = 19.975\,\mathrm{rad\,s^{-1}}$; (ב) $x(t) = (0.0751\,\mathrm{m})e^{-1.0\,t}\sin(19.975\,t)$, $\dot{x}(0^+) = 1.50\,\mathrm{m\,s^{-1}}$, $t_1 = 76.1\,\mathrm{ms}$, $x(t_1) = 6.95\,\mathrm{cm}$.
+
+  - id: W-5.1-03
+    level: basic
+    objectives: [OBJ-5.1-5]
+    prompt: >-
+      במעגל $RLC$ טורי נתונים $L = 25\,\mathrm{mH}$, $C = 0.40\,\mu\mathrm{F}$ ו-$R = 25\,\Omega$, והוא מתחיל לא טעון ללא זרם.
+      (א) בעזרת המילון המכני–חשמלי $m \leftrightarrow L$, $b \leftrightarrow R$, $k \leftrightarrow 1/C$, חשבו את $\wnat$, $f_0 = \wnat/(2\pi)$, $\gamma$ ו-$Q$.
+      (ב) מצאו את ההתנגדות הקריטית $R_c$ הנדרשת לביטול מוחלט של החריגה בתגובת המדרגה.
+      (ג) בחזרה ל-$R = 25\,\Omega$, מתח מדרגה קבוע $V_0 = 10\,\mathrm{V}$ נדלק ב-$t = 0$. חשבו את מטען הקבל הסופי $q_\infty$ ואת מטען השיא $q_{\max}$ בחריגה הראשונה.
+    answer: >-
+      (א) $\wnat = 1.0 \times 10^4\,\mathrm{rad\,s^{-1}}$ ($f_0 = 1.59\,\mathrm{kHz}$), $\gamma = 1000\,\mathrm{s^{-1}}$, $Q = 10$. (ב) $R_c = 500\,\Omega$. (ג) $q_\infty = 4.0\,\mu\mathrm{C}$, $q_{\max} = 7.42\,\mu\mathrm{C}$.
+    solution:
+      - kind: law
+        text: >-
+          תחת $m \leftrightarrow L$, $b \leftrightarrow R$, $k \leftrightarrow 1/C$, $x \leftrightarrow q$, $F \leftrightarrow V$: $\wnat = 1/\sqrt{LC}$, $\gamma = R/L$, $Q = \wnat/\gamma = \sqrt{L/C}/R$, $R_c = 2\sqrt{L/C}$, $q_\infty = C V_0$, ו-$q_{\max} = q_\infty\left[1 + \exp\!\big(-\pi/\sqrt{4Q^2 - 1}\big)\right]$.
+      - kind: substitution
+        text: >-
+          (א) $LC = (25 \times 10^{-3}\,\mathrm{H})(0.40 \times 10^{-6}\,\mathrm{F}) = 1.0 \times 10^{-8}\,\mathrm{s^2} \implies \wnat = 1.0 \times 10^4\,\mathrm{rad\,s^{-1}}$, ולכן $f_0 = 10^4/(2\pi) = 1.59\,\mathrm{kHz}$.
+          $\gamma = R/L = 25 / 0.025 = 1000\,\mathrm{s^{-1}}$, ו-$Q = \wnat/\gamma = 10^4 / 1000 = 10$ (בדיקה: $\sqrt{L/C} = \sqrt{0.025 / (4.0 \times 10^{-7})} = 250\,\Omega$, ולכן $Q = 250 / 25 = 10$).
+          (ב) ריסון קריטי ($Q = 1/2$) דורש $R_c = 2\sqrt{L/C} = 2(250\,\Omega) = 500\,\Omega$.
+          (ג) עם $R = 25\,\Omega$ ($Q = 10$) ו-$V_0 = 10\,\mathrm{V}$: $q_\infty = C V_0 = (0.40\,\mu\mathrm{F})(10\,\mathrm{V}) = 4.0\,\mu\mathrm{C}$. החריגה היחסית היא $\exp(-\pi/\sqrt{399}) = 0.8545$, ולכן $q_{\max} = (4.0\,\mu\mathrm{C})(1 + 0.8545) = 7.42\,\mu\mathrm{C}$ (המתאים לשיא מתח חולף על הקבל של $18.5\,\mathrm{V}$ — כמעט כפול ממתח המקור $10\,\mathrm{V}$!).
+      - kind: units
+        text: >-
+          $[\sqrt{L/C}] = \sqrt{\mathrm{H}/\mathrm{F}} = \Omega$; $[C V_0] = \mathrm{F\,V} = \mathrm{C}$.
+      - kind: result
+        text: >-
+          (א) $\wnat = 1.0 \times 10^4\,\mathrm{rad\,s^{-1}}$ ($f_0 = 1.59\,\mathrm{kHz}$), $\gamma = 1000\,\mathrm{s^{-1}}$, $Q = 10$; (ב) $R_c = 500\,\Omega$; (ג) $q_\infty = 4.0\,\mu\mathrm{C}$ ו-$q_{\max} = 7.42\,\mu\mathrm{C}$.
+
+  - id: W-5.1-04
+    level: mid
+    qualitative: true
+    objectives: [OBJ-5.1-2, OBJ-5.1-4]
+    prompt: >-
+      כוח מדרגה קבוע $F_0\Theta(t)$ נדלק ב-$t = 0$ על מתנד בעל $Q = 10$ המתחיל ממנוחה.
+      (א) הסבירו פיזיקלית מדוע ההעתק חורג מעל $F_0/k$ ב-$85\%$ למרות שהכוח המופעל לעולם אינו עולה על $F_0$.
+      (ב) הסבירו כיצד אינטגרל הקונבולוציה $x(t) = \int_0^t G(t - t')F_0\,\mathrm{d}t'$ בונה את תגובת המדרגה מתוך בעיטות אינפיניטסימליות, ומדוע $x(t)$ שווה לאפס עבור $t < 0$.
+      (ג) הסבירו איכותית מדוע העלאה חלקה של הכוח מ-$0$ ל-$F_0$ לאורך זמן עלייה ארוך $T_r \gg T_0 = 2\pi/\wnat$ מדכאת את החריגה כמעט לחלוטין.
+    answer: >-
+      (א) בזמן שהמסה נעה מ-$0$ ל-$F_0/k$, הכוח השקול $F_0 - kx > 0$ מאיץ אותה ברציפות, כך שהיא חוצה את $F_0/k$ במהירות שיא וההתמדה נושאת אותה הרחק מעבר לשיווי המשקל. (ב) כל פרוסה $F_0\,\mathrm{d}t'$ משגרת דעיכה חופשית סיבתית $G(t - t')F_0\,\mathrm{d}t'$ המתחילה רק ב-$t' \ge 0$, ולכן דבר אינו נע ב-$t < 0$; סכום חצאי-המחזור החיוביים מצטבר ל-$1.85\,F_0/k$ ב-$t = T_d/2$. (ג) לאורך רמפה איטית ($T_r \gg T_0$), בעיטות המשוגרות על פני מחזורים רבים מגיעות במופעים מפוזרים ומתאבכות באופן הורס (באופן שקול, ספקטרום הרמפה דועך בחדות מעל $1/T_r \ll \wnat$ ומחמיץ את התהודה).
+    solution:
+      - kind: law
+        text: >-
+          קונבולוציה סיבתית: $x(t) = \int_{-\infty}^{t} G(t - t')F(t')\,\mathrm{d}t'$, כאשר $G(u) = 0$ עבור $u < 0$, ובמרחב התדרים $\hat{x}(\omega) = H(\omega)\hat{F}(\omega)$.
+      - kind: reasoning
+        text: >-
+          (א) לכל מיקום $0 \le x < F_0/k$, הכוח המופעל $F_0$ גדול מהכוח המחזיר של הקפיץ $kx$, ולכן הכוח השקול מאיץ את המסה קדימה לאורך כל הדרך עד $x = F_0/k$. כאשר המסה מגיעה לשיווי המשקל החדש $x = F_0/k$, היא נושאת אנרגיה קינטית מרבית (כמעט שווה לעבודה שנעשתה כנגד הקפיץ, שכן ב-$Q = 10$ אבדה מעט מאוד אנרגיה לריסון), וההתמדה נושאת אותה כמעט בעוד $F_0/k$ מעבר לשיווי המשקל (חריגה של $85\%$).
+          (ב) התייחסות ל-$F_0\Theta(t')$ כרכבת רציפה של מתקפים זעירים $J = F_0\,\mathrm{d}t'$ החל מ-$t' = 0$: כל פרוסה מצמיחה זנב סיבתי $G(t - t')F_0\,\mathrm{d}t'$ הקיים רק עבור $t \ge t'$; לכן $x(t) = 0$ זהותית לכל $t < 0$. עד $t = T_d/2$, לכל פרוסה מתקיים $0 \le t - t' \le T_d/2$, שם $\sin(\omega_d(t - t')) \ge 0$, כך שכל הבעיטות מתחברות באופן בונה לשיא הראשון $1.85\,F_0/k$; מעבר ל-$T_d/2$, פרוסות ותיקות נכנסות לחצי המחזור השלילי שלהן ומושכות את $x(t)$ חזרה מטה.
+          (ג) עבור רמפה איטית במשך $T_r \gg T_0$, הכוח עולה בהדרגה כך שהמסה נשארת סמוכה לשיווי המשקל הקוואזי-סטטי הרגעי $F(t)/k$ עם מהירות זעירה $\dot{x} \approx F_0/(kT_r)$ בסיום הרמפה. במרחב התדרים, החלקת הפינה לאורך $T_r$ מצרה את $\hat{F}(\omega)$ לתחום $|\omega| \lesssim 1/T_r \ll \wnat$, ומותירה את שיא התהודה של המתנד ב-$\wnat$ כמעט ללא אנרגיית אילוץ.
+      - kind: limit
+        text: >-
+          כאשר $T_r \to 0$ הרמפה קורסת חזרה למדרגה החדה עם מלוא החריגה של $85\%$; כאשר $T_r \to \infty$ החריגה נעלמת כ-$\sim T_0/T_r \to 0$ (הגבול האדיאבטי).
+      - kind: result
+        text: >-
+          ההתמדה נושאת את המסה מעבר ל-$F_0/k$ במדרגה חדה (כל הבעיטות הסיבתיות ב-$[0, T_d/2]$ מתחברות באופן בונה), ואילו רמפה איטית ($T_r \gg T_0$) שומרת על אנרגיה קינטית זניחה ומרעיבה את תהודת $\wnat$, ובכך מדכאת את החריגה.
+
+  - id: W-5.1-05
+    level: mid
+    objectives: [OBJ-5.1-2]
+    prompt: >-
+      מתנד ללא ריסון ($\gamma = 0$, מסה $m$, תדירות עצמית $\wnat$, קשיחות $k = m\wnat^2$) מתחיל ממנוחה ונתון לפולס כוח מלבני בגובה $F_0$ ובמשך $T_p$: $F(t) = F_0$ עבור $0 \le t \le T_p$, ו-$F(t) = 0$ אחרת.
+      (א) בטאו את $F(t)$ כהפרש של שני כוחות מדרגה והשתמשו בתגובת המדרגה ללא ריסון $x_{\mathrm{step}}(t) = \dfrac{F_0}{k}(1 - \cos\wnat t)\Theta(t)$ כדי למצוא את $x(t)$ עבור $t > T_p$.
+      (ב) איחדו את שני הקוסינוסים לסינוס יחיד עבור $t > T_p$ ומצאו את משרעת הצלצול השיורית $A(T_p)$.
+      (ג) עבור אילו משכי פולס $T_p$ נעצרת המסה ל**מנוחה מוחלטת** לאחר סיום הפולס? בדקו גם את גבול המתקף הקצר $\wnat T_p \ll 1$ עם מתקף כולל קבוע $J = F_0 T_p$.
+    answer: >-
+      (א) $x(t) = \dfrac{F_0}{k}\left[\cos(\wnat(t - T_p)) - \cos(\wnat t)\right]$ עבור $t > T_p$. (ב) $x(t) = \dfrac{2F_0}{k}\sin\!\left(\dfrac{\wnat T_p}{2}\right)\sin\!\left(\wnat\!\left(t - \dfrac{T_p}{2}\right)\right)$, עם $A(T_p) = \dfrac{2F_0}{k}\left|\sin\!\left(\dfrac{\wnat T_p}{2}\right)\right|$. (ג) עצירה מוחלטת בכל פעם ש-$T_p = n T_0 = 2\pi n/\wnat$ ($n = 1, 2, 3, \dots$); כאשר $\wnat T_p \ll 1$, $x(t) \to \dfrac{J}{m\wnat}\sin(\wnat t) = J\,G_0(t)$.
+    solution:
+      - kind: law
+        text: >-
+          מפרקים את הפולס המלבני כ-$F(t) = F_0\Theta(t) - F_0\Theta(t - T_p)$. מליניאריות ואינווריאנטיות בזמן, $x(t) = x_{\mathrm{step}}(t) - x_{\mathrm{step}}(t - T_p)$.
+      - kind: manipulation
+        text: >-
+          (א) עבור $t > T_p$, שתי פונקציות המדרגה שוות ל-$1$, כך שהקבוע $F_0/k$ מצטמצם:
+          $x(t) = \dfrac{F_0}{k}(1 - \cos\wnat t) - \dfrac{F_0}{k}\big(1 - \cos[\wnat(t - T_p)]\big) = \dfrac{F_0}{k}\big[\cos(\wnat(t - T_p)) - \cos(\wnat t)\big]$.
+          (ב) מפעילים $\cos(B - A) - \cos(B + A) = 2\sin A\sin B$ עם $A = \dfrac{\wnat T_p}{2}$ ו-$B = \wnat\!\left(t - \dfrac{T_p}{2}\right)$:
+          $x(t) = \dfrac{2F_0}{k}\sin\!\left(\dfrac{\wnat T_p}{2}\right)\sin\!\left(\wnat\!\left(t - \dfrac{T_p}{2}\right)\right)$,
+          ולכן המשרעת השיורית היא $A(T_p) = \dfrac{2F_0}{k}\left|\sin\!\left(\dfrac{\wnat T_p}{2}\right)\right|$.
+          (ג) הצלצול השיורי מתאפס זהותית ($A(T_p) = 0$) בכל פעם ש-$\sin(\wnat T_p/2) = 0$, כלומר $\wnat T_p = 2\pi n \implies T_p = n T_0$ ($n = 1, 2, 3, \dots$): הכוח נכבה בדיוק ברגע שבו המתנד חוזר ל-$x = 0$ עם $\dot{x} = 0$! (לעומת זאת, $T_p = (n + \tfrac12)T_0$ מגדיל את המשרעת השיורית למקסימום $2F_0/k$.)
+      - kind: limit
+        text: >-
+          בגבול המתקף הקצר $\wnat T_p \ll 1$ עם $J = F_0 T_p$ קבוע: $\sin(\wnat T_p/2) \approx \wnat T_p/2$ ו-$t - T_p/2 \approx t$, מה שנותן
+          $x(t) \approx \dfrac{2F_0}{k}\cdot\dfrac{\wnat T_p}{2}\sin(\wnat t) = \dfrac{(F_0 T_p)\wnat}{m\wnat^2}\sin(\wnat t) = \dfrac{J}{m\wnat}\sin(\wnat t) = J\,G_0(t)$ — ומשחזר את תגובת המתקף האידיאלית!
+      - kind: result
+        text: >-
+          עבור $t > T_p$, $x(t) = \dfrac{2F_0}{k}\sin\!\left(\dfrac{\wnat T_p}{2}\right)\sin\!\left(\wnat\!\left(t - \dfrac{T_p}{2}\right)\right)$; מנוחה מוחלטת מתקבלת עבור $T_p = n T_0$, ו-$\wnat T_p \ll 1$ משחזר את $J\,G_0(t)$.
+
+  - id: W-5.1-06
+    level: mid
+    objectives: [OBJ-5.1-3]
+    prompt: >-
+      מתנד ללא ריסון ($m$, $\wnat$, $k = m\wnat^2$, גבול סיבתי $\gamma \to 0^+$) מתחיל ממנוחה ומונע על ידי כוח דועך מעריכית $F(t) = F_0 e^{-t/\tau}\Theta(t)$ עם קבוע זמן $\tau > 0$.
+      (א) רשמו את $\hat{F}(\omega)$ ואת $H(\omega)$ במרחב התדרים, ופרקו את המכפלה $\hat{x}(\omega) = H(\omega)\hat{F}(\omega)$ לשברים חלקיים.
+      (ב) בצעו התמרה הפוכה ל-$\hat{x}(\omega)$ איבר-איבר באמצעות זוגות סיבתיים לקבלת $x(t)$ עבור $t \ge 0$, ואמתו ש-$x(0) = 0$ ו-$\dot{x}(0) = 0$.
+      (ג) אמתו את שני גבולות הקיצון: $\tau \to \infty$ (מדרגה קבועה) ו-$\tau \to 0$ עם $J = F_0\tau$ קבוע (מתקף אידיאלי).
+    answer: >-
+      (א) $\hat{x}(\omega) = \dfrac{F_0}{m(\wnat^2 + 1/\tau^2)}\left[\dfrac{1}{1/\tau + \ii\omega} + \dfrac{1/\tau - \ii\omega}{\wnat^2 - \omega^2}\right]$. (ב) $x(t) = \dfrac{F_0}{m(\wnat^2 + 1/\tau^2)}\left[e^{-t/\tau} - \cos(\wnat t) + \dfrac{1}{\wnat\tau}\sin(\wnat t)\right]\Theta(t)$. (ג) $\tau \to \infty$ נותן $(F_0/k)(1 - \cos\wnat t)$; $\tau \to 0$ עם $J = F_0\tau$ נותן $\dfrac{J}{m\wnat}\sin(\wnat t) = J\,G_0(t)$.
+    solution:
+      - kind: law
+        text: >-
+          במרחב התדרים $\hat{x}(\omega) = H(\omega)\hat{F}(\omega)$ עם $\hat{F}(\omega) = \dfrac{F_0}{1/\tau + \ii\omega}$ ו-$H(\omega) = \dfrac{1/m}{\wnat^2 - \omega^2}$ (במובן הסיבתי $\wnat^2 - \omega^2 + \ii 0^+\omega$). זוגות הפוכים סיבתיים: $(1/\tau + \ii\omega)^{-1} \leftrightarrow e^{-t/\tau}\Theta(t)$, $(\wnat^2 - \omega^2)^{-1} \leftrightarrow \dfrac{\sin\wnat t}{\wnat}\Theta(t)$, ו-$\ii\omega(\wnat^2 - \omega^2)^{-1} \leftrightarrow \cos(\wnat t)\Theta(t)$ (בגזירה בזמן).
+      - kind: manipulation
+        text: >-
+          (א) רושמים פירוק לשברים חלקיים $\dfrac{1}{(1/\tau + \ii\omega)(\wnat^2 - \omega^2)} = \dfrac{A}{1/\tau + \ii\omega} + \dfrac{B + C\,\ii\omega}{\wnat^2 - \omega^2}$.
+          הכפלה במכנה המשותף נותנת $1 = A(\wnat^2 - \omega^2) + (1/\tau + \ii\omega)(B + C\,\ii\omega) = (A\wnat^2 + B/\tau) + \ii\omega(B + C/\tau) - \omega^2(A + C)$.
+          השוואת חזקות של $\omega$: $C = -A$, $B = -C/\tau = A/\tau$, ו-$A(\wnat^2 + 1/\tau^2) = 1 \implies A = \dfrac{1}{\wnat^2 + 1/\tau^2}$.
+          לכן $\hat{x}(\omega) = \dfrac{F_0}{m(\wnat^2 + 1/\tau^2)}\left[\dfrac{1}{1/\tau + \ii\omega} + \dfrac{1/\tau}{\wnat^2 - \omega^2} - \dfrac{\ii\omega}{\wnat^2 - \omega^2}\right]$.
+          (ב) התמרה הפוכה איבר-איבר נותנת עבור $t \ge 0$:
+          $x(t) = \dfrac{F_0}{m(\wnat^2 + 1/\tau^2)}\left[e^{-t/\tau} + \dfrac{1}{\wnat\tau}\sin(\wnat t) - \cos(\wnat t)\right]$.
+          בדיקת תנאי התחלה: $x(0) \propto 1 + 0 - 1 = 0$, ו-$\dot{x}(0) \propto -\dfrac{1}{\tau} + \dfrac{1}{\tau} - 0 = 0$.
+      - kind: limit
+        text: >-
+          (ג) גבול המדרגה $\tau \to \infty$: $1/\tau \to 0$ ו-$e^{-t/\tau} \to 1$, כך ש-$x(t) \to \dfrac{F_0}{m\wnat^2}(1 - \cos\wnat t) = \dfrac{F_0}{k}(1 - \cos\wnat t)$ (תגובת המדרגה המדויקת ללא ריסון!).
+          גבול המתקף $\tau \to 0$ עם $J = F_0\tau$ קבוע ($F_0 = J/\tau$): לכל $t > 0$ קבוע, $e^{-t/\tau} \to 0$, $\wnat^2 + 1/\tau^2 \approx 1/\tau^2$, ואיבר ה-$\sin$ שולט על $\cos$, כך ש-$x(t) \approx \dfrac{J/\tau}{m/\tau^2}\cdot\dfrac{\sin\wnat t}{\wnat\tau} = \dfrac{J}{m\wnat}\sin(\wnat t) = J\,G_0(t)$!
+      - kind: result
+        text: >-
+          $x(t) = \dfrac{F_0}{m(\wnat^2 + 1/\tau^2)}\left[e^{-t/\tau} - \cos(\wnat t) + \dfrac{1}{\wnat\tau}\sin(\wnat t)\right]\Theta(t)$, המגשר ברציפות בין תגובת המדרגה ($\tau \to \infty$) לבין תגובת המתקף ($\tau \to 0$).
+
+  - id: W-5.1-07
+    level: mid
+    qualitative: true
+    objectives: [OBJ-5.1-3, OBJ-5.1-1]
+    prompt: >-
+      נסיין מכה במהוד לא מוכר ($Q = 20$ אמיתי), מקליט את הדעיכה החופשית למשך $n = 4$ זמני דעיכה של המשרעת ($T = 2n/\gamma$), מחשב ⁦FFT⁩ ומזין את $|X(\omega)|^2$ לאומדן רוחב פס בחצי ההספק המבוסס על שתי נקודות, המדווח באופן שיטתי $Q \approx 16$ למרות נתונים נקיים וקוד תקין.
+      (א) הוכיחו שמספר תאי תדר ה-⁦FFT⁩ הפרושים על פני מלוא רוחב קו הלורנציאן $\gamma$ הוא $N_{\mathrm{bins}} = \gamma T/(2\pi) = n/\pi$ — בלתי תלוי ב-$Q$ לחלוטין!
+      (ב) חשבו את $N_{\mathrm{bins}}$ עבור $n = 4$, וחשבו כמה זמני דעיכה $n$ (ואיזו משרעת אות נותרת $e^{-n}$) יידרשו לקבלת $10$ תאים על פני רוחב הקו.
+      (ג) הסבירו מדוע לא הקלטה ארוכה בהרבה ולא ריפוד באפסים פותרים כראוי את בעיית האומדן, ונקבו בשתי השיטות האמינות למדידת $Q$ מדעיכה חופשית אחת.
+    answer: >-
+      (א) עם $T = 2n/\gamma$ ומרווח תאים $\Delta\omega_{\mathrm{bin}} = 2\pi/T$, מתקיים $N_{\mathrm{bins}} = \gamma/\Delta\omega_{\mathrm{bin}} = n/\pi$, בלתי תלוי ב-$Q$. (ב) $N_{\mathrm{bins}} = 4/\pi \approx 1.27$ תאים ב-$n = 4$; $10$ תאים דורשים $n = 10\pi \approx 31.4$ זמני דעיכה, שבהם האות דעך ל-$e^{-31.4} \approx 2.3 \times 10^{-14}$ (עמוק מתחת לכל רצפת רעש). (ג) התאמת צורת הלורנציאן המלאה לכל הנקודות של $|X(\omega)|^2$, או התאמת מעטפת הדעיכה המעריכית $e^{-\gamma t/2}$ ישירות בתחום הזמן.
+    solution:
+      - kind: law
+        text: >-
+          משרעת הדעיכה החופשית דועכת כ-$e^{-\gamma t/2}$ (זמן דעיכה אחד הוא $2/\gamma$), לספקטרום ההספק $|X(\omega)|^2$ יש רוחב מלא בחצי גובה לורנציאני $\Delta\omega = \gamma$, ולרשומה במשך $T$ יש מרווח תאי ⁦FFT⁩ של $\Delta\omega_{\mathrm{bin}} = 2\pi/T$.
+      - kind: manipulation
+        text: >-
+          (א) רשומה המחזיקה $n$ זמני דעיכה של המשרעת היא במשך $T = n\cdot(2/\gamma) = 2n/\gamma$. חלוקת רוחב הקו $\gamma$ במרווח התאים $\Delta\omega_{\mathrm{bin}} = 2\pi/T$ נותנת
+          $N_{\mathrm{bins}} = \dfrac{\gamma}{\Delta\omega_{\mathrm{bin}}} = \dfrac{\gamma T}{2\pi} = \dfrac{\gamma(2n/\gamma)}{2\pi} = \dfrac{n}{\pi}$.
+          גם $\gamma$ וגם $\wnat$ מצטמצמים לחלוטין: $N_{\mathrm{bins}}$ תלוי **רק** ב-$n$, לעולם לא ב-$Q$.
+          (ב) ב-$n = 4$ מתקיים $N_{\mathrm{bins}} = 4/\pi \approx 1.27$ תאים על פני כל הרוחב בחצי הגובה — בקושי דגימה אחת! הדרישה $N_{\mathrm{bins}} = 10$ מחייבת $n = 10\pi \approx 31.4$ זמני דעיכה, שעד אז המשרעת התכווצה בגורם $e^{-31.4} \approx 2.3 \times 10^{-14}$ — קבורה הרבה מתחת לכל רצפת רעש מדידה.
+      - kind: reasoning
+        text: >-
+          (ג) אינטרפולציה של חציות חצי ההספק מתוך שתי נקודות בקושי התוחמות שיא חד מחמיצה את גובה השיא האמיתי ומפריזה בהערכת הרוחב, ולכן קוראת $Q$ נמוך באופן שיטתי. הקלטה עד $31$ זמני דעיכה אוספת רק רעש, ואילו ריפוד באפסים רק מבצע אינטרפולציה של אותו ספקטרום בחלון הזמן $T$ לרשת צפופה יותר מבלי להוסיף מידע (ועדיין נושא את הרחבת הסינק של הקיטום). הפתרונות הנכונים מנצלים את **כל** הנתונים: (1) התאמת ריבועים פחותים לא-ליניארית של מלוא צורת הלורנציאן במרחב התדרים, או (2) התאמת מעטפת הדעיכה $e^{-\gamma t/2}$ ישירות בתחום הזמן (שאינה נוגעת כלל ברשת תדרים).
+      - kind: result
+        text: >-
+          $N_{\mathrm{bins}} = n/\pi$ ($\approx 1.27$ ב-$n = 4$; $10$ תאים דורשים $n \approx 31.4$ ומשרעת $2.3 \times 10^{-14}$); מודדים $Q$ בדיוק או בהתאמת הלורנציאן המלא או בהתאמת מעטפת הדעיכה בתחום הזמן.
+
+  - id: W-5.1-08
+    level: bagrut
+    objectives: [OBJ-5.1-2, OBJ-5.1-3]
+    prompt: >-
+      מתנד מרוסן בעל תדירות עצמית $\wnat$, קשיחות $k$ ומקדם טיב $Q = 12$ מונע על ידי גל ריבועי אי-זוגי במשרעת $F_0$ ובתדר יסוד $\omega_1 = \wnat/3$: $F(t) = \dfrac{4F_0}{\pi}\sum_{n=1,3,5,\dots} \dfrac{1}{n}\sin(n\omega_1 t)$.
+      (א) בעזרת $|H(\omega)| = \dfrac{1/k}{\sqrt{(1 - (\omega/\wnat)^2)^2 + (\omega/(Q\wnat))^2}}$, חשבו את משרעות ההעתק במצב המתמיד $A_1$ (ב-$\omega_1 = \wnat/3$) ו-$A_3$ (ב-$3\omega_1 = \wnat$) ביחידות של $F_0/k$, ומצאו את היחס $A_3/A_1$.
+      (ב) אם רושמים את הגל הריבועי כטור פורייה מרוכב $F(t) = \sum_n c_n e^{+\ii n\omega_1 t}$, הראו מדוע מקדם התגובה במצב המתמיד של ההרמוניה ה-$n$ הוא $d_n = H(n\omega_1)\,c_n = (X(n\omega_1)^*/F_0)\,c_n$ — ו**לא** $(X(n\omega_1)/F_0)\,c_n$ — וציינו מה משתבש פיזיקלית אם שוכחים את הצמוד.
+    answer: >-
+      (א) $A_1 \approx 1.43\,F_0/k$, $A_3 \approx 5.09\,F_0/k$, ולכן $A_3/A_1 \approx 3.56$ (ויחס ההספקים $(A_3/A_1)^2 \approx 12.7$: ההרמוניה השלישית בתהודה שולטת, כך שהפלט נשמע כמעט כצליל טהור ב-$\wnat$). (ב) הצבת $e^{+\ii n\omega_1 t}$ ב-$m\ddot{x} + b\dot{x} + kx$ מורידה $+\ii n\omega_1$ ונותנת $H(n\omega_1) = X(n\omega_1)^*/F_0$; השמטת הצמוד הופכת פיגור מופע להקדמת מופע לא-סיבתית!
+    solution:
+      - kind: law
+        text: >-
+          מליניאריות, כל הרמוניה $n\omega_1$ עוברת באופן בלתי תלוי עם הגבר משרעת $|H(n\omega_1)| = \dfrac{1/k}{\sqrt{(1 - (n\omega_1/\wnat)^2)^2 + (n\omega_1/(Q\wnat))^2}}$ והגבר מרוכב $H(n\omega_1) = \dfrac{1/m}{\wnat^2 - (n\omega_1)^2 + \ii\gamma n\omega_1}$ על $e^{+\ii n\omega_1 t}$.
+      - kind: manipulation
+        text: >-
+          (א) עבור תדר היסוד ($n = 1$, $\omega_1/\wnat = 1/3$, $Q = 12$): משרעת האילוץ היא $F_1 = \dfrac{4F_0}{\pi} \approx 1.273\,F_0$, ו-
+          $|H(\wnat/3)| = \dfrac{1/k}{\sqrt{(1 - 1/9)^2 + (1/36)^2}} = \dfrac{1/k}{\sqrt{(8/9)^2 + (1/36)^2}} = \dfrac{1/k}{\sqrt{0.7901 + 0.00077}} = \dfrac{1.1244}{k}$.
+          עבור ההרמוניה השלישית ($n = 3$, $3\omega_1/\wnat = 1$, בדיוק בתהודה!): משרעת האילוץ היא $F_3 = \dfrac{4F_0}{3\pi} = \dfrac{F_1}{3} \approx 0.4244\,F_0$, ו-$|H(\wnat)| = \dfrac{Q}{k} = \dfrac{12}{k}$.
+          (ב) הצבת $x_n(t) = d_n e^{+\ii n\omega_1 t}$ לתוך $m\ddot{x} + b\dot{x} + kx = c_n e^{+\ii n\omega_1 t}$ מחליפה $\mathrm{d}/\mathrm{d}t$ ב-$+\ii n\omega_1$:
+          $m\big(\wnat^2 - (n\omega_1)^2 + \ii\gamma n\omega_1\big)d_n = c_n \implies d_n = H(n\omega_1)\,c_n = \dfrac{X(n\omega_1)^*}{F_0}\,c_n$,
+          בהתאמה לנחיתת איבר $e^{+\ii n\omega_1 t}$ של מודול 03 ב-$\omega = +n\omega_1$ בתוך $\hat{x} = H\hat{F}$. שימוש ב-$X(n\omega_1)$ ללא הצמדה הופך את $+\ii\gamma n\omega_1$ אל $-\ii\gamma n\omega_1$, ומחליף את **פיגור המופע** של כל הרמוניה ב**הקדמת מופע** — ויוצר גל הפוך-זמן ולא-סיבתי העולה **לפני** שמדרגות הגל הריבועי מגיעות!
+      - kind: substitution
+        text: >-
+          מספרית, $A_1 = F_1 |H(\wnat/3)| = (1.273)(1.1244)\,\dfrac{F_0}{k} \approx 1.43\,\dfrac{F_0}{k}$ ו-$A_3 = F_3 |H(\wnat)| = (0.4244)(12)\,\dfrac{F_0}{k} \approx 5.09\,\dfrac{F_0}{k}$, הנותנים יחס משרעות
+          $\dfrac{A_3}{A_1} = \dfrac{1}{3}\cdot\dfrac{12}{1.1244} = 3.56$
+          (ובהרמוניה החמישית $A_5/A_3 < 0.03$), כך שהמתנד מסנן את הגל הריבועי לכמעט סינוס טהור ב-$\wnat$.
+      - kind: result
+        text: >-
+          (א) $A_1 \approx 1.43\,F_0/k$, $A_3 \approx 5.09\,F_0/k$, $A_3/A_1 = 3.56$; (ב) כל איבר $e^{+\ii n\omega_1 t}$ מקבל משקל $H(n\omega_1) = X(n\omega_1)^*/F_0$, והשמטת הצמוד הופכת פיגור מופע סיבתי להקדמת מופע לא-סיבתית.
+
+  - id: W-5.1-09
+    level: bagrut
+    qualitative: true
+    objectives: [OBJ-5.1-4, OBJ-5.1-3]
+    prompt: >-
+      סיבתיות בזמן ($G(t) = 0$ עבור $t < 0$) מותירה טביעת אצבע מובהקת במישור התדר המרוכב. בחנו את $H(\omega) = \dfrac{1/m}{\wnat^2 - \omega^2 + \ii\gamma\omega}$ ($\gamma > 0$, בתת-ריסון) ואת התמרת פורייה ההפוכה שלה $G(t) = \dfrac{1}{2\pi}\int_{-\infty}^{\infty} H(\omega)e^{+\ii\omega t}\,\mathrm{d}\omega$.
+      (א) פרקו את המכנה לגורמים כדי לאתר את שני הקטבים $\omega_\pm$ של $H(\omega)$ והראו ששניהם יושבים ממש בחצי המישור ה**עליון** של המישור המרוכב $\omega$.
+      (ב) בעזרת סגירת מסלול (למת ז׳ורדן), הסבירו מדוע סגירה בחצי המישור התחתון עבור $t < 0$ מבטיחה $G(t) = 0$ זהותית, בעוד שסגירה בחצי המישור העליון עבור $t > 0$ משחזרת את $G(t) = \dfrac{e^{-\gamma t/2}\sin(\omega_d t)}{m\omega_d}$.
+      (ג) מה היה קורה פיזיקלית אילו משוב פעיל היה דוחף את הקטבים אל חצי המישור ה**תחתון** ($\gamma < 0$)?
+    answer: >-
+      (א) $\omega_\pm = \pm\omega_d + \ii\gamma/2$, שניהם עם $\Imag(\omega_\pm) = +\gamma/2 > 0$ (חצי המישור העליון). (ב) עבור $t < 0$, $e^{+\ii\omega t}$ דועך בחצי המישור התחתון שבו $H(\omega)$ אנליטית (אפס קטבים), מה שכופה $G(t) = 0$; עבור $t > 0$, סגירה בחצי המישור העליון כולאת את שני הקטבים שסכום שאריותיהם הוא $e^{-\gamma t/2}\sin(\omega_d t)/(m\omega_d)$. (ג) קטבים בחצי המישור התחתון ($\gamma < 0$) פירושם מערכת סיבתית **לא-יציבה** שתנודותיה גדלות מעריכית כ-$e^{|\gamma|t/2}$ (אין תגובת מתקף סיבתית חסומה).
+    solution:
+      - kind: law
+        text: >-
+          $G(t) = \dfrac{1}{2\pi}\int_{-\infty}^{\infty} H(\omega)e^{+\ii\omega t}\,\mathrm{d}\omega$ עם $H(\omega) = \dfrac{1/m}{\wnat^2 - \omega^2 + \ii\gamma\omega}$; עבור $\omega = \omega_r + \ii\omega_i$, $|e^{+\ii\omega t}| = e^{-\omega_i t}$.
+      - kind: manipulation
+        text: >-
+          (א) איפוס $\wnat^2 - \omega^2 + \ii\gamma\omega = 0 \iff \omega^2 - \ii\gamma\omega - \wnat^2 = 0$ נותן מנוסחת השורשים
+          $\omega_\pm = \dfrac{\ii\gamma \pm \sqrt{4\wnat^2 - \gamma^2}}{2} = \pm\omega_d + \ii\dfrac{\gamma}{2}$,
+          כך ש-$\wnat^2 - \omega^2 + \ii\gamma\omega = -(\omega - \omega_+)(\omega - \omega_-)$ עם $\omega_+ - \omega_- = 2\omega_d$. מכיוון ש-$\gamma > 0$, שני הקטבים יושבים ממש בחצי המישור העליון ($\Imag\,\omega_\pm = +\gamma/2 > 0$).
+          (ב) עבור $t < 0$, $e^{-\omega_i t}$ דועך מעריכית כאשר $\omega_i < 0$, ולכן סוגרים את האינטגרל על הציר הממשי בחצי-מעגל ענק בחצי המישור ה**תחתון** (שם הקשת מתאפסת לפי למת ז׳ורדן). מכיוון של-$H(\omega)$ יש **אפס** קטבים בחצי המישור התחתון, משפט קושי נותן $G(t) = 0$ זהותית לכל $t < 0$!
+          עבור $t > 0$, $e^{-\omega_i t}$ דועך כאשר $\omega_i > 0$, ולכן סוגרים נגד כיוון השעון בחצי המישור ה**עליון**, הכולא את שני הקטבים $\omega_\pm$:
+          $G(t) = \dfrac{2\pi\ii}{2\pi}\left[\dfrac{-(1/m)e^{\ii\omega_+ t}}{2\omega_d} + \dfrac{-(1/m)e^{\ii\omega_- t}}{-2\omega_d}\right] = \dfrac{-\ii e^{-\gamma t/2}}{2m\omega_d}\left(e^{\ii\omega_d t} - e^{-\ii\omega_d t}\right) = \dfrac{e^{-\gamma t/2}\sin(\omega_d t)}{m\omega_d}$.
+      - kind: reasoning
+        text: >-
+          (ג) במוסכמת הקורס (התמרה הפוכה עם $e^{+\ii\omega t}$), אנליטיות של $H(\omega)$ בחצי המישור התחתון שקולה לתגובת מתקף **סיבתית ויציבה**. אם $\gamma < 0$ (ריסון שלילי / משוב השואב אנרגיה), הקטבים חוצים אל חצי המישור התחתון ($\Imag\,\omega_\pm = -|\gamma|/2 < 0$). פתרון סיבתי גדל אז מעריכית כ-$e^{+|\gamma|t/2}$ (אי-יציבות דוהרת ללא התמרת פורייה רגילה); ולחלופין, חישוב אינטגרל פורייה ההפוך של $H(\omega)$ לאורך הציר הממשי אוסף קטבים אלה עבור $t < 0$ ומניב תגובה **לא-סיבתית**!
+      - kind: limit
+        text: >-
+          בגבול ללא ריסון $\gamma \to 0^+$, שני הקטבים מתקרבים לציר הממשי מ**למעלה** ($\omega_\pm \to \pm\wnat + \ii 0^+$) — וזו בדיוק הסיבה שהרישום הסיבתי דורש את האיבר האינפיניטסימלי $+\ii 0^+\omega$!
+      - kind: result
+        text: >-
+          הקטבים $\omega_\pm = \pm\omega_d + \ii\gamma/2$ יושבים בחצי המישור העליון, כופים $G(t) = 0$ עבור $t < 0$ (סגירה תחתונה) ונותנים $e^{-\gamma t/2}\sin(\omega_d t)/(m\omega_d)$ עבור $t > 0$ (שאריות עליונות); קטבים בחצי התחתון ($\gamma < 0$) מעידים על אי-יציבות סיבתית.
+
+  - id: W-5.1-10
+    level: bagrut
+    objectives: [OBJ-5.1-2, OBJ-5.1-5]
+    prompt: >-
+      מעגל $RLC$ טורי ($L = 10\,\mathrm{mH}$, $C = 1.0\,\mu\mathrm{F}$, $R = 40\,\Omega$) מתחיל לא טעון ללא זרם. ב-$t = 0$, פולס מתח קצר מעביר מתקף שטף שזור $\Phi_1 = \int V_1\,\mathrm{d}t = 1.0\,\mathrm{mV\,s}$.
+      (א) חשבו את $\wnat$, $\gamma$, $Q$, $\omega_d$ ואת חצי המחזור המרוסן $T_d/2 = \pi/\omega_d$.
+      (ב) פולס מתח קצר שני בעל מתקף $\Phi_2$ מגיע ב-$t = T_d/2$ כדי לבטל את הצלצול **לחלוטין** ($q(t) = 0$ לכל $t > T_d/2$ — המקבילה החשמלית לעיצוב קלט במנופים). מצאו הן את ה**גודל** והן את ה**סימן** של $\Phi_2$.
+      (ג) אמתו במפורש שגם $q(T_d/2^+)$ וגם הזרם $I(T_d/2^+) = \dot{q}(T_d/2^+)$ מתאפסים בו-זמנית, ובדקו את הגבול ללא התנגדות $R \to 0$.
+    answer: >-
+      (א) $\wnat = 1.0 \times 10^4\,\mathrm{rad\,s^{-1}}$, $\gamma = 4000\,\mathrm{s^{-1}}$, $Q = 2.50$, $\omega_d = 9798\,\mathrm{rad\,s^{-1}}$, $T_d/2 = 0.321\,\mathrm{ms}$. (ב) $\Phi_2 = +\Phi_1\exp(-\pi\gamma/(2\omega_d)) = +0.527\,\mathrm{mV\,s}$ (אותו סימן כמו $\Phi_1$, קטן יותר בגורם $e^{-\pi/\sqrt{24}} \approx 0.527$). (ג) גם $q(T_d/2^+) = 0$ וגם $I(T_d/2^+) = 0$; כאשר $R \to 0$, $\Phi_2 \to +\Phi_1$.
+    solution:
+      - kind: law
+        text: >-
+          לפי המילון $m \leftrightarrow L$, $b \leftrightarrow R$, $k \leftrightarrow 1/C$, $x \leftrightarrow q$, $J \leftrightarrow \Phi$, המטען לאחר שני מתקפים ב-$t = 0$ וב-$t = T_d/2$ הוא $q(t) = \Phi_1 G_q(t) + \Phi_2 G_q(t - T_d/2)$ עם $G_q(u) = \dfrac{e^{-\gamma u/2}\sin(\omega_d u)}{L\omega_d}\Theta(u)$.
+      - kind: manipulation
+        text: >-
+          (ב) עבור $t > T_d/2 = \pi/\omega_d$, משתמשים ב-$\sin(\omega_d t - \pi) = -\sin(\omega_d t)$:
+          $q(t) = \dfrac{e^{-\gamma t/2}\sin(\omega_d t)}{L\omega_d}\left[\Phi_1 - \Phi_2 e^{+\gamma T_d/4}\right]$.
+          איפוס זהותי של הסוגריים נותן
+          $\Phi_2 = +\Phi_1 e^{-\gamma T_d/4} = +\Phi_1 \exp\!\left(-\dfrac{\pi\gamma}{2\omega_d}\right) = +\Phi_1 \exp\!\left(-\dfrac{\pi}{\sqrt{4Q^2 - 1}}\right)$.
+          שימו לב לסימן ה**חיובי**: ב-$t = T_d/2^-$, מטען הקבל כבר חזר ל-$q(T_d/2^-) = 0$ בעוד הזרם נע ב**כיוון השלילי**, $I(T_d/2^-) = -\dfrac{\Phi_1}{L}e^{-\gamma T_d/4}$. מתקף חיובי $\Phi_2 > 0$ מוסיף $\Delta I = +\Phi_2/L = +\dfrac{\Phi_1}{L}e^{-\gamma T_d/4}$, מביא את $I(T_d/2^+) = 0$ תוך שמירה על $q(T_d/2^+) = 0$ — ובולם כל תנודה לעצירה מוחלטת!
+      - kind: substitution
+        text: >-
+          (א) $\wnat = 1/\sqrt{(10^{-2})(10^{-6})} = 1.0 \times 10^4\,\mathrm{rad\,s^{-1}}$; $\gamma = R/L = 40 / 0.010 = 4000\,\mathrm{s^{-1}}$; $Q = 10^4 / 4000 = 2.50$; $\omega_d = \sqrt{10^8 - 4.0 \times 10^6} = \sqrt{96}\times 10^3 \approx 9798\,\mathrm{rad\,s^{-1}}$; $T_d/2 = \pi / 9798 = 3.21 \times 10^{-4}\,\mathrm{s} = 0.321\,\mathrm{ms}$.
+          (ב) עם $4Q^2 - 1 = 4(6.25) - 1 = 24$, $\exp(-\pi/\sqrt{24}) = \exp(-0.6413) = 0.5266$, ולכן $\Phi_2 = +0.527\,\mathrm{mV\,s}$.
+      - kind: limit
+        text: >-
+          (ג) מכיוון ש-$q(T_d/2^+) = 0$ ו-$I(T_d/2^+) = 0$ עם $V(t) = 0$ מכאן ואילך, משפט היחידות מבטיח ש-$q(t) = 0$ לכל $t > T_d/2$. בגבול ללא ריסון $R \to 0$ ($\gamma \to 0$, $Q \to \infty$), $\exp(-\pi\gamma/(2\omega_d)) \to 1$, כך ש-$\Phi_2 \to +\Phi_1$ — מה שמאשר ששני מתקפים **שווים** במרווח חצי מחזור מתבטלים לחלוטין **רק** כאשר ההתנגדות אפס.
+      - kind: result
+        text: >-
+          (א) $\wnat = 1.0 \times 10^4\,\mathrm{rad\,s^{-1}}$, $\gamma = 4000\,\mathrm{s^{-1}}$, $Q = 2.50$, $\omega_d = 9798\,\mathrm{rad\,s^{-1}}$, $T_d/2 = 0.321\,\mathrm{ms}$; (ב) $\Phi_2 = +0.527\,\mathrm{mV\,s}$; (ג) $q(T_d/2^+) = I(T_d/2^+) = 0$, ומצטמצם ל-$\Phi_2 = +\Phi_1$ כאשר $R \to 0$.
+
+challenge:
+  - id: W-5.1-c1
+    stars: 1
+    objectives: [OBJ-5.1-1, OBJ-5.1-2, OBJ-5.1-4]
+    prompt: >-
+      מתנד ללא ריסון ($m$, $\wnat$, $k = m\wnat^2$, תגובת מתקף $G_0(u) = \dfrac{\sin(\wnat u)}{m\wnat}\Theta(u)$) מתחיל ממנוחה ב-$x = 0$ ומונע על ידי כוח **רמפה-והחזקה** העולה ליניארית מ-$0$ ל-$F_0$ לאורך זמן עלייה $T_r > 0$ ולאחר מכן נשאר קבוע:
+      $F(t) = F_0(t/T_r)$ עבור $0 \le t \le T_r$, $F(t) = F_0$ עבור $t \ge T_r$, ו-$F(t) = 0$ עבור $t < 0$.
+      (א) חשבו את $x(t) = \int_0^t G_0(t - t')F(t')\,\mathrm{d}t'$ עבור $0 \le t \le T_r$, ואז השתמשו בליניאריות ובאינווריאנטיות בזמן ($F(t) = \dfrac{F_0}{T_r}[t\,\Theta(t) - (t - T_r)\Theta(t - T_r)]$) כדי לקבל את $x(t)$ עבור $t \ge T_r$.
+      (ב) הראו שעבור $t \ge T_r$ התנועה מצטמצמת ל-
+      $$x(t) = \frac{F_0}{k}\left[1 - \operatorname{sinc}\!\left(\frac{\wnat T_r}{2}\right)\cos\!\left(\wnat\!\left(t - \frac{T_r}{2}\right)\right)\right],$$
+      כאשר $\operatorname{sinc}(u) = (\sin u)/u$.
+      (ג) מצאו את החריגה היחסית המדויקת מעל $F_0/k$, זהו את כל זמני העלייה $T_r$ המייצרים **אפס** צלצול שיורי אפילו ללא ריסון, ובדקו את שני הגבולות $\wnat T_r \to 0$ (מדרגה חדה) ו-$\wnat T_r \gg 1$ (רמפה אדיאבטית איטית).
+    answer: >-
+      (א) $x(t) = \dfrac{F_0}{k T_r}\left(t - \dfrac{\sin\wnat t}{\wnat}\right)$ עבור $0 \le t \le T_r$, ו-$x(t) = \dfrac{F_0}{k}\left[1 - \dfrac{\sin(\wnat t) - \sin(\wnat(t - T_r))}{\wnat T_r}\right]$ עבור $t \ge T_r$. (ב) בעזרת $\sin A - \sin B = 2\sin\tfrac{A-B}{2}\cos\tfrac{A+B}{2}$ מתקבל $x(t) = \dfrac{F_0}{k}\left[1 - \operatorname{sinc}(\wnat T_r/2)\cos(\wnat(t - T_r/2))\right]$. (ג) חריגה $= |\operatorname{sinc}(\wnat T_r/2)|$; אפס צלצול עבור $T_r = n T_0 = 2\pi n/\wnat$ ($n = 1, 2, \dots$); $\wnat T_r \to 0$ נותן $100\%$ חריגת מדרגה, ואילו $\wnat T_r \gg 1$ מדכא את החריגה כ-$\le 2/(\wnat T_r) \to 0$.
+    solution:
+      - kind: law
+        text: >-
+          קונבולוציה סיבתית עם $G_0(u) = \dfrac{\sin(\wnat u)}{m\wnat}\Theta(u)$ ופירוק הרמפה $F(t) = \dfrac{F_0}{T_r}\big[t\,\Theta(t) - (t - T_r)\Theta(t - T_r)\big]$.
+      - kind: manipulation
+        text: >-
+          (א) מחשבים תחילה את התגובה הסיבתית $x_{\mathrm{ramp}}(t)$ לרמפה טהורה $F_{\mathrm{ramp}}(t) = \dfrac{F_0}{T_r}t\,\Theta(t)$ באינטגרציה בחלקים ($U = t'$, $\mathrm{d}V = \sin[\wnat(t - t')]\,\mathrm{d}t' \implies V = \dfrac{\cos[\wnat(t - t')]}{\wnat}$):
+          $x_{\mathrm{ramp}}(t) = \dfrac{F_0}{m\wnat T_r}\int_0^t t'\sin[\wnat(t - t')]\,\mathrm{d}t' = \dfrac{F_0}{m\wnat T_r}\left(\left[\dfrac{t'\cos[\wnat(t - t')]}{\wnat}\right]_0^t - \dfrac{1}{\wnat}\int_0^t \cos[\wnat(t - t')]\,\mathrm{d}t'\right) = \dfrac{F_0}{k T_r}\left(t - \dfrac{\sin\wnat t}{\wnat}\right)$,
+          תוך שימוש ב-$m\wnat^2 = k$. ביטוי זה נותן את $x(t)$ ישירות עבור $0 \le t \le T_r$.
+          עבור $t \ge T_r$, חיסור הרמפה המושהית $x_{\mathrm{ramp}}(t - T_r)$ מבטל את $t$:
+          $x(t) = \dfrac{F_0}{k T_r}\left[t - \dfrac{\sin\wnat t}{\wnat} - (t - T_r) + \dfrac{\sin(\wnat(t - T_r))}{\wnat}\right] = \dfrac{F_0}{k}\left[1 - \dfrac{\sin(\wnat t) - \sin(\wnat(t - T_r))}{\wnat T_r}\right]$.
+          (ב) מפעילים $\sin A - \sin B = 2\sin\!\left(\dfrac{A - B}{2}\right)\cos\!\left(\dfrac{A + B}{2}\right)$ עם $A = \wnat t$ ו-$B = \wnat(t - T_r)$:
+          $\dfrac{\sin(\wnat t) - \sin(\wnat(t - T_r))}{\wnat T_r} = \dfrac{2\sin(\wnat T_r/2)}{\wnat T_r}\cos\!\left(\wnat\!\left(t - \dfrac{T_r}{2}\right)\right) = \operatorname{sinc}\!\left(\dfrac{\wnat T_r}{2}\right)\cos\!\left(\wnat\!\left(t - \dfrac{T_r}{2}\right)\right)$,
+          ומתקבל $x(t) = \dfrac{F_0}{k}\left[1 - \operatorname{sinc}\!\left(\dfrac{\wnat T_r}{2}\right)\cos\!\left(\wnat\!\left(t - \dfrac{T_r}{2}\right)\right)\right]$.
+          (ג) מכיוון ש-$\cos$ נע בין $-1$ ל-$+1$, החריגה היחסית מעל $F_0/k$ היא בדיוק $\left|\operatorname{sinc}\!\left(\dfrac{\wnat T_r}{2}\right)\right|$. היא מתאפסת זהותית בכל פעם ש-$\sin(\wnat T_r/2) = 0$, כלומר $T_r = n T_0 = \dfrac{2\pi n}{\wnat}$ ($n = 1, 2, 3, \dots$): המסה מגיעה ל-$x = F_0/k$ במהירות אפס בדיוק בסיום הרמפה!
+      - kind: limit
+        text: >-
+          (1) גבול המדרגה החדה $\wnat T_r \to 0$: $\operatorname{sinc}(0) = 1$, המשחזר $x(t) \to \dfrac{F_0}{k}(1 - \cos\wnat t)$ עם $100\%$ חריגה.
+          (2) הגבול האדיאבטי $\wnat T_r \gg 1$: $|\operatorname{sinc}(\wnat T_r/2)| \le \dfrac{2}{\wnat T_r} \to 0$, כך שהמסה גולשת בחלקות אל $F_0/k$ עם צלצול שיורי נעלם.
+      - kind: result
+        text: >-
+          עבור $t \ge T_r$, $x(t) = \dfrac{F_0}{k}\left[1 - \operatorname{sinc}\!\left(\dfrac{\wnat T_r}{2}\right)\cos\!\left(\wnat\!\left(t - \dfrac{T_r}{2}\right)\right)\right]$; החריגה היחסית היא $|\operatorname{sinc}(\wnat T_r/2)|$, מתאפסת ב-$T_r = n T_0$ ומגשרת ברציפות מ-$100\%$ ($\wnat T_r \to 0$) אל $0$ ($\wnat T_r \gg 1$).
+    source:
+      name: 'MIT 8.03SC Physics III: Vibrations and Waves (OpenCourseWare)'
+      year: 2016
+      problem: 'Unit I, Lectures 3–4 & Problem Set 2: Impulse Response and Arbitrary Driving Forces'
+      url: 'https://ocw.mit.edu/courses/8-03sc-physics-iii-vibrations-and-waves-fall-2016/'
+      verified: '2026-12-04'
+      adapted: true
+
+  - id: W-5.1-c2
+    stars: 2
+    objectives: [OBJ-5.1-1, OBJ-5.1-3, OBJ-5.1-5]
+    prompt: >-
+      בחנו מתנד מרוסן ($m, b, k$, $\gamma = b/m > 0$, $\wnat = \sqrt{k/m}$) בעל תגובת מתקף סיבתית $G(t)$ ותגובת תדר $H(\omega) = \hat{G}(\omega) = \dfrac{1/m}{\wnat^2 - \omega^2 + \ii\gamma\omega}$. באופן מפתיע, שני אינטגרלים מדויקים של $|H(\omega)|^2$ על פני כל התדירויות נובעים ממאזן האנרגיה בתחום הזמן וממשפט פרסבל בלי לחשב אף אינטגרל מסלול.
+      (א) מתקף $J$ ב-$t = 0$ מזריק אנרגיה קינטית $E_0 = \dfrac{J^2}{2m}$, שבסופו של דבר מתפזרת כולה כחום בבולם: $E_{\mathrm{diss}} = \int_0^\infty b[\dot{x}(t)]^2\,\mathrm{d}t$. בעזרת $x(t) = J\,G(t)$, $\mathcal{F}[\dot{G}](\omega) = \ii\omega H(\omega)$ ומשפט פרסבל, הוכיחו את כלל הסכום המדויק
+      $$\int_{-\infty}^{\infty} \omega^2 |H(\omega)|^2\,\mathrm{d}\omega = \frac{\pi}{mb} = \frac{\pi}{m^2\gamma}.$$
+      (ב) הכפילו את $m\ddot{G} + b\dot{G} + kG = 0$ ($t > 0$) ב-$G(t)$, בצעו אינטגרציה מ-$0^+$ עד $\infty$ בעזרת אינטגרציה בחלקים ו-$G(0^+) = G(\infty) = 0$, והפעילו את משפט פרסבל כדי להוכיח את כלל הסכום המדויק השני (התקף ל**כל** משטרי הריסון — תת-ריסון, ריסון קריטי וריסון-יתר!):
+      $$\int_{-\infty}^{\infty} |H(\omega)|^2\,\mathrm{d}\omega = \frac{\pi}{bk} = \frac{\pi}{m^2\gamma\wnat^2}.$$
+      (ג) תרגמו את סעיף (ב) למעגל $RLC$ טורי המונע על ידי רעש מתח תרמי של ג׳ונסון–נייקוויסט בעל צפיפות ספקטרלית דו-צדדית קבועה $S_V(\omega) = 2k_B T R$, שבו ריבוע המטען הממוצע על הקבל הוא $\langle q^2 \rangle = \dfrac{1}{2\pi}\int_{-\infty}^{\infty} |H_q(\omega)|^2 S_V(\omega)\,\mathrm{d}\omega$. הוכיחו את משפט חלוקת האנרגיה השווה $\dfrac{\langle q^2 \rangle}{2C} = \dfrac{1}{2}k_B T$, ובדקו ישירות באינטגרציה אלמנטרית את מקרה הריסון הקריטי ($m = 1, \wnat = 1, \gamma = 2$).
+    answer: >-
+      (א) השוואת $b J^2\int_0^\infty \dot{G}^2\,\mathrm{d}t = J^2/(2m)$ עם פרסבל נותנת $\int_{-\infty}^{\infty} \omega^2|H(\omega)|^2\,\mathrm{d}\omega = \pi/(mb)$. (ב) אינטגרציה של $G(m\ddot{G} + b\dot{G} + kG) = 0$ נותנת $k\int_0^\infty G^2\,\mathrm{d}t = m\int_0^\infty \dot{G}^2\,\mathrm{d}t = 1/(2b)$, ומפרסבל $\int_{-\infty}^{\infty} |H(\omega)|^2\,\mathrm{d}\omega = \pi/(bk)$. (ג) הצבת $b \to R, k \to 1/C$ נותנת $\langle q^2 \rangle = \dfrac{2k_B T R}{2\pi}\cdot\dfrac{\pi C}{R} = k_B T C \implies \dfrac{\langle q^2 \rangle}{2C} = \dfrac{1}{2}k_B T$ (בלתי תלוי ב-$R$ וב-$L$!).
+    solution:
+      - kind: law
+        text: >-
+          פיזור אנרגיה לאחר מתקף $J$: $E_{\mathrm{diss}} = b\int_0^\infty \dot{x}^2\,\mathrm{d}t = E_0 = \dfrac{J^2}{2m}$; משפט פרסבל: $\int_{-\infty}^{\infty} |f(t)|^2\,\mathrm{d}t = \dfrac{1}{2\pi}\int_{-\infty}^{\infty} |\hat{f}(\omega)|^2\,\mathrm{d}\omega$; תכונת הנגזרת: $\mathcal{F}[\dot{G}](\omega) = \ii\omega H(\omega)$.
+      - kind: manipulation
+        text: >-
+          (א) עם $x(t) = J\,G(t)$, שימור האנרגיה מניב $b J^2\int_0^\infty [\dot{G}(t)]^2\,\mathrm{d}t = \dfrac{J^2}{2m} \implies \int_0^\infty [\dot{G}(t)]^2\,\mathrm{d}t = \dfrac{1}{2mb}$.
+          הפעלת פרסבל על $\dot{G}(t) \leftrightarrow \ii\omega H(\omega)$ (שימו לב ש-$\dot{G}(t) = 0$ עבור $t < 0$):
+          $\dfrac{1}{2\pi}\int_{-\infty}^{\infty} \omega^2 |H(\omega)|^2\,\mathrm{d}\omega = \int_0^\infty [\dot{G}(t)]^2\,\mathrm{d}t = \dfrac{1}{2mb} \implies \int_{-\infty}^{\infty} \omega^2 |H(\omega)|^2\,\mathrm{d}\omega = \dfrac{\pi}{mb} = \dfrac{\pi}{m^2\gamma}$.
+          (ב) מכפילים את $m\ddot{G} + b\dot{G} + kG = 0$ ב-$G(t)$ ומבצעים אינטגרציה על $(0^+, \infty)$. בעזרת $G(0^+) = 0$ ו-$G(\infty) = 0$:
+          $\int_{0^+}^{\infty} m G\ddot{G}\,\mathrm{d}t = \big[m G\dot{G}\big]_{0^+}^{\infty} - m\int_0^\infty \dot{G}^2\,\mathrm{d}t = -\dfrac{m}{2mb} = -\dfrac{1}{2b}$,
+          ו-$\int_{0^+}^{\infty} b G\dot{G}\,\mathrm{d}t = \left[\dfrac{b}{2}G^2\right]_{0^+}^{\infty} = 0$.
+          לכן $k\int_0^\infty [G(t)]^2\,\mathrm{d}t = +\dfrac{1}{2b} \implies \int_0^\infty [G(t)]^2\,\mathrm{d}t = \dfrac{1}{2bk}$ — מדויק לכל $b > 0$ (תת-ריסון, ריסון קריטי או ריסון-יתר)!
+          לפי פרסבל, $\dfrac{1}{2\pi}\int_{-\infty}^{\infty} |H(\omega)|^2\,\mathrm{d}\omega = \dfrac{1}{2bk} \implies \int_{-\infty}^{\infty} |H(\omega)|^2\,\mathrm{d}\omega = \dfrac{\pi}{bk} = \dfrac{\pi}{m^2\gamma\wnat^2}$.
+          (ג) תחת $m \to L$, $b \to R$, $k \to 1/C$, סעיף (ב) הופך ל-$\int_{-\infty}^{\infty} |H_q(\omega)|^2\,\mathrm{d}\omega = \dfrac{\pi}{R(1/C)} = \dfrac{\pi C}{R}$. הצבת $S_V(\omega) = 2k_B T R$:
+          $\langle q^2 \rangle = \dfrac{1}{2\pi}\int_{-\infty}^{\infty} |H_q(\omega)|^2 (2k_B T R)\,\mathrm{d}\omega = \dfrac{2k_B T R}{2\pi}\cdot\dfrac{\pi C}{R} = k_B T C \implies \dfrac{\langle q^2 \rangle}{2C} = \dfrac{1}{2}k_B T$.
+          גם $R$ וגם $L$ מצטמצמים זהותית! (באופן דומה, סעיף (א) נותן $\dfrac{1}{2}L\langle I^2 \rangle = \dfrac{1}{2}k_B T$.)
+      - kind: limit
+        text: >-
+          בדיקה ישירה בריסון קריטי ($m = 1, \wnat = 1, \gamma = 2$, כלומר $b = 2, k = 1$): $|H(\omega)|^2 = \dfrac{1}{(1 - \omega^2)^2 + 4\omega^2} = \dfrac{1}{(1 + \omega^2)^2}$. בהצבת $\omega = \tan\theta$ ($\mathrm{d}\omega = \sec^2\theta\,\mathrm{d}\theta$):
+          $\int_{-\infty}^{\infty} \dfrac{\mathrm{d}\omega}{(1 + \omega^2)^2} = \int_{-\pi/2}^{\pi/2} \cos^2\theta\,\mathrm{d}\theta = \dfrac{\pi}{2} = \dfrac{\pi}{2 \cdot 1} = \dfrac{\pi}{bk}$,
+          ו-$\int_{-\infty}^{\infty} \dfrac{\omega^2\,\mathrm{d}\omega}{(1 + \omega^2)^2} = \int_{-\pi/2}^{\pi/2} \sin^2\theta\,\mathrm{d}\theta = \dfrac{\pi}{2} = \dfrac{\pi}{1 \cdot 2} = \dfrac{\pi}{mb}$ — התאמה מדויקת!
+      - kind: result
+        text: >-
+          $\int_{-\infty}^{\infty} \omega^2|H(\omega)|^2\,\mathrm{d}\omega = \dfrac{\pi}{mb}$ ו-$\int_{-\infty}^{\infty} |H(\omega)|^2\,\mathrm{d}\omega = \dfrac{\pi}{bk}$ תקפים זהותית בכל משטרי הריסון, ומניבים את חלוקת האנרגיה השווה התרמית $\dfrac{\langle q^2 \rangle}{2C} = \dfrac{1}{2}k_B T$ במעגל ה-$RLC$ ללא תלות ב-$R$ וב-$L$.
+    source:
+      name: 'MIT 8.03SC Physics III: Vibrations and Waves (OpenCourseWare)'
+      year: 2016
+      problem: 'Unit I, Lectures 4–5 & Problem Set 3: Driven RLC Circuits, Resonance Power, and Parseval Sum Rules'
+      url: 'https://ocw.mit.edu/courses/8-03sc-physics-iii-vibrations-and-waves-fall-2016/'
+      verified: '2026-12-04'
+      adapted: true

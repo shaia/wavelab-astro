@@ -10,6 +10,7 @@
  */
 
 import { cAbs, cAbs2, cArg, cDiv, complex, type Complex } from './phasors';
+import { convolve } from './fourier';
 
 export interface Trajectory {
   times: Float64Array;
@@ -301,6 +302,64 @@ export function impulseResponse(t: number, mass: number, stiffness: number, damp
 export function stepResponse(t: number, mass: number, stiffness: number, damping: number, forceAmplitude = 1): number {
   if (t < 0) return 0;
   return (forceAmplitude / stiffness) * (1 - dampedPosition(t, mass, stiffness, damping, 1, 0));
+}
+
+/**
+ * Complex frequency response H(omega) = G_hat(omega) = (1/m) / (omega0^2 - omega^2 + i gamma omega).
+ * Under WaveLab's forward Fourier kernel e^{-i omega t}, X(omega) = F0 * H(omega)^* = F0 * H(-omega).
+ */
+export function frequencyResponse(omega: number, mass: number, stiffness: number, damping: number): Complex {
+  const w0 = naturalFrequency(mass, stiffness);
+  const gamma = dampingRate(mass, damping);
+  const denom = complex(w0 * w0 - omega * omega, gamma * omega);
+  if (denom.re === 0 && denom.im === 0) {
+    throw new Error('undamped oscillator frequency response diverges at resonance');
+  }
+  return cDiv(complex(1 / mass, 0), denom);
+}
+
+/** Fractional overshoot of the step response above F0/k: exp(-pi gamma / (2 omega_d)) when underdamped, 0 otherwise. */
+export function stepOvershootFraction(mass: number, stiffness: number, damping: number): number {
+  const w0 = naturalFrequency(mass, stiffness);
+  const gamma = dampingRate(mass, damping);
+  const disc = w0 * w0 - (gamma * gamma) / 4;
+  if (disc <= 1e-12 * w0 * w0) return 0;
+  const wd = Math.sqrt(disc);
+  return Math.exp((-Math.PI * gamma) / (2 * wd));
+}
+
+/**
+ * Causal convolution x(t) = (G * F)(t) for a sampled force F(i dt), i = 0 .. N-1.
+ * Zero-padded to next power of 2 >= 2N to avoid circular wraparound, with trapezoidal
+ * half-weight on force[0] to achieve second-order O(dt^2) accuracy.
+ */
+export function convolutionResponse(
+  force: readonly number[],
+  dt: number,
+  mass: number,
+  stiffness: number,
+  damping: number,
+): number[] {
+  validateOscillator(mass, stiffness);
+  if (damping < 0) throw new Error('damping must be non-negative');
+  if (!(dt > 0)) throw new Error('dt must be positive');
+  const n = force.length;
+  if (n < 2) throw new Error('force must hold at least two points');
+
+  let padded = 1;
+  while (padded < 2 * n) padded <<= 1;
+  const origin = padded >> 1;
+
+  const green = new Float64Array(padded);
+  const paddedForce = new Float64Array(padded);
+  for (let i = 0; i < padded; i++) {
+    green[i] = impulseResponse((i - origin) * dt, mass, stiffness, damping);
+  }
+  for (let i = 0; i < n; i++) paddedForce[origin + i] = force[i];
+  paddedForce[origin] *= 0.5;
+
+  const full = convolve(green, paddedForce, dt);
+  return Array.from(full.subarray(origin, origin + n));
 }
 
 /** Extract Q from a swept amplitude curve via half-power (max / sqrt(2)) linear interpolation. */

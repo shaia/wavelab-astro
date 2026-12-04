@@ -1,0 +1,396 @@
+# חוברת התרגול של שיעור 6.1 (מתנדים מצומדים: הסימפתיה של המטוטלות).
+# שאלות האתגר מבוססות על MIT 8.03SC Physics III: Vibrations and Waves (OCW, סתיו 2016).
+# המזהים, הרמות, הדגלים האיכותיים, היעדים וסוגי שלבי הפתרון זהים במדויק לחוברת באנגלית.
+lang: he
+lesson: '6.1'
+practice:
+  - id: W-6.1-01
+    level: basic
+    qualitative: true
+    objectives: [OBJ-6.1-2]
+    prompt: >-
+      שתי מטוטלות זהות חסרות חיכוך תלויות מקורה גמישה משותפת כך שהן מצומדות חלושות. אתם מושכים את מטוטלת 1 הצידה ומשחררים אותה ממנוחה בעוד מטוטלת 2 תלויה דוממת.
+      (א) הסבירו במילים פיזיקליות פשוטות מדוע מטוטלת 1 נעצרת לגמרי ללא כל חיכוך, היכן נמצאת האנרגיה שלה באותו רגע, וכיצד יודעים שהיא תחזור.
+      (ב) הסבירו ללא אלגברה מדוע האופן הנורמלי הסימטרי מתנדנד ב**דיוק** בתדירות $\wnat$ של מטוטלת יחידה לא-מצומדת, ואילו האופן הנורמלי האנטי-סימטרי מתנדנד מהר יותר.
+    answer: >-
+      (א) הפעלת מטוטלת 1 לבדה מעוררת את שני האופנים הנורמליים במשרעות התחלתיות שוות; כשתדירויותיהם השונות במעט צוברות הפרש מופע $\pi$ ב-$T_{\mathrm{ex}}/2$, סכומם מתבטל במטוטלת 1 ומתחבר במטוטלת 2 — כל האנרגיה נמצאת במטוטלת 2, ומכיוון שהמערכת משמרת המופע ממשיך להתקדם ל-$2\pi$ ב-$T_{\mathrm{ex}}$ ומחזיר את כל האנרגיה למטוטלת 1. (ב) באופן הסימטרי שתי המטוטלות נעות יחד כך שהצימוד אינו נמתח ואינו מפעיל כוח, ומשאיר $\omega_s = \wnat$; באופן האנטי-סימטרי הן נעות זו מול זו, מותחות ודוחסות את הצימוד במלואו ומוסיפות כוח מחזיר כך ש-$\omega_a > \wnat$.
+    solution:
+      - kind: law
+        text: >-
+          לזוג ליניארי ומשמר של מתנדים זהים מצומדים יש שני אופנים נורמליים — סימטרי $(1, 1)$ ב-$\omega_s$ ואנטי-סימטרי $(1, -1)$ ב-$\omega_a > \omega_s$ — וכל תנועה חופשית היא סופרפוזיציה שלהם עם שימור האנרגיה הכוללת.
+      - kind: reasoning
+        text: >-
+          (א) שחרור מטוטלת 1 לבדה ($x_1 = A, x_2 = 0$) מתפרק לכמויות שוות של שני האופנים: $(A, 0) = \tfrac{A}{2}(1, 1) + \tfrac{A}{2}(1, -1)$. ב-$t = 0$ שני האופנים מתחברים במטוטלת 1 ומתבטלים במטוטלת 2. מכיוון ש-$\omega_a > \omega_s$, האופן האנטי-סימטרי מתקדם בהדרגה במופע יחסית לאופן הסימטרי. כאשר הפרש המופע מגיע ל-$\pi$ (ב-$t = T_{\mathrm{ex}}/2$), האופן האנטי-סימטרי הפך סימן, כך ששני האופנים כעת **מתבטלים** במטוטלת 1 (ועוצרים אותה לגמרי ללא חיכוך) ו**מתחברים** במטוטלת 2, המחזיקה כמעט בכל האנרגיה המכנית. מכיוון שאין שום ריסון, הפרש המופע ממשיך להתקדם אל $2\pi$ (ב-$t = T_{\mathrm{ex}}$), משחזר את ההתאמה ההתחלתית ומחזיר את כל האנרגיה למטוטלת 1.
+          (ב) באופן הסימטרי $x_1(t) = x_2(t)$, המרחק בין שתי המטוטלות אינו משתנה לעולם, כך שקפיץ הצימוד אינו נמתח ואינו נדחס ואינו מפעיל שום כוח בכל רגע; כל מטוטלת חשה רק את הכוח המחזיר שלה ומתנדנדת ב-$\omega_s = \wnat$ זהותית. באופן האנטי-סימטרי $x_1(t) = -x_2(t)$, קפיץ הצימוד נמתח ב-$2x_1$, מספק כוח מחזיר נוסף כלפי שיווי המשקל ומעלה את התדירות אל $\omega_a > \wnat$.
+      - kind: result
+        text: >-
+          מטוטלת 1 נעצרת ב-$T_{\mathrm{ex}}/2$ עקב התאבכות הורסת של שני האופנים הנורמליים המעוררים בשווה בעוד כל האנרגיה עוברת למטוטלת 2 (וחוזרת ב-$T_{\mathrm{ex}}$); $\omega_s = \wnat$ משום שקפיץ הצימוד אינו משנה את אורכו באותו מופע, ואילו $\omega_a > \wnat$ משום שהוא נמתח במלואו במופע הפוך.
+
+  - id: W-6.1-02
+    level: basic
+    objectives: [OBJ-6.1-1, OBJ-6.1-2]
+    prompt: >-
+      שתי תיבות זהות במסה $m = 0.25\,\mathrm{kg}$ מחליקות על מסילה חסרת חיכוך. כל תיבה מעוגנת לקיר החיצוני שלה בקפיץ בקשיחות $k = 16\,\mathrm{N\,m^{-1}}$, ושתי התיבות מחוברות בקפיץ צימוד בקשיחות $k_c = 4.5\,\mathrm{N\,m^{-1}}$.
+      (א) רשמו את משוואות התנועה והרכיבו את המטריצות בגודל $2 \times 2$, $M$ ו-$K$, במשוואה $M\ddot{\mathbf{x}} + K\mathbf{x} = \mathbf{0}$.
+      (ב) פתרו את $\det(K - \omega^2 M) = 0$ כדי למצוא את שתי התדירויות הזוויתיות המדויקות של האופנים הנורמליים $\omega_s$ ו-$\omega_a$ (ב-$\mathrm{rad\,s^{-1}}$) ואת צורות האופנים שלהן.
+    answer: >-
+      (א) $M = 0.25\,\mathbf{I}\,\mathrm{kg}$, $K = \begin{pmatrix} 20.5 & -4.5 \\ -4.5 & 20.5 \end{pmatrix}\,\mathrm{N\,m^{-1}}$. (ב) $\omega_s = 8.00\,\mathrm{rad\,s^{-1}}$ עם צורה $(1, 1)^T$; $\omega_a = 10.0\,\mathrm{rad\,s^{-1}}$ עם צורה $(1, -1)^T$.
+    solution:
+      - kind: law
+        text: >-
+          החוק השני של ניוטון לכל מסה נותן $m\ddot{x}_1 = -kx_1 - k_c(x_1 - x_2)$ ו-$m\ddot{x}_2 = -kx_2 - k_c(x_2 - x_1)$, כלומר $M\ddot{\mathbf{x}} + K\mathbf{x} = \mathbf{0}$; הצבת $\mathbf{x} = \mathbf{a}\cos(\omega t)$ נותנת $(K - \omega^2 M)\mathbf{a} = \mathbf{0}$ ו-$\det(K - \omega^2 M) = 0$.
+      - kind: manipulation
+        text: >-
+          (א) איסוף איברים נותן $M = \begin{pmatrix} m & 0 \\ 0 & m \end{pmatrix}$ ו-$K = \begin{pmatrix} k + k_c & -k_c \\ -k_c & k + k_c \end{pmatrix}$.
+          (ב) הדטרמיננטה מתפרקת כהפרש ריבועים:
+          $(k + k_c - m\omega^2)^2 - k_c^2 = 0 \implies k + k_c - m\omega^2 = \pm k_c$.
+          השורש $+$ נותן $m\omega_s^2 = k \implies \omega_s = \sqrt{k/m}$, ושורה 1 מניבה $k_c(a_1 - a_2) = 0 \implies \mathbf{a}_s \propto (1, 1)^T$.
+          השורש $-$ נותן $m\omega_a^2 = k + 2k_c \implies \omega_a = \sqrt{(k + 2k_c)/m}$, ושורה 1 מניבה $-k_c(a_1 + a_2) = 0 \implies \mathbf{a}_a \propto (1, -1)^T$.
+      - kind: substitution
+        text: >-
+          עם $m = 0.25\,\mathrm{kg}$, $k = 16\,\mathrm{N\,m^{-1}}$ ו-$k_c = 4.5\,\mathrm{N\,m^{-1}}$:
+          $k + k_c = 20.5\,\mathrm{N\,m^{-1}}$ ו-$k + 2k_c = 25.0\,\mathrm{N\,m^{-1}}$.
+          לכן $\omega_s = \sqrt{\dfrac{16}{0.25}} = \sqrt{64} = 8.00\,\mathrm{rad\,s^{-1}}$ ו-$\omega_a = \sqrt{\dfrac{25.0}{0.25}} = \sqrt{100} = 10.0\,\mathrm{rad\,s^{-1}}$.
+      - kind: units
+        text: >-
+          $[\sqrt{k/m}] = \sqrt{(\mathrm{kg\,m\,s^{-2}\,m^{-1}})/\mathrm{kg}} = \mathrm{s^{-1}} = \mathrm{rad\,s^{-1}}$.
+      - kind: result
+        text: >-
+          (א) $M = \operatorname{diag}(0.25, 0.25)\,\mathrm{kg}$, $K = \begin{pmatrix} 20.5 & -4.5 \\ -4.5 & 20.5 \end{pmatrix}\,\mathrm{N\,m^{-1}}$; (ב) $\omega_s = 8.00\,\mathrm{rad\,s^{-1}}$ עם $(1, 1)^T$ ו-$\omega_a = 10.0\,\mathrm{rad\,s^{-1}}$ עם $(1, -1)^T$.
+
+  - id: W-6.1-03
+    level: basic
+    objectives: [OBJ-6.1-3, OBJ-6.1-5]
+    prompt: >-
+      שתי מטוטלות פשוטות זהות באורך $L = 1.00\,\mathrm{m}$ ($g = 9.81\,\mathrm{m\,s^{-2}}$, כך ש-$\wnat = \sqrt{g/L} = 3.132\,\mathrm{rad\,s^{-1}}$) מצומדות חלושות עם יחס קשיחות אפקטיבי $k_c/k = 0.0250$.
+      (א) חשבו הן את אומדן הצימוד החלש והן את הערך המדויק של פיצול האופנים $\Delta\omega = \omega_a - \omega_s$, ומצאו את השגיאה היחסית של הקירוב באחוזים.
+      (ב) חשבו את מחזור חילופי האנרגיה המדויק $T_{\mathrm{ex}}$ (ב-$\mathrm{s}$) ואת מספר תנודות המטוטלת המהירות בכל מחזור חילופין שלם.
+    answer: >-
+      (א) $\Delta\omega_{\mathrm{weak}} = 0.0783\,\mathrm{rad\,s^{-1}}$ לעומת $\Delta\omega_{\mathrm{exact}} = 0.0774\,\mathrm{rad\,s^{-1}}$ (אומדן הצימוד החלש גבוה ב-$1.2\%$). (ב) $T_{\mathrm{ex}} = 81.2\,\mathrm{s}$ ($\approx 80.2\,\mathrm{s}$ בצימוד חלש), הכולל כ-$40.5$ תנודות מהירות בכל מחזור חילופין מלא.
+    solution:
+      - kind: law
+        text: >-
+          תדירויות מדויקות: $\omega_s = \wnat$, $\omega_a = \wnat\sqrt{1 + 2k_c/k}$, ו-$T_{\mathrm{ex}} = 2\pi/\Delta\omega$. אומדן צימוד חלש ($k_c \ll k$): $\Delta\omega \approx \wnat(k_c/k)$ ו-$T_{\mathrm{ex}}/T_0 \approx k/k_c$.
+      - kind: substitution
+        text: >-
+          (א) אומדן צימוד חלש: $\Delta\omega_{\mathrm{weak}} = \wnat(k_c/k) = 3.132 \times 0.0250 = 0.07830\,\mathrm{rad\,s^{-1}}$.
+          תדירות מדויקת: $\omega_a = 3.132\sqrt{1 + 2(0.0250)} = 3.132\sqrt{1.050} = 3.2094\,\mathrm{rad\,s^{-1}}$, הנותנת $\Delta\omega_{\mathrm{exact}} = 3.2094 - 3.1321 = 0.07735\,\mathrm{rad\,s^{-1}}$.
+          שגיאה יחסית: $\dfrac{0.07830 - 0.07735}{0.07735} = +1.23\%$ (בהתאמה לאיבר הבינומי הבא $\tfrac12 k_c/k = 1.25\%$).
+          (ב) מחזור חילופין מדויק: $T_{\mathrm{ex}} = \dfrac{2\pi}{0.07735\,\mathrm{rad\,s^{-1}}} = 81.23 \approx 81.2\,\mathrm{s}$ (אומדן צימוד חלש: $2\pi/0.07830 = 80.2\,\mathrm{s}$).
+          עם זמן המחזור העצמי $T_0 = 2\pi/3.1321 = 2.006\,\mathrm{s}$, מספר זמני המחזור העצמיים $T_0$ במחזור חילופין הוא $T_{\mathrm{ex}}/T_0 = 81.23/2.006 = 40.5$ (קרוב ל-$k/k_c = 40$; ובמונחי התדירות הנושאת הממוצעת $\bar\omega/\Delta\omega \approx 41.0$).
+      - kind: units
+        text: >-
+          $[\Delta\omega] = \mathrm{rad\,s^{-1}}$; $[T_{\mathrm{ex}}] = [1/\Delta\omega] = \mathrm{s}$; $T_{\mathrm{ex}}/T_0$ הוא חסר ממד.
+      - kind: result
+        text: >-
+          (א) $\Delta\omega_{\mathrm{weak}} = 0.0783\,\mathrm{rad\,s^{-1}}$, $\Delta\omega_{\mathrm{exact}} = 0.0774\,\mathrm{rad\,s^{-1}}$ (שגיאה $+1.2\%$); (ב) $T_{\mathrm{ex}} = 81.2\,\mathrm{s}$, כ-$40.5$ תנודות מהירות בכל מחזור חילופין.
+
+  - id: W-6.1-04
+    level: mid
+    qualitative: true
+    objectives: [OBJ-6.1-1, OBJ-6.1-4]
+    prompt: >-
+      שתי מסות שוות $m$ מונחות על מסילה חסרת חיכוך. מסה 1 מעוגנת לקיר השמאלי בקפיץ $k_1$, מסה 2 לקיר הימני בקפיץ $k_2$, ושתי המסות מחוברות זו לזו בקפיץ צימוד $k_c$.
+      (א) הרכיבו את $M$ ואת $K$, הסבירו מדוע $K$ תמיד סימטרית ($K_{12} = K_{21}$), והסבירו כיצד מזהים מתוך $K$ בלבד אם הקואורדינטות מצומדות.
+      (ב) הציבו $x_1 = (q_+ + q_-)/\sqrt{2}$ ו-$x_2 = (q_+ - q_-)/\sqrt{2}$ באנרגיה הפוטנציאלית $U = \tfrac12 k_1 x_1^2 + \tfrac12 k_2 x_2^2 + \tfrac12 k_c(x_1 - x_2)^2$, והוכיחו ש-$q_\pm$ מפרקות את המערכת **אם ורק אם** $k_1 = k_2$.
+    answer: >-
+      (א) $M = m\mathbf{I}$, $K = \begin{pmatrix} k_1 + k_c & -k_c \\ -k_c & k_2 + k_c \end{pmatrix}$; הסימטריה נובעת מ-$K_{ij} = \partial^2 U/(\partial x_i \partial x_j)$ (החוק השלישי של ניוטון), ואיברים לא-מתאפסים מחוץ לאלכסון מעידים על צימוד. (ב) $U = \tfrac14(k_1 + k_2)q_+^2 + \left[\tfrac14(k_1 + k_2) + k_c\right]q_-^2 + \tfrac12(k_1 - k_2)q_+ q_-$; האיבר המעורב $\tfrac12(k_1 - k_2)q_+ q_-$ מתאפס אם ורק אם $k_1 = k_2$.
+    solution:
+      - kind: law
+        text: >-
+          $m\ddot{x}_1 = -k_1 x_1 - k_c(x_1 - x_2)$, $m\ddot{x}_2 = -k_2 x_2 - k_c(x_2 - x_1)$, ו-$U = \tfrac12 k_1 x_1^2 + \tfrac12 k_2 x_2^2 + \tfrac12 k_c(x_1 - x_2)^2 = \tfrac12 \mathbf{x}^T K \mathbf{x}$.
+      - kind: manipulation
+        text: >-
+          (א) איסוף איברים נותן $M = m\mathbf{I}$ ו-$K = \begin{pmatrix} k_1 + k_c & -k_c \\ -k_c & k_2 + k_c \end{pmatrix}$. מכיוון ש-$U(x_1, x_2)$ היא פונקציה סקלרית חלקה אחת, נגזרות חלקיות שניות מעורבות מתחלפות: $K_{12} = \partial^2 U/(\partial x_1\partial x_2) = \partial^2 U/(\partial x_2\partial x_1) = K_{21} = -k_c$ (פיזיקלית, החוק השלישי של ניוטון על קפיץ הצימוד). המשוואות מצומדות אם ורק אם ל-$K$ יש איברים לא-מתאפסים מחוץ לאלכסון.
+          (ב) בעזרת $x_1^2 = \tfrac12(q_+^2 + 2q_+ q_- + q_-^2)$, $x_2^2 = \tfrac12(q_+^2 - 2q_+ q_- + q_-^2)$, ו-$(x_1 - x_2)^2 = 2q_-^2$:
+          $U = \tfrac14 k_1(q_+^2 + 2q_+ q_- + q_-^2) + \tfrac14 k_2(q_+^2 - 2q_+ q_- + q_-^2) + k_c q_-^2 = \tfrac14(k_1 + k_2)q_+^2 + \left[\tfrac14(k_1 + k_2) + k_c\right]q_-^2 + \tfrac12(k_1 - k_2)q_+ q_-$.
+      - kind: reasoning
+        text: >-
+          מכיוון ש-$T = \tfrac12 m(\dot{q}_+^2 + \dot{q}_-^2)$ כבר אלכסונית, $q_+$ ו-$q_-$ נפרדות אם ורק אם האיבר הפוטנציאלי המעורב $\tfrac12(k_1 - k_2)q_+ q_-$ מתאפס — וזה קורה **אם ורק אם** $k_1 = k_2$. כאשר $k_1 \ne k_2$, סימטריית שמאל–ימין נשברת, כך שהקואורדינטות הנורמליות האמיתיות מסובבות בזווית $\theta \ne 45^\circ$ ולא $(x_1 \pm x_2)/\sqrt{2}$.
+      - kind: result
+        text: >-
+          $K = \begin{pmatrix} k_1 + k_c & -k_c \\ -k_c & k_2 + k_c \end{pmatrix}$ (סימטרית לפי החוק השלישי של ניוטון, מצומדת דרך $-k_c$ מחוץ לאלכסון), ו-$U$ מקבלת את האיבר המעורב $\tfrac12(k_1 - k_2)q_+ q_-$, המוכיח כי $(x_1 \pm x_2)/\sqrt{2}$ מפרקות את המערכת אם ורק אם $k_1 = k_2$.
+
+  - id: W-6.1-05
+    level: mid
+    objectives: [OBJ-6.1-4, OBJ-6.1-3]
+    prompt: >-
+      שתי מסות זהות $m = 1.0\,\mathrm{kg}$ מעוגנות בקפיצי קיר $k = 16\,\mathrm{N\,m^{-1}}$ ומצומדות בקפיץ $k_c = 4.5\,\mathrm{N\,m^{-1}}$ (הנותנים $\omega_s = 4.00\,\mathrm{rad\,s^{-1}}$ ו-$\omega_a = 5.00\,\mathrm{rad\,s^{-1}}$). שתי המסות מתחילות בשיווי משקל ($x_1(0) = x_2(0) = 0$), וברגע $t = 0$ הקשת פטיש קצרה מעניקה למסה 1 מהירות התחלתית $\dot{x}_1(0) = 2.0\,\mathrm{m\,s^{-1}}$ בעוד $\dot{x}_2(0) = 0$.
+      (א) מצאו את $q_+(t)$ ואת $q_-(t)$, והמירו חזרה כדי לרשום ביטויים מפורשים עבור $x_1(t)$ ו-$x_2(t)$.
+      (ב) חשבו את אנרגיות האופנים המדויקות $E_+$ ו-$E_-$, והסבירו מדוע מתקף מהירות מכניס אנרגיה **שווה** לשני האופנים אפילו בצימוד חזק (בניגוד להתחלה מהזזה).
+    answer: >-
+      (א) $q_+(t) = \dfrac{\sqrt{2}}{4}\sin(4t)\,\mathrm{m}$, $q_-(t) = \dfrac{\sqrt{2}}{5}\sin(5t)\,\mathrm{m}$; $x_1(t) = \left[\tfrac14\sin(4t) + \tfrac15\sin(5t)\right]\mathrm{m}$, $x_2(t) = \left[\tfrac14\sin(4t) - \tfrac15\sin(5t)\right]\mathrm{m}$. (ב) $E_+ = E_- = 1.00\,\mathrm{J}$ ($E_{\mathrm{tot}} = 2.00\,\mathrm{J}$), משום שב-$x = 0$ כל האנרגיה ההתחלתית קינטית ושני האופנים חולקים אותה מסה $m$.
+    solution:
+      - kind: law
+        text: >-
+          $q_\pm = (x_1 \pm x_2)/\sqrt{2}$ מקיימות $\ddot{q}_+ + \omega_s^2 q_+ = 0$ ו-$\ddot{q}_- + \omega_a^2 q_- = 0$, עם ההמרה ההפוכה $x_1 = (q_+ + q_-)/\sqrt{2}$ ו-$x_2 = (q_+ - q_-)/\sqrt{2}$.
+      - kind: manipulation
+        text: >-
+          (א) תנאי ההתחלה בקואורדינטות הנורמליות: $q_+(0) = q_-(0) = 0$, בעוד $\dot{q}_+(0) = \dot{q}_-(0) = \dfrac{2.0\,\mathrm{m\,s^{-1}}}{\sqrt{2}} = \sqrt{2}\,\mathrm{m\,s^{-1}}$.
+          פתרון כל מתנד הרמוני בלתי תלוי עם הזזה התחלתית אפס נותן
+          $q_+(t) = \dfrac{\dot{q}_+(0)}{\omega_s}\sin(\omega_s t) = \dfrac{\sqrt{2}}{4.0}\sin(4t)\,\mathrm{m}$ ו-
+          $q_-(t) = \dfrac{\dot{q}_-(0)}{\omega_a}\sin(\omega_a t) = \dfrac{\sqrt{2}}{5.0}\sin(5t)\,\mathrm{m}$.
+          חזרה לקואורדינטות האתר:
+          $x_1(t) = \dfrac{q_+ + q_-}{\sqrt{2}} = \dfrac{1}{4}\sin(4t) + \dfrac{1}{5}\sin(5t)\,\mathrm{m}$,
+          $x_2(t) = \dfrac{q_+ - q_-}{\sqrt{2}} = \dfrac{1}{4}\sin(4t) - \dfrac{1}{5}\sin(5t)\,\mathrm{m}$.
+          בדיקה מהירה ב-$t = 0$: $x_1(0) = x_2(0) = 0$, $\dot{x}_1(0) = 1.0 + 1.0 = 2.0\,\mathrm{m\,s^{-1}}$, $\dot{x}_2(0) = 1.0 - 1.0 = 0$.
+      - kind: substitution
+        text: >-
+          (ב) ב-$t = 0$ האנרגיה הפוטנציאלית היא אפס, ולכן
+          $E_+ = \tfrac12 m \dot{q}_+^2(0) = \tfrac12(1.0)(\sqrt{2})^2 = 1.00\,\mathrm{J}$,
+          $E_- = \tfrac12 m \dot{q}_-^2(0) = \tfrac12(1.0)(\sqrt{2})^2 = 1.00\,\mathrm{J}$,
+          וסכומן $E_{\mathrm{tot}} = 2.00\,\mathrm{J} = \tfrac12 m\dot{x}_1^2(0)$.
+          מכיוון שמטריצת האנרגיה הקינטית $M = m\mathbf{I}$ זהה לשני האופנים ללא תלות ב-$k_c$, מהירויות התחלתיות שוות $\dot{q}_+(0) = \dot{q}_-(0)$ נותנות תמיד $E_+ = E_-$ (גם בצימוד חזק), בעוד התחלה מהזזה מכניסה יותר אנרגיה לאופן האנטי-סימטרי הקשיח יותר ($E_-/E_+ = 1 + 2k_c/k$).
+      - kind: result
+        text: >-
+          (א) $x_{1,2}(t) = \left[\tfrac14\sin(4t) \pm \tfrac15\sin(5t)\right]\mathrm{m}$; (ב) $E_+ = E_- = 1.00\,\mathrm{J}$ זהותית משום ששני האופנים חולקים אותה מסה קינטית $m$.
+
+  - id: W-6.1-06
+    level: mid
+    qualitative: true
+    objectives: [OBJ-6.1-3, OBJ-6.1-5]
+    prompt: >-
+      שתי לולאות $LC$ זהות ללא הפסדים (לכל אחת השראות $L$ וקיבול $C$) מצומדות באמצעות קבל משותף $C_c$ כך שמטעני הלולאות $q_1(t)$ ו-$q_2(t)$ מקיימים
+      $L\ddot{q}_1 + \dfrac{1}{C}q_1 + \dfrac{1}{C_c}(q_1 - q_2) = 0$ ו-$L\ddot{q}_2 + \dfrac{1}{C}q_2 + \dfrac{1}{C_c}(q_2 - q_1) = 0$.
+      (א) השתמשו במילון המכני–חשמלי ($m \leftrightarrow L$, $k \leftrightarrow 1/C$, $k_c \leftrightarrow 1/C_c$) כדי לקרוא את שתי תדירויות האופנים הנורמליים $\omega_s$ ו-$\omega_a$, ותארו את הזרם הפיזיקלי דרך $C_c$ בכל אופן.
+      (ב) כדי להשיג צימוד **חלש** ופעימות אנרגיה איטיות בין שתי הלולאות, האם $C_c$ צריך להיות **גדול** בהרבה או **קטן** בהרבה מ-$C$? הסבירו מדוע ללא אלגברה ובדקו את תשובתכם בגבול $C_c \to \infty$.
+    answer: >-
+      (א) $\omega_s = 1/\sqrt{LC}$ (זרמי לולאה שווים $I_1 = I_2$ מתבטלים בענף המשותף, כך שאפס זרם נטו זורם דרך $C_c$) ו-$\omega_a = \dfrac{1}{\sqrt{LC}}\sqrt{1 + 2C/C_c}$ (זרמים הפוכים $I_1 = -I_2$ מתחברים ל-$2I_1$ דרך $C_c$). (ב) צימוד חלש דורש $C_c \gg C$ (**גדול** בהרבה), משום שהקשיחות החשמלית היא $1/C_c$: קבל עצום כמעט אינו בונה מתח על פני הענף המשותף ופועל כקצר ($C_c \to \infty \implies k_c \to 0$) המנתק את שתי הלולאות.
+    solution:
+      - kind: law
+        text: >-
+          תחת המילון של מודולים ⁦05–06⁩, $m \leftrightarrow L$, $k \leftrightarrow 1/C$, $k_c \leftrightarrow 1/C_c$, משוואות הלולאות ממופות זהותית לשתי מסות זהות מצומדות בקפיץ עם $\omega_s = \sqrt{k/m}$ ו-$\omega_a = \sqrt{(k + 2k_c)/m}$.
+      - kind: reasoning
+        text: >-
+          (א) הצבת $m \to L$, $k \to 1/C$, $k_c \to 1/C_c$ מניבה מיד
+          $\omega_s = \dfrac{1}{\sqrt{LC}}$ (אופן סימטרי $q_1 = q_2$) ו-
+          $\omega_a = \sqrt{\dfrac{1}{L}\left(\dfrac{1}{C} + \dfrac{2}{C_c}\right)} = \dfrac{1}{\sqrt{LC}}\sqrt{1 + \dfrac{2C}{C_c}}$ (אופן אנטי-סימטרי $q_1 = -q_2$).
+          באופן הסימטרי, שני זרמי הלולאות עוברים בקבל המשותף $C_c$ בכיוונים מנוגדים ובגודל שווה, כך שהמטען נטו על $C_c$ הוא $q_1 - q_2 = 0$: על $C_c$ אין מתח ואין זרם, ולכן $\omega_s = 1/\sqrt{LC}$ אינה תלויה ב-$C_c$. באופן האנטי-סימטרי שני הזרמים מתחזקים דרך $C_c$ ($q_1 - q_2 = 2q_1$), מכפילים את המתח המחזיר על $C_c$ ומעלים את $\omega_a$.
+          (ב) צימוד חלש דורש $k_c/k \ll 1$. מכיוון שקיבול הוא **הופכי** לקשיחות ($k_c/k = (1/C_c)/(1/C) = C/C_c$), צימוד חלש דורש $C/C_c \ll 1$, כלומר $C_c \gg C$! פיזיקלית, קבל גדול מאוד סופג מטען כמעט ללא מפל מתח ($V_c = \Delta q/C_c \approx 0$), כך שלולאה 1 בקושי דוחפת את לולאה 2 והאנרגיה עוברת באיטיות במשך $T_{\mathrm{ex}} \approx 2\pi\sqrt{LC}\,(C_c/C)$.
+      - kind: limit
+        text: >-
+          כאשר $C_c \to \infty$, הקבל המשותף מתנהג כחוט חסר עכבה (קצר) המחבר את צומתי החזרה של שתי הלולאות, כך ש-$V_c \to 0$, $\omega_a \to \omega_s = 1/\sqrt{LC}$, ו-$T_{\mathrm{ex}} \to \infty$ — הפרדה מוחלטת. לעומת זאת, כאשר $C_c \to 0$, הענף המשותף הופך לנתק (קשיחות אינסופית $1/C_c \to \infty$), הכופה $q_1 = q_2$ ושולח את $\omega_a \to \infty$.
+      - kind: result
+        text: >-
+          (א) $\omega_s = 1/\sqrt{LC}$ (אפס זרם נטו ב-$C_c$) ו-$\omega_a = (1/\sqrt{LC})\sqrt{1 + 2C/C_c}$ (זרם כפול ב-$C_c$); (ב) צימוד חלש דורש $C_c \gg C$, ומתנתק לחלוטין כאשר $C_c \to \infty$.
+
+  - id: W-6.1-07
+    level: mid
+    objectives: [OBJ-6.1-3, OBJ-6.1-5]
+    prompt: >-
+      לשני מהודים מכניים זהים יש תדירות מחזורית עצמית $f_0 = 100.0\,\mathrm{Hz}$ ($\wnat = 2\pi f_0 = 628.3\,\mathrm{rad\,s^{-1}}$) והם מצומדים חלושות מאוד דרך לוח בסיס משותף. אתם פורטים על מהוד 1 לבדו ומודדים $5$ מחזורי חילופי אנרגיה שלמים הנמשכים יחד $100.0\,\mathrm{s}$ (כלומר $T_{\mathrm{ex}} = 20.0\,\mathrm{s}$).
+      (א) מצאו את פיצול התדירות המחזורית $\Delta f = f_a - f_s$ (ב-$\mathrm{Hz}$) ואת פיצול התדירות הזוויתית $\Delta\omega$ (ב-$\mathrm{rad\,s^{-1}}$).
+      (ב) אמדו את חוזק הצימוד חסר הממד $k_c/k$.
+      (ג) הסבירו מדוע הקלטת ⁦FFT⁩ בת $1.0\,\mathrm{s}$ ($\Delta f_{\mathrm{bin}} = 1.0\,\mathrm{Hz}$) לעולם אינה יכולה להפריד בין שני שיאי האופנים הנורמליים, בעוד מדידת זמן החילופין האיטי מפרידה את $\Delta f$ בקלות.
+    answer: >-
+      (א) $\Delta f = 0.0500\,\mathrm{Hz}$, $\Delta\omega = 0.314\,\mathrm{rad\,s^{-1}}$. (ב) $k_c/k \approx 5.00 \times 10^{-4}$ ($0.050\%$). (ג) לחלון של $1.0\,\mathrm{s}$ יש כושר הפרדה $\sim 1/T = 1.0\,\mathrm{Hz}$, גס פי $20$ מ-$\Delta f = 0.050\,\mathrm{Hz}$, ואילו מדידת $5$ מחזורי חילופין מצטברת על פני $100\,\mathrm{s}$ ומודדת ישירות $1/T_{\mathrm{ex}} = \Delta f$.
+    solution:
+      - kind: law
+        text: >-
+          $T_{\mathrm{ex}} = \dfrac{2\pi}{\Delta\omega} = \dfrac{1}{\Delta f}$, ובצימוד חלש $\dfrac{\Delta\omega}{\wnat} = \dfrac{\Delta f}{f_0} \approx \dfrac{k_c}{k}$.
+      - kind: substitution
+        text: >-
+          (א) עם $T_{\mathrm{ex}} = 100.0\,\mathrm{s} / 5 = 20.0\,\mathrm{s}$:
+          $\Delta f = \dfrac{1}{T_{\mathrm{ex}}} = \dfrac{1}{20.0\,\mathrm{s}} = 0.0500\,\mathrm{Hz}$,
+          ו-$\Delta\omega = 2\pi\Delta f = 2\pi(0.0500) = 0.314\,\mathrm{rad\,s^{-1}}$.
+          (ב) מכיוון ש-$\Delta f / f_0 = 0.0500 / 100.0 = 5.00 \times 10^{-4} \ll 1$, נוסחת הצימוד החלש מדויקת עד כדי פחות מ-$0.03\%$:
+          $\dfrac{k_c}{k} \approx \dfrac{\Delta f}{f_0} = 5.00 \times 10^{-4}$ ($0.050\%$).
+      - kind: reasoning
+        text: >-
+          (ג) לפי כלל ההפרדה בזמן–תדירות של מודול 04, ⁦FFT⁩ במשך $T = 1.0\,\mathrm{s}$ מורח כל קו ספקטרלי לרוחב $\operatorname{sinc}$ של $\sim 1/T = 1.0\,\mathrm{Hz}$ — רחב פי $20$ מהפער של $0.050\,\mathrm{Hz}$ בין $f_s$ ל-$f_a$, וממזג אותם לשיא אחד בלתי מופרד. מדידת פעימות חילופי האנרגיה האיטיות מנצלת ישירות את קו הבסיס של $100\,\mathrm{s}$ כדי לקרוא את $\Delta f = 1/T_{\mathrm{ex}}$ בלי שיהיה צורך להפריד בין $100.00\,\mathrm{Hz}$ ל-$100.05\,\mathrm{Hz}$ בנפרד.
+      - kind: units
+        text: >-
+          $[\Delta f] = \mathrm{s^{-1}} = \mathrm{Hz}$; $[\Delta\omega] = \mathrm{rad\,s^{-1}}$; $k_c/k$ הוא חסר ממד.
+      - kind: result
+        text: >-
+          (א) $\Delta f = 0.0500\,\mathrm{Hz}$, $\Delta\omega = 0.314\,\mathrm{rad\,s^{-1}}$; (ב) $k_c/k \approx 5.00 \times 10^{-4}$; (ג) ל-⁦FFT⁩ בן $1.0\,\mathrm{s}$ הפרדה של $1.0\,\mathrm{Hz}$ (גסה פי $20$), בעוד תזמון $T_{\mathrm{ex}}$ מודד ישירות $\Delta f = 1/T_{\mathrm{ex}}$.
+
+  - id: W-6.1-08
+    level: bagrut
+    qualitative: true
+    objectives: [OBJ-6.1-2, OBJ-6.1-4]
+    prompt: >-
+      הוסיפו ריסון צמיגי לשתי מסות זהות מצומדות בקפיץ בצורה מטריצית: $M\ddot{\mathbf{x}} + C\dot{\mathbf{x}} + K\mathbf{x} = \mathbf{0}$, כאשר $M = m\mathbf{I}$ ו-$K = \begin{pmatrix} k + k_c & -k_c \\ -k_c & k + k_c \end{pmatrix}$.
+      (א) הראו שתחת **ריסון ריילי**, $C = \alpha M + \beta K$ (עבור קבועים ממשיים אי-שליליים $\alpha, \beta$), המעבר אל הקואורדינטות הנורמליות הלא-מרוסנות $q_\pm = (x_1 \pm x_2)/\sqrt{2}$ עדיין מפרק את המערכת לשני מתנדים מרוסנים בלתי תלויים, ומצאו את קצבי הריסון $\gamma_s, \gamma_a$ ואת מקדמי הטיב $Q_s, Q_a$ של שני האופנים. האם לשני האופנים אותו $Q$ באופן כללי?
+      (ב) כעת חברו במקום זאת מרסן בודד $b$ למסה 1 בלבד, כך ש-$C = \begin{pmatrix} b & 0 \\ 0 & 0 \end{pmatrix}$. המירו את $C$ אל בסיס $(q_+, q_-)$ והוכיחו שהריסון כעת **מצמד** בין האופנים הנורמליים כך שאנרגיות האופנים אינן דועכות עוד בנפרד.
+    answer: >-
+      (א) מכיוון ש-$R^T M R = m\mathbf{I}$ ו-$R^T K R = m\operatorname{diag}(\omega_s^2, \omega_a^2)$, מתקבל $R^T C R = m\operatorname{diag}(\gamma_s, \gamma_a)$ אלכסוני עם $\gamma_j = \alpha + \beta\omega_j^2$ ו-$Q_j = \dfrac{\omega_j}{\alpha + \beta\omega_j^2}$ ($j \in \{s, a\}$); באופן כללי $Q_s \ne Q_a$ (שווים רק כאשר $\alpha/\beta = \omega_s\omega_a$). (ב) $R^T C R = \dfrac{b}{2}\begin{pmatrix} 1 & 1 \\ 1 & 1 \end{pmatrix}$, שהאיבר $b/2$ שלו מחוץ לאלכסון מצמד בין $\dot{q}_+$ ל-$\dot{q}_-$ כך שאנרגיה דולפת בין האופנים.
+    solution:
+      - kind: law
+        text: >-
+          תהי $R = \dfrac{1}{\sqrt{2}}\begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix}$ ההעתקה האורתוגונלית $\mathbf{x} = R\mathbf{q}$ ($R^T R = \mathbf{I}$), המקיימת $R^T M R = m\mathbf{I}$ ו-$R^T K R = m\operatorname{diag}(\omega_s^2, \omega_a^2)$.
+      - kind: manipulation
+        text: >-
+          (א) הצבת $\mathbf{x} = R\mathbf{q}$ ב-$M\ddot{\mathbf{x}} + (\alpha M + \beta K)\dot{\mathbf{x}} + K\mathbf{x} = \mathbf{0}$ וכפל משמאל ב-$R^T$ נותנים
+          $m\ddot{\mathbf{q}} + m\operatorname{diag}(\alpha + \beta\omega_s^2,\, \alpha + \beta\omega_a^2)\dot{\mathbf{q}} + m\operatorname{diag}(\omega_s^2, \omega_a^2)\mathbf{q} = \mathbf{0}$.
+          כל קואורדינטה מקיימת משוואת מתנד מרוסן בלתי תלויה ממודול 02, $\ddot{q}_j + \gamma_j\dot{q}_j + \omega_j^2 q_j = 0$, עם קצב ריסון $\gamma_j = \alpha + \beta\omega_j^2$ ומקדם טיב
+          $Q_j = \dfrac{\omega_j}{\gamma_j} = \dfrac{\omega_j}{\alpha + \beta\omega_j^2} = \dfrac{1}{\alpha/\omega_j + \beta\omega_j}$.
+          מכיוון ש-$\omega_s \ne \omega_a$, $Q_s$ ו-$Q_a$ **שונים** באופן כללי (בריסון מסה טהור $\beta = 0$, $Q \propto \omega$ ולכן $Q_a > Q_s$; בריסון קשיחות טהור $\alpha = 0$, $Q \propto 1/\omega$ ולכן $Q_a < Q_s$; שוויון $Q_s = Q_a$ מתקבל רק באיזון המיוחד $\alpha/\beta = \omega_s\omega_a$).
+          (ב) עבור $C = \begin{pmatrix} b & 0 \\ 0 & 0 \end{pmatrix}$, ההמרה לבסיס הנורמלי נותנת
+          $\tilde{C} = R^T C R = \dfrac{1}{2}\begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix}\begin{pmatrix} b & 0 \\ 0 & 0 \end{pmatrix}\begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix} = \dfrac{b}{2}\begin{pmatrix} 1 & 1 \\ 1 & 1 \end{pmatrix}$.
+          המשוואות הופכות ל-$m\ddot{q}_+ + \tfrac{b}{2}(\dot{q}_+ + \dot{q}_-) + k q_+ = 0$ ול-$m\ddot{q}_- + \tfrac{b}{2}(\dot{q}_+ + \dot{q}_-) + (k + 2k_c)q_- = 0$.
+      - kind: reasoning
+        text: >-
+          האיבר הלא-מתאפס $\tfrac{b}{2}\dot{q}_-$ מחוץ לאלכסון במשוואת $q_+$ (ו-$\tfrac{b}{2}\dot{q}_+$ במשוואת $q_-$) מצמד בין שני האופנים הלא-מרוסנים: גם אם מתחילים באופן סימטרי לא-מרוסן טהור ($q_- = 0$), הגרר הא-סימטרי על מסה 1 מעורר מיד $q_- \ne 0$. לפיכך האופנים הנורמליים הממשיים שורדים ריסון רק כאשר $R^T C R$ אלכסונית (כגון בריסון ריילי).
+      - kind: result
+        text: >-
+          (א) ריסון ריילי $C = \alpha M + \beta K$ משמר אופנים בלתי תלויים עם $\gamma_j = \alpha + \beta\omega_j^2$ ו-$Q_j = \omega_j/(\alpha + \beta\omega_j^2)$ (באופן כללי $Q_s \ne Q_a$); (ב) ריסון מסה 1 לבדה יוצר $\tilde{C} = (b/2)\begin{pmatrix} 1 & 1 \\ 1 & 1 \end{pmatrix}$, שאיבריה מחוץ לאלכסון מצמדים בין האופנים.
+
+  - id: W-6.1-09
+    level: bagrut
+    objectives: [OBJ-6.1-2, OBJ-6.1-3, OBJ-6.1-4]
+    prompt: >-
+      כוח מאלץ הרמוני $F_1(t) = F_0\cos(\omega t)$ פועל על מסה 1 **בלבד** של זוג מצומד זהה ($m = 1.0\,\mathrm{kg}$, $k = 100\,\mathrm{N\,m^{-1}}$, $k_c = 10\,\mathrm{N\,m^{-1}}$), עם ריסון צמיגי קל אחיד $b$ על שתי המסות ($\gamma = b/m$).
+      (א) המירו את $m\ddot{\mathbf{x}} + b\dot{\mathbf{x}} + K\mathbf{x} = (F_0\cos\omega t,\, 0)^T$ לקואורדינטות הנורמליות $q_\pm = (x_1 \pm x_2)/\sqrt{2}$, והראו שההנעה באתר אחד מעוררת את **שני** האופנים במשרעת כוח שווה $F_0/\sqrt{2}$.
+      (ב) בעזרת שיטת המשרעת המרוכבת ממודול 02, רשמו את המשרעת המרוכבת במצב מתמיד $X_1(\omega)$ של מסה 1 כסופרפוזיציה של שתי תהודות אופנים, ומצאו את תדירות ה**אנטי-תהודה** המדויקת $\omega_{\mathrm{anti}}$ (ב-$\mathrm{rad\,s^{-1}}$) שבה $X_1(\omega_{\mathrm{anti}}) = 0$ בגבול ללא ריסון $b \to 0$.
+      (ג) נסחו את התנאי המקורב על $\gamma$ (ומכאן על $Q \approx \wnat/\gamma$) כדי ששני שיאי התהודה ב-$|X_1(\omega)|$ ייראו כשני שיאים נפרדים במקום להתמזג לאחד, וחשבו אותו מספרית.
+    answer: >-
+      (א) $m\ddot{q}_+ + b\dot{q}_+ + k q_+ = \dfrac{F_0}{\sqrt{2}}\cos(\omega t)$ ו-$m\ddot{q}_- + b\dot{q}_- + (k + 2k_c)q_- = \dfrac{F_0}{\sqrt{2}}\cos(\omega t)$. (ב) $X_1(\omega) = \dfrac{F_0}{2m}\left(\dfrac{1}{\omega_s^2 - \omega^2 - \ii\gamma\omega} + \dfrac{1}{\omega_a^2 - \omega^2 - \ii\gamma\omega}\right)$; $\omega_{\mathrm{anti}} = \sqrt{(k + k_c)/m} = 10.5\,\mathrm{rad\,s^{-1}}$. (ג) הפרדת שני השיאים דורשת $\gamma \lesssim \Delta\omega = 0.954\,\mathrm{rad\,s^{-1}}$ ($Q \gtrsim \wnat/\Delta\omega \approx 10.5$).
+    solution:
+      - kind: law
+        text: >-
+          בקואורדינטות נורמליות $\mathbf{q} = R^T\mathbf{x}$, וקטור הכוח המומר הוא $\tilde{\mathbf{F}} = R^T\mathbf{F}$; עבור מתנד מרוסן ומונע תחת $e^{-\ii\omega t}$, המשרעת המרוכבת במצב מתמיד היא $Q_j(\omega) = \dfrac{\tilde{F}_j/m}{\omega_j^2 - \omega^2 - \ii\gamma\omega}$.
+      - kind: manipulation
+        text: >-
+          (א) חיבור וחיסור שתי המשוואות (וחלוקה ב-$\sqrt{2}$) נותנים $\tilde{F}_+ = (F_0 + 0)/\sqrt{2} = F_0/\sqrt{2}$ ו-$\tilde{F}_- = (F_0 - 0)/\sqrt{2} = F_0/\sqrt{2}$. מכיוון שריסון אחיד $C = b\mathbf{I} = (b/m)M$ אלכסוני בכל בסיס אורתוגונלי, האופנים נפרדים בצורה נקייה ל-
+          $m\ddot{q}_+ + b\dot{q}_+ + k q_+ = \dfrac{F_0}{\sqrt{2}}\cos(\omega t)$ ול-$m\ddot{q}_- + b\dot{q}_- + (k + 2k_c)q_- = \dfrac{F_0}{\sqrt{2}}\cos(\omega t)$.
+          (ב) פתרון כל אופן נותן $Q_+(\omega) = \dfrac{F_0/(\sqrt{2}m)}{\omega_s^2 - \omega^2 - \ii\gamma\omega}$ ו-$Q_-(\omega) = \dfrac{F_0/(\sqrt{2}m)}{\omega_a^2 - \omega^2 - \ii\gamma\omega}$. חזרה באמצעות $X_1 = (Q_+ + Q_-)/\sqrt{2}$ מניבה
+          $X_1(\omega) = \dfrac{F_0}{2m}\left(\dfrac{1}{\omega_s^2 - \omega^2 - \ii\gamma\omega} + \dfrac{1}{\omega_a^2 - \omega^2 - \ii\gamma\omega}\right)$.
+          בגבול $\gamma \to 0$, מכנה משותף נותן מונה $(\omega_s^2 + \omega_a^2) - 2\omega^2 = 0 \implies \omega_{\mathrm{anti}} = \sqrt{\dfrac{\omega_s^2 + \omega_a^2}{2}} = \sqrt{\dfrac{k + k_c}{m}}$! (ב-$\omega_{\mathrm{anti}}$ שני האופנים מגיבים בגודל שווה ובסימנים הפוכים — מתחת ל-$\omega_a$ באותו מופע ומעל $\omega_s$ במופע הפוך — ומבטלים את תנועת מסה 1 לחלוטין בעוד מסה 2 פועלת כבולם רעידות דינמי!)
+      - kind: substitution
+        text: >-
+          עבור $m = 1.0\,\mathrm{kg}$, $k = 100\,\mathrm{N\,m^{-1}}$, $k_c = 10\,\mathrm{N\,m^{-1}}$:
+          $\omega_s = \sqrt{100} = 10.0\,\mathrm{rad\,s^{-1}}$, $\omega_a = \sqrt{120} = 10.954\,\mathrm{rad\,s^{-1}}$, $\Delta\omega = 0.954\,\mathrm{rad\,s^{-1}}$, ו-$\omega_{\mathrm{anti}} = \sqrt{110} = 10.49 \approx 10.5\,\mathrm{rad\,s^{-1}}$.
+          (ג) לכל שיא תהודה לורנציאני יש רוחב מלא בחצי גובה $\gamma = b/m$ (מודול 02). שני השיאים נשארים מופרדים חזותית כאשר המרווח ביניהם גדול מרוחבם: $\Delta\omega \gtrsim \gamma$, כלומר $\gamma \lesssim 0.95\,\mathrm{s^{-1}}$ ($b \lesssim 0.95\,\mathrm{kg\,s^{-1}}$, המתאים ל-$Q = \omega_s/\gamma \gtrsim 10.5$).
+      - kind: limit
+        text: >-
+          שימו לב למשמעות בתחום הזמן של תנאי זה, שפיצול האופנים $\Delta\omega$ עולה על רוחב הקו $\gamma$: מתקיים $T_{\mathrm{ex}} = 2\pi/\Delta\omega < 2\pi/\gamma$, כלומר הזוג חייב להשלים לפחות חילוף אנרגיה אחד לפני שהריסון מרוקן את התנודה — בדיוק קריטריון הצימוד החזק מול החלש של האופטיקה הקוונטית!
+      - kind: result
+        text: >-
+          (א) שני האופנים מונעים ב-$(F_0/\sqrt{2})\cos(\omega t)$; (ב) $X_1(\omega) = \dfrac{F_0}{2m}\left[(\omega_s^2 - \omega^2 - \ii\gamma\omega)^{-1} + (\omega_a^2 - \omega^2 - \ii\gamma\omega)^{-1}\right]$ עם אנטי-תהודה $\omega_{\mathrm{anti}} = 10.5\,\mathrm{rad\,s^{-1}}$; (ג) הפרדת שני השיאים דורשת $\gamma \lesssim \Delta\omega = 0.954\,\mathrm{s^{-1}}$ ($Q \gtrsim 10.5$).
+
+  - id: W-6.1-10
+    level: bagrut
+    objectives: [OBJ-6.1-1, OBJ-6.1-2, OBJ-6.1-5]
+    prompt: >-
+      שתי מטוטלות פשוטות זהות (מסה $m = 0.50\,\mathrm{kg}$, מוטות קשיחים חסרי מסה באורך $L = 1.00\,\mathrm{m}$, $g = 9.80\,\mathrm{m\,s^{-2}}$) מצומדות באמצעות קפיץ אופקי קל בקשיחות $k_c = 2.45\,\mathrm{N\,m^{-1}}$ המחובר במרחק $h$ מתחת לשני הצירים ($0 < h \le L$). הניחו זוויות קטנות $\theta_1, \theta_2$.
+      (א) רשמו את משוואות המומנטים לזוויות קטנות בצורה מטריצית וגזרו את תדירויות האופנים הנורמליים המדויקות $\omega_s$ ו-$\omega_a$ כפונקציות של $h$. זהו את פרמטר חוזק הצימוד חסר הממד האפקטיבי הממלא את תפקיד $k_c/k$.
+      (ב) השוו בין חוזק הצימוד ומחזור חילופי האנרגיה המדויק $T_{\mathrm{ex}}$ כאשר הקפיץ מחובר קרוב לציר ($h = 0.20\,\mathrm{m}$) לעומת חיבורו בגובה המשקולות ($h = 1.00\,\mathrm{m}$).
+    answer: >-
+      (א) $\omega_s = \sqrt{g/L}$ ו-$\omega_a = \sqrt{\dfrac{g}{L} + \dfrac{2k_c h^2}{m L^2}}$, עם פרמטר צימוד חסר ממד $\dfrac{k_c h^2}{m g L}$. (ב) ב-$h = 0.20\,\mathrm{m}$: יחס צימוד $= 0.0200$ (צימוד חלש), $T_{\mathrm{ex}} = 101\,\mathrm{s}$; ב-$h = 1.00\,\mathrm{m}$: יחס צימוד $= 0.500$ (צימוד חזק), $T_{\mathrm{ex}} = 4.85\,\mathrm{s}$.
+    solution:
+      - kind: law
+        text: >-
+          בזוויות קטנות הכבידה מפעילה מומנט מחזיר $-m g L \theta_i$ סביב כל ציר, בעוד הקפיץ המחובר במרחק $h$ נמתח ב-$h(\theta_1 - \theta_2)$ ומפעיל מומנט $-k_c h^2(\theta_1 - \theta_2)$ על מטוטלת 1 (ומומנט הפוך על מטוטלת 2).
+      - kind: manipulation
+        text: >-
+          (א) משוואות התנועה $I\ddot{\theta}_i = \tau_i$ עם מומנט התמד $I = m L^2$ הן:
+          $m L^2 \ddot{\theta}_1 + (m g L + k_c h^2)\theta_1 - k_c h^2\theta_2 = 0$,
+          $m L^2 \ddot{\theta}_2 + (m g L + k_c h^2)\theta_2 - k_c h^2\theta_1 = 0$.
+          בחלוקה ב-$L^2$, אלה זהות למערכת המסות והקפיצים הליניארית עם קשיחות עיגון אפקטיבית $k_{\mathrm{eff}} = mg/L$ וקשיחות צימוד אפקטיבית $k_{c,\mathrm{eff}} = k_c(h/L)^2$.
+          לכן:
+          $\omega_s = \sqrt{\dfrac{g}{L}}$, $\qquad \omega_a = \sqrt{\dfrac{g}{L} + \dfrac{2k_c h^2}{m L^2}} = \sqrt{\dfrac{g}{L}}\sqrt{1 + \dfrac{2k_c h^2}{m g L}}$.
+          פרמטר חוזק הצימוד חסר הממד הוא $u = \dfrac{k_{c,\mathrm{eff}}}{k_{\mathrm{eff}}} = \dfrac{k_c h^2}{m g L}$, הגדל כ-$h^2$!
+      - kind: substitution
+        text: >-
+          (ב) עם $m = 0.50\,\mathrm{kg}$, $L = 1.00\,\mathrm{m}$, $g = 9.80\,\mathrm{m\,s^{-2}}$, $k_c = 2.45\,\mathrm{N\,m^{-1}}$:
+          $m g L = 4.90\,\mathrm{N\,m}$ ו-$\omega_s = \sqrt{9.80} = 3.1305\,\mathrm{rad\,s^{-1}}$.
+          - ב-$h = 0.20\,\mathrm{m}$: $u = \dfrac{2.45(0.20)^2}{4.90} = 0.0200$ (צימוד חלש נקי!). אז $\omega_a = 3.1305\sqrt{1.040} = 3.1925\,\mathrm{rad\,s^{-1}}$, $\Delta\omega = 0.0620\,\mathrm{rad\,s^{-1}}$, ו-$T_{\mathrm{ex}} = 2\pi/0.0620 = 101\,\mathrm{s}$.
+          - ב-$h = 1.00\,\mathrm{m}$: $u = \dfrac{2.45(1.00)^2}{4.90} = 0.500$ (צימוד חזק — גדול פי $25$!). אז $\omega_a = 3.1305\sqrt{2.00} = 4.4272\,\mathrm{rad\,s^{-1}}$, $\Delta\omega = 1.2967\,\mathrm{rad\,s^{-1}}$, ו-$T_{\mathrm{ex}} = 2\pi/1.2967 = 4.85\,\mathrm{s}$.
+      - kind: limit
+        text: >-
+          בדיקת $h \to 0$ (העברת הקפיץ אל הציר): זרוע המומנט מתאפסת, $u \to 0$, $\omega_a \to \omega_s = \sqrt{g/L}$, ו-$T_{\mathrm{ex}} \to \infty$ (המטוטלות מתנתקות לחלוטין גם עם קפיץ קשיח!).
+      - kind: result
+        text: >-
+          (א) $\omega_s = \sqrt{g/L}$, $\omega_a = \sqrt{g/L + 2k_c h^2/(m L^2)}$, יחס צימוד $k_c h^2/(mgL)$; (ב) $h = 0.20\,\mathrm{m}$ נותן $u = 0.0200$ ו-$T_{\mathrm{ex}} = 101\,\mathrm{s}$, ואילו $h = 1.00\,\mathrm{m}$ נותן $u = 0.500$ ו-$T_{\mathrm{ex}} = 4.85\,\mathrm{s}$.
+
+challenge:
+  - id: W-6.1-c1
+    stars: 1
+    objectives: [OBJ-6.1-1, OBJ-6.1-2, OBJ-6.1-4]
+    prompt: >-
+      מדלו את התנודות האורכיות של מולקולת פחמן דו-חמצני ישרה ($\mathrm{O}-\mathrm{C}-\mathrm{O}$) כשני אטומי חמצן חיצוניים זהים במסה $m$ המקיפים אטום פחמן מרכזי במסה $M$, מחוברים בשני קפיצי קשר זהים בקשיחות $k$, **ללא** קפיצי עיגון חיצוניים (קצוות חופשיים). יהיו $x_1, x_2, x_3$ ההעתקים שלהם לאורך ציר המולקולה.
+      (א) רשמו את המטריצות בגודל $3 \times 3$, $M_{\mathrm{mat}}$ ו-$K$, במשוואה $M_{\mathrm{mat}}\ddot{\mathbf{x}} + K\mathbf{x} = \mathbf{0}$.
+      (ב) בעזרת סימטריית השיקוף שמאל–ימין ושימור התנע הקווי הכולל ($m x_1 + M x_2 + m x_3 = \mathrm{const}$ עבור תנודות פנימיות), מצאו את כל **שלוש** התדירויות הזוויתיות המדויקות של האופנים הנורמליים $\omega_1, \omega_2, \omega_3$ ואת צורות האופנים $\mathbf{a}_1, \mathbf{a}_2, \mathbf{a}_3$ בלי לפתח דטרמיננטה $3 \times 3$.
+      (ג) חשבו את יחס התדירויות $\omega_3/\omega_2$ עבור $\mathrm{CO}_2$ ($m = 16\,\mathrm{u}$, $M = 12\,\mathrm{u}$), ובדקו את שני הגבולות הפיזיקליים $M \gg m$ ו-$M = m$.
+    answer: >-
+      (א) $M_{\mathrm{mat}} = \operatorname{diag}(m, M, m)$, $K = \begin{pmatrix} k & -k & 0 \\ -k & 2k & -k \\ 0 & -k & k \end{pmatrix}$. (ב) הזזה קשיחה: $\omega_1 = 0$, $\mathbf{a}_1 = (1, 1, 1)^T$; מתיחה סימטרית: $\omega_2 = \sqrt{k/m}$, $\mathbf{a}_2 = (1, 0, -1)^T$; מתיחה אנטי-סימטרית: $\omega_3 = \sqrt{\dfrac{k}{m}\left(1 + \dfrac{2m}{M}\right)}$, $\mathbf{a}_3 = \left(1, -\dfrac{2m}{M}, 1\right)^T$. (ג) עבור $\mathrm{CO}_2$, $\omega_3/\omega_2 = \sqrt{11/3} \approx 1.915$.
+    solution:
+      - kind: law
+        text: >-
+          עם קצוות חופשיים, החוק השני של ניוטון נותן $m\ddot{x}_1 = -k(x_1 - x_2)$, $M\ddot{x}_2 = -k(x_2 - x_1) - k(x_2 - x_3)$, ו-$m\ddot{x}_3 = -k(x_3 - x_2)$, עם אפס כוח חיצוני שקול ולכן $m\ddot{x}_1 + M\ddot{x}_2 + m\ddot{x}_3 = 0$.
+      - kind: manipulation
+        text: >-
+          (א) בצורה המטריצית $M_{\mathrm{mat}}\ddot{\mathbf{x}} + K\mathbf{x} = \mathbf{0}$:
+          $M_{\mathrm{mat}} = \begin{pmatrix} m & 0 & 0 \\ 0 & M & 0 \\ 0 & 0 & m \end{pmatrix}$ ו-$K = \begin{pmatrix} k & -k & 0 \\ -k & 2k & -k \\ 0 & -k & k \end{pmatrix}$.
+          (ב) מסווגים את האופנים לפי שיקוף שמאל–ימין ($x_1 \leftrightarrow x_3$, $x_2 \leftrightarrow x_2$):
+          (1) **הזזה קשיחה זוגית:** הזזת שלושת האטומים בשווה, $\mathbf{a}_1 = (1, 1, 1)^T$, אינה מותחת אף קשר: $K\mathbf{a}_1 = \mathbf{0} \implies \omega_1 = 0$ (תנועה אחידה של המולקולה כולה).
+          (2) **אופן אי-זוגי (מתיחה סימטרית):** אנטי-סימטריית שיקוף כופה $a_3 = -a_1$ ו-$a_2 = 0$, כלומר $\mathbf{a}_2 = (1, 0, -1)^T$. בדיקה: $K\mathbf{a}_2 = (k, 0, -k)^T = (k/m)M_{\mathrm{mat}}\mathbf{a}_2 \implies \omega_2 = \sqrt{k/m}$. מכיוון שהפחמן המרכזי דומם, כל חמצן פשוט מתנודד על קפיץ קשר המעוגן לקיר נייח!
+          (3) **אופן תנודה זוגי (מתיחה אנטי-סימטרית):** סימטריית שיקוף נותנת $\mathbf{a}_3 = (1, b, 1)^T$, וכל אופן תנודה ($\omega_3 > 0$) חייב לשמור את מרכז המסה נייח ($M$-אורתוגונלי ל-$\mathbf{a}_1$): $m(1) + M(b) + m(1) = 0 \implies b = -\dfrac{2m}{M}$, כך ש-$\mathbf{a}_3 = \left(1, -\dfrac{2m}{M}, 1\right)^T$.
+          הצבה בשורה 1 של $(K - \omega_3^2 M_{\mathrm{mat}})\mathbf{a}_3 = \mathbf{0}$:
+          $k(1) - k\left(-\dfrac{2m}{M}\right) = \omega_3^2 m (1) \implies \omega_3^2 = \dfrac{k}{m}\left(1 + \dfrac{2m}{M}\right)$
+          (ובדיקת שורה 2: $-k - \dfrac{4mk}{M} - k = -2k\left(1 + \dfrac{2m}{M}\right) = \omega_3^2 M\left(-\dfrac{2m}{M}\right)$, מדויק!).
+      - kind: substitution
+        text: >-
+          (ג) עבור $\mathrm{CO}_2$ ($m = 16\,\mathrm{u}$, $M = 12\,\mathrm{u}$):
+          $\dfrac{\omega_3}{\omega_2} = \sqrt{1 + \dfrac{2m}{M}} = \sqrt{1 + \dfrac{32}{12}} = \sqrt{\dfrac{11}{3}} \approx 1.915$
+          (קרוב להפליא ליחס הספקטרוסקופי המדוד $2349\,\mathrm{cm^{-1}}/1333\,\mathrm{cm^{-1}} \approx 1.76$, כשההפרש נובע מצימוד חלש בין שני הקשרים; חשוב מכול, רק $\omega_3$ יוצר מומנט דיפול חשמלי מתנודד ובולע קרינת אינפרה-אדום, מה שהופך את $\mathrm{CO}_2$ לגז חממה!).
+      - kind: limit
+        text: >-
+          (1) אטום מרכזי כבד $M \gg m$: $b = -2m/M \to 0$ ו-$\omega_3 \to \sqrt{k/m} = \omega_2$ — קיר מרכזי בלתי-זז מנתק את שני החמצנים החיצוניים לחלוטין.
+          (2) מסות שוות $M = m$: $\mathbf{a}_3 = (1, -2, 1)^T$ ו-$\omega_3/\omega_2 = \sqrt{3}$, בהתאמה לגבול הקצוות החופשיים $k \to 0$ של שלוש מסות זהות מצומדות.
+      - kind: result
+        text: >-
+          $\omega_1 = 0$ עם $(1, 1, 1)^T$, $\omega_2 = \sqrt{k/m}$ עם $(1, 0, -1)^T$, ו-$\omega_3 = \sqrt{(k/m)(1 + 2m/M)}$ עם $(1, -2m/M, 1)^T$; עבור $\mathrm{CO}_2$, $\omega_3/\omega_2 = \sqrt{11/3} \approx 1.915$.
+    source:
+      name: 'MIT 8.03SC Physics III: Vibrations and Waves (OpenCourseWare)'
+      year: 2016
+      problem: 'Unit I, Lecture 5 & Problem Set 2: Longitudinal Normal Modes of a Linear Triatomic Molecule (CO2)'
+      url: 'https://ocw.mit.edu/courses/8-03sc-physics-iii-vibrations-and-waves-fall-2016/'
+      verified: '2026-12-04'
+      adapted: true
+
+  - id: W-6.1-c2
+    stars: 2
+    objectives: [OBJ-6.1-1, OBJ-6.1-2, OBJ-6.1-3, OBJ-6.1-5]
+    prompt: >-
+      שתי מסות שוות $m$ מצומדות בקפיץ $k_c > 0$. למסה 1 יש קפיץ עיגון $k_1 = k$, ואילו למסה 2 יש קפיץ עיגון בעל אי-כוונון $k_2 = k(1 + \delta)$, כאשר $\delta$ הוא פרמטר אי-כוונון חסר ממד ($\wnat = \sqrt{k/m}$).
+      (א) פתרו את $\det(K - \omega^2 M) = 0$ כדי להוכיח שתדירויות האופנים הנורמליים המדויקות מקיימות
+      $\omega_\pm^2(\delta) = \wnat^2\left(1 + \dfrac{\delta}{2} + \dfrac{k_c}{k} \pm \sqrt{\left(\dfrac{\delta}{2}\right)^2 + \left(\dfrac{k_c}{k}\right)^2}\right)$,
+      והסיקו ששני הענפים מציגים **חצייה נמנעת** שבה $\delta = 0$ ממזערת במדויק את פער ריבועי התדירויות $\omega_+^2 - \omega_-^2$ (ואת $\Delta\omega$ בגבול הצימוד החלש).
+      (ב) בהגדרת זווית הערבוב $\theta \in (0, \pi/2)$ באמצעות $\cos(2\theta) = \dfrac{\delta/2}{\sqrt{(\delta/2)^2 + (k_c/k)^2}}$ ו-$\sin(2\theta) = \dfrac{k_c/k}{\sqrt{(\delta/2)^2 + (k_c/k)^2}}$, אמתו שצורות האופנים האורתונורמליות הן $\mathbf{e}_- = (\cos\theta, \sin\theta)^T$ ו-$\mathbf{e}_+ = (-\sin\theta, \cos\theta)^T$.
+      (ג) שחררו את מסה 1 לבדה ממנוחה ב-$x_1(0) = A$, $x_2(0) = 0$ במשטר הצימוד החלש ואי-הכוונון הקטן ($k_c \ll k, |\delta| \ll 1$). חשבו את $x_2(t)$ והוכיחו שהשבר המרבי של האנרגיה העוברת למסה 2 הוא עקומת התהודה הלורנציאנית $\eta_{\max} = \sin^2(2\theta) = \dfrac{1}{1 + [k\delta/(2k_c)]^2}$. בדקו את גבולות הכוונון המדויק ($\delta = 0$), חצי-ההעברה, ואי-הכוונון הרחוק ($|k\delta| \gg 2k_c$).
+    answer: >-
+      (א) $\omega_+^2 - \omega_-^2 = 2\wnat^2\sqrt{(\delta/2)^2 + (k_c/k)^2} \ge 2\wnat^2 k_c/k > 0$, המגיעה למינימום מוחלט ב-$\delta = 0$ (חצייה נמנעת). (ב) שורה 1 של $(K - \omega_-^2 M)\mathbf{e}_- = \mathbf{0}$ מניבה $e_{2,-}/e_{1,-} = (1 - \cos 2\theta)/\sin 2\theta = \tan\theta$. (ג) $x_2(t) = A\sin(2\theta)\sin(\Delta\omega\,t/2)\sin(\bar\omega t)$, הנותנת $\eta_{\max} = \sin^2(2\theta) = \dfrac{1}{1 + [k\delta/(2k_c)]^2}$ ($1$ ב-$\delta = 0$, $1/2$ ב-$|k\delta| = 2k_c$, ו-$\to 0$ כאשר $|k\delta| \gg 2k_c$).
+    solution:
+      - kind: law
+        text: >-
+          $M = m\mathbf{I}$ ו-$K = \begin{pmatrix} k + k_c & -k_c \\ -k_c & k(1 + \delta) + k_c \end{pmatrix}$; הערכים העצמיים של כל מטריצה סימטרית $2 \times 2$ מהצורה $\begin{pmatrix} A & C \\ C & B \end{pmatrix}$ הם $\dfrac{A + B}{2} \pm \sqrt{\left(\dfrac{A - B}{2}\right)^2 + C^2}$.
+      - kind: manipulation
+        text: >-
+          (א) בזיהוי $A = k + k_c$, $B = k + k\delta + k_c$ ו-$C = -k_c$, מתקיים $\dfrac{A + B}{2} = k\left(1 + \dfrac{\delta}{2} + \dfrac{k_c}{k}\right)$ ו-$\dfrac{A - B}{2} = -\dfrac{k\delta}{2}$. חלוקה ב-$m$ נותנת
+          $\omega_\pm^2(\delta) = \wnat^2\left(1 + \dfrac{\delta}{2} + \dfrac{k_c}{k} \pm \sqrt{\left(\dfrac{\delta}{2}\right)^2 + \left(\dfrac{k_c}{k}\right)^2}\right)$.
+          חיסור נותן $\omega_+^2 - \omega_-^2 = 2\wnat^2\sqrt{(\delta/2)^2 + (k_c/k)^2} \ge 2\wnat^2(k_c/k) > 0$: שני הענפים אינם נחתכים לעולם עבור כל $k_c > 0$, והנקודה $\delta = 0$ ממזערת במדויק את $\omega_+^2 - \omega_-^2$ (ואת $\Delta\omega$ בגבול הצימוד החלש).
+          (ב) נסמן $R \equiv \sqrt{(\delta/2)^2 + (k_c/k)^2}$. שורה 1 של $(K - \omega_-^2 M)\mathbf{a} = \mathbf{0}$ היא
+          $\left(-\dfrac{k\delta}{2} + kR\right)a_1 - k_c a_2 = 0 \implies \dfrac{a_2}{a_1} = \dfrac{R - \delta/2}{k_c/k} = \dfrac{1 - \cos(2\theta)}{\sin(2\theta)} = \dfrac{2\sin^2\theta}{2\sin\theta\cos\theta} = \tan\theta$.
+          לכן וקטור היחידה העצמי הנמוך הוא $\mathbf{e}_- = (\cos\theta, \sin\theta)^T$, ומסימטריית $K$ וקטור היחידה העצמי הגבוה האורתוגונלי הוא $\mathbf{e}_+ = (-\sin\theta, \cos\theta)^T$ (המקיים $\mathbf{e}_- \cdot \mathbf{e}_+ = 0$).
+          (ג) הטלת $\mathbf{x}(0) = (A, 0)^T$ (בשחרור ממנוחה) על הבסיס האורתונורמלי נותנת $q_-(0) = \mathbf{e}_- \cdot \mathbf{x}(0) = A\cos\theta$ ו-$q_+(0) = \mathbf{e}_+ \cdot \mathbf{x}(0) = -A\sin\theta$. לכן
+          $x_2(t) = q_-(t)\sin\theta + q_+(t)\cos\theta = A\cos\theta\sin\theta\left[\cos(\omega_- t) - \cos(\omega_+ t)\right] = A\sin(2\theta)\sin\!\left(\dfrac{\Delta\omega}{2}t\right)\sin(\bar\omega t)$,
+          בעזרת $2\cos\theta\sin\theta = \sin(2\theta)$ ו-$\cos\alpha - \cos\beta = 2\sin\tfrac{\beta - \alpha}{2}\sin\tfrac{\beta + \alpha}{2}$.
+          במשטר הצימוד החלש ואי-הכוונון הקטן ($\omega_- \approx \omega_+ \approx \wnat$), האנרגיה פרופורציונית לריבוע המשרעת, כך שמשרעת השיא $A_2 = A\sin(2\theta)$ מניבה שבר העברת אנרגיה מרבי
+          $\eta_{\max} = \left(\dfrac{A_2}{A}\right)^2 = \sin^2(2\theta) = \dfrac{(k_c/k)^2}{(\delta/2)^2 + (k_c/k)^2} = \dfrac{1}{1 + \left(\dfrac{k\delta}{2k_c}\right)^2}$.
+      - kind: limit
+        text: >-
+          (1) כוונון מדויק ($\delta = 0$): $2\theta = \pi/2 \implies \theta = \pi/4$ ($\mathbf{e}_\pm = (1, \mp 1)^T/\sqrt{2}$) ו-$\eta_{\max} = 1$ (מעבר אנרגיה של $100\%$, המשחזר את תוצאת הזוג הזהה).
+          (2) אי-כוונון לחצי-העברה ($|k\delta| = 2k_c$): פער התדירויות הלא-מצומד שווה לפיצול הצימוד בתהודה, הנותן $\eta_{\max} = \tfrac12$ (הרוחב המלא בחצי גובה של תהודת ההעברה הוא $\Delta\delta_{\mathrm{FWHM}} = 4k_c/k$).
+          (3) אי-כוונון רחוק ($|k\delta| \gg 2k_c$): $\sin(2\theta) \approx 2k_c/(k|\delta|) \to 0$, $\mathbf{e}_- \to (1, 0)^T$ או $(0, 1)^T$ (האופנים מתמקמים על מסות בודדות), ו-$\eta_{\max} \approx [2k_c/(k\delta)]^2 \to 0$ — מטוטלות שאינן מכווננות יחד מסרבות לחלוק אנרגיה!
+      - kind: result
+        text: >-
+          $\omega_\pm^2 = \wnat^2\left(1 + \tfrac{\delta}{2} + \tfrac{k_c}{k} \pm \sqrt{(\delta/2)^2 + (k_c/k)^2}\right)$ (חצייה נמנעת ב-$\delta = 0$), $\mathbf{e}_- = (\cos\theta, \sin\theta)^T$, $\mathbf{e}_+ = (-\sin\theta, \cos\theta)^T$, ושבר העברת האנרגיה המרבי $\eta_{\max} = \sin^2(2\theta) = \dfrac{1}{1 + [k\delta/(2k_c)]^2}$.
+    source:
+      name: 'MIT 8.03SC Physics III: Vibrations and Waves (OpenCourseWare)'
+      year: 2016
+      problem: 'Unit I, Lectures 4–5 & Problem Set 3: Coupled Oscillators, Normal Modes, and Detuned Energy Transfer'
+      url: 'https://ocw.mit.edu/courses/8-03sc-physics-iii-vibrations-and-waves-fall-2016/'
+      verified: '2026-12-04'
+      adapted: true

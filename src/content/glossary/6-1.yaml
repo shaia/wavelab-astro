@@ -1,0 +1,41 @@
+# Terms introduced in lesson 6.1 (coupled oscillators).
+# Hebrew spellings follow WaveLab's canonical glossary (glossary/terms.yml).
+- id: coupled-oscillators
+  term: { en: coupled oscillators, he: מתנדים מצומדים }
+  definition:
+    en: 'Two or more oscillators connected so each equation of motion contains the other coordinates, written in matrix form as $M\ddot{\mathbf{x}} + K\mathbf{x} = \mathbf{0}$.'
+    he: 'שני מתנדים או יותר המחוברים כך שכל משוואת תנועה מכילה את קואורדינטות האחרים, ונרשמים בצורה מטריצית כ-$M\ddot{\mathbf{x}} + K\mathbf{x} = \mathbf{0}$.'
+  lesson: '6.1'
+- id: normal-mode
+  term: { en: normal mode, he: אופן נורמלי }
+  definition:
+    en: 'A collective motion of a coupled system in which every part oscillates at the same single frequency with a fixed pattern of relative amplitudes and zero energy exchange.'
+    he: 'תנועה קולקטיבית של מערכת מצומדת שבה כל חלק מתנודד באותה תדירות יחידה עם תבנית קבועה של משרעות יחסיות וללא חילופי אנרגיה.'
+  lesson: '6.1'
+- id: normal-coordinates
+  term: { en: normal coordinates, he: קואורדינטות נורמליות }
+  symbol: 'q_\pm'
+  definition:
+    en: 'Linear combinations of the site displacements (such as $q_\pm = (x_1 \pm x_2)/\sqrt{2}$) that diagonalize the stiffness matrix and turn coupled equations into independent single oscillators.'
+    he: 'צירופים ליניאריים של העתקי האתרים (כגון $q_\pm = (x_1 \pm x_2)/\sqrt{2}$) המלכסנים את מטריצת הקשיחות והופכים משוואות מצומדות למתנדים יחידים בלתי תלויים.'
+  lesson: '6.1'
+- id: coupling-strength
+  term: { en: coupling strength, he: חוזק צימוד }
+  symbol: 'k_c/k'
+  definition:
+    en: 'The dimensionless ratio comparing the mode splitting $\Delta\omega$ to the natural frequency $\wnat$ (for identical spring-coupled masses, $\Delta\omega/\wnat \approx k_c/k$ when $k_c \ll k$).'
+    he: 'היחס חסר הממד המשווה את פיצול האופנים $\Delta\omega$ לתדירות העצמית $\wnat$ (עבור מסות זהות מצומדות בקפיץ, $\Delta\omega/\wnat \approx k_c/k$ כאשר $k_c \ll k$).'
+  lesson: '6.1'
+- id: mode-splitting
+  term: { en: mode splitting, he: פיצול אופנים }
+  symbol: '\Delta\omega'
+  definition:
+    en: 'The frequency separation $\Delta\omega = \omega_a - \omega_s$ between normal modes induced by coupling, which sets the full energy-exchange period $T_{\mathrm{ex}} = 2\pi/\Delta\omega$.'
+    he: 'הפרש התדירויות $\Delta\omega = \omega_a - \omega_s$ בין אופנים נורמליים הנוצר מן הצימוד, הקובע את מחזור חילופי האנרגיה המלא $T_{\mathrm{ex}} = 2\pi/\Delta\omega$.'
+  lesson: '6.1'
+- id: avoided-crossing
+  term: { en: avoided crossing, he: חצייה נמנעת }
+  definition:
+    en: 'The repulsion of normal-mode frequencies when two coupled oscillators are detuned through degeneracy: the levels approach to a minimum gap set by the coupling and never intersect.'
+    he: 'דחיית תדירויות האופנים הנורמליים כאשר משנים את כוונון שני מתנדים מצומדים דרך ניוון: הרמות מתקרבות לפער מינימלי שנקבע על ידי הצימוד ולעולם אינן נחתכות.'
+  lesson: '6.1'

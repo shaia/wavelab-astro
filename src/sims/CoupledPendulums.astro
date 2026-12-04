@@ -1,0 +1,7 @@
+---
+/** Interactive two coupled oscillators bench, displacement traces, and site-vs-mode energy bars for lesson MDX: <Spread figure={CoupledPendulums} figureProps={{ start: 'one', kcRatio: 0.05 }}>. */
+import CoupledPendulums, { type CoupledPendulumsProps } from './CoupledPendulums';
+type Props = CoupledPendulumsProps;
+---
+
+<CoupledPendulums client:visible {...Astro.props} />

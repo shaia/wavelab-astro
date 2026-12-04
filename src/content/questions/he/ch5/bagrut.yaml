@@ -1,0 +1,520 @@
+# שאלות החזרה של מודול 05, מבוססות על דף הבעיות של WaveLab
+# (content/en/oscillations/05-impulse-response-problems.md, בעיות 1–4 ו-7).
+# המזהים, הניקוד, היעדים, מפתחות התשובה, סוגי שלבי הפתרון ומשקלי המחוונים זהים במדויק לקובץ באנגלית.
+lang: he
+chapter: 5
+questions:
+  - id: Q-5-bagrut-1
+    type: bagrut
+    level: bagrut
+    title: >-
+      תגובת המדרגה באמצעות קונבולוציה והחריגה
+    prompt: >-
+      מתנד הרמוני מרוסן בעל מסה $m$, מקדם ריסון צמיגי $b$ וקבוע קפיץ $k$ (עם $\gamma \equiv b/m$, $\wnat = \sqrt{k/m}$, $Q = \wnat/\gamma > 1/2$ ו-$\omega_d = \sqrt{\wnat^2 - \gamma^2/4}$) מתחיל ממנוחה בנקודת שיווי המשקל $x = 0$. ברגע $t = 0$ נדלק כוח מדרגה קבוע $F(t) = F_0\Theta(t)$ ונשאר דולק לצמיתות.
+    parts:
+      - label: א
+        type: mc
+        points: 4
+        objectives: [OBJ-5.1-1]
+        prompt: >-
+          לפני חישוב אינטגרל הקונבולוציה, בחנו את תגובת המתקף הסיבתית $G(t) = \dfrac{e^{-\gamma t/2}\sin(\omega_d t)}{m\omega_d}\Theta(t)$ ב-$t = 0^+$. איזה משפט נותן נכונה את כל שלוש התכונות ההתחלתיות של $G(t)$?
+        choices:
+          - text: >-
+              $G(0^+) = 0$, השיפוע ההתחלתי הוא $\dot{G}(0^+) = 1/m$, והשיפוע הזה אינו תלוי לא ב-$k$ ולא ב-$b$.
+            correct: true
+            feedback: >-
+              נכון. ב-$t = 0^+$ מתקיים $\sin(0) = 0$ ולכן $G(0^+) = 0$, וגזירה נותנת $\dot{G}(0^+) = 1/m$: במהלך מתקף יחידה אינפיניטסימלי המסה צוברת תנע $1$ מבלי לזוז עדיין, ולכן לא הקפיץ ולא הבולם יכולים לפעול בזמן המכה.
+          - text: >-
+              $G(0^+) = 1/k$, השיפוע ההתחלתי הוא $\dot{G}(0^+) = 0$, ושניהם תלויים ב-$k$ בלבד.
+            feedback: >-
+              בעיטה רגעית אינה יכולה לשגר גוף בעל מסה מ-$0$ אל $1/k$. היא שומרת על רציפות המיקום ($G(0^+) = 0$) ומעניקה **מהירות** התחלתית $\dot{G}(0^+) = 1/m$.
+          - text: >-
+              $G(0^+) = 0$, השיפוע ההתחלתי הוא $\dot{G}(0^+) = 1/(m\omega_d)$, והוא קטן ככל ש-$k$ גדל.
+            feedback: >-
+              זכרו את כלל השרשרת בגזירת $\sin(\omega_d t)$: יוצא גורם $\omega_d$ המצטמצם עם $\omega_d$ שבמכנה, ומשאיר $\dot{G}(0^+) = 1/m$ ללא תלות ב-$k$.
+          - text: >-
+              $G(0^+) = 0$, השיפוע ההתחלתי הוא $\dot{G}(0^+) = \gamma/(2m)$, המתאפס כאשר $b = 0$.
+            feedback: >-
+              גזירת $e^{-\gamma t/2}\sin(\omega_d t)$ ב-$t = 0^+$ מכפילה את $-\gamma/2$ ב-$\sin(0) = 0$ ואת $\omega_d$ ב-$\cos(0) = 1$, ומשאירה $\dot{G}(0^+) = 1/m$ לכל $b \ge 0$.
+
+      - label: ב
+        type: numeric
+        points: 5
+        objectives: [OBJ-5.1-2]
+        prompt: >-
+          עבור מתנד בתת-ריסון בעל $Q = 10$, חשבו את החריגה היחסית $\exp\!\big(-\pi\gamma/(2\omega_d)\big) = \exp\!\big(-\pi/\sqrt{4Q^2 - 1}\big)$ של תגובת המדרגה מעל שיווי המשקל החדש $F_0/k$, מבוטאת באחוזים.
+        answer: 85.4
+        unit: '%'
+        tolerance: 0.03
+        correctFeedback: >-
+          עבור $Q = 10$ מתקיים $\sqrt{4Q^2 - 1} = \sqrt{399} \approx 19.975$, ולכן $\exp(-\pi/19.975) = \exp(-0.1573) \approx 0.8545 = 85.4\%$. המסה נעה כמעט פי שניים משיווי המשקל הסופי $F_0/k$ לפני שהיא דועכת.
+        wrongFeedback: >-
+          חשבו את $\exp\!\big(-\pi/\sqrt{4Q^2 - 1}\big)$ עבור $Q = 10$ והכפילו ב-$100$ כדי לבטא את החריגה היחסית באחוזים.
+        commonWrong:
+          - value: 0
+            feedback: >-
+              גלישה מונוטונית ללא חריגה מתרחשת רק בריסון קריטי ($Q = 1/2$) או כבד ממנו. ב-$Q = 10$ המסה מגיעה אל $F_0/k$ במהירות ניכרת וחורגת ממנו ב-$85.4\%$.
+            misconception: MC-response-follows-force-shape
+          - value: 185.4
+            feedback: >-
+              $185.4\%$ הוא יחס ההעתק השיאי הכולל $x_{\max}/(F_0/k) = 1 + 0.854$. ה**חריגה היחסית** מעל $F_0/k$ היא העודף בלבד: $85.4\%$.
+          - value: 14.6
+            feedback: >-
+              $14.6\% = 1 - \exp(-\pi/\sqrt{399})$ היא שארית שתי בעיטות במרווח חצי מחזור, לא חריגת תגובת המדרגה $\exp(-\pi/\sqrt{399}) = 85.4\%$.
+
+      - label: ג
+        type: open
+        points: 8
+        objectives: [OBJ-5.1-1, OBJ-5.1-2]
+        prompt: >-
+          חשבו ישירות את אינטגרל הקונבולוציה $x(t) = \int_0^t G(t - t')F_0\,\mathrm{d}t'$ עבור $t \ge 0$ כדי להוכיח שמתקיים
+          $$x(t) = \frac{F_0}{k}\left[1 - e^{-\gamma t/2}\left(\cos\omega_d t + \frac{\gamma}{2\omega_d}\sin\omega_d t\right)\right].$$
+          בדקו את ממדי התוצאה ואמתו את שני הגבולות המיידיים $t \to \infty$ ו-$\gamma \to 0$.
+        solution:
+          - kind: law
+            text: >-
+              מליניאריות, אינווריאנטיות בזמן וסיבתיות מתקיים $x(t) = \int_0^t G(t - t')F_0\,\mathrm{d}t'$ עם $G(u) = \dfrac{e^{-\gamma u/2}\sin(\omega_d u)}{m\omega_d}$ עבור $u \ge 0$.
+          - kind: manipulation
+            text: >-
+              מציבים $u = t - t'$ ($\mathrm{d}t' = -\mathrm{d}u$, הגבולות $t \to 0$ הופכים ל-$0 \to t$):
+              $x(t) = \dfrac{F_0}{m\omega_d}\int_0^t e^{-au}\sin(\omega_d u)\,\mathrm{d}u$, כאשר $a \equiv \gamma/2$.
+              בעזרת $\int e^{-au}\sin(\omega_d u)\,\mathrm{d}u = \dfrac{e^{-au}(-a\sin\omega_d u - \omega_d\cos\omega_d u)}{a^2 + \omega_d^2}$ (שניתן לאמת ישירות בגזירה, או דרך $\Imag\int e^{(-a + \ii\omega_d)u}\,\mathrm{d}u$) יחד עם $a^2 + \omega_d^2 = \dfrac{\gamma^2}{4} + \left(\wnat^2 - \dfrac{\gamma^2}{4}\right) = \wnat^2 = \dfrac{k}{m}$:
+              $x(t) = \dfrac{F_0}{m\omega_d\wnat^2}\left[\omega_d - e^{-\gamma t/2}\left(\omega_d\cos\omega_d t + \dfrac{\gamma}{2}\sin\omega_d t\right)\right] = \dfrac{F_0}{k}\left[1 - e^{-\gamma t/2}\left(\cos\omega_d t + \dfrac{\gamma}{2\omega_d}\sin\omega_d t\right)\right]$.
+          - kind: units
+            text: >-
+              $[F_0/k] = \mathrm{N}/(\mathrm{N\,m^{-1}}) = \mathrm{m}$, ואילו $\gamma/\omega_d$, $\gamma t$ ו-$\omega_d t$ הם כולם חסרי ממד, ולכן $[x(t)] = \mathrm{m}$.
+          - kind: limit
+            text: >-
+              כאשר $t \to \infty$, $e^{-\gamma t/2} \to 0$, ומתקבל $x(\infty) = F_0/k$ (שיווי משקל סטטי של חוק הוק). כאשר $\gamma \to 0$, $\omega_d \to \wnat$ ו-$\gamma/(2\omega_d) \to 0$, ומתקבל $x(t) \to \dfrac{F_0}{k}(1 - \cos\wnat t)$ — תנודה לא מרוסנת בין $0$ ל-$2F_0/k$ סביב $F_0/k$.
+          - kind: result
+            text: >-
+              $x(t) = \dfrac{F_0}{k}\left[1 - e^{-\gamma t/2}\left(\cos\omega_d t + \dfrac{\gamma}{2\omega_d}\sin\omega_d t\right)\right]$, עם $[x] = \mathrm{m}$, $x(\infty) = F_0/k$, ובגבול ללא ריסון $(F_0/k)(1 - \cos\wnat t)$.
+        rubric:
+          - text: >-
+              מחליף משתנה ל-$u = t - t'$ ומחשב את $\int_0^t e^{-\gamma u/2}\sin(\omega_d u)\,\mathrm{d}u$ בצורה מדויקת (בחלקים או באקספוננטים מרוכבים).
+            weight: 3
+          - text: >-
+              משתמש ב-$(\gamma/2)^2 + \omega_d^2 = \wnat^2 = k/m$ כדי לפשט את המקדם אל $F_0/k$ ולקבל את הביטוי המדויק בסוגריים.
+            weight: 3
+          - text: >-
+              בודק יחידות ($[F_0/k] = \mathrm{m}$) ומאמת את שני הגבולות המיידיים $t \to \infty$ ($F_0/k$) ו-$\gamma \to 0$ ($(F_0/k)(1 - \cos\wnat t)$).
+            weight: 2
+
+      - label: ד
+        type: open
+        points: 8
+        objectives: [OBJ-5.1-2]
+        prompt: >-
+          אתרו את המקסימום הראשון $t_1 > 0$ של תגובת המדרגה $x(t)$ והוכיחו שהחריגה היחסית $\dfrac{x(t_1) - F_0/k}{F_0/k}$ שווה ל-$\exp\!\left(-\dfrac{\pi\gamma}{2\omega_d}\right) = \exp\!\left(-\dfrac{\pi}{\sqrt{4Q^2 - 1}}\right)$, פונקציה של $Q$ בלבד. מחט גלוונומטר חייבת להגיע לקריאתה הסופית מהר ככל האפשר בלי לחלוף מעליה לעולם: ציינו את ה-$Q$ הנדרש, ובצעו **בדיקות גבול** עבור $Q \to \infty$ (ללא ריסון) ו-$Q \to (1/2)^+$ (התקרבות לריסון קריטי), תוך הסבר מה קורה עבור $Q$ מעט מתחת ל-$1/2$.
+        solution:
+          - kind: law
+            text: >-
+              לפי המשפט היסודי של החדו״א על $x(t) = F_0\int_0^t G(u)\,\mathrm{d}u$ (או גזירה ישירה של סעיף ג), המהירות היא $\dot{x}(t) = F_0 G(t) = \dfrac{F_0}{m\omega_d}e^{-\gamma t/2}\sin(\omega_d t)$.
+          - kind: manipulation
+            text: >-
+              נקודות קיצון מתקבלות כאשר $\dot{x}(t) = 0 \implies \sin(\omega_d t) = 0$, כך שהמקסימום החיובי הראשון נוחת ב-$\omega_d t_1 = \pi \implies t_1 = \dfrac{\pi}{\omega_d} = \dfrac{T_d}{2}$ (חצי מחזור מרוסן).
+              הערכת $x(t_1)$ עם $\cos(\pi) = -1$ ו-$\sin(\pi) = 0$:
+              $x(t_1) = \dfrac{F_0}{k}\left[1 - e^{-\pi\gamma/(2\omega_d)}(-1 + 0)\right] = \dfrac{F_0}{k}\left[1 + e^{-\pi\gamma/(2\omega_d)}\right]$.
+              מכאן שהחריגה היחסית היא $\delta_{\mathrm{os}} = \dfrac{x(t_1) - F_0/k}{F_0/k} = \exp\!\left(-\dfrac{\pi\gamma}{2\omega_d}\right)$.
+              הצבת $\omega_d = \sqrt{\wnat^2 - \gamma^2/4} = \dfrac{\gamma}{2}\sqrt{4Q^2 - 1}$ נותנת $\dfrac{\pi\gamma}{2\omega_d} = \dfrac{\pi}{\sqrt{4Q^2 - 1}}$, ולכן $\delta_{\mathrm{os}} = \exp\!\left(-\dfrac{\pi}{\sqrt{4Q^2 - 1}}\right)$ תלויה ב-$Q$ בלבד.
+              עבור מחט הגלוונומטר, **ריסון קריטי** $Q = 1/2$ ($\gamma = 2\wnat$) מעניק את ההתקרבות המהירה ביותר ללא כל חריגה.
+          - kind: limit
+            text: >-
+              (1) גבול ללא ריסון $Q \to \infty$: $\pi/\sqrt{4Q^2 - 1} \to 0$, ולכן $\delta_{\mathrm{os}} \to e^0 = 1$ (חריגה של $100\%$, שיא ב-$2F_0/k$ כמו בסעיף ג).
+              (2) גבול הריסון הקריטי $Q \to (1/2)^+$: $\sqrt{4Q^2 - 1} \to 0^+$, כך ש-$\delta_{\mathrm{os}} = \exp(-\pi/\sqrt{4Q^2 - 1}) \to 0$ במהירות מעריכית (מהר יותר מכל חזקה של $Q - 1/2$); מעט מעל $1/2$ החריגה כבר זעירה (למשל ב-$Q = 0.55$, $\delta_{\mathrm{os}} \approx 0.1\%$). עבור $Q < 1/2$ (ריסון-יתר), החריגה נשארת אפס זהותית, **אך** השורש האיטי של ריסון-היתר $|r_+| < \wnat$ גורם למחט להזדחל אל קריאתה לאט יותר מאשר ב-$Q = 1/2$.
+          - kind: result
+            text: >-
+              $t_1 = \pi/\omega_d$ עם חריגה יחסית $\exp\!\big(-\pi/\sqrt{4Q^2 - 1}\big)$; יש לבחור $Q = 1/2$ (ריסון קריטי) לגלוונומטר המהיר ביותר ללא חריגה, שכן $Q \to \infty$ נותן $100\%$ חריגה, $Q \to (1/2)^+$ מאפס את החריגה במהירות, ו-$Q < 1/2$ נשאר ללא חריגה אך מתייצב לאט יותר.
+        rubric:
+          - text: >-
+              מוצא ש-$\dot{x}(t) = F_0 G(t)$ (או גוזר את $x(t)$) ומאתר את המקסימום הראשון ב-$t_1 = \pi/\omega_d$.
+            weight: 3
+          - text: >-
+              מחשב את $x(t_1)$ כדי להוכיח שהחריגה היחסית $\exp(-\pi\gamma/(2\omega_d)) = \exp(-\pi/\sqrt{4Q^2 - 1})$ תלויה ב-$Q$ בלבד.
+            weight: 3
+          - text: >-
+              בוחר $Q = 1/2$ לגלוונומטר ומאמת את שני הגבולות $Q \to \infty$ ($100\%$) ו-$Q \to (1/2)^+$ (התאפסות מהירה של החריגה, והתייצבות איטית עבור $Q < 1/2$).
+            weight: 2
+
+  - id: Q-5-bagrut-2
+    type: bagrut
+    level: bagrut
+    title: >-
+      שתי בעיטות מתוזמנות ותזמון מיטבי
+    prompt: >-
+      מתנד בתת-ריסון ($m$, $\gamma = b/m$, $\wnat = \sqrt{k/m}$, $Q = \wnat/\gamma > 1/2$, $\omega_d = \sqrt{\wnat^2 - \gamma^2/4}$, $T_d = 2\pi/\omega_d$) מתחיל ממנוחה בנקודת שיווי המשקל. הוא מקבל שתי בעיטות קצרות זהות, כל אחת בעלת מתקף $J$: הראשונה ב-$t = 0$ והשנייה זמן $\tau > 0$ מאוחר יותר, כך ש-$F(t) = J\,\delta(t) + J\,\delta(t - \tau)$.
+    parts:
+      - label: א
+        type: mc
+        points: 4
+        objectives: [OBJ-5.1-2, OBJ-5.1-4]
+        prompt: >-
+          במהלך פרק הזמן $0 < t < \tau$, לפני הגעת הבעיטה השנייה, כיצד נראה ההעתק $x(t)$ בהשוואה לתגובה של בעיטה בודדת, ומדוע?
+        choices:
+          - text: >-
+              הוא שווה **זהותית** ל-$J\,G(t)$, בלתי תלוי ב-$\tau$ לחלוטין, משום שסיבתיות ($G(t - \tau) = 0$ עבור $t < \tau$) אוסרת כל השפעה של הבעיטה העתידית השנייה.
+            correct: true
+            feedback: >-
+              נכון. סופרפוזיציה נותנת $x(t) = J\,G(t) + J\,G(t - \tau)$, ומכיוון ש-$G$ סיבתית לחלוטין, $G(t - \tau) = 0$ לכל $t < \tau$. המסה אינה יכולה לחזות את הבעיטה השנייה לפני $t = \tau$.
+          - text: >-
+              הוא כבר קטן מעט מ-$J\,G(t)$ אם $\tau = T_d/2$, מפני שהתאבכות הורסת מתחילה לפני $t = \tau$.
+            feedback: >-
+              התאבכות הורסת בין שתי התגובות מתחילה **רק ב-$t = \tau$** ברגע שהבעיטה השנייה אכן מתרחשת. לפני $t = \tau$ האיבר השני הוא אפס זהותית מסיבתיות.
+          - text: >-
+              הוא שווה ל-$2J\,G(t)$, משום שהמתקף הכולל המועבר לאורך כל הזמנים הוא $2J$.
+            feedback: >-
+              המתקף הכולל לאורך כל הזמנים הוא אמנם $2J$, **אך** ב-$t < \tau$ הבעיטה השנייה טרם התרחשה; סיבתיות מאפשרת ל-$x(t)$ להיות תלוי רק במתקפים ב-$t' \le t$.
+          - text: >-
+              הוא שווה ל-$0$ עד $t = \tau$, מפני שהמתנד ממתין לשני המתקפים לפני שהוא מתחיל להתנודד.
+            feedback: >-
+              הבעיטה הראשונה ב-$t = 0$ פותחת מיד את הדעיכה החופשית הסיבתית $J\,G(t)$ לכל $t > 0$.
+
+      - label: ב
+        type: numeric
+        points: 5
+        objectives: [OBJ-5.1-2]
+        prompt: >-
+          עבור $Q = 10$ ומרווח של מחזור שלם $\tau = T_d = 2\pi/\omega_d$, מהו היחס חסר הממד $R(T_d)$ בין מעטפת התנודה מיד לאחר הבעיטה השנייה ($t = T_d^+$) לבין מעטפת של בעיטה בודדת?
+        answer: 1.73
+        unit: ''
+        tolerance: 0.03
+        correctFeedback: >-
+          לאחר מחזור שלם אחד $T_d$, שתי הבעיטות מתנודדות באותו מופע ($\sin(\omega_d t - 2\pi) = \sin(\omega_d t)$), בעוד הבעיטה הראשונה דעכה בגורם $\exp(-\gamma T_d/2) = \exp(-2\pi/\sqrt{4Q^2 - 1})$. ב-$Q = 10$, $\exp(-2\pi/\sqrt{399}) \approx 0.730$, מה שנותן $R(T_d) = 1 + 0.730 = 1.73$.
+        wrongFeedback: >-
+          חברו את משרעת היחידה של הבעיטה השנייה הטרייה אל המשרעת הדעוכה $\exp(-\gamma T_d/2) = \exp(-2\pi/\sqrt{4Q^2 - 1})$ של הבעיטה הראשונה ב-$Q = 10$.
+        commonWrong:
+          - value: 2
+            feedback: >-
+              $2.0$ מתעלם מהריסון במהלך המחזור הראשון $T_d$. ב-$Q = 10$ הבעיטה הראשונה דועכת ל-$0.73$ לפני הגעת השנייה, ולכן מקבלים $1 + 0.73 = 1.73$ ולא $2.0$.
+          - value: 0.73
+            feedback: >-
+              $0.73 = e^{-\gamma T_d/2}$ היא המשרעת הדעוכה של הבעיטה הראשונה לבדה. חיבור הבעיטה השנייה באותו מופע נותן $1 + 0.73 = 1.73$.
+          - value: 0.15
+            feedback: >-
+              $0.15 \approx 1 - e^{-\pi/(2Q)}$ היא השארית ב**חצי מחזור** ($\tau = T_d/2$) במופע הפוך, לא הסכום הבונה במחזור שלם ($\tau = T_d$) השווה $1 + e^{-\pi/Q} = 1.73$.
+
+      - label: ג
+        type: open
+        points: 8
+        objectives: [OBJ-5.1-2]
+        prompt: >-
+          עבור $t > \tau$, רשמו את $x(t) = J\,G(t) + J\,G(t - \tau)$ במונחי $s = t - \tau > 0$ כסינוס דועך יחיד $\dfrac{J}{m\omega_d}R(\tau)\,e^{-\gamma s/2}\sin(\omega_d s + \alpha)$, וגזרו את נוסחת יחס המעטפת המדויקת
+          $$R(\tau) = \sqrt{1 + 2e^{-\gamma\tau/2}\cos(\omega_d\tau) + e^{-\gamma\tau}}.$$
+          חשבו את $R(T_d/2)$ עבור $Q = 10$, הסבירו מדוע מרווח של חצי מחזור אינו מבטל את התנועה לחלוטין באף $Q$ סופי, וציינו שתי דרכים נפרדות להשיג ביטול מדויק עבור $t > T_d/2$.
+        solution:
+          - kind: law
+            text: >-
+              מסופרפוזיציה ואינווריאנטיות בזמן מתקיים $x(t) = J\,G(t) + J\,G(t - \tau)$ עבור $t > \tau$, כאשר $G(u) = \dfrac{e^{-\gamma u/2}\sin(\omega_d u)}{m\omega_d}$.
+          - kind: manipulation
+            text: >-
+              מציבים $s = t - \tau > 0$ כך ש-$t = s + \tau$, ומוציאים גורם דעיכה משותף $e^{-\gamma s/2}$:
+              $x(s + \tau) = \dfrac{J}{m\omega_d}e^{-\gamma s/2}\left[e^{-\gamma\tau/2}\sin(\omega_d s + \omega_d\tau) + \sin(\omega_d s)\right]$.
+              הסוגריים הם סופרפוזיציה של שני סינוסים בני אותה תדירות בעלי משרעות $A_1 = e^{-\gamma\tau/2}$ ו-$A_2 = 1$ והפרש מופע $\delta = \omega_d\tau$. לפי חיבור פאזורים (או פתיחת $\sin(\omega_d s + \omega_d\tau) = \sin\omega_d s\cos\omega_d\tau + \cos\omega_d s\sin\omega_d\tau$), המשרעת המשותפת היא
+              $R(\tau) = \sqrt{(1 + e^{-\gamma\tau/2}\cos\omega_d\tau)^2 + (e^{-\gamma\tau/2}\sin\omega_d\tau)^2} = \sqrt{1 + 2e^{-\gamma\tau/2}\cos(\omega_d\tau) + e^{-\gamma\tau}}$,
+              עם מופע $\tan\alpha = \dfrac{e^{-\gamma\tau/2}\sin(\omega_d\tau)}{1 + e^{-\gamma\tau/2}\cos(\omega_d\tau)}$.
+          - kind: formula
+            text: >-
+              עבור $\tau = T_d/2 = \pi/\omega_d$, $\cos(\pi) = -1$, ולכן $R(T_d/2) = \sqrt{(1 - e^{-\gamma T_d/4})^2} = 1 - \exp\!\left(-\dfrac{\pi\gamma}{2\omega_d}\right) = 1 - \exp\!\left(-\dfrac{\pi}{\sqrt{4Q^2 - 1}}\right)$. ב-$Q = 10$, $R(T_d/2) = 1 - 0.8545 \approx 0.146 \approx 15\%$. מכיוון ש-$e^{-\gamma T_d/4} < 1$ בכל $Q$ סופי, הבעיטה הראשונה כבר הצטמקה לפני שהשנייה מגיעה, כך ששתי בעיטות שוות במופע הפוך אינן יכולות להתחסר לאפס. ביטול מדויק ($x(t) = 0$ עבור $t > T_d/2$) מתקבל או (א) בגבול ללא ריסון $Q \to \infty$ ($\gamma = 0$), או (ב) בכל $Q$ סופי על ידי הקטנת המתקף השני אל $J_2 = J\exp\!\big(-\pi\gamma/(2\omega_d)\big)$ כך שיתאים למשרעת הדעוכה של הראשון.
+          - kind: result
+            text: >-
+              $R(\tau) = \sqrt{1 + 2e^{-\gamma\tau/2}\cos(\omega_d\tau) + e^{-\gamma\tau}}$, הנותן $R(T_d/2) = 1 - \exp(-\pi/\sqrt{4Q^2 - 1}) \approx 0.146$ ב-$Q = 10$; ריסון סופי מונע ביטול מדויק לבעיטות שוות, הדורש $\gamma \to 0$ או בעיטה שנייה מוחלשת $J_2 = J\exp(-\pi\gamma/(2\omega_d))$.
+        rubric:
+          - text: >-
+              מוציא $e^{-\gamma(t-\tau)/2}$ כגורם משותף ומפעיל חיבור פאזורים/טריגונומטרי לגזירת $R(\tau) = \sqrt{1 + 2e^{-\gamma\tau/2}\cos(\omega_d\tau) + e^{-\gamma\tau}}$.
+            weight: 3
+          - text: >-
+              מחשב $R(T_d/2) = 1 - \exp(-\pi/\sqrt{4Q^2 - 1}) \approx 0.15$ ב-$Q = 10$ ומסביר בבירור מדוע ריסון סופי מונע ביטול מדויק.
+            weight: 3
+          - text: >-
+              מזהה את שני תנאי הביטול המדויק: היעדר ריסון ($Q \to \infty$) או הקטנת הבעיטה השנייה ל-$J_2 = J\exp(-\pi\gamma/(2\omega_d))$.
+            weight: 2
+
+      - label: ד
+        type: open
+        points: 8
+        objectives: [OBJ-5.1-2, OBJ-5.1-4]
+        prompt: >-
+          מותר לכם לבחור את $\tau \ge 0$ בחופשיות כדי להגדיל ככל האפשר את יחס המעטפת $R(\tau)$ מיד לאחר הבעיטה השנייה עבור שתי בעיטות במתקף קבוע $J$. האם $\tau = T_d$ מיטבי? גזרו את $R(\tau)^2$ לפי $\tau$ כדי להוכיח את תשובתכם הן **גלובלית** (על פני כל $\tau \ge 0$) והן **מקומית** (בקרבת $\tau \approx T_d$), זהו את שתי ההשפעות הפיזיקליות המתחרות, ובצעו **בדיקות גבול** עבור $Q \to \infty$ ($\gamma \to 0$) ועבור $\tau \to \infty$.
+        solution:
+          - kind: law
+            text: >-
+              מתחילים מ-$R(\tau)^2 = 1 + 2e^{-\gamma\tau/2}\cos(\omega_d\tau) + e^{-\gamma\tau}$, המאזן שתי השפעות מתחרות: **התאמת מופע** $\cos(\omega_d\tau)$ (המעדיפה $\tau = 0, T_d, 2T_d, \dots$) מול **דעיכה מעריכית** $e^{-\gamma\tau/2}$ של הבעיטה הראשונה (המעדיפה $\tau$ קטן יותר).
+          - kind: manipulation
+            text: >-
+              **מקסימום גלובלי:** מכיוון ש-$\cos(\omega_d\tau) \le 1$ ו-$e^{-\gamma\tau/2} \le 1$ לכל $\tau \ge 0$ (ובאי-שוויון חד $< 1$ עבור $\tau > 0$), מתקיים $R(\tau) \le 1 + e^{-\gamma\tau/2} \le 2$, עם מקסימום גלובלי יחיד $R(0) = 2$ ב-$\tau = 0$ (מספקים את שתי הבעיטות יחד לפני שדועכת אנרגיה כלשהי!).
+              **התנהגות מקומית ליד $\tau = T_d$:** גוזרים את $R(\tau)^2$:
+              $\dfrac{\mathrm{d}}{\mathrm{d}\tau}[R(\tau)^2] = -e^{-\gamma\tau/2}\left[\gamma\cos(\omega_d\tau) + 2\omega_d\sin(\omega_d\tau) + \gamma e^{-\gamma\tau/2}\right]$.
+              מעריכים בדיוק ב-$\tau = T_d = 2\pi/\omega_d$ (שם $\cos 2\pi = 1$ ו-$\sin 2\pi = 0$):
+              $\left.\dfrac{\mathrm{d}(R^2)}{\mathrm{d}\tau}\right|_{\tau = T_d} = -\gamma e^{-\gamma T_d/2}\left(1 + e^{-\gamma T_d/2}\right) < 0$.
+              מכיוון שהשיפוע **שלילי ממש** ב-$\tau = T_d$, $\tau = T_d$ **אינו** אפילו מקסימום מקומי! איפוס הנגזרת דורש $\sin(\omega_d\tau) = -\dfrac{\gamma}{2\omega_d}\big(\cos(\omega_d\tau) + e^{-\gamma\tau/2}\big) < 0$, הממקם את המקסימום המקומי **מעט מוקדם מ-$T_d$** (בשיעור $\Delta\tau \approx \gamma/\omega_d^2 \sim T_d/(2\pi Q)$ ב-$Q$ גבוה): הקדמה זעירה מקריבה הפסד מסדר שני בהתאמת הקוסינוס כדי להרוויח חיסכון מסדר ראשון בדעיכה!
+          - kind: limit
+            text: >-
+              (1) גבול ללא ריסון $Q \to \infty$ ($\gamma \to 0$): קנס הדעיכה נעלם, $\left.\mathrm{d}(R^2)/\mathrm{d}\tau\right|_{T_d} \to 0$, המקסימום המקומי נע אל $\tau = T_d$, וכל כפולת מחזור שלמה $\tau = n T_d$ משתווה למקסימום הגלובלי $R = 2$.
+              (2) גבול השהיה ארוכה $\tau \to \infty$ ($\gamma\tau \gg 1$): $e^{-\gamma\tau/2} \to 0$, כך ש-$R(\tau) \to 1$ ללא תלות במופע — הבעיטה הראשונה כבר דעכה לחלוטין לפני הגעת השנייה, ומשאירה בעיטה טרייה יחידה.
+          - kind: result
+            text: >-
+              $\tau = T_d$ אינו מיטבי לא גלובלית ולא מקומית: המקסימום הגלובלי הוא $\tau = 0$ ($R = 2$), והשיא המקומי ליד מחזור אחד יושב מוקדם ממש מ-$T_d$ מפני ש-$\left.\mathrm{d}(R^2)/\mathrm{d}\tau\right|_{T_d} = -\gamma e^{-\gamma T_d/2}(1 + e^{-\gamma T_d/2}) < 0$; כאשר $Q \to \infty$ כל $\tau = nT_d$ שווים ל-$R = 2$, ואילו כאשר $\tau \to \infty$, $R \to 1$.
+        rubric:
+          - text: >-
+              מזהה את שתי ההשפעות המתחרות (התאמת מופע מול דעיכה) ומוכיח ש-$\tau = 0$ ($R = 2$) הוא המקסימום הגלובלי היחיד עבור $\gamma > 0$.
+            weight: 3
+          - text: >-
+              גוזר את $R(\tau)^2$ כדי להראות $\left.\mathrm{d}(R^2)/\mathrm{d}\tau\right|_{T_d} < 0$, ומוכיח שהשיא המקומי יושב מוקדם ממש מ-$T_d$.
+            weight: 3
+          - text: >-
+              מבצע את שתי בדיקות הגבול: $Q \to \infty$ (השיא המקומי חוזר ל-$T_d$ עם $R = 2$) ו-$\tau \to \infty$ ($R \to 1$, הבעיטה הראשונה נשכחה).
+            weight: 2
+
+  - id: Q-5-bagrut-3
+    type: bagrut
+    level: bagrut
+    title: >-
+      תגובת תדר, סימן הצמוד ומעגל ה-⁦RLC⁩ הטורי
+    prompt: >-
+      מעגל $RLC$ טורי בעל השראות $L = 10\,\mathrm{mH}$, התנגדות $R = 2.0\,\Omega$ וקיבול $C = 1.0\,\mu\mathrm{F}$ מונע על ידי מקור מתח $V(t)$, כך שמטען הקבל $q(t)$ מקיים $L\ddot{q} + R\dot{q} + (1/C)q = V(t)$ — משוואה זהה בצורתה למתנד המכני $m\ddot{x} + b\dot{x} + kx = F(t)$. לאורך כל השאלה השתמשו במוסכמת התמרת פורייה קדימה של הקורס $\hat{f}(\omega) = \int_{-\infty}^{\infty} f(t)e^{-\ii\omega t}\,\mathrm{d}t$.
+    parts:
+      - label: א
+        type: mc
+        points: 4
+        objectives: [OBJ-5.1-3]
+        prompt: >-
+          התמרת פורייה של תגובת המתקף המכנית היא $H(\omega) = \hat{G}(\omega) = \dfrac{1/m}{\wnat^2 - \omega^2 + \ii\gamma\omega}$, ואילו פאזור המצב המתמיד של מודול 02 עבור $F(t) = \Real[F_0 e^{-\ii\omega t}]$ הוא $X(\omega) = \dfrac{F_0/m}{\wnat^2 - \omega^2 - \ii\gamma\omega}$. איזה משפט מקשר נכונה בין $X(\omega)$ ל-$H(\omega)$?
+        choices:
+          - text: >-
+              $X(\omega) = F_0 H(\omega)^* = F_0 H(-\omega)$, משום שגורם הזמן של הקורס $e^{-\ii\omega t}$ תופס את מחצית $-\omega$ של ספקטרום פורייה קדימה וממשיות $G(t)$ כופה $H(-\omega) = H(\omega)^*$.
+            correct: true
+            feedback: >-
+              נכון. תחת $\hat{f}(\omega) = \int f(t)e^{-\ii\omega t}\,\mathrm{d}t$, אות הרמוני $e^{-\ii\omega_1 t}$ מייצר שיא דלתא ב-$\omega = -\omega_1$, כך ש-$\hat{x} = H\hat{F}$ משקללת את פאזור הקורס ב-$H(-\omega_1) = H(\omega_1)^*$.
+          - text: >-
+              $X(\omega) = F_0 H(\omega)$ ישירות, והסימן ההפוך על $\ii\gamma\omega$ הוא קירוב זניח.
+            feedback: >-
+              הסימן ההפוך הופך פיגור מופע ל**הקדמת** מופע — שגיאה איכותית שהופכת תגובה סיבתית ללא-סיבתית! הקשר המדויק הוא $X(\omega) = F_0 H(\omega)^*$.
+          - text: >-
+              $X(\omega) = -F_0 H(\omega)$, מפני שהכוח המחזיר $-kx$ נושא סימן מינוס.
+            feedback: >-
+              הכפלה ב-$-1$ הופכת גם את החלק הממשי $\wnat^2 - \omega^2$ ולא רק את $\ii\gamma\omega$. השוואת המכנים מראה שרק $\ii\gamma\omega$ מחליף סימן, וזוהי הצמדה מרוכבת: $X(\omega) = F_0 H(\omega)^*$.
+          - text: >-
+              אין קשר בין $X(\omega)$ ל-$H(\omega)$ מפני ש-$X(\omega)$ חל על אילוצים מחזוריים ואילו $H(\omega)$ חל רק על פולסים לא-מחזוריים.
+            feedback: >-
+              שניהם מתארים בדיוק את אותה מערכת ליניארית קבועה בזמן! מצב מתמיד סינוסואידי הוא פשוט הערכת פונקציית התמסורת בתדירות יחידה, הנותנת $X(\omega) = F_0 H(-\omega) = F_0 H(\omega)^*$.
+
+      - label: ב
+        type: numeric
+        points: 5
+        objectives: [OBJ-5.1-5]
+        prompt: >-
+          עבור מעגל ה-$RLC$ הטורי ($L = 10\,\mathrm{mH}$, $R = 2.0\,\Omega$, $C = 1.0\,\mu\mathrm{F}$), חשבו את תדירות התהודה המחזורית העצמית $f_0 = \wnat/(2\pi)$ ב-$\mathrm{kHz}$.
+        answer: 1.59
+        unit: kHz
+        tolerance: 0.03
+        correctFeedback: >-
+          תרגום $\wnat = \sqrt{k/m}$ נותן $\wnat = \dfrac{1}{\sqrt{LC}} = \dfrac{1}{\sqrt{(1.0 \times 10^{-2}\,\mathrm{H})(1.0 \times 10^{-6}\,\mathrm{F})}} = 1.0 \times 10^4\,\mathrm{rad\,s^{-1}}$, ולכן $f_0 = \dfrac{1.0 \times 10^4}{2\pi} \approx 1592\,\mathrm{Hz} = 1.59\,\mathrm{kHz}$.
+        wrongFeedback: >-
+          חשבו את $\wnat = 1/\sqrt{LC}$ ב-$\mathrm{rad\,s^{-1}}$, חלקו ב-$2\pi$ לקבלת $f_0$ ב-$\mathrm{Hz}$, ובטאו את התוצאה ב-$\mathrm{kHz}$.
+        commonWrong:
+          - value: 10
+            feedback: >-
+              $10 \times 10^3\,\mathrm{rad\,s^{-1}} = 1/\sqrt{LC}$ היא התדירות ה**זוויתית** $\wnat$. חלקו ב-$2\pi$ כדי להמיר לתדירות מחזורית $f_0 = 1.59\,\mathrm{kHz}$.
+          - value: 1592
+            feedback: >-
+              $1592\,\mathrm{Hz}$ היא התדירות בהרץ. חלקו ב-$1000$ כדי לבטא את התשובה ב-$\mathrm{kHz}$: $1.59\,\mathrm{kHz}$.
+          - value: 3.18
+            feedback: >-
+              $3.18\,\mathrm{kHz} = 1/(\pi\sqrt{LC})$ מחלק ב-$\pi$ במקום ב-$2\pi$. חלקו את $\wnat$ ב-$2\pi$ לקבלת $1.59\,\mathrm{kHz}$.
+
+      - label: ג
+        type: open
+        points: 8
+        objectives: [OBJ-5.1-3]
+        prompt: >-
+          חשבו ישירות את אינטגרל פורייה קדימה $H(\omega) = \hat{G}(\omega) = \int_0^\infty G(t)e^{-\ii\omega t}\,\mathrm{d}t$ מתוך $G(t) = \dfrac{e^{-\gamma t/2}\sin(\omega_d t)}{m\omega_d}\Theta(t)$ על ידי פיצול $\sin(\omega_d t)$ לאקספוננטים מרוכבים והפעלה כפולה של זוג המעריכית החד-צדדית ממודול 04. אשרו את הסימן $+\ii\gamma\omega$ במכנה ואמתו את יחידות ה-⁦SI⁩ של $H(\omega)$.
+        solution:
+          - kind: law
+            text: >-
+              משתמשים בזהות אוילר $\sin(\omega_d t) = \dfrac{e^{+\ii\omega_d t} - e^{-\ii\omega_d t}}{2\ii}$ ובזוג המעריכית החד-צדדית $\int_0^\infty e^{-\alpha t}\,\mathrm{d}t = \dfrac{1}{\alpha}$ עבור $\Real(\alpha) > 0$.
+          - kind: manipulation
+            text: >-
+              מציבים את $\sin(\omega_d t)$ לתוך ההתמרה קדימה:
+              $H(\omega) = \dfrac{1}{2\ii m\omega_d}\int_0^\infty \left[e^{-(\gamma/2 + \ii(\omega - \omega_d))t} - e^{-(\gamma/2 + \ii(\omega + \omega_d))t}\right]\mathrm{d}t$.
+              מכיוון ש-$\gamma/2 > 0$, שני האקספוננטים מתאפסים כאשר $t \to \infty$, ומתקבל
+              $H(\omega) = \dfrac{1}{2\ii m\omega_d}\left(\dfrac{1}{\gamma/2 + \ii(\omega - \omega_d)} - \dfrac{1}{\gamma/2 + \ii(\omega + \omega_d)}\right)$.
+              מאחדים על מכנה משותף: המונה הוא $[\gamma/2 + \ii(\omega + \omega_d)] - [\gamma/2 + \ii(\omega - \omega_d)] = 2\ii\omega_d$, המצטמצם עם $2\ii\omega_d$ שבחוץ ומשאיר $1/m$. המכנה הוא
+              $\left(\dfrac{\gamma}{2} + \ii\omega\right)^2 - (\ii\omega_d)^2 = \dfrac{\gamma^2}{4} + \ii\gamma\omega - \omega^2 + \omega_d^2 = \wnat^2 - \omega^2 + \ii\gamma\omega$,
+              תוך שימוש ב-$\omega_d^2 + \gamma^2/4 = \wnat^2$. הסימן $+\ii\gamma\omega$ נובע ישירות מהמינוס שב-$e^{-\ii\omega t}$ היוצר $+\ii\omega$ בתוך $\alpha = \gamma/2 + \ii\omega$.
+          - kind: units
+            text: >-
+              $[H(\omega)] = \left[\dfrac{1}{m\wnat^2}\right] = \dfrac{1}{\mathrm{kg\,s^{-2}}} = \dfrac{\mathrm{m}}{\mathrm{N}}$, בהתאמה ל-$[\int G(t)\,\mathrm{d}t] = [G]\cdot\mathrm{s} = (\mathrm{m\,N^{-1}\,s^{-1}})\cdot\mathrm{s} = \mathrm{m\,N^{-1}}$.
+          - kind: result
+            text: >-
+              $H(\omega) = \dfrac{1/m}{\wnat^2 - \omega^2 + \ii\gamma\omega}$, עם $+\ii\gamma\omega$ הנקבע מגרעין ההתמרה קדימה $e^{-\ii\omega t}$ ויחידות ⁦SI⁩ של $\mathrm{m\,N^{-1}}$.
+        rubric:
+          - text: >-
+              מפצל את $\sin(\omega_d t) = (e^{\ii\omega_d t} - e^{-\ii\omega_d t})/(2\ii)$ ומחשב את שני אינטגרלי המעריכית החד-צדדית בצורה מדויקת.
+            weight: 3
+          - text: >-
+              מאחד את השברים, מצמצם את $2\ii\omega_d$, ומשתמש ב-$\omega_d^2 + \gamma^2/4 = \wnat^2$ לקבלת $(1/m)/(\wnat^2 - \omega^2 + \ii\gamma\omega)$.
+            weight: 3
+          - text: >-
+              מאשר את הסימן $+\ii\gamma\omega$ מתוך הגרעין $e^{-\ii\omega t}$ ומאמת $[H(\omega)] = \mathrm{m\,N^{-1}}$.
+            weight: 2
+
+      - label: ד
+        type: open
+        points: 8
+        objectives: [OBJ-5.1-3, OBJ-5.1-5]
+        prompt: >-
+          בעזרת המילון $m \leftrightarrow L$, $b \leftrightarrow R$, $k \leftrightarrow 1/C$, $x \leftrightarrow q$, $F \leftrightarrow V$, רשמו את תגובת התדר המדויקת של המטען $H_q(\omega) = \hat{q}(\omega)/\hat{V}(\omega)$ וחשבו את $Q$ יחד עם הפרמטרים המכניים $(m, b, k)$ המניבים את אותה $G(t)$ בדיוק נומרית (כש-$x$ במטרים, $F$ בניוטונים, $q$ בקולונים ו-$V$ בוולטים). בצעו **שלוש בדיקות גבול** על $H_q(\omega)$ — עבור $\omega \to 0$, $\omega = \wnat$ ו-$\omega \to \infty$ — ופרשו כל אחת פיזיקלית במונחי רכיבי המעגל $L$, $R$ ו-$C$.
+        solution:
+          - kind: law
+            text: >-
+              הפעלת $m \to L$, $b \to R$, $k \to 1/C$ על $H(\omega) = (1/m)/(\wnat^2 - \omega^2 + \ii\gamma\omega)$ נותנת $H_q(\omega) = \dfrac{1/L}{\wnat^2 - \omega^2 + \ii\gamma\omega} = \dfrac{1}{1/C - L\omega^2 + \ii R\omega}$, עם $\wnat = 1/\sqrt{LC}$, $\gamma = R/L$ ו-$Q = \wnat/\gamma = \sqrt{L/C}/R$.
+          - kind: substitution
+            text: >-
+              עם $L = 10\,\mathrm{mH} = 0.010\,\mathrm{H}$, $R = 2.0\,\Omega$ ו-$C = 1.0\,\mu\mathrm{F} = 1.0 \times 10^{-6}\,\mathrm{F}$:
+              $\wnat = 1.0 \times 10^4\,\mathrm{rad\,s^{-1}}$, $\gamma = R/L = 2.0 / 0.010 = 200\,\mathrm{s^{-1}}$, ו-$Q = 10^4 / 200 = 50$.
+              למתנד המכני הזהה נומרית יש $m = 0.010\,\mathrm{kg}$ ($10\,\mathrm{g}$), $b = 2.0\,\mathrm{kg\,s^{-1}}$ ו-$k = 1/C = 1.0 \times 10^6\,\mathrm{N\,m^{-1}}$ (בדיקה: $\sqrt{k/m} = 10^4\,\mathrm{rad\,s^{-1}}$ ו-$\sqrt{mk}/b = 100/2.0 = 50$).
+          - kind: limit
+            text: >-
+              (1) גבול תדר אפס $\omega \to 0$: $H_q(0) = C = 1.0\,\mu\mathrm{C\,V^{-1}}$ — בתדר אפס המשרן פועל כקצר, בנגד לא זורם זרם מתמיד, ומלוא המתח יושב על הקבל ($q = C V$).
+              (2) תהודה $\omega = \wnat$: $H_q(\wnat) = \dfrac{1}{\ii R\wnat}$, כך ש-$|H_q(\wnat)| = Q C = 50\,\mu\mathrm{C\,V^{-1}}$ — מתחי המשרן והקבל מקזזים זה את זה ($L\wnat^2 = 1/C$), רק $R$ מגביל את הזרם, ומטען הקבל מוגבר פי $Q = 50$.
+              (3) גבול תדירות גבוהה $\omega \to \infty$: $H_q(\omega) \sim -\dfrac{1}{L\omega^2} \to 0$ — הכא״מ הנגדי של המשרן ($L\ddot{q}$, ההתמדה החשמלית) חוסם שינויי זרם מהירים כך שמטען זניח מצטבר על הקבל.
+          - kind: result
+            text: >-
+              $H_q(\omega) = (1/C - L\omega^2 + \ii R\omega)^{-1}$, $Q = 50$, פרמטרים שקולים $(m, b, k) = (0.010\,\mathrm{kg}, 2.0\,\mathrm{kg\,s^{-1}}, 1.0 \times 10^6\,\mathrm{N\,m^{-1}})$, עם הגבולות $H_q(0) = C$, $|H_q(\wnat)| = Q C = 50\,\mu\mathrm{C\,V^{-1}}$ ו-$H_q(\omega) \sim -1/(L\omega^2) \to 0$ כאשר $\omega \to \infty$.
+        rubric:
+          - text: >-
+              רושם את $H_q(\omega) = (1/C - L\omega^2 + \ii R\omega)^{-1}$ במדויק מתוך המילון המכני–חשמלי.
+            weight: 3
+          - text: >-
+              מחשב $Q = 50$ ומזהה את $(m, b, k) = (0.010\,\mathrm{kg}, 2.0\,\mathrm{kg\,s^{-1}}, 1.0 \times 10^6\,\mathrm{N\,m^{-1}})$ ביחידות נכונות.
+            weight: 3
+          - text: >-
+              בודק ומפרש פיזיקלית את כל שלושת גבולות התדירות ($\omega \to 0$, $\omega = \wnat$, $\omega \to \infty$) במונחי $C$, $R$ ו-$L$.
+            weight: 2
+
+  - id: Q-5-bagrut-4
+    type: bagrut
+    level: bagrut
+    title: >-
+      סיבתיות, פונקציית גרין המקדימה ומגבלות הדה-קונבולוציה
+    prompt: >-
+      מתנד מכני מרוסן מקיים $m\ddot{x} + b\dot{x} + kx = F(t)$ עם $\gamma = b/m > 0$, $\wnat = \sqrt{k/m}$, $Q = \wnat/\gamma > 1/2$, פונקציית גרין סיבתית $G(t)$ ($G(t) = 0$ עבור $t < 0$) ותגובת תדר $H(\omega) = \hat{G}(\omega) = \dfrac{1/m}{\wnat^2 - \omega^2 + \ii\gamma\omega}$.
+    parts:
+      - label: א
+        type: mc
+        points: 4
+        objectives: [OBJ-5.1-4]
+        prompt: >-
+          נסיין מכה במהוד מכני ומדווח על אות קטן שונה מאפס ב-$t < 0$ בתגובת המתקף המוקלטת. לפני שפונים לפיזיקה חדשה השוברת סיבתיות, איזה זוג הסברים ניסיוניים שגרתיים מסביר בצורה הטובה ביותר אות מקדים ב-$t < 0$?
+        choices:
+          - text: >-
+              הסטת תזמון של הטריגר (קביעת $t = 0$ מעט אחרי תחילת המכה בעלת הרוחב הסופי) או עיבוד ספרתי לא-סיבתי (כגון מסנן החלקה סימטרי חסר-מופע או גלישה מחזורית של ⁦FFT⁩).
+            correct: true
+            feedback: >-
+              נכון. למכות פטיש ממשיות יש משך סופי (כך שקביעת $t = 0$ בשיא הכוח שמה את החזית העולה ב-$t < 0$), ומסנני החלקה סימטריים או דה-קונבולוציית ⁦FFT⁩ מחזורית מזליגים בקביעות צלצול אל $t < 0$.
+          - text: >-
+              מקדם טיב גבוה $Q \gg 1$ או ריסון צמיגי כבד $\gamma > 2\wnat$, שכל אחד מהם מאפשר למסה לחזות את המכה מראש.
+            feedback: >-
+              כל מערכת פסיבית $(m, b, k)$ מקיימת $G(t) = 0$ עבור $t < 0$ ללא תלות ב-$Q$ או במשטר הריסון; לא $Q$ גבוה ולא ריסון-יתר יוצרים תנועה לפני תחילת הכוח.
+          - text: >-
+              צלצול הנמשך עבור $t > 0$ לאחר שהפטיש עזב, המפר סיבתיות וזולג אחורה אל $t < 0$.
+            feedback: >-
+              צלצול לאחר המכה עבור $t > 0$ הוא זיכרון סיבתי רגיל ולעולם אינו זולג אחורה אל $t < 0$ במדידה פיזיקלית ממשית.
+            misconception: MC-memory-violates-causality
+          - text: >-
+              בחירת מוסכמת סימן פורייה $e^{-\ii\omega t}$ במקום $e^{+\ii\omega t}$, ההופכת את חץ הזמן.
+            feedback: >-
+              מוסכמת סימן בהתמרת פורייה היא רישום מתמטי בלבד ואינה יכולה להזיז תנועה פיזיקלית מ-$t > 0$ אל $t < 0$; שתי המוסכמות מתארות את אותה $G(t)$ סיבתית בדיוק.
+
+      - label: ב
+        type: numeric
+        points: 5
+        objectives: [OBJ-5.1-3]
+        prompt: >-
+          מהנדס מנסה לבצע דה-קונבולוציה נאיבית $\hat{F}_{\mathrm{rec}}(\omega) = \hat{x}_{\mathrm{meas}}(\omega)/H(\omega)$ על נתוני העתק רועשים ממתנד בעל $m = 1.0\,\mathrm{kg}$, $\wnat = 10\,\mathrm{rad\,s^{-1}}$ ו-$Q = 10$ ($\gamma = 1.0\,\mathrm{s^{-1}}$). ביחס לגורם הגברת הרעש בתדר אפס $1/|H(0)|$, באיזה גורם חסר ממד $|H(0)|/|H(\omega)|$ מוגבר רעש המדידה ב-$\omega = 10\wnat = 100\,\mathrm{rad\,s^{-1}}$?
+        answer: 99
+        unit: ''
+        tolerance: 0.03
+        correctFeedback: >-
+          מכיוון ש-$|H(0)|/|H(\omega)| = \sqrt{\big(1 - (\omega/\wnat)^2\big)^2 + \big(\omega/(Q\wnat)\big)^2}$, הצבת $\omega/\wnat = 10$ ו-$Q = 10$ נותנת $\sqrt{(1 - 100)^2 + 1^2} = \sqrt{9802} \approx 99.0$ — התנפחות של כמעט פי מאה ברעש התדרים הגבוהים!
+        wrongFeedback: >-
+          חשבו את $|H(0)|/|H(\omega)| = \dfrac{\sqrt{(\wnat^2 - \omega^2)^2 + \gamma^2\omega^2}}{\wnat^2}$ עבור $\omega = 10\wnat = 100\,\mathrm{rad\,s^{-1}}$, $\wnat = 10\,\mathrm{rad\,s^{-1}}$ ו-$\gamma = 1.0\,\mathrm{s^{-1}}$.
+        commonWrong:
+          - value: 10
+            feedback: >-
+              $10 = \omega/\wnat$ מניח ש-$|H(\omega)|$ דועך כ-$1/\omega$ במקום כ-$1/\omega^2$. משום שההתמדה גדלה כ-$\omega^2$, הגברת הרעש גדלה כ-$(\omega/\wnat)^2 \approx 99$.
+          - value: 990
+            feedback: >-
+              $990$ מכפיל בגורם מיותר של $Q = 10$. השוואה מול **תדר אפס** ($|H(0)| = 1/k$, לא מול התהודה $Q/k$) נותנת $|H(0)|/|H(10\wnat)| \approx 99.0$.
+          - value: 0.0101
+            feedback: >-
+              $0.0101 = |H(\omega)|/|H(0)|$ היא ההנחתה של התגובה **קדימה**, לא ההופכי $|H(0)|/|H(\omega)| \approx 99.0$ המגביר רעש במהלך הדה-קונבולוציה.
+
+      - label: ג
+        type: open
+        points: 8
+        objectives: [OBJ-5.1-4]
+        prompt: >-
+          הראו תחילה בקיצור כיצד תנאי הסיבתיות $G(u) = 0$ עבור $u < 0$ קובע את הגבול העליון $t$ באינטגרל הקונבולוציה $x(t) = \int_{-\infty}^{t} G(t - t')F(t')\,\mathrm{d}t'$. לאחר מכן מצאו את פונקציית גרין ה**מקדימה** $G_{\mathrm{adv}}(t)$ המקיימת $m\ddot{G}_{\mathrm{adv}} + b\dot{G}_{\mathrm{adv}} + k G_{\mathrm{adv}} = \delta(t)$ עם $G_{\mathrm{adv}}(t) = 0$ לכל $t > 0$, ותארו את התנועה הפיזיקלית ש-$G_{\mathrm{adv}}(t)$ מייצגת (הן עבור $\gamma = 0$ והן עבור $\gamma > 0$).
+        solution:
+          - kind: law
+            text: >-
+              הקונבולוציה הכללית של מערכת ליניארית קבועה בזמן היא $x(t) = \int_{-\infty}^{\infty} G(t - t')F(t')\,\mathrm{d}t'$. סיבתיות דורשת $G(u) = 0$ בכל מקום שבו $u < 0$.
+          - kind: manipulation
+            text: >-
+              בהצבת $u = t - t'$, התנאי $u < 0$ שקול ל-$t' > t$. לכן האינטגרנד $G(t - t')F(t')$ מתאפס זהותית בקטע $(t, +\infty)$, והגבול העליון נחתך ב-$t$:
+              $x(t) = \int_{-\infty}^{t} G(t - t')F(t')\,\mathrm{d}t'$.
+              כעת בונים את הפתרון ה**מקדים** עם $G_{\mathrm{adv}}(t) = 0$ עבור $t > 0$ (ולכן $G_{\mathrm{adv}}(0^+) = 0$ ו-$\dot{G}_{\mathrm{adv}}(0^+) = 0$). אינטגרציה של $m\ddot{G}_{\mathrm{adv}} + b\dot{G}_{\mathrm{adv}} + k G_{\mathrm{adv}} = \delta(t)$ על פני $t = 0$ כופה רציפות $G_{\mathrm{adv}}(0^-) = 0$ וקפיצת מהירות $m[\dot{G}_{\mathrm{adv}}(0^+) - \dot{G}_{\mathrm{adv}}(0^-)] = 1 \implies \dot{G}_{\mathrm{adv}}(0^-) = -\dfrac{1}{m}$.
+              עבור $t < 0$, $G_{\mathrm{adv}}(t)$ מקיימת בדיוק את אותה משוואה הומוגנית $m\ddot{G} + b\dot{G} + kG = 0$, שפתרונה הכללי בתת-ריסון הוא $e^{-\gamma t/2}(A\cos\omega_d t + B\sin\omega_d t)$. התאמת $G_{\mathrm{adv}}(0^-) = 0$ קובעת $A = 0$, והתאמת $\dot{G}_{\mathrm{adv}}(0^-) = B\omega_d = -1/m$ נותנת $B = -\dfrac{1}{m\omega_d}$.
+          - kind: formula
+            text: >-
+              מכאן ש-$G_{\mathrm{adv}}(t) = -\dfrac{e^{-\gamma t/2}\sin(\omega_d t)}{m\omega_d}\Theta(-t) = \dfrac{e^{+\gamma|t|/2}\sin(\omega_d|t|)}{m\omega_d}\Theta(-t)$.
+              פיזיקלית, הפתרון מתאר מסה ש**כבר מתנודדת לפני $t = 0$**, בתזמון מדויק כך שהיא חוצה את $x = 0$ ב-$t = 0^-$ במהירות שלילית $-1/m$ בדיוק כשבעיטת היחידה החיובית ב-$t = 0$ עוצרת אותה למנוחה מוחלטת לכל $t > 0$! עבור $\gamma = 0$ היא מתנודדת במשרעת קבועה ב-$t < 0$ וקופאת ב-$t = 0$; עבור $\gamma > 0$, מכיוון שהריסון עדיין מסלק אנרגיה קדימה בזמן, משרעתה מתבדרת מעריכית כאשר $t \to -\infty$ ($e^{+\gamma|t|/2}$). שימוש ב-$G_{\mathrm{adv}}$ בקונבולוציה גורם ל-$x(t)$ להיות תלוי אך ורק בכוחות **עתידיים** ($t' > t$) — ומאפשר לבנות מכונה המתריעה על בעיטות עתידיות בלי להפר את שימור האנרגיה (היא מפרה סיבתיות, לא אנרגיה).
+          - kind: result
+            text: >-
+              $G(t - t') = 0$ עבור $t' > t$ חותך את הקונבולוציה ב-$t$; פונקציית גרין המקדימה היא $G_{\mathrm{adv}}(t) = -\dfrac{e^{-\gamma t/2}\sin(\omega_d t)}{m\omega_d}\Theta(-t)$, המייצגת תנודה מקדימה עבור $t < 0$ (המתבדרת כש-$t \to -\infty$ עבור $\gamma > 0$) שמתקף היחידה ב-$t = 0$ בולם לעצירה מוחלטת לכל $t > 0$.
+        rubric:
+          - text: >-
+              מראה בצורה נקייה ש-$G(t - t') = 0$ עבור $t - t' < 0$ ($t' > t$) קוטע את אינטגרל הקונבולוציה בגבול העליון $t$.
+            weight: 3
+          - text: >-
+              כופה $G_{\mathrm{adv}}(0^-) = 0$ ו-$\dot{G}_{\mathrm{adv}}(0^-) = -1/m$ על הפתרון ההומוגני ב-$t < 0$ לקבלת $G_{\mathrm{adv}}(t) = -\dfrac{e^{-\gamma t/2}\sin(\omega_d t)}{m\omega_d}\Theta(-t)$.
+            weight: 3
+          - text: >-
+              מתאר את התנועה הפיזיקלית הלא-סיבתית עבור $t < 0$ (צלצול מקדים הנבלם ב-$t = 0$, ומתבדר כש-$t \to -\infty$ עבור $\gamma > 0$).
+            weight: 2
+
+      - label: ד
+        type: open
+        points: 8
+        objectives: [OBJ-5.1-3, OBJ-5.1-4]
+        prompt: >-
+          נניח שלמדידת העתק רועשת יש ספקטרום $\hat{x}_{\mathrm{meas}}(\omega) = H(\omega)\hat{F}(\omega) + \hat{n}(\omega)$, כאשר $\hat{n}(\omega)$ הוא רעש מדידה לבן רחב-פס. גזרו את שגיאת הדה-קונבולוציה הנאיבית $\Delta\hat{F}(\omega) = \hat{F}_{\mathrm{rec}}(\omega) - \hat{F}(\omega)$ תחת $\hat{F}_{\mathrm{rec}} = \hat{x}_{\mathrm{meas}}/H$, הסבירו מדוע חיתוך סף (איפוס כל התדירויות שבהן $|H(\omega)| < H_{\min}$) מציל את היציבות, וציינו בדיוק איזה מידע אמיתי מן האות מוקרב יחד עם הרעש. בצעו **בדיקות גבול** על גורם הגברת הרעש $1/|H(\omega)|$ עבור $\omega \to 0$, $\omega = \wnat$ ו-$\omega \to \infty$.
+        solution:
+          - kind: law
+            text: >-
+              במרחב התדרים הסינון קדימה הוא $\hat{x} = H\hat{F}$, ולכן חלוקה ספקטרלית נאיבית נותנת $\hat{F}_{\mathrm{rec}}(\omega) = \dfrac{\hat{x}_{\mathrm{meas}}(\omega)}{H(\omega)} = \hat{F}(\omega) + \dfrac{\hat{n}(\omega)}{H(\omega)}$.
+          - kind: manipulation
+            text: >-
+              שגיאת הכוח המשוחזר היא $\Delta\hat{F}(\omega) = \dfrac{\hat{n}(\omega)}{H(\omega)}$, שגודלה
+              $|\Delta\hat{F}(\omega)| = \dfrac{|\hat{n}(\omega)|}{|H(\omega)|} = m\sqrt{(\wnat^2 - \omega^2)^2 + \gamma^2\omega^2}\,|\hat{n}(\omega)|$.
+              מכיוון ש-$1/|H(\omega)|$ גדל ללא חסם בתדרים גבוהים, חלוקת רעש רחב-פס זעיר ככל שיהיה ב-$H(\omega)$ מפוצצת את תחום התדרים הגבוהים וקוברת את הכוח האמיתי לחלוטין (בתחום הזמן, היפוך $m\ddot{x} + b\dot{x} + kx = F$ דורש לגזור נתונים רועשים **פעמיים**).
+              איפוס כל תא שבו $|H(\omega)| < H_{\min}$ (השקול לחיתוך $|\omega| \le \omega_{\max}$) חוסם את ההגברה ב-$1/H_{\min}$ כך שהכוח המשוחזר נשאר חסום — **אך** באותה נשימה זורק את כל התוכן האמיתי של $F(t)$ מעל $\omega_{\max}$, ומחליק קצוות חדים, פינות מהירות ומתקפים קצרים מ-$\sim 1/\omega_{\max}$. (כדי להשתפר נדרש מידע מוקדם על יחס האות לרעש בכל תדר, כמו בסינון וינר / רגולריזציה.)
+          - kind: limit
+            text: >-
+              (1) גבול תדר נמוך $\omega \to 0$: $1/|H(0)| = m\wnat^2 = k$ — הגברה מתונה הנקבעת על ידי הקשיחות הסטטית.
+              (2) תהודה $\omega = \wnat$: $1/|H(\wnat)| = m\gamma\wnat = k/Q$ — הגברת הרעש ה**מינימלית** (שקטה פי $Q$ מתדר אפס), משום שהמהוד מגביר את האות בחוזקה סביב $\wnat$.
+              (3) גבול תדר גבוה $\omega \to \infty$: $1/|H(\omega)| \approx m\omega^2 \to \infty$ — התפוצצות ריבועית הנובעת מאיבר ההתמדה $m\ddot{x}$, וזהו פס התדרים ההורס את הדה-קונבולוציה הנאיבית.
+          - kind: result
+            text: >-
+              $\Delta\hat{F}(\omega) = \hat{n}(\omega)/H(\omega)$ מתפוצצת ריבועית כ-$m\omega^2$ עבור $\omega \gg \wnat$ (בעוד שערכה $k$ ב-$\omega \to 0$ ומינימום $k/Q$ ב-$\omega = \wnat$); חיתוך סף $|H(\omega)| \ge H_{\min}$ חוסם את שגיאת הרעש במחיר מחיקת שינויי כוח אמיתיים מהירים מ-$\sim 1/\omega_{\max}$.
+        rubric:
+          - text: >-
+              גוזר $\Delta\hat{F}(\omega) = \hat{n}(\omega)/H(\omega)$ ומבטא $|\Delta\hat{F}|/|\hat{n}| = m\sqrt{(\wnat^2 - \omega^2)^2 + \gamma^2\omega^2}$.
+            weight: 3
+          - text: >-
+              מבצע את כל שלוש בדיקות הגבול על $1/|H(\omega)|$: $k$ ב-$\omega \to 0$, מינימום $k/Q$ ב-$\omega = \wnat$, והתפוצצות ריבועית $m\omega^2$ כש-$\omega \to \infty$.
+            weight: 3
+          - text: >-
+              מסביר כיצד חיתוך סף חוסם את שגיאת הרעש ומזהה בדיוק אילו תכונות אמיתיות של הכוח (קצוות מהירים / מתקפים קצרים מעל $\omega_{\max}$) אובדות.
+            weight: 2

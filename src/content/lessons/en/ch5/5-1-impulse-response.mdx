@@ -1,0 +1,469 @@
+---
+lang: en
+id: '5.1'
+chapter: 5
+order: 1
+title: 'Impulse response: the oscillator as a linear system'
+subtitle: Strike a bell with wood, steel or felt and the pitch never changes; one unit impulse defines the causal Green function G(t), whose convolution builds every forced motion and whose Fourier transform is the frequency response H(omega)
+minutes: 90
+objectives:
+  - id: OBJ-5.1-1
+    text: Define the impulse response G(t) as the motion after a unit impulse, G(t) = e^(-gamma t/2) sin(omega_d t) / (m omega_d) for t >= 0 and zero before, and account for each feature — starts at zero, leaves at slope 1/m, rings at omega_d, decays at gamma/2.
+  - id: OBJ-5.1-2
+    text: "Predict the response to an arbitrary force as the convolution x(t) = integral up to t of G(t - t') F(t') dt', read it as a superposition of kicks, and evaluate it numerically for steps, ramps and bursts."
+  - id: OBJ-5.1-3
+    text: "State that the transform of G is the complex frequency response H(omega) = (1/m) / (omega0^2 - omega^2 + i gamma omega), connect it to module 02's steady-state amplitude, and use x-hat = H F-hat."
+  - id: OBJ-5.1-4
+    text: "Use causality — G = 0 for t < 0 — to constrain any response, so that nothing moves before the force starts and x(t) cannot depend on F(t') for any t' > t."
+  - id: OBJ-5.1-5
+    text: Translate the oscillator into the series RLC circuit via m <-> L, b <-> R, k <-> 1/C, with x <-> q and F <-> V, carrying G, Q and H(omega) across unchanged.
+prerequisites: ['0.1', '2.1', '4.1']
+figures: [fig-5-1a, fig-5-1b]
+---
+
+import ImpulseGreen from '~/sims/ImpulseGreen.astro';
+import ConvolutionExplorer from '~/sims/ConvolutionExplorer.astro';
+import Lab from '~/components/Lab.astro';
+
+<Spread
+  fig="fig-5-1a"
+  n="5.1a"
+  caption="The damped oscillator's causal impulse response $G(t)$ ($m = 0.5\,\mathrm{kg}$, $k = 8.0\,\mathrm{N\,m^{-1}}$, $\wnat = 4.0\,\mathrm{rad\,s^{-1}}$): a single unit kick at $t = 0$ with $G(t) = 0$ identically for $t < 0$, two timed kicks demonstrating in-phase buildup and half-period near-cancellation, and the FFT magnitude $|\hat{G}(\omega)|$ lying directly on Module 02's analytic frequency response $|H(\omega)|$."
+  figure={ImpulseGreen}
+  figureProps={{ mode: 'single', Q: 10, tauCycles: 1.0, tasks: ['kick-ringdown', 'double-kick-cancel', 'green-to-spectrum'] }}
+>
+
+<Hook title="The bell that ignores the hammer">
+
+Strike a bronze bell with a wooden mallet and it sounds soft; with a steel hammer, bright and loud; with a felt beater, muffled. Three obviously different sounds. Now hum along with each one. The pitch is identical every time.
+
+You can hit the bell harder, softer, faster, with a different material — and you cannot make it sing a different note. Something about the strike is being thrown away, and something about the bell is deciding what remains.
+
+Why can no mallet choose the pitch? And — the enormously useful half of the question — if a structure's answer to a single hammer blow is so completely its own, how much can an engineer learn from one strike? Module 02 needed an entire swept-frequency experiment to map out a <Term id="resonance">resonance</Term> curve. Can a single brief <Term id="impulse">impulse</Term> measure every frequency at once?
+
+The answer is yes, exactly and in one line. Once you know a linear system's <Term id="impulse-response">impulse response</Term> $G(t)$, you know its answer to every force history that will ever be applied to it — and its entire resonance curve is sitting right inside a single strike.
+
+</Hook>
+
+<Predict
+  id="pred-5-1"
+  title="Predict before you calculate"
+  prompt="A constant force F0 is switched on abruptly at t = 0 and held steady on an underdamped oscillator (Q = 10) starting from rest. How does the mass reach its new equilibrium F0/k?"
+  choices={[
+    'It glides smoothly and monotonically up to F0/k without ever overshooting, matching the flat shape of the force.',
+    'It overshoots F0/k by about 85% and rings at its own damped frequency omega_d before settling at F0/k.',
+    'It jumps instantaneously to F0/k at t = 0 and stays motionless there because the force is constant.',
+    'It oscillates forever around F0/k with constant amplitude F0/k, because a constant force keeps supplying energy.',
+  ]}
+  answer={1}
+>
+
+Commit to an answer before moving on. Most people expect a featureless constant force to produce a featureless smooth motion — in figure 5.1b you will test this directly and see why an underdamped oscillator answers every sudden edge at its own frequency.
+
+</Predict>
+
+<Explore title="Kick once, kick twice, and read the spectrum">
+
+Figure 5.1a explores a damped oscillator ($m = 0.5\,\mathrm{kg}$, $k = 8.0\,\mathrm{N\,m^{-1}}$, $\wnat = 4.0\,\mathrm{rad\,s^{-1}}$) subjected to brief kicks. Switch between a single <Term id="ringdown">ringdown</Term>, two timed kicks, and the Fourier transform of one strike.
+
+<Step fig="fig-5-1a" set={{ mode: 'single', Q: 10, tauCycles: 1.0 }} id="kick-ringdown">
+
+**Single kick and causality ($Q = 10$).** Deliver one unit impulse $\delta(t)$ at $t = 0$. Look first to the left of the orange arrow: $G(t) = 0$ identically for every $t < 0$ — that shaded flat line is <Term id="causality">causality</Term>. At $t = 0^+$ the curve leaves zero with a sharp slope $1/m$, then rings at $\omega_d$ inside a decaying envelope $e^{-\gamma t/2}$. Changing $Q$ changes the decay rate, never the causal zero before $t = 0$.
+
+</Step>
+
+<Step fig="fig-5-1a" set={{ mode: 'double', Q: 10, tauCycles: 1.0 }} id="double-kick-inphase">
+
+**Two kicks one full period apart ($\tau = 1.0\,T_d$, $Q = 10$).** Drop a second identical kick exactly one damped period after the first. Each kick spawns its own faint grey ringdown starting strictly under its arrow, and the bold total motion is their <Term id="superposition">superposition</Term>. Because they arrive in phase, the late amplitude ratio jumps to $1 + e^{-\gamma T_d/2} \approx 1 + e^{-\pi/Q} \approx 1.73$ (for $Q \gg 1$) — reinforced, yet shy of $2$ because damping already shrank the first ringdown during the wait.
+
+</Step>
+
+<Step fig="fig-5-1a" set={{ mode: 'double', Q: 10, tauCycles: 0.5 }} id="double-kick-cancel">
+
+**Two kicks half a period apart ($\tau = 0.50\,T_d$, $Q = 10$).** Slide the second kick to half a period. The two grey tails now sit in antiphase and nearly annihilate each other — yet look closely at the bold curve after $t = \tau$: a residual ringing of $1 - e^{-\gamma T_d/4} \approx 1 - e^{-\pi/(2Q)} \approx 0.15$ (for $Q \gg 1$) survives! At any finite <Term id="quality-factor">quality factor</Term> $Q$, damping attenuates the first kick during the half-period wait, so an equal second kick slightly overshoots exact cancellation.
+
+</Step>
+
+<Step fig="fig-5-1a" set={{ mode: 'spectrum', Q: 10, tauCycles: 1.0 }} id="green-to-spectrum">
+
+**One ringdown yields the whole resonance curve ($Q = 10$).** Switch to `Ringdown → |H(ω)|`. The blue dots are the discrete <Term id="fourier-transform">Fourier transform</Term> $|\hat{G}(\omega)|$ of the single time-domain ringdown above; the orange curve is Module 02's analytic <Term id="frequency-response">frequency response</Term> $|H(\omega)|$. Nothing from a frequency sweep entered the ringdown, yet the two lie dead on top of each other.
+
+</Step>
+
+<Note>
+
+**Model specification for the linear oscillator as an input–output system:** Module 02's mass, spring and viscous damper obeying $m\ddot{x} + b\dot{x} + kx = F(t)$, now viewed as a map from any force history $F(t)$ to a displacement history $x(t)$ with causal rest boundary conditions before forcing begins. The model **ignores** the microscopic mechanism behind $b$ and every nonlinearity (a stiffening spring breaks superposition of kicks). It is **valid when** displacements remain linear, $F(t)$ is bounded and starts at a finite time, and numerical sampling stays well below both $2\pi/\omega_d$ and the fastest feature of $F(t)$. Its **failure modes** are nonlinear springs, undersampling above Nyquist, wrapping a too-short ringdown record in the FFT, and naive spectral deconvolution $\hat{F} = \hat{x}/H$, which blows up noise wherever $|H(\omega)|$ is small.
+
+</Note>
+
+<Lab notebook="05-impulse-response" />
+
+</Explore>
+
+<Explain title="Deriving the impulse response G(t) and frequency response H(omega)" id="derive">
+
+**A kick sets a velocity, not a position.** Apply a huge, brief force of total impulse $J = \int F\,\mathrm{d}t$ over an interval $(0^-, 0^+)$ far shorter than the oscillator's period. Integrate $m\ddot{x} + b\dot{x} + kx = F(t)$ across that instant. Because $x$ and $\dot{x}$ stay bounded over a vanishing interval, $\int b\dot{x}\,\mathrm{d}t \to 0$ and $\int kx\,\mathrm{d}t \to 0$, leaving only the momentum jump:
+
+$$
+m\,\Delta v = J \qquad\Longrightarrow\qquad x(0^+) = 0, \qquad \dot{x}(0^+) = \frac{J}{m}
+$$
+
+A kick never teleports the mass; it hands the mass a velocity $J/m$ and immediately disappears. Everything for $t > 0$ is therefore *free* decay — Module 02's undriven equation with $x(0^+) = 0$ and $\dot{x}(0^+) = J/m$. Setting $J = 1$ defines the causal impulse response — also called the <Term id="green-function">Green function</Term> $G(t)$ — of the <Term id="underdamped">underdamped</Term> oscillator:
+
+<Formula tex="G(t) = \begin{cases} \dfrac{e^{-\gamma t/2}}{m\,\omega_d}\,\sin(\omega_d t), & t \ge 0, \\ 0, & t < 0 \end{cases}, \qquad \omega_d = \sqrt{\wnat^2 - \frac{\gamma^2}{4}}" label="Causal impulse response (Green function) of the damped oscillator" />
+
+Read all four physical features directly off this single expression:
+
+1. **Starts at zero:** $G(0^+) = 0$ because a finite impulse cannot jump position.
+2. **Leaves at slope $1/m$:** for tiny $t > 0$, $\sin(\omega_d t)/\omega_d \approx t$ and $e^{-\gamma t/2} \approx 1$, so $G(t) \approx t/m$ — $\dot{G}(0^+) = 1/m$, independent of both stiffness $k$ and damping $b$.
+3. **Rings at $\omega_d$:** the oscillation frequency is the bell's own damped frequency, never the hammer's. By linearity, an impulse $J$ produces $x(t) = J\,G(t)$: hitting harder scales amplitude only and never changes pitch.
+4. **Decays at $\gamma/2$ and vanishes for $t < 0$:** the amplitude fades over $\tau_{\mathrm{amp}} = 2/\gamma$ (roughly $Q/\pi$ cycles). Setting $G(t) = 0$ for $t < 0$ is **causality** — an assumption imported from physics, not forced by the differential equation (which also admits a non-physical *advanced* solution, nonzero only for $t < 0$, growing as $e^{+\gamma|t|/2}$ into the past and stopping dead at $t = 0$).
+
+**From one kick to the entire resonance curve.** Transform $G(t)$ with the course's forward Fourier kernel $e^{-\ii\omega t}$. Because causality forces $G(t) = 0$ for $t < 0$, the integral runs from $0$ to $\infty$ — Module 04's one-sided exponential pair applied twice after splitting $\sin(\omega_d t) = (e^{\ii\omega_d t} - e^{-\ii\omega_d t})/(2\ii)$:
+
+$$
+\hat{G}(\omega) = \int_{0}^{\infty} \frac{e^{-\gamma t/2}\sin(\omega_d t)}{m\,\omega_d}\,e^{-\ii\omega t}\,\mathrm{d}t = \frac{1/m}{\wnat^2 - \omega^2 + \ii\gamma\omega}
+$$
+
+Compare this with Module 02's <Term id="steady-state">steady state</Term> complex amplitude $X(\omega) = (F_0/m)/(\wnat^2 - \omega^2 - \ii\gamma\omega)$ measured by sweeping a sinusoidal drive. They are the exact same function with the sign of $\ii\gamma\omega$ flipped:
+
+<Formula tex="H(\omega) = \hat{G}(\omega) = \frac{1/m}{\wnat^2 - \omega^2 + \ii\gamma\omega}, \qquad X(\omega) = F_0\,H^{*}(\omega) = F_0\,H(-\omega)" label="Complex frequency response H(omega) and its conjugate link to Module 02's X(omega)" />
+
+The complex conjugate is not a cosmetic quirk — it is Module 00's negative-frequency convention returning for the final time. Under WaveLab's clockwise <Term id="phasor">phasor</Term> factor $e^{-\ii\omega t}$, a harmonic drive lives in the *negative*-frequency half of the forward Fourier spectrum, so the swept response at $+\omega$ reads $H(-\omega) = H^*(\omega)$ (since $G(t)$ is real). Flip that sign and every <Term id="phase-lag">phase lag</Term> reverses into a non-causal phase lead! Because a unit impulse contains every frequency with equal weight ($\mathcal{F}[\delta(t)] = 1$), a single ringdown carries the entire magnitude and phase response at once — which is why engineers test bridges, aircraft wings and bells with an instrumented hammer instead of a slow frequency sweep.
+
+</Explain>
+
+</Spread>
+
+<Spread
+  fig="fig-5-1b"
+  n="5.1b"
+  caption="Convolution explorer ($m = 0.5\,\mathrm{kg}$, $k = 8.0\,\mathrm{N\,m^{-1}}$, $F_0 = 1.0\,\mathrm{N}$, $F_0/k = 0.125\,\mathrm{m}$): applied force $F(t)$ on top and displacement $x(t) = (G * F)(t)$ below for a constant step, a ramp, a resonant cosine burst, and a train of mixed-sign impulses."
+  figure={ConvolutionExplorer}
+  figureProps={{ drive: 'step', Q: 10, burstCycles: 3, tasks: ['step-critical', 'burst-saturation', 'train-of-kicks'] }}
+>
+
+<Explain title="Convolution, step overshoot, resonant bursts and the RLC dictionary" id="convolution-and-rlc">
+
+**Any force is a train of kicks.** A <Term id="linear-time-invariant">linear time-invariant</Term> (LTI) system obeys two rules: the response to a sum of inputs is the sum of the responses (linearity), and delaying an input simply delays the output by the same amount (time invariance). Slice an arbitrary force $F(t)$ into narrow rectangles of width $\mathrm{d}t'$. The slice at time $t'$ delivers an impulse $F(t')\,\mathrm{d}t'$, spawning a shifted ringdown $G(t - t')\,F(t')\,\mathrm{d}t'$. Summing all slices produces the causal <Term id="convolution">convolution</Term> integral — and Module 04's convolution theorem immediately turns it into multiplication in frequency space:
+
+<Formula tex="x(t) = \int_{-\infty}^{t} G(t - t')\,F(t')\,\mathrm{d}t' \;\equiv\; (G * F)(t), \qquad \hat{x}(\omega) = H(\omega)\,\hat{F}(\omega)" label="Causal convolution in time and pointwise filtering in frequency" />
+
+Notice why the upper limit is the present time $t$ rather than $+\infty$: causality sets $G(t - t') = 0$ whenever $t' > t$, so future forces cannot touch present motion. Meanwhile, nonzero $G(t - t')$ for $t' < t$ means the oscillator carries a fading *memory* of past kicks lasting $\sim 2/\gamma$ (roughly $Q/\pi$ cycles). Ringing after a force stops does not violate causality — it *is* causal memory of the past.
+
+<Step fig="fig-5-1b" set={{ drive: 'kicks', Q: 4, burstCycles: 3 }} id="train-of-kicks">
+
+**Superposition of causal tails (train of kicks, $Q = 4$).** Watch five mixed-sign impulses arrive one after another. Every impulse launches its own faint grey ringdown strictly to the *right* of its orange arrow and never to the left. The bold blue displacement $x(t)$ is nothing but their point-by-point sum — watch the negative third and fourth kicks partly subtract what the first two built.
+
+</Step>
+
+**A constant step force overshoots and rings.** Switch on a constant force $F(t) = F_0\Theta(t)$ from rest and evaluate $x(t) = F_0 \int_0^t G(u)\,\mathrm{d}u$ (equivalently, add the homogeneous decay needed to connect $x(0)=0,\dot{x}(0)=0$ to the new equilibrium $F_0/k$):
+
+<Formula tex="x_{\mathrm{step}}(t) = \frac{F_0}{k}\!\left[1 - e^{-\gamma t/2}\!\left(\cos\omega_d t + \frac{\gamma}{2\omega_d}\sin\omega_d t\right)\right], \qquad M_p = \exp\!\left(-\frac{\pi\gamma}{2\omega_d}\right)" label="Underdamped step response (t >= 0) and fractional overshoot above F0/k" />
+
+Because $\dot{x}_{\mathrm{step}}(t) = F_0 G(t)$ vanishes first at $t_1 = \pi/\omega_d$, the peak exceeds $F_0/k$ by the dimensionless fraction $M_p = \exp(-\pi\gamma/(2\omega_d)) = \exp(-\pi/\sqrt{4Q^2 - 1})$ — a function of $Q$ alone.
+
+<Step fig="fig-5-1b" set={{ drive: 'step', Q: 10, burstCycles: 3 }} id="step-overshoot">
+
+**Step overshoot at $Q = 10$ ($M_p = 85.4\%$).** Switch to `Step` mode at $Q = 10$. The force has only one feature in its entire history — it switches on at $t = 0$ and stays completely flat thereafter — yet the <Term id="step-response">step response</Term> surges $85.4\%$ past the dashed equilibrium $F_0/k = 0.125\,\mathrm{m}$ and rings for many seconds. A featureless force does *not* produce a featureless motion; that settles our opening prediction.
+
+</Step>
+
+<Step fig="fig-5-1b" set={{ drive: 'step', Q: 0.5, burstCycles: 3 }} id="step-critical">
+
+**Critical damping eliminates overshoot ($Q = 0.5$).** Lower $Q$ to $0.5$ ($\gamma = 2\wnat$). The overshoot readout drops to exact $0.0\%$: under <Term id="critical-damping">critical damping</Term>, $x_{\mathrm{step}}(t) = (F_0/k)[1 - (1 + \wnat t)e^{-\wnat t}]$ reaches $F_0/k$ as rapidly as physically possible without ever crossing it — the exact design target of a galvanometer needle or an automotive suspension.
+
+</Step>
+
+<Step fig="fig-5-1b" set={{ drive: 'burst', Q: 10, burstCycles: 30 }} id="burst-saturation">
+
+**Resonant burst buildup and saturation ($Q = 10$, $N_{\mathrm{cyc}} = 30$).** Drive on resonance ($\omega = \wnat$) for a finite burst of $N_{\mathrm{cyc}}$ cycles. Each cycle adds a new in-phase kick, so the envelope grows as $Q(F_0/k)(1 - e^{-\gamma t/2})$ and saturates at the dashed ceiling $\pm Q F_0/k$ once energy loss balances drive input (after roughly $Q/\pi$ cycles for $63\%$, and $\sim Q$ cycles for near-full saturation). At $Q = 10$, pushing from $3$ cycles to $30$ cycles — ten times the drive duration — buys less than twice the peak amplitude! Once the burst switches off, the oscillator coasts down in a free ringdown of decay time $2/\gamma$.
+
+</Step>
+
+**The series $\mathrm{RLC}$ dictionary.** Write Kirchhoff's loop law for an inductor $L$, resistor $R$, and capacitor $C$ in series driven by a voltage $V(t)$, with charge $q(t)$ on the capacitor and current $I = \dot{q}$:
+
+$$
+L\ddot{q} + R\dot{q} + \frac{q}{C} = V(t)
+$$
+
+That is the damped oscillator equation with renamed letters. Under the one-to-one dictionary
+
+<Formula tex="m \leftrightarrow L, \qquad b \leftrightarrow R, \qquad k \leftrightarrow \frac{1}{C}, \qquad x \leftrightarrow q, \qquad F \leftrightarrow V" label="Exact mechanical-to-electrical dictionary for a series RLC circuit" />
+
+every single result on this page transfers untouched: $\wnat = 1/\sqrt{LC}$, $\gamma = R/L$, $Q = \sqrt{L/C}/R$, the same causal $G(t)$, the same step overshoot $M_p$, and the same <Term id="lorentzian">Lorentzian</Term> lineshape around resonance. Nothing we derived was specifically about metal springs — we derived the universal response of every linear second-order system.
+
+**The operator name and the deconvolution trap.** In broader physics, $G(t)$ is the *retarded Green function* solving the differential equation with a unit point source:
+
+$$
+\mathcal{L}\,G(t) = \delta(t), \qquad \mathcal{L} = m\frac{\mathrm{d}^2}{\mathrm{d}t^2} + b\frac{\mathrm{d}}{\mathrm{d}t} + k
+$$
+
+Solving $\mathcal{L}G = \delta$ once solves $\mathcal{L}x = F$ for every source $F$ by convolution. One caution when working backwards: although $\hat{x} = H\hat{F}$ suggests recovering an unknown force by dividing $\hat{F} = \hat{x}/H$ (*deconvolution*), $|H(\omega)|$ shrinks as $1/(m\omega^2)$ at high frequencies, so naive division amplifies measurement noise without limit wherever $|H(\omega)|$ is small. Regularised deconvolution belongs to computational imaging (Module 53); the physical lesson now is that a system permanently attenuates frequencies outside its passband.
+
+**Where this exact LTI framework returns across WaveLab:**
+- **Light in matter (Module 16):** Bound atomic electrons behave as kicked damped oscillators; their absorption line is $|H(\omega)|$ and their spontaneous emission decay is a ringdown.
+- **Fabry–Pérot cavities (Modules 26 and 44):** Cavity ringdown spectroscopy measures mirror loss by timing photon decay, extracting $Q$ and linewidth from one transient exactly as in Laboratory 05.
+- **Huygens–Fresnel wavelets (Module 28):** Every point of a wavefront acts as a spatial impulse launching a secondary wavelet — the Green function of the wave equation.
+- **Imaging PSF and OTF (Module 40):** Replacing time $t$ by image coordinates $(x,y)$ turns $G$ into a lens's point spread function (PSF) and $H = \hat{G}$ into its optical transfer function (OTF).
+
+</Explain>
+
+</Spread>
+
+<Page>
+
+<Example id="ex-5-1-1" title="Impulse response features and striking a bronze bell">
+
+A bronze bell mode is modelled as a damped oscillator with effective mass $m = 0.25\,\mathrm{kg}$, natural angular frequency $\wnat = 200\pi\,\mathrm{rad\,s^{-1}}$ ($f_0 = 100\,\mathrm{Hz}$), and quality factor $Q = 20$. Starting from rest, a steel mallet delivers a brief impulse $J = 0.10\,\mathrm{N\,s}$ at $t = 0$.
+
+(a) Write $G(t)$ and $x(t) = J\,G(t)$ for $t \ge 0$, and compute the damping rate $\gamma$, damped frequency $\omega_d$, initial velocity $\dot{x}(0^+)$, amplitude decay time $\tau_{\mathrm{amp}} = 2/\gamma$, and first peak displacement $x_{\mathrm{peak}}$.
+
+(b) A felt beater delivers half the impulse ($J' = 0.050\,\mathrm{N\,s}$) in a strike still much shorter than the period $T_d$. How do the pitch ($\omega_d$), decay time $\tau_{\mathrm{amp}}$, and peak displacement change?
+
+<Solution>
+
+**Given:** $m = 0.25\,\mathrm{kg}$, $\wnat = 200\pi\,\mathrm{rad\,s^{-1}}$, $Q = 20$, $J = 0.10\,\mathrm{N\,s}$, $J' = 0.050\,\mathrm{N\,s}$.
+
+**General law:** $x(t) = J\,G(t)$ with $G(t) = \dfrac{e^{-\gamma t/2}}{m\omega_d}\sin(\omega_d t)$ for $t \ge 0$ and $0$ for $t < 0$; $\gamma = \wnat/Q$, $\omega_d = \wnat\sqrt{1 - 1/(4Q^2)}$.
+
+**Symbolic result:**
+
+$$
+x(t) = \frac{J}{m\omega_d}\,e^{-\gamma t/2}\sin(\omega_d t) \quad (t \ge 0), \qquad \dot{x}(0^+) = \frac{J}{m}, \qquad x_{\mathrm{peak}} \approx \frac{J}{m\omega_d}\,e^{-\pi/(4Q)}
+$$
+
+**Limit check:** as $t \to 0^+$, $\sin(\omega_d t)/\omega_d \to t$ and $e^{-\gamma t/2} \to 1$, so $x(t) \to (J/m)t$ with $x(0^+) = 0$ and $\dot{x}(0^+) = J/m$ independent of $k$ and $b$. As $Q \to \infty$ ($\gamma \to 0$), $\omega_d \to \wnat$ and $x(t) \to \frac{J}{m\wnat}\sin(\wnat t)$ with constant peak amplitude $J/(m\wnat)$.
+
+**Units:** $[J/m] = (\mathrm{N\,s})/\mathrm{kg} = \mathrm{m\,s^{-1}}$; $[J/(m\omega_d)] = (\mathrm{m\,s^{-1}})/\mathrm{s^{-1}} = \mathrm{m}$; $[\tau_{\mathrm{amp}}] = [2/\gamma] = \mathrm{s}$.
+
+**Substitution:**
+
+(a) We find $\gamma = \wnat/Q = 200\pi/20 = 10\pi \approx 31.4\,\mathrm{s^{-1}}$ and $\omega_d = 200\pi\sqrt{1 - 1/1600} \approx 628.1\,\mathrm{rad\,s^{-1}}$ (barely $0.03\%$ below $\wnat \approx 628.3\,\mathrm{rad\,s^{-1}}$). The initial velocity is $\dot{x}(0^+) = J/m = (0.10\,\mathrm{N\,s})/(0.25\,\mathrm{kg}) = 0.40\,\mathrm{m\,s^{-1}}$ with $x(0^+) = 0$. The amplitude decay time is $\tau_{\mathrm{amp}} = 2/\gamma = 2/(10\pi\,\mathrm{s^{-1}}) \approx 0.0637\,\mathrm{s} = 63.7\,\mathrm{ms}$ (about $Q/\pi \approx 6.4$ cycles). The first peak occurs near $\omega_d t_1 \approx \pi/2$, giving $x_{\mathrm{peak}} \approx \frac{0.40\,\mathrm{m\,s^{-1}}}{628.1\,\mathrm{rad\,s^{-1}}}\,e^{-\pi/80} \approx (0.637\,\mathrm{mm})(0.9615) \approx 0.612\,\mathrm{mm}$.
+
+(b) Because the bell is linear, halving the impulse to $J' = \tfrac12 J$ yields $x'(t) = J' G(t) = \tfrac12 x(t)$: the frequency $\omega_d = 628.1\,\mathrm{rad\,s^{-1}}$ and decay time $\tau_{\mathrm{amp}} = 63.7\,\mathrm{ms}$ are strictly unchanged, while the peak displacement drops by half to $0.306\,\mathrm{mm}$.
+
+**Result:** (a) $\gamma = 31.4\,\mathrm{s^{-1}}$, $\omega_d = 628.1\,\mathrm{rad\,s^{-1}}$, $\dot{x}(0^+) = 0.40\,\mathrm{m\,s^{-1}}$, $\tau_{\mathrm{amp}} = 63.7\,\mathrm{ms}$, $x_{\mathrm{peak}} = 0.612\,\mathrm{mm}$; (b) $\omega_d$ and $\tau_{\mathrm{amp}}$ stay identical, and $x_{\mathrm{peak}}$ halves to $0.306\,\mathrm{mm}$.
+
+</Solution>
+
+</Example>
+
+<Example id="ex-5-1-2" title="Two timed kicks: in-phase reinforcement and half-period residual">
+
+Two identical kicks of impulse $J$ strike an underdamped oscillator with $Q = 10$ at $t = 0$ and $t = \tau$.
+
+(a) For $t > \tau$, express $x(t) = J[G(t) + G(t - \tau)]$ in terms of $u = t - \tau$ and show that the late-time amplitude ratio relative to a single kick at $t = \tau$ is $R(\tau) = \sqrt{1 + 2e^{-\gamma\tau/2}\cos(\omega_d\tau) + e^{-\gamma\tau}}$.
+
+(b) Evaluate $R(\tau)$ at $Q = 10$ for full-period spacing ($\tau = T_d = 2\pi/\omega_d$) and half-period spacing ($\tau = T_d/2$). What impulse $J_2$ at $\tau = T_d/2$ would cancel the ringing *identically* for all $t > T_d/2$?
+
+<Solution>
+
+**Given:** two impulses $J$ at $t = 0$ and $t = \tau$, $Q = 10$, damped period $T_d = 2\pi/\omega_d$.
+
+**General law:** By LTI superposition, $x(t) = J\,G(t) + J\,G(t - \tau)$; adding two sinusoids of amplitudes $1$ and $a$ with phase offset $\delta$ gives resultant amplitude $\sqrt{1 + 2a\cos\delta + a^2}$ (Module 00).
+
+**Symbolic result:**
+
+$$
+x(\tau + u) = \frac{J\,e^{-\gamma u/2}}{m\omega_d}\left[\sin(\omega_d u) + e^{-\gamma\tau/2}\sin(\omega_d u + \omega_d\tau)\right], \qquad u = t - \tau \ge 0
+$$
+
+$$
+R(\tau) = \sqrt{1 + 2e^{-\gamma\tau/2}\cos(\omega_d\tau) + e^{-\gamma\tau}}, \qquad J_2\big|_{\tau = T_d/2} = J\,e^{-\gamma T_d/4}
+$$
+
+**Limit check:** as $Q \to \infty$ ($\gamma \to 0$), $e^{-\gamma\tau/2} \to 1$, so $R(T_d) \to 2$ (exact doubling) and $R(T_d/2) \to 0$ (exact cancellation with $J_2 = J$). As $\tau \to 0$, $\cos(0) = 1$ and $e^0 = 1$, giving $R(0) = 2$ (two simultaneous kicks simply double $J$).
+
+**Units:** $\gamma\tau$, $\omega_d\tau$, and $R(\tau)$ are all dimensionless; $J_2$ carries the same units as $J$ ($\mathrm{N\,s}$).
+
+**Substitution:**
+
+(a) Writing $t = \tau + u$ ($u \ge 0$) factors out the common envelope $e^{-\gamma u/2}/(m\omega_d)$, leaving $\sin(\omega_d u)$ plus a second sine of relative amplitude $a = e^{-\gamma\tau/2}$ shifted in phase by $\delta = \omega_d\tau$. By phasor addition, the combined envelope is $R(\tau) = \sqrt{1 + 2e^{-\gamma\tau/2}\cos(\omega_d\tau) + e^{-\gamma\tau}}$ times a single kick.
+
+(b) Note that $\gamma T_d/2 = \frac{\pi\gamma}{\omega_d} = \frac{\pi}{Q\sqrt{1 - 1/(4Q^2)}} \approx \frac{\pi}{Q}$ at high $Q$. For $Q = 10$, $\gamma T_d/2 = \pi/\sqrt{99.75} \approx 0.3146$ (compare $\pi/10 = 0.3142$). At $\tau = T_d$ ($\omega_d\tau = 2\pi$, $\cos 2\pi = +1$): $R(T_d) = 1 + e^{-\gamma T_d/2} \approx 1 + e^{-0.3146} \approx 1.73$. At $\tau = T_d/2$ ($\omega_d\tau = \pi$, $\cos\pi = -1$): $R(T_d/2) = 1 - e^{-\gamma T_d/4} \approx 1 - e^{-0.1573} \approx 0.146 \approx 0.15$ — $15\%$ residual ringing remains! For exact cancellation at $\tau = T_d/2$, we need $J\,G(u + T_d/2) + J_2\,G(u) = (-J e^{-\gamma T_d/4} + J_2)G(u) = 0$, which fixes $J_2 = J e^{-\gamma T_d/4} \approx 0.854\,J$ (same sign, smaller strength matching the faded first ringdown).
+
+**Result:** (a) $R(\tau) = \sqrt{1 + 2e^{-\gamma\tau/2}\cos(\omega_d\tau) + e^{-\gamma\tau}}$; (b) $R(T_d) = 1.73$, $R(T_d/2) = 0.15$, and exact cancellation at $T_d/2$ requires a weaker second kick $J_2 = 0.854\,J$.
+
+</Solution>
+
+</Example>
+
+<Example id="ex-5-1-3" title="Step response overshoot and critical damping of a galvanometer">
+
+A constant force $F_0$ is switched on at $t = 0$ on an oscillator starting from rest.
+
+(a) Using the convolution form $x_{\mathrm{step}}(t) = F_0 \int_0^t G(u)\,\mathrm{d}u$ together with the closed-form underdamped step response, locate the time $t_1$ of the first maximum and prove that the fractional overshoot above $x_{\mathrm{eq}} = F_0/k$ is $M_p = \exp\!\left(-\frac{\pi\gamma}{2\omega_d}\right) = \exp\!\left(-\frac{\pi}{\sqrt{4Q^2 - 1}}\right)$.
+
+(b) Compute $M_p$ at $Q = 10$, $Q = 2$, and critical damping ($Q = 1/2$). What $Q$ should you specify for an analogue galvanometer needle that must settle at its reading as quickly as possible with zero overshoot?
+
+<Solution>
+
+**Given:** step force $F(t) = F_0\Theta(t)$, starting from rest; $Q \in \{10,\, 2,\, 1/2\}$.
+
+**General law:** $x_{\mathrm{step}}(t) = F_0\int_0^t G(u)\,\mathrm{d}u = \frac{F_0}{k}\left[1 - e^{-\gamma t/2}\left(\cos\omega_d t + \frac{\gamma}{2\omega_d}\sin\omega_d t\right)\right]$ for $t \ge 0$; fractional overshoot $M_p = (x(t_1) - x_{\mathrm{eq}})/x_{\mathrm{eq}}$.
+
+**Symbolic result:**
+
+$$
+\dot{x}_{\mathrm{step}}(t) = F_0\,G(t) = \frac{F_0}{m\omega_d}\,e^{-\gamma t/2}\sin(\omega_d t) = 0 \quad\Longrightarrow\quad t_1 = \frac{\pi}{\omega_d}
+$$
+
+$$
+M_p = \frac{x_{\mathrm{step}}(t_1) - F_0/k}{F_0/k} = \exp\!\left(-\frac{\pi\gamma}{2\omega_d}\right) = \exp\!\left(-\frac{\pi}{\sqrt{4Q^2 - 1}}\right)
+$$
+
+**Limit check:** as $Q \to \infty$ ($\gamma \to 0$), $M_p \to e^0 = 1$ ($100\%$ overshoot: an undamped oscillator swings from $0$ to $2F_0/k$ and never settles). As $Q \to (1/2)^+$ (approaching critical damping), $\sqrt{4Q^2 - 1} \to 0^+$, so $M_p \to e^{-\infty} = 0$ ($0\%$ overshoot).
+
+**Units:** $t_1 = \pi/\omega_d$ is in $\mathrm{s}$; $Q$, $\pi\gamma/(2\omega_d)$, and $M_p$ are all dimensionless.
+
+**Substitution:**
+
+(a) By the fundamental theorem of calculus, $\dot{x}_{\mathrm{step}}(t) = F_0\,G(t)$, which is positive on $(0, \pi/\omega_d)$ and first hits zero at $t_1 = \pi/\omega_d$ (the first maximum). Substituting $\omega_d t_1 = \pi$ gives $\cos\pi = -1$ and $\sin\pi = 0$, so $x_{\mathrm{step}}(t_1) = (F_0/k)[1 + e^{-\pi\gamma/(2\omega_d)}]$. Using $2\omega_d/\gamma = 2Q\sqrt{1 - 1/(4Q^2)} = \sqrt{4Q^2 - 1}$ expresses $M_p = \exp(-\pi/\sqrt{4Q^2 - 1})$ purely in terms of $Q$.
+
+(b) At $Q = 10$: $\sqrt{4(10)^2 - 1} = \sqrt{399} \approx 19.975$, giving $M_p = e^{-\pi/19.975} \approx 0.854 = 85.4\%$. At $Q = 2$: $\sqrt{4(2)^2 - 1} = \sqrt{15} \approx 3.873$, giving $M_p = e^{-\pi/3.873} \approx 0.444 = 44.4\%$. At critical damping ($Q = 1/2$), $M_p = 0\%$ ($x_{\mathrm{step}}(t) = (F_0/k)[1 - (1 + \wnat t)e^{-\wnat t}]$ rises monotonically). For a galvanometer, specify **critical damping ($Q = 1/2$, $\gamma = 2\wnat$)**: any $Q > 1/2$ overshoots and rings, while any $Q < 1/2$ (overdamped) avoids overshoot only by crawling more slowly toward $F_0/k$.
+
+**Result:** (a) $t_1 = \pi/\omega_d$ and $M_p = \exp(-\pi/\sqrt{4Q^2 - 1})$; (b) $M_p = 85.4\%$ ($Q = 10$), $44.4\%$ ($Q = 2$), $0\%$ ($Q = 1/2$); choose critical damping $Q = 1/2$ for the galvanometer.
+
+</Solution>
+
+</Example>
+
+<Example id="ex-5-1-4" title="Frequency response H(omega) and the conjugate link to Module 02">
+
+Compute the complex frequency response $H(\omega) = \hat{G}(\omega)$ directly from the causal impulse response $G(t)$ using WaveLab's forward Fourier convention $e^{-\ii\omega t}$.
+
+(a) Split $\sin(\omega_d t) = (e^{\ii\omega_d t} - e^{-\ii\omega_d t})/(2\ii)$ and apply Module 04's one-sided exponential pair to derive $H(\omega) = \dfrac{1/m}{\wnat^2 - \omega^2 + \ii\gamma\omega}$.
+
+(b) Evaluate $|H(\wnat)|$ and $\arg H(\wnat)$ at resonance, compare with Module 02's swept complex amplitude $X(\omega) = \dfrac{F_0/m}{\wnat^2 - \omega^2 - \ii\gamma\omega}$, and explain why $X(\omega) = F_0 H^*(\omega) = F_0 H(-\omega)$ carries the conjugate.
+
+<Solution>
+
+**Given:** $G(t) = \dfrac{e^{-\gamma t/2}}{m\omega_d}\sin(\omega_d t)\,\Theta(t)$, $\omega_d^2 = \wnat^2 - \gamma^2/4$; forward kernel $e^{-\ii\omega t}$.
+
+**General law:** $H(\omega) = \int_{-\infty}^{\infty} G(t)\,e^{-\ii\omega t}\,\mathrm{d}t$; one-sided exponential integral $\int_0^\infty e^{-s t}\,\mathrm{d}t = 1/s$ for $\Real(s) > 0$.
+
+**Symbolic result:**
+
+$$
+H(\omega) = \frac{1}{2\ii m\omega_d}\left[\frac{1}{\gamma/2 + \ii(\omega - \omega_d)} - \frac{1}{\gamma/2 + \ii(\omega + \omega_d)}\right] = \frac{1/m}{\wnat^2 - \omega^2 + \ii\gamma\omega}
+$$
+
+$$
+H(\wnat) = -\ii\frac{Q}{k}, \qquad |H(\wnat)| = \frac{Q}{k}, \qquad \arg H(\wnat) = -\frac{\pi}{2}, \qquad X(\omega) = F_0\,H^{*}(\omega) = F_0\,H(-\omega)
+$$
+
+**Limit check:** at DC ($\omega = 0$), $H(0) = 1/(m\wnat^2) = 1/k$, purely real with zero phase lag (static Hooke's law $x = F_0/k$). As $\omega \to \infty$, $H(\omega) \approx -1/(m\omega^2)$ (pure inertia, phase $\pi$, independent of $b$ and $k$). Since $G(t)$ is real, Hermitian symmetry $H(-\omega) = H^*(\omega)$ holds identically.
+
+**Units:** $[H(\omega)] = [1/(m\omega^2)] = \mathrm{kg^{-1}\,s^2} = \mathrm{m\,N^{-1}} = [1/k]$; $[Q/k] = \mathrm{m\,N^{-1}}$.
+
+**Substitution:**
+
+(a) Substituting $\sin(\omega_d t) = (e^{\ii\omega_d t} - e^{-\ii\omega_d t})/(2\ii)$ splits the integral over $[0, \infty)$ into two converging one-sided exponentials (since $\gamma/2 > 0$). Combining the two fractions over a common denominator gives numerator $[\gamma/2 + \ii(\omega + \omega_d)] - [\gamma/2 + \ii(\omega - \omega_d)] = 2\ii\omega_d$, which cancels the $2\ii\omega_d$ prefactor, and denominator $(\gamma/2 + \ii\omega)^2 + \omega_d^2 = (\gamma^2/4 + \omega_d^2) - \omega^2 + \ii\gamma\omega = \wnat^2 - \omega^2 + \ii\gamma\omega$.
+
+(b) Setting $\omega = \wnat$ cancels $\wnat^2 - \omega^2$, leaving $H(\wnat) = \dfrac{1/m}{\ii\gamma\wnat} = -\ii\dfrac{1}{m\wnat^2}\dfrac{\wnat}{\gamma} = -\ii\dfrac{Q}{k}$, so $|H(\wnat)| = Q/k$ and $\arg H(\wnat) = -\pi/2$. In Module 02, the steady-state phasor $X(\omega)$ multiplies the clockwise time factor $e^{-\ii\omega t}$, so $x(t) = \Real[X(\omega)e^{-\ii\omega t}] = |X|\cos(\omega t - \arg X)$ lags the drive by $+\arg X = +\pi/2$ at resonance, requiring $X(\wnat) = +\ii Q F_0/k = F_0 H^*(\wnat)$. Equivalently, $e^{-\ii\omega t}$ sits at $-\omega$ in the forward Fourier spectrum, so the swept amplitude at $+\omega$ evaluates $H(-\omega) = H^*(\omega)$.
+
+**Result:** (a) $H(\omega) = (1/m)/(\wnat^2 - \omega^2 + \ii\gamma\omega)$; (b) $|H(\wnat)| = Q/k$, $\arg H(\wnat) = -\pi/2$, and $X(\omega) = F_0 H^*(\omega) = F_0 H(-\omega)$ preserves causal phase lag under the clockwise convention $e^{-\ii\omega t}$.
+
+</Solution>
+
+</Example>
+
+<Example id="ex-5-1-5" title="Exponential push: frequency multiplication versus convolution">
+
+A damped oscillator with $m = 1.0\,\mathrm{kg}$, $\wnat = 10\,\mathrm{rad\,s^{-1}}$ ($k = 100\,\mathrm{N\,m^{-1}}$), and $\gamma = 2.0\,\mathrm{s^{-1}}$ ($Q = 5$) starts from rest and receives an exponentially decaying push $F(t) = F_0 e^{-\alpha t}\,\Theta(t)$, with $F_0 = 10\,\mathrm{N}$ and decay rate $\alpha = 1/\tau = 5.0\,\mathrm{s^{-1}}$ ($\tau = 0.20\,\mathrm{s}$).
+
+(a) Using $\hat{x}(\omega) = H(\omega)\,\hat{F}(\omega)$, write $\hat{x}(\omega)$ explicitly and evaluate the DC spectral value $\hat{x}(0)$ and the resonant spectral magnitude $|\hat{x}(\wnat)|$.
+
+(b) Invert $\hat{x}(\omega)$ by partial fractions (equivalently, evaluate $(G * F)(t)$) to find the exact time-domain motion $x(t)$ for $t \ge 0$, and verify $x(0^+) = 0$ and $\dot{x}(0^+) = 0$.
+
+<Solution>
+
+**Given:** $m = 1.0\,\mathrm{kg}$, $\wnat = 10\,\mathrm{rad\,s^{-1}}$, $k = 100\,\mathrm{N\,m^{-1}}$, $\gamma = 2.0\,\mathrm{s^{-1}}$, $F_0 = 10\,\mathrm{N}$, $\alpha = 5.0\,\mathrm{s^{-1}}$ ($\tau = 0.20\,\mathrm{s}$).
+
+**General law:** $\hat{F}(\omega) = F_0/(\alpha + \ii\omega)$ (Module 04 exponential pair); $\hat{x}(\omega) = H(\omega)\hat{F}(\omega)$; $D \equiv \alpha^2 - \gamma\alpha + \wnat^2$.
+
+**Symbolic result:**
+
+$$
+\hat{x}(\omega) = \frac{F_0 / m}{(\alpha + \ii\omega)(\wnat^2 - \omega^2 + \ii\gamma\omega)} = \frac{F_0}{mD}\left[\frac{1}{\alpha + \ii\omega} - \frac{(\gamma/2 + \ii\omega) - (\alpha - \gamma/2)}{(\gamma/2 + \ii\omega)^2 + \omega_d^2}\right]
+$$
+
+$$
+x(t) = \frac{F_0}{m(\alpha^2 - \gamma\alpha + \wnat^2)}\left[e^{-\alpha t} - e^{-\gamma t/2}\left(\cos\omega_d t - \frac{\alpha - \gamma/2}{\omega_d}\sin\omega_d t\right)\right], \qquad t \ge 0
+$$
+
+**Limit check:** as $\alpha \to 0$ (constant step force), $D \to \wnat^2$, $mD \to k$, $e^{-\alpha t} \to 1$, and $-(\alpha - \gamma/2)/\omega_d \to +\gamma/(2\omega_d)$, recovering the exact step response! As $\alpha \to \infty$ at fixed total impulse $J = F_0/\alpha$, $F_0/(mD) \sim J/(m\alpha) \to 0$ while the sine prefactor $\frac{F_0(\alpha - \gamma/2)}{mD\omega_d} \to \frac{J}{m\omega_d}$, recovering the impulse response $x(t) \to J\,G(t)$!
+
+**Units:** $[\hat{x}(\omega)] = [H][\hat{F}] = (\mathrm{m\,N^{-1}})(\mathrm{N\,s}) = \mathrm{m\,s}$; $[F_0/(mD)] = \mathrm{N}/(\mathrm{kg\,s^{-2}}) = \mathrm{m}$.
+
+**Substitution:**
+
+(a) At $\omega = 0$: $\hat{x}(0) = \dfrac{F_0}{m\alpha\wnat^2} = \dfrac{F_0\tau}{k} = \dfrac{(10\,\mathrm{N})(0.20\,\mathrm{s})}{100\,\mathrm{N\,m^{-1}}} = 0.020\,\mathrm{m\,s}$ (equal to the total area $\int_0^\infty x(t)\,\mathrm{d}t = J_{\mathrm{tot}}/k$). At $\omega = \wnat = 10\,\mathrm{rad\,s^{-1}}$: $|H(\wnat)| = 1/(m\gamma\wnat) = 1/(1.0 \times 2.0 \times 10) = 0.050\,\mathrm{m\,N^{-1}}$, and $|\hat{F}(\wnat)| = F_0/\sqrt{\alpha^2 + \wnat^2} = 10/\sqrt{25 + 100} = 2/\sqrt{5} \approx 0.894\,\mathrm{N\,s}$, giving $|\hat{x}(\wnat)| = (0.050)(0.894) \approx 0.0447\,\mathrm{m\,s}$.
+
+(b) Inverting the three simple terms in the partial-fraction decomposition — using $\mathcal{F}^{-1}[1/(a + \ii\omega)] = e^{-at}\Theta(t)$ and the damped cosine/sine transforms — directly yields $x(t)$ without evaluating a single convolution integral! With $D = 5.0^2 - (2.0)(5.0) + 10^2 = 115\,\mathrm{s^{-2}}$ and $\omega_d = \sqrt{100 - 1} = \sqrt{99} \approx 9.95\,\mathrm{rad\,s^{-1}}$, we get prefactor $F_0/(mD) = 10/115 \approx 0.0870\,\mathrm{m}$ and $(\alpha - \gamma/2)/\omega_d = 4.0/9.95 \approx 0.402$: $x(t) = (0.0870\,\mathrm{m})\left[e^{-5.0 t} - e^{-1.0 t}(\cos 9.95 t - 0.402\sin 9.95 t)\right]$ for $t \ge 0$. Checking $t = 0^+$: $x(0^+) \propto 1 - 1 = 0$, and $\dot{x}(0^+) \propto -\alpha + \gamma/2 + (\alpha - \gamma/2) = 0$ identically (a bounded force cannot jump velocity instantaneously).
+
+**Result:** (a) $\hat{x}(0) = 0.020\,\mathrm{m\,s}$ and $|\hat{x}(\wnat)| = 0.0447\,\mathrm{m\,s}$; (b) $x(t) = (0.0870\,\mathrm{m})\left[e^{-5.0 t} - e^{-1.0 t}(\cos 9.95 t - 0.402\sin 9.95 t)\right]$ for $t \ge 0$, with $x(0^+) = 0$ and $\dot{x}(0^+) = 0$.
+
+</Solution>
+
+</Example>
+
+<Example id="ex-5-1-6" title="Translating the oscillator to a series RLC circuit">
+
+A series $\mathrm{RLC}$ circuit consists of an inductor $L = 10\,\mathrm{mH}$, a resistor $R = 2.0\,\Omega$, and a capacitor $C = 1.0\,\mathrm{\mu F}$, driven by a voltage source $V(t)$ so that the capacitor charge $q(t)$ obeys $L\ddot{q} + R\dot{q} + q/C = V(t)$.
+
+(a) Using the mechanical–electrical dictionary ($m \leftrightarrow L$, $b \leftrightarrow R$, $k \leftrightarrow 1/C$, $x \leftrightarrow q$, $F \leftrightarrow V$), find the natural frequency $f_0$, damping rate $\gamma$, quality factor $Q$, and the charge impulse response $G_q(t)$ to a unit voltage impulse ($\int V\,\mathrm{d}t = 1\,\mathrm{V\,s}$).
+
+(b) A constant step voltage $V_0 = 5.0\,\mathrm{V}$ switches on at $t = 0$ with zero initial charge and current. Find the final charge $q_{\mathrm{eq}}$, the fractional overshoot $M_p$, the peak capacitor voltage $V_{C,\mathrm{peak}}$, and the critical resistance $R_{\mathrm{crit}}$ that would eliminate overshoot completely.
+
+<Solution>
+
+**Given:** $L = 10\,\mathrm{mH} = 1.0 \times 10^{-2}\,\mathrm{H}$, $R = 2.0\,\Omega$, $C = 1.0\,\mathrm{\mu F} = 1.0 \times 10^{-6}\,\mathrm{F}$, step voltage $V_0 = 5.0\,\mathrm{V}$.
+
+**General law:** Under $m \leftrightarrow L$, $b \leftrightarrow R$, $k \leftrightarrow 1/C$, $x \leftrightarrow q$, $F \leftrightarrow V$: $\wnat = 1/\sqrt{LC}$, $\gamma = R/L$, $Q = \frac{1}{R}\sqrt{L/C}$, $q_{\mathrm{eq}} = C V_0$, and $M_p = \exp(-\pi/\sqrt{4Q^2 - 1})$.
+
+**Symbolic result:**
+
+$$
+\wnat = \frac{1}{\sqrt{LC}}, \qquad \gamma = \frac{R}{L}, \qquad Q = \frac{1}{R}\sqrt{\frac{L}{C}}, \qquad G_q(t) = \frac{e^{-(R/2L)t}}{L\omega_d}\sin(\omega_d t) \quad (t \ge 0)
+$$
+
+$$
+V_{C,\mathrm{peak}} = V_0\left(1 + \exp\!\left(-\frac{\pi}{\sqrt{4Q^2 - 1}}\right)\right), \qquad R_{\mathrm{crit}} = 2\sqrt{\frac{L}{C}}
+$$
+
+**Limit check:** as $R \to 0$ (lossless $\mathrm{LC}$ tank), $\gamma \to 0$, $Q \to \infty$, and $M_p \to 100\%$, so the capacitor rings up to $V_{C,\mathrm{peak}} = 2V_0 = 10\,\mathrm{V}$ — twice the battery voltage! Setting $R = R_{\mathrm{crit}} = 2\sqrt{L/C}$ yields $Q = 1/2$, where $M_p = 0$ and $V_C(t)$ approaches $V_0$ monotonically.
+
+**Units:** $[\sqrt{LC}] = \sqrt{\mathrm{H\,F}} = \mathrm{s}$, so $[\wnat] = \mathrm{rad\,s^{-1}}$; $[\sqrt{L/C}] = \Omega$, so $Q$ is dimensionless and $[R_{\mathrm{crit}}] = \Omega$; $[1/(L\omega_d)] = \Omega^{-1} = \mathrm{C\,V^{-1}\,s^{-1}}$.
+
+**Substitution:**
+
+(a) We calculate $\wnat = 1/\sqrt{(1.0 \times 10^{-2}\,\mathrm{H})(1.0 \times 10^{-6}\,\mathrm{F})} = 1.0 \times 10^4\,\mathrm{rad\,s^{-1}}$, so $f_0 = \wnat/(2\pi) \approx 1.59\,\mathrm{kHz}$. The damping rate is $\gamma = R/L = (2.0\,\Omega)/(1.0 \times 10^{-2}\,\mathrm{H}) = 200\,\mathrm{s^{-1}}$, and the quality factor is $Q = \wnat/\gamma = 50$ (equivalently $\sqrt{L/C} = 100\,\Omega$, so $Q = 100/2.0 = 50$). Since $Q = 50$, $\omega_d = 10^4\sqrt{1 - 1/10000} \approx 9999.5\,\mathrm{rad\,s^{-1}} \approx 1.00 \times 10^4\,\mathrm{rad\,s^{-1}}$, and $1/(L\omega_d) \approx 1/(0.010 \times 10^4) = 0.010\,\Omega^{-1}$, giving $G_q(t) = (0.010\,\mathrm{C\,V^{-1}\,s^{-1}})\,e^{-100 t}\sin(1.00 \times 10^4 t)$ for $t \ge 0$ (and $0$ for $t < 0$).
+
+(b) The final equilibrium charge is $q_{\mathrm{eq}} = C V_0 = (1.0 \times 10^{-6}\,\mathrm{F})(5.0\,\mathrm{V}) = 5.0\,\mathrm{\mu C}$. The fractional overshoot is $M_p = \exp(-\pi/\sqrt{4(50)^2 - 1}) = \exp(-\pi/\sqrt{9999}) \approx 0.969 = 96.9\%$. Therefore the capacitor voltage surges to $V_{C,\mathrm{peak}} = V_0(1 + M_p) = (5.0\,\mathrm{V})(1.969) \approx 9.85\,\mathrm{V}$ — nearly double the $5.0\,\mathrm{V}$ supply! To eliminate overshoot with fastest settling ($Q = 1/2$), we need $R_{\mathrm{crit}} = 2\sqrt{L/C} = 2(100\,\Omega) = 200\,\Omega$.
+
+**Result:** (a) $f_0 = 1.59\,\mathrm{kHz}$, $\gamma = 200\,\mathrm{s^{-1}}$, $Q = 50$, and $G_q(t) = (0.010\,\mathrm{C\,V^{-1}\,s^{-1}})\,e^{-100 t}\sin(1.00 \times 10^4 t)$ for $t \ge 0$; (b) $q_{\mathrm{eq}} = 5.0\,\mathrm{\mu C}$, $M_p = 96.9\%$, $V_{C,\mathrm{peak}} = 9.85\,\mathrm{V}$, and $R_{\mathrm{crit}} = 200\,\Omega$.
+
+</Solution>
+
+</Example>
+
+<Check
+  title="Check your understanding"
+  ids={['Q-5.1-01', 'Q-5.1-02', 'Q-5.1-03', 'Q-5.1-04', 'Q-5.1-05']}
+/>
+
+<Summary title="What we learned">
+
+- **One unit kick defines the entire linear system:** the causal impulse response (Green function) $G(t) = e^{-\gamma t/2}\sin(\omega_d t)/(m\omega_d)$ for $t \ge 0$ and $0$ for $t < 0$ starts at zero, leaves at slope $1/m$, rings at the oscillator's own frequency $\omega_d$, and decays at $\gamma/2$.
+- **Causality caps the past and forbids the future:** $G(t) = 0$ for $t < 0$ puts the upper limit $t$ on the convolution integral $x(t) = \int_{-\infty}^{t} G(t - t')\,F(t')\,\mathrm{d}t'$; ringing after a force stops is causal memory lasting $\sim 2/\gamma$, not a violation of causality.
+- **A constant step force overshoots and rings when underdamped:** switching on $F_0$ produces fractional overshoot $M_p = \exp(-\pi\gamma/(2\omega_d))$ ($85.4\%$ at $Q = 10$, $44.4\%$ at $Q = 2$); only critical damping ($Q = 1/2$) or heavier removes overshoot, and resonant bursts saturate at $Q F_0/k$ after $\sim Q$ cycles.
+- **The kick and the sweep are one measurement:** transforming $G(t)$ yields $H(\omega) = \hat{G}(\omega) = (1/m)/(\wnat^2 - \omega^2 + \ii\gamma\omega)$, linked to Module 02's swept phasor by $X(\omega) = F_0 H^*(\omega) = F_0 H(-\omega)$, and turning convolution into $\hat{x}(\omega) = H(\omega)\hat{F}(\omega)$.
+- **The mathematics belongs to every linear second-order system:** under $m \leftrightarrow L$, $b \leftrightarrow R$, $k \leftrightarrow 1/C$, $x \leftrightarrow q$, $F \leftrightarrow V$, every formula transfers unchanged to a series $\mathrm{RLC}$ circuit — and in later modules to optical imaging (PSF/OTF) and wavelets.
+
+<Revisit id="pred-5-1" />
+
+</Summary>
+
+</Page>

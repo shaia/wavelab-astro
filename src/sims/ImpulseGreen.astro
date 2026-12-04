@@ -1,0 +1,7 @@
+---
+/** Impulse response G(t), double-kick superposition, and ringdown-to-|H(ω)| transform for lesson MDX: <Spread figure={ImpulseGreen} figureProps={{ mode: 'single', Q: 10, tauCycles: 1.0 }}>. */
+import ImpulseGreen, { type ImpulseGreenProps } from './ImpulseGreen';
+type Props = ImpulseGreenProps;
+---
+
+<ImpulseGreen client:visible {...Astro.props} />

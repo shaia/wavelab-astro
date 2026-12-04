@@ -329,8 +329,102 @@ export const chapters: Chapter[] = [
       },
     ],
   },
-  planned(5, 'response', 'Impulse response and linear systems', 'תגובת הלם ומערכות ליניאריות'),
-  planned(6, 'modes', 'Coupled oscillators', 'מתנדים מצומדים'),
+  {
+    n: 5,
+    part: 'response',
+    title: { en: 'Impulse response: the oscillator as a linear system', he: 'תגובת מתקף: המתנד כמערכת ליניארית' },
+    lessons: [
+      {
+        id: '5.1',
+        title: { en: 'Impulse response: the oscillator as a linear system', he: 'תגובת מתקף: המתנד כמערכת ליניארית' },
+        objectives: [
+          {
+            id: 'OBJ-5.1-1',
+            text: {
+              en: 'Define the impulse response G(t) as the motion after a unit impulse, G(t) = e^(-gamma t/2) sin(omega_d t) / (m omega_d) for t >= 0 and zero before, and account for each feature — starts at zero, leaves at slope 1/m, rings at omega_d, decays at gamma/2.',
+              he: `להגדיר את תגובת המתקף ${f('G(t)')} כתנועה שלאחר מתקף יחידה, ${f('G(t) = e^(−gamma t/2) sin(omega_d t) / (m omega_d)')} עבור ${f('t >= 0')} ואפס לפני כן, ולהסביר כל תכונה שלה — מתחילה באפס, יוצאת בשיפוע ${f('1/m')}, מצלצלת ב-${f('omega_d')} ודועכת בקצב ${f('gamma/2')}.`,
+            },
+          },
+          {
+            id: 'OBJ-5.1-2',
+            text: {
+              en: "Predict the response to an arbitrary force as the convolution x(t) = integral up to t of G(t - t') F(t') dt', read it as a superposition of kicks, and evaluate it numerically for steps, ramps and bursts.",
+              he: `לחזות את התגובה לכוח שרירותי כקונבולוציה ${f('x(t)')} — אינטגרל עד ${f('t')} של ${f("G(t − t') F(t') dt'")} — לקרוא אותה כסופרפוזיציה של בעיטות, ולחשב אותה נומרית עבור מדרגות, רמפות ומטחים.`,
+            },
+          },
+          {
+            id: 'OBJ-5.1-3',
+            text: {
+              en: "State that the transform of G is the complex frequency response H(omega) = (1/m) / (omega0^2 - omega^2 + i gamma omega), connect it to module 02's steady-state amplitude, and use x-hat = H F-hat.",
+              he: `לנסח שההתמרה של ${f('G')} היא תגובת התדר המרוכבת ${f('H(omega) = (1/m) / (omega0^2 − omega^2 + i gamma omega)')}, לקשר אותה למשרעת המצב המתמיד של מודול 02, ולהשתמש ב-${f('x̂ = H F̂')}.`,
+            },
+          },
+          {
+            id: 'OBJ-5.1-4',
+            text: {
+              en: "Use causality — G = 0 for t < 0 — to constrain any response, so that nothing moves before the force starts and x(t) cannot depend on F(t') for any t' > t.",
+              he: `להשתמש בסיבתיות — ${f('G = 0')} עבור ${f('t < 0')} — כדי להגביל כל תגובה, כך ששום דבר אינו נע לפני שהכוח מתחיל ו-${f('x(t)')} אינו יכול להיות תלוי ב-${f("F(t')")} עבור אף ${f("t' > t")}.`,
+            },
+          },
+          {
+            id: 'OBJ-5.1-5',
+            text: {
+              en: 'Translate the oscillator into the series RLC circuit via m <-> L, b <-> R, k <-> 1/C, with x <-> q and F <-> V, carrying G, Q and H(omega) across unchanged.',
+              he: `לתרגם את המתנד למעגל ${f('RLC')} טורי לפי ${f('m <-> L')}, ${f('b <-> R')}, ${f('k <-> 1/C')}, עם ${f('x <-> q')} ו-${f('F <-> V')}, ולהעביר את ${f('G')}, את ${f('Q')} ואת ${f('H(omega)')} ללא שינוי.`,
+            },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    n: 6,
+    part: 'modes',
+    title: { en: 'Coupled oscillators: the sympathy of pendulums', he: 'מתנדים מצומדים: הסימפתיה של המטוטלות' },
+    lessons: [
+      {
+        id: '6.1',
+        title: { en: 'Coupled oscillators: the sympathy of pendulums', he: 'מתנדים מצומדים: הסימפתיה של המטוטלות' },
+        objectives: [
+          {
+            id: 'OBJ-6.1-1',
+            text: {
+              en: "Write the equations of motion of two coupled oscillators in the matrix form M x'' + K x = 0, and assemble M and K for given masses and springs.",
+              he: `לרשום את משוואות התנועה של שני מתנדים מצומדים בצורה המטריצית ${f("M x'' + K x = 0")}, ולהרכיב את ${f('M')} ואת ${f('K')} עבור מסות וקפיצים נתונים.`,
+            },
+          },
+          {
+            id: 'OBJ-6.1-2',
+            text: {
+              en: 'Identify from simulation the initial conditions under which the pair oscillates at a single frequency with no energy exchange, and define those motions as the normal modes.',
+              he: 'לזהות מתוך סימולציה את תנאי ההתחלה שבהם הזוג מתנודד בתדירות יחידה ללא חילופי אנרגיה, ולהגדיר תנועות אלה כאופנים נורמליים.',
+            },
+          },
+          {
+            id: 'OBJ-6.1-3',
+            text: {
+              en: 'Predict the energy-exchange period of two weakly coupled identical oscillators from the mode splitting, T_ex = 2 pi / (omega_a - omega_s), and connect the exchange to beats between the two mode frequencies.',
+              he: `לחזות את מחזור חילופי האנרגיה של שני מתנדים זהים מצומדים חלושות מתוך פיצול האופנים, ${f('T_ex = 2 pi / (omega_a − omega_s)')}, ולקשר את החילופין לפעימות בין שתי תדירויות האופנים.`,
+            },
+          },
+          {
+            id: 'OBJ-6.1-4',
+            text: {
+              en: 'Decouple the pair with the normal coordinates q_pm = (x1 pm x2)/sqrt(2), and show that each obeys an independent single-oscillator equation.',
+              he: `לפרק את הזוג בעזרת הקואורדינטות הנורמליות ${f('q_pm = (x1 ± x2)/sqrt(2)')}, ולהראות שכל אחת מהן מקיימת משוואה בלתי תלויה של מתנד יחיד.`,
+            },
+          },
+          {
+            id: 'OBJ-6.1-5',
+            text: {
+              en: 'Estimate the mode splitting in the weak-coupling limit as omega_a - omega_s approx omega0 k_c / k for k_c << k, and classify coupling as weak or strong by comparing the splitting with omega0.',
+              he: `לאמוד את פיצול האופנים בגבול הצימוד החלש כ-${f('omega_a − omega_s ≈ omega0 k_c / k')} עבור ${f('k_c << k')}, ולסווג צימוד כחלש או חזק על ידי השוואת הפיצול ל-${f('omega0')}.`,
+            },
+          },
+        ],
+      },
+    ],
+  },
   planned(7, 'modes', 'Normal modes and chains', 'אופנים נורמליים ושרשראות'),
   planned(8, 'waves', 'The wave equation', 'משוואת הגלים'),
   planned(9, 'waves', 'Wave energy and flux', 'אנרגיית גל ושטף אנרגיה'),

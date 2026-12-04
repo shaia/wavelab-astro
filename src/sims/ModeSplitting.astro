@@ -1,0 +1,7 @@
+---
+/** Interactive normal-mode splitting vs coupling and avoided crossing vs detuning for lesson MDX: <Spread figure={ModeSplitting} figureProps={{ view: 'coupling', kcRatio: 0.05, detune: 0 }}>. */
+import ModeSplitting, { type ModeSplittingProps } from './ModeSplitting';
+type Props = ModeSplittingProps;
+---
+
+<ModeSplitting client:visible {...Astro.props} />

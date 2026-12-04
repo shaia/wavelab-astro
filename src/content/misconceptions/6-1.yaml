@@ -1,0 +1,68 @@
+# Misconceptions lesson 6.1 is built to catch. Preserves WaveLab's MC-energy-stays-in-excited-pendulum.
+- id: MC-energy-stays-in-excited-pendulum
+  title:
+    en: Energy mostly stays in the pendulum you started
+    he: רוב האנרגיה נשארת במטוטלת שהנעתם
+  belief:
+    en: Starting one of two weakly coupled identical pendulums leaves most of the energy in the first pendulum, with only a small leak back and forth (or a permanent 50–50 split).
+    he: הפעלת אחת משתי מטוטלות זהות המצומדות חלושות משאירה את רוב האנרגיה במטוטלת הראשונה, עם דליפה קטנה בלבד הלוך ושוב (או חלוקה קבועה של חצי-חצי).
+  truth:
+    en: 'Starting one identical pendulum excites the symmetric and antisymmetric modes with equal amplitudes, producing a full beat: mass 1''s energy drops to < 0.1% at T_ex/2 while mass 2 takes over completely, then returns to mass 1 at T_ex.'
+    he: 'הפעלת מטוטלת זהה אחת מעוררת את האופן הסימטרי ואת האופן האנטי-סימטרי במשרעות שוות ויוצרת פעימה מלאה: אנרגיית מסה 1 יורדת מתחת ל-⁦0.1%⁩ ב-⁦T_ex/2⁩ בעוד מסה 2 נוטלת את התנועה במלואה, ואז חוזרת למסה 1 ב-⁦T_ex⁩.'
+  remedy:
+    lesson: '6.1'
+    anchor: start-one
+    label:
+      en: Release mass 1 alone and watch its energy bar drop to zero and return
+      he: שחררו את מסה 1 לבדה וצפו בעמודת האנרגיה שלה יורדת לאפס וחוזרת
+
+- id: MC-only-one-normal-mode
+  title:
+    en: Only the in-phase motion avoids energy exchange
+    he: רק התנועה באותו מופע מונעת חילופי אנרגיה
+  belief:
+    en: Moving both masses together keeps the coupling spring unstretched, so that is the only way to avoid sloshing energy between the two masses.
+    he: הזזת שתי המסות יחד משאירה את קפיץ הצימוד ללא מתיחה, ולכן זו הדרך היחידה למנוע מעבר אנרגיה בין שתי המסות.
+  truth:
+    en: 'Two coupled masses have exactly two normal modes: the symmetric mode (1, 1) at omega_s = omega0 and the antisymmetric mode (1, -1) at omega_a = sqrt((k + 2 k_c)/m). Both oscillate at a single frequency forever with zero energy exchange.'
+    he: 'לשתי מסות מצומדות יש בדיוק שני אופנים נורמליים: האופן הסימטרי ⁦(1, 1)⁩ בתדירות ⁦omega_s = omega0⁩ והאופן האנטי-סימטרי ⁦(1, −1)⁩ בתדירות ⁦omega_a = sqrt((k + 2 k_c)/m)⁩. שניהם מתנודדים בתדירות יחידה לנצח ללא חילופי אנרגיה.'
+  remedy:
+    lesson: '6.1'
+    anchor: anti-mode
+    label:
+      en: Start the pair in antiphase and check that both energy bars hold steady
+      he: התחילו את הזוג במופע הפוך ובדקו ששתי עמודות האנרגיה נשארות יציבות
+
+- id: MC-coupling-shifts-both-modes
+  title:
+    en: Stiffening the coupling spring raises both mode frequencies
+    he: הקשחת קפיץ הצימוד מעלה את תדירויות שני האופנים
+  belief:
+    en: Adding a stiffer spring between the two masses makes the whole system stiffer, so both normal-mode frequencies must increase.
+    he: הוספת קפיץ קשיח יותר בין שתי המסות הופכת את המערכת כולה לקשיחה יותר, ולכן שתי תדירויות האופנים הנורמליים חייבות לעלות.
+  truth:
+    en: 'In the symmetric mode x1 = x2, the coupling spring never changes length and exerts zero force, so omega_s = sqrt(k/m) = omega0 is strictly independent of k_c. Only the antisymmetric frequency omega_a = sqrt((k + 2 k_c)/m) rises with k_c.'
+    he: 'באופן הסימטרי ⁦x1 = x2⁩ קפיץ הצימוד אינו משנה את אורכו לעולם ואינו מפעיל כוח, ולכן ⁦omega_s = sqrt(k/m) = omega0⁩ אינה תלויה כלל ב-⁦k_c⁩. רק התדירות האנטי-סימטרית ⁦omega_a = sqrt((k + 2 k_c)/m)⁩ עולה עם ⁦k_c⁩.'
+  remedy:
+    lesson: '6.1'
+    anchor: sym-mode
+    label:
+      en: Watch the green coupling spring hold constant length in the symmetric mode
+      he: צפו בקפיץ הצימוד הירוק שומר על אורך קבוע באופן הסימטרי
+
+- id: MC-stiffer-coupling-slower-exchange
+  title:
+    en: Stiffer coupling makes energy exchange slower
+    he: צימוד קשיח יותר מאט את חילופי האנרגיה
+  belief:
+    en: A stiffer spring between the two oscillators resists motion more strongly and therefore slows down the transfer of energy from one mass to the other.
+    he: קפיץ קשיח יותר בין שני המתנדים מתנגד יותר לתנועה ולכן מאט את מעבר האנרגיה ממסה אחת לשנייה.
+  truth:
+    en: 'Stiffer coupling widens the mode splitting Delta omega = omega_a - omega_s (approximately omega0 k_c/k at weak coupling), which shortens the exchange period T_ex = 2 pi / Delta omega. Weaker coupling gives a slower, cleaner exchange.'
+    he: 'צימוד קשיח יותר מרחיב את פיצול האופנים ⁦Delta omega = omega_a − omega_s⁩ (בקירוב ⁦omega0 k_c/k⁩ בצימוד חלש), וזה מקצר את מחזור החילופין ⁦T_ex = 2 pi / Delta omega⁩. צימוד חלש יותר נותן חילופין איטיים ונקיים יותר.'
+  remedy:
+    lesson: '6.1'
+    anchor: weak-coupling
+    label:
+      en: Raise k_c/k and watch the mode splitting widen as T_ex shrinks
+      he: הגדילו את ⁦k_c/k⁩ וצפו בפיצול האופנים מתרחב בעוד ⁦T_ex⁩ מתקצר

@@ -1,0 +1,48 @@
+---
+lang: en
+chapter: 1
+title: 'Module 01 in one page: the simple harmonic oscillator'
+---
+
+## The big idea
+
+A linear restoring force $F = -kx$ produces an oscillation $x(t) = A\cos(\wnat t + \varphi)$ whose natural frequency $\wnat = \sqrt{k/m}$ belongs purely to the system, never to the release amplitude. Velocity runs a quarter cycle ahead of position, kinetic and potential energies trade places at $2\wnat$ while their sum stays flat, and the state traces a clockwise ellipse in phase space. Because every smooth potential minimum looks like a parabola at its bottom, this single model governs small vibrations everywhere in physics — until large amplitudes expose the discarded anharmonic terms.
+
+## What to remember
+
+<Formula tex="m\ddot{x} + kx = 0, \qquad \wnat = \sqrt{\frac{k}{m}}, \qquad T = \frac{2\pi}{\wnat} = 2\pi\sqrt{\frac{m}{k}}" label="Equation of motion, natural frequency and period" />
+
+<Formula tex="x(t) = A\cos(\wnat t + \varphi), \qquad A = \sqrt{x_0^2 + \left(\frac{v_0}{\wnat}\right)^2}, \qquad \varphi = \operatorname{atan2}\!\left(-\frac{v_0}{\wnat},\; x_0\right)" label="Trajectory from initial conditions" />
+
+<Formula tex="E = K + U = \tfrac12 m v^2 + \tfrac12 k x^2 = \tfrac12 k A^2 = \tfrac12 m v_{\max}^2, \qquad \wnat^2 x^2 + v^2 = \wnat^2 A^2" label="Conserved energy and phase-space ellipse" />
+
+<Formula tex="U(x) = U(x_e) + \tfrac12 U''(x_e)\,(x - x_e)^2 + \mathcal{O}\!\left((x - x_e)^3\right), \qquad k_{\mathrm{eff}} = U''(x_e), \qquad \wnat = \sqrt{\frac{U''(x_e)}{m}}" label="Small-oscillation universality via Taylor expansion" />
+
+- **Peak kinematics:** $v(t) = -A\wnat\sin(\wnat t + \varphi)$ peaks at $v_{\max} = \wnat A$ at $x = 0$; $a(t) = -\wnat^2 x(t)$ peaks at $a_{\max} = \wnat^2 A$ at $x = \pm A$. Review <LessonLink id="1.1" anchor="derive">the full derivation</LessonLink>.
+- **Energy sloshing at $2\wnat$:** $K = \tfrac12 k A^2\sin^2(\wnat t + \varphi)$ and $U = \tfrac12 k A^2\cos^2(\wnat t + \varphi)$ each peak twice per cycle; cycle averages satisfy $\langle K \rangle = \langle U \rangle = \tfrac12 E$.
+- **Direct transfers and limits:** small-angle pendulum $\wnat = \sqrt{g/\ell}$ (exact period grows as $T(\theta_0) \approx T_0(1 + \theta_0^2/16 + 11\,\theta_0^4/3072)$: $< 1\%$ at $20^\circ$, $\approx +18\%$ at $90^\circ$); LC circuit $m \to L$, $k \to 1/C$, $\wnat = 1/\sqrt{LC}$.
+
+## Common mistakes
+
+- **"Pulling a spring twice as far makes the period longer."** Doubling $A$ doubles the restoring force everywhere, doubling speed and leaving $T = 2\pi\sqrt{m/k}$ unchanged. Check <LessonLink id="1.1" anchor="double-amp">doubling the amplitude</LessonLink>.
+- **"The mass moves fastest at the turning points because the force is largest there."** Largest force means largest *acceleration* ($a_{\max} = \wnat^2 A$); at the turning points $v = 0$, and speed peaks at equilibrium ($x = 0$). Compare $x(t)$ and $v(t)$ in <LessonLink id="1.1" anchor="quarter-cycle">the quarter-cycle lead</LessonLink>.
+- **"Total energy oscillates during a cycle, or $K$ peaks once per period."** $K$ and $U$ each peak *twice* per cycle (frequency $2\wnat$), out of step, while $E = K + U = \tfrac12 k A^2$ stays constant. Watch <LessonLink id="1.1" anchor="energy-double-freq">energy exchange at $2\wnat$</LessonLink>.
+- **"Doubling the mass doubles the period."** Period scales as $\sqrt{m/k}$, so doubling $m$ multiplies $T$ by $\sqrt{2}$, not $2$.
+- **Dropping the sign or quadrant of $\varphi$.** Always check $x(0) = A\cos\varphi = x_0$ and $v(0) = -A\wnat\sin\varphi = v_0$ (or use $\operatorname{atan2}(-v_0/\wnat, x_0)$) instead of a bare $\arctan$.
+- **Trusting a non-symplectic integrator or a bare fitted number.** Explicit Euler spirals outward in phase space; symplectic velocity-Verlet keeps energy wobble bounded at $(\wnat\,\Delta t)^2/4$ (<LessonLink id="1.1" anchor="verlet-vs-euler">Verlet versus Euler</LessonLink>). Report fitted frequencies with uncertainty, $\omega_{0,\mathrm{fit}} \pm \sigma$.
+
+## How to solve
+
+1. **Identify the effective $m$ and $k$.** For a mechanical spring use $(m, k)$; for a pendulum use $\wnat = \sqrt{g/\ell}$; for an LC circuit map $m \to L$, $k \to 1/C$; for a general potential $U(x)$, find $U'(x_e) = 0$, check $U''(x_e) > 0$, and set $k_{\mathrm{eff}} = U''(x_e)$.
+2. **Separate system properties from initial conditions.** $\wnat$ and $T$ come solely from the system; $A$ and $\varphi$ come from $(x_0, v_0)$ via $A = \sqrt{x_0^2 + (v_0/\wnat)^2}$ and $\varphi = \operatorname{atan2}(-v_0/\wnat, x_0)$.
+3. **Use energy or the phase-space ellipse for timeless questions.** Whenever a question links speed and position without asking for time, use $\wnat^2 x^2 + v^2 = \wnat^2 A^2$ or $U/E = (x/A)^2$ directly (<LessonLink id="1.1" anchor="ellipse">reading the phase-space ellipse</LessonLink>).
+4. **Check where the harmonic model stops.** Ask whether displacements stay small against the anharmonic length scale (e.g. $\theta_0$ in radians for a pendulum — see <LessonLink id="1.1" anchor="pendulum-limit">the large-angle pendulum</LessonLink>).
+5. **Run a limit check:** verify $v_0 = 0$, $x = 0$, $x = \pm A$, $m \to 0$, $k \to \infty$, or $\theta_0 \to 0$, and verify units ($\wnat$ in $\mathrm{rad\,s^{-1}}$, $T$ in $\mathrm{s}$, $E$ in $\mathrm{J}$).
+
+## Checklist before an exam
+
+- I can derive $m\ddot{x} + kx = 0$, state $\wnat = \sqrt{k/m}$ and $T = 2\pi\sqrt{m/k}$, and scale $T$, $v_{\max}$ and $a_{\max}$ cleanly when $m$, $k$ or $A$ changes.
+- I can convert any initial conditions $(x_0, v_0)$ into $(A, \varphi)$ in the right quadrant and solve for turning-point or equilibrium-crossing times.
+- I can explain physically why period is independent of amplitude for $F = -kx$, why velocity leads position by a quarter cycle, and why $K$ and $U$ oscillate at $2\wnat$ while $E = \tfrac12 k A^2$ is constant.
+- I can read $A$, $v_{\max}$, $\wnat$, $T$, $k$ and $E$ straight off a phase-space ellipse $(x, v)$ and state why the orbit runs clockwise.
+- I can Taylor-expand any smooth potential $U(x)$ around a stable minimum to extract $k_{\mathrm{eff}} = U''(x_e)$ and $\wnat$, transfer the model to pendulums and LC circuits, and state when anharmonicity or non-symplectic integration breaks the model.

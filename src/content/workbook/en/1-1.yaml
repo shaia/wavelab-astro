@@ -1,0 +1,329 @@
+# Lesson 1.1 workbook (The simple harmonic oscillator).
+# Practice problem W-1.1-09 adapts WaveLab's Problem 5 (pendulum isochronism);
+# challenge problems are adapted from MIT 8.03SC Physics III: Vibrations and Waves (OCW, Fall 2016).
+# Ids, levels, qualitative flags, objectives and solution step kinds match the Hebrew workbook identically.
+lang: en
+lesson: '1.1'
+practice:
+  - id: W-1.1-01
+    level: basic
+    qualitative: true
+    objectives: [OBJ-1.1-1, OBJ-1.1-3]
+    prompt: >-
+      Explain in words why pulling a mass on an ideal linear spring twice as far from equilibrium and releasing it from rest leaves the oscillation period $T$ unchanged, even though the mass must travel twice the distance. State the exact feature of Hooke's law that makes this cancellation happen.
+    answer: >-
+      Doubling the displacement doubles the linear restoring force $F = -kx$ at every point along the path, which doubles the acceleration and the speed everywhere so the doubled distance takes the exact same time $T = 2\pi\sqrt{m/k}$.
+    solution:
+      - kind: law
+        text: >-
+          Newton's second law with Hooke's linear restoring force gives $m\ddot{x} = -kx$, whose angular frequency is $\wnat = \sqrt{k/m}$ and period is $T = 2\pi\sqrt{m/k}$.
+      - kind: reasoning
+        text: >-
+          If you rescale the initial displacement $x_0 \to 2x_0$, then at every corresponding fraction of the cycle the spring stretch is doubled, so the linear force $F = -kx$ is doubled. Consequently the acceleration $\ddot{x} = -(k/m)x$ and the velocity $v(t)$ are both doubled at every stage: covering twice the distance at twice the speed takes identically the same duration. This exact cancellation is a direct consequence of the **linearity** of $m\ddot{x} + kx = 0$: if $x(t)$ is a solution, so is $c\,x(t)$ with the exact same period.
+      - kind: result
+        text: >-
+          Because $F = -kx$ is strictly linear in $x$, doubling the amplitude doubles both the path length and the speed everywhere, leaving $T = 2\pi\sqrt{m/k}$ completely independent of amplitude.
+
+  - id: W-1.1-02
+    level: basic
+    objectives: [OBJ-1.1-1]
+    prompt: >-
+      A glider of mass $m = 0.40\,\mathrm{kg}$ on a frictionless air track is attached to a horizontal spring of stiffness $k = 10.0\,\mathrm{N\,m^{-1}}$.
+      (a) Compute the natural angular frequency $\wnat$.
+      (b) Compute the oscillation period $T$.
+      (c) Compute the cyclic frequency $\nu$.
+    answer: >-
+      (a) $\wnat = 5.0\,\mathrm{rad\,s^{-1}}$. (b) $T = 1.26\,\mathrm{s}$. (c) $\nu = 0.796\,\mathrm{Hz}$.
+    solution:
+      - kind: law
+        text: >-
+          For an undamped mass-spring oscillator, $\wnat = \sqrt{k/m}$, $T = 2\pi/\wnat$, and $\nu = 1/T = \wnat/(2\pi)$.
+      - kind: substitution
+        text: >-
+          (a) $\wnat = \sqrt{10.0/0.40} = \sqrt{25} = 5.0\,\mathrm{rad\,s^{-1}}$.
+          (b) $T = 2\pi / 5.0 = 0.40\pi \approx 1.26\,\mathrm{s}$.
+          (c) $\nu = 5.0 / (2\pi) \approx 0.796\,\mathrm{Hz}$.
+      - kind: units
+        text: >-
+          $\sqrt{(\mathrm{N\,m^{-1}})/\mathrm{kg}} = \sqrt{(\mathrm{kg\,m\,s^{-2}\,m^{-1}})/\mathrm{kg}} = \mathrm{s^{-1}}$ (i.e. $\mathrm{rad\,s^{-1}}$); $T$ has units $\mathrm{s}$; $\nu = 1/T$ has units $\mathrm{s^{-1}} = \mathrm{Hz}$.
+      - kind: result
+        text: >-
+          (a) $\wnat = 5.0\,\mathrm{rad\,s^{-1}}$; (b) $T = 1.26\,\mathrm{s}$; (c) $\nu = 0.796\,\mathrm{Hz}$.
+
+  - id: W-1.1-03
+    level: basic
+    qualitative: true
+    objectives: [OBJ-1.1-4]
+    prompt: >-
+      A student argues: "The oscillating mass moves fastest at the turning points, because that is where the spring pulls hardest on it." Untangle the two physical quantities this sentence confuses, and state where in the cycle speed, acceleration, kinetic energy $K$, and potential energy $U$ each reach their maxima and zeros.
+    answer: >-
+      The sentence confuses **force/acceleration** with **speed**. Force and acceleration (and $U$) peak at the turning points $x = \pm A$, where speed and $K$ are **zero**; speed and $K$ peak at equilibrium $x = 0$, where force, acceleration, and $U$ are zero.
+    solution:
+      - kind: law
+        text: >-
+          For $x(t) = A\cos(\wnat t + \varphi)$, the velocity is $v(t) = -A\wnat\sin(\wnat t + \varphi)$ and the acceleration is $a(t) = -\wnat^2 x(t) = -(k/m)x(t)$.
+      - kind: reasoning
+        text: >-
+          Newton's second law $F = ma$ ties large force to large **acceleration** — the rate of change of velocity — not to large velocity itself. At the turning points ($x = \pm A$), the spring is maximally stretched or compressed, so $|F|$ and $|a| = \wnat^2 A$ and $U = \tfrac12 k A^2$ are all maximal, while the mass momentarily stops ($v = 0$, $K = 0$) as it reverses direction. That strong acceleration builds speed over the next quarter cycle until the mass crosses equilibrium ($x = 0$), where $F = 0$, $a = 0$, and $U = 0$, while $|v| = \wnat A$ and $K = E$ reach their maxima.
+      - kind: result
+        text: >-
+          Force, acceleration, and $U$ are maximal at $x = \pm A$ (and zero at $x = 0$); speed and $K$ are maximal at $x = 0$ (and zero at $x = \pm A$).
+
+  - id: W-1.1-04
+    level: basic
+    objectives: [OBJ-1.1-2]
+    prompt: >-
+      A simple harmonic oscillator has natural angular frequency $\wnat = 6.0\,\mathrm{rad\,s^{-1}}$. At $t = 0$ it is located at $x_0 = +0.080\,\mathrm{m}$ moving with velocity $v_0 = -0.36\,\mathrm{m\,s^{-1}}$.
+      (a) Find the amplitude $A$.
+      (b) Find the phase $\varphi \in (-\pi, \pi]$ in $x(t) = A\cos(\wnat t + \varphi)$.
+      (c) Write the velocity $v(t)$ explicitly and verify that $x(0) = x_0$ and $v(0) = v_0$.
+    answer: >-
+      (a) $A = 0.100\,\mathrm{m}$. (b) $\varphi = \arctan(3/4) \approx +0.644\,\mathrm{rad}$ ($+36.9^\circ$). (c) $v(t) = -0.600\sin(6.0\,t + 0.644)\,\mathrm{m\,s^{-1}}$.
+    solution:
+      - kind: law
+        text: >-
+          For $x(t) = A\cos(\wnat t + \varphi)$ and $v(t) = -A\wnat\sin(\wnat t + \varphi)$, initial conditions $(x_0, v_0)$ determine $A = \sqrt{x_0^2 + (v_0/\wnat)^2}$ and $\varphi = \operatorname{atan2}(-v_0/\wnat,\, x_0)$.
+      - kind: substitution
+        text: >-
+          Compute $v_0/\wnat = -0.36/6.0 = -0.060\,\mathrm{m}$.
+          (a) $A = \sqrt{0.080^2 + (-0.060)^2} = \sqrt{0.0064 + 0.0036} = 0.100\,\mathrm{m}$ (a $3\text{--}4\text{--}5$ right triangle).
+          (b) Since $x_0 = +0.080 > 0$ and $-v_0/\wnat = +0.060 > 0$, $\varphi$ lies in the first quadrant: $\cos\varphi = 4/5$, $\sin\varphi = 3/5$, giving $\varphi = \arctan(3/4) \approx +0.644\,\mathrm{rad}$ ($+36.9^\circ$).
+          (c) $v_{\max} = A\wnat = (0.100)(6.0) = 0.600\,\mathrm{m\,s^{-1}}$, so $v(t) = -0.600\sin(6.0\,t + 0.644)\,\mathrm{m\,s^{-1}}$.
+          Check at $t = 0$: $x(0) = 0.100(4/5) = +0.080\,\mathrm{m}$ and $v(0) = -0.600(3/5) = -0.36\,\mathrm{m\,s^{-1}}$.
+      - kind: units
+        text: >-
+          $v_0/\wnat$ has units $(\mathrm{m\,s^{-1}})/\mathrm{s^{-1}} = \mathrm{m}$, matching $x_0$; $A\wnat$ has units $\mathrm{m\,s^{-1}}$.
+      - kind: result
+        text: >-
+          (a) $A = 0.100\,\mathrm{m}$; (b) $\varphi = +0.644\,\mathrm{rad}$; (c) $v(t) = -0.600\sin(6.0\,t + 0.644)\,\mathrm{m\,s^{-1}}$.
+
+  - id: W-1.1-05
+    level: mid
+    objectives: [OBJ-1.1-1, OBJ-1.1-3]
+    prompt: >-
+      A block of mass $m$ hangs vertically in uniform gravity $g$ from an ideal massless spring of stiffness $k$. Let $y$ measure downward displacement from the spring's unstretched length.
+      (a) Find the static equilibrium extension $y_e$.
+      (b) Change variable to the displacement $u = y - y_e$ from equilibrium and prove that $u(t)$ obeys the exact horizontal-spring equation $m\ddot{u} + ku = 0$ with the unchanged frequency $\wnat = \sqrt{k/m}$.
+      (c) Check the zero-gravity limit $g \to 0$.
+    answer: >-
+      (a) $y_e = mg/k$. (b) $m\ddot{u} + ku = 0$, giving $\wnat = \sqrt{k/m}$ independent of $g$. (c) As $g \to 0$, $y_e \to 0$ while $\wnat$ stays $\sqrt{k/m}$.
+    solution:
+      - kind: law
+        text: >-
+          Taking downward as $+y$, Newton's second law is $m\ddot{y} = mg - ky$.
+      - kind: manipulation
+        text: >-
+          (a) At static equilibrium ($\ddot{y} = 0$), $mg - k y_e = 0 \implies y_e = mg/k$.
+          (b) Set $u(t) = y(t) - y_e$. Because $y_e$ is constant, $\ddot{u} = \ddot{y}$. Substituting $y = u + y_e$ into Newton's law gives:
+          $m\ddot{u} = mg - k(u + y_e) = (mg - k y_e) - ku = -ku$.
+          The constant gravity term $mg$ cancels identically against the static preload $-k y_e$, leaving $m\ddot{u} + ku = 0$ with $\wnat = \sqrt{k/m}$.
+      - kind: limit
+        text: >-
+          As $g \to 0$, $y_e = mg/k \to 0$ (the equilibrium shifts back to the unstretched length), while $\wnat = \sqrt{k/m}$ is completely unaffected — a mass-spring oscillator keeps the exact same period on the Moon or in orbit, unlike a pendulum.
+      - kind: result
+        text: >-
+          $y_e = mg/k$; gravity shifts the equilibrium point downward by $mg/k$ without changing the equation of motion $m\ddot{u} + ku = 0$ or the natural frequency $\wnat = \sqrt{k/m}$.
+
+  - id: W-1.1-06
+    level: mid
+    qualitative: true
+    objectives: [OBJ-1.1-4]
+    prompt: >-
+      Why do the kinetic energy $K(t)$ and potential energy $U(t)$ of an undamped simple harmonic oscillator each reach their peak **twice** during every mechanical period $T$, while position $x(t)$ reaches its positive peak only once? Describe how these peaks correspond to points on the $(x, v)$ phase-space ellipse.
+    answer: >-
+      Both $K = \tfrac12 m v^2$ and $U = \tfrac12 k x^2$ depend on the **square** of a signed quantity, so $+v_{\max}$ and $-v_{\max}$ give identical $K$ peaks (two equilibrium crossings per period), and $+A$ and $-A$ give identical $U$ peaks (two turning points per period). On the phase-space ellipse, $K$ peaks at the top and bottom vertices $(0, \pm\wnat A)$ and $U$ peaks at the left and right vertices $(\pm A, 0)$.
+    solution:
+      - kind: law
+        text: >-
+          $K(t) = \tfrac12 m v(t)^2 = E\sin^2(\wnat t + \varphi)$ and $U(t) = \tfrac12 k x(t)^2 = E\cos^2(\wnat t + \varphi)$, with $\sin^2\theta = \tfrac12(1 - \cos 2\theta)$ and $\cos^2\theta = \tfrac12(1 + \cos 2\theta)$.
+      - kind: reasoning
+        text: >-
+          During one complete oscillation, the mass crosses the equilibrium point $x = 0$ twice — once moving right ($v = +\wnat A$) and once moving left ($v = -\wnat A$). Because kinetic energy depends on $v^2$, both directions yield the exact same maximum $K = E$. Likewise, the spring reaches maximum compression ($x = -A$) and maximum extension ($x = +A$) once each per cycle, and because $U \propto x^2$, both turning points yield the exact same maximum $U = E$. On the $(x, v)$ phase-space ellipse $\dfrac{x^2}{A^2} + \dfrac{v^2}{(\wnat A)^2} = 1$, tracing one full clockwise loop passes sequentially through $(+A, 0)$ [$U$ peak], $(0, -\wnat A)$ [$K$ peak], $(-A, 0)$ [$U$ peak], and $(0, +\wnat A)$ [$K$ peak] — two peaks of each energy per loop.
+      - kind: result
+        text: >-
+          Squaring erases the sign of $x$ and $v$, so $K$ and $U$ oscillate at $2\wnat$ (peaking twice per cycle), corresponding to the vertical vertices $(0, \pm\wnat A)$ and horizontal vertices $(\pm A, 0)$ of the phase-space ellipse.
+
+  - id: W-1.1-07
+    level: mid
+    objectives: [OBJ-1.1-4]
+    prompt: >-
+      A block of mass $m = 0.20\,\mathrm{kg}$ oscillates harmonically with amplitude $A = 0.15\,\mathrm{m}$ on a frictionless spring of stiffness $k = 20.0\,\mathrm{N\,m^{-1}}$.
+      (a) Compute the total mechanical energy $E$.
+      (b) Compute the maximum speed $v_{\max}$.
+      (c) Compute the speed $|v|$ of the block when it passes through $x = 0.090\,\mathrm{m}$.
+    answer: >-
+      (a) $E = 0.225\,\mathrm{J}$. (b) $v_{\max} = 1.50\,\mathrm{m\,s^{-1}}$. (c) $|v| = 1.20\,\mathrm{m\,s^{-1}}$.
+    solution:
+      - kind: law
+        text: >-
+          Energy conservation: $E = \tfrac12 k A^2 = \tfrac12 k x^2 + \tfrac12 m v^2$, with $\wnat = \sqrt{k/m}$, $v_{\max} = \wnat A$, and $|v(x)| = \wnat\sqrt{A^2 - x^2}$.
+      - kind: substitution
+        text: >-
+          First note $\wnat = \sqrt{20.0/0.20} = \sqrt{100} = 10.0\,\mathrm{rad\,s^{-1}}$.
+          (a) $E = \tfrac12(20.0)(0.15)^2 = 10.0 \times 0.0225 = 0.225\,\mathrm{J}$.
+          (b) $v_{\max} = \wnat A = (10.0)(0.15) = 1.50\,\mathrm{m\,s^{-1}}$ (check: $\tfrac12(0.20)(1.50)^2 = 0.225\,\mathrm{J}$).
+          (c) At $x = 0.090\,\mathrm{m}$: $|v| = 10.0\sqrt{0.15^2 - 0.090^2} = 10.0\sqrt{0.0225 - 0.0081} = 10.0\sqrt{0.0144} = 1.20\,\mathrm{m\,s^{-1}}$.
+          Energy check: $U = \tfrac12(20.0)(0.090)^2 = 0.081\,\mathrm{J}$ and $K = \tfrac12(0.20)(1.20)^2 = 0.144\,\mathrm{J}$, giving $U + K = 0.225\,\mathrm{J} = E$.
+      - kind: units
+        text: >-
+          $\mathrm{N\,m^{-1}\cdot m^2} = \mathrm{N\cdot m} = \mathrm{J}$; $\mathrm{s^{-1}\cdot m} = \mathrm{m\,s^{-1}}$.
+      - kind: result
+        text: >-
+          (a) $E = 0.225\,\mathrm{J}$; (b) $v_{\max} = 1.50\,\mathrm{m\,s^{-1}}$; (c) $|v| = 1.20\,\mathrm{m\,s^{-1}}$.
+
+  - id: W-1.1-08
+    level: mid
+    objectives: [OBJ-1.1-1, OBJ-1.1-5]
+    prompt: >-
+      An ideal $LC$ circuit consists of an inductor $L = 2.5\,\mathrm{mH}$ connected across a capacitor $C = 16\,\mu\mathrm{F}$.
+      (a) Write Kirchhoff's loop equation for the capacitor charge $q(t)$ and identify the electrical analogues of mass $m$, spring constant $k$, kinetic energy $K$, and potential energy $U$.
+      (b) Compute the natural angular frequency $\wnat$ and period $T$ of the charge oscillations.
+    answer: >-
+      (a) $L\ddot{q} + q/C = 0$, with $m \leftrightarrow L$, $k \leftrightarrow 1/C$, $K \leftrightarrow \tfrac12 L\dot{q}^2$ (magnetic energy), $U \leftrightarrow q^2/(2C)$ (electric energy). (b) $\wnat = 5.0 \times 10^3\,\mathrm{rad\,s^{-1}}$, $T = 1.26\,\mathrm{ms}$.
+    solution:
+      - kind: law
+        text: >-
+          Kirchhoff's voltage law around the lossless $LC$ loop gives $L\dfrac{dI}{dt} + \dfrac{q}{C} = 0$, where $I = \dot{q}$ is the current.
+      - kind: manipulation
+        text: >-
+          Rewriting in terms of $q(t)$ gives $L\ddot{q} + \dfrac{1}{C}q = 0$, which is mathematically identical to $m\ddot{x} + kx = 0$ under the dictionary $x \leftrightarrow q$, $v \leftrightarrow I = \dot{q}$, $m \leftrightarrow L$ (inductance provides electrical inertia opposing current change), and $k \leftrightarrow 1/C$ (inverse capacitance provides the restoring voltage). Accordingly, kinetic energy $\tfrac12 m v^2$ maps to magnetic energy $\tfrac12 L I^2$, potential energy $\tfrac12 k x^2$ maps to electric energy $\dfrac{q^2}{2C}$, and $\wnat = \sqrt{(1/C)/L} = \dfrac{1}{\sqrt{LC}}$.
+      - kind: substitution
+        text: >-
+          $LC = (2.5 \times 10^{-3}\,\mathrm{H})(16 \times 10^{-6}\,\mathrm{F}) = 4.0 \times 10^{-8}\,\mathrm{s^2}$, so $\sqrt{LC} = 2.0 \times 10^{-4}\,\mathrm{s}$.
+          Therefore $\wnat = 1/(2.0 \times 10^{-4}\,\mathrm{s}) = 5.0 \times 10^3\,\mathrm{rad\,s^{-1}}$ and $T = 2\pi/\wnat = 2\pi(2.0 \times 10^{-4}) \approx 1.26 \times 10^{-3}\,\mathrm{s} = 1.26\,\mathrm{ms}$.
+      - kind: units
+        text: >-
+          $[\mathrm{H\cdot F}] = (\mathrm{V\cdot s\,A^{-1}})(\mathrm{A\cdot s\,V^{-1}}) = \mathrm{s^2}$, so $[1/\sqrt{LC}] = \mathrm{s^{-1}}$.
+      - kind: result
+        text: >-
+          $L\ddot{q} + q/C = 0$ ($m \leftrightarrow L$, $k \leftrightarrow 1/C$, $K \leftrightarrow \tfrac12 L I^2$, $U \leftrightarrow q^2/(2C)$); $\wnat = 5.0 \times 10^3\,\mathrm{rad\,s^{-1}}$, $T = 1.26\,\mathrm{ms}$.
+
+  - id: W-1.1-09
+    level: bagrut
+    objectives: [OBJ-1.1-3, OBJ-1.1-5]
+    prompt: >-
+      For a simple pendulum of length $\ell = 1.00\,\mathrm{m}$ ($g = 9.81\,\mathrm{m\,s^{-2}}$), the exact period at release angle $\theta_0$ (in radians) expands as $T(\theta_0) = T_{\mathrm{small}}\left(1 + \dfrac{\theta_0^2}{16} + \dfrac{11\,\theta_0^4}{3072} + \cdots\right)$, where $T_{\mathrm{small}} = 2\pi\sqrt{\ell/g}$.
+      (a) Compute $T_{\mathrm{small}}$.
+      (b) Evaluate the leading fractional correction $\theta_0^2/16$ at $\theta_0 = 5^\circ$, $20^\circ$, and $45^\circ$.
+      (c) Find the release angle $\theta_0$ (in degrees) at which the period first exceeds $T_{\mathrm{small}}$ by $1.0\%$, and state quantitatively what "isochronism is an approximation" means for a pendulum.
+    answer: >-
+      (a) $T_{\mathrm{small}} = 2.01\,\mathrm{s}$. (b) $+0.048\%$ at $5^\circ$, $+0.76\%$ at $20^\circ$, $+3.9\%$ at $45^\circ$. (c) $\theta_0 \approx 22.9^\circ$ ($0.40\,\mathrm{rad}$); isochronism holds to better than $1\%$ only below $\sim 23^\circ$, and fails measurably at larger arcs.
+    solution:
+      - kind: law
+        text: >-
+          Small-angle period $T_{\mathrm{small}} = 2\pi\sqrt{\ell/g}$, and leading fractional anharmonic correction $\dfrac{\Delta T}{T_{\mathrm{small}}} \approx \dfrac{\theta_0^2}{16}$ with $\theta_0$ in radians.
+      - kind: substitution
+        text: >-
+          (a) $T_{\mathrm{small}} = 2\pi\sqrt{1.00/9.81} \approx 2.006\,\mathrm{s} \approx 2.01\,\mathrm{s}$.
+          (b) Convert each angle to radians ($\theta_{\mathrm{rad}} = \theta_{\mathrm{deg}}\cdot\pi/180$):
+          at $5^\circ$ ($0.0873\,\mathrm{rad}$): $\theta_0^2/16 \approx 4.76 \times 10^{-4} = 0.048\%$;
+          at $20^\circ$ ($0.349\,\mathrm{rad}$): $\theta_0^2/16 \approx 7.62 \times 10^{-3} = 0.76\%$;
+          at $45^\circ$ ($0.785\,\mathrm{rad}$): $\theta_0^2/16 \approx 3.86 \times 10^{-2} = 3.9\%$ (including the $\theta_0^4$ term gives $4.0\%$).
+          (c) Set $\theta_0^2/16 = 0.010 \implies \theta_0 = \sqrt{0.16} = 0.40\,\mathrm{rad} = 0.40 \times (180/\pi) \approx 22.9^\circ$.
+      - kind: limit
+        text: >-
+          As $\theta_0 \to 0$, $\sin\theta/\theta = 1 - \theta^2/6 + \cdots \to 1$ and the correction $\theta_0^2/16 \to 0$, recovering exact isochronism. Conversely, because $\sin\theta < \theta$ for all $\theta > 0$, the real pendulum's restoring torque is softer than linear, so $T(\theta_0)$ always grows above $T_{\mathrm{small}}$ — a precision clock must either restrict $\theta_0$ tightly or measure the amplitude.
+      - kind: result
+        text: >-
+          (a) $2.01\,\mathrm{s}$; (b) $+0.048\%$ ($5^\circ$), $+0.76\%$ ($20^\circ$), $+3.9\%$ ($45^\circ$); (c) $1\%$ deviation is reached at $\theta_0 \approx 22.9^\circ$, quantifying the small-angle validity window of isochronism.
+
+  - id: W-1.1-10
+    level: bagrut
+    qualitative: true
+    objectives: [OBJ-1.1-5]
+    prompt: >-
+      A particle of mass $m$ moves in the purely quartic potential $U(x) = \tfrac14 c x^4$ ($c > 0$). Explain why $x = 0$ is a stable equilibrium yet the Taylor-expansion harmonic approximation breaks down completely at $x = 0$ — even for arbitrarily small amplitudes — and use energy/scaling reasoning to determine how the oscillation period $T(A)$ depends on amplitude $A$.
+    answer: >-
+      $x = 0$ is a global minimum ($U'(0) = 0$ and $U(x) > 0$ for $x \ne 0$), so it is stable, but $U''(0) = 0$: there is no quadratic term at all, so the harmonic model predicts $\wnat = 0$ and fails at every amplitude. Scaling gives $T(A) \propto \sqrt{m/c}\,A^{-1}$ — larger amplitudes oscillate **faster**.
+    solution:
+      - kind: law
+        text: >-
+          The harmonic approximation requires $U'(x_e) = 0$ **and** $U''(x_e) > 0$ so that $U(x) \approx U(x_e) + \tfrac12 U''(x_e)(x - x_e)^2$ dominates near $x_e$.
+      - kind: reasoning
+        text: >-
+          For $U(x) = \tfrac14 c x^4$, $U'(x) = c x^3$ vanishes at $x = 0$, and $U(x) > U(0) = 0$ for all $x \ne 0$, so any disturbed particle feels a restoring force $F = -c x^3$ and oscillates stably around $x = 0$. However, $U''(x) = 3c x^2$ gives $U''(0) = 0$: the bottom of the valley is flatter than any parabola, so no nonzero effective spring constant $k_{\text{eff}} = U''(0)$ exists no matter how small $A$ is.
+          To find how $T(A)$ scales, compare the total energy $E = \tfrac14 c A^4$ with the typical kinetic energy $\tfrac12 m v_{\mathrm{typ}}^2 \sim m (A/T)^2$: equating $c A^4 \sim m A^2 / T^2$ gives $T^2 \sim m/(c A^2)$, so $T(A) \propto \sqrt{m/c}\,A^{-1}$.
+      - kind: limit
+        text: >-
+          As $A \to 0$, $T(A) \propto 1/A \to \infty$ (the oscillation becomes infinitely slow because the valley floor is flat), whereas as $A$ grows, the cubic restoring force $-cx^3$ stiffens sharply and $T(A)$ shrinks inversely with $A$.
+      - kind: result
+        text: >-
+          $x = 0$ is stable, but $U''(0) = 0$ kills the harmonic approximation at every amplitude; the motion is strictly non-isochronous with $T(A) \propto \sqrt{m/c}\,A^{-1}$.
+
+challenge:
+  - id: W-1.1-c1
+    stars: 1
+    objectives: [OBJ-1.1-1, OBJ-1.1-3, OBJ-1.1-4]
+    prompt: >-
+      A block of mass $m$ oscillates horizontally on a frictionless track attached to a uniform real spring of stiffness $k$, unstretched length $L$, and non-negligible mass $m_s$. Assume the spring stretches uniformly along its length so that an element at equilibrium coordinate $s \in [0, L]$ moves with velocity $v(s, t) = (s/L)\dot{x}(t)$, where $x(t)$ is the displacement of the block at $s = L$.
+      (a) Integrate the kinetic energy of the spring to show that the total energy of block plus spring has the exact harmonic form $E = \tfrac12 m_{\mathrm{eff}}\dot{x}^2 + \tfrac12 k x^2$ with effective mass $m_{\mathrm{eff}} = m + \tfrac13 m_s$.
+      (b) Write the natural angular frequency $\wnat$ and check both limiting cases $m_s \ll m$ and $m \to 0$.
+      (c) For $m = 0.30\,\mathrm{kg}$, $m_s = 0.090\,\mathrm{kg}$, and $k = 33.0\,\mathrm{N\,m^{-1}}$, compute $\wnat$ both with and without the spring-mass correction and find the percentage shift.
+    answer: >-
+      (a) $m_{\mathrm{eff}} = m + m_s/3$. (b) $\wnat = \sqrt{\dfrac{k}{m + m_s/3}}$. (c) $\wnat = 10.0\,\mathrm{rad\,s^{-1}}$ (vs $10.49\,\mathrm{rad\,s^{-1}}$ for a massless spring), a $-4.65\%$ shift.
+    solution:
+      - kind: law
+        text: >-
+          Total mechanical energy $E = K_{\mathrm{block}} + K_{\mathrm{spring}} + U_{\mathrm{spring}}$ is conserved ($\dot{E} = 0$), and for a uniform spring the linear mass density is $\lambda_m = m_s / L$.
+      - kind: manipulation
+        text: >-
+          An infinitesimal spring segment $ds$ has mass $dm = (m_s/L)\,ds$ and speed $v(s) = (s/L)\dot{x}$. Integrating over the spring gives:
+          $K_{\mathrm{spring}} = \int_0^L \tfrac12 \left(\dfrac{m_s}{L}\,ds\right)\left(\dfrac{s}{L}\dot{x}\right)^2 = \tfrac12 m_s \dot{x}^2 \dfrac{1}{L^3}\int_0^L s^2\,ds = \tfrac12\left(\dfrac{m_s}{3}\right)\dot{x}^2$.
+          Adding the block's kinetic energy $\tfrac12 m\dot{x}^2$ and the spring's elastic energy $\tfrac12 k x^2$ yields $E = \tfrac12(m + m_s/3)\dot{x}^2 + \tfrac12 k x^2$. Differentiating $\dot{E} = 0$ gives $(m + m_s/3)\ddot{x} + kx = 0$, so $\wnat = \sqrt{\dfrac{k}{m + m_s/3}}$.
+      - kind: substitution
+        text: >-
+          With $m = 0.30\,\mathrm{kg}$, $m_s = 0.090\,\mathrm{kg}$, and $k = 33.0\,\mathrm{N\,m^{-1}}$:
+          $m_{\mathrm{eff}} = 0.30 + 0.090/3 = 0.33\,\mathrm{kg}$, giving $\wnat = \sqrt{33.0 / 0.33} = \sqrt{100} = 10.0\,\mathrm{rad\,s^{-1}}$.
+          Ignoring the spring mass gives $\omega_{\mathrm{ideal}} = \sqrt{33.0 / 0.30} = \sqrt{110} \approx 10.49\,\mathrm{rad\,s^{-1}}$.
+          Percentage shift: $(10.0 - 10.49)/10.49 \approx -4.65\%$ (matching the first-order binomial estimate $-m_s/(6m) = -5.0\%$).
+      - kind: limit
+        text: >-
+          When $m_s \ll m$, $m_{\mathrm{eff}} \to m$ and $\wnat \to \sqrt{k/m}$ (the massless-spring model). When $m \to 0$, $\wnat \to \sqrt{3k/m_s}$ stays finite (within the uniform-stretch approximation; the exact lowest normal mode of a free-ended elastic spring is $\frac{\pi}{2}\sqrt{k/m_s} \approx 1.57\sqrt{k/m_s}$, close to $\sqrt{3} \approx 1.73$).
+      - kind: result
+        text: >-
+          $m_{\mathrm{eff}} = m + \tfrac13 m_s$, $\wnat = \sqrt{\dfrac{k}{m + m_s/3}}$; for the given parameters $\wnat = 10.0\,\mathrm{rad\,s^{-1}}$ compared to $10.49\,\mathrm{rad\,s^{-1}}$ without the spring mass ($-4.65\%$).
+    source:
+      name: 'MIT 8.03SC Physics III: Vibrations and Waves (OpenCourseWare)'
+      year: 2016
+      problem: 'Unit I, Problem Set 1: Mass-Spring Oscillator with a Massive Spring'
+      url: 'https://ocw.mit.edu/courses/8-03sc-physics-iii-vibrations-and-waves-fall-2016/'
+      verified: '2026-12-04'
+      adapted: true
+
+  - id: W-1.1-c2
+    stars: 2
+    objectives: [OBJ-1.1-1, OBJ-1.1-5]
+    prompt: >-
+      A bead of mass $m$ slides without friction along a rigid circular hoop of radius $R$ that lies in a vertical plane and rotates at constant angular speed $\Omega$ about its vertical diameter. Measured from the bottom of the hoop, the bead's angle $\theta(t)$ moves with kinetic energy $K_\theta = \tfrac12 m R^2 \dot{\theta}^2$ in the effective potential $U_{\mathrm{eff}}(\theta) = mgR(1 - \cos\theta) - \tfrac12 m\Omega^2 R^2 \sin^2\theta$.
+      (a) Find all equilibrium angles $\theta \in [0, \pi)$ and determine the critical rotation speed $\Omega_c$ above which the bottom equilibrium $\theta = 0$ becomes unstable and two symmetric side equilibria $\pm\theta_e$ appear.
+      (b) Using the second derivative $U_{\mathrm{eff}}''$ (with effective inertia $mR^2$), derive the angular frequency of small harmonic oscillations about $\theta = 0$ for $\Omega < \Omega_c$, and about $\theta = \theta_e$ for $\Omega > \Omega_c$.
+      (c) Check the limits $\Omega \to 0$, $\Omega \to \Omega_c$, and $\Omega \gg \Omega_c$, and explain why the harmonic approximation breaks down right at $\Omega = \Omega_c$.
+    answer: >-
+      (a) $\theta = 0$ always; for $\Omega > \Omega_c = \sqrt{g/R}$, also $\cos\theta_e = \Omega_c^2/\Omega^2 = g/(\Omega^2 R)$. (b) $\omega_{\mathrm{bot}} = \sqrt{\Omega_c^2 - \Omega^2}$ ($\Omega < \Omega_c$); $\omega_{\mathrm{side}} = \Omega\sin\theta_e = \sqrt{\Omega^2 - \Omega_c^4/\Omega^2}$ ($\Omega > \Omega_c$). (c) At $\Omega = \Omega_c$, $U_{\mathrm{eff}}''(0) = 0$ and the leading potential is purely quartic $\tfrac18 mgR\,\theta^4$.
+    solution:
+      - kind: law
+        text: >-
+          Equilibria satisfy $U_{\mathrm{eff}}'(\theta) = 0$; an equilibrium is stable when $U_{\mathrm{eff}}''(\theta) > 0$, with small-oscillation angular frequency $\omega = \sqrt{\dfrac{U_{\mathrm{eff}}''(\theta)}{m R^2}}$.
+      - kind: manipulation
+        text: >-
+          Define $\Omega_c \equiv \sqrt{g/R}$ so $U_{\mathrm{eff}}(\theta) = mR^2\left[\Omega_c^2(1 - \cos\theta) - \tfrac12\Omega^2\sin^2\theta\right]$.
+          (a) First derivative: $U_{\mathrm{eff}}'(\theta) = mR^2\sin\theta\left(\Omega_c^2 - \Omega^2\cos\theta\right) = 0$.
+          This always has the root $\theta = 0$ (bottom). A nonzero root $\theta_e \in (0, \pi/2)$ exists only when $\cos\theta_e = \Omega_c^2/\Omega^2 < 1$, i.e., for $\Omega > \Omega_c = \sqrt{g/R}$.
+          (b) Second derivative: $U_{\mathrm{eff}}''(\theta) = mR^2\left[\Omega_c^2\cos\theta - \Omega^2(\cos^2\theta - \sin^2\theta)\right]$.
+          At $\theta = 0$: $U_{\mathrm{eff}}''(0) = mR^2(\Omega_c^2 - \Omega^2)$, which is positive (stable) for $\Omega < \Omega_c$ and negative (unstable) for $\Omega > \Omega_c$. For $\Omega < \Omega_c$, $\omega_{\mathrm{bot}} = \sqrt{\Omega_c^2 - \Omega^2} = \sqrt{g/R - \Omega^2}$.
+          At $\theta = \theta_e$ ($\Omega > \Omega_c$), substitute $\Omega_c^2 = \Omega^2\cos\theta_e$:
+          $U_{\mathrm{eff}}''(\theta_e) = mR^2\left[\Omega^2\cos^2\theta_e - \Omega^2\cos^2\theta_e + \Omega^2\sin^2\theta_e\right] = mR^2\Omega^2\sin^2\theta_e > 0$.
+          Hence $\omega_{\mathrm{side}} = \Omega\sin\theta_e = \Omega\sqrt{1 - (\Omega_c/\Omega)^4} = \sqrt{\Omega^2 - \Omega_c^4/\Omega^2}$.
+      - kind: limit
+        text: >-
+          As $\Omega \to 0$, $\omega_{\mathrm{bot}} \to \Omega_c = \sqrt{g/R}$ (a stationary simple pendulum). As $\Omega \gg \Omega_c$, $\cos\theta_e \to 0$ so $\theta_e \to \pi/2$ (the equator) and $\omega_{\mathrm{side}} \to \Omega$ (centrifugal restoring force dominates gravity). Right at $\Omega = \Omega_c$, both $\omega_{\mathrm{bot}}$ and $\omega_{\mathrm{side}}$ vanish because $U_{\mathrm{eff}}''(0) = 0$: expanding $(1 - \cos\theta) - \tfrac12\sin^2\theta = (\tfrac12\theta^2 - \tfrac{1}{24}\theta^4) - (\tfrac12\theta^2 - \tfrac16\theta^4) + \cdots = \tfrac18\theta^4 + \cdots$ shows $U_{\mathrm{eff}}(\theta) \approx \tfrac18 mgR\,\theta^4$, a purely quartic valley where the harmonic approximation breaks down at every amplitude.
+      - kind: result
+        text: >-
+          $\Omega_c = \sqrt{g/R}$; $\theta = 0$ is stable for $\Omega < \Omega_c$ with $\omega_{\mathrm{bot}} = \sqrt{\Omega_c^2 - \Omega^2}$; for $\Omega > \Omega_c$ the bead settles at $\cos\theta_e = \Omega_c^2/\Omega^2$ with $\omega_{\mathrm{side}} = \sqrt{\Omega^2 - \Omega_c^4/\Omega^2}$; at $\Omega = \Omega_c$ the quadratic term vanishes ($U_{\mathrm{eff}} \approx \tfrac18 mgR\,\theta^4$).
+    source:
+      name: 'MIT 8.03SC Physics III: Vibrations and Waves (OpenCourseWare)'
+      year: 2016
+      problem: 'Unit I: Small Oscillations and Stability of a Bead on a Rotating Hoop'
+      url: 'https://ocw.mit.edu/courses/8-03sc-physics-iii-vibrations-and-waves-fall-2016/'
+      verified: '2026-12-04'
+      adapted: true

@@ -1,0 +1,73 @@
+# Terms introduced in lesson 1.1 (the simple harmonic oscillator).
+# Hebrew spellings and reject lists follow WaveLab's canonical glossary (glossary/terms.yml).
+- id: simple-harmonic-motion
+  term: { en: simple harmonic motion, he: תנועה הרמונית פשוטה }
+  definition:
+    en: Periodic motion governed by a linear restoring force $F = -kx$, giving $x(t) = A\cos(\wnat t + \varphi)$ with $\wnat = \sqrt{k/m}$.
+    he: תנועה מחזורית הנשלטת על ידי כוח מחזיר ליניארי $F = -kx$, הנותנת $x(t) = A\cos(\wnat t + \varphi)$ עם $\wnat = \sqrt{k/m}$.
+  lesson: '1.1'
+- id: restoring-force
+  term: { en: restoring force, he: כוח מחזיר }
+  definition:
+    en: A force directed back toward equilibrium whose magnitude grows with displacement, such as Hooke's law $F = -kx$.
+    he: כוח המכוון בחזרה אל נקודת שיווי המשקל שגודלו גדל עם ההזזה, כגון חוק הוק $F = -kx$.
+  lesson: '1.1'
+- id: spring-constant
+  term: { en: spring constant, he: קבוע הקפיץ }
+  symbol: 'k'
+  definition:
+    en: The stiffness $k$ in Hooke's law $F = -kx$, with SI units $\mathrm{N\,m^{-1}}$; near any smooth minimum of $U(x)$, $k = U''(x_e)$.
+    he: הקשיחות $k$ בחוק הוק $F = -kx$, ביחידות SI של $\mathrm{N\,m^{-1}}$; בקרבת כל מינימום חלק של $U(x)$ מתקיים $k = U''(x_e)$.
+  lesson: '1.1'
+- id: natural-frequency
+  term: { en: natural frequency, he: תדירות עצמית }
+  symbol: '\wnat'
+  definition:
+    en: The intrinsic angular frequency $\wnat = \sqrt{k/m}$ at which an undamped, undriven oscillator vibrates; set by the system, not by the initial conditions.
+    he: התדירות הזוויתית הפנימית $\wnat = \sqrt{k/m}$ שבה מתנד ללא ריסון ואילוץ מתנודד; נקבעת על ידי המערכת, לא על ידי תנאי ההתחלה.
+  lesson: '1.1'
+- id: period
+  term: { en: period, he: זמן מחזור }
+  symbol: 'T'
+  definition:
+    en: The duration $T = 2\pi/\wnat$ of one complete cycle of oscillation.
+    he: משך הזמן $T = 2\pi/\wnat$ של מחזור תנודה שלם אחד.
+  lesson: '1.1'
+- id: initial-conditions
+  term: { en: initial conditions, he: תנאי התחלה }
+  definition:
+    en: The position $x_0$ and velocity $v_0$ at $t = 0$, which uniquely fix the amplitude $A$ and phase $\varphi$ of the trajectory.
+    he: המיקום $x_0$ והמהירות $v_0$ ברגע $t = 0$, הקובעים באופן יחיד את המשרעת $A$ ואת המופע $\varphi$ של המסלול.
+  lesson: '1.1'
+- id: phase-space
+  term: { en: phase space, he: מרחב הפאזה }
+  definition:
+    en: The plane of position and velocity $(x, v)$ (or $(x, p)$) in which a single point specifies the instantaneous state of the oscillator; for an undamped SHO the orbit is a closed ellipse.
+    he: מישור המיקום והמהירות $(x, v)$ (או $(x, p)$) שבו נקודה אחת מגדירה את המצב הרגעי של המתנד; במתנד הרמוני פשוט ללא ריסון המסלול הוא אליפסה סגורה.
+  lesson: '1.1'
+- id: kinetic-energy
+  term: { en: kinetic energy, he: אנרגיה קינטית }
+  symbol: 'K'
+  definition:
+    en: Energy of motion $K = \tfrac12 m v^2$; in an undamped SHO it oscillates at $2\wnat$, peaking twice per period at equilibrium crossings.
+    he: אנרגיית התנועה $K = \tfrac12 m v^2$; במתנד הרמוני פשוט ללא ריסון היא מתנודדת בתדירות $2\wnat$ ומגיעה לשיא פעמיים בכל מחזור בחציית שיווי המשקל.
+  lesson: '1.1'
+- id: potential-energy
+  term: { en: potential energy, he: אנרגיה פוטנציאלית }
+  symbol: 'U'
+  definition:
+    en: Stored elastic energy $U = \tfrac12 k x^2$; in an undamped SHO it peaks twice per period at the turning points while $K + U = \tfrac12 k A^2$ stays constant.
+    he: אנרגיה אלסטית אגורה $U = \tfrac12 k x^2$; במתנד הרמוני פשוט היא מגיעה לשיא פעמיים במחזור בנקודות המפנה בעוד ש-$K + U = \tfrac12 k A^2$ נשאר קבוע.
+  lesson: '1.1'
+- id: isochronism
+  term: { en: isochronism, he: איזוכרוניות }
+  definition:
+    en: Independence of an oscillator's period from its amplitude, exact for a linear force $F = -kx$ and broken by anharmonicity at large swings.
+    he: אי-תלות של זמן המחזור של מתנד במשרעתו; מדויקת עבור כוח ליניארי $F = -kx$ ונשברת בשל אי-הרמוניות בתנודות גדולות.
+  lesson: '1.1'
+- id: equilibrium-position
+  term: { en: equilibrium position, he: נקודת שיווי המשקל }
+  definition:
+    en: A point $x_e$ where the net force vanishes ($U'(x_e) = 0$); it is stable when $U''(x_e) > 0$.
+    he: נקודה $x_e$ שבה הכוח השקול מתאפס ($U'(x_e) = 0$); היא יציבה כאשר $U''(x_e) > 0$.
+  lesson: '1.1'

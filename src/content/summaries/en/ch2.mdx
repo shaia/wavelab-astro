@@ -1,0 +1,49 @@
+---
+lang: en
+chapter: 2
+title: 'Module 02 in one page: damping, resonance and Q'
+---
+
+## The big idea
+
+Adding linear viscous loss $F_{\mathrm{damp}} = -b\dot{x}$ turns free oscillation frequency complex ($\Omega = \pm\omega_d - \ii\gamma/2$ — loss is the imaginary part of a frequency) and caps a driven resonator’s response at a finite height. One dimensionless number, the quality factor $Q = \wnat/\gamma$, simultaneously dictates how long a free oscillation rings, how sharply the driven resonance peaks, how steeply the phase flips through $\pi/2$, and how many cycles you must wait for the transient to die.
+
+## What to remember
+
+<Formula tex="\Omega = \pm\,\omega_d - \frac{\ii\gamma}{2}, \qquad \omega_d = \sqrt{\wnat^2 - \frac{\gamma^2}{4}}, \qquad \gamma \equiv \frac{b}{m}" label="Complex eigenfrequency of free damped decay (course convention gamma = b/m)" />
+
+<Formula tex="X(\omega) = \frac{F_0/m}{\wnat^2 - \omega^2 - \ii\gamma\omega}, \qquad \tan\varphi_{\mathrm{lag}} = \frac{\gamma\omega}{\wnat^2 - \omega^2}" label="Complex steady-state amplitude and phase lag" />
+
+<Formula tex="\omega_{\mathrm{peak}} = \wnat\sqrt{1 - \frac{1}{2Q^2}} \quad \left(Q > \frac{1}{\sqrt{2}}\right), \qquad |X(\wnat)| = Q\,\frac{F_0}{k}" label="Displacement peak below omega0 and exact response at omega0" />
+
+<Formula tex="Q = \frac{\wnat}{\gamma} = \frac{\wnat}{\Delta\omega} = \frac{\wnat}{2}\left.\frac{\mathrm{d}\varphi_{\mathrm{lag}}}{\mathrm{d}\omega}\right|_{\wnat}" label="Three equivalent measurements of Q: ringdown, bandwidth and phase slope" />
+
+<Formula tex="\langle P \rangle \approx \frac{F_0^2}{2m\gamma}\,\frac{(\gamma/2)^2}{\left(\omega - \wnat\right)^2 + (\gamma/2)^2}, \qquad \tau = \frac{2}{\gamma} = \frac{Q}{\pi}\,T_0" label="High-Q Lorentzian power response (peaking at exact omega0) and transient takeover time" />
+
+- **Three free-decay regimes:** underdamped ($\gamma < 2\wnat$, ringing inside $e^{-\gamma t/2}$), critical ($\gamma = 2\wnat$, $(C+Dt)e^{-\wnat t}$, fastest non-oscillating return), overdamped ($\gamma > 2\wnat$, two real exponentials, slower return). See <LessonLink id="2.1" anchor="free-damped">free decay and complex frequency</LessonLink>.
+- **Phase-lag landmarks:** $\varphi_{\mathrm{lag}} \to 0$ for $\omega \ll \wnat$ (spring-dominated), $\varphi_{\mathrm{lag}} = \pi/2$ at $\omega = \wnat$ (damping-dominated, force in phase with velocity), $\varphi_{\mathrm{lag}} \to \pi$ for $\omega \gg \wnat$ (inertia-dominated).
+- **Universal transfers:** series RLC maps $m \to L$, $b \to R$, $k \to 1/C$ ($\wnat = 1/\sqrt{LC}$, $Q = \wnat L/R$); optical cavities and atomic absorption lines share the same high-$Q$ Lorentzian with $\Delta\omega = \wnat/Q$ and photon energy lifetime $\tau_E = 1/\gamma$.
+
+## Common mistakes
+
+- **"The displacement amplitude always peaks at $\wnat$."** Displacement peaks *below* $\wnat$ at $\wnat\sqrt{1 - 1/(2Q^2)}$ and has no interior peak at all when $Q \le 1/\sqrt{2}$. It is absorbed power (and velocity amplitude) that peaks at exact $\wnat$. Check <LessonLink id="2.1" anchor="peak-shift">the downward peak shift</LessonLink>.
+- **"Driving a damped oscillator at $\wnat$ makes the amplitude grow forever."** Viscous loss grows as $|X|^2$ while drive power grows as $|X|$, so resonant build-up saturates smoothly at $|X(\wnat)| = Q\,F_0/k$. Watch <LessonLink id="2.1" anchor="finite-q">finite resonant saturation</LessonLink>.
+- **"Heavier damping always returns the mass to rest faster."** Critical damping ($\gamma = 2\wnat$) is the fastest non-oscillating return; past critical, the slow overdamped rate shrinks as $\wnat^2/\gamma$. Compare both in <LessonLink id="2.1" anchor="critical-return">critical versus overdamped return</LessonLink>.
+- **"The steady state starts immediately when the drive turns on."** Total motion is $x_{\mathrm{ss}}(t) + x_{\mathrm{tr}}(t)$; a high-$Q$ oscillator takes $\tau = 2/\gamma = (Q/\pi)\,T_0$ ($Q/\pi$ cycles) to reach $63\%$ of steady state (and $\sim 0.73\,Q$ cycles for $90\%$). Watch <LessonLink id="2.1" anchor="transient-takeover">transient takeover</LessonLink>.
+- **Mixing $\gamma = b/m$ with $\gamma = b/(2m)$, or misreading the quadrant of $\varphi_{\mathrm{lag}}$.** Under WaveLab’s convention $\gamma = b/m$, amplitude decays as $e^{-\gamma t/2}$ and energy as $e^{-\gamma t}$; for $\omega > \wnat$, $\tan\varphi_{\mathrm{lag}} < 0$ lies in the second quadrant ($\pi/2 < \varphi_{\mathrm{lag}} < \pi$), never negative.
+
+## How to solve
+
+1. **Classify the free system first:** compute $\wnat = \sqrt{k/m}$ and $\gamma = b/m$, then compare $\gamma$ against $2\wnat$ (or $Q = \wnat/\gamma$ against $1/2$).
+2. **Use complex amplitudes for steady state:** substitute $x = \Real[X\,e^{-\ii\omega t}]$ so $\mathrm{d}/\mathrm{d}t \to -\ii\omega$, divide out $e^{-\ii\omega t}$, and read off $|X|$ and the correct-quadrant $\varphi_{\mathrm{lag}} \in (0, \pi)$.
+3. **Distinguish displacement from power:** displacement peaks at $\wnat\sqrt{1 - 1/(2Q^2)}$ (only if $Q > 1/\sqrt{2}$); velocity and absorbed power peak at exact $\wnat$ and take the Lorentzian shape for $Q \gtrsim 10$ (<LessonLink id="2.1" anchor="power-lorentzian">power and Lorentzian</LessonLink>).
+4. **Match the $Q$ formula to the data given:** energy ringdown $\tau_E \implies Q = \wnat\tau_E$; half-power width $\Delta\omega \implies Q = \wnat/\Delta\omega$; phase slope at $\wnat \implies Q = \tfrac12\wnat\,\mathrm{d}\varphi_{\mathrm{lag}}/\mathrm{d}\omega$.
+5. **Include the transient whenever initial conditions matter:** set $x(t) = x_{\mathrm{ss}}(t) + x_{\mathrm{tr}}(t)$, solve for $(A, B)$ at $t = 0$, and check the limits $\gamma \to 0$, $\omega \to 0$, $\omega = \wnat$, $\omega \to \infty$ and $t \to \infty$.
+
+## Checklist before an exam
+
+- I can solve $m\ddot{x} + b\dot{x} + kx = 0$ in all three regimes, classify a system from $\gamma$ versus $2\wnat$, and explain why overdamping slows the return.
+- I can derive $X(\omega) = (F_0/m)/(\wnat^2 - \omega^2 - \ii\gamma\omega)$ in three lines under $e^{-\ii\omega t}$ and compute $|X|$ and the correct-quadrant phase lag $\varphi_{\mathrm{lag}} \in (0, \pi)$ at any frequency.
+- I can prove $\omega_{\mathrm{peak}} = \wnat\sqrt{1 - 1/(2Q^2)}$, identify the $Q = 1/\sqrt{2}$ peak-disappearance threshold, and explain why absorbed power still peaks at exact $\wnat$.
+- I can extract $Q$ from ringdown energy decay, half-power bandwidth, and resonant phase slope, and verify all three agree on one oscillator.
+- I can decompose driven motion into transient plus steady state, estimate resonant build-up times in cycles ($\sim Q/\pi$ for $63\%$, $\sim 0.73\,Q$ for $90\%$), and translate $Q$ and Lorentzian linewidth to RLC circuits and optical cavities.

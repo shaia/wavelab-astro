@@ -1,0 +1,7 @@
+---
+/** Free damped oscillator regimes and phase-space spiral for lesson MDX: <Spread figure={DampedRegimes} figureProps={{ gammaRatio: 0.15, x0: 1, v0: 0, tasks: ['underdamped', 'critical', 'overdamped'] }}>. */
+import DampedRegimes, { type DampedRegimesProps } from './DampedRegimes';
+type Props = DampedRegimesProps;
+---
+
+<DampedRegimes client:visible {...Astro.props} />

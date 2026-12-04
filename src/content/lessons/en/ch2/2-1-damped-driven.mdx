@@ -1,0 +1,483 @@
+---
+lang: en
+id: '2.1'
+chapter: 2
+order: 1
+title: 'Damping, resonance and the quality factor'
+subtitle: One note can shatter a wine glass while another does nothing; damping caps resonant growth, shifts the amplitude peak below the natural frequency, and ties ringdown, bandwidth and phase slope into one number Q
+minutes: 90
+objectives:
+  - id: OBJ-2.1-1
+    text: "Solve m x'' + b x' + k x = 0 in the underdamped, critical and overdamped regimes, classify a system from gamma = b/m against 2 omega0, and sketch each."
+  - id: OBJ-2.1-2
+    text: Solve the driven oscillator by the complex-amplitude method — divide out the time factor — obtaining X = (F0/m) / (omega0^2 - omega^2 - i gamma omega).
+  - id: OBJ-2.1-3
+    text: Read amplitude and phase response curves — lag 0 -> pi/2 -> pi, peak at omega0 sqrt(1 - 1/(2 Q^2)) existing only for Q > 1/sqrt(2), and |X(omega0)| = Q F0/k.
+  - id: OBJ-2.1-4
+    text: Extract Q = omega0/gamma three equivalent ways — energy decay per radian of a ringdown, bandwidth omega0/Delta omega, and phase slope 2Q/omega0 at resonance.
+  - id: OBJ-2.1-5
+    text: Decompose driven motion into a decaying transient plus a steady state, and estimate the takeover time 2/gamma, about Q/pi periods.
+  - id: OBJ-2.1-6
+    text: Identify the high-Q power response as a Lorentzian of full width gamma, and transfer Q-and-bandwidth reasoning to cavities, atoms and circuits.
+prerequisites: ['0.1', '1.1']
+figures: [fig-2-1a, fig-2-1b, fig-2-1c]
+---
+
+import DampedRegimes from '~/sims/DampedRegimes.astro';
+import ResonanceSweep from '~/sims/ResonanceSweep.astro';
+import DrivenTransient from '~/sims/DrivenTransient.astro';
+import Lab from '~/components/Lab.astro';
+
+<Spread
+  fig="fig-2-1a"
+  n="2.1a"
+  caption="Free decay of a damped mass–spring oscillator released from rest as the dimensionless damping ratio $\gamma/(2\wnat)$ sweeps across the three regimes: position $x(t)$ inside its decaying envelope (left) and the phase-space trajectory $(x, v)$ unwinding from a spiral into a non-oscillating return (right). Crossing critical damping $\gamma = 2\wnat$ produces no discontinuity — the system simply runs out of cycles."
+  figure={DampedRegimes}
+  figureProps={{ gammaRatio: 0.15, x0: 1, v0: 0, tasks: ['underdamped', 'critical', 'overdamped'] }}
+>
+
+<Hook title="The note that breaks the glass">
+
+A singer holds one sustained note and a wine glass across the room shatters. The same singer, just as loud, a tone higher or lower — nothing. Not quieter destruction: *no* destruction. The glass is indifferent to almost every sound in the world and lethally sensitive to one.
+
+Module 01 gave you an oscillator that ignores how hard you push it. This one is exquisitely sensitive to *when* you push it, and it is the same oscillator. Nothing has been added but a <Term id="damping">damping</Term> term and a periodic hand on the other end.
+
+Why is a linear oscillator so violently frequency-dependent — what sets the deadly pitch, and how large does the motion grow? And since the singer cannot supply infinite energy, what decides where the growth stops?
+
+The second half of that puzzle is where the physics lives. If the response at the right frequency were truly unbounded, every bridge would fall and every radio would pick up every station at once. Something finite caps the growth, and it turns out to be the exact same loss that makes a struck wine glass eventually go quiet.
+
+</Hook>
+
+<Predict
+  id="pred-2-1"
+  title="Predict before you calculate"
+  prompt="A damped mass–spring oscillator is driven by a sinusoidal force F0 cos(omega t). At which drive frequency does its steady-state displacement amplitude |X(omega)| reach its maximum?"
+  choices={[
+    'Strictly below the natural frequency omega0 — and for heavy enough damping there is no peak above omega = 0 at all.',
+    'Exactly at the natural frequency omega0, regardless of how strong the damping is.',
+    'Strictly above the natural frequency omega0, because damping pushes the system to higher frequencies.',
+    'There is no finite maximum: driving at omega0 always makes the displacement grow without bound.',
+  ]}
+  answer={0}
+>
+
+Commit to an answer before moving on. You will test this prediction directly on the response curves in figure 2.1b and see why even many textbooks get it slightly wrong.
+
+</Predict>
+
+<Explore title="Unwinding the phase-space ellipse">
+
+Figure 2.1a shows the free release of a damped oscillator for any ratio $\gamma/(2\wnat)$. In Module 01, an undamped oscillator traced a closed ellipse in <Term id="phase-space">phase space</Term> forever. Switch on viscous loss and the ellipse opens into an inward spiral.
+
+<Step fig="fig-2-1a" set={{ gammaRatio: 0.15, x0: 1, v0: 0 }} id="underdamped">
+
+**Light damping ($\gamma/(2\wnat) = 0.15$).** The oscillator is <Term id="underdamped">underdamped</Term>: it rings back and forth inside an exponentially decaying <Term id="envelope">envelope</Term> $e^{-\gamma t/2}$, while the phase-space orbit spirals steadily inward toward $(0, 0)$. Count how many visible cycles survive — this free <Term id="ringdown">ringdown</Term> already encodes how sharp the oscillator’s resonance will be.
+
+</Step>
+
+<Step fig="fig-2-1a" set={{ gammaRatio: 1.0, x0: 1, v0: 0 }} id="critical-return">
+
+**Critical damping ($\gamma/(2\wnat) = 1.0$).** Raise the damping to the exact boundary $\gamma = 2\wnat$: <Term id="critical-damping">critical damping</Term>. Watch closely as you sweep across this threshold — nothing discontinuous jumps. The spiral simply runs out of turns and pulls straight into the origin without overshooting zero, giving the fastest possible non-oscillating return to equilibrium.
+
+</Step>
+
+<Step fig="fig-2-1a" set={{ gammaRatio: 1.8, x0: 1, v0: 0 }} id="overdamped">
+
+**Heavy damping ($\gamma/(2\wnat) = 1.8$).** Push past critical into the <Term id="overdamped">overdamped</Term> regime. Notice the surprise: heavier damping now makes the return *slower*, not faster. The mass creeps back to equilibrium as if dragged through treacle, because the slower decay rate shrinks as $\wnat^2/\gamma$.
+
+</Step>
+
+<Note>
+
+**Model specification for the damped driven oscillator:** A point mass $m$ on a massless linear spring of stiffness $k$, with linear viscous damping $-b\dot{x}$ and optional sinusoidal drive $F_0\cos\omega t$, obeying $m\ddot{x} + b\dot{x} + kx = F(t)$. The model **ignores** the microscopic mechanism behind $b$, spring nonlinearity at large amplitude, drive back-reaction and heating of the environment. Its **failure modes** are dry Coulomb friction (constant magnitude rather than proportional to speed), nonlinear resonant excursions, reading transient data as steady state, and asking where the dissipated heat goes.
+
+</Note>
+
+<Lab notebook="02-damped-driven" />
+
+</Explore>
+
+<Explain title="Free decay: loss as an imaginary frequency" id="free-damped">
+
+**The viscous damping model.** Adding a velocity-proportional resistive force $F_{\mathrm{damp}} = -b\dot{x}$ and an external force $F(t)$ to Module 01’s mass–spring system turns Newton’s second law into
+
+<Formula tex="m\ddot{x} + b\dot{x} + kx = F(t), \qquad \wnat \equiv \sqrt{\frac{k}{m}}, \qquad \gamma \equiv \frac{b}{m}" label="Equation of motion of the linear damped driven oscillator" />
+
+Be explicit about what $F_{\mathrm{damp}} = -b\dot{x}$ is: a *modelling assumption*, not a fundamental law of nature. It describes slow motion through a fluid well and dry sliding friction poorly. We adopt it for one decisive reason beyond fluid drag: it is the only dissipation law that keeps the equation linear, allowing every exact result in this lesson. Note also our course convention $\gamma \equiv b/m$ (so amplitudes decay as $e^{-\gamma t/2}$ and energies as $e^{-\gamma t}$); some textbooks write $\gamma = b/(2m)$, so never mix the two within one calculation.
+
+**Complex frequency.** For free decay ($F = 0$), reuse the Module 00 <Term id="phasor">phasor</Term> move — try $x(t) = \Real\!\left[C\,e^{-\ii\Omega t}\right]$, but allow the frequency $\Omega$ itself to be complex. Each time derivative brings down $-\ii\Omega$, collapsing the differential equation to a quadratic:
+
+<Formula tex="\Omega^2 + \ii\gamma\Omega - \wnat^2 = 0 \quad\Longrightarrow\quad \Omega = \pm\,\omega_d - \frac{\ii\gamma}{2}, \qquad \omega_d = \sqrt{\wnat^2 - \frac{\gamma^2}{4}}" label="Complex eigenfrequency of a free damped oscillator" />
+
+Read what that says. The real part $\pm\omega_d$ sets the oscillation frequency; the imaginary part $-\ii\gamma/2$ sets the decay rate, because $e^{-\ii(-\ii\gamma/2)t} = e^{-\gamma t/2}$. *Loss is the imaginary part of a frequency.* Hold onto that sentence: it returns in optics as the complex refractive index $\tilde{n} = n + \ii\kappa$ of an absorbing medium, and again as the linewidth of an optical cavity.
+
+**Three regimes from one square root.** Comparing $\gamma$ against $2\wnat$ yields three behaviours of the same formula:
+
+- **Underdamped ($\gamma < 2\wnat$, $Q > 1/2$):** $\omega_d$ is real and $x(t) = A\,e^{-\gamma t/2}\cos(\omega_d t + \varphi)$. Note that $\omega_d < \wnat$: damping slows the ringing slightly as well as killing it.
+- **Critical ($\gamma = 2\wnat$, $Q = 1/2$):** the two roots coalesce at $\Omega = -\ii\wnat$ ($\omega_d = 0$), giving $x(t) = (C + Dt)e^{-\wnat t}$. This is the limit of the underdamped solution as $\omega_d \to 0$ and gives the fastest return to equilibrium without overshoot — the target for door closers and instruments.
+- **Overdamped ($\gamma > 2\wnat$, $Q < 1/2$):** both complex frequencies $\Omega_\pm$ are purely imaginary, giving two real negative decay rates $r_\pm = -\ii\Omega_\pm = -\gamma/2 \pm \sqrt{\gamma^2/4 - \wnat^2} < 0$, so $x(t) = c_+ e^{r_+ t} + c_- e^{r_- t}$ crosses zero at most once. As $\gamma \gg 2\wnat$, the slow root shrinks to $r_+ \approx -\wnat^2/\gamma$, which is why heavier damping slows recovery.
+
+**The quality factor.** Because total mechanical energy scales as <Term id="amplitude">amplitude</Term> squared, a lightly damped free oscillator loses energy as $E(t) \propto e^{-\gamma t}$. Dividing the stored energy by the energy lost per radian of oscillation ($|\mathrm{d}E/\mathrm{d}t|/\wnat = \gamma E/\wnat$) produces one dimensionless number — the <Term id="quality-factor">quality factor</Term>:
+
+<Formula tex="Q \equiv \frac{\wnat}{\gamma} = \frac{\sqrt{mk}}{b}" label="Quality factor of a damped oscillator" />
+
+A struck oscillator rings for $Q$ radians — about $Q/(2\pi)$ cycles — before its energy drops by $1/e$, and its amplitude survives for $Q/\pi$ cycles. A wine glass has $Q \sim 10^3$, a wristwatch quartz crystal $Q \sim 10^5$, and a gravitational-wave detector’s fused-silica mirror suspension $Q \sim 10^7$, while car shock absorbers are deliberately built near $Q \approx 1$.
+
+</Explain>
+
+</Spread>
+
+<Spread
+  fig="fig-2-1b"
+  n="2.1b"
+  caption="Steady-state response of a damped driven oscillator as drive frequency $\omega/\wnat$ is swept: displacement amplitude $|X(\omega)|/(F_0/k)$ (with optional normalized absorbed power $P/P(\wnat)$ and Lorentzian overlay) beside the phase lag $\varphi_{\mathrm{lag}}(\omega)$. The dotted vertical line marks the natural frequency $\wnat$; the dashed line marks the true displacement peak $\omega_{\mathrm{peak}} = \wnat\sqrt{1 - 1/(2Q^2)}$."
+  figure={ResonanceSweep}
+  figureProps={{ q: 5, omegaRatio: 1, showPower: false, tasks: ['peak-below', 'no-peak', 'phase-pi2'] }}
+>
+
+<Explain title="Driven steady state: resonance, phase lag and Q three ways" id="resonance">
+
+**The complex-amplitude method.** Now switch on a sinusoidal drive $F(t) = F_0\cos\omega t = \Real[F_0 e^{-\ii\omega t}]$ and wait until the <Term id="steady-state">steady state</Term> dominates. Once the memory of the start has faded, the response must repeat at the drive frequency $\omega$, so write $x(t) = \Real\!\left[X(\omega)\,e^{-\ii\omega t}\right]$ with a complex amplitude $X(\omega)$. Under the course convention $e^{-\ii\omega t}$, every derivative multiplies by $-\ii\omega$, the time factor divides out of every term, and the differential equation becomes one line of algebra:
+
+<Formula tex="\left(\wnat^2 - \omega^2 - \ii\gamma\omega\right) X(\omega) = \frac{F_0}{m} \quad\Longrightarrow\quad X(\omega) = \frac{F_0/m}{\wnat^2 - \omega^2 - \ii\gamma\omega}" label="Complex steady-state amplitude of the driven oscillator" />
+
+This is Module 00 collecting its debt. Writing $X(\omega) = |X|\,e^{+\ii\varphi_{\mathrm{lag}}}$ so that $x(t) = \Real[|X|e^{-\ii(\omega t - \varphi_{\mathrm{lag}})}] = |X|\cos(\omega t - \varphi_{\mathrm{lag}})$, the modulus gives the steady-state amplitude and the argument gives the <Term id="phase-lag">phase lag</Term> behind the driving force:
+
+<Formula tex="|X(\omega)| = \frac{F_0/m}{\sqrt{\left(\wnat^2 - \omega^2\right)^2 + \gamma^2\omega^2}}, \qquad \tan\varphi_{\mathrm{lag}} = \frac{\gamma\omega}{\wnat^2 - \omega^2}" label="Steady-state amplitude and phase lag" />
+
+**Three landmarks on the curves.** Before touching calculus, read three limits straight off $X(\omega)$:
+
+- **Quasi-static ($\omega \ll \wnat$):** $\wnat^2$ dominates the denominator, so $|X| \to F_0/k$ and $\varphi_{\mathrm{lag}} \to 0$. The spring is in charge; the mass moves in step with your hand.
+- **Exact <Term id="natural-frequency">natural frequency</Term> ($\omega = \wnat$):** the real part $\wnat^2 - \omega^2$ vanishes, leaving $X(\wnat) = +\ii F_0/(m\gamma\wnat) = +\ii Q(F_0/k)$. Thus $|X(\wnat)| = Q\,F_0/k$ and $\varphi_{\mathrm{lag}} = \pi/2$ *exactly* for every damping. The mass trails the force by a quarter cycle, which means force and velocity $\dot{x}$ are exactly in phase — the drive pushes with the motion throughout the cycle.
+- **High frequency ($\omega \gg \wnat$):** $-\omega^2$ dominates, so $|X| \to F_0/(m\omega^2)$ and $\varphi_{\mathrm{lag}} \to \pi$. Inertia is in charge, and the mass moves *opposite* to the force.
+
+<Step fig="fig-2-1b" set={{ q: 2, omegaRatio: 0.94, showPower: false }} id="peak-shift">
+
+**Where the displacement peak really sits ($Q = 2$).** Maximising $|X(\omega)|$ means minimising $(\wnat^2 - \omega^2)^2 + \gamma^2\omega^2$. Differentiating with respect to $\omega^2$ yields the exact peak frequency:
+
+<Formula tex="\omega_{\mathrm{peak}} = \sqrt{\wnat^2 - \frac{\gamma^2}{2}} = \wnat\sqrt{1 - \frac{1}{2Q^2}}" label="Displacement amplitude peak frequency (for Q > 1/sqrt(2))" />
+
+At $Q = 2$, the dashed peak line sits visibly below $\wnat$, at $0.935\,\wnat$ ($6.5\%$ below). Only in the high-$Q$ limit does the shift shrink as $\Delta\omega/\wnat \approx 1/(4Q^2)$ — at $Q = 20$ it is just $0.06\%$, small enough to fool the eye, which is why the myth that displacement always peaks at $\wnat$ survives.
+
+</Step>
+
+<Step fig="fig-2-1b" set={{ q: 0.6, omegaRatio: 0.5, showPower: false }} id="no-peak">
+
+**No interior peak below $Q = 1/\sqrt{2}$ ($Q = 0.6$).** When $Q \le 1/\sqrt{2} \approx 0.707$ ($\gamma \ge \sqrt{2}\,\wnat$), the quantity $1 - 1/(2Q^2)$ is non-positive: no interior peak exists at all. The amplitude curve drops monotonically from its static value $F_0/k$, and the system acts as a smooth low-pass filter with no <Term id="resonance">resonance</Term>.
+
+</Step>
+
+<Step fig="fig-2-1b" set={{ q: 10, omegaRatio: 1, showPower: true }} id="power-lorentzian">
+
+**Absorbed power and the universal Lorentzian ($Q = 10$).** Toggle figure 2.1b to absorbed power. In the steady state, average stored energy is constant, so every joule delivered by the drive is paid directly to the damper:
+
+<Formula tex="\langle P \rangle = \langle F\dot{x} \rangle = \langle b\dot{x}^2 \rangle = \tfrac{1}{2}\gamma m\omega^2 |X|^2 = \frac{F_0^2}{2m}\,\frac{\gamma\omega^2}{\left(\wnat^2 - \omega^2\right)^2 + \gamma^2\omega^2}" label="Cycle-averaged power absorbed in steady state" />
+
+Dividing numerator and denominator by $\omega^2$ turns the denominator into $[(\wnat^2 - \omega^2)/\omega]^2 + \gamma^2$, whose minimum sits at $\omega = \wnat$ *exactly*, for every damping. Displacement resonance ($\omega_{\mathrm{peak}} < \wnat$) and power resonance ($\wnat$) are two different frequencies. When $Q \gg 1$ and $\omega$ lies near $\wnat$, setting $\wnat^2 - \omega^2 \approx 2\wnat(\wnat - \omega)$ reduces the power curve to a <Term id="lorentzian">Lorentzian</Term> of full width at half maximum $\Delta\omega = \gamma$:
+
+<Formula tex="\langle P \rangle \approx \frac{F_0^2}{2m\gamma}\,\frac{(\gamma/2)^2}{\left(\omega - \wnat\right)^2 + (\gamma/2)^2}" label="High-Q Lorentzian power lineshape (FWHM = gamma)" />
+
+</Step>
+
+**One number $Q$, three independent experiments.** This is the module’s central unification. You can measure $Q$ in the time domain from free energy decay, or in the frequency domain from the half-power <Term id="bandwidth">bandwidth</Term> $\Delta\omega$ or from the steepness of the phase transition across $\wnat$:
+
+<Formula tex="Q = \frac{\wnat}{\gamma} = \frac{\wnat}{\Delta\omega} = \frac{\wnat}{2}\left.\frac{\mathrm{d}\varphi_{\mathrm{lag}}}{\mathrm{d}\omega}\right|_{\wnat}" label="Three equivalent ways to extract the quality factor Q" />
+
+Check the third equality by differentiating $\tan\varphi_{\mathrm{lag}} = \gamma\omega/(\wnat^2 - \omega^2)$: at $\omega = \wnat$, $\mathrm{d}\varphi_{\mathrm{lag}}/\mathrm{d}\omega = 2/\gamma = 2Q/\wnat$. Sharper amplitude peaks always come with steeper phase flips — because both are controlled by the exact same $\gamma$.
+
+</Explain>
+
+</Spread>
+
+<Spread
+  fig="fig-2-1c"
+  n="2.1c"
+  caption="Full time-domain response of a driven oscillator started from rest ($x_0 = 0, v_0 = 0$): total motion $x(t)$ (solid), steady-state oscillation $x_{\mathrm{ss}}(t)$ (dashed), and the takeover-time marker $t = 2/\gamma$. Driving on resonance builds the amplitude smoothly toward $Q(F_0/k)$ over roughly $Q/\pi$ cycles; driving off resonance produces decaying beats between $\omega$ and $\omega_d$."
+  figure={DrivenTransient}
+  figureProps={{ q: 8, omegaRatio: 1, tasks: ['build-up', 'high-q-slow', 'detuned-beats'] }}
+>
+
+<Explain title="Transients, finite saturation and the patience trade-off" id="transient">
+
+A real oscillator does not snap into its steady state the instant you switch on the drive. Because the differential equation is linear, the general solution is the steady-state particular solution plus the homogeneous <Term id="transient">transient</Term>:
+
+<Formula tex="x(t) = x_{\mathrm{ss}}(t) + x_{\mathrm{tr}}(t) = |X|\cos\!\left(\omega t - \varphi_{\mathrm{lag}}\right) + e^{-\gamma t/2}\left(A\cos\omega_d t + B\sin\omega_d t\right)" label="Full driven motion: steady state plus decaying transient" />
+
+The constants $A$ and $B$ absorb the <Term id="initial-conditions">initial conditions</Term> $(x_0, v_0)$ — and only those. Once $t \gg 2/\gamma$, the exponential $e^{-\gamma t/2}$ erases the transient and leaves the exact same steady state regardless of how the mass started.
+
+<Step fig="fig-2-1c" set={{ q: 8, omegaRatio: 1 }} id="finite-q">
+
+**Finite saturation on resonance ($Q = 8$, $\omega = \wnat$).** Starting from rest at exact resonance, $x_{\mathrm{ss}}(t) = Q(F_0/k)\sin\wnat t$ (since $\varphi_{\mathrm{lag}} = \pi/2$), and for $Q \gg 1$ the transient cancels it at $t = 0$ with $x_{\mathrm{tr}}(t) \approx -Q(F_0/k)\,e^{-\gamma t/2}\sin\wnat t$. Their sum climbs smoothly inside a saturating envelope:
+
+<Formula tex="x(t) \approx Q\,\frac{F_0}{k}\left(1 - e^{-\gamma t/2}\right)\sin\wnat t" label="Resonant build-up from rest (high-Q limit)" />
+
+This solves the opening puzzle. The amplitude does *not* grow forever: viscous dissipation rises as amplitude squared ($\langle P_{\mathrm{damp}} \rangle \propto |X|^2$), whereas drive power rises linearly ($\propto |X|$), so loss catches up at $|X| = Q\,F_0/k$. The wine glass shatters only if that finite ceiling exceeds the glass’s breaking strain.
+
+</Step>
+
+<Step fig="fig-2-1c" set={{ q: 18, omegaRatio: 1 }} id="transient-takeover">
+
+**The patience trade-off ($Q = 18$, $\omega = \wnat$).** More than double $Q$, and two things happen together: the steady-state ceiling more than doubles, *and* the time needed to reach it more than doubles. The amplitude takeover time is
+
+<Formula tex="\tau = \frac{2}{\gamma} = \frac{2Q}{\wnat} = \frac{Q}{\pi}\,T_0" label="Transient takeover time in seconds and in periods" />
+
+In $Q/\pi$ periods, $1 - e^{-\gamma t/2}$ reaches $1 - e^{-1} \approx 63\%$; reaching $95\%$ takes $3\tau = (3Q/\pi)\,T_0 \approx 0.95\,Q$ cycles. *Resonance is $Q$-fold amplification paid for in patience.* A high-$Q$ resonator is simultaneously loud, narrowband and slow — which is why no radio filter or optical cavity can be arbitrarily sharp and arbitrarily fast at the same time.
+
+</Step>
+
+<Step fig="fig-2-1c" set={{ q: 10, omegaRatio: 0.85 }} id="detuned-beats">
+
+**Off-resonance startup: transient beats ($Q = 10$, $\omega = 0.85\,\wnat$).** Detune the drive from $\wnat$. Now $x_{\mathrm{ss}}(t)$ oscillates at $\omega$ while $x_{\mathrm{tr}}(t)$ rings at $\omega_d \approx \wnat$. Their superposition produces temporary <Term id="beats">beats</Term> at $|\omega - \omega_d|$ whose modulation fades over time $\tau = 2/\gamma$, leaving the calm, smaller off-resonant steady state.
+
+</Step>
+
+**Where this exact equation returns.** Because every linear resonator obeys the same algebra, $Q$ and its Lorentzian transfer immediately across physics and engineering:
+- **Series RLC circuit:** $L\ddot{q} + R\dot{q} + q/C = V_0\cos\omega t$ maps $m \to L$, $b \to R$, $k \to 1/C$, so $\wnat = 1/\sqrt{LC}$, $\gamma = R/L$ and $Q = \wnat L/R$. Current $I = \dot{q}$ plays the role of velocity and therefore peaks at exact $\wnat$.
+- **Optical cavities and atoms:** A Fabry–Pérot cavity’s transmission peak and an atom’s Lorentz absorption line share the same high-$Q$ Lorentzian of linewidth $\Delta\omega = \wnat/Q$ and photon energy decay time $\tau_E = 1/\gamma$.
+- **Next step (Module 03):** Any periodic non-sinusoidal drive is a sum of harmonics; this response function $X(\omega)$ weights each harmonic separately, turning every resonator into a frequency filter.
+
+</Explain>
+
+</Spread>
+
+<Page>
+
+<Example id="ex-2-1-1" title="Classifying damping regimes and finding omega_d and Q">
+
+A cart of mass $m = 0.50\,\mathrm{kg}$ attached to a spring of stiffness $k = 8.0\,\mathrm{N\,m^{-1}}$ experiences linear viscous damping with $b = 0.40\,\mathrm{kg\,s^{-1}}$.
+
+(a) Compute $\wnat$, $\gamma$, $Q$ and the damped angular frequency $\omega_d$, and classify the damping regime.
+
+(b) Find the critical damping coefficient $b_c$ for this mass and spring, and compare the decay rate of the slow mode if $b$ is doubled to $2b_c$.
+
+<Solution>
+
+**Given:** $m = 0.50\,\mathrm{kg}$, $k = 8.0\,\mathrm{N\,m^{-1}}$, $b = 0.40\,\mathrm{kg\,s^{-1}}$.
+
+**General law:** $\wnat = \sqrt{k/m}$, $\gamma = b/m$, $Q = \wnat/\gamma$, $\omega_d = \sqrt{\wnat^2 - \gamma^2/4}$, critical boundary $\gamma_c = 2\wnat$, and overdamped rates $r_\pm = -\gamma/2 \pm \sqrt{\gamma^2/4 - \wnat^2}$.
+
+**Symbolic result:**
+
+$$
+\wnat = \sqrt{\frac{k}{m}}, \qquad \gamma = \frac{b}{m}, \qquad \omega_d = \sqrt{\wnat^2 - \frac{\gamma^2}{4}}, \qquad b_c = 2\sqrt{mk}
+$$
+
+**Limit check:** as $b \to 0$, $\gamma \to 0$, $Q \to \infty$ and $\omega_d \to \wnat$ (recovering undamped SHM). At $b = b_c$, $\gamma = 2\wnat$, so $\omega_d = 0$ and $Q = 1/2$. For $b \gg b_c$, $|r_+| \approx \wnat^2/\gamma \to 0$, confirming that heavier overdamping slows the final return.
+
+**Units:** $\sqrt{(\mathrm{N\,m^{-1}})/\mathrm{kg}} = \mathrm{s}^{-1} = \mathrm{rad\,s^{-1}}$; $b/m$ has units $\mathrm{kg\,s^{-1}}/\mathrm{kg} = \mathrm{s}^{-1}$; $Q = \wnat/\gamma$ is dimensionless; $2\sqrt{mk}$ has units $\mathrm{kg\,s^{-1}}$.
+
+**Substitution:**
+
+(a) $\wnat = \sqrt{8.0/0.50} = \sqrt{16} = 4.0\,\mathrm{rad\,s^{-1}}$; $\gamma = 0.40/0.50 = 0.80\,\mathrm{s}^{-1}$. Since $\gamma = 0.80\,\mathrm{s}^{-1} < 2\wnat = 8.0\,\mathrm{s}^{-1}$, the system is **underdamped** by a factor of $10$, with $Q = 4.0/0.80 = 5.0$ and $\omega_d = \sqrt{4.0^2 - 0.80^2/4} = \sqrt{16 - 0.16} = \sqrt{15.84} \approx 3.98\,\mathrm{rad\,s^{-1}}$.
+
+(b) $b_c = 2\sqrt{(0.50)(8.0)} = 2\sqrt{4.0} = 4.0\,\mathrm{kg\,s^{-1}}$, where the critical decay rate is $\wnat = 4.0\,\mathrm{s}^{-1}$. Doubling to $b = 2b_c = 8.0\,\mathrm{kg\,s^{-1}}$ gives $\gamma = 16\,\mathrm{s}^{-1} = 4\wnat$, so the slower overdamped rate is $|r_+| = \gamma/2 - \sqrt{\gamma^2/4 - \wnat^2} = (2 - \sqrt{3})\wnat \approx 0.268\,\wnat = 1.07\,\mathrm{s}^{-1}$ — nearly four times slower than critical damping.
+
+**Result:** (a) underdamped, $\wnat = 4.0\,\mathrm{rad\,s^{-1}}$, $\gamma = 0.80\,\mathrm{s}^{-1}$, $Q = 5.0$, $\omega_d = 3.98\,\mathrm{rad\,s^{-1}}$; (b) $b_c = 4.0\,\mathrm{kg\,s^{-1}}$, and at $b = 2b_c$ the slow decay rate drops from $4.0\,\mathrm{s}^{-1}$ to $1.07\,\mathrm{s}^{-1}$.
+
+</Solution>
+
+</Example>
+
+<Example id="ex-2-1-2" title="Complex amplitude and phase lag across resonance">
+
+A driven damped oscillator has quality factor $Q = 4.0$ and static response $x_{\mathrm{st}} = F_0/k$. Using the complex-amplitude method, find $|X(\omega)|/x_{\mathrm{st}}$ and the phase lag $\varphi_{\mathrm{lag}}$ (in radians and degrees) at:
+
+(a) $\omega = \wnat/2$;
+
+(b) $\omega = \wnat$;
+
+(c) $\omega = 2\wnat$.
+
+<Solution>
+
+**Given:** $Q = 4.0$; dimensionless drive ratios $u = \omega/\wnat = 1/2, 1, 2$.
+
+**General law:** $X(\omega) = (F_0/m)/(\wnat^2 - \omega^2 - \ii\gamma\omega)$; divide numerator and denominator by $\wnat^2 = k/m$ and use $\gamma/\wnat = 1/Q$.
+
+**Symbolic result:**
+
+$$
+\frac{X(\omega)}{x_{\mathrm{st}}} = \frac{1}{\left(1 - u^2\right) - \ii u/Q}, \qquad \frac{|X(\omega)|}{x_{\mathrm{st}}} = \frac{1}{\sqrt{\left(1 - u^2\right)^2 + (u/Q)^2}}, \qquad \tan\varphi_{\mathrm{lag}} = \frac{u/Q}{1 - u^2}
+$$
+
+**Limit check:** as $u \to 0$, $|X|/x_{\mathrm{st}} \to 1$ and $\varphi_{\mathrm{lag}} \to 0$; at $u = 1$, $|X|/x_{\mathrm{st}} = Q$ and $\varphi_{\mathrm{lag}} = \pi/2$; as $u \to \infty$, $|X|/x_{\mathrm{st}} \approx 1/u^2 \to 0$ and $\varphi_{\mathrm{lag}} \to \pi$. Because $\varphi_{\mathrm{lag}}$ increases monotonically from $0$ to $\pi$, we must get $\varphi_{\mathrm{lag}}(1/2) < \pi/2 < \varphi_{\mathrm{lag}}(2)$.
+
+**Units:** $u = \omega/\wnat$, $Q$, and $|X|/x_{\mathrm{st}}$ are all dimensionless; $\varphi_{\mathrm{lag}}$ is in radians (or degrees).
+
+**Substitution:**
+
+(a) At $u = 1/2$: $1 - u^2 = 3/4$ and $u/Q = 1/8$. Thus $|X|/x_{\mathrm{st}} = 1/\sqrt{9/16 + 1/64} = 8/\sqrt{37} \approx 1.32$. Since both real and imaginary parts of $X$ are positive, $\varphi_{\mathrm{lag}} = \arctan\!\left(\frac{1/8}{3/4}\right) = \arctan(1/6) \approx 0.165\,\mathrm{rad} \approx 9.5^\circ$.
+
+(b) At $u = 1$: $1 - u^2 = 0$ and $u/Q = 1/4$, so $X(\wnat)/x_{\mathrm{st}} = 1/(-\ii/4) = +4\ii$. Hence $|X|/x_{\mathrm{st}} = 4.00$ and $\varphi_{\mathrm{lag}} = \pi/2 \approx 1.57\,\mathrm{rad}$ ($90^\circ$) exactly.
+
+(c) At $u = 2$: $1 - u^2 = -3$ and $u/Q = 1/2$. Thus $|X|/x_{\mathrm{st}} = 1/\sqrt{9 + 1/4} = 2/\sqrt{37} \approx 0.329$. Because the real part of $X$ is negative and the imaginary part is positive, the angle sits in the second quadrant: $\varphi_{\mathrm{lag}} = \pi - \arctan(1/6) \approx 2.98\,\mathrm{rad} \approx 170.5^\circ$ (not $-9.5^\circ$!).
+
+**Result:** (a) $|X|/x_{\mathrm{st}} = 1.32$, $\varphi_{\mathrm{lag}} = 0.165\,\mathrm{rad}$ ($9.5^\circ$); (b) $|X|/x_{\mathrm{st}} = 4.00$, $\varphi_{\mathrm{lag}} = \pi/2$ ($90^\circ$); (c) $|X|/x_{\mathrm{st}} = 0.329$, $\varphi_{\mathrm{lag}} = 2.98\,\mathrm{rad}$ ($170.5^\circ$).
+
+</Solution>
+
+</Example>
+
+<Example id="ex-2-1-3" title="How far below omega0 does the displacement peak sit?">
+
+Using $\omega_{\mathrm{peak}} = \wnat\sqrt{1 - 1/(2Q^2)}$:
+
+(a) Compute the exact ratio $\omega_{\mathrm{peak}}/\wnat$ and the fractional downward shift $1 - \omega_{\mathrm{peak}}/\wnat$ for $Q = 2.0$ and for $Q = 20$.
+
+(b) Explain what happens as $Q$ approaches and drops below $Q = 1/\sqrt{2} \approx 0.707$, and compare $|X(\omega_{\mathrm{peak}})|$ to $|X(\wnat)|$ at $Q = 2.0$.
+
+<Solution>
+
+**Given:** $Q_1 = 2.0$, $Q_2 = 20$, and threshold $Q_* = 1/\sqrt{2}$.
+
+**General law:** $\omega_{\mathrm{peak}} = \wnat\sqrt{1 - 1/(2Q^2)}$ for $Q > 1/\sqrt{2}$, and $|X(\omega_{\mathrm{peak}})| = \dfrac{Q\,x_{\mathrm{st}}}{\sqrt{1 - 1/(4Q^2)}}$.
+
+**Symbolic result:**
+
+$$
+\frac{\omega_{\mathrm{peak}}}{\wnat} = \sqrt{1 - \frac{1}{2Q^2}}, \qquad \frac{|X(\omega_{\mathrm{peak}})|}{|X(\wnat)|} = \frac{1}{\sqrt{1 - 1/(4Q^2)}}
+$$
+
+**Limit check:** for $Q \gg 1$, $\sqrt{1 - 1/(2Q^2)} \approx 1 - 1/(4Q^2)$, so the downward shift shrinks as $1/Q^2$ and $|X(\omega_{\mathrm{peak}})|/|X(\wnat)| \to 1$. At $Q = 1/\sqrt{2}$, $\omega_{\mathrm{peak}} = 0$ and $|X(0)| = x_{\mathrm{st}} = \sqrt{2}\,|X(\wnat)|$, confirming that the maximum has slid all the way to $\omega = 0$.
+
+**Units:** $Q$, $\omega_{\mathrm{peak}}/\wnat$, and the amplitude ratio are all dimensionless.
+
+**Substitution:**
+
+(a) For $Q = 2.0$: $\omega_{\mathrm{peak}}/\wnat = \sqrt{1 - 1/8} = \sqrt{7/8} \approx 0.9354$, a downward shift of $1 - 0.9354 = 0.0646 = 6.46\%$ below $\wnat$ — immediately visible on figure 2.1b. For $Q = 20$: $\omega_{\mathrm{peak}}/\wnat = \sqrt{1 - 1/800} = \sqrt{0.99875} \approx 0.999375$, a shift of only $0.0625\%$ below $\wnat$ (agreeing with $1/(4Q^2) = 1/1600 = 0.0625\%$).
+
+(b) For $Q \le 1/\sqrt{2}$, $1 - 1/(2Q^2) \le 0$ so no positive frequency satisfies $\mathrm{d}|X|/\mathrm{d}\omega = 0$; the curve has no interior peak and decreases monotonically from $x_{\mathrm{st}}$ at $\omega = 0$. At $Q = 2.0$, $|X(\omega_{\mathrm{peak}})|/|X(\wnat)| = 1/\sqrt{1 - 1/16} = 4/\sqrt{15} \approx 1.033$, so the true peak is $3.3\%$ taller than $|X(\wnat)| = 2.00\,x_{\mathrm{st}}$, reaching $2.07\,x_{\mathrm{st}}$.
+
+**Result:** (a) at $Q = 2.0$, $\omega_{\mathrm{peak}} = 0.9354\,\wnat$ ($6.46\%$ below $\wnat$); at $Q = 20$, $\omega_{\mathrm{peak}} = 0.999375\,\wnat$ ($0.0625\%$ below); (b) the interior peak vanishes for $Q \le 1/\sqrt{2}$, and at $Q = 2.0$ the peak height is $2.07\,x_{\mathrm{st}}$ ($3.3\%$ above $|X(\wnat)|$).
+
+</Solution>
+
+</Example>
+
+<Example id="ex-2-1-4" title="Extracting Q three ways from one oscillator">
+
+Three separate measurements are performed on the same mechanical resonator whose natural angular frequency is $\wnat = 100\,\mathrm{rad\,s^{-1}}$:
+- **Free ringdown:** after a sharp tap, the stored mechanical energy drops to $1/e$ of its initial value in $\tau_E = 0.25\,\mathrm{s}$.
+- **Swept power:** the absorbed power drops to half its maximum at $\omega_- = 98.0\,\mathrm{rad\,s^{-1}}$ and $\omega_+ = 102.0\,\mathrm{rad\,s^{-1}}$.
+- **Swept phase:** the slope of the phase lag at $\wnat$ is $\left.\mathrm{d}\varphi_{\mathrm{lag}}/\mathrm{d}\omega\right|_{\wnat} = 0.50\,\mathrm{s}$.
+
+(a) Extract $Q$ independently from each of the three measurements and verify that they agree.
+
+(b) How many full oscillation cycles elapse during the energy decay time $\tau_E$, and during the amplitude $1/e$ decay time $\tau_A$?
+
+<Solution>
+
+**Given:** $\wnat = 100\,\mathrm{rad\,s^{-1}}$, $\tau_E = 0.25\,\mathrm{s}$, $\omega_- = 98.0\,\mathrm{rad\,s^{-1}}$, $\omega_+ = 102.0\,\mathrm{rad\,s^{-1}}$, $\left.\mathrm{d}\varphi_{\mathrm{lag}}/\mathrm{d}\omega\right|_{\wnat} = 0.50\,\mathrm{s}$.
+
+**General law:** $E(t) \propto e^{-\gamma t}$ gives $\gamma = 1/\tau_E$, amplitude decays as $e^{-\gamma t/2}$ ($\tau_A = 2/\gamma = 2\tau_E$), and $Q = \wnat/\gamma = \wnat/\Delta\omega = \tfrac12\wnat\left.\mathrm{d}\varphi_{\mathrm{lag}}/\mathrm{d}\omega\right|_{\wnat}$.
+
+**Symbolic result:**
+
+$$
+Q = \wnat\tau_E = \frac{\wnat}{\omega_+ - \omega_-} = \frac{\wnat}{2}\left.\frac{\mathrm{d}\varphi_{\mathrm{lag}}}{\mathrm{d}\omega}\right|_{\wnat}
+$$
+
+**Limit check:** doubling the damping $\gamma$ halves $\tau_E$, doubles the bandwidth $\Delta\omega$, and halves the phase slope at $\wnat$; all three formulas reduce $Q$ by the exact same factor of $2$. For absorbed power, $\Delta\omega = \omega_+ - \omega_- = \gamma$ holds *exactly* for every $Q$, while $Q = 25 \gg 1$ ensures the half-power points sit symmetrically at $\wnat \pm \gamma/2$ ($98.0$ and $102.0\,\mathrm{rad\,s^{-1}}$) to within $0.02\%$.
+
+**Units:** $\wnat\tau_E$ has units $(\mathrm{rad\,s^{-1}})(\mathrm{s}) = 1$; $\wnat/\Delta\omega$ is dimensionless; $\wnat(\mathrm{d}\varphi_{\mathrm{lag}}/\mathrm{d}\omega)$ has units $(\mathrm{rad\,s^{-1}})(\mathrm{s}) = 1$.
+
+**Substitution:**
+
+(a) From ringdown: $\gamma = 1/(0.25\,\mathrm{s}) = 4.0\,\mathrm{s}^{-1}$, so $Q = 100/4.0 = 25$. From bandwidth: $\Delta\omega = 102.0 - 98.0 = 4.0\,\mathrm{rad\,s^{-1}}$, so $Q = 100/4.0 = 25$. From phase slope: $Q = \tfrac12(100\,\mathrm{rad\,s^{-1}})(0.50\,\mathrm{s}) = 25$. All three routes return the same $Q = 25$.
+
+(b) The period is $T_0 = 2\pi/\wnat = 0.0628\,\mathrm{s}$. Energy falls by $1/e$ in $N_E = \tau_E/T_0 = Q/(2\pi) = 25/(2\pi) \approx 3.98 \approx 4.0$ cycles. Amplitude falls by $1/e$ in $\tau_A = 2\tau_E = 0.50\,\mathrm{s}$, or $N_A = Q/\pi \approx 7.96 \approx 8.0$ cycles.
+
+**Result:** (a) $Q = 25$ from all three measurements; (b) $4.0$ cycles for $1/e$ energy decay and $8.0$ cycles for $1/e$ amplitude decay.
+
+</Solution>
+
+</Example>
+
+<Example id="ex-2-1-5" title="How long must the singer hold the note?">
+
+An oscillator of quality factor $Q \gg 1$ starts from rest at $t = 0$ and is driven at its exact natural frequency $\omega = \wnat$.
+
+(a) Derive the number of oscillation periods $N_{90}$ required for the amplitude envelope to reach $90\%$ of its steady-state value $Q(F_0/k)$.
+
+(b) Evaluate $N_{90}$ for a moderate resonator ($Q = 10$) and for a $500\,\mathrm{Hz}$ wine glass ($Q = 1000$), and find the real time $t_{90}$ the singer must sustain the note on the wine glass.
+
+<Solution>
+
+**Given:** resonant start from rest ($x_0 = 0, v_0 = 0$), target fraction $f = 0.90$; $Q_1 = 10$; wine glass $Q_2 = 1000$, $\nu_0 = 500\,\mathrm{Hz}$.
+
+**General law:** $A(t) = A_{\mathrm{ss}}\left(1 - e^{-\gamma t/2}\right)$ with $\gamma = \wnat/Q$ and period $T_0 = 2\pi/\wnat = 1/\nu_0$.
+
+**Symbolic result:**
+
+$$
+1 - e^{-\gamma t_f/2} = f \quad\Longrightarrow\quad t_f = \frac{2}{\gamma}\ln\!\left(\frac{1}{1 - f}\right), \qquad N_f = \frac{t_f}{T_0} = \frac{\ln\!\left(\frac{1}{1 - f}\right)}{\pi}\,Q
+$$
+
+**Limit check:** at $f = 0$, $\ln 1 = 0 \implies N_0 = 0$; at $f = 1 - e^{-1} \approx 0.632$, $\ln e = 1 \implies N = Q/\pi$ (the standard takeover time); as $f \to 1$, $N_f \to \infty$ (the exponential approaches its asymptote without ever finishing in finite time).
+
+**Units:** $t_f$ has units of $1/\gamma = \mathrm{s}$; $N_f = t_f/T_0$ is a dimensionless number of cycles.
+
+**Substitution:**
+
+(a) For $f = 0.90$, $1/(1 - f) = 10$, so $N_{90} = \dfrac{\ln 10}{\pi}\,Q \approx \dfrac{2.3026}{3.1416}\,Q \approx 0.733\,Q$ cycles.
+
+(b) At $Q = 10$: $N_{90} \approx 0.733 \times 10 \approx 7.3$ cycles. For the wine glass ($Q = 1000$): $N_{90} \approx 733$ cycles. With $T_0 = 1/(500\,\mathrm{Hz}) = 2.0\,\mathrm{ms}$, the required hold time is $t_{90} = 733 \times 2.0\,\mathrm{ms} \approx 1.47\,\mathrm{s}$.
+
+**Result:** (a) $N_{90} = (\ln 10/\pi)\,Q \approx 0.733\,Q$; (b) $7.3$ cycles at $Q = 10$, and $733$ cycles ($1.47\,\mathrm{s}$) for the $500\,\mathrm{Hz}$, $Q = 1000$ wine glass — a loud sharp resonance demands patience.
+
+</Solution>
+
+</Example>
+
+<Example id="ex-2-1-6" title="Transferring Lorentzian resonance to an RLC circuit and an optical cavity">
+
+(a) A series RLC circuit has $L = 10\,\mathrm{mH}$, $C = 10\,\mathrm{nF}$ and $R = 50\,\Omega$, driven by $V(t) = V_0\cos\omega t$. Compute its natural angular frequency $\wnat$, quality factor $Q$, half-power bandwidth $\Delta\nu$ in hertz, and the ratio $\langle P\rangle / \langle P\rangle_{\max}$ when detuned by $\Delta\omega/2$ from $\wnat$.
+
+(b) An optical cavity mode at $\nu_0 = 5.00 \times 10^{14}\,\mathrm{Hz}$ ($\lambda_0 = 600\,\mathrm{nm}$) has $Q = 1.0 \times 10^7$. Find its full-width half-maximum linewidth $\Delta\nu$ and its photon energy decay time $\tau_E = 1/\gamma$.
+
+<Solution>
+
+**Given:** (a) $L = 1.0 \times 10^{-2}\,\mathrm{H}$, $C = 1.0 \times 10^{-8}\,\mathrm{F}$, $R = 50\,\Omega$; (b) $\nu_0 = 5.00 \times 10^{14}\,\mathrm{Hz}$, $Q = 1.0 \times 10^7$.
+
+**General law:** RLC mapping $m \to L$, $b \to R$, $k \to 1/C$ gives $\wnat = 1/\sqrt{LC}$, $\gamma = R/L$, $Q = \wnat/\gamma$; high-$Q$ Lorentzian $\langle P\rangle/\langle P\rangle_{\max} = (\gamma/2)^2/[(\omega - \wnat)^2 + (\gamma/2)^2]$ with $\Delta\nu = \nu_0/Q$ and $\tau_E = 1/\gamma = 1/(2\pi\Delta\nu)$.
+
+**Symbolic result:**
+
+$$
+\wnat = \frac{1}{\sqrt{LC}}, \qquad Q = \frac{1}{R}\sqrt{\frac{L}{C}}, \qquad \Delta\nu = \frac{\nu_0}{Q}, \qquad \tau_E = \frac{1}{2\pi\Delta\nu}
+$$
+
+**Limit check:** as $R \to 0$, $Q \to \infty$ and $\Delta\nu \to 0$ (an ideal lossless LC oscillator rings forever). In (b), higher cavity mirror reflectivity raises $Q$, simultaneously narrowing the linewidth $\Delta\nu$ and lengthening the photon storage time $\tau_E$, preserving the time–bandwidth product $\tau_E\,\Delta\omega = 1$.
+
+**Units:** $1/\sqrt{\mathrm{H}\cdot\mathrm{F}} = \mathrm{s}^{-1} = \mathrm{rad\,s^{-1}}$; $\sqrt{L/C}$ has units of ohms ($\Omega$), so $Q$ is dimensionless; $\Delta\nu$ is in $\mathrm{Hz}$ and $\tau_E$ in $\mathrm{s}$.
+
+**Substitution:**
+
+(a) $\wnat = 1/\sqrt{(1.0 \times 10^{-2})(1.0 \times 10^{-8})} = 1/\sqrt{10^{-10}} = 1.0 \times 10^5\,\mathrm{rad\,s^{-1}}$ ($\nu_0 = \wnat/(2\pi) \approx 15.9\,\mathrm{kHz}$); $\gamma = R/L = 50/(1.0 \times 10^{-2}) = 5.0 \times 10^3\,\mathrm{s}^{-1}$; $Q = \wnat/\gamma = 20$. Thus $\Delta\omega = \gamma = 5.0 \times 10^3\,\mathrm{rad\,s^{-1}}$ and $\Delta\nu = \Delta\omega/(2\pi) \approx 796\,\mathrm{Hz}$. At $|\omega - \wnat| = \Delta\omega/2 = \gamma/2$, the Lorentzian gives $\langle P\rangle / \langle P\rangle_{\max} = (\gamma/2)^2 / [(\gamma/2)^2 + (\gamma/2)^2] = 1/2$ by definition of FWHM.
+
+(b) $\Delta\nu = (5.00 \times 10^{14}\,\mathrm{Hz})/(1.0 \times 10^7) = 5.00 \times 10^7\,\mathrm{Hz} = 50\,\mathrm{MHz}$. The photon energy lifetime is $\tau_E = 1/(2\pi \times 5.00 \times 10^7\,\mathrm{s}^{-1}) \approx 3.18 \times 10^{-9}\,\mathrm{s} = 3.18\,\mathrm{ns}$.
+
+**Result:** (a) $\wnat = 1.0 \times 10^5\,\mathrm{rad\,s^{-1}}$ ($15.9\,\mathrm{kHz}$), $Q = 20$, $\Delta\nu = 796\,\mathrm{Hz}$, $\langle P\rangle/\langle P\rangle_{\max} = 1/2$; (b) $\Delta\nu = 50\,\mathrm{MHz}$ and $\tau_E = 3.18\,\mathrm{ns}$.
+
+</Solution>
+
+</Example>
+
+<Check
+  title="Check your understanding"
+  ids={['Q-2.1-peak-below-w0', 'Q-2.1-finite-resonance', 'Q-2.1-phase-at-w0', 'Q-2.1-three-regimes', 'Q-2.1-q-bandwidth']}
+/>
+
+<Summary title="What we learned">
+
+- **Loss is the imaginary part of a frequency:** under linear viscous damping $F_{\mathrm{damp}} = -b\dot{x}$ ($\gamma = b/m$), free decay has complex frequency $\Omega = \pm\omega_d - \ii\gamma/2$, giving underdamped ($\gamma < 2\wnat$), critical ($\gamma = 2\wnat$, fastest non-oscillating return) and overdamped ($\gamma > 2\wnat$, slower creep) regimes from one formula.
+- **Complex amplitudes solve the driven steady state in one line:** $X(\omega) = (F_0/m)/(\wnat^2 - \omega^2 - \ii\gamma\omega)$. The phase lag rises smoothly from $0$ through $\pi/2$ at $\wnat$ to $\pi$, while $|X(\wnat)| = Q\,F_0/k$ stays strictly finite.
+- **Displacement and power peak at different frequencies:** displacement peaks *below* $\wnat$ at $\omega_{\mathrm{peak}} = \wnat\sqrt{1 - 1/(2Q^2)}$ (and has no interior peak at all for $Q \le 1/\sqrt{2}$), whereas absorbed power peaks at exact $\wnat$ and becomes a Lorentzian of FWHM $\gamma$ at high $Q$.
+- **One number $Q$ governs three different experiments:** ringdown energy decay ($Q = \wnat/\gamma$), half-power bandwidth ($Q = \wnat/\Delta\omega$), and phase slope at resonance ($Q = \tfrac12\wnat\,\mathrm{d}\varphi_{\mathrm{lag}}/\mathrm{d}\omega|_{\wnat}$).
+- **Resonance is $Q$-fold amplification paid for in patience:** total motion is steady state plus a transient decaying over $\tau = 2/\gamma = (Q/\pi)\,T_0$ (i.e. $Q/\pi$ cycles), linking high selectivity and large resonant gain inevitably to slow response across springs, RLC circuits and optical cavities.
+
+<Revisit id="pred-2-1" />
+
+</Summary>
+
+</Page>

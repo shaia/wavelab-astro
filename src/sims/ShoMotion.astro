@@ -1,0 +1,7 @@
+---
+/** Simple harmonic oscillator motion, waveforms, and energy for lesson MDX: <Spread figure={ShoMotion} figureProps={{ mass: 1, stiffness: 16, x0: 1, v0: 0, tasks: ['double-amp', 'double-mass', 'initial-vel'] }}>. */
+import ShoMotion, { type ShoMotionProps } from './ShoMotion';
+type Props = ShoMotionProps;
+---
+
+<ShoMotion client:visible {...Astro.props} />

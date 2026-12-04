@@ -1,0 +1,79 @@
+# Terms introduced in lesson 2.1 (damping, resonance and the quality factor).
+# Hebrew spellings and reject lists follow WaveLab's canonical glossary (glossary/terms.yml).
+- id: damping
+  term: { en: damping, he: ריסון }
+  definition:
+    en: Energy dissipation that opposes motion; in the linear viscous model $F_{\mathrm{damp}} = -b\dot{x}$ with rate $\gamma = b/m$.
+    he: איבוד אנרגיה המתנגד לתנועה; במודל הצמיגי הליניארי $F_{\mathrm{damp}} = -b\dot{x}$ עם קצב $\gamma = b/m$.
+  lesson: '2.1'
+- id: resonance
+  term: { en: resonance, he: תהודה }
+  reject: ['רזוננס']
+  definition:
+    en: Strongly amplified steady-state response when a periodic drive approaches a weakly damped oscillator's natural frequency; power peaks at $\wnat$ while displacement peaks at $\wnat\sqrt{1 - 1/(2Q^2)}$.
+    he: תגובה מוגברת בחדות במצב מתמיד כאשר כוח מאלץ מחזורי מתקרב לתדירות העצמית של מתנד מרוסן חלשות; ההספק מגיע לשיא ב-$\wnat$ והמשרעת ב-$\wnat\sqrt{1 - 1/(2Q^2)}$.
+  lesson: '2.1'
+- id: quality-factor
+  term: { en: quality factor, he: מקדם טיב }
+  symbol: 'Q'
+  definition:
+    en: The dimensionless sharpness $Q = \wnat/\gamma = \sqrt{mk}/b$, measuring stored energy divided by energy lost per radian, peak amplification at $\wnat$, and fractional sharpness $\wnat/\Delta\omega$.
+    he: מדד החדות חסר הממד $Q = \wnat/\gamma = \sqrt{mk}/b$, המודד את האנרגיה האגורה חלקי האנרגיה האבודה לרדיאן, ההגבר ב-$\wnat$, והחדות היחסית $\wnat/\Delta\omega$.
+  lesson: '2.1'
+- id: underdamped
+  term: { en: underdamped, he: תת-ריסון }
+  definition:
+    en: The regime $\gamma < 2\wnat$ ($Q > 1/2$) in which a free oscillator rings at $\omega_d = \sqrt{\wnat^2 - \gamma^2/4}$ inside a decaying envelope $e^{-\gamma t/2}$.
+    he: המשטר $\gamma < 2\wnat$ ($Q > 1/2$) שבו מתנד חופשי מתנודד בתדירות $\omega_d = \sqrt{\wnat^2 - \gamma^2/4}$ בתוך מעטפת דועכת $e^{-\gamma t/2}$.
+  lesson: '2.1'
+- id: critical-damping
+  term: { en: critical damping, he: ריסון קריטי }
+  definition:
+    en: The boundary $\gamma = 2\wnat$ ($Q = 1/2$) giving $(C + Dt)e^{-\wnat t}$ — the fastest return to equilibrium without overshoot.
+    he: הגבול $\gamma = 2\wnat$ ($Q = 1/2$) הנותן $(C + Dt)e^{-\wnat t}$ — החזרה המהירה ביותר לשיווי משקל ללא גלישה מעבר לו.
+  lesson: '2.1'
+- id: overdamped
+  term: { en: overdamped, he: ריסון-יתר }
+  definition:
+    en: The regime $\gamma > 2\wnat$ ($Q < 1/2$) where free motion is a sum of two decaying exponentials and heavier damping slows the return.
+    he: המשטר $\gamma > 2\wnat$ ($Q < 1/2$) שבו התנועה החופשית היא סכום של שני אקספוננטים דועכים וריסון כבד יותר מאט את החזרה.
+  lesson: '2.1'
+- id: transient
+  term: { en: transient, he: תגובת מעבר }
+  definition:
+    en: The homogeneous decaying part of a driven oscillator's motion that carries the memory of the initial conditions and fades over time $\sim 2/\gamma$.
+    he: החלק ההומוגני הדועך בתנועת מתנד מונע הנושא את זיכרון תנאי ההתחלה ונעלם בסקלת הזמן $\sim 2/\gamma$.
+  lesson: '2.1'
+- id: steady-state
+  term: { en: steady state, he: מצב מתמיד }
+  definition:
+    en: The persistent oscillation at the drive frequency that survives after the transient dies, independent of initial conditions.
+    he: התנודה המתמדת בתדירות האילוץ השורדת לאחר דעיכת תגובת המעבר, ללא תלות בתנאי ההתחלה.
+  lesson: '2.1'
+- id: phase-lag
+  term: { en: phase lag, he: פיגור מופע }
+  symbol: '\varphi_{\mathrm{lag}}'
+  definition:
+    en: The angle $\arg X(\omega)$ by which steady-state displacement trails the driving force, rising smoothly from $0$ through $\pi/2$ at $\wnat$ to $\pi$.
+    he: הזווית $\arg X(\omega)$ שבה ההזזה במצב המתמיד מפגרת אחרי הכוח המאלץ, העולה ברציפות מ-$0$ דרך $\pi/2$ ב-$\wnat$ ועד $\pi$.
+  lesson: '2.1'
+- id: lorentzian
+  term: { en: Lorentzian, he: לורנציאן }
+  definition:
+    en: The universal high-$Q$ resonance lineshape $(\gamma/2)^2 / [(\omega - \wnat)^2 + (\gamma/2)^2]$, centred on $\wnat$ with full width at half maximum $\gamma$.
+    he: צורת קו התהודה האוניברסלית בגבול $Q$ גבוה, $(\gamma/2)^2 / [(\omega - \wnat)^2 + (\gamma/2)^2]$, ממורכזת ב-$\wnat$ וברוחב מלא בחצי גובה $\gamma$.
+  lesson: '2.1'
+- id: ringdown
+  term: { en: ringdown, he: דעיכה חופשית }
+  reject: ['רינגדאון']
+  definition:
+    en: The free decaying oscillation of an underdamped system after release, whose energy falls as $e^{-\gamma t}$ and reveals $Q = \wnat/\gamma$.
+    he: התנודה הדועכת החופשית של מערכת בתת-ריסון לאחר שחרור, שהאנרגיה שלה דועכת כ-$e^{-\gamma t}$ וחושפת את $Q = \wnat/\gamma$.
+  lesson: '2.1'
+- id: bandwidth
+  term: { en: bandwidth, he: רוחב פס }
+  symbol: '\Delta\omega'
+  definition:
+    en: The full frequency width $\Delta\omega \approx \gamma = \wnat/Q$ between the two half-power points of a resonance curve.
+    he: רוחב התדרים המלא $\Delta\omega \approx \gamma = \wnat/Q$ בין שתי נקודות חצי-ההספק של עקומת התהודה.
+  lesson: '2.1'

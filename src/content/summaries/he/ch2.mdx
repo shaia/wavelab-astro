@@ -1,0 +1,49 @@
+---
+lang: he
+chapter: 2
+title: 'מודול 02 בעמוד אחד: ריסון, תהודה ומקדם הטיב'
+---
+
+## הרעיון הגדול
+
+הוספת הפסד צמיגי ליניארי $F_{\mathrm{damp}} = -b\dot{x}$ הופכת את תדירות התנודה החופשית למרוכבת ($\Omega = \pm\omega_d - \ii\gamma/2$ — אובדן הוא החלק המדומה של תדירות) וחוסמת את תגובת המהוד המונע בגובה סופי. מספר חסר ממד אחד, מקדם הטיב $Q = \wnat/\gamma$, קובע בו-זמנית כמה זמן מצלצלת דעיכה חופשית, כמה חד שיא התהודה, כמה תלול היפוך המופע דרך $\pi/2$, וכמה מחזורים יש להמתין עד שתגובת המעבר דועכת.
+
+## מה חייבים לזכור
+
+<Formula tex="\Omega = \pm\,\omega_d - \frac{\ii\gamma}{2}, \qquad \omega_d = \sqrt{\wnat^2 - \frac{\gamma^2}{4}}, \qquad \gamma \equiv \frac{b}{m}" label="התדירות העצמית המרוכבת של דעיכה חופשית (מוסכמת הקורס ⁦gamma = b/m⁩)" />
+
+<Formula tex="X(\omega) = \frac{F_0/m}{\wnat^2 - \omega^2 - \ii\gamma\omega}, \qquad \tan\varphi_{\mathrm{lag}} = \frac{\gamma\omega}{\wnat^2 - \omega^2}" label="המשרעת המרוכבת ופיגור המופע במצב המתמיד" />
+
+<Formula tex="\omega_{\mathrm{peak}} = \wnat\sqrt{1 - \frac{1}{2Q^2}} \quad \left(Q > \frac{1}{\sqrt{2}}\right), \qquad |X(\wnat)| = Q\,\frac{F_0}{k}" label="שיא ההזזה מתחת ל-⁦omega0⁩ והתגובה המדויקת ב-⁦omega0⁩" />
+
+<Formula tex="Q = \frac{\wnat}{\gamma} = \frac{\wnat}{\Delta\omega} = \frac{\wnat}{2}\left.\frac{\mathrm{d}\varphi_{\mathrm{lag}}}{\mathrm{d}\omega}\right|_{\wnat}" label="שלוש מדידות שקולות של Q: דעיכה חופשית, רוחב פס ושיפוע מופע" />
+
+<Formula tex="\langle P \rangle \approx \frac{F_0^2}{2m\gamma}\,\frac{(\gamma/2)^2}{\left(\omega - \wnat\right)^2 + (\gamma/2)^2}, \qquad \tau = \frac{2}{\gamma} = \frac{Q}{\pi}\,T_0" label="תגובת הספק לורנציאנית בגבול ⁦Q⁩ גבוה (שיא בדיוק ב-⁦omega0⁩) וזמן השתלטות תגובת המעבר" />
+
+- **שלושת משטרי הדעיכה החופשית:** תת-ריסון ($\gamma < 2\wnat$, צלצול בתוך מעטפת $e^{-\gamma t/2}$), ריסון קריטי ($\gamma = 2\wnat$, $(C+Dt)e^{-\wnat t}$, החזרה המהירה ביותר ללא תנודה), ריסון-יתר ($\gamma > 2\wnat$, שני אקספוננטים ממשיים, חזרה איטית יותר). ראו <LessonLink id="2.1" anchor="free-damped">דעיכה חופשית ותדירות מרוכבת</LessonLink>.
+- **ציוני הדרך של פיגור המופע:** $\varphi_{\mathrm{lag}} \to 0$ עבור $\omega \ll \wnat$ (שליטת הקפיץ), $\varphi_{\mathrm{lag}} = \pi/2$ ב-$\omega = \wnat$ (שליטת הריסון, הכוח באותו מופע עם המהירות), $\varphi_{\mathrm{lag}} \to \pi$ עבור $\omega \gg \wnat$ (שליטת ההתמדה).
+- **העברות אוניברסליות:** מעגל ⁦RLC⁩ טורי ממפה $m \to L$, $b \to R$, $k \to 1/C$ ($\wnat = 1/\sqrt{LC}$, $Q = \wnat L/R$); מהודים אופטיים וקווי בליעה אטומיים חולקים את אותו לורנציאן בגבול $Q$ גבוה עם $\Delta\omega = \wnat/Q$ וזמן חיי אנרגיית פוטון $\tau_E = 1/\gamma$.
+
+## טעויות נפוצות
+
+- **"משרעת ההזזה תמיד מגיעה לשיא ב-$\wnat$."** ההזזה מגיעה לשיא *מתחת* ל-$\wnat$, ב-$\wnat\sqrt{1 - 1/(2Q^2)}$, ואין לה שיא פנימי כלל כאשר $Q \le 1/\sqrt{2}$. ההספק הנבלע (ומשרעת המהירות) הם שמגיעים לשיא בדיוק ב-$\wnat$. בדקו את <LessonLink id="2.1" anchor="peak-shift">הסטת השיא כלפי מטה</LessonLink>.
+- **"הנעת מתנד מרוסן ב-$\wnat$ גורמת למשרעת לגדול לנצח."** ההפסד הצמיגי גדל כ-$|X|^2$ בעוד הספק האילוץ גדל כ-$|X|$, ולכן הבנייה בתהודה מגיעה לרוויה חלקה ב-$|X(\wnat)| = Q\,F_0/k$. צפו ב<LessonLink id="2.1" anchor="finite-q">רוויה הסופית בתהודה</LessonLink>.
+- **"ריסון כבד יותר תמיד מחזיר את המסה למנוחה מהר יותר."** ריסון קריטי ($\gamma = 2\wnat$) נותן את החזרה המהירה ביותר ללא תנודה; מעבר לקריטי, הקצב האיטי של ריסון-היתר קטן כמו $\wnat^2/\gamma$. השוו ביניהם ב<LessonLink id="2.1" anchor="critical-return">ריסון קריטי מול ריסון-יתר</LessonLink>.
+- **"המצב המתמיד מתחיל מיד עם הפעלת הכוח."** התנועה הכוללת היא $x_{\mathrm{ss}}(t) + x_{\mathrm{tr}}(t)$; למתנד בעל $Q$ גבוה נדרשים $\tau = 2/\gamma = (Q/\pi)\,T_0$ ($Q/\pi$ מחזורים) כדי להגיע ל-$63\%$ מהמצב המתמיד (וכ-$0.73\,Q$ מחזורים ל-$90\%$). צפו ב<LessonLink id="2.1" anchor="transient-takeover">השתלטות המצב המתמיד</LessonLink>.
+- **ערבוב בין $\gamma = b/m$ לבין $\gamma = b/(2m)$, או קריאה שגויה של רביע $\varphi_{\mathrm{lag}}$.** במוסכמת WaveLab מתקיים $\gamma = b/m$, ולכן המשרעת דועכת כ-$e^{-\gamma t/2}$ והאנרגיה כ-$e^{-\gamma t}$; עבור $\omega > \wnat$, הערך $\tan\varphi_{\mathrm{lag}} < 0$ נמצא ברביע השני ($\pi/2 < \varphi_{\mathrm{lag}} < \pi$), ולעולם אינו שלילי.
+
+## איך פותרים
+
+1. **סווגו תחילה את המערכת החופשית:** חשבו $\wnat = \sqrt{k/m}$ ו-$\gamma = b/m$, והשוו את $\gamma$ מול $2\wnat$ (או $Q = \wnat/\gamma$ מול $1/2$).
+2. **השתמשו במשרעות מרוכבות למצב המתמיד:** הציבו $x = \Real[X\,e^{-\ii\omega t}]$ כך ש-$\mathrm{d}/\mathrm{d}t \to -\ii\omega$, חלקו ב-$e^{-\ii\omega t}$, וקראו את $|X|$ ואת פיגור המופע $\varphi_{\mathrm{lag}} \in (0, \pi)$ ברביע הנכון.
+3. **הבחינו בין הזזה להספק:** ההזזה מגיעה לשיא ב-$\wnat\sqrt{1 - 1/(2Q^2)}$ (רק אם $Q > 1/\sqrt{2}$); המהירות וההספק הנבלע מגיעים לשיא בדיוק ב-$\wnat$ ומקבלים צורת לורנציאן עבור $Q \gtrsim 10$ (<LessonLink id="2.1" anchor="power-lorentzian">הספק ולורנציאן</LessonLink>).
+4. **התאימו את נוסחת $Q$ לנתוני השאלה:** זמן דעיכת אנרגיה $\tau_E \implies Q = \wnat\tau_E$; רוחב חצי-הספק $\Delta\omega \implies Q = \wnat/\Delta\omega$; שיפוע מופע ב-$\wnat \implies Q = \tfrac12\wnat\,\mathrm{d}\varphi_{\mathrm{lag}}/\mathrm{d}\omega$.
+5. **כללו את תגובת המעבר בכל פעם שתנאי ההתחלה חשובים:** כתבו $x(t) = x_{\mathrm{ss}}(t) + x_{\mathrm{tr}}(t)$, מצאו את $(A, B)$ ב-$t = 0$, ובדקו את הגבולות $\gamma \to 0$, $\omega \to 0$, $\omega = \wnat$, $\omega \to \infty$ ו-$t \to \infty$.
+
+## רשימת בדיקה לפני מבחן
+
+- לפתור את $m\ddot{x} + b\dot{x} + kx = 0$ בכל שלושת המשטרים, לסווג מערכת לפי $\gamma$ מול $2\wnat$, ולהסביר מדוע ריסון-יתר מאט את החזרה.
+- לגזור את $X(\omega) = (F_0/m)/(\wnat^2 - \omega^2 - \ii\gamma\omega)$ בשלוש שורות תחת $e^{-\ii\omega t}$ ולחשב את $|X|$ ואת פיגור המופע $\varphi_{\mathrm{lag}} \in (0, \pi)$ ברביע הנכון בכל תדירות.
+- להוכיח ש-$\omega_{\mathrm{peak}} = \wnat\sqrt{1 - 1/(2Q^2)}$, לזהות את סף היעלמות השיא ב-$Q = 1/\sqrt{2}$, ולהסביר מדוע ההספק הנבלע עדיין מגיע לשיא בדיוק ב-$\wnat$.
+- לחלץ את $Q$ מדעיכת אנרגיה חופשית, מרוחב הפס בחצי ההספק ומשיפוע המופע בתהודה, ולאמת ששלושתם מסכימים על מתנד אחד.
+- לפרק תנועה מונעת לתגובת מעבר ועוד מצב מתמיד, לאמוד זמני בנייה בתהודה במחזורים (כ-$Q/\pi$ ל-$63\%$, כ-$0.73\,Q$ ל-$90\%$), ולתרגם $Q$ ורוחב קו לורנציאני למעגלי ⁦RLC⁩ ולמהודים אופטיים.

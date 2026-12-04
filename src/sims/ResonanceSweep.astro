@@ -1,0 +1,7 @@
+---
+/** Driven oscillator amplitude resonance, absorbed power, Lorentzian, and phase lag for lesson MDX: <Spread figure={ResonanceSweep} figureProps={{ q: 5, omegaRatio: 1.0, showPower: false, tasks: ['peak-below', 'no-peak', 'phase-pi2'] }}>. */
+import ResonanceSweep, { type ResonanceSweepProps } from './ResonanceSweep';
+type Props = ResonanceSweepProps;
+---
+
+<ResonanceSweep client:visible {...Astro.props} />

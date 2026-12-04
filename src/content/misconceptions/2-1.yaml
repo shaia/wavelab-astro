@@ -1,0 +1,68 @@
+# Misconceptions lesson 2.1 is built to catch. Ids preserve WaveLab's assessment/misconceptions.yml.
+- id: MC-resonance-peak-at-omega0
+  title:
+    en: The driven amplitude always peaks at omega0
+    he: משרעת התגובה המונעת תמיד מגיעה לשיא בדיוק ב-⁦omega0⁩
+  belief:
+    en: Regardless of damping, the largest steady-state displacement occurs when the drive frequency equals the natural frequency omega0.
+    he: בלי תלות בריסון, המשרעת המרבית במצב המתמיד מתקבלת תמיד כאשר תדירות האילוץ שווה לתדירות העצמית ⁦omega0⁩.
+  truth:
+    en: Displacement peaks below omega0 at omega_peak = omega0 sqrt(1 − 1/(2Q^2)), and has no interior peak at all when Q <= 1/sqrt(2). It is the absorbed power — not displacement — that peaks at exact omega0.
+    he: משרעת ההזזה מגיעה לשיא מתחת ל-⁦omega0⁩, ב-⁦omega_peak = omega0 sqrt(1 − 1/(2Q^2))⁩, ואין לה שיא פנימי כלל כש-⁦Q <= 1/sqrt(2)⁩. ההספק הנבלע — לא ההזזה — הוא שמגיע לשיא בדיוק ב-⁦omega0⁩.
+  remedy:
+    lesson: '2.1'
+    anchor: peak-shift
+    label:
+      en: Lower Q and watch the amplitude peak slide below omega0
+      he: הנמיכו את ⁦Q⁩ וצפו בשיא המשרעת מחליק מתחת ל-⁦omega0⁩
+
+- id: MC-resonance-grows-forever
+  title:
+    en: Driving a damped oscillator at resonance makes amplitude grow without limit
+    he: אילוץ מתנד מרוסן בתהודה גורם למשרעת לגדול ללא גבול
+  belief:
+    en: Pumping energy at the natural frequency forever makes the oscillation amplitude diverge to infinity even when damping is present.
+    he: הזרמת אנרגיה בתדירות העצמית לאורך זמן גורמת למשרעת להתבדר לאינסוף גם כשקיים ריסון.
+  truth:
+    en: Viscous dissipation rises as amplitude squared. The amplitude climbs over about Q/pi cycles and settles at the finite steady value Q F0/k, where power in equals power dissipated.
+    he: איבוד האנרגיה הצמיגי גדל כריבוע המשרעת. המשרעת מטפסת במשך כ-⁦Q/pi⁩ מחזורים ומתייצבת על הערך הסופי ⁦Q F0/k⁩, שבו ההספק הנכנס שווה להספק המתפזר.
+  remedy:
+    lesson: '2.1'
+    anchor: finite-q
+    label:
+      en: Watch resonant growth saturate at Q F0/k
+      he: צפו בגידול בתהודה נעצר ב-⁦Q F0/k⁩
+
+- id: MC-overdamped-fastest
+  title:
+    en: Heavier damping always returns an oscillator to rest faster
+    he: ריסון כבד יותר תמיד מחזיר מתנד למנוחה מהר יותר
+  belief:
+    en: Increasing the damping constant b beyond critical damping makes the mass settle back to equilibrium even more quickly.
+    he: הגדלת מקדם הריסון ⁦b⁩ מעבר לריסון הקריטי מחזירה את המסה לשיווי משקל מהר עוד יותר.
+  truth:
+    en: Critical damping (gamma = 2 omega0) gives the fastest non-oscillating return. Above critical damping the slower exponential rate shrinks as omega0^2 / gamma, so the mass creeps back more slowly.
+    he: ריסון קריטי (⁦gamma = 2 omega0⁩) נותן את החזרה המהירה ביותר ללא תנודה. מעבר לריסון הקריטי קצב הדעיכה האיטי קטן כמו ⁦omega0^2 / gamma⁩, ולכן המסה זוחלת חזרה לאט יותר.
+  remedy:
+    lesson: '2.1'
+    anchor: critical-return
+    label:
+      en: Compare critical damping against overdamping
+      he: השוו בין ריסון קריטי לריסון-יתר
+
+- id: MC-steady-instant
+  title:
+    en: A driven oscillator starts in its steady state immediately
+    he: מתנד מונע נכנס למצב המתמיד מיד עם הפעלת הכוח
+  belief:
+    en: Switching on a sinusoidal drive immediately produces the steady-state oscillation |X| cos(omega t − phi_lag).
+    he: הפעלת כוח מאלץ סינוסואידי מייצרת מיד את תנודת המצב המתמיד ⁦|X| cos(omega t − phi_lag)⁩.
+  truth:
+    en: The total motion is the steady state plus a decaying transient determined by initial conditions. A high-Q oscillator takes about 2/gamma (roughly Q/pi cycles) for the transient to fade.
+    he: התנועה המלאה היא סכום של המצב המתמיד ותגובת מעבר דועכת הנקבעת מתנאי ההתחלה. למתנד בעל ⁦Q⁩ גבוה נדרשים כ-⁦2/gamma⁩ (כ-⁦Q/pi⁩ מחזורים) כדי שתגובת המעבר תדעך.
+  remedy:
+    lesson: '2.1'
+    anchor: transient-takeover
+    label:
+      en: Watch the transient fade over Q/pi cycles
+      he: צפו בתגובת המעבר דועכת במשך ⁦Q/pi⁩ מחזורים

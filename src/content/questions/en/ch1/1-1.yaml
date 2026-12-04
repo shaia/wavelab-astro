@@ -1,0 +1,510 @@
+# Lesson 1.1 question bank (The simple harmonic oscillator).
+# Core conceptual items adapt WaveLab's assessment/quizzes/01-sho.en.yml (Q-01-1 … Q-01-6);
+# ids, answer keys and misconception indices are shared identically with the Hebrew bank.
+lang: en
+chapter: 1
+questions:
+  - id: Q-1.1-double-amp
+    type: mc
+    level: basic
+    qualitative: true
+    objectives: [OBJ-1.1-3]
+    prompt: >-
+      A mass on an ideal linear spring is pulled twice as far from equilibrium as before and released from rest. What happens to the period of the oscillation?
+    choices:
+      - text: >-
+          It is unchanged — the period does not depend on amplitude.
+        correct: true
+        feedback: >-
+          Right: $\wnat = \sqrt{k/m}$ contains no amplitude. The mass has twice as far to travel, but the restoring force is doubled at every stage of the journey, and the two effects cancel exactly. This cancellation is special to the linear force law $F = -kx$.
+      - text: >-
+          It doubles — the mass has twice the distance to cover.
+        feedback: >-
+          It does have twice the distance — and twice the restoring force everywhere along the way, hence proportionally higher speeds. For $F = -kx$ the cancellation is exact. (For a pendulum at large angles it is not, and the period does grow.)
+        misconception: MC-amplitude-changes-period
+      - text: >-
+          It halves — the larger force whips the mass around faster.
+        feedback: >-
+          You kept the stronger force but dropped the longer path. Both effects are present, and for a linear spring they cancel identically, leaving the period $T = 2\pi\sqrt{m/k}$ exactly as it was.
+        misconception: MC-amplitude-changes-period
+      - text: >-
+          It grows by a factor of $\sqrt{2}$.
+        feedback: >-
+          That would follow if the period scaled as the square root of the distance, as in constant-acceleration free fall. Here the force grows linearly with displacement, so amplitude drops out of the period completely.
+        misconception: MC-amplitude-changes-period
+
+  - id: Q-1.1-quadruple-mass
+    type: mc
+    level: basic
+    qualitative: true
+    objectives: [OBJ-1.1-1, OBJ-1.1-3]
+    prompt: >-
+      The mass on a spring is replaced by one four times heavier, using the same spring and the same release point. What happens to the period?
+    choices:
+      - text: >-
+          It doubles.
+        correct: true
+        feedback: >-
+          Right. $T = 2\pi\sqrt{m/k}$, so four times the mass gives $\sqrt{4} = 2$ times the period. Heavier means more sluggish: the same restoring force produces smaller acceleration, so every stage of the cycle takes twice as long.
+      - text: >-
+          It quadruples.
+        feedback: >-
+          The period scales as the **square root** of the mass, not linearly: inertia enters through $a = F/m$ while the duration of the swing readjusts self-consistently, giving $\sqrt{4} = 2$.
+      - text: >-
+          It is unchanged — period is a property of the spring alone.
+        feedback: >-
+          The spring sets only half the story. The period is set by the tug-of-war between stiffness (which speeds the return) and inertia (which resists it): $T = 2\pi\sqrt{m/k}$ contains both.
+      - text: >-
+          It halves — more mass means more momentum through the centre of the swing.
+        feedback: >-
+          At the same release amplitude the heavier mass moves **more slowly**, not faster: it carries more inertia for the same stored spring energy $\tfrac12 k A^2$, so $v_{\max} = A\sqrt{k/m}$ shrinks and $T$ grows.
+
+  - id: Q-1.1-turning-point
+    type: mc
+    level: basic
+    qualitative: true
+    objectives: [OBJ-1.1-4]
+    prompt: >-
+      At which point in its cycle does an oscillating mass on a spring move fastest, and at which is the magnitude of its acceleration largest?
+    choices:
+      - text: >-
+          Fastest at the equilibrium point; largest acceleration at the turning points.
+        correct: true
+        feedback: >-
+          Right, and the two answers sit at opposite ends of the motion: speed peaks where all the energy is kinetic ($x = 0$, zero force), whereas acceleration peaks where the spring is most stretched or compressed ($x = \pm A$, zero speed). Velocity runs a quarter cycle ahead of position.
+      - text: >-
+          Fastest at the turning points, where the spring force on it is biggest.
+        feedback: >-
+          This confuses force with speed. At the turning points the force is indeed largest — but the mass is momentarily at rest there ($v = 0$); that is what "turning point" means. Big force means big **acceleration**, and the speed it builds peaks a quarter cycle later at the centre.
+        misconception: MC-fastest-at-turning-points
+      - text: >-
+          Both speed and acceleration are largest at the equilibrium point.
+        feedback: >-
+          Speed, yes; acceleration, no. At equilibrium ($x = 0$) the spring is unstretched, so the restoring force $F = -kx$ — and with it the acceleration — is exactly zero even as the mass flies through at top speed.
+      - text: >-
+          The speed is the same everywhere; only the direction changes.
+        feedback: >-
+          That describes uniform circular motion, not one-dimensional oscillation. Here the mass repeatedly stops at $x = \pm A$ and reaches top speed $\wnat A$ at $x = 0$.
+
+  - id: Q-1.1-energy-freq
+    type: mc
+    level: basic
+    qualitative: true
+    objectives: [OBJ-1.1-4]
+    prompt: >-
+      Over one full cycle of an undamped simple harmonic oscillator, how do the kinetic energy $K$, the potential energy $U$, and the total mechanical energy $E = K + U$ behave?
+    choices:
+      - text: >-
+          $K$ and $U$ each oscillate at twice the natural frequency ($2\wnat$); $E$ stays strictly constant.
+        correct: true
+        feedback: >-
+          Right. $K = \tfrac12 k A^2 \sin^2(\wnat t + \varphi)$ and $U = \tfrac12 k A^2 \cos^2(\wnat t + \varphi)$ each peak **twice** per period — kinetic at each centre crossing, potential at each turning point — while their sum stays pinned at $E = \tfrac12 k A^2$.
+      - text: >-
+          All three ($K$, $U$, and $E$) oscillate together at the natural frequency $\wnat$.
+        feedback: >-
+          If $E$ oscillated, energy would have to flow in and out of the mass-spring system — but there is no damping and no external drive. The exchange is purely internal between $K$ and $U$, and their sum cannot change.
+        misconception: MC-energy-varies-over-cycle
+      - text: >-
+          $K$ and $U$ oscillate at the natural frequency $\wnat$; $E$ is constant.
+        feedback: >-
+          $E$ is indeed constant, but count the peaks: the mass passes through the centre ($K$ maximal) **twice** per cycle, once going right and once going left. Because $\sin^2\theta = \tfrac12(1 - \cos 2\theta)$, both $K$ and $U$ repeat at $2\wnat$.
+      - text: >-
+          $E$ slowly decreases as energy is traded back and forth between $K$ and $U$.
+        feedback: >-
+          Trading is not spending. Converting kinetic energy to potential energy and back is lossless in the undamped model; energy loss requires a dissipative force (damping), which is absent here.
+        misconception: MC-energy-varies-over-cycle
+
+  - id: Q-1.1-omega0-calc
+    type: numeric
+    level: basic
+    objectives: [OBJ-1.1-1]
+    prompt: >-
+      A block of mass $m = 0.50\,\mathrm{kg}$ slides without friction on a horizontal track attached to a spring of stiffness $k = 32\,\mathrm{N\,m^{-1}}$. What is its natural angular frequency $\wnat$?
+    answer: 8
+    unit: rad/s
+    tolerance: 0.03
+    correctFeedback: >-
+      $\wnat = \sqrt{k/m} = \sqrt{32 / 0.50} = \sqrt{64} = 8.0\,\mathrm{rad\,s^{-1}}$. Notice that $\wnat$ is fixed entirely by the system parameters $k$ and $m$, independent of how the block is set in motion.
+    wrongFeedback: >-
+      Use the natural angular frequency formula $\wnat = \sqrt{k/m}$ with $k = 32\,\mathrm{N\,m^{-1}}$ and $m = 0.50\,\mathrm{kg}$.
+    commonWrong:
+      - value: 64
+        feedback: >-
+          $64\,\mathrm{s^{-2}}$ is $\wnat^2 = k/m$. Take the square root to get $\wnat = 8.0\,\mathrm{rad\,s^{-1}}$.
+      - value: 4
+        feedback: >-
+          You multiplied $k$ by $m$ ($\sqrt{32 \times 0.50} = 4$) instead of dividing $k/m$. Stiffer spring and lighter mass both make $\wnat = \sqrt{k/m}$ larger.
+      - value: 0.125
+        feedback: >-
+          $0.125 = \sqrt{m/k}$ is $1/\wnat$, the reciprocal of the natural angular frequency. Check the ratio: $\wnat = \sqrt{k/m}$.
+
+  - id: Q-1.1-struck-amplitude
+    type: numeric
+    level: basic
+    objectives: [OBJ-1.1-1, OBJ-1.1-2]
+    prompt: >-
+      A cart of mass $m = 0.50\,\mathrm{kg}$ on a spring of stiffness $k = 8.0\,\mathrm{N\,m^{-1}}$ is struck at its equilibrium position ($x_0 = 0$), giving it initial velocity $v_0 = 0.20\,\mathrm{m\,s^{-1}}$. What amplitude $A$ does the oscillation reach?
+    answer: 0.05
+    unit: m
+    tolerance: 0.03
+    correctFeedback: >-
+      $\wnat = \sqrt{8.0/0.50} = 4.0\,\mathrm{rad\,s^{-1}}$. Starting from $x_0 = 0$, $A = \sqrt{x_0^2 + (v_0/\wnat)^2} = v_0/\wnat = 0.20/4.0 = 0.050\,\mathrm{m}$. Equivalently, equating $\tfrac12 k A^2 = \tfrac12 m v_0^2$ gives the same result.
+    wrongFeedback: >-
+      First find $\wnat = \sqrt{k/m}$, then use $A = \sqrt{x_0^2 + (v_0/\wnat)^2}$ with $x_0 = 0$.
+    commonWrong:
+      - value: 0.8
+        feedback: >-
+          You multiplied $v_0 \wnat = 0.20 \times 4.0 = 0.80$ instead of dividing. Check the units: $v_0/\wnat$ has units $(\mathrm{m\,s^{-1}})/\mathrm{s^{-1}} = \mathrm{m}$.
+      - value: 0.2
+        feedback: >-
+          $0.20\,\mathrm{m\,s^{-1}}$ is the initial velocity, not the amplitude. Divide by $\wnat = 4.0\,\mathrm{rad\,s^{-1}}$ to convert speed into displacement.
+      - value: 0.0125
+        feedback: >-
+          You divided $v_0$ by $\wnat^2 = 16$ instead of by $\wnat = 4.0$. Use $A = v_0/\wnat$.
+
+  - id: Q-1.1-taylor-valley
+    type: mc
+    level: basic
+    qualitative: true
+    objectives: [OBJ-1.1-5]
+    prompt: >-
+      Why do systems as different as vibrating molecules, swaying bridges, and $LC$ circuits all oscillate harmonically when slightly disturbed from stable equilibrium?
+    choices:
+      - text: >-
+          Near any smooth stable equilibrium, the potential energy is approximately parabolic — its Taylor expansion starts with the quadratic term $\tfrac12 U''(x_e)(x - x_e)^2$.
+        correct: true
+        feedback: >-
+          Exactly. At equilibrium the linear term $U'(x_e)$ vanishes, the constant $U(x_e)$ produces no force, and the first surviving term is $\tfrac12 U''(x_e)(x - x_e)^2$ — an effective spring with $k_{\text{eff}} = U''(x_e) > 0$, whatever the underlying physics. Every smooth valley is a parabola at its bottom.
+      - text: >-
+          Because almost all physical systems literally contain a coiled spring or elastic material.
+        feedback: >-
+          An $LC$ circuit contains no elastic material at all, yet oscillates harmonically. The universality is mathematical — a property of smooth potential minima — not a statement about mechanical springs.
+      - text: >-
+          They do not — each system merely happens by coincidence to be well fitted by a cosine.
+        feedback: >-
+          The agreement is derived, not accidental: expanding any smooth potential about a stable minimum leaves a quadratic potential for small displacements, whose exact dynamics is sinusoidal.
+      - text: >-
+          Because conservation of energy forces every bounded periodic motion to be sinusoidal.
+        feedback: >-
+          Energy conservation bounds the motion but does not make it sinusoidal: a large-angle pendulum or a particle in a quartic well $U(x) = c x^4$ conserves energy yet is visibly non-sinusoidal. Sinusoidal motion requires the **linear** restoring force from a parabolic valley.
+
+  - id: Q-1.1-restore-sign
+    type: mc
+    level: basic
+    qualitative: true
+    objectives: [OBJ-1.1-1]
+    prompt: >-
+      Compare the two equations of motion $m\ddot{x} = -kx$ and $m\ddot{x} = +kx$ (with $m > 0$ and $k > 0$). What is the physical role of the minus sign in Hooke's law?
+    choices:
+      - text: >-
+          The minus sign makes the force **restoring** (always directed back toward $x = 0$), producing bounded sinusoidal oscillations instead of runaway exponential growth.
+        correct: true
+        feedback: >-
+          Right. With $F = -kx$, displacement $x > 0$ produces leftward acceleration ($\ddot{x} < 0$) and $x < 0$ produces rightward acceleration ($\ddot{x} > 0$), giving $\cos(\wnat t + \varphi)$. Flipping the sign to $+kx$ pushes the mass **away** from $x = 0$, yielding unstable exponentials $e^{\pm \wnat t}$.
+      - text: >-
+          The minus sign only determines whether the mass starts moving left or right at $t = 0$.
+        feedback: >-
+          The starting direction is set by the initial velocity $v_0$, not by the sign in the force law. Changing $-kx$ to $+kx$ destroys oscillation altogether and makes $x = 0$ an unstable equilibrium.
+      - text: >-
+          Both equations produce sinusoidal oscillations, just shifted in phase by $\pi$.
+        feedback: >-
+          Check by substituting $x(t) = \cos(\wnat t)$: its second derivative is $-\wnat^2\cos(\wnat t) = -\wnat^2 x$, which solves $\ddot{x} = -\wnat^2 x$ and **fails** $\ddot{x} = +\wnat^2 x$ (whose solutions are $e^{+\wnat t}$ and $e^{-\wnat t}$).
+      - text: >-
+          The minus sign represents energy loss that gradually slows the oscillator down.
+        feedback: >-
+          $F = -kx$ is a conservative force derived from $U = \tfrac12 k x^2$ and conserves energy identically. Damping is proportional to **velocity** ($-b\dot{x}$), not position.
+
+  - id: Q-1.1-ic-amplitude
+    type: numeric
+    level: mid
+    objectives: [OBJ-1.1-2]
+    prompt: >-
+      A simple harmonic oscillator has natural angular frequency $\wnat = 5.0\,\mathrm{rad\,s^{-1}}$. At $t = 0$ it is at $x_0 = 0.060\,\mathrm{m}$ moving with velocity $v_0 = 0.40\,\mathrm{m\,s^{-1}}$. What is the oscillation amplitude $A$?
+    answer: 0.1
+    unit: m
+    tolerance: 0.03
+    correctFeedback: >-
+      $v_0/\wnat = 0.40/5.0 = 0.080\,\mathrm{m}$, so $A = \sqrt{x_0^2 + (v_0/\wnat)^2} = \sqrt{0.060^2 + 0.080^2} = \sqrt{0.0036 + 0.0064} = 0.10\,\mathrm{m}$ — a $6\text{--}8\text{--}10$ right triangle.
+    wrongFeedback: >-
+      Combine the initial displacement and scaled initial velocity in quadrature: $A = \sqrt{x_0^2 + (v_0/\wnat)^2}$.
+    commonWrong:
+      - value: 0.06
+        feedback: >-
+          $0.060\,\mathrm{m}$ is only $x_0$. Because the mass also has nonzero initial velocity $v_0 = 0.40\,\mathrm{m\,s^{-1}}$, it continues past $x_0$ before turning around, so $A > x_0$.
+      - value: 0.14
+        feedback: >-
+          $0.060 + 0.080 = 0.14\,\mathrm{m}$ adds $x_0$ and $v_0/\wnat$ linearly. Because position and velocity are a quarter cycle out of phase, they add in quadrature: $\sqrt{x_0^2 + (v_0/\wnat)^2}$.
+      - value: 0.08
+        feedback: >-
+          $0.080\,\mathrm{m}$ is $v_0/\wnat$ alone, leaving out the initial displacement $x_0 = 0.060\,\mathrm{m}$.
+
+  - id: Q-1.1-ic-phase-quadrant
+    type: mc
+    level: mid
+    qualitative: true
+    objectives: [OBJ-1.1-2]
+    prompt: >-
+      An oscillator described by $x(t) = A\cos(\wnat t + \varphi)$ starts at $t = 0$ with $x_0 > 0$ and $v_0 > 0$ (already on the positive side and moving **further** in the positive direction). What must be true about $A$ and $\varphi$ (taking $\varphi \in (-\pi, \pi]$)?
+    choices:
+      - text: >-
+          $A > x_0$, and $-\pi/2 < \varphi < 0$ — the mass has not yet reached its positive turning point.
+        correct: true
+        feedback: >-
+          Right. Since $x_0 = A\cos\varphi > 0$ and $v_0 = -A\wnat\sin\varphi > 0$, we need $\cos\varphi > 0$ and $\sin\varphi < 0$, which puts $\varphi \in (-\pi/2, 0)$. As $t$ increases, $\wnat t + \varphi$ passes through $0$ at $t = |\varphi|/\wnat > 0$, reaching the peak $A = \sqrt{x_0^2 + (v_0/\wnat)^2} > x_0$.
+      - text: >-
+          $A = x_0$, and $\varphi = 0$ — the starting position is always the amplitude.
+        feedback: >-
+          If $\varphi = 0$, then $v_0 = -A\wnat\sin 0 = 0$ (released from rest). With $v_0 > 0$, the mass keeps moving outward past $x_0$, so $A > x_0$ and $\varphi \ne 0$.
+      - text: >-
+          $A > x_0$, and $0 < \varphi < \pi/2$ — positive velocity requires a positive phase.
+        feedback: >-
+          Check the derivative: $v(0) = -A\wnat\sin\varphi$. Because of the minus sign from $\frac{d}{dt}\cos = -\sin$, a positive phase $\varphi \in (0, \pi/2)$ gives $v_0 < 0$ (already heading back toward the origin).
+      - text: >-
+          $A < x_0$, and $-\pi < \varphi < -\pi/2$.
+        feedback: >-
+          The amplitude $A$ is the **maximum** displacement over the entire cycle, so $A \ge |x_0|$ always holds; furthermore $\cos\varphi < 0$ in $(-\pi, -\pi/2)$ would give $x_0 < 0$.
+
+  - id: Q-1.1-rank-periods
+    type: rank
+    level: mid
+    objectives: [OBJ-1.1-1, OBJ-1.1-3]
+    prompt: >-
+      Five ideal mass-spring oscillators have the masses, spring constants, and release amplitudes listed below. Rank their oscillation periods $T$ from **largest** to **smallest** (tie any oscillators that have the same period).
+    items:
+      - id: a
+        label: >-
+          Mass $4m$, stiffness $k$, amplitude $A$
+      - id: b
+        label: >-
+          Mass $2m$, stiffness $k$, amplitude $3A$
+      - id: c
+        label: >-
+          Mass $m$, stiffness $k$, amplitude $5A$
+      - id: d
+        label: >-
+          Mass $4m$, stiffness $4k$, amplitude $A$
+      - id: e
+        label: >-
+          Mass $m$, stiffness $4k$, amplitude $2A$
+    order:
+      - a
+      - b
+      - [c, d]
+      - e
+    correctFeedback: >-
+      Right. With $T_0 = 2\pi\sqrt{m/k}$ independent of amplitude: (a) $2T_0$, (b) $\sqrt{2}\,T_0$, (c) $T_0$, (d) $2\pi\sqrt{4m/(4k)} = T_0$ (tied with c despite the different amplitude!), and (e) $\tfrac12 T_0$.
+    wrongFeedback: >-
+      Use $T = 2\pi\sqrt{m/k}$: amplitude drops out completely, and check whether scaling both $m$ and $k$ by the same factor changes their ratio $m/k$.
+
+  - id: Q-1.1-isochronism-why
+    type: twotier
+    level: mid
+    qualitative: true
+    objectives: [OBJ-1.1-3]
+    prompt: >-
+      A block on an ideal linear spring is released from rest at displacement $3A$ instead of $A$. How do the oscillation period $T$ and the maximum speed $v_{\max}$ compare with the original motion?
+    choices:
+      - text: >-
+          $T$ is unchanged, and $v_{\max}$ triples.
+        correct: true
+        feedback: >-
+          Right. $T = 2\pi\sqrt{m/k}$ is independent of amplitude, while $v_{\max} = \wnat(3A) = 3(\wnat A)$ scales linearly with amplitude.
+      - text: >-
+          $T$ triples, and $v_{\max}$ is unchanged.
+        feedback: >-
+          Pulling three times farther stores $9$ times as much elastic energy ($\tfrac12 k(3A)^2$), which produces $3$ times the peak speed — keeping the travel time fixed rather than tripling it.
+        misconception: MC-amplitude-changes-period
+      - text: >-
+          $T$ increases by $\sqrt{3}$, and $v_{\max}$ increases by $\sqrt{3}$.
+        feedback: >-
+          Neither scales as $\sqrt{3}$: $v_{\max} = A\sqrt{k/m}$ is linear in $A$, and the period is completely independent of $A$.
+        misconception: MC-amplitude-changes-period
+    reasonPrompt: >-
+      Why does the linear spring produce this exact result?
+    reasons:
+      - text: >-
+          Tripling the displacement triples the restoring force $F = -kx$ at every fraction of the cycle, tripling acceleration and speed so the tripled distance is covered in the exact same time.
+        correct: true
+        feedback: >-
+          Exactly. Rescaling $x(t) \to 3x(t)$ multiplies both sides of $m\ddot{x} = -kx$ by $3$, so the time axis never changes and every velocity scales by $3$.
+      - text: >-
+          A longer path always takes longer unless the spring constant $k$ is increased to compensate.
+        feedback: >-
+          The stiffness $k$ stays fixed, yet the **force** $F = -kx$ grows automatically with displacement — and for a linear law that growth compensates the longer path identically.
+        misconception: MC-amplitude-changes-period
+      - text: >-
+          The restoring force stays constant regardless of extension, so the speed at the centre cannot change.
+        feedback: >-
+          Hooke's law $F = -kx$ is proportional to extension, not constant; pulling farther creates a stronger force and a proportionally higher peak speed.
+
+  - id: Q-1.1-phase-space-direction
+    type: twotier
+    level: mid
+    qualitative: true
+    objectives: [OBJ-1.1-4]
+    prompt: >-
+      The motion of an undamped simple harmonic oscillator is plotted as a closed ellipse in phase space with horizontal axis $x$ (rightward positive) and vertical axis $v$ (upward positive). In which direction is the ellipse traced as time advances, and what happens at the rightmost point $(+A, 0)$?
+    choices:
+      - text: >-
+          Clockwise; $(+A, 0)$ is the positive turning point, where speed is zero and acceleration is maximum leftward.
+        correct: true
+        feedback: >-
+          Right. At $(+A, 0)$ the orbit crosses $v = 0$ heading downward into $v < 0$: the mass has momentarily stopped at maximum stretch and accelerates maximally back toward equilibrium.
+      - text: >-
+          Counterclockwise; $(+A, 0)$ is the positive turning point, where speed is zero and acceleration is maximum leftward.
+        feedback: >-
+          The interpretation of $(+A, 0)$ is right, but check the direction: when $v > 0$ (top half of the ellipse), $x$ must **increase** (move right), which is clockwise.
+      - text: >-
+          Clockwise; $(+A, 0)$ is the point of maximum speed because the restoring force is largest there.
+        feedback: >-
+          Clockwise is right, but the point $(+A, 0)$ sits right on the axis $v = 0$! Maximum force means maximum acceleration, while speed is zero at the turning point and peaks at $(0, \pm\wnat A)$.
+        misconception: MC-fastest-at-turning-points
+    reasonPrompt: >-
+      Why is the phase-space orbit traced in that direction?
+    reasons:
+      - text: >-
+          Because $v = \dot{x}$: in the upper half-plane ($v > 0$), $x$ must move rightward, and in the lower half-plane ($v < 0$), $x$ must move leftward — which is clockwise around the origin.
+        correct: true
+        feedback: >-
+          Exactly. That geometric rule ($v > 0 \Rightarrow \dot{x} > 0$, $v < 0 \Rightarrow \dot{x} < 0$) forces **every** 1D mechanical orbit in the $(x, v)$ plane to circulate clockwise.
+      - text: >-
+          Because WaveLab's phasor convention rotates clockwise, whereas the engineering convention would reverse the phase-space orbit to counterclockwise.
+        feedback: >-
+          Phase space $(x, v)$ is purely real and physical — it does not depend on any complex-exponential convention! Whether you use $e^{-\ii\omega t}$ or $e^{+\ii\omega t}$, $v = \dot{x} > 0$ always moves right, so the $(x, v)$ ellipse is always clockwise.
+      - text: >-
+          Because kinetic energy is largest on the horizontal axis $v = 0$ and pulls the trajectory rightward.
+        feedback: >-
+          On the horizontal axis $v = 0$, kinetic energy $K = \tfrac12 m v^2$ is **zero**, not largest.
+
+  - id: Q-1.1-energy-half
+    type: numeric
+    level: mid
+    objectives: [OBJ-1.1-4]
+    prompt: >-
+      An undamped oscillator with spring constant $k = 50\,\mathrm{N\,m^{-1}}$ oscillates with amplitude $A = 0.20\,\mathrm{m}$. What is its kinetic energy $K$ at the instant it passes through $x = 0.12\,\mathrm{m}$?
+    answer: 0.64
+    unit: J
+    tolerance: 0.03
+    correctFeedback: >-
+      Total energy is $E = \tfrac12 k A^2 = \tfrac12(50)(0.20)^2 = 1.00\,\mathrm{J}$, and potential energy at $x = 0.12\,\mathrm{m}$ is $U = \tfrac12(50)(0.12)^2 = 0.36\,\mathrm{J}$. By energy conservation, $K = E - U = 1.00 - 0.36 = 0.64\,\mathrm{J}$.
+    wrongFeedback: >-
+      Use conservation of energy $K = E - U = \tfrac12 k (A^2 - x^2)$.
+    commonWrong:
+      - value: 0.36
+        feedback: >-
+          $0.36\,\mathrm{J}$ is the **potential** energy $U = \tfrac12 k x^2$ at $x = 0.12\,\mathrm{m}$. Subtract it from $E = 1.00\,\mathrm{J}$ to obtain the kinetic energy $K$.
+      - value: 1
+        feedback: >-
+          $1.00\,\mathrm{J}$ is the **total** energy $E = \tfrac12 k A^2$, which equals $K$ only at equilibrium ($x = 0$). At $x = 0.12\,\mathrm{m}$, part of $E$ is stored in the spring.
+      - value: 0.4
+        feedback: >-
+          You scaled linearly by $1 - x/A = 0.40$ instead of quadratically by $1 - (x/A)^2 = 1 - 0.36 = 0.64$. Potential energy depends on $x^2$, not $x$.
+
+  - id: Q-1.1-ic-phase-calc
+    type: mc
+    level: bagrut
+    objectives: [OBJ-1.1-2]
+    prompt: >-
+      A simple harmonic oscillator with natural angular frequency $\wnat = 4.0\,\mathrm{rad\,s^{-1}}$ starts at $t = 0$ with displacement $x_0 = +0.050\,\mathrm{m}$ and velocity $v_0 = -0.20\,\mathrm{m\,s^{-1}}$. Which trajectory $x(t) = A\cos(\wnat t + \varphi)$ matches these initial conditions?
+    choices:
+      - text: >-
+          $x(t) = 0.050\sqrt{2}\cos\!\left(4.0\,t + \tfrac{\pi}{4}\right)\,\mathrm{m}$.
+        correct: true
+        feedback: >-
+          Right. $v_0/\wnat = -0.20/4.0 = -0.050\,\mathrm{m}$, giving $A = \sqrt{0.050^2 + (-0.050)^2} = 0.050\sqrt{2}\,\mathrm{m}$ and $\varphi = \operatorname{atan2}(-v_0/\wnat, x_0) = \operatorname{atan2}(+0.050, +0.050) = +\pi/4$. Check: $x(0) = +0.050\,\mathrm{m}$ and $v(0) = -4.0(0.050\sqrt{2})\sin(\pi/4) = -0.20\,\mathrm{m\,s^{-1}}$.
+      - text: >-
+          $x(t) = 0.050\sqrt{2}\cos\!\left(4.0\,t - \tfrac{\pi}{4}\right)\,\mathrm{m}$.
+        feedback: >-
+          The amplitude is right, but check the sign of $v(0)$: differentiating $A\cos(4.0\,t - \pi/4)$ gives $v(0) = -A\wnat\sin(-\pi/4) = +0.20\,\mathrm{m\,s^{-1}}$ (wrong sign). Moving back toward equilibrium from $x_0 > 0$ requires $\varphi = +\pi/4$.
+      - text: >-
+          $x(t) = 0.050\cos\!\left(4.0\,t + \tfrac{\pi}{4}\right)\,\mathrm{m}$.
+        feedback: >-
+          At $t = 0$ this gives $x(0) = 0.050\cos(\pi/4) \approx 0.035\,\mathrm{m}$, not $0.050\,\mathrm{m}$. Because $v_0 \ne 0$, the amplitude must exceed $|x_0|$: $A = \sqrt{x_0^2 + (v_0/\wnat)^2} = 0.050\sqrt{2}\,\mathrm{m}$.
+      - text: >-
+          $x(t) = \sqrt{0.050^2 + 0.20^2}\cos\!\left(4.0\,t + \tfrac{\pi}{4}\right)\,\mathrm{m}$.
+        feedback: >-
+          You added $x_0^2$ (in $\mathrm{m^2}$) directly to $v_0^2$ (in $\mathrm{m^2\,s^{-2}}$) without dividing $v_0$ by $\wnat = 4.0\,\mathrm{rad\,s^{-1}}$. Always check units inside $A = \sqrt{x_0^2 + (v_0/\wnat)^2}$.
+
+  - id: Q-1.1-energy-multi
+    type: multi
+    level: bagrut
+    qualitative: true
+    objectives: [OBJ-1.1-4]
+    prompt: >-
+      Consider an undamped simple harmonic oscillator of mass $m$, spring constant $k$, and amplitude $A$. Which of the following statements are true?
+    choices:
+      - text: >-
+          Averaged over one complete period $T$, the mean kinetic energy equals the mean potential energy, and each equals $\tfrac12 E$.
+        correct: true
+        feedback: >-
+          True. Since $\langle\sin^2(\wnat t + \varphi)\rangle = \langle\cos^2(\wnat t + \varphi)\rangle = \tfrac12$, we have $\langle K\rangle = \langle U\rangle = \tfrac12 E = \tfrac14 k A^2$.
+      - text: >-
+          Doubling the amplitude $A$ quadruples both the total energy $E$ and the area enclosed by the $(x, v)$ phase-space ellipse.
+        correct: true
+        feedback: >-
+          True. $E = \tfrac12 k A^2 \propto A^2$, and the ellipse has semi-axes $A$ and $\wnat A$, so its area $\pi A(\wnat A) = \pi\wnat A^2 = 2\pi E/\sqrt{mk}$ also scales as $A^2$.
+      - text: >-
+          The total energy $E = K + U$ oscillates slightly around $\tfrac12 k A^2$ at angular frequency $2\wnat$.
+        correct: false
+        feedback: >-
+          False. While $K$ and $U$ individually oscillate at $2\wnat$ with equal amplitude $\tfrac14 k A^2$, they are exactly out of phase ($\sin^2 + \cos^2 = 1$), so $E = K + U$ is strictly constant.
+        misconception: MC-energy-varies-over-cycle
+      - text: >-
+          At the turning points $x = \pm A$, the kinetic energy hits a secondary maximum because the restoring force is largest there.
+        correct: false
+        feedback: >-
+          False. At the turning points $v = 0$, so $K = \tfrac12 m v^2 = 0$ and all of the energy is potential ($U = E$). Large force means large acceleration, not large kinetic energy.
+        misconception: MC-fastest-at-turning-points
+
+  - id: Q-1.1-anharmonic-fail
+    type: mc
+    level: bagrut
+    qualitative: true
+    objectives: [OBJ-1.1-5]
+    prompt: >-
+      A particle of mass $m$ moves in the stiffening ("hard-spring") potential $U(x) = \tfrac12 k x^2 + \alpha x^4$, where $k > 0$ and $\alpha > 0$. As the release amplitude $A$ grows well beyond the small-oscillation regime, how does the period $T(A)$ behave compared with the harmonic limit $T_0 = 2\pi\sqrt{m/k}$, and why?
+    choices:
+      - text: >-
+          $T(A)$ decreases below $T_0$, because the extra force $-4\alpha x^3$ pulls the mass back more strongly than a linear spring at large displacements.
+        correct: true
+        feedback: >-
+          Right. The restoring force $F = -U'(x) = -kx - 4\alpha x^3$ grows **faster** than linearly with $|x|$, so the effective stiffness increases with amplitude and the mass completes each round trip in less time than $T_0$.
+      - text: >-
+          $T(A)$ stays equal to $T_0$, because $U(x)$ is symmetric around $x = 0$ and has no cubic term.
+        feedback: >-
+          Symmetry eliminates odd powers like $x^3$, not even anharmonic terms like $\alpha x^4$. Isochronism requires $U(x)$ to be **strictly** quadratic; any nonzero $\alpha x^4$ makes $T$ depend on $A$.
+      - text: >-
+          $T(A)$ increases above $T_0$, just as the period of a simple pendulum grows at large angles.
+        feedback: >-
+          A simple pendulum has $U(\theta) \approx mg\ell(\tfrac12\theta^2 - \tfrac{1}{24}\theta^4)$, which has a **negative** quartic coefficient (a softening spring, $\sin\theta < \theta$). Here $\alpha > 0$ stiffens the spring and **shortens** the period.
+      - text: >-
+          The equilibrium at $x = 0$ becomes unstable once $A$ is large enough for $\alpha x^4$ to exceed $\tfrac12 k x^2$.
+        feedback: >-
+          Since both $k > 0$ and $\alpha > 0$, $U(x)$ increases monotonically away from $x = 0$ everywhere and $U''(0) = k > 0$, so $x = 0$ remains a globally stable minimum at every amplitude.
+
+  - id: Q-1.1-taylor-effective-k
+    type: numeric
+    level: bagrut
+    objectives: [OBJ-1.1-5]
+    prompt: >-
+      A particle of mass $m = 0.25\,\mathrm{kg}$ moves in the one-dimensional double-well potential $U(x) = 0.50\,x^4 - 9.0\,x^2$ (with $U$ in joules and $x$ in metres). What is the angular frequency $\wnat$ of small oscillations about either stable equilibrium?
+    answer: 12
+    unit: rad/s
+    tolerance: 0.03
+    correctFeedback: >-
+      Setting $U'(x) = 2.0\,x^3 - 18.0\,x = 2.0\,x(x^2 - 9.0) = 0$ gives $x = 0$ (unstable, $U''(0) = -18 < 0$) and the two stable minima $x_e = \pm 3.0\,\mathrm{m}$. At $x_e = \pm 3.0\,\mathrm{m}$, $k_{\text{eff}} = U''(x_e) = 6.0\,x_e^2 - 18.0 = 54.0 - 18.0 = 36.0\,\mathrm{N\,m^{-1}}$, so $\wnat = \sqrt{k_{\text{eff}}/m} = \sqrt{36.0 / 0.25} = \sqrt{144} = 12\,\mathrm{rad\,s^{-1}}$.
+    wrongFeedback: >-
+      First find the stable equilibria from $U'(x_e) = 0$ with $U''(x_e) > 0$, compute the effective stiffness $k_{\text{eff}} = U''(x_e)$, and then evaluate $\wnat = \sqrt{k_{\text{eff}}/m}$.
+    commonWrong:
+      - value: 36
+        feedback: >-
+          $36\,\mathrm{N\,m^{-1}}$ is the effective spring constant $k_{\text{eff}} = U''(x_e)$. Divide by $m = 0.25\,\mathrm{kg}$ and take the square root to get $\wnat$.
+      - value: 144
+        feedback: >-
+          $144\,\mathrm{s^{-2}}$ is $\wnat^2 = k_{\text{eff}}/m$. Take the square root to obtain $\wnat = 12\,\mathrm{rad\,s^{-1}}$.
+      - value: 6
+        feedback: >-
+          You took $\sqrt{k_{\text{eff}}} = \sqrt{36} = 6$ without dividing by $m = 0.25\,\mathrm{kg}$. Remember $\wnat = \sqrt{k_{\text{eff}}/m}$.
+      - value: 8.49
+        feedback: >-
+          You used $|U''(0)| = 18\,\mathrm{N\,m^{-1}}$ at the unstable maximum $x = 0$ instead of $U''(\pm 3.0) = 36\,\mathrm{N\,m^{-1}}$ at the stable valleys.

@@ -1,0 +1,51 @@
+# Misconceptions lesson 1.1 is built to catch. Ids preserve WaveLab's assessment/misconceptions.yml.
+- id: MC-amplitude-changes-period
+  title:
+    en: A larger amplitude means a longer period
+    he: משרעת גדולה יותר פירושה זמן מחזור ארוך יותר
+  belief:
+    en: Pulling a mass on a linear spring twice as far gives it twice the distance to travel, so the oscillation takes longer.
+    he: מתיחת מסה על קפיץ ליניארי למרחק כפול מאריכה את המסלול פי שניים, ולכן זמן המחזור מתארך.
+  truth:
+    en: For a linear restoring force F = −kx, doubling the amplitude doubles the restoring force at every stage, doubling the speed and leaving T = 2pi sqrt(m/k) unchanged.
+    he: עבור כוח מחזיר ליניארי ⁦F = −kx⁩, הכפלת המשרעת מכפילה את הכוח המחזיר בכל נקודה ומכפילה את המהירות, כך ש-⁦T = 2pi sqrt(m/k)⁩ אינו משתנה.
+  remedy:
+    lesson: '1.1'
+    anchor: double-amp
+    label:
+      en: Double the release amplitude and check the period
+      he: הכפילו את משרעת השחרור ובדקו את זמן המחזור
+
+- id: MC-fastest-at-turning-points
+  title:
+    en: The mass moves fastest at the turning points
+    he: המסה נעה מהר ביותר בנקודות המפנה
+  belief:
+    en: Because the spring force is largest at maximum displacement, the mass moves fastest there.
+    he: מפני שכוח הקפיץ הוא הגדול ביותר בהזזה המרבית, המסה נעה שם הכי מהר.
+  truth:
+    en: Maximum force means maximum acceleration, not maximum speed. At the turning points the mass momentarily stops (v = 0); speed peaks as it crosses equilibrium (x = 0).
+    he: כוח מרבי פירושו תאוצה מרבית, לא מהירות מרבית. בנקודות המפנה המסה נעצרת לרגע (⁦v = 0⁩); המהירות מגיעה לשיא בחציית שיווי המשקל (⁦x = 0⁩).
+  remedy:
+    lesson: '1.1'
+    anchor: quarter-cycle
+    label:
+      en: Compare x(t) and v(t) a quarter cycle apart
+      he: השוו בין ⁦x(t)⁩ ו-⁦v(t)⁩ בהפרש של רבע מחזור
+
+- id: MC-energy-varies-over-cycle
+  title:
+    en: The total energy of an undamped oscillator oscillates in time
+    he: האנרגיה הכוללת של מתנד ללא ריסון מתנודדת בזמן
+  belief:
+    en: Because both kinetic and potential energy rise and fall, the total mechanical energy also rises and falls during a cycle.
+    he: מפני שגם האנרגיה הקינטית וגם הפוטנציאלית עולות ויורדות, גם האנרגיה המכנית הכוללת מתנודדת במחזור.
+  truth:
+    en: Kinetic and potential energies each oscillate at 2 omega0, out of phase, and their sum E = (1/2) k A^2 is strictly constant at every instant.
+    he: האנרגיה הקינטית והאנרגיה הפוטנציאלית מתנודדות כל אחת ב-⁦2 omega0⁩ במופעים מנוגדים, וסכומן ⁦E = (1/2) k A^2⁩ קבוע בדיוק בכל רגע.
+  remedy:
+    lesson: '1.1'
+    anchor: energy-double-freq
+    label:
+      en: Watch K and U trade places while E stays flat
+      he: צפו ב-⁦K⁩ וב-⁦U⁩ מתחלפות בעוד ⁦E⁩ נשארת קבועה

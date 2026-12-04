@@ -123,8 +123,109 @@ export const chapters: Chapter[] = [
       },
     ],
   },
-  planned(1, 'oscillations', 'The simple harmonic oscillator', 'המתנד ההרמוני הפשוט'),
-  planned(2, 'oscillations', 'Damping, resonance and the quality factor', 'דעיכה, תהודה ומקדם האיכות'),
+  {
+    n: 1,
+    part: 'oscillations',
+    title: { en: 'The simple harmonic oscillator', he: 'המתנד ההרמוני הפשוט' },
+    lessons: [
+      {
+        id: '1.1',
+        title: { en: 'The simple harmonic oscillator', he: 'המתנד ההרמוני הפשוט' },
+        objectives: [
+          {
+            id: 'OBJ-1.1-1',
+            text: {
+              en: "Derive m x'' + k x = 0 from Newton's law and the linear restoring force, and solve it as x(t) = A cos(omega0 t + phi) with omega0 = sqrt(k/m).",
+              he: `לגזור את ${f("m x'' + k x = 0")} מחוק ניוטון ומהכוח המחזיר הליניארי, ולפתור אותה כ-${f('x(t) = A cos(omega0 t + phi)')} כאשר ${f('omega0 = sqrt(k/m)')}.`,
+            },
+          },
+          {
+            id: 'OBJ-1.1-2',
+            text: {
+              en: 'Convert initial conditions (x0, v0) into amplitude and phase, and predict the full trajectory from them.',
+              he: `להמיר תנאי התחלה ${f('(x0, v0)')} למשרעת ולמופע, ולחזות מהם את מסלול התנועה המלא.`,
+            },
+          },
+          {
+            id: 'OBJ-1.1-3',
+            text: {
+              en: 'Explain why the period is independent of amplitude, and predict how it responds to changes of mass and stiffness.',
+              he: 'להסביר מדוע זמן המחזור אינו תלוי במשרעת, ולחזות כיצד הוא משתנה בעקבות שינויים במסה ובקבוע הקפיץ.',
+            },
+          },
+          {
+            id: 'OBJ-1.1-4',
+            text: {
+              en: 'Track the energy exchange between kinetic and potential forms, and read a phase-space diagram of the motion.',
+              he: 'לעקוב אחר חילופי האנרגיה בין הצורה הקינטית לפוטנציאלית, ולקרוא דיאגרמת מרחב פאזה של התנועה.',
+            },
+          },
+          {
+            id: 'OBJ-1.1-5',
+            text: {
+              en: 'Explain via Taylor expansion why almost every stable equilibrium oscillates harmonically for small displacements, and state where the model fails.',
+              he: 'להסביר, באמצעות פיתוח טיילור, מדוע כמעט כל שיווי משקל יציב מתנודד הרמונית בהזזות קטנות, ולנסח היכן המודל נכשל.',
+            },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    n: 2,
+    part: 'oscillations',
+    title: { en: 'Damping, resonance and the quality factor', he: 'ריסון, תהודה ומקדם הטיב' },
+    lessons: [
+      {
+        id: '2.1',
+        title: { en: 'Damping, resonance and the quality factor', he: 'ריסון, תהודה ומקדם הטיב' },
+        objectives: [
+          {
+            id: 'OBJ-2.1-1',
+            text: {
+              en: "Solve m x'' + b x' + k x = 0 in the underdamped, critical and overdamped regimes, classify a system from gamma = b/m against 2 omega0, and sketch each.",
+              he: `לפתור את ${f("m x'' + b x' + k x = 0")} במשטרי תת-ריסון, ריסון קריטי וריסון-יתר, לסווג מערכת לפי ${f('gamma = b/m')} מול ${f('2 omega0')}, ולשרטט כל אחד מהם.`,
+            },
+          },
+          {
+            id: 'OBJ-2.1-2',
+            text: {
+              en: 'Solve the driven oscillator by the complex-amplitude method — divide out the time factor — obtaining X = (F0/m) / (omega0^2 - omega^2 - i gamma omega).',
+              he: `לפתור את המתנד המונע בשיטת המשרעת המרוכבת — לחלק בגורם הזמן — ולקבל ${f('X = (F0/m) / (omega0^2 − omega^2 − i gamma omega)')}.`,
+            },
+          },
+          {
+            id: 'OBJ-2.1-3',
+            text: {
+              en: 'Read amplitude and phase response curves — lag 0 -> pi/2 -> pi, peak at omega0 sqrt(1 - 1/(2 Q^2)) existing only for Q > 1/sqrt(2), and |X(omega0)| = Q F0/k.',
+              he: `לקרוא עקומות תגובת משרעת ומופע — פיגור ${f('0 -> pi/2 -> pi')}, שיא ב-${f('omega0 sqrt(1 − 1/(2 Q^2))')} הקיים רק עבור ${f('Q > 1/sqrt(2)')}, ו-${f('|X(omega0)| = Q F0/k')}.`,
+            },
+          },
+          {
+            id: 'OBJ-2.1-4',
+            text: {
+              en: 'Extract Q = omega0/gamma three equivalent ways — energy decay per radian of a ringdown, bandwidth omega0/Delta omega, and phase slope 2Q/omega0 at resonance.',
+              he: `לחלץ את ${f('Q = omega0/gamma')} בשלוש דרכים שקולות — דעיכת אנרגיה לרדיאן בדעיכה חופשית, רוחב פס ${f('omega0/Delta omega')}, ושיפוע המופע ${f('2Q/omega0')} בתהודה.`,
+            },
+          },
+          {
+            id: 'OBJ-2.1-5',
+            text: {
+              en: 'Decompose driven motion into a decaying transient plus a steady state, and estimate the takeover time 2/gamma, about Q/pi periods.',
+              he: `לפרק תנועה מונעת לתגובת מעבר דועכת ולמצב מתמיד, ולאמוד את זמן ההשתלטות ${f('2/gamma')}, כלומר בערך ${f('Q/pi')} מחזורים.`,
+            },
+          },
+          {
+            id: 'OBJ-2.1-6',
+            text: {
+              en: 'Identify the high-Q power response as a Lorentzian of full width gamma, and transfer Q-and-bandwidth reasoning to cavities, atoms and circuits.',
+              he: `לזהות את תגובת ההספק בגבול ${f('Q')} גבוה כלורנציאן ברוחב מלא ${f('gamma')}, ולהעביר חשיבה של ${f('Q')} ורוחב פס למהודים, לאטומים ולמעגלים חשמליים.`,
+            },
+          },
+        ],
+      },
+    ],
+  },
   planned(3, 'fourier', 'Fourier series', 'טורי פורייה'),
   planned(4, 'fourier', 'The Fourier transform and convolution', 'התמרת פורייה וקונבולוציה'),
   planned(5, 'response', 'Impulse response and linear systems', 'תגובת הלם ומערכות ליניאריות'),

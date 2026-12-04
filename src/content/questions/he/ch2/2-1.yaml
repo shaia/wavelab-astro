@@ -1,0 +1,547 @@
+# בנק השאלות של שיעור 2.1 (ריסון, תהודה ומקדם הטיב).
+# שש השאלות הראשונות הומרו מתוך assessment/quizzes/02-damped-driven.he.yml של WaveLab (Q-02-1 … Q-02-6);
+# המזהים, מפתחות התשובה ואינדקסי תפיסות השווא זהים במדויק לבנק באנגלית.
+lang: he
+chapter: 2
+questions:
+  - id: Q-2.1-three-regimes
+    type: mc
+    level: basic
+    objectives: [OBJ-2.1-1]
+    prompt: >-
+      מסה של $2.0\,\mathrm{kg}$ יושבת על קפיץ בעל קבוע $8.0\,\mathrm{N\,m^{-1}}$ עם מקדם ריסון צמיגי $b = 10.0\,\mathrm{kg\,s^{-1}}$. באיזה משטר מדובר, וכיצד נראית התנועה החופשית לאחר שהמסה מוזזת ומשוחררת?
+    choices:
+      - text: >-
+          ריסון-יתר — היא זוחלת בחזרה לשיווי משקל ללא תנודה, וחוצה את האפס לכל היותר פעם אחת.
+        correct: true
+        feedback: >-
+          נכון. הריסון הקריטי הוא $b_c = 2\sqrt{mk} = 2\sqrt{16} = 8.0\,\mathrm{kg\,s^{-1}}$, ו-$10.0\,\mathrm{kg\,s^{-1}}$ גבוה ממנו, ולכן $\gamma = 5.0\,\mathrm{s^{-1}} > 2\wnat = 4.0\,\mathrm{s^{-1}}$. שני השורשים ממשיים ושליליים: שני אקספוננטים דועכים, ללא צלצול. הגדלת $b$ נוספת הופכת את החזרה לאיטית יותר, לא למהירה יותר.
+      - text: >-
+          תת-ריסון — היא מתנודדת בתדירות מעט מתחת ל-$\sqrt{k/m}$ בתוך מעטפת דועכת.
+        feedback: >-
+          בדקו את הגבול לפני שאתם בוחרים משטר: תנודה דועכת מחייבת $b < 2\sqrt{mk} = 8.0\,\mathrm{kg\,s^{-1}}$, בעוד שלמערכת הזו יש $10.0\,\mathrm{kg\,s^{-1}}$. השוואת $b$ ל-$\sqrt{mk} = 4.0$ במקום ל-$2\sqrt{mk}$ היא המעידה הרגילה כאן.
+      - text: >-
+          ריסון קריטי — $b$ גדול מספיק כך שהתנועה בקושי אינה מתנודדת, וחוזרת במהירות המרבית.
+        feedback: >-
+          ריסון קריטי הוא ערך מדויק אחד, $b_c = 2\sqrt{mk} = 8.0\,\mathrm{kg\,s^{-1}}$, ולא תחום שלם מעל איזשהו סף. ב-$10.0\,\mathrm{kg\,s^{-1}}$ המערכת נמצאת בריסון-יתר של ממש, שחוזר לשיווי משקל **לאט יותר** מריסון קריטי, לא מהר יותר.
+        misconception: MC-overdamped-fastest
+      - text: >-
+          הדבר תלוי במשרעת השחרור — ריסון כבד מונע תנודה רק בהזזות גדולות.
+        feedback: >-
+          המשוואה $m\ddot{x} + b\dot{x} + kx = 0$ ליניארית, ולכן כל משרעת שחרור מותחת את אותו פתרון עצמו: המשטר נקבע על ידי $m$, $k$ ו-$b$ בלבד.
+
+  - id: Q-2.1-phase-at-w0
+    type: mc
+    level: basic
+    qualitative: true
+    objectives: [OBJ-2.1-2, OBJ-2.1-3]
+    prompt: >-
+      אתם מאלצים מתנד מרוסן באופן סינוסואידי ביד. השוו את ההזזה במצב המתמיד אל הכוח המאלץ בשלוש תדירויות: הרבה מתחת ל-$\wnat$, בדיוק ב-$\wnat$, והרבה מעל $\wnat$. מהו פיגור המופע $\varphi_{\mathrm{lag}}$ בכל אחד מהמקרים?
+    choices:
+      - text: >-
+          $0$, אחר כך $\pi/2$, אחר כך $\pi$ — באותו מופע, אחר כך רבע מחזור מאחור, אחר כך מנוגד.
+        correct: true
+        feedback: >-
+          נכון, ולכל גבול יש גורם פיזיקלי שולט. לאט ($\omega \ll \wnat$), הקפיץ שולט והמסה נמצאת היכן שהכוח מעמיד אותה. ב-$\omega = \wnat$, החלק הממשי $\wnat^2 - \omega^2$ מתאפס ורק איבר הריסון שורד, ומכאן $\varphi_{\mathrm{lag}} = \pi/2$ במדויק עבור כל ריסון. מהר ($\omega \gg \wnat$), ההתמדה שולטת והמסה נעה כנגד היד.
+      - text: >-
+          $0$ לכל אורך הדרך — המסה תמיד עוקבת אחר הכוח, ורק המשרעת משתנה.
+        feedback: >-
+          בפיגור אפס הכוח המאלץ לא היה מבצע עבודה נטו לאורך מחזור במצב המתמיד, ולא היה במה לשלם לריסון. פיגור המופע הוא שמאפשר לאנרגיה לזרום פנימה, והשפעתו מרבית ב-$\wnat$ שם הכוח באותו מופע עם ה**מהירות**.
+      - text: >-
+          $\pi/2$ לכל אורך הדרך — התגובה תמיד מפגרת אחרי הכוח המאלץ ברבע מחזור.
+        feedback: >-
+          רבע מחזור הוא הערך ב-$\omega = \wnat$ **במדויק**, עבור כל ריסון — מה שהופך את $\varphi_{\mathrm{lag}} = \pi/2$ לדרך חדה לאיתור $\wnat$. הרחק מהתהודה הפיגור עולה ברציפות מ-$0$ עד $\pi$.
+      - text: >-
+          $\pi$, אחר כך $\pi/2$, אחר כך $0$ — הפיגור קטן ככל שההנעה מהירה יותר.
+        feedback: >-
+          זהו הסדר ההפוך. בדקו את הגבול האיטי: דחפו מסה בהדרגה רבה והיא תנוע לאן שאתם דוחפים ($\varphi_{\mathrm{lag}} \to 0$, לא $\pi$). הפיגור גדל עם התדירות ככל שההתמדה משתלטת בהדרגה.
+
+  - id: Q-2.1-peak-below-w0
+    type: mc
+    level: mid
+    qualitative: true
+    objectives: [OBJ-2.1-3]
+    prompt: >-
+      מתנד מרוסן מונע בטווח של תדירויות ומשרעת ה**הזזה** שלו במצב המתמיד $|X(\omega)|$ נרשמת. באיזו תדירות משרעת זו גדולה ביותר?
+    choices:
+      - text: >-
+          מעט מתחת ל-$\wnat$, ב-$\omega_{\mathrm{peak}} = \wnat\sqrt{1 - 1/(2Q^2)}$ — ועבור $Q \le 1/\sqrt{2}$ אין שיא פנימי כלל.
+        correct: true
+        feedback: >-
+          נכון. מקסום $|X|$ ממזער את $(\wnat^2 - \omega^2)^2 + \gamma^2\omega^2$, ונותן $\omega^2 = \wnat^2 - \gamma^2/2$. ההיסט הוא $0.06\%$ ב-$Q = 20$ — כמעט בלתי נראה — ו-$6.5\%$ ב-$Q = 2$. מתחת ל-$Q = 1/\sqrt{2}$ אין לשורש ערך ממשי ו-$|X(\omega)|$ יורדת מונוטונית מ-$F_0/k$.
+      - text: >-
+          בדיוק ב-$\wnat = \sqrt{k/m}$, ללא תלות בריסון.
+        feedback: >-
+          בדיוק ב-$\wnat$ נמצא המקום שבו **פיגור המופע** שווה ל-$\pi/2$ ושבו ה**הספק** הנבלע מגיע לשיא — שניהם מדויקים עבור כל ריסון. משרעת ההזזה מוסטת מתחת ל-$\wnat$ כי המכנה שלה נושא גורם $\omega$ נוסף שביטוי ההספק מבטל.
+        misconception: MC-resonance-peak-at-omega0
+      - text: >-
+          מעט מעל $\wnat$, משום שהכוח המאלץ צריך להתגבר על הריסון לפני שהמסה מגיבה.
+        feedback: >-
+          הריסון מזיז את שיא ההזזה **כלפי מטה**, ונכנס כ-$-\gamma^2/2$ תחת השורש. השיא שאכן יושב **מעל** $\wnat$ הוא שיא משרעת ה**תאוצה**, ב-$\wnat/\sqrt{1 - 1/(2Q^2)}$.
+      - text: >-
+          בתדירות התנודה החופשית המרוסנת $\omega_d = \sqrt{\wnat^2 - \gamma^2/4}$.
+        feedback: >-
+          קרוב, אך שגוי בפי שניים בתיקון: הדעיכה החופשית מתנודדת ב-$\omega_d = \sqrt{\wnat^2 - \gamma^2/4}$, ואילו משרעת ההזזה המונעת מגיעה לשיא נמוך עוד יותר ב-$\omega_{\mathrm{peak}} = \sqrt{\wnat^2 - \gamma^2/2}$. שלוש התדירויות $\wnat$, $\omega_d$ ו-$\omega_{\mathrm{peak}}$ מתלכדות רק כאשר $\gamma = 0$.
+
+  - id: Q-2.1-finite-resonance
+    type: mc
+    level: basic
+    qualitative: true
+    objectives: [OBJ-2.1-5]
+    prompt: >-
+      בהתחלה ממנוחה, אתם מאלצים מתנד מרוסן בדיוק בתדירות העצמית שלו $\wnat$ ולעולם אינכם מפסיקים. מה קורה למשרעת התנודה?
+    choices:
+      - text: >-
+          היא מטפסת לעבר $Q$ כפול ההזזה הסטטית $F_0/k$ ומתייצבת שם, תוך בערך $Q/\pi$ מחזורים.
+        correct: true
+        feedback: >-
+          נכון. המעטפת בתהודה גדלה כ-$Q(F_0/k)\left(1 - e^{-\gamma t/2}\right)$: תהודה היא הגברה פי $Q$, לא התבדרות. זמן הבנייה $2/\gamma$ הוא אותו $2/\gamma$ הקובע את משך הדעיכה החופשית, ולכן מתנד בעל $Q$ גבוה הוא חזק, בררני **וגם** איטי.
+      - text: >-
+          היא גדלה ללא גבול — זה בדיוק מה שתהודה אומרת.
+        feedback: >-
+          גידול ללא גבול קורה רק עבור מתנד אידיאלי **חסר ריסון** ($b = 0$). עם כל ריסון צמיגי, האנרגיה האובדת למחזור גדלה כריבוע המשרעת בעוד האנרגיה המסופקת גדלה ליניארית בלבד, ולכן השתיים מתאזנות במשרעת הסופית $Q\,F_0/k$.
+        misconception: MC-resonance-grows-forever
+      - text: >-
+          היא גדלה זמן מה ואז קורסת לאפס, משום שהמתנד נסחף אל מחוץ למופע עם ההנעה.
+        feedback: >-
+          בתהודה מדויקת המצב המתמיד נשאר נעול בתדירות האילוץ לנצח בפיגור של רבע מחזור. פעימות וקריסה חלקית מתרחשות כאשר האילוץ **מוסט** מ-$\wnat$, לא על התהודה.
+      - text: >-
+          היא מגיעה ל-$F_0/k$, אותה משרעת שכוח המופעל לאט היה מייצר.
+        feedback: >-
+          $F_0/k$ הוא הגבול הסטטי הרבה **מתחת** לתהודה, שם הקפיץ לבדו מתנגד לכוח. ב-$\wnat$ הקפיץ וההתמדה מתבטלים בדיוק ורק הריסון נשאר במכנה, מה שמשאיר פי $Q$ מזה.
+
+  - id: Q-2.1-q-bandwidth
+    type: numeric
+    level: basic
+    objectives: [OBJ-2.1-4, OBJ-2.1-6]
+    prompt: >-
+      מדידה בסריקת תדירויות של מהוד נותנת שיא תגובת הספק ב-$2400\,\mathrm{Hz}$ עם רוחב מלא בחצי ההספק (FWHM) של $30\,\mathrm{Hz}$. מהו מקדם הטיב $Q$ שלו?
+    answer: 80
+    unit: ''
+    tolerance: 0.03
+    correctFeedback: >-
+      $Q = f_0 / \Delta f = 2400 / 30 = 80$. מכיוון ש-$Q$ חסר ממד, היחס זהה בהרץ או ברדיאנים לשנייה (הגורם $2\pi$ מצטמצם בין המונה למכנה).
+    wrongFeedback: >-
+      השתמשו בהגדרת רוחב הפס $Q = f_0 / \Delta f$, כאשר $\Delta f$ הוא הרוחב ה**מלא** בחצי ההספק המרבי.
+    commonWrong:
+      - value: 40
+        feedback: >-
+          חילקתם בפי שניים מהרוחב המלא (או הכפלתם את $\Delta f$ ב-$2$). השתמשו ישירות ב-$Q = f_0 / \Delta f = 2400 / 30 = 80$ עם הרוחב ה**מלא** בחצי ההספק.
+      - value: 160
+        feedback: >-
+          $160$ מחלק את $f_0$ ב**חצי**-הרוחב $\Delta f / 2 = 15\,\mathrm{Hz}$. ההגדרה $Q = f_0 / \Delta f$ משתמשת ברוחב ה**מלא** בין שתי נקודות חצי ההספק.
+      - value: 0.0125
+        feedback: >-
+          $0.0125 = 30 / 2400$ הוא רוחב הפס היחסי $\Delta f / f_0 = 1/Q$. הפכו אותו כדי לקבל $Q = 80$.
+
+  - id: Q-2.1-ringdown-cycles
+    type: numeric
+    level: mid
+    objectives: [OBJ-2.1-1, OBJ-2.1-4]
+    prompt: >-
+      פעמון בעל מקדם טיב $Q = 30$ מוקש פעם אחת. לאחר כמה תנודות מלאות בקירוב ירדה **משרעתו** ל-$1/e$ מערכה ההתחלתי?
+    answer: 9.55
+    unit: ''
+    tolerance: 0.03
+    correctFeedback: >-
+      המשרעת דועכת כ-$e^{-\gamma t/2}$, ומגיעה ל-$1/e$ ב-$t = 2/\gamma = 2Q/\wnat$. חלוקה בזמן המחזור $T = 2\pi/\wnat$ נותנת $N = Q/\pi = 30/\pi \approx 9.55$ תנודות.
+    wrongFeedback: >-
+      הציבו $e^{-\gamma t/2} = e^{-1}$ כדי למצוא את זמן דעיכת המשרעת $t = 2/\gamma$, ואז חלקו בזמן מחזור אחד $T \approx 2\pi/\wnat$ באמצעות $Q = \wnat/\gamma$.
+    commonWrong:
+      - value: 4.77
+        feedback: >-
+          $Q/(2\pi) \approx 4.77$ תנודות הן הזמן שבו ה**אנרגיה** ($e^{-\gamma t}$) יורדת ל-$1/e$. ה**משרעת** דועכת בחצי מהקצב ($e^{-\gamma t/2}$), ולכן היא שורדת פי שניים יותר: $Q/\pi \approx 9.55$ מחזורים.
+      - value: 30
+        feedback: >-
+          $Q = 30$ הוא מספר ה**רדיאנים** של תנודה לדעיכת האנרגיה ל-$1/e$ (לא מספר המחזורים המלאים למשרעת). המירו רדיאנים למחזורים בחלוקה ב-$2\pi$ והביאו בחשבון את הגורם $2$ בין משרעת לאנרגיה.
+      - value: 19.1
+        feedback: >-
+          $2Q/\pi \approx 19.1$ גדול מדי פי $2$: $t = 2/\gamma = 2Q/\wnat$, וחלוקה ב-$2\pi/\wnat$ מצמצמת את ה-$2$ ומשאירה $Q/\pi \approx 9.55$.
+
+  - id: Q-2.1-overdamped-return
+    type: twotier
+    level: basic
+    qualitative: true
+    objectives: [OBJ-2.1-1]
+    prompt: >-
+      לשני מחזירי דלת זהים יש אותה תדירות עצמית $\wnat$ והם משוחררים ממנוחה מאותה זווית פתיחה. מחזיר א׳ מכוון לריסון קריטי ($\gamma = 2\wnat$), ואילו מחזיר ב׳ נמצא בריסון-יתר כבד ($\gamma = 6\wnat$). איזו דלת חוזרת למצב הסגור מהר יותר מבלי להיטרק מעבר אליו?
+    choices:
+      - text: >-
+          מחזיר א׳ (ריסון קריטי) חוזר מהר יותר ממחזיר ב׳.
+        correct: true
+        feedback: >-
+          נכון. ריסון קריטי $\gamma = 2\wnat$ נותן את החזרה המהירה ביותר האפשרית לשיווי משקל ללא גלישה מעבר לו; הגברת הריסון ל-$\gamma = 6\wnat$ גורמת לדלת לזחול לסגירה לאט יותר.
+      - text: >-
+          מחזיר ב׳ (ריסון-יתר כבד) חוזר מהר יותר כי ריסון חזק יותר משמיד את התנועה מוקדם יותר.
+        feedback: >-
+          מעבר לריסון הקריטי, חיכוך צמיגי כבד יותר מתנגד למשיכת הקפיץ חזרה לשיווי המשקל, וגורם לזנב האקספוננציאלי האיטי לדעוך **לאט יותר**, לא מהר יותר.
+        misconception: MC-overdamped-fastest
+      - text: >-
+          שניהם חוזרים בדיוק באותו זמן, משום שאף אחד מהם אינו מתנודד.
+        feedback: >-
+          הימנעות מתנודה משותפת לשני המשטרים, אך קצבי הדעיכה שלהם שונים מאוד: מחזיר א׳ דועך כ-$e^{-\wnat t}$, בעוד שהרכיב האיטי של מחזיר ב׳ דועך הרבה יותר לאט.
+    reasonPrompt: >-
+      מדוע האקספוננט האיטי מתנהג כך?
+    reasons:
+      - text: >-
+          עבור $\gamma > 2\wnat$, קצב הדעיכה האיטי $|r_+| = \dfrac{\gamma}{2} - \sqrt{\dfrac{\gamma^2}{4} - \wnat^2} \approx \dfrac{\wnat^2}{\gamma}$ קטן מ-$\wnat$ וממשיך לקטון ככל ש-$\gamma$ גדל.
+        correct: true
+        feedback: >-
+          בדיוק. ב-$\gamma = 6\wnat$, $|r_+| = (3 - \sqrt{8})\wnat \approx 0.172\,\wnat$, כמעט פי שישה איטי יותר מקצב הדעיכה הקריטי $\wnat$.
+      - text: >-
+          עבור $\gamma > 2\wnat$, שני קצבי הדעיכה גדולים מ-$\wnat$, ולכן הגדלת $\gamma$ תמיד מאיצה את החזרה.
+        feedback: >-
+          השורש ה**מהיר** $|r_-| = \gamma/2 + \sqrt{\gamma^2/4 - \wnat^2}$ אכן גדל עם $\gamma$, אך מכפלתם היא $|r_+||r_-| = \wnat^2$, ולכן השורש ה**איטי** $|r_+|$ חייב לקטון מתחת ל-$\wnat$ והוא ששולט בחזרה.
+      - text: >-
+          שני האקספוננטים דועכים באותו קצב $\gamma/2$, יהא גודלו של $\gamma$ אשר יהא.
+        feedback: >-
+          רק מעטפת תת-הריסון והריסון הקריטי דועכים בקצב $\gamma/2$. ברגע ש-$\gamma > 2\wnat$, השורש הופך לממשי ומפצל את שני קצבי הדעיכה באופן סימטרי מעל ומתחת ל-$\gamma/2$.
+
+  - id: Q-2.1-critical-b
+    type: numeric
+    level: basic
+    objectives: [OBJ-2.1-1]
+    prompt: >-
+      גוף במסה $m = 4.0\,\mathrm{kg}$ מחובר לקפיץ בעל קבוע $k = 9.0\,\mathrm{N\,m^{-1}}$. איזה מקדם ריסון $b$ הופך את המתנד לבעל ריסון קריטי?
+    answer: 12
+    unit: kg/s
+    tolerance: 0.03
+    correctFeedback: >-
+      ריסון קריטי מתקיים כאשר $\gamma = 2\wnat$, ולכן $b_c = 2m\wnat = 2\sqrt{mk} = 2\sqrt{4.0 \times 9.0} = 2 \times 6.0 = 12\,\mathrm{kg\,s^{-1}}$.
+    wrongFeedback: >-
+      השתמשו בתנאי הריסון הקריטי $\gamma = b/m = 2\wnat = 2\sqrt{k/m}$, הנותן $b_c = 2\sqrt{mk}$.
+    commonWrong:
+      - value: 6
+        feedback: >-
+          $6.0 = \sqrt{mk}$ משמיט את הגורם $2$ בביטוי $b_c = 2\sqrt{mk}$ (ערך זה היה נותן $Q = 1$, כלומר תת-ריסון).
+      - value: 3
+        feedback: >-
+          $3.0\,\mathrm{s^{-1}} = 2\wnat = \gamma_c$ הוא **קצב** הריסון הקריטי $\gamma_c$. הכפילו ב-$m = 4.0\,\mathrm{kg}$ כדי לקבל $b_c = m\gamma_c = 12\,\mathrm{kg\,s^{-1}}$.
+      - value: 24
+        feedback: >-
+          $24 = 4\sqrt{mk}$ כפול מהערך הקריטי (נותן ריסון-יתר עם $Q = 1/4$). הריסון הקריטי הוא $b_c = 2\sqrt{mk} = 12\,\mathrm{kg\,s^{-1}}$.
+
+  - id: Q-2.1-complex-amplitude-rule
+    type: mc
+    level: basic
+    objectives: [OBJ-2.1-2]
+    prompt: >-
+      בשימוש במוסכמת הקורס $x(t) = \Real\!\left[X\,e^{-\ii\omega t}\right]$ ו-$F(t) = \Real\!\left[F_0\,e^{-\ii\omega t}\right]$, הציבו במשוואה $m\ddot{x} + b\dot{x} + kx = F(t)$ וחלקו ב-$m\,e^{-\ii\omega t}$. איזו משוואה אלגברית מתקבלת עבור המשרעת המרוכבת $X$?
+    choices:
+      - text: >-
+          $\left(\wnat^2 - \omega^2 - \ii\gamma\omega\right) X = \dfrac{F_0}{m}$.
+        correct: true
+        feedback: >-
+          נכון. תחת $e^{-\ii\omega t}$, כל נגזרת כופלת ב-$-\ii\omega$, כך ש-$\ddot{x} \to -\omega^2 X$ ו-$\dot{x} \to -\ii\omega X$. חלוקה ב-$m$ עם $\gamma = b/m$ ו-$\wnat^2 = k/m$ נותנת $(\wnat^2 - \omega^2 - \ii\gamma\omega)X = F_0/m$.
+      - text: >-
+          $\left(\wnat^2 - \omega^2 + \ii\gamma\omega\right) X = \dfrac{F_0}{m}$.
+        feedback: >-
+          בדקו את סימן הנגזרת הראשונה במוסכמת WaveLab ($e^{-\ii\omega t}$): $\dfrac{d}{dt} e^{-\ii\omega t} = -\ii\omega e^{-\ii\omega t}$, ולכן מתקבל $-\ii\gamma\omega$, לא $+\ii\gamma\omega$ (סימן הפלוס שייך ל-$e^{+\ii\omega t}$).
+      - text: >-
+          $\left(\wnat^2 + \omega^2 - \ii\gamma\omega\right) X = \dfrac{F_0}{m}$.
+        feedback: >-
+          הנגזרת השנייה מורידה $(-\ii\omega)^2 = \ii^2\omega^2 = -\omega^2$, לא $+\omega^2$. סימן המינוס הזה הוא שמאפשר להתמדה לבטל את הקפיץ ב-$\omega = \wnat$.
+      - text: >-
+          $\left(\wnat^2 - \omega^2 - \ii\gamma\right) X = \dfrac{F_0}{m}$.
+        feedback: >-
+          כוח הריסון הוא $-b\dot{x}$, ולכן גזירת $e^{-\ii\omega t}$ כופלת את $\gamma$ ב-$-\ii\omega$, לא רק ב-$-\ii$. בלי הגורם $\omega$ אף היחידות אינן תואמות ($\mathrm{s^{-1}}$ מול $\mathrm{s^{-2}}$).
+
+  - id: Q-2.1-high-freq-limit
+    type: mc
+    level: mid
+    qualitative: true
+    objectives: [OBJ-2.1-2, OBJ-2.1-3]
+    prompt: >-
+      מתנד מרוסן מונע הרבה מעל תדירותו העצמית ($\omega \gg \wnat$, וגם $\omega \gg \gamma$). כיצד מתנהגת המשרעת המרוכבת במצב המתמיד $X(\omega)$, ומדוע המסה נעה כמעט בניגוד לכוח המאלץ?
+    choices:
+      - text: >-
+          $X \approx -\dfrac{F_0}{m\omega^2}$: איבר ההתמדה $-\omega^2$ שולט במכנה, ולכן המסה מתנהגת כמעט כמסה חופשית המאיצה באותו מופע עם $F$ — כלומר ההזזה שלה במופע מנוגד ב-$\pi$ ל-$F$.
+        correct: true
+        feedback: >-
+          בדיוק. בביטוי $X = \dfrac{F_0/m}{\wnat^2 - \omega^2 - \ii\gamma\omega}$, האיבר $-\omega^2$ גובר על $\wnat^2$ ועל $-\ii\gamma\omega$, ומשאיר $X \approx -F_0/(m\omega^2)$. פאזור ממשי שלילי פירושו $\varphi_{\mathrm{lag}} \to \pi$: עבור מסה חופשית, $m\ddot{x} = F_0\cos\omega t$ נותן באינטגרציה ישירה $x = -(F_0/m\omega^2)\cos\omega t$.
+      - text: >-
+          $X \approx +\dfrac{F_0}{k}$: בתדירות גבוהה הקפיץ הוא הקשיח ביותר, ולכן המסה עוקבת אחר הכוח באותו מופע.
+        feedback: >-
+          $F_0/k$ הוא הגבול של תדירויות **נמוכות** ($\omega \ll \wnat$), שבו התאוצה זעירה והקפיץ מאזן את הכוח. ב-$\omega \gg \wnat$ התאוצה גדלה כ-$\omega^2$ וההתמדה משתלטת.
+      - text: >-
+          $X \approx \dfrac{\ii F_0}{m\gamma\omega}$: הריסון תמיד גדל הכי מהר בתדירות גבוהה ונועל את פיגור המופע על $\pi/2$.
+        feedback: >-
+          איבר הריסון גדל ליניארית כ-$\gamma\omega$, ואילו איבר ההתמדה גדל ריבועית כ-$\omega^2$. בתדירות גבוהה מספיק, $\omega^2$ תמיד מנצח את $\gamma\omega$ ומביא את הפיגור מ-$\pi/2$ לעבר $\pi$.
+      - text: >-
+          $X \approx +\dfrac{F_0}{m\omega^2}$: ההתמדה שולטת, ולכן ההזזה קטנה ובאותו מופע עם הכוח המאלץ.
+        feedback: >-
+          הגודל $F_0/(m\omega^2)$ נכון, אך הסימן הוא מינוס: ל-$\ddot{x} = -\omega^2 x$ יש סימן **הפוך** משל $x$, כך שכאשר $m\ddot{x} \approx F$, ההזזה $x$ מנוגדת ל-$F$ ($\varphi_{\mathrm{lag}} \to \pi$).
+
+  - id: Q-2.1-amplitude-at-w0
+    type: numeric
+    level: mid
+    objectives: [OBJ-2.1-2, OBJ-2.1-3]
+    prompt: >-
+      למתנד מרוסן מונע יש הזזה סטטית $F_0/k = 2.0\,\mathrm{mm}$ (ההזזה תחת כוח קבוע $F_0$) ומקדם טיב $Q = 15$. מהי משרעת ההזזה שלו במצב המתמיד $|X(\wnat)|$ כאשר הוא מונע בדיוק בתדירותו העצמית $\omega = \wnat$?
+    answer: 30
+    unit: mm
+    tolerance: 0.03
+    correctFeedback: >-
+      ב-$\omega = \wnat$, מתקיים $\wnat^2 - \omega^2 = 0$, ולכן $|X(\wnat)| = \dfrac{F_0/m}{\gamma\wnat} = \dfrac{\wnat}{\gamma}\dfrac{F_0}{m\wnat^2} = Q\dfrac{F_0}{k} = 15 \times 2.0 = 30\,\mathrm{mm}$, במדויק ללא כל קירוב.
+    wrongFeedback: >-
+      חשבו את $|X(\omega)| = \dfrac{F_0/m}{\sqrt{(\wnat^2 - \omega^2)^2 + \gamma^2\omega^2}}$ ב-$\omega = \wnat$ והשתמשו ב-$k = m\wnat^2$ וב-$Q = \wnat/\gamma$.
+    commonWrong:
+      - value: 2
+        feedback: >-
+          $2.0\,\mathrm{mm} = F_0/k$ היא התגובה הסטטית ב-$\omega \to 0$. ב-$\omega = \wnat$ הקפיץ וההתמדה מבטלים זה את זה ומגבירים את המשרעת פי $Q$.
+      - value: 15
+        feedback: >-
+          $15$ הוא גורם ההגברה חסר הממד $Q$. הכפילו בהזזה הסטטית $F_0/k = 2.0\,\mathrm{mm}$ כדי לקבל $30\,\mathrm{mm}$.
+      - value: 21.2
+        feedback: >-
+          $21.2\,\mathrm{mm} = 30/\sqrt{2}$ היא המשרעת בנקודות **חצי ההספק**, לא ב-$\omega = \wnat$ עצמה.
+
+  - id: Q-2.1-peak-threshold
+    type: mc
+    level: bagrut
+    objectives: [OBJ-2.1-3]
+    prompt: >-
+      למתנד מרוסן יש מקדם טיב $Q = 0.60$, כך שהוא עדיין בתת-ריסון ($Q > 1/2$) ומתנודד קלות לאחר שחרור. אם כעת מאלצים אותו באופן סינוסואידי במשרעת כוח קבועה $F_0$ לאורך כל התדירויות $\omega \ge 0$, היכן מגיעה משרעת ההזזה במצב המתמיד $|X(\omega)|$ למקסימום?
+    choices:
+      - text: >-
+          ב-$\omega = 0$ (הערך הסטטי $F_0/k$): מכיוון ש-$Q = 0.60 < 1/\sqrt{2} \approx 0.707$, הפונקציה $|X(\omega)|$ יורדת מונוטונית עם $\omega$ ואין לה שיא תהודה.
+        correct: true
+        feedback: >-
+          נכון. שיא פנימי דורש $1 - 1/(2Q^2) > 0$, כלומר $Q > 1/\sqrt{2} \approx 0.707$. בין $Q = 0.5$ ל-$Q = 0.707$ המערכת נמצאת ב**תת-ריסון** בדעיכה חופשית, אך **אין לה שיא תהודה של הזזה** בהנעה — היא מתפקדת כמסנן מעביר-נמוכים.
+      - text: >-
+          ב-$\omega = \wnat$, בגובה שיא של $0.60\,F_0/k$.
+        feedback: >-
+          $|X(\wnat)|$ אכן שווה ל-$0.60\,F_0/k$, אך זה **קטן** מהערך הסטטי $F_0/k$ ב-$\omega = 0$! מכאן ברור מיד ש-$\omega = \wnat$ אינו יכול להיות המקסימום.
+        misconception: MC-resonance-peak-at-omega0
+      - text: >-
+          ב-$\omega_d = \wnat\sqrt{1 - 1/(4Q^2)} \approx 0.55\,\wnat$, משום שכל מערכת בתת-ריסון מגיעה לתהודה בתדירות הדעיכה החופשית שלה.
+        feedback: >-
+          $\omega_d$ ממשית עבור $Q > 0.5$, אך שיא המשרעת המונעת נמצא ב-$\omega_{\mathrm{peak}} = \wnat\sqrt{1 - 1/(2Q^2)}$, שנעלם מוקדם יותר, ב-$Q = 1/\sqrt{2} \approx 0.707$.
+      - text: >-
+          ב-$\omega = \wnat\sqrt{1/(2Q^2) - 1} \approx 0.62\,\wnat$, לאחר היפוך הסימן בתוך השורש.
+        feedback: >-
+          כאשר $1 - 1/(2Q^2) < 0$, הנגזרת של המכנה $(\wnat^2 - \omega^2)^2 + \gamma^2\omega^2$ לפי $\omega^2$ חיובית ממש לכל $\omega > 0$, ולכן $|X(\omega)|$ רק קטנה ככל ש-$\omega$ עולה מ-$0$.
+
+  - id: Q-2.1-three-q-methods
+    type: multi
+    level: mid
+    qualitative: true
+    objectives: [OBJ-2.1-4]
+    prompt: >-
+      עבור מתנד ליניארי מרוסן חלשות ($Q \gg 1$) עם ריסון צמיגי, אילו מההליכים הניסויים הבאים מניבים נכון את מקדם הטיב $Q$?
+    choices:
+      - text: >-
+          למדוד את דעיכת האנרגיה החופשית $E(t) = E_0 e^{-\gamma t}$ ולחשב $Q = \wnat/\gamma$.
+        correct: true
+        feedback: >-
+          נכון. דעיכת האנרגיה בתחום הזמן נותנת ישירות את $\gamma$, ומכאן $Q = \wnat/\gamma$.
+      - text: >-
+          לסרוק את תדירות האילוץ, למצוא את הרוחב המלא $\Delta\omega$ בין שתי תדירויות חצי-ההספק שבהן $\langle P\rangle = \tfrac12\langle P\rangle_{\max}$, ולחשב $Q = \wnat/\Delta\omega$.
+        correct: true
+        feedback: >-
+          נכון. הרוחב המלא בחצי ההספק שווה ל-$\gamma$, ולכן $\wnat/\Delta\omega = \wnat/\gamma = Q$.
+      - text: >-
+          לסרוק את תדירות האילוץ, למדוד את השיפוע $d\varphi_{\mathrm{lag}}/d\omega$ בתדירות שבה $\varphi_{\mathrm{lag}} = \pi/2$, ולחשב $Q = \dfrac{\wnat}{2}\left.\dfrac{d\varphi_{\mathrm{lag}}}{d\omega}\right|_{\wnat}$.
+        correct: true
+        feedback: >-
+          נכון. גזירת $\tan\varphi_{\mathrm{lag}} = \gamma\omega/(\wnat^2 - \omega^2)$ ב-$\omega = \wnat$ נותנת $d\varphi_{\mathrm{lag}}/d\omega = 2/\gamma$, ולכן $(\wnat/2)(2/\gamma) = \wnat/\gamma = Q$.
+      - text: >-
+          למצוא את הרוחב המלא $\Delta\omega_{1/2}$ בין שתי התדירויות שבהן ה**משרעת** $|X|$ יורדת ל**חצי** מערך השיא שלה, ולחשב $Q = \wnat/\Delta\omega_{1/2}$.
+        correct: false
+        feedback: >-
+          לא נכון. חצי **הספק** מתאים ל-$|X| = |X|_{\max}/\sqrt{2} \approx 0.707\,|X|_{\max}$, לא ל-$\tfrac12|X|_{\max}$. בחצי משרעת ההספק ירד לרבע, והרוחב הוא $\sqrt{3}\,\gamma$ במקום $\gamma$.
+
+  - id: Q-2.1-phase-slope-q
+    type: numeric
+    level: bagrut
+    objectives: [OBJ-2.1-4]
+    prompt: >-
+      מדידת מופע סרוקה של מהוד מראה שפיגור המופע חוצה את $\varphi_{\mathrm{lag}} = \pi/2$ ב-$\wnat = 200\,\mathrm{rad\,s^{-1}}$ בשיפוע $\left.\dfrac{d\varphi_{\mathrm{lag}}}{d\omega}\right|_{\wnat} = 0.40\,\mathrm{s}$. מהו מקדם הטיב $Q$ של המהוד?
+    answer: 40
+    unit: ''
+    tolerance: 0.03
+    correctFeedback: >-
+      באמצעות $Q = \dfrac{\wnat}{2}\left.\dfrac{d\varphi_{\mathrm{lag}}}{d\omega}\right|_{\wnat} = \dfrac{200}{2} \times 0.40 = 40$. באופן שקול, $d\varphi_{\mathrm{lag}}/d\omega = 2/\gamma \implies \gamma = 5.0\,\mathrm{s^{-1}}$ ו-$Q = 200/5.0 = 40$.
+    wrongFeedback: >-
+      בתהודה מתקיים $\left.\dfrac{d\varphi_{\mathrm{lag}}}{d\omega}\right|_{\wnat} = \dfrac{2}{\gamma} = \dfrac{2Q}{\wnat}$, ולכן $Q = \dfrac{\wnat}{2}\left.\dfrac{d\varphi_{\mathrm{lag}}}{d\omega}\right|_{\wnat}$.
+    commonWrong:
+      - value: 80
+        feedback: >-
+          $80 = \wnat\,(d\varphi_{\mathrm{lag}}/d\omega)$ משמיט את הגורם $1/2$: שיפוע המופע בתהודה הוא $2/\gamma = 2Q/\wnat$, לא $Q/\wnat$.
+      - value: 20
+        feedback: >-
+          חילקתם בגורם $2$ נוסף. מכיוון ש-$d\varphi_{\mathrm{lag}}/d\omega = 2/\gamma$, מתקבל $Q = (\wnat/2)(0.40) = 40$.
+      - value: 500
+        feedback: >-
+          $500 = 200 / 0.40$ חילק בשיפוע המופע במקום לכפול בו. מעבר מופע **תלול** יותר מעיד על מהוד **חד** יותר בעל $Q$ גבוה יותר, ולכן $Q$ פרופורציוני ל-$d\varphi_{\mathrm{lag}}/d\omega$.
+
+  - id: Q-2.1-transient-instant
+    type: twotier
+    level: basic
+    qualitative: true
+    objectives: [OBJ-2.1-5]
+    prompt: >-
+      מהוד מרוסן חלשות ($Q = 50$) נמצא במנוחה בשיווי משקל ($x = 0$, $\dot{x} = 0$). ברגע $t = 0$ אתם מפעילים כוח מאלץ סינוסואידי $F_0\cos\wnat t$. האם המהוד מתנודד מיד במשרעת המצב המתמיד שלו $Q\,F_0/k$?
+    choices:
+      - text: >-
+          לא — הוא מתחיל ממשרעת אפס ונבנה בהדרגה לעבר $Q\,F_0/k$ במשך כ-$Q/\pi \approx 16$ מחזורים.
+        correct: true
+        feedback: >-
+          נכון. המתנד אינו יכול לקפוץ מיד למשרעת $Q\,F_0/k$ ב-$t = 0$; נדרש זמן של $\sim 2/\gamma$ (כ-$Q/\pi \approx 16$ מחזורים) כדי שתגובת המעבר תדעך והמצב המתמיד ישתלט.
+      - text: >-
+          כן — הפעלת כוח סינוסואידי מכניסה את המתנד מיד לתנודת המצב המתמיד $|X|\cos(\wnat t - \pi/2)$.
+        feedback: >-
+          למצב המתמיד לבדו יש מהירות $\dot{x}(0) = \wnat|X| \ne 0$, הסותרת את תנאי ההתחלה $\dot{x}(0) = 0$. תגובת מעבר דועכת חייבת לבטל אותו ב-$t = 0$.
+        misconception: MC-steady-instant
+      - text: >-
+          לא — הוא מגיע ל-$Q\,F_0/k$ לאחר מחזור אחד בדיוק $T = 2\pi/\wnat$, ללא תלות ב-$Q$.
+        feedback: >-
+          מחזור אחד מספק רק שבר קטן $\sim \pi/Q$ ממשרעת המצב המתמיד. $Q$ גבוה יותר פירושו משרעת סופית גדולה יותר **וגם** יותר מחזורים באופן פרופורציוני לבנייתה.
+    reasonPrompt: >-
+      מה מבטיח שהתנועה תתחיל ממנוחה ושיידרש זמן של כ-$2/\gamma$ להתייצבות?
+    reasons:
+      - text: >-
+          הפתרון המלא הוא סכום של המצב המתמיד **ושל** תגובת מעבר הומוגנית דועכת $e^{-\gamma t/2}(A\cos\omega_d t + B\sin\omega_d t)$ שקבועיה $A, B$ נקבעים כדי לקיים $x(0) = 0, \dot{x}(0) = 0$; תגובה זו דועכת בסקלת הזמן $2/\gamma$.
+        correct: true
+        feedback: >-
+          בדיוק. ב-$t = 0$ תגובת המעבר מבטלת את המצב המתמיד, וככל ש-$e^{-\gamma t/2}$ דועך נחשף המצב המתמיד שמתחתיה.
+      - text: >-
+          מכיוון שהמשוואה הדיפרנציאלית ליניארית, הפתרון הפרטי של המצב המתמיד כבר מקיים כל תנאי התחלה אפשרי.
+        feedback: >-
+          לפתרון פרטי **אין** קבועים חופשיים; קיום תנאי התחלה שרירותיים $(x_0, v_0)$ מחייב תמיד הוספת הפתרון ההומוגני (תגובת המעבר).
+      - text: >-
+          הכוח המאלץ עצמו עולה בהדרגה מאפס במשך זמן $2/\gamma$.
+        feedback: >-
+          גם כאשר $F_0\cos\wnat t$ מופעל באופן מיידי במלוא עוצמתו ב-$t = 0$, ההתמדה והריסון הסופי של המתנד עצמו יוצרים את זמן הבנייה $2/\gamma$.
+
+  - id: Q-2.1-transient-q-tradeoff
+    type: mc
+    level: mid
+    qualitative: true
+    objectives: [OBJ-2.1-5]
+    prompt: >-
+      אתם מקטינים פי שניים את מקדם הריסון $b$ של מתנד מרוסן חלשות תוך שמירה על $m$, $k$ ו-$F_0$ קבועים, ומאלצים אותו ממנוחה ב-$\omega = \wnat$. כיצד משתנים משרעת המצב המתמיד וזמן הבנייה של תגובת המעבר $2/\gamma$?
+    choices:
+      - text: >-
+          הן משרעת המצב המתמיד והן זמן הבנייה **מוכפלים פי שניים**.
+        correct: true
+        feedback: >-
+          נכון. הקטנת $b$ בחצי מקטינה את $\gamma$ בחצי ומכפילה את $Q = \wnat/\gamma$ פי שניים: משרעת המצב המתמיד $Q\,F_0/k$ מוכפלת פי שניים, וגם זמן ההשתלטות $2/\gamma = 2Q/\wnat$ מוכפל פי שניים. על הגברה גבוהה משלמים בתגובה איטית יותר.
+      - text: >-
+          משרעת המצב המתמיד מוכפלת פי שניים, ואילו זמן הבנייה **קטן בחצי** (פחות חיכוך פירושו תגובה מהירה יותר).
+        feedback: >-
+          פחות ריסון פירושו שתגובת המעבר דועכת **לאט יותר** ($e^{-\gamma t/2}$ נעלם בזמן $2/\gamma$). הקטנת $b$ בחצי מכפילה את הזמן הנדרש להגיע למצב המתמיד החדש והגדול יותר.
+      - text: >-
+          משרעת המצב המתמיד מוכפלת פי שניים, ואילו זמן הבנייה נשאר אפס כי הכוח המאלץ קובע מיד את המצב המתמיד.
+        feedback: >-
+          המצב המתמיד לעולם אינו מופיע מיידית ממנוחה; תגובת המעבר תמיד דועכת בסקלת הזמן הסופית $2/\gamma$, המוכפלת פי שניים כאשר $b$ קטן בחצי.
+        misconception: MC-steady-instant
+      - text: >-
+          משרעת המצב המתמיד גדלה ללא גבול ברגע שמקטינים את $b$, ולכן לא קיים זמן בנייה.
+        feedback: >-
+          הקטנת $b$ בחצי עדיין משאירה $b > 0$, כך שהמצב המתמיד נשאר סופי ושווה ל-$2Q\,F_0/k$. התבדרות מתרחשת רק כאשר $b = 0$ זהותית.
+        misconception: MC-resonance-grows-forever
+
+  - id: Q-2.1-rank-takeover
+    type: rank
+    level: mid
+    objectives: [OBJ-2.1-5, OBJ-2.1-4]
+    prompt: >-
+      ארבעה מתנדים מרוסנים חלשות חולקים כולם אותה תדירות עצמית $\wnat = 10\,\mathrm{rad\,s^{-1}}$ ומואלצים ממנוחה ב-$\wnat$. דרגו אותם מזמן ההשתלטות $\tau = 2/\gamma$ ה**ארוך** ביותר אל ה**קצר** ביותר (צמדו בתיקו מתנדים בעלי זמן השתלטות שווה).
+    items:
+      - id: a
+        label: >-
+          מקדם טיב $Q = 40$
+      - id: b
+        label: >-
+          קצב ריסון $\gamma = 0.50\,\mathrm{s^{-1}}$
+      - id: c
+        label: >-
+          רוחב פס בחצי ההספק $\Delta\omega = 0.50\,\mathrm{rad\,s^{-1}}$
+      - id: d
+        label: >-
+          מקדם טיב $Q = 10$
+    order:
+      - a
+      - [b, c]
+      - d
+    correctFeedback: >-
+      נכון. באמצעות $\gamma = \wnat/Q = \Delta\omega$ ו-$\tau = 2/\gamma$: ב-(a) $\gamma = 0.25\,\mathrm{s^{-1}} \implies \tau = 8.0\,\mathrm{s}$; ב-(b) וב-(c) לשניהם $\gamma = 0.50\,\mathrm{s^{-1}}$ ($Q = 20$) $\implies \tau = 4.0\,\mathrm{s}$ (תיקו); ב-(d) $\gamma = 1.0\,\mathrm{s^{-1}} \implies \tau = 2.0\,\mathrm{s}$.
+    wrongFeedback: >-
+      המירו כל תיאור ל-$\gamma$ באמצעות $Q = \wnat/\gamma$ ו-$\Delta\omega = \gamma$, והשוו את $\tau = 2/\gamma$ ($\gamma$ קטן יותר פירושו זמן השתלטות ארוך יותר).
+
+  - id: Q-2.1-lorentzian-power-peak
+    type: mc
+    level: mid
+    qualitative: true
+    objectives: [OBJ-2.1-6, OBJ-2.1-3]
+    prompt: >-
+      מתנד מרוסן בעל $Q = 2$ מונע לאורך התדירויות $\omega > 0$ במשרעת כוח קבועה $F_0$. השוו את התדירות שבה משרעת ה**הזזה** במצב המתמיד $|X(\omega)|$ מגיעה לשיא אל התדירות שבה ה**הספק** הנבלע הממוצע למחזור $\langle P(\omega)\rangle$ מגיע לשיא.
+    choices:
+      - text: >-
+          משרעת ההזזה מגיעה לשיא **מתחת** ל-$\wnat$ (ב-$\omega_{\mathrm{peak}} \approx 0.935\,\wnat$), ואילו ההספק הנבלע מגיע לשיא **בדיוק** ב-$\wnat$.
+        correct: true
+        feedback: >-
+          נכון. $\langle P\rangle = \tfrac12\gamma m\omega^2|X|^2 = \dfrac{F_0^2\gamma}{2m}\dfrac{1}{(\wnat^2/\omega - \omega)^2 + \gamma^2}$, שהמכנה שלו מזערי ב-$\omega = \wnat$ עבור **כל** ריסון, ואילו ב-$|X|$ חסר גורם ה-$\omega^2$ במונה ולכן שיאו נמוך יותר ב-$\wnat\sqrt{1 - 1/(2Q^2)}$.
+      - text: >-
+          הן משרעת ההזזה והן ההספק הנבלע מגיעים לשיא **בדיוק** ב-$\wnat$.
+        feedback: >-
+          ההספק הנבלע אכן מגיע לשיא בדיוק ב-$\wnat$, אך משרעת ההזזה מוסטת מתחת ל-$\wnat$: ב-$Q = 2$ מתקבל $\omega_{\mathrm{peak}} = \wnat\sqrt{7/8} \approx 0.935\,\wnat$, היסט של $6.5\%$ כלפי מטה.
+        misconception: MC-resonance-peak-at-omega0
+      - text: >-
+          הן משרעת ההזזה והן ההספק הנבלע מגיעים לשיא **מתחת** ל-$\wnat$, באותה תדירות $\omega_{\mathrm{peak}}$.
+        feedback: >-
+          ההספק פרופורציוני לריבוע המהירות ($\omega^2|X|^2$), לא לריבוע ההזזה ($|X|^2$). גורם ה-$\omega^2$ הנוסף מושך את שיא ההספק בחזרה בדיוק אל $\wnat$.
+      - text: >-
+          משרעת ההזזה מגיעה לשיא ב-$\wnat$, ואילו ההספק הנבלע מגיע לשיא **מעל** $\wnat$.
+        feedback: >-
+          הגודל שמגיע לשיא מעל $\wnat$ הוא משרעת ה**תאוצה** $\omega^2|X|$. ההספק ($\propto \omega^2|X|^2$) מגיע לשיא בדיוק ב-$\wnat$, וההזזה ($|X|$) מגיעה לשיא מתחת ל-$\wnat$.
+
+  - id: Q-2.1-lorentzian-half-power
+    type: mc
+    level: bagrut
+    objectives: [OBJ-2.1-6]
+    prompt: >-
+      בקרבת התהודה, ההספק הנבלע במהוד בעל $Q$ גבוה מתואר בלורנציאן $\langle P(\omega)\rangle = P_{\max}\,\dfrac{(\gamma/2)^2}{(\omega - \wnat)^2 + (\gamma/2)^2}$. אם מסיטים את תדירות האילוץ מ-$\wnat$ ברוחב קו **מלא** אחד, $|\omega - \wnat| = \gamma$, איזה שבר מ-$P_{\max}$ נבלע?
+    choices:
+      - text: >-
+          $1/5$ ($20\%$ מ-$P_{\max}$).
+        correct: true
+        feedback: >-
+          נכון. הצבת $|\omega - \wnat| = \gamma$ נותנת $\dfrac{(\gamma/2)^2}{\gamma^2 + (\gamma/2)^2} = \dfrac{1/4}{1 + 1/4} = \dfrac{1}{5}$. חצי הספק מתקבל במרחק של חצי רוחב קו ($|\omega - \wnat| = \gamma/2$), כך שמרחק של $\gamma$ שלם כבר יורד ל-$20\%$.
+      - text: >-
+          $1/2$ ($50\%$ מ-$P_{\max}$).
+        feedback: >-
+          $50\%$ מתקבל ב-$|\omega - \wnat| = \gamma/2$ (**חצי** הרוחב המלא מכל צד של $\wnat$). התרחקות ב-$\gamma$ מלא מ-$\wnat$ רחוקה פי שניים ונותנת $1/5$.
+      - text: >-
+          $1/4$ ($25\%$ מ-$P_{\max}$).
+        feedback: >-
+          $1/4$ משמיט את האיבר $+(\gamma/2)^2$ במכנה. שמירה על שני האיברים נותנת $\dfrac{1/4}{1 + 1/4} = \dfrac{1}{5}$.
+      - text: >-
+          $1/\sqrt{2}$ (כ-$71\%$ מ-$P_{\max}$).
+        feedback: >-
+          $1/\sqrt{2}$ הוא יחס ה**משרעות** בנקודת חצי ההספק ($|\omega - \wnat| = \gamma/2$). כאן נשאל על יחס ה**הספק** ב-$|\omega - \wnat| = \gamma$.
+
+  - id: Q-2.1-rlc-analogy
+    type: numeric
+    level: bagrut
+    objectives: [OBJ-2.1-6]
+    prompt: >-
+      מעגל $RLC$ טורי מקיים $L\ddot{q} + R\dot{q} + q/C = V_0\cos\omega t$ עם $L = 4.0\,\mathrm{mH}$, $C = 25\,\mathrm{nF}$ ו-$R = 10\,\Omega$. בעזרת ההקבלה המכנית-חשמלית ($m \to L$, $b \to R$, $k \to 1/C$), מהו מקדם הטיב $Q$ של המעגל?
+    answer: 40
+    unit: ''
+    tolerance: 0.03
+    correctFeedback: >-
+      $\wnat = 1/\sqrt{LC} = 1/\sqrt{(4.0\times 10^{-3})(25\times 10^{-9})} = 1.0\times 10^5\,\mathrm{rad\,s^{-1}}$ ו-$\gamma = R/L = 10/(4.0\times 10^{-3}) = 2500\,\mathrm{s^{-1}}$, ולכן $Q = \wnat/\gamma = \dfrac{1}{R}\sqrt{\dfrac{L}{C}} = 40$.
+    wrongFeedback: >-
+      תרגמו את $Q = \sqrt{mk}/b$ בעזרת $m \to L$, $b \to R$ ו-$k \to 1/C$, וקבלו $Q = \dfrac{1}{R}\sqrt{\dfrac{L}{C}} = \dfrac{\wnat L}{R}$.
+    commonWrong:
+      - value: 0.025
+        feedback: >-
+          $0.025 = 1/40$ הוא $1/Q = R\sqrt{C/L}$. התנגדות $R$ גבוהה יותר פירושה ריסון כבד יותר ו-$Q$ **נמוך** יותר, ולכן $R$ שייך למכנה.
+      - value: 20
+        feedback: >-
+          בדקו את הגורם $2$: $\gamma = R/L$ (לא $2R/L$), ולכן $Q = \wnat/\gamma = \wnat L / R = 40$.
+      - value: 80
+        feedback: >-
+          בדקו את הגורם $2$: $\gamma = R/L$ (לא $R/(2L)$), ולכן $Q = \wnat L / R = 40$.

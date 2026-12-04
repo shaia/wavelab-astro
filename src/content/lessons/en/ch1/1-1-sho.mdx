@@ -1,0 +1,449 @@
+---
+lang: en
+id: '1.1'
+chapter: 1
+order: 1
+title: 'The simple harmonic oscillator'
+subtitle: A wider swing has farther to travel yet finishes in the same time; one linear restoring force explains why, and one Taylor expansion puts the same cosine at the bottom of every smooth valley in nature
+minutes: 90
+objectives:
+  - id: OBJ-1.1-1
+    text: "Derive m x'' + k x = 0 from Newton's law and the linear restoring force, and solve it as x(t) = A cos(omega0 t + phi) with omega0 = sqrt(k/m)."
+  - id: OBJ-1.1-2
+    text: Convert initial conditions (x0, v0) into amplitude and phase, and predict the full trajectory from them.
+  - id: OBJ-1.1-3
+    text: Explain why the period is independent of amplitude, and predict how it responds to changes of mass and stiffness.
+  - id: OBJ-1.1-4
+    text: Track the energy exchange between kinetic and potential forms, and read a phase-space diagram of the motion.
+  - id: OBJ-1.1-5
+    text: Explain via Taylor expansion why almost every stable equilibrium oscillates harmonically for small displacements, and state where the model fails.
+prerequisites: ['0.1']
+figures: [fig-1-1a, fig-1-1b]
+---
+
+import ShoMotion from '~/sims/ShoMotion.astro';
+import ShoPhaseSpace from '~/sims/ShoPhaseSpace.astro';
+import Lab from '~/components/Lab.astro';
+
+<Spread
+  fig="fig-1-1a"
+  n="1.1a"
+  caption="A mass $m$ on a linear spring of stiffness $k$ beside its time graphs: position $x(t)$ and scaled velocity $v(t)/\wnat$ a quarter cycle apart, and kinetic energy $K(t)$ trading places with potential energy $U(t)$ at $2\wnat$ while total energy $E = K + U$ stays flat."
+  figure={ShoMotion}
+  figureProps={{ mass: 1, stiffness: 16, x0: 1, v0: 0, tasks: ['double-amp', 'double-mass', 'initial-vel'] }}
+>
+
+<Hook title="The clock that ignores how hard you push it">
+
+Around 1602, Galileo timed the swinging bronze lamp in the cathedral of Pisa against his own pulse and noticed something absurd: as the swing died down from wide arcs to narrow ones, the *time per swing did not change*. Push a child's swing hard or gently — the round trip takes the same time. Pendulum clocks kept civilisation's time for three centuries on exactly this property, called <Term id="isochronism">isochronism</Term>.
+
+It gets stranger. Hang a mass on a spring: the same behaviour. The stretching of a $\mathrm{CO}_2$ molecule, the sloshing of charge in an LC circuit, a tuning fork, a tall building swaying in wind — one curve, $\cos$, everywhere, with a <Term id="period">period</Term> that refuses to care how big the motion is.
+
+Why does the period of an oscillator not depend on its <Term id="amplitude">amplitude</Term>? A wider swing has farther to travel — why does it not take longer? And why does *every* small vibration in nature, whatever its physical mechanism, follow the exact same cosine?
+
+The answer to the first question is the special linearity of Hooke's law. The answer to the second is a single Taylor expansion — and it is the reason this module, the smallest physical system in the course, is the foundation for everything up to and including the laser.
+
+</Hook>
+
+<Predict
+  id="pred-1-1"
+  title="Predict before you calculate"
+  prompt="A mass on a linear spring is pulled twice as far from equilibrium (to 2 x0 instead of x0) and released from rest. Compared with the original swing, what happens to the period T and the maximum speed v_max?"
+  choices={[
+    'The period doubles and the maximum speed stays the same, because the mass has twice as far to travel.',
+    'Both the period and the maximum speed increase by a factor of √2.',
+    'The period stays exactly the same, and the maximum speed doubles.',
+    'The period halves, because the stronger restoring force pulls the mass back in half the time.',
+  ]}
+  answer={2}
+>
+
+Test your prediction in figure 1.1a by changing the release position from $x_0 = 1$ to $x_0 = 2$ and comparing both the time between peaks of $x(t)$ and the peak height of $v(t)$.
+
+</Predict>
+
+<Explore title="Pull, release and watch three graphs as one">
+
+Figure 1.1a animates a mass $m$ on a massless linear spring of <Term id="spring-constant">spring constant</Term> $k$, and plots three coupled views beside it: the physical oscillation, $x(t)$ and scaled velocity $v(t)/\wnat$ in time, and the exchange between <Term id="kinetic-energy">kinetic energy</Term> $K$ and <Term id="potential-energy">potential energy</Term> $U$.
+
+<Step fig="fig-1-1a" set={{ mass: 1, stiffness: 16, x0: 1, v0: 0 }} id="baseline">
+
+**Baseline release ($m = 1$, $k = 16$, $x_0 = 1$, $v_0 = 0$).** With $\wnat = \sqrt{k/m} = 4\,\mathrm{rad\,s^{-1}}$, one full cycle takes $T = 2\pi/\wnat = \pi/2 \approx 1.57\,\mathrm{s}$. Starting from rest at $x_0 = 1$, the mass executes <Term id="simple-harmonic-motion">simple harmonic motion</Term> between $-1$ and $+1$ with peak speed $v_{\max} = \wnat A = 4$.
+
+</Step>
+
+<Step fig="fig-1-1a" set={{ mass: 1, stiffness: 16, x0: 2, v0: 0 }} id="double-amp">
+
+**Double the release amplitude ($x_0 = 2$, $v_0 = 0$).** Pull the mass twice as far and watch the peaks of $x(t)$: they land at the *exact same times* ($T \approx 1.57\,\mathrm{s}$). Look at the dashed scaled velocity curve $v(t)/\wnat$: its peak doubles from $1$ to $2\,\mathrm{m}$, meaning $v_{\max} = \wnat A$ doubles from $4$ to $8\,\mathrm{m\,s^{-1}}$. Doubling the excursion doubles the restoring force at every stage, doubling the speed and cancelling the extra distance exactly. Notice also that the total energy jumps by a factor of *four* ($E \propto A^2$).
+
+</Step>
+
+<Step fig="fig-1-1a" set={{ mass: 2, stiffness: 16, x0: 1, v0: 0 }} id="double-mass">
+
+**Double the mass ($m = 2$, $k = 16$).** Now change the *system* rather than the release. Doubling the inertia at fixed stiffness slows the clock: $\wnat = \sqrt{16/2} = 2\sqrt{2} \approx 2.83\,\mathrm{rad\,s^{-1}}$, so the period stretches by $\sqrt{2}$ (from $1.57\,\mathrm{s}$ to $2.22\,\mathrm{s}$), not by $2$.
+
+</Step>
+
+<Step fig="fig-1-1a" set={{ mass: 1, stiffness: 16, x0: 1, v0: 0 }} id="quarter-cycle">
+
+**Velocity leads position by a quarter cycle ($x_0 = 1$, $v_0 = 0$).** Pause or follow the markers on $x(t)$ and $v(t)$. Whenever $x(t)$ hits a turning point ($\pm A$), the spring force and acceleration are largest, yet the velocity passes cleanly through *zero*. Speed peaks right as the mass shoots through the <Term id="equilibrium-position">equilibrium position</Term> $x = 0$, where the net force is zero. Maximum force means maximum acceleration, never maximum speed.
+
+</Step>
+
+<Step fig="fig-1-1a" set={{ mass: 1, stiffness: 16, x0: 1, v0: 3 }} id="energy-double-freq">
+
+**Energy sloshes at $2\wnat$, and initial velocity shifts amplitude and phase ($x_0 = 1$, $v_0 = 3$).** Give the mass a nonzero kick $v_0 = 3$ at $t = 0$. The mass now overshoots $x_0 = 1$ to a larger amplitude $A = \sqrt{1^2 + (3/4)^2} = 1.25$, and its peak shifts away from $t = 0$. Now watch the energy panel through *one* full period of $x(t)$: both $K(t)$ and $U(t)$ peak *twice* per oscillation (once for each crossing of equilibrium, once for each turning point), out of step, while their sum $E = K + U$ stays flat as a ruler.
+
+</Step>
+
+<Note>
+
+**Model specification for figure 1.1a:** A point mass $m$ on a massless linear spring of stiffness $k$ in one dimension, obeying $m\ddot{x} = -kx$ with a single deterministic trajectory per choice of $(x_0, v_0)$. **Ignored:** spring mass, damping, gravity along the oscillation axis, and large-extension nonlinearity. **Valid when:** displacements stay in the linear Hooke regime and the numerical time step stays well below $T$. **Failure modes:** extensions large enough to feel spring nonlinearity, time steps near the numerical stability limit, and any question about where the oscillator's energy ultimately dissipates (see module 02).
+
+</Note>
+
+<Lab notebook="01-sho" />
+
+</Explore>
+
+<Explain title="Deriving the equation, trajectory and energy" id="derive">
+
+**The equation of motion.** Let $x$ measure displacement from equilibrium. Hooke's law — an empirical law accurate for small extensions of real springs — supplies the linear <Term id="restoring-force">restoring force</Term> $F = -kx$. Newton's second law $m\ddot{x} = F$ then gives the defining differential equation of the oscillator:
+
+<Formula tex="m\ddot{x} + kx = 0 \qquad\Longleftrightarrow\qquad \ddot{x} + \wnat^2 x = 0, \qquad \wnat = \sqrt{\frac{k}{m}}" label="Simple harmonic oscillator equation and natural frequency" />
+
+The constant $\wnat = \sqrt{k/m}$ is the system's <Term id="natural-frequency">natural frequency</Term>, an <Term id="angular-frequency">angular frequency</Term> in $\mathrm{rad\,s^{-1}}$. It depends *only* on the physical system ($m$ and $k$), never on how you launch the motion. The corresponding period is
+
+<Formula tex="T = \frac{2\pi}{\wnat} = 2\pi\sqrt{\frac{m}{k}}" label="Period of a mass-spring oscillator" />
+
+**General solution and initial conditions.** Any function whose second derivative is $-\wnat^2$ times itself is a linear combination of $\cos(\wnat t)$ and $\sin(\wnat t)$, or equivalently a single cosine with amplitude $A \ge 0$ and <Term id="phase">phase</Term> $\varphi$. Given the <Term id="initial-conditions">initial conditions</Term> $x(0) = x_0$ and $\dot{x}(0) = v_0$:
+
+<Formula tex="x(t) = A\cos(\wnat t + \varphi), \qquad A = \sqrt{x_0^2 + \left(\frac{v_0}{\wnat}\right)^2}, \qquad \varphi = \operatorname{atan2}\!\left(-\frac{v_0}{\wnat},\; x_0\right)" label="Trajectory from initial position and velocity" />
+
+Check this at $t = 0$: $x(0) = A\cos\varphi = x_0$ and $v(0) = -A\wnat\sin\varphi = v_0$, so $\cos\varphi = x_0/A$ and $\sin\varphi = -v_0/(\wnat A)$, which fixes the quadrant of $\varphi$ unambiguously via $\operatorname{atan2}$. In the <Term id="phasor">phasor</Term> language of lesson 0.1, $x(t) = \Real[\hat{x}\,e^{-\ii\wnat t}]$ with $\hat{x} = A e^{-\ii\varphi} = x_0 + \ii(v_0/\wnat)$: an arrow of length $A$ rotating clockwise at $\wnat$.
+
+**Why amplitude cancels out of $T$ (isochronism).** Look at $\ddot{x} = -\wnat^2 x$: the equation is *linear and homogeneous*. If $x(t)$ is a solution, then $2x(t)$ is automatically a solution with the *exact same* frequency $\wnat$ and period $T$. Physically, doubling the release distance doubles the path length to be covered, and simultaneously doubles the restoring force $-kx$ at every point along that path, so the speed doubles everywhere and the travel time is unchanged. Isochronism is not a universal law of oscillation; it is a direct signature of the linear force law $F \propto -x$.
+
+**Velocity and acceleration: a quarter cycle apart.** Differentiating $x(t)$ twice gives
+
+$$
+v(t) = \dot{x}(t) = -A\wnat\sin(\wnat t + \varphi) = A\wnat\cos\!\left(\wnat t + \varphi + \frac{\pi}{2}\right), \qquad a(t) = \ddot{x}(t) = -\wnat^2 x(t)
+$$
+
+Velocity runs a quarter cycle ($\pi/2$) *ahead* of position, reaching its maximum magnitude $v_{\max} = \wnat A$ as the mass crosses $x = 0$, and vanishing at the turning points $x = \pm A$. Acceleration is strictly opposite to position, reaching its maximum magnitude $a_{\max} = \wnat^2 A$ at the turning points (where $v = 0$) and vanishing at equilibrium (where $|v| = v_{\max}$).
+
+**Energy exchange at $2\wnat$.** Using $k = m\wnat^2$, the kinetic and potential energies are
+
+<Formula tex="K(t) = \tfrac12 m v^2 = \tfrac12 k A^2 \sin^2(\wnat t + \varphi), \qquad U(t) = \tfrac12 k x^2 = \tfrac12 k A^2 \cos^2(\wnat t + \varphi)" label="Kinetic and potential energy of the simple harmonic oscillator" />
+
+Their sum is strictly constant in time:
+
+<Formula tex="E = K + U = \tfrac12 k A^2 = \tfrac12 m \wnat^2 A^2 = \tfrac12 m v_{\max}^2" label="Conserved total mechanical energy" />
+
+Using the half-angle identities $\cos^2\theta = \tfrac12(1 + \cos 2\theta)$ and $\sin^2\theta = \tfrac12(1 - \cos 2\theta)$, we see why each half oscillates at *twice* the natural frequency, $2\wnat$: kinetic energy depends on $v^2$, which does not care whether the mass moves left or right, so $K$ peaks twice per period — once on each crossing of $x = 0$ — while $U$ peaks twice per period at $+A$ and $-A$. Over a full cycle, energy is split equally on average: $\langle K \rangle = \langle U \rangle = \tfrac12 E$.
+
+</Explain>
+
+</Spread>
+
+<Spread
+  fig="fig-1-1b"
+  n="1.1b"
+  caption="Three views of the oscillator's geometry and limits: the constant-energy phase-space ellipse $(x, v)$ traced clockwise (phase mode), symplectic velocity-Verlet with bounded energy wobble against the outward-spiralling naive Euler method (integrator mode), and the exact nonlinear pendulum whose period stretches past $T_0$ at large release angles (pendulum mode)."
+  figure={ShoPhaseSpace}
+  figureProps={{ mode: 'phase', x0: 1, v0: 0, dtFrac: 0.05, thetaDeg: 20, tasks: ['ellipse', 'euler-drift', 'large-angle'] }}
+>
+
+<Explain title="Phase space, universality and where the model fails" id="phase-and-universality">
+
+**The phase-space ellipse.** Because the oscillator's future is fixed completely by $(x, v)$ at a single instant, it is natural to plot the state as a point in <Term id="phase-space">phase space</Term>, the $(x, v)$ plane. Dividing energy conservation $\tfrac12 m v^2 + \tfrac12 k x^2 = \tfrac12 k A^2$ by $\tfrac12 m$ turns it into an equation of an ellipse:
+
+<Formula tex="\wnat^2 x^2 + v^2 = \wnat^2 A^2 \qquad\Longleftrightarrow\qquad \frac{x^2}{A^2} + \frac{v^2}{(\wnat A)^2} = 1" label="Constant-energy phase-space ellipse" />
+
+Its horizontal semi-axis is $A$ and its vertical semi-axis is $v_{\max} = \wnat A$, so the ratio of vertical to horizontal semi-axes reads off $\wnat$ directly. The point orbits *clockwise*: in the upper half-plane $v > 0$, so $x$ must increase (moving right); in the lower half-plane $v < 0$, so $x$ must decrease (moving left).
+
+<Step fig="fig-1-1b" set={{ mode: 'phase', x0: 1, v0: 3 }} id="ellipse">
+
+**Phase-space orbit with nonzero initial velocity ($x_0 = 1$, $v_0 = 3$).** The starting state $(x_0, v_0)$ is a single point on an ellipse whose size is set by the total energy $E$. Larger amplitudes produce larger, geometrically similar nested ellipses — all sharing the same aspect ratio $v_{\max}/A = \wnat$ and all traversed in the *same* period $T$.
+
+</Step>
+
+**Universality: why every smooth valley is a parabola.** Why do molecules, bridges, pendulums and electric circuits all obey $m\ddot{x} + kx = 0$? Take *any* smooth potential energy $U(x)$ with a stable equilibrium at $x_e$, meaning zero force ($U'(x_e) = 0$) and upward curvature ($U''(x_e) > 0$), and Taylor-expand around $x_e$:
+
+<Formula tex="U(x) = U(x_e) + \tfrac12 U''(x_e)\,(x - x_e)^2 + \mathcal{O}\!\left((x - x_e)^3\right)" label="Taylor expansion near a stable equilibrium" />
+
+The constant $U(x_e)$ shifts only the zero of energy; the linear term vanishes at equilibrium; and for small displacements $u = x - x_e$, the remaining quadratic term is a spring of effective stiffness $k_{\mathrm{eff}} = U''(x_e)$, giving
+
+$$
+\wnat = \sqrt{\frac{U''(x_e)}{m}}
+$$
+
+This is an *approximation*, valid while $|x - x_e|$ stays much smaller than the length scale over which $U''$ varies. Nature does not favour springs — every smooth valley simply looks like a parabola at its bottom. That single fact transfers this module directly across physics:
+- **Simple pendulum (small angles):** $\sin\theta \approx \theta$ gives $\ddot{\theta} + (g/\ell)\theta = 0$, so $\wnat = \sqrt{g/\ell}$ — independent of the bob's mass.
+- **LC circuit:** charge $q$ on a capacitor discharging through an inductor obeys $L\ddot{q} + q/C = 0$, the exact same equation with $m \to L$, $k \to 1/C$, and $\wnat = 1/\sqrt{LC}$.
+- **Molecular bonds and quantum oscillators:** near the equilibrium bond length of $\mathrm{CO}_2$, $U''(x_e)$ sets infrared absorption frequencies; in quantum mechanics, the same parabolic well produces equally spaced levels $E_n = \hbar\wnat(n + \tfrac12)$.
+
+**Computational verification and symplectic integrators.** A derivation and a trusted numerical model are different things. Integrating $\ddot{x} = -\wnat^2 x$ with velocity-Verlet at $1000$ steps per period matches the exact cosine to better than $10^{-3}$ over $20$ periods. More subtly, over $100$ periods the numerical energy does not drift away: it oscillates with a *bounded* relative wobble of $(\wnat\,\Delta t)^2/4$, which at $100$ steps per period ($\wnat\,\Delta t = 2\pi/100$) equals $9.9 \times 10^{-4}$, while the mean energy of the first and last periods agrees to better than $10^{-7}$.
+
+<Step fig="fig-1-1b" set={{ mode: 'integrator', dtFrac: 0.05 }} id="verlet-vs-euler">
+
+**Velocity-Verlet versus explicit Euler ($\Delta t/T = 0.05$).** Compare the two integrators at the same step size. Explicit Euler spirals steadily outward in phase space, pumping artificial energy into the oscillator every cycle. Velocity-Verlet is a *symplectic* integrator: it preserves phase-space area and tracks a shadow ellipse close to the true one, keeping energy error bounded indefinitely.
+
+</Step>
+
+In the laboratory's final check, Gaussian measurement noise is added to a simulated trajectory and a cosine is fitted to recover $\omega_{0,\mathrm{fit}} \pm \sigma$ — agreeing with $\sqrt{k/m}$ within three standard errors across eight independent seeds. Reporting $\omega_{0,\mathrm{fit}} = 4.001 \pm 0.001\,\mathrm{rad\,s^{-1}}$ rather than a bare number is the measurement habit this course builds from here on.
+
+**Where the model fails: the pendulum's confession.** For a real pendulum, the restoring torque is proportional to $-\sin\theta$, which is *weaker* than $-\theta$ at large angles. The exact period therefore grows with release angle $\theta_0$ (in radians):
+
+<Formula tex="T(\theta_0) = T_0\!\left(1 + \frac{\theta_0^2}{16} + \frac{11\,\theta_0^4}{3072} + \cdots\right), \qquad T_0 = 2\pi\sqrt{\frac{\ell}{g}}" label="Amplitude dependence of the exact pendulum period" />
+
+<Step fig="fig-1-1b" set={{ mode: 'pendulum', thetaDeg: 90 }} id="pendulum-limit">
+
+**Large-angle pendulum ($\theta_0 = 90^\circ$).** At $\theta_0 = 20^\circ$ the period correction is under $1\%$ — Galileo's pulse stood no chance of seeing it. Swing to $\theta_0 = 90^\circ$, however, and the exact pendulum lags noticeably behind the harmonic reference, taking about $18\%$ longer per cycle. Isochronism was always a small-angle approximation (Huygens had to shape cycloidal cheeks into his clock suspension to make the period truly amplitude-free). Keeping the cubic and quartic terms discarded by the Taylor expansion produces amplitude-dependent frequencies, higher harmonics, thermal expansion of solids, and all of nonlinear optics.
+
+</Step>
+
+</Explain>
+
+</Spread>
+
+<Page>
+
+<Example id="ex-1-1-1" title="Mass-spring period, parameter scaling and peak kinematics">
+
+A block of mass $m = 0.50\,\mathrm{kg}$ is attached to a linear spring of stiffness $k = 50\,\mathrm{N\,m^{-1}}$ on a frictionless track. It is pulled to $A = 0.12\,\mathrm{m}$ and released from rest.
+
+(a) Find the natural angular frequency $\wnat$, period $T$, maximum speed $v_{\max}$, and maximum acceleration $a_{\max}$.
+
+(b) Suppose the mass is doubled ($m \to 2m$) and the spring stiffness is halved ($k \to k/2$), while the release amplitude $A$ is kept unchanged. By what factor do $T$ and $v_{\max}$ change?
+
+<Solution>
+
+**Given:** $m = 0.50\,\mathrm{kg}$, $k = 50\,\mathrm{N\,m^{-1}}$, $A = 0.12\,\mathrm{m}$, $v_0 = 0$; scaling $m' = 2m$, $k' = k/2$.
+
+**General law:** $\wnat = \sqrt{k/m}$, $T = 2\pi/\wnat$, $v_{\max} = \wnat A$, $a_{\max} = \wnat^2 A$.
+
+**Symbolic result:**
+
+$$
+\wnat = \sqrt{\frac{k}{m}}, \qquad T = 2\pi\sqrt{\frac{m}{k}}, \qquad v_{\max} = A\sqrt{\frac{k}{m}}, \qquad a_{\max} = \frac{k}{m}A
+$$
+
+**Limit check:** as $k \to \infty$ (rigid spring) or $m \to 0$ (weightless mass), $\wnat \to \infty$ and $T \to 0$ (infinitely fast oscillation); as $A \to 0$, both $v_{\max}$ and $a_{\max}$ vanish while $T$ remains unchanged (isochronism). Doubling $m$ slows the clock and halving $k$ slows it further, so $T'$ must exceed $T$ and $v'_{\max}$ must drop below $v_{\max}$.
+
+**Units:** $[k/m] = (\mathrm{N\,m^{-1}})/\mathrm{kg} = \mathrm{s}^{-2} \implies [\wnat] = \mathrm{rad\,s^{-1}}$, $[T] = \mathrm{s}$, $[v_{\max}] = \mathrm{m\,s^{-1}}$, $[a_{\max}] = \mathrm{m\,s^{-2}}$.
+
+**Substitution:**
+
+(a) $\wnat = \sqrt{50 / 0.50} = \sqrt{100} = 10\,\mathrm{rad\,s^{-1}}$; $T = 2\pi / 10 \approx 0.628\,\mathrm{s}$; $v_{\max} = (10)(0.12) = 1.2\,\mathrm{m\,s^{-1}}$; $a_{\max} = (10^2)(0.12) = 12\,\mathrm{m\,s^{-2}}$.
+
+(b) The new natural frequency is $\wnat' = \sqrt{(k/2)/(2m)} = \sqrt{k/(4m)} = \wnat/2$. Therefore $T' = 2\pi/\wnat' = 2T$ (doubles) and $v'_{\max} = \wnat' A = v_{\max}/2$ (halves).
+
+**Result:** (a) $\wnat = 10\,\mathrm{rad\,s^{-1}}$, $T \approx 0.628\,\mathrm{s}$, $v_{\max} = 1.2\,\mathrm{m\,s^{-1}}$, $a_{\max} = 12\,\mathrm{m\,s^{-2}}$; (b) $T$ doubles ($2T$) and $v_{\max}$ halves ($v_{\max}/2$).
+
+</Solution>
+
+</Example>
+
+<Example id="ex-1-1-2" title="From initial conditions (x0, v0) to amplitude, phase and first crossing">
+
+An oscillator of natural angular frequency $\wnat = 4.0\,\mathrm{rad\,s^{-1}}$ starts at $t = 0$ with initial position $x_0 = 3.0\,\mathrm{cm}$ and initial velocity $v_0 = +16.0\,\mathrm{cm\,s^{-1}}$.
+
+(a) Find the amplitude $A$ and initial phase $\varphi \in (-\pi, \pi]$, and write $x(t)$.
+
+(b) Find the first time $t_1 > 0$ at which the mass crosses equilibrium ($x = 0$).
+
+<Solution>
+
+**Given:** $\wnat = 4.0\,\mathrm{rad\,s^{-1}}$, $x_0 = 3.0\,\mathrm{cm}$, $v_0 = +16.0\,\mathrm{cm\,s^{-1}}$.
+
+**General law:** $x(t) = A\cos(\wnat t + \varphi)$ with $A = \sqrt{x_0^2 + (v_0/\wnat)^2}$ and $\varphi = \operatorname{atan2}(-v_0/\wnat,\; x_0)$.
+
+**Symbolic result:**
+
+$$
+A = \sqrt{x_0^2 + \left(\frac{v_0}{\wnat}\right)^2}, \qquad \varphi = \operatorname{atan2}\!\left(-\frac{v_0}{\wnat},\; x_0\right), \qquad t_1 = \frac{\pi/2 - \varphi}{\wnat}
+$$
+
+**Limit check:** if $v_0 = 0$ with $x_0 > 0$, then $A = x_0$, $\varphi = 0$, and $t_1 = \pi/(2\wnat) = T/4$ (a quarter period from peak to zero). Here $v_0 > 0$ pushes the mass outward first before turning back, so $A$ must exceed $x_0$ and $t_1$ must be longer than $T/4 = \pi/8 \approx 0.393\,\mathrm{s}$ (and shorter than $T/2 = \pi/4 \approx 0.785\,\mathrm{s}$).
+
+**Units:** $[v_0/\wnat] = (\mathrm{cm\,s^{-1}})/\mathrm{s}^{-1} = \mathrm{cm}$, matching $[x_0]$; $\varphi$ is in radians; $[t_1] = \mathrm{s}$.
+
+**Substitution:**
+
+(a) First compute $v_0/\wnat = 16.0/4.0 = 4.0\,\mathrm{cm}$. Then $A = \sqrt{3.0^2 + 4.0^2} = 5.0\,\mathrm{cm}$ (a 3–4–5 right triangle). For the phase, $\cos\varphi = 3.0/5.0 = +0.60$ and $\sin\varphi = -4.0/5.0 = -0.80$, placing $\varphi$ in the fourth quadrant: $\varphi = \operatorname{atan2}(-4.0, 3.0) \approx -0.927\,\mathrm{rad}$ ($-53.1^\circ$). Thus $x(t) = (5.0\,\mathrm{cm})\cos(4.0\,t - 0.927)$. Check at $t = 0$: $v(0) = -20.0\sin(-0.927) = +16.0\,\mathrm{cm\,s^{-1}}$.
+
+(b) As $t$ grows from $0$, the phase $4.0\,t - 0.927$ rises past $0$ (peak $x = +5.0\,\mathrm{cm}$ at $t = 0.232\,\mathrm{s}$) and first makes $\cos(4.0\,t_1 - 0.927) = 0$ when $4.0\,t_1 - 0.927 = \pi/2 \approx 1.571$, giving $t_1 = (1.571 + 0.927)/4.0 = 2.498/4.0 \approx 0.625\,\mathrm{s}$.
+
+**Result:** (a) $A = 5.0\,\mathrm{cm}$, $\varphi \approx -0.927\,\mathrm{rad}$, $x(t) = (5.0\,\mathrm{cm})\cos(4.0\,t - 0.927)$; (b) $t_1 \approx 0.625\,\mathrm{s}$.
+
+</Solution>
+
+</Example>
+
+<Example id="ex-1-1-3" title="Energy partition between kinetic and potential forms">
+
+An undamped simple harmonic oscillator vibrates with amplitude $A$ and maximum speed $v_{\max}$.
+
+(a) At what displacements $x$ is the kinetic energy equal to the potential energy ($K = U$)?
+
+(b) At what displacements $x$ is the kinetic energy three times the potential energy ($K = 3U$), and what is the speed $|v|$ there as a fraction of $v_{\max}$?
+
+<Solution>
+
+**Given:** amplitude $A$, maximum speed $v_{\max}$; conditions (a) $K = U$ and (b) $K = 3U$.
+
+**General law:** $U = \tfrac12 k x^2$, $K = \tfrac12 m v^2$, and $E = K + U = \tfrac12 k A^2 = \tfrac12 m v_{\max}^2$.
+
+**Symbolic result:**
+
+$$
+\frac{U}{E} = \left(\frac{x}{A}\right)^2, \qquad \frac{K}{E} = 1 - \left(\frac{x}{A}\right)^2 = \left(\frac{v}{v_{\max}}\right)^2
+$$
+
+**Limit check:** at equilibrium ($x = 0$), $U/E = 0$ and $K/E = 1$ ($|v| = v_{\max}$); at the turning points ($x = \pm A$), $U/E = 1$ and $K/E = 0$ ($v = 0$). Because $U$ grows as $x^2$, halfway out ($|x| = A/2$) only one quarter of the energy is potential, so the $K = U$ point must lie *farther* out than $A/2$.
+
+**Units:** $K/E$, $U/E$, $x/A$ and $v/v_{\max}$ are all dimensionless ratios.
+
+**Substitution:**
+
+(a) Setting $K = U$ gives $E = 2U \implies U/E = 1/2$, so $(x/A)^2 = 1/2 \implies x = \pm A/\sqrt{2} \approx \pm 0.707\,A$.
+
+(b) Setting $K = 3U$ gives $E = K + U = 4U \implies U/E = 1/4$ and $K/E = 3/4$. Thus $(x/A)^2 = 1/4 \implies x = \pm A/2$, and $(v/v_{\max})^2 = 3/4 \implies |v| = (\sqrt{3}/2)\,v_{\max} \approx 0.866\,v_{\max}$.
+
+**Result:** (a) $x = \pm A/\sqrt{2} \approx \pm 0.707\,A$; (b) $x = \pm A/2$, where $|v| = (\sqrt{3}/2)\,v_{\max} \approx 0.866\,v_{\max}$.
+
+</Solution>
+
+</Example>
+
+<Example id="ex-1-1-4" title="Reading an oscillator straight off its phase-space ellipse">
+
+A mass $m = 0.25\,\mathrm{kg}$ executes simple harmonic motion whose phase-space orbit is an ellipse centred at the origin with horizontal semi-axis $x_{\max} = 0.20\,\mathrm{m}$ and vertical semi-axis $v_{\max} = 1.20\,\mathrm{m\,s^{-1}}$.
+
+(a) Extract the amplitude $A$, natural frequency $\wnat$, period $T$, and spring stiffness $k$.
+
+(b) Find the total mechanical energy $E$ and the speed $|v|$ at the instant when $x = 0.12\,\mathrm{m}$.
+
+<Solution>
+
+**Given:** $m = 0.25\,\mathrm{kg}$, horizontal semi-axis $x_{\max} = 0.20\,\mathrm{m}$, vertical semi-axis $v_{\max} = 1.20\,\mathrm{m\,s^{-1}}$, position $x = 0.12\,\mathrm{m}$.
+
+**General law:** the phase-space ellipse satisfies $(x/A)^2 + (v/(\wnat A))^2 = 1$, with $v_{\max} = \wnat A$, $k = m\wnat^2$, and $E = \tfrac12 m v_{\max}^2$.
+
+**Symbolic result:**
+
+$$
+\wnat = \frac{v_{\max}}{A}, \qquad k = m\left(\frac{v_{\max}}{A}\right)^2, \qquad |v(x)| = \wnat\sqrt{A^2 - x^2}
+$$
+
+**Limit check:** a taller ellipse at fixed $A$ (larger $v_{\max}$) means the mass crosses equilibrium faster, so $\wnat$ and $k$ must increase. In the speed formula, $x = 0$ recovers $|v| = \wnat A = v_{\max}$, and $x = \pm A$ recovers $v = 0$.
+
+**Units:** $[v_{\max}/A] = (\mathrm{m\,s^{-1}})/\mathrm{m} = \mathrm{rad\,s^{-1}}$; $[m\wnat^2] = \mathrm{kg\,s^{-2}} = \mathrm{N\,m^{-1}}$; $[\tfrac12 m v_{\max}^2] = \mathrm{J}$.
+
+**Substitution:**
+
+(a) $A = x_{\max} = 0.20\,\mathrm{m}$; $\wnat = 1.20 / 0.20 = 6.0\,\mathrm{rad\,s^{-1}}$; $T = 2\pi / 6.0 = \pi/3 \approx 1.05\,\mathrm{s}$; $k = m\wnat^2 = (0.25)(6.0^2) = 9.0\,\mathrm{N\,m^{-1}}$.
+
+(b) $E = \tfrac12 m v_{\max}^2 = \tfrac12(0.25)(1.20)^2 = 0.18\,\mathrm{J}$ (equivalently $\tfrac12 k A^2 = \tfrac12(9.0)(0.20)^2 = 0.18\,\mathrm{J}$). At $x = 0.12\,\mathrm{m}$, $|v| = 6.0\sqrt{0.20^2 - 0.12^2} = 6.0(0.16) = 0.96\,\mathrm{m\,s^{-1}}$.
+
+**Result:** (a) $A = 0.20\,\mathrm{m}$, $\wnat = 6.0\,\mathrm{rad\,s^{-1}}$, $T \approx 1.05\,\mathrm{s}$, $k = 9.0\,\mathrm{N\,m^{-1}}$; (b) $E = 0.18\,\mathrm{J}$, $|v| = 0.96\,\mathrm{m\,s^{-1}}$.
+
+</Solution>
+
+</Example>
+
+<Example id="ex-1-1-5" title="Small oscillations in an anharmonic molecular potential well">
+
+A simplified model of a diatomic bond gives the potential energy as a function of atomic separation $x > 0$:
+
+$$
+U(x) = U_0\!\left[\left(\frac{a}{x}\right)^2 - 2\left(\frac{a}{x}\right)\right]
+$$
+
+where $U_0 > 0$ is the well depth and $a > 0$ is a characteristic length.
+
+(a) Find the equilibrium separation $x_e$, confirm that it is stable, and obtain the effective spring constant $k_{\mathrm{eff}} = U''(x_e)$ and small-oscillation natural frequency $\wnat$ for a reduced mass $m$.
+
+(b) Evaluate $k_{\mathrm{eff}}$ and $\wnat$ for $U_0 = 4.0 \times 10^{-19}\,\mathrm{J}$, $a = 1.0 \times 10^{-10}\,\mathrm{m}$, and $m = 2.0 \times 10^{-26}\,\mathrm{kg}$.
+
+<Solution>
+
+**Given:** $U(x) = U_0(a^2 x^{-2} - 2 a x^{-1})$; numerical values $U_0 = 4.0 \times 10^{-19}\,\mathrm{J}$, $a = 1.0 \times 10^{-10}\,\mathrm{m}$, $m = 2.0 \times 10^{-26}\,\mathrm{kg}$.
+
+**General law:** equilibrium satisfies $U'(x_e) = 0$, stability requires $U''(x_e) > 0$, and Taylor expansion around $x_e$ gives $k_{\mathrm{eff}} = U''(x_e)$ and $\wnat = \sqrt{k_{\mathrm{eff}}/m}$.
+
+**Symbolic result:**
+
+$$
+x_e = a, \qquad k_{\mathrm{eff}} = U''(a) = \frac{2 U_0}{a^2}, \qquad \wnat = \sqrt{\frac{2 U_0}{m a^2}}
+$$
+
+**Limit check:** a deeper well (larger $U_0$) or tighter bond (smaller $a$) curves more sharply at the bottom and raises $\wnat$; a heavier mass $m$ lowers $\wnat$. The harmonic approximation holds for $|x - a| \ll a$; once $|x - a| \sim a$, the steep repulsive wall at $x \to 0$ and flat dissociation tail at $x \to \infty$ destroy symmetry and isochronism.
+
+**Units:** $[U_0/a^2] = \mathrm{J\,m^{-2}} = \mathrm{N\,m^{-1}}$; $[U_0/(m a^2)] = (\mathrm{kg\,m^2\,s^{-2}})/(\mathrm{kg\,m^2}) = \mathrm{s}^{-2} \implies [\wnat] = \mathrm{rad\,s^{-1}}$.
+
+**Substitution:**
+
+(a) Differentiating twice: $U'(x) = U_0(-2 a^2 x^{-3} + 2 a x^{-2}) = (2 U_0 a / x^3)(x - a)$, which vanishes uniquely at $x_e = a$ (where $U(a) = -U_0$). The second derivative is $U''(x) = U_0(6 a^2 x^{-4} - 4 a x^{-3})$, so at $x_e = a$ we get $k_{\mathrm{eff}} = U''(a) = U_0(6 - 4)/a^2 = 2 U_0/a^2 > 0$ (stable minimum) and $\wnat = \sqrt{2 U_0/(m a^2)}$.
+
+(b) $k_{\mathrm{eff}} = 2(4.0 \times 10^{-19})/(1.0 \times 10^{-10})^2 = 80\,\mathrm{N\,m^{-1}}$; $\wnat = \sqrt{80/(2.0 \times 10^{-26})} = \sqrt{4.0 \times 10^{27}} \approx 6.32 \times 10^{13}\,\mathrm{rad\,s^{-1}}$ (infrared vibration, $\nu = \wnat/(2\pi) \approx 1.0 \times 10^{13}\,\mathrm{Hz}$).
+
+**Result:** (a) $x_e = a$, $k_{\mathrm{eff}} = 2 U_0/a^2$, $\wnat = \sqrt{2 U_0/(m a^2)}$; (b) $k_{\mathrm{eff}} = 80\,\mathrm{N\,m^{-1}}$, $\wnat \approx 6.32 \times 10^{13}\,\mathrm{rad\,s^{-1}}$.
+
+</Solution>
+
+</Example>
+
+<Example id="ex-1-1-6" title="Pendulum period breakdown at 90° and LC circuit transfer">
+
+(a) A simple pendulum of length $\ell = 1.00\,\mathrm{m}$ swings where $g = 9.81\,\mathrm{m\,s^{-2}}$. Find its small-angle period $T_0 = 2\pi\sqrt{\ell/g}$, and use the series $T(\theta_0) \approx T_0(1 + \theta_0^2/16 + 11\,\theta_0^4/3072)$ to compute the percentage increase $(T - T_0)/T_0$ at $\theta_0 = 20^\circ$ and at $\theta_0 = 90^\circ$.
+
+(b) An electrical LC circuit combines an inductor $L = 25\,\mathrm{mH}$ with a capacitor $C = 10\,\mu\mathrm{F}$. Map $L\ddot{q} + q/C = 0$ onto $m\ddot{x} + kx = 0$ and find $\wnat$ and $T$.
+
+<Solution>
+
+**Given:** (a) $\ell = 1.00\,\mathrm{m}$, $g = 9.81\,\mathrm{m\,s^{-2}}$, $\theta_0 = 20^\circ = \pi/9\,\mathrm{rad}$ and $\theta_0 = 90^\circ = \pi/2\,\mathrm{rad}$; (b) $L = 25 \times 10^{-3}\,\mathrm{H}$, $C = 10 \times 10^{-6}\,\mathrm{F}$.
+
+**General law:** pendulum expansion around $T_0 = 2\pi\sqrt{\ell/g}$; LC analogy $m \to L$, $k \to 1/C$ giving $\wnat = 1/\sqrt{LC}$.
+
+**Symbolic result:**
+
+$$
+\frac{T(\theta_0) - T_0}{T_0} \approx \frac{\theta_0^2}{16} + \frac{11\,\theta_0^4}{3072}, \qquad \wnat = \frac{1}{\sqrt{LC}}, \qquad T = 2\pi\sqrt{LC}
+$$
+
+**Limit check:** as $\theta_0 \to 0$, the fractional pendulum shift vanishes and isochronism is recovered; doubling $\ell$, $L$, or $C$ slows the oscillation by $\sqrt{2}$. Note that $\theta_0$ in the series *must* be in radians — plugging degrees would give a nonsensical error thousands of times too big.
+
+**Units:** $[\sqrt{\ell/g}] = \sqrt{\mathrm{m}/(\mathrm{m\,s^{-2}})} = \mathrm{s}$; $[LC] = \mathrm{H}\cdot\mathrm{F} = (\mathrm{V\,s\,A^{-1}})(\mathrm{A\,s\,V^{-1}}) = \mathrm{s}^2 \implies [\wnat] = \mathrm{rad\,s^{-1}}$, $[T] = \mathrm{s}$.
+
+**Substitution:**
+
+(a) $T_0 = 2\pi\sqrt{1.00/9.81} \approx 2.01\,\mathrm{s}$. At $\theta_0 = 20^\circ = 0.349\,\mathrm{rad}$, $\theta_0^2/16 + 11\,\theta_0^4/3072 \approx 0.00762 + 0.00005 \approx 0.0077$ ($+0.77\%$, under $1\%$). At $\theta_0 = 90^\circ = \pi/2 \approx 1.571\,\mathrm{rad}$, $\theta_0^2/16 + 11\,\theta_0^4/3072 \approx 0.1542 + 0.0218 = 0.176$ ($+17.6\%$, close to the exact elliptic-integral value of $+18.0\%$).
+
+(b) $LC = (25 \times 10^{-3})(10 \times 10^{-6}) = 2.5 \times 10^{-7}\,\mathrm{s}^2 \implies \sqrt{LC} = 5.0 \times 10^{-4}\,\mathrm{s}$. Thus $\wnat = 1/(5.0 \times 10^{-4}) = 2.0 \times 10^3\,\mathrm{rad\,s^{-1}}$ and $T = 2\pi\sqrt{LC} = \pi \times 10^{-3}\,\mathrm{s} \approx 3.14\,\mathrm{ms}$.
+
+**Result:** (a) $T_0 \approx 2.01\,\mathrm{s}$; period increases by $+0.77\%$ at $20^\circ$ and by $+17.6\%$ (exact $+18.0\%$) at $90^\circ$; (b) $\wnat = 2.0 \times 10^3\,\mathrm{rad\,s^{-1}}$, $T \approx 3.14\,\mathrm{ms}$.
+
+</Solution>
+
+</Example>
+
+<Check
+  title="Check your understanding"
+  ids={['Q-1.1-double-amp', 'Q-1.1-turning-point', 'Q-1.1-energy-freq', 'Q-1.1-omega0-calc', 'Q-1.1-taylor-valley']}
+/>
+
+<Summary title="What we learned">
+
+- **One linear equation, one natural frequency:** Hooke's law $F = -kx$ gives $m\ddot{x} + kx = 0$, solved by $x(t) = A\cos(\wnat t + \varphi)$ with $\wnat = \sqrt{k/m}$ and $T = 2\pi\sqrt{m/k}$. The system sets $\wnat$; the initial conditions $(x_0, v_0)$ set $A = \sqrt{x_0^2 + (v_0/\wnat)^2}$ and $\varphi = \operatorname{atan2}(-v_0/\wnat, x_0)$.
+- **Isochronism is linearity in disguise:** doubling the amplitude doubles both distance and restoring force, leaving $T$ unchanged and doubling $v_{\max} = \wnat A$. Velocity leads position by a quarter cycle: speed peaks at equilibrium ($x = 0$), acceleration peaks at the turning points ($x = \pm A$).
+- **Constant energy, doubled frequency:** $K = \tfrac12 k A^2 \sin^2(\wnat t + \varphi)$ and $U = \tfrac12 k A^2 \cos^2(\wnat t + \varphi)$ each oscillate at $2\wnat$ (peaking twice per cycle), while $E = K + U = \tfrac12 k A^2$ stays strictly constant.
+- **Phase space and symplectic numerics:** constant energy traces a clockwise ellipse $\wnat^2 x^2 + v^2 = \wnat^2 A^2$ whose aspect ratio $v_{\max}/A$ equals $\wnat$. Symplectic velocity-Verlet keeps energy error bounded at $(\wnat\,\Delta t)^2/4$, whereas explicit Euler spirals outward.
+- **Every smooth valley is a spring near its bottom:** Taylor-expanding any stable potential $U(x)$ yields $k_{\mathrm{eff}} = U''(x_e)$ and $\wnat = \sqrt{U''(x_e)/m}$ for small oscillations (pendulums, LC circuits, molecular bonds). At large swings, discarded anharmonic terms break isochronism — e.g. $+18\%$ on the pendulum period at $90^\circ$.
+
+<Revisit id="pred-1-1" />
+
+</Summary>
+
+</Page>

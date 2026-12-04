@@ -1,0 +1,547 @@
+# Lesson 2.1 question bank (Damping, resonance & Q).
+# First six items are adapted from WaveLab's assessment/quizzes/02-damped-driven.en.yml (Q-02-1 … Q-02-6);
+# ids, answer keys and misconception indices are shared identically with the Hebrew bank.
+lang: en
+chapter: 2
+questions:
+  - id: Q-2.1-three-regimes
+    type: mc
+    level: basic
+    objectives: [OBJ-2.1-1]
+    prompt: >-
+      A mass of $2.0\,\mathrm{kg}$ sits on a spring of stiffness $8.0\,\mathrm{N\,m^{-1}}$ with a viscous damping coefficient of $b = 10.0\,\mathrm{kg\,s^{-1}}$. Which regime is this, and what does the free motion look like after the mass is displaced and released?
+    choices:
+      - text: >-
+          Overdamped — it creeps back to equilibrium without oscillating, crossing zero at most once.
+        correct: true
+        feedback: >-
+          Right. Critical damping is $b_c = 2\sqrt{mk} = 2\sqrt{16} = 8.0\,\mathrm{kg\,s^{-1}}$, and $10.0\,\mathrm{kg\,s^{-1}}$ is above it, so $\gamma = 5.0\,\mathrm{s^{-1}} > 2\wnat = 4.0\,\mathrm{s^{-1}}$. Both roots are real and negative: two decaying exponentials, no ringing. Increasing $b$ further makes the return slower, not faster.
+      - text: >-
+          Underdamped — it rings at a frequency slightly below $\sqrt{k/m}$ inside a decaying envelope.
+        feedback: >-
+          Check the boundary before choosing a regime: ringing requires $b < 2\sqrt{mk} = 8.0\,\mathrm{kg\,s^{-1}}$, whereas this system has $10.0\,\mathrm{kg\,s^{-1}}$. Comparing $b$ with $\sqrt{mk} = 4.0$ instead of $2\sqrt{mk}$ is the usual slip here.
+      - text: >-
+          Critically damped — $b$ is large enough that the motion just fails to oscillate, returning as fast as possible.
+        feedback: >-
+          Critical damping is one exact value, $b_c = 2\sqrt{mk} = 8.0\,\mathrm{kg\,s^{-1}}$, not an entire range above some threshold. At $10.0\,\mathrm{kg\,s^{-1}}$ the system is genuinely overdamped, which returns to equilibrium **more slowly** than critical damping, not faster.
+        misconception: MC-overdamped-fastest
+      - text: >-
+          It depends on the release amplitude — heavy damping only prevents oscillation at large displacements.
+        feedback: >-
+          The equation $m\ddot{x} + b\dot{x} + kx = 0$ is linear, so every release amplitude scales the same solution: the regime is fixed by $m$, $k$, and $b$ alone.
+
+  - id: Q-2.1-phase-at-w0
+    type: mc
+    level: basic
+    qualitative: true
+    objectives: [OBJ-2.1-2, OBJ-2.1-3]
+    prompt: >-
+      You drive a damped oscillator sinusoidally by hand. Compare the steady-state displacement with the driving force at three frequencies: far below $\wnat$, exactly at $\wnat$, and far above $\wnat$. What is the phase lag $\varphi_{\mathrm{lag}}$ in each case?
+    choices:
+      - text: >-
+          $0$, then $\pi/2$, then $\pi$ — in step, then a quarter cycle behind, then opposed.
+        correct: true
+        feedback: >-
+          Right, and each limit has a physical owner. Slowly ($\omega \ll \wnat$), the spring dominates and the mass sits where the force puts it. At $\omega = \wnat$, the real part $\wnat^2 - \omega^2$ vanishes and only the damping term survives, giving $\varphi_{\mathrm{lag}} = \pi/2$ exactly for any damping. Fast ($\omega \gg \wnat$), inertia dominates and the mass moves opposite the hand.
+      - text: >-
+          $0$ throughout — the mass always follows the force, and only the amplitude changes.
+        feedback: >-
+          With zero lag the drive could do no net work over a cycle in the steady state, leaving nothing to pay the damper. The phase lag is what lets energy flow in, peaking in effect at $\wnat$ where the force is in phase with the **velocity**.
+      - text: >-
+          $\pi/2$ throughout — the response always trails the driving force by a quarter cycle.
+        feedback: >-
+          A quarter cycle is the value at $\omega = \wnat$ **exactly**, for any damping — which makes $\varphi_{\mathrm{lag}} = \pi/2$ a sharp way to locate $\wnat$. Away from resonance the lag sweeps smoothly from $0$ to $\pi$.
+      - text: >-
+          $\pi$, then $\pi/2$, then $0$ — the lag shrinks as the drive gets faster.
+        feedback: >-
+          That reverses the sequence. Test the slow limit: push a mass very gradually and it moves where you push it ($\varphi_{\mathrm{lag}} \to 0$, not $\pi$). Lag grows with frequency as inertia progressively takes over.
+
+  - id: Q-2.1-peak-below-w0
+    type: mc
+    level: mid
+    qualitative: true
+    objectives: [OBJ-2.1-3]
+    prompt: >-
+      A damped oscillator is driven over a range of frequencies and its steady-state **displacement** amplitude $|X(\omega)|$ is recorded. At which frequency is this amplitude largest?
+    choices:
+      - text: >-
+          Slightly below $\wnat$, at $\omega_{\mathrm{peak}} = \wnat\sqrt{1 - 1/(2Q^2)}$ — and for $Q \le 1/\sqrt{2}$ there is no interior peak at all.
+        correct: true
+        feedback: >-
+          Right. Maximising $|X|$ minimises $(\wnat^2 - \omega^2)^2 + \gamma^2\omega^2$, yielding $\omega^2 = \wnat^2 - \gamma^2/2$. The shift is $0.06\%$ at $Q = 20$ — nearly invisible — and $6.5\%$ at $Q = 2$. Below $Q = 1/\sqrt{2}$ the square root has no real value and $|X(\omega)|$ falls monotonically from $F_0/k$.
+      - text: >-
+          Exactly at $\wnat = \sqrt{k/m}$, regardless of the damping.
+        feedback: >-
+          Exact $\wnat$ is where the **phase lag** equals $\pi/2$ and where the absorbed **power** peaks — both exact for any damping. The displacement amplitude shifts below $\wnat$ because its denominator carries an extra factor of $\omega$ that the power expression cancels.
+        misconception: MC-resonance-peak-at-omega0
+      - text: >-
+          Slightly above $\wnat$, because the drive must overcome damping before the mass responds.
+        feedback: >-
+          Damping shifts the displacement peak **down**, entering as $-\gamma^2/2$ under the square root. The peak that sits **above** $\wnat$ is the **acceleration** amplitude peak, at $\wnat/\sqrt{1 - 1/(2Q^2)}$.
+      - text: >-
+          At the damped free oscillation frequency $\omega_d = \sqrt{\wnat^2 - \gamma^2/4}$.
+        feedback: >-
+          Close, but off by a factor of two in the correction: free decay rings at $\omega_d = \sqrt{\wnat^2 - \gamma^2/4}$, whereas driven displacement peaks lower still at $\omega_{\mathrm{peak}} = \sqrt{\wnat^2 - \gamma^2/2}$. The three frequencies $\wnat$, $\omega_d$, and $\omega_{\mathrm{peak}}$ coincide only when $\gamma = 0$.
+
+  - id: Q-2.1-finite-resonance
+    type: mc
+    level: basic
+    qualitative: true
+    objectives: [OBJ-2.1-5]
+    prompt: >-
+      Starting from rest, you drive a damped oscillator at its exact natural frequency $\wnat$ and never stop. What happens to the oscillation amplitude?
+    choices:
+      - text: >-
+          It climbs toward $Q$ times the static deflection $F_0/k$ and settles there, taking about $Q/\pi$ periods.
+        correct: true
+        feedback: >-
+          Right. The resonant envelope grows as $Q(F_0/k)\left(1 - e^{-\gamma t/2}\right)$: resonance is $Q$-fold amplification, not divergence. The build-up time $2/\gamma$ is the same $2/\gamma$ that sets free ringdown duration, so a high-$Q$ oscillator is loud, selective, **and** slow.
+      - text: >-
+          It grows without limit — that is what resonance means.
+        feedback: >-
+          Unbounded growth happens only for an idealised **undamped** oscillator ($b = 0$). With any viscous damping, energy lost per cycle grows as amplitude squared while energy supplied grows only linearly, so the two balance at the finite amplitude $Q\,F_0/k$.
+        misconception: MC-resonance-grows-forever
+      - text: >-
+          It grows for a while and then collapses to zero, because the oscillator drifts out of step with the drive.
+        feedback: >-
+          At exact resonance the steady state stays locked at the drive frequency forever with a quarter-cycle lag. Beating and partial collapse occur when the drive is **detuned** from $\wnat$, not on resonance.
+      - text: >-
+          It reaches $F_0/k$, the same amplitude a slowly applied force would produce.
+        feedback: >-
+          $F_0/k$ is the static limit far **below** resonance, where the spring alone opposes the force. At $\wnat$, spring and inertia cancel exactly and only damping remains in the denominator, leaving $Q$ times as much.
+
+  - id: Q-2.1-q-bandwidth
+    type: numeric
+    level: basic
+    objectives: [OBJ-2.1-4, OBJ-2.1-6]
+    prompt: >-
+      A swept-frequency measurement of a resonator gives a power-response peak at $2400\,\mathrm{Hz}$ with a half-power full width (FWHM) of $30\,\mathrm{Hz}$. What is its quality factor $Q$?
+    answer: 80
+    unit: ''
+    tolerance: 0.03
+    correctFeedback: >-
+      $Q = f_0 / \Delta f = 2400 / 30 = 80$. Because $Q$ is dimensionless, the ratio is identical in hertz or in radians per second ($2\pi$ cancels between numerator and denominator).
+    wrongFeedback: >-
+      Use the bandwidth definition $Q = f_0 / \Delta f$, where $\Delta f$ is the **full** width at half maximum power.
+    commonWrong:
+      - value: 40
+        feedback: >-
+          You divided by twice the full width (or multiplied $\Delta f$ by $2$). Use $Q = f_0 / \Delta f = 2400 / 30 = 80$ directly with the **full** half-power width.
+      - value: 160
+        feedback: >-
+          $160$ divides $f_0$ by the **half**-width $\Delta f / 2 = 15\,\mathrm{Hz}$. The definition $Q = f_0 / \Delta f$ uses the **full** width between the two half-power points.
+      - value: 0.0125
+        feedback: >-
+          $0.0125 = 30 / 2400$ is the fractional bandwidth $\Delta f / f_0 = 1/Q$. Invert it to get $Q = 80$.
+
+  - id: Q-2.1-ringdown-cycles
+    type: numeric
+    level: mid
+    objectives: [OBJ-2.1-1, OBJ-2.1-4]
+    prompt: >-
+      A bell with quality factor $Q = 30$ is struck once. After roughly how many complete oscillations has its **amplitude** fallen to $1/e$ of its initial value?
+    answer: 9.55
+    unit: ''
+    tolerance: 0.03
+    correctFeedback: >-
+      Amplitude decays as $e^{-\gamma t/2}$, reaching $1/e$ at $t = 2/\gamma = 2Q/\wnat$. Dividing by the period $T = 2\pi/\wnat$ gives $N = Q/\pi = 30/\pi \approx 9.55$ oscillations.
+    wrongFeedback: >-
+      Set $e^{-\gamma t/2} = e^{-1}$ to find the amplitude decay time $t = 2/\gamma$, then divide by one period $T \approx 2\pi/\wnat$ using $Q = \wnat/\gamma$.
+    commonWrong:
+      - value: 4.77
+        feedback: >-
+          $Q/(2\pi) \approx 4.77$ oscillations is the time for the **energy** ($e^{-\gamma t}$) to fall to $1/e$. The **amplitude** decays half as fast ($e^{-\gamma t/2}$), so it lasts twice as long: $Q/\pi \approx 9.55$ cycles.
+      - value: 30
+        feedback: >-
+          $Q = 30$ is the number of **radians** of oscillation for the energy to decay to $1/e$ (not the number of full cycles for amplitude). Convert radians to cycles by dividing by $2\pi$ and account for the factor of $2$ between amplitude and energy.
+      - value: 19.1
+        feedback: >-
+          $2Q/\pi \approx 19.1$ overcounts by a factor of $2$: $t = 2/\gamma = 2Q/\wnat$, and dividing by $2\pi/\wnat$ cancels the $2$, leaving $Q/\pi \approx 9.55$.
+
+  - id: Q-2.1-overdamped-return
+    type: twotier
+    level: basic
+    qualitative: true
+    objectives: [OBJ-2.1-1]
+    prompt: >-
+      Two identical door closers have the same natural frequency $\wnat$ and are released from rest at the same open angle. Closer A is critically damped ($\gamma = 2\wnat$), while Closer B is heavily overdamped ($\gamma = 6\wnat$). Which door returns to the closed position faster without slamming past it?
+    choices:
+      - text: >-
+          Closer A (critically damped) returns faster than Closer B.
+        correct: true
+        feedback: >-
+          Right. Critical damping $\gamma = 2\wnat$ gives the fastest possible return to equilibrium without overshoot; cranking the damper up to $\gamma = 6\wnat$ makes the door creep shut more slowly.
+      - text: >-
+          Closer B (heavily overdamped) returns faster because stronger damping kills the motion sooner.
+        feedback: >-
+          Above critical damping, heavier viscous friction opposes the spring's pull back toward equilibrium, making the slow exponential tail decay **more slowly**, not faster.
+        misconception: MC-overdamped-fastest
+      - text: >-
+          Both return in the exact same time, because neither one oscillates.
+        feedback: >-
+          Avoiding oscillation is shared by both regimes, but their decay rates differ sharply: Closer A decays as $e^{-\wnat t}$, whereas Closer B's slow mode decays much more slowly.
+    reasonPrompt: >-
+      Why does the slower exponential behave that way?
+    reasons:
+      - text: >-
+          For $\gamma > 2\wnat$, the slower decay rate $|r_+| = \dfrac{\gamma}{2} - \sqrt{\dfrac{\gamma^2}{4} - \wnat^2} \approx \dfrac{\wnat^2}{\gamma}$ is smaller than $\wnat$ and shrinks further as $\gamma$ increases.
+        correct: true
+        feedback: >-
+          Exactly. At $\gamma = 6\wnat$, $|r_+| = (3 - \sqrt{8})\wnat \approx 0.172\,\wnat$, nearly six times slower than the critical decay rate $\wnat$.
+      - text: >-
+          For $\gamma > 2\wnat$, both decay rates exceed $\wnat$, so increasing $\gamma$ always accelerates the return.
+        feedback: >-
+          The **fast** root $|r_-| = \gamma/2 + \sqrt{\gamma^2/4 - \wnat^2}$ grows with $\gamma$, but their product is $|r_+||r_-| = \wnat^2$, so the **slow** root $|r_+|$ must shrink below $\wnat$ and dominates the return.
+      - text: >-
+          Both exponentials decay at the same rate $\gamma/2$, regardless of how large $\gamma$ is.
+        feedback: >-
+          Only the underdamped envelope and critical damping decay at rate $\gamma/2$. Once $\gamma > 2\wnat$, the square root becomes real and splits the two decay rates symmetrically above and below $\gamma/2$.
+
+  - id: Q-2.1-critical-b
+    type: numeric
+    level: basic
+    objectives: [OBJ-2.1-1]
+    prompt: >-
+      A block of mass $m = 4.0\,\mathrm{kg}$ is attached to a spring of stiffness $k = 9.0\,\mathrm{N\,m^{-1}}$. What damping coefficient $b$ makes the oscillator critically damped?
+    answer: 12
+    unit: kg/s
+    tolerance: 0.03
+    correctFeedback: >-
+      Critical damping occurs at $\gamma = 2\wnat$, so $b_c = 2m\wnat = 2\sqrt{mk} = 2\sqrt{4.0 \times 9.0} = 2 \times 6.0 = 12\,\mathrm{kg\,s^{-1}}$.
+    wrongFeedback: >-
+      Use the critical damping condition $\gamma = b/m = 2\wnat = 2\sqrt{k/m}$, which gives $b_c = 2\sqrt{mk}$.
+    commonWrong:
+      - value: 6
+        feedback: >-
+          $6.0 = \sqrt{mk}$ omits the factor of $2$ in $b_c = 2\sqrt{mk}$ (this would give $Q = 1$, which is underdamped).
+      - value: 3
+        feedback: >-
+          $3.0\,\mathrm{s^{-1}} = 2\wnat = \gamma_c$ is the critical damping **rate** $\gamma_c$. Multiply by $m = 4.0\,\mathrm{kg}$ to get $b_c = m\gamma_c = 12\,\mathrm{kg\,s^{-1}}$.
+      - value: 24
+        feedback: >-
+          $24 = 4\sqrt{mk}$ doubles the critical value (giving an overdamped system with $Q = 1/4$). Critical damping is $b_c = 2\sqrt{mk} = 12\,\mathrm{kg\,s^{-1}}$.
+
+  - id: Q-2.1-complex-amplitude-rule
+    type: mc
+    level: basic
+    objectives: [OBJ-2.1-2]
+    prompt: >-
+      Using the course convention $x(t) = \Real\!\left[X\,e^{-\ii\omega t}\right]$ and $F(t) = \Real\!\left[F_0\,e^{-\ii\omega t}\right]$, substitute into $m\ddot{x} + b\dot{x} + kx = F(t)$ and divide out $m\,e^{-\ii\omega t}$. Which algebraic equation for the complex amplitude $X$ results?
+    choices:
+      - text: >-
+          $\left(\wnat^2 - \omega^2 - \ii\gamma\omega\right) X = \dfrac{F_0}{m}$.
+        correct: true
+        feedback: >-
+          Right. Under $e^{-\ii\omega t}$, each derivative multiplies by $-\ii\omega$, so $\ddot{x} \to -\omega^2 X$ and $\dot{x} \to -\ii\omega X$. Dividing by $m$ with $\gamma = b/m$ and $\wnat^2 = k/m$ yields $(\wnat^2 - \omega^2 - \ii\gamma\omega)X = F_0/m$.
+      - text: >-
+          $\left(\wnat^2 - \omega^2 + \ii\gamma\omega\right) X = \dfrac{F_0}{m}$.
+        feedback: >-
+          Check the sign of the first derivative under WaveLab's convention $e^{-\ii\omega t}$: $\dfrac{d}{dt} e^{-\ii\omega t} = -\ii\omega e^{-\ii\omega t}$, giving $-\ii\gamma\omega$, not $+\ii\gamma\omega$ (the plus sign belongs to $e^{+\ii\omega t}$).
+      - text: >-
+          $\left(\wnat^2 + \omega^2 - \ii\gamma\omega\right) X = \dfrac{F_0}{m}$.
+        feedback: >-
+          The second derivative brings down $(-\ii\omega)^2 = \ii^2\omega^2 = -\omega^2$, not $+\omega^2$. That minus sign is what lets inertia cancel the spring at $\omega = \wnat$.
+      - text: >-
+          $\left(\wnat^2 - \omega^2 - \ii\gamma\right) X = \dfrac{F_0}{m}$.
+        feedback: >-
+          The damping force is $-b\dot{x}$, so differentiating $e^{-\ii\omega t}$ multiplies $\gamma$ by $-\ii\omega$, not just $-\ii$. Without the factor of $\omega$ the units would not even match ($\mathrm{s^{-1}}$ vs $\mathrm{s^{-2}}$).
+
+  - id: Q-2.1-high-freq-limit
+    type: mc
+    level: mid
+    qualitative: true
+    objectives: [OBJ-2.1-2, OBJ-2.1-3]
+    prompt: >-
+      A damped oscillator is driven far above its natural frequency ($\omega \gg \wnat$, and also $\omega \gg \gamma$). How does the steady-state complex amplitude $X(\omega)$ behave, and why does the mass move almost opposite to the driving force?
+    choices:
+      - text: >-
+          $X \approx -\dfrac{F_0}{m\omega^2}$: the $-\omega^2$ inertia term dominates the denominator, so the mass behaves nearly like a free mass accelerating in phase with $F$ — meaning its displacement is $\pi$ out of phase with $F$.
+        correct: true
+        feedback: >-
+          Exact. In $X = \dfrac{F_0/m}{\wnat^2 - \omega^2 - \ii\gamma\omega}$, the $-\omega^2$ term overwhelms both $\wnat^2$ and $-\ii\gamma\omega$, leaving $X \approx -F_0/(m\omega^2)$. A negative real phasor means $\varphi_{\mathrm{lag}} \to \pi$: for a free mass, $m\ddot{x} = F_0\cos\omega t$ integrates directly to $x = -(F_0/m\omega^2)\cos\omega t$.
+      - text: >-
+          $X \approx +\dfrac{F_0}{k}$: at high frequency the spring is stiffest, so the mass tracks the force in phase.
+        feedback: >-
+          $F_0/k$ is the **low**-frequency limit ($\omega \ll \wnat$), where acceleration is tiny and the spring balances the force. At $\omega \gg \wnat$ acceleration scales as $\omega^2$ and inertia takes over.
+      - text: >-
+          $X \approx \dfrac{\ii F_0}{m\gamma\omega}$: damping always grows fastest at high frequency, locking the phase lag at $\pi/2$.
+        feedback: >-
+          The damping term grows linearly as $\gamma\omega$, while the inertia term grows quadratically as $\omega^2$. At high enough $\omega$, $\omega^2$ always beats $\gamma\omega$, driving the lag from $\pi/2$ toward $\pi$.
+      - text: >-
+          $X \approx +\dfrac{F_0}{m\omega^2}$: inertia dominates, so displacement is small and in phase with the driving force.
+        feedback: >-
+          The magnitude $F_0/(m\omega^2)$ is right, but the sign is minus: $\ddot{x} = -\omega^2 x$ has the **opposite** sign from $x$, so when $m\ddot{x} \approx F$, the displacement $x$ opposes $F$ ($\varphi_{\mathrm{lag}} \to \pi$).
+
+  - id: Q-2.1-amplitude-at-w0
+    type: numeric
+    level: mid
+    objectives: [OBJ-2.1-2, OBJ-2.1-3]
+    prompt: >-
+      A driven damped oscillator has static deflection $F_0/k = 2.0\,\mathrm{mm}$ (the displacement under a steady force $F_0$) and quality factor $Q = 15$. What is its steady-state displacement amplitude $|X(\wnat)|$ when driven at its exact natural frequency $\omega = \wnat$?
+    answer: 30
+    unit: mm
+    tolerance: 0.03
+    correctFeedback: >-
+      At $\omega = \wnat$, $\wnat^2 - \omega^2 = 0$, so $|X(\wnat)| = \dfrac{F_0/m}{\gamma\wnat} = \dfrac{\wnat}{\gamma}\dfrac{F_0}{m\wnat^2} = Q\dfrac{F_0}{k} = 15 \times 2.0 = 30\,\mathrm{mm}$, exact with no approximation.
+    wrongFeedback: >-
+      Evaluate $|X(\omega)| = \dfrac{F_0/m}{\sqrt{(\wnat^2 - \omega^2)^2 + \gamma^2\omega^2}}$ at $\omega = \wnat$ and use $k = m\wnat^2$ and $Q = \wnat/\gamma$.
+    commonWrong:
+      - value: 2
+        feedback: >-
+          $2.0\,\mathrm{mm} = F_0/k$ is the static response at $\omega \to 0$. At $\omega = \wnat$, the spring and inertia cancel, amplifying the amplitude by a factor of $Q$.
+      - value: 15
+        feedback: >-
+          $15$ is the dimensionless amplification factor $Q$. Multiply by the static deflection $F_0/k = 2.0\,\mathrm{mm}$ to get $30\,\mathrm{mm}$.
+      - value: 21.2
+        feedback: >-
+          $21.2\,\mathrm{mm} = 30/\sqrt{2}$ is the amplitude at the **half-power** points, not at $\omega = \wnat$ itself.
+
+  - id: Q-2.1-peak-threshold
+    type: mc
+    level: bagrut
+    objectives: [OBJ-2.1-3]
+    prompt: >-
+      A damped oscillator has quality factor $Q = 0.60$, so it is still underdamped ($Q > 1/2$) and rings weakly when released. If you now drive it sinusoidally at constant force amplitude $F_0$ across all frequencies $\omega \ge 0$, where does its steady-state displacement amplitude $|X(\omega)|$ reach its maximum?
+    choices:
+      - text: >-
+          At $\omega = 0$ (the static value $F_0/k$): because $Q = 0.60 < 1/\sqrt{2} \approx 0.707$, $|X(\omega)|$ falls monotonically with $\omega$ and has no resonance peak.
+        correct: true
+        feedback: >-
+          Right. An interior peak requires $1 - 1/(2Q^2) > 0$, i.e. $Q > 1/\sqrt{2} \approx 0.707$. Between $Q = 0.5$ and $Q = 0.707$, the system is **underdamped** in free decay yet has **no displacement resonance peak** when driven — it acts as a low-pass filter.
+      - text: >-
+          At $\omega = \wnat$, with peak height $0.60\,F_0/k$.
+        feedback: >-
+          $|X(\wnat)|$ is indeed $0.60\,F_0/k$, which is **smaller** than the static value $F_0/k$ at $\omega = 0$! That immediately proves $\omega = \wnat$ cannot be the maximum.
+        misconception: MC-resonance-peak-at-omega0
+      - text: >-
+          At $\omega_d = \wnat\sqrt{1 - 1/(4Q^2)} \approx 0.55\,\wnat$, because any underdamped system resonates at its damped free frequency.
+        feedback: >-
+          $\omega_d$ is real for $Q > 0.5$, but the driven amplitude peak sits at $\omega_{\mathrm{peak}} = \wnat\sqrt{1 - 1/(2Q^2)}$, which disappears earlier, at $Q = 1/\sqrt{2} \approx 0.707$.
+      - text: >-
+          At $\omega = \wnat\sqrt{1/(2Q^2) - 1} \approx 0.62\,\wnat$, flipping the sign inside the square root.
+        feedback: >-
+          When $1 - 1/(2Q^2) < 0$, the derivative of the denominator $(\wnat^2 - \omega^2)^2 + \gamma^2\omega^2$ with respect to $\omega^2$ is strictly positive for all $\omega > 0$, so $|X(\omega)|$ only decreases as $\omega$ increases from $0$.
+
+  - id: Q-2.1-three-q-methods
+    type: multi
+    level: mid
+    qualitative: true
+    objectives: [OBJ-2.1-4]
+    prompt: >-
+      For a lightly damped linear oscillator ($Q \gg 1$) with viscous damping, which of the following experimental procedures correctly yield the quality factor $Q$?
+    choices:
+      - text: >-
+          Measure the free energy ringdown $E(t) = E_0 e^{-\gamma t}$ and compute $Q = \wnat/\gamma$.
+        correct: true
+        feedback: >-
+          True. Time-domain energy decay directly gives $\gamma$, and $Q = \wnat/\gamma$.
+      - text: >-
+          Sweep the drive frequency, find the full width $\Delta\omega$ between the two half-power frequencies where $\langle P\rangle = \tfrac12\langle P\rangle_{\max}$, and compute $Q = \wnat/\Delta\omega$.
+        correct: true
+        feedback: >-
+          True. The half-power full width equals $\gamma$, so $\wnat/\Delta\omega = \wnat/\gamma = Q$.
+      - text: >-
+          Sweep the drive frequency, measure the slope $d\varphi_{\mathrm{lag}}/d\omega$ at the frequency where $\varphi_{\mathrm{lag}} = \pi/2$, and compute $Q = \dfrac{\wnat}{2}\left.\dfrac{d\varphi_{\mathrm{lag}}}{d\omega}\right|_{\wnat}$.
+        correct: true
+        feedback: >-
+          True. Differentiating $\tan\varphi_{\mathrm{lag}} = \gamma\omega/(\wnat^2 - \omega^2)$ at $\omega = \wnat$ gives $d\varphi_{\mathrm{lag}}/d\omega = 2/\gamma$, so $(\wnat/2)(2/\gamma) = \wnat/\gamma = Q$.
+      - text: >-
+          Find the full width $\Delta\omega_{1/2}$ between the two frequencies where the **amplitude** $|X|$ falls to **half** its peak value, and compute $Q = \wnat/\Delta\omega_{1/2}$.
+        correct: false
+        feedback: >-
+          False. Half **power** corresponds to $|X| = |X|_{\max}/\sqrt{2} \approx 0.707\,|X|_{\max}$, not $\tfrac12|X|_{\max}$. At half amplitude the power has fallen to $1/4$, making the width $\sqrt{3}\,\gamma$ instead of $\gamma$.
+
+  - id: Q-2.1-phase-slope-q
+    type: numeric
+    level: bagrut
+    objectives: [OBJ-2.1-4]
+    prompt: >-
+      A swept-phase measurement of a resonator shows that the phase lag crosses $\varphi_{\mathrm{lag}} = \pi/2$ at $\wnat = 200\,\mathrm{rad\,s^{-1}}$ with slope $\left.\dfrac{d\varphi_{\mathrm{lag}}}{d\omega}\right|_{\wnat} = 0.40\,\mathrm{s}$. What is the resonator's quality factor $Q$?
+    answer: 40
+    unit: ''
+    tolerance: 0.03
+    correctFeedback: >-
+      Using $Q = \dfrac{\wnat}{2}\left.\dfrac{d\varphi_{\mathrm{lag}}}{d\omega}\right|_{\wnat} = \dfrac{200}{2} \times 0.40 = 40$. Equivalently, $d\varphi_{\mathrm{lag}}/d\omega = 2/\gamma \implies \gamma = 5.0\,\mathrm{s^{-1}}$ and $Q = 200/5.0 = 40$.
+    wrongFeedback: >-
+      At resonance, $\left.\dfrac{d\varphi_{\mathrm{lag}}}{d\omega}\right|_{\wnat} = \dfrac{2}{\gamma} = \dfrac{2Q}{\wnat}$, so $Q = \dfrac{\wnat}{2}\left.\dfrac{d\varphi_{\mathrm{lag}}}{d\omega}\right|_{\wnat}$.
+    commonWrong:
+      - value: 80
+        feedback: >-
+          $80 = \wnat\,(d\varphi_{\mathrm{lag}}/d\omega)$ omits the factor of $1/2$: the phase slope at resonance is $2/\gamma = 2Q/\wnat$, not $Q/\wnat$.
+      - value: 20
+        feedback: >-
+          You divided by an extra factor of $2$. Since $d\varphi_{\mathrm{lag}}/d\omega = 2/\gamma$, we have $Q = (\wnat/2)(0.40) = 40$.
+      - value: 500
+        feedback: >-
+          $500 = 200 / 0.40$ divided by the phase slope instead of multiplying. A **steeper** phase transition means a **sharper**, higher-$Q$ resonator, so $Q$ is proportional to $d\varphi_{\mathrm{lag}}/d\omega$.
+
+  - id: Q-2.1-transient-instant
+    type: twotier
+    level: basic
+    qualitative: true
+    objectives: [OBJ-2.1-5]
+    prompt: >-
+      A lightly damped resonator ($Q = 50$) sits motionless at equilibrium ($x = 0$, $\dot{x} = 0$). At $t = 0$ you switch on a sinusoidal drive $F_0\cos\wnat t$. Does the resonator immediately oscillate at its steady-state amplitude $Q\,F_0/k$?
+    choices:
+      - text: >-
+          No — it starts at zero amplitude and builds up smoothly toward $Q\,F_0/k$ over roughly $Q/\pi \approx 16$ cycles.
+        correct: true
+        feedback: >-
+          Right. The oscillator cannot teleport to amplitude $Q\,F_0/k$ at $t = 0$; it takes time $\sim 2/\gamma$ (about $Q/\pi \approx 16$ periods) for the transient to fade and the steady state to take over.
+      - text: >-
+          Yes — switching on a sinusoidal force immediately puts the oscillator into the steady-state motion $|X|\cos(\wnat t - \pi/2)$.
+        feedback: >-
+          The steady state alone has velocity $\dot{x}(0) = \wnat|X| \ne 0$, which violates the initial condition $\dot{x}(0) = 0$. A decaying transient must cancel it at $t = 0$.
+        misconception: MC-steady-instant
+      - text: >-
+          No — it reaches $Q\,F_0/k$ after exactly one period $T = 2\pi/\wnat$, regardless of $Q$.
+        feedback: >-
+          One period only supplies a small fraction $\sim \pi/Q$ of the steady-state amplitude. Higher $Q$ means larger final amplitude **and** proportionally more cycles to build it up.
+    reasonPrompt: >-
+      What guarantees that the motion starts from rest and takes about $2/\gamma$ to settle?
+    reasons:
+      - text: >-
+          The full solution is the steady state **plus** a decaying homogeneous transient $e^{-\gamma t/2}(A\cos\omega_d t + B\sin\omega_d t)$ whose constants $A, B$ are set to satisfy $x(0) = 0, \dot{x}(0) = 0$; that transient dies on the timescale $2/\gamma$.
+        correct: true
+        feedback: >-
+          Exactly. At $t = 0$ the transient cancels the steady state, and as $e^{-\gamma t/2}$ decays away the full motion reveals the steady state underneath.
+      - text: >-
+          Because the differential equation is linear, the steady-state particular solution already satisfies every possible initial condition.
+        feedback: >-
+          A particular solution has **no** free constants; satisfying arbitrary $(x_0, v_0)$ always requires adding the homogeneous (transient) solution.
+      - text: >-
+          The drive force itself ramps up slowly from zero over a time $2/\gamma$.
+        feedback: >-
+          Even when $F_0\cos\wnat t$ switches on instantaneously at full strength at $t = 0$, the oscillator's own inertia and finite damping create the $2/\gamma$ build-up time.
+
+  - id: Q-2.1-transient-q-tradeoff
+    type: mc
+    level: mid
+    qualitative: true
+    objectives: [OBJ-2.1-5]
+    prompt: >-
+      You halve the damping coefficient $b$ of a lightly damped oscillator while keeping $m$, $k$, and $F_0$ unchanged, and drive it from rest at $\omega = \wnat$. How do the steady-state amplitude and the transient build-up time $2/\gamma$ change?
+    choices:
+      - text: >-
+          Both the steady-state amplitude and the build-up time **double**.
+        correct: true
+        feedback: >-
+          Right. Halving $b$ halves $\gamma$ and doubles $Q = \wnat/\gamma$: steady-state amplitude $Q\,F_0/k$ doubles, and takeover time $2/\gamma = 2Q/\wnat$ also doubles. Higher gain is paid for in slower response.
+      - text: >-
+          The steady-state amplitude doubles, while the build-up time is **halved** (less friction means faster response).
+        feedback: >-
+          Less damping means the transient dies **more slowly** ($e^{-\gamma t/2}$ fades on time $2/\gamma$). Cutting $b$ in half doubles the time needed to reach the new, larger steady state.
+      - text: >-
+          The steady-state amplitude doubles, while the build-up time remains zero because the drive immediately sets the steady state.
+        feedback: >-
+          The steady state never appears instantaneously from rest; the transient always decays on the finite timescale $2/\gamma$, which doubles when $b$ is halved.
+        misconception: MC-steady-instant
+      - text: >-
+          The steady-state amplitude grows without bound once $b$ is reduced, so no build-up time exists.
+        feedback: >-
+          Halving $b$ leaves $b > 0$, so the steady state remains finite at $2Q\,F_0/k$. Divergence happens only at $b = 0$ identically.
+        misconception: MC-resonance-grows-forever
+
+  - id: Q-2.1-rank-takeover
+    type: rank
+    level: mid
+    objectives: [OBJ-2.1-5, OBJ-2.1-4]
+    prompt: >-
+      Four lightly damped oscillators all share the same natural frequency $\wnat = 10\,\mathrm{rad\,s^{-1}}$ and are driven from rest at $\wnat$. Rank them from **longest** to **shortest** transient takeover time $\tau = 2/\gamma$ (tie any with equal takeover times).
+    items:
+      - id: a
+        label: >-
+          Quality factor $Q = 40$
+      - id: b
+        label: >-
+          Damping rate $\gamma = 0.50\,\mathrm{s^{-1}}$
+      - id: c
+        label: >-
+          Half-power bandwidth $\Delta\omega = 0.50\,\mathrm{rad\,s^{-1}}$
+      - id: d
+        label: >-
+          Quality factor $Q = 10$
+    order:
+      - a
+      - [b, c]
+      - d
+    correctFeedback: >-
+      Right. Using $\gamma = \wnat/Q = \Delta\omega$ and $\tau = 2/\gamma$: (a) $\gamma = 0.25\,\mathrm{s^{-1}} \implies \tau = 8.0\,\mathrm{s}$; (b) and (c) both have $\gamma = 0.50\,\mathrm{s^{-1}}$ ($Q = 20$) $\implies \tau = 4.0\,\mathrm{s}$ (tied); (d) $\gamma = 1.0\,\mathrm{s^{-1}} \implies \tau = 2.0\,\mathrm{s}$.
+    wrongFeedback: >-
+      Convert each description to $\gamma$ using $Q = \wnat/\gamma$ and $\Delta\omega = \gamma$, then compare $\tau = 2/\gamma$ (smaller $\gamma$ means longer takeover time).
+
+  - id: Q-2.1-lorentzian-power-peak
+    type: mc
+    level: mid
+    qualitative: true
+    objectives: [OBJ-2.1-6, OBJ-2.1-3]
+    prompt: >-
+      A damped oscillator with $Q = 2$ is driven across frequencies $\omega > 0$ at fixed force amplitude $F_0$. Compare the frequency where the steady-state **displacement** amplitude $|X(\omega)|$ peaks with the frequency where the cycle-averaged absorbed **power** $\langle P(\omega)\rangle$ peaks.
+    choices:
+      - text: >-
+          Displacement amplitude peaks **below** $\wnat$ (at $\omega_{\mathrm{peak}} \approx 0.935\,\wnat$), whereas absorbed power peaks **exactly** at $\wnat$.
+        correct: true
+        feedback: >-
+          Right. $\langle P\rangle = \tfrac12\gamma m\omega^2|X|^2 = \dfrac{F_0^2\gamma}{2m}\dfrac{1}{(\wnat^2/\omega - \omega)^2 + \gamma^2}$, whose denominator is smallest at $\omega = \wnat$ for **any** damping, while $|X|$ lacks the numerator $\omega^2$ and peaks lower at $\wnat\sqrt{1 - 1/(2Q^2)}$.
+      - text: >-
+          Both displacement amplitude and absorbed power peak **exactly** at $\wnat$.
+        feedback: >-
+          Absorbed power does peak at exact $\wnat$, but displacement amplitude shifts below $\wnat$: at $Q = 2$, $\omega_{\mathrm{peak}} = \wnat\sqrt{7/8} \approx 0.935\,\wnat$, a $6.5\%$ downward shift.
+        misconception: MC-resonance-peak-at-omega0
+      - text: >-
+          Both displacement amplitude and absorbed power peak **below** $\wnat$, at the same frequency $\omega_{\mathrm{peak}}$.
+        feedback: >-
+          Power is proportional to velocity squared ($\omega^2|X|^2$), not displacement squared ($|X|^2$). The extra $\omega^2$ factor pulls the power peak back up to **exact** $\wnat$.
+      - text: >-
+          Displacement amplitude peaks at $\wnat$, whereas absorbed power peaks **above** $\wnat$.
+        feedback: >-
+          The quantity that peaks above $\wnat$ is **acceleration** amplitude $\omega^2|X|$. Power ($\propto \omega^2|X|^2$) peaks at exact $\wnat$, and displacement ($|X|$) peaks below $\wnat$.
+
+  - id: Q-2.1-lorentzian-half-power
+    type: mc
+    level: bagrut
+    objectives: [OBJ-2.1-6]
+    prompt: >-
+      Near resonance, a high-$Q$ cavity's absorbed power follows the Lorentzian curve $\langle P(\omega)\rangle = P_{\max}\,\dfrac{(\gamma/2)^2}{(\omega - \wnat)^2 + (\gamma/2)^2}$. If you detune the drive away from $\wnat$ by one **full** linewidth, $|\omega - \wnat| = \gamma$, what fraction of $P_{\max}$ is absorbed?
+    choices:
+      - text: >-
+          $1/5$ ($20\%$ of $P_{\max}$).
+        correct: true
+        feedback: >-
+          Right. Substituting $|\omega - \wnat| = \gamma$ gives $\dfrac{(\gamma/2)^2}{\gamma^2 + (\gamma/2)^2} = \dfrac{1/4}{1 + 1/4} = \dfrac{1}{5}$. Half-power occurs at half a linewidth away ($|\omega - \wnat| = \gamma/2$), so one full linewidth away is already down to $20\%$.
+      - text: >-
+          $1/2$ ($50\%$ of $P_{\max}$).
+        feedback: >-
+          $50\%$ occurs at $|\omega - \wnat| = \gamma/2$ (**half** the full width on each side of $\wnat$). Moving a full $\gamma$ away from $\wnat$ puts you twice as far out, giving $1/5$.
+      - text: >-
+          $1/4$ ($25\%$ of $P_{\max}$).
+        feedback: >-
+          $1/4$ drops the $+(\gamma/2)^2$ term in the denominator. Keeping both terms gives $\dfrac{1/4}{1 + 1/4} = \dfrac{1}{5}$.
+      - text: >-
+          $1/\sqrt{2}$ (about $71\%$ of $P_{\max}$).
+        feedback: >-
+          $1/\sqrt{2}$ is the **amplitude** ratio at the half-power point ($|\omega - \wnat| = \gamma/2$). Here we ask for the **power** ratio at $|\omega - \wnat| = \gamma$.
+
+  - id: Q-2.1-rlc-analogy
+    type: numeric
+    level: bagrut
+    objectives: [OBJ-2.1-6]
+    prompt: >-
+      A series $RLC$ circuit satisfies $L\ddot{q} + R\dot{q} + q/C = V_0\cos\omega t$ with $L = 4.0\,\mathrm{mH}$, $C = 25\,\mathrm{nF}$, and $R = 10\,\Omega$. Using the mechanical-to-electrical analogy ($m \to L$, $b \to R$, $k \to 1/C$), what is the circuit's quality factor $Q$?
+    answer: 40
+    unit: ''
+    tolerance: 0.03
+    correctFeedback: >-
+      $\wnat = 1/\sqrt{LC} = 1/\sqrt{(4.0\times 10^{-3})(25\times 10^{-9})} = 1.0\times 10^5\,\mathrm{rad\,s^{-1}}$ and $\gamma = R/L = 10/(4.0\times 10^{-3}) = 2500\,\mathrm{s^{-1}}$, so $Q = \wnat/\gamma = \dfrac{1}{R}\sqrt{\dfrac{L}{C}} = 40$.
+    wrongFeedback: >-
+      Translate $Q = \sqrt{mk}/b$ using $m \to L$, $b \to R$, and $k \to 1/C$, giving $Q = \dfrac{1}{R}\sqrt{\dfrac{L}{C}} = \dfrac{\wnat L}{R}$.
+    commonWrong:
+      - value: 0.025
+        feedback: >-
+          $0.025 = 1/40$ is $1/Q = R\sqrt{C/L}$. Higher resistance $R$ means heavier damping and **lower** $Q$, so $R$ belongs in the denominator.
+      - value: 20
+        feedback: >-
+          Check the factor of $2$: $\gamma = R/L$ (not $2R/L$), so $Q = \wnat/\gamma = \wnat L / R = 40$.
+      - value: 80
+        feedback: >-
+          Check the factor of $2$: $\gamma = R/L$ (not $R/(2L)$), so $Q = \wnat L / R = 40$.

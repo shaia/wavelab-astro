@@ -1,0 +1,333 @@
+# Lesson 2.1 workbook (Damping, resonance & Q).
+# Practice problems W-2.1-07, W-2.1-08, W-2.1-09 adapt WaveLab's Q-02-7 and Problems 5–6;
+# challenge problems are adapted from MIT 8.03SC Physics III: Vibrations and Waves (OCW, Fall 2016).
+# Ids, levels, qualitative flags, objectives and solution step kinds match the Hebrew workbook identically.
+lang: en
+lesson: '2.1'
+practice:
+  - id: W-2.1-01
+    level: basic
+    qualitative: true
+    objectives: [OBJ-2.1-1]
+    prompt: >-
+      Many people assume that cranking up the damping constant $b$ beyond critical damping makes a displaced oscillator return to equilibrium even faster. Using the two characteristic roots $r_\pm = -\dfrac{\gamma}{2} \pm \sqrt{\dfrac{\gamma^2}{4} - \wnat^2}$ for $\gamma > 2\wnat$, explain why heavy overdamping actually slows the return instead of speeding it up.
+    answer: >-
+      Above critical damping ($\gamma > 2\wnat$), the two roots split around $-\gamma/2$ while obeying $r_+ r_- = \wnat^2$. As $\gamma$ grows, the fast root $|r_-| \approx \gamma$ grows but the slow root $|r_+| \approx \wnat^2/\gamma$ shrinks below $\wnat$ and governs the long-time tail, so the mass creeps back more slowly than at critical damping ($|r_c| = \wnat$).
+    solution:
+      - kind: law
+        text: >-
+          For $m\ddot{x} + b\dot{x} + kx = 0$ with $\gamma = b/m$ and $\wnat = \sqrt{k/m}$, the overdamped solution ($\gamma > 2\wnat$) is $x(t) = c_+ e^{r_+ t} + c_- e^{r_- t}$, where $r_\pm = -\dfrac{\gamma}{2} \pm \sqrt{\dfrac{\gamma^2}{4} - \wnat^2}$ and $r_+ r_- = \wnat^2$.
+      - kind: reasoning
+        text: >-
+          Physically, heavy viscous drag resists the velocity that the spring tries to generate to pull the mass home. Mathematically, the rapid term $e^{r_- t}$ dies quickly, leaving the slower exponential $e^{r_+ t}$ to control how long the displacement stays nonzero. Because the product $|r_+||r_-| = \wnat^2$ is fixed while $|r_-| > \wnat$, we always have $|r_+| < \wnat$, so any overdamped system decays more slowly than critical damping ($e^{-\wnat t}$).
+      - kind: limit
+        text: >-
+          For $\gamma \gg 2\wnat$, $|r_-| \approx \gamma$ and $|r_+| = \wnat^2 / |r_-| \approx \wnat^2/\gamma = k/b$: doubling the damping coefficient $b$ halves the return rate and doubles the settling time.
+      - kind: result
+        text: >-
+          Critical damping ($\gamma = 2\wnat$) yields the fastest non-oscillating return; increasing $\gamma$ further shrinks the controlling decay rate $|r_+| \approx \wnat^2/\gamma$, making the mass creep back more slowly.
+
+  - id: W-2.1-02
+    level: basic
+    objectives: [OBJ-2.1-1]
+    prompt: >-
+      A block of mass $m = 2.0\,\mathrm{kg}$ is attached to a spring of stiffness $k = 50\,\mathrm{N\,m^{-1}}$ with viscous damping coefficient $b$.
+      (a) Compute the undamped natural frequency $\wnat$ and the critical damping coefficient $b_c$.
+      (b) Classify the regime and find $\gamma$ together with either the damped frequency $\omega_d$ or the real decay rates $r_\pm$ for two settings: $b = 12\,\mathrm{kg\,s^{-1}}$ and $b = 52\,\mathrm{kg\,s^{-1}}$.
+    answer: >-
+      (a) $\wnat = 5.0\,\mathrm{rad\,s^{-1}}$, $b_c = 20\,\mathrm{kg\,s^{-1}}$. (b) At $b = 12\,\mathrm{kg\,s^{-1}}$: underdamped, $\gamma = 6.0\,\mathrm{s^{-1}}$, $\omega_d = 4.0\,\mathrm{rad\,s^{-1}}$. At $b = 52\,\mathrm{kg\,s^{-1}}$: overdamped, $\gamma = 26\,\mathrm{s^{-1}}$, $r_+ = -1.0\,\mathrm{s^{-1}}$ and $r_- = -25\,\mathrm{s^{-1}}$.
+    solution:
+      - kind: law
+        text: >-
+          $\wnat = \sqrt{k/m}$, $\gamma = b/m$, critical damping at $\gamma_c = 2\wnat$ ($b_c = 2\sqrt{mk}$), $\omega_d = \sqrt{\wnat^2 - \gamma^2/4}$ (underdamped), and $r_\pm = -\gamma/2 \pm \sqrt{\gamma^2/4 - \wnat^2}$ (overdamped).
+      - kind: substitution
+        text: >-
+          (a) $\wnat = \sqrt{50/2.0} = \sqrt{25} = 5.0\,\mathrm{rad\,s^{-1}}$, so $2\wnat = 10\,\mathrm{s^{-1}}$ and $b_c = 2\sqrt{2.0 \times 50} = 20\,\mathrm{kg\,s^{-1}}$.
+          (b) For $b = 12\,\mathrm{kg\,s^{-1}}$: $\gamma = 12/2.0 = 6.0\,\mathrm{s^{-1}} < 10\,\mathrm{s^{-1}}$ (underdamped), so $\omega_d = \sqrt{5.0^2 - 3.0^2} = \sqrt{16} = 4.0\,\mathrm{rad\,s^{-1}}$.
+          For $b = 52\,\mathrm{kg\,s^{-1}}$: $\gamma = 52/2.0 = 26\,\mathrm{s^{-1}} > 10\,\mathrm{s^{-1}}$ (overdamped), so $r_\pm = -13 \pm \sqrt{13^2 - 5.0^2} = -13 \pm 12$, giving $r_+ = -1.0\,\mathrm{s^{-1}}$ and $r_- = -25\,\mathrm{s^{-1}}$ (check: $r_+ r_- = 25 = \wnat^2$).
+      - kind: units
+        text: >-
+          $[\sqrt{\mathrm{N\,m^{-1}}/\mathrm{kg}}] = [\mathrm{s^{-1}}]$ for $\wnat, \omega_d$; $[\mathrm{kg\,s^{-1}}/\mathrm{kg}] = [\mathrm{s^{-1}}]$ for $\gamma, r_\pm$; $[\sqrt{\mathrm{kg\cdot N\,m^{-1}}}] = [\mathrm{kg\,s^{-1}}]$ for $b_c$.
+      - kind: result
+        text: >-
+          (a) $\wnat = 5.0\,\mathrm{rad\,s^{-1}}$, $b_c = 20\,\mathrm{kg\,s^{-1}}$. (b) $b = 12\,\mathrm{kg\,s^{-1}}$: underdamped with $\gamma = 6.0\,\mathrm{s^{-1}}$, $\omega_d = 4.0\,\mathrm{rad\,s^{-1}}$; $b = 52\,\mathrm{kg\,s^{-1}}$: overdamped with $\gamma = 26\,\mathrm{s^{-1}}$, $r_+ = -1.0\,\mathrm{s^{-1}}$, $r_- = -25\,\mathrm{s^{-1}}$.
+
+  - id: W-2.1-03
+    level: basic
+    qualitative: true
+    objectives: [OBJ-2.1-2, OBJ-2.1-3]
+    prompt: >-
+      Explain in words which physical term in $m\ddot{x} + b\dot{x} + kx = F_0\cos\omega t$ dominates in the three frequency limits ($\omega \ll \wnat$, $\omega = \wnat$, and $\omega \gg \wnat$), why the steady-state phase lag $\varphi_{\mathrm{lag}}$ progresses $0 \to \pi/2 \to \pi$, and why pushing a playground swing at the right rhythm corresponds to a quarter-cycle lag of displacement behind force.
+    answer: >-
+      Below $\wnat$, the spring balances the force ($\varphi_{\mathrm{lag}} \to 0$). At $\wnat$, spring and inertia cancel so only damping opposes the drive ($\varphi_{\mathrm{lag}} = \pi/2$), putting the force in phase with velocity for maximum power input — just like pushing a swing forward as it moves forward through the bottom. Above $\wnat$, inertia dominates ($\varphi_{\mathrm{lag}} \to \pi$).
+    solution:
+      - kind: law
+        text: >-
+          In complex-amplitude form, $\left(\wnat^2 - \omega^2 - \ii\gamma\omega\right)X = F_0/m$, where $\wnat^2$ is the spring term, $-\omega^2$ is inertia, and $-\ii\gamma\omega$ is damping.
+      - kind: reasoning
+        text: >-
+          When $\omega \ll \wnat$, both $\omega^2$ and $\gamma\omega$ are tiny compared to $\wnat^2$, so $kx \approx F(t)$: the mass tracks the slow push in phase ($\varphi_{\mathrm{lag}} \to 0$). At $\omega = \wnat$, $\wnat^2 - \omega^2 = 0$ cancels spring against inertia, leaving $b\dot{x} = F(t)$: the force is strictly in phase with the **velocity** $\dot{x}$, which leads displacement $x$ by a quarter cycle — so displacement lags force by $\varphi_{\mathrm{lag}} = \pi/2$. On a swing, pushing forward just as the swing sweeps forward through equilibrium means pushing in phase with velocity (maximising $F\dot{x} \ge 0$ every moment), which is a $\pi/2$ lag of displacement behind force. Finally, for $\omega \gg \wnat$, $-\omega^2$ overwhelms the other terms, so $m\ddot{x} \approx F(t)$: since acceleration opposes displacement ($\ddot{x} = -\omega^2 x$), displacement lags the force by $\varphi_{\mathrm{lag}} \to \pi$.
+      - kind: result
+        text: >-
+          Spring ($\omega \ll \wnat$, lag $0$) $\to$ damping ($\omega = \wnat$, lag $\pi/2$, force in phase with velocity for peak work) $\to$ inertia ($\omega \gg \wnat$, lag $\pi$).
+
+  - id: W-2.1-04
+    level: mid
+    objectives: [OBJ-2.1-2, OBJ-2.1-3]
+    prompt: >-
+      A damped oscillator of mass $m = 0.25\,\mathrm{kg}$, natural frequency $\wnat = 20\,\mathrm{rad\,s^{-1}}$, and damping rate $\gamma = 2.0\,\mathrm{s^{-1}}$ is driven by $F(t) = (4.0\,\mathrm{N})\cos\omega t$.
+      (a) Find the spring constant $k$, the quality factor $Q$, and the static deflection $F_0/k$.
+      (b) Using $X(\omega) = \dfrac{F_0/m}{\wnat^2 - \omega^2 - \ii\gamma\omega}$, compute the steady-state displacement amplitude $|X|$ and phase lag $\varphi_{\mathrm{lag}}$ at $\omega = 20\,\mathrm{rad\,s^{-1}}$ and at $\omega = 25\,\mathrm{rad\,s^{-1}}$.
+    answer: >-
+      (a) $k = 100\,\mathrm{N\,m^{-1}}$, $Q = 10$, $F_0/k = 4.0\,\mathrm{cm}$. (b) At $\omega = 20\,\mathrm{rad\,s^{-1}}$: $|X| = 40\,\mathrm{cm}$, $\varphi_{\mathrm{lag}} = \pi/2$ ($90^\circ$). At $\omega = 25\,\mathrm{rad\,s^{-1}}$: $|X| = 6.94\,\mathrm{cm}$, $\varphi_{\mathrm{lag}} = 2.92\,\mathrm{rad}$ ($167.5^\circ$).
+    solution:
+      - kind: law
+        text: >-
+          $k = m\wnat^2$, $Q = \wnat/\gamma$, $|X(\omega)| = \dfrac{F_0/m}{\sqrt{(\wnat^2 - \omega^2)^2 + \gamma^2\omega^2}}$, and $\tan\varphi_{\mathrm{lag}} = \dfrac{\gamma\omega}{\wnat^2 - \omega^2}$ with $\varphi_{\mathrm{lag}} \in (0, \pi)$.
+      - kind: manipulation
+        text: >-
+          Note $F_0/m = 4.0/0.25 = 16\,\mathrm{m\,s^{-2}}$ and $\wnat^2 = 400\,\mathrm{s^{-2}}$. At $\omega > \wnat$, $\wnat^2 - \omega^2 < 0$ while $\gamma\omega > 0$, placing $X(\omega)$ in the **second quadrant**, so $\varphi_{\mathrm{lag}} = \pi - \arctan\!\left(\dfrac{\gamma\omega}{\omega^2 - \wnat^2}\right)$.
+      - kind: substitution
+        text: >-
+          (a) $k = 0.25 \times 400 = 100\,\mathrm{N\,m^{-1}}$, $Q = 20/2.0 = 10$, and $F_0/k = 4.0/100 = 0.040\,\mathrm{m} = 4.0\,\mathrm{cm}$.
+          (b) At $\omega = 20\,\mathrm{rad\,s^{-1}}$: $X = \dfrac{16}{0 - \ii(2.0)(20)} = +0.40\,\ii\,\mathrm{m}$, so $|X| = 0.40\,\mathrm{m} = 40\,\mathrm{cm} = Q(F_0/k)$ and $\varphi_{\mathrm{lag}} = \pi/2 = 90^\circ$.
+          At $\omega = 25\,\mathrm{rad\,s^{-1}}$: $\wnat^2 - \omega^2 = 400 - 625 = -225\,\mathrm{s^{-2}}$ and $\gamma\omega = 50\,\mathrm{s^{-2}}$. Thus $|X| = \dfrac{16}{\sqrt{(-225)^2 + 50^2}} = \dfrac{16}{\sqrt{53\,125}} = \dfrac{16}{230.49} = 0.0694\,\mathrm{m} = 6.94\,\mathrm{cm}$, and $\varphi_{\mathrm{lag}} = \pi - \arctan(50/225) = \pi - 0.219 = 2.92\,\mathrm{rad} = 167.5^\circ$.
+      - kind: units
+        text: >-
+          $[\mathrm{m\,s^{-2}} / \mathrm{s^{-2}}] = [\mathrm{m}]$ for $|X|$; $[\mathrm{s^{-2}}/\mathrm{s^{-2}}] = [1]$ inside $\arctan$.
+      - kind: result
+        text: >-
+          (a) $k = 100\,\mathrm{N\,m^{-1}}$, $Q = 10$, $F_0/k = 4.0\,\mathrm{cm}$. (b) At $20\,\mathrm{rad\,s^{-1}}$: $|X| = 40\,\mathrm{cm}$, $\varphi_{\mathrm{lag}} = 90^\circ$; at $25\,\mathrm{rad\,s^{-1}}$: $|X| = 6.94\,\mathrm{cm}$, $\varphi_{\mathrm{lag}} = 2.92\,\mathrm{rad}$ ($167.5^\circ$).
+
+  - id: W-2.1-05
+    level: mid
+    objectives: [OBJ-2.1-3]
+    prompt: >-
+      Two driven oscillators share the same natural frequency $\wnat = 100\,\mathrm{rad\,s^{-1}}$ and static deflection $F_0/k = 1.00\,\mathrm{mm}$, but Oscillator A has $Q = 2.0$ while Oscillator B has $Q = 20$.
+      (a) Compute the displacement peak frequency $\omega_{\mathrm{peak}}$ and its percentage shift below $\wnat$ for each oscillator.
+      (b) Show that $|X(\omega_{\mathrm{peak}})| = \dfrac{Q\,F_0/k}{\sqrt{1 - 1/(4Q^2)}}$, evaluate $|X(\omega_{\mathrm{peak}})|$ for Oscillator A ($Q = 2.0$), and compare it with $|X(\wnat)|$.
+    answer: >-
+      (a) $Q = 2.0$: $\omega_{\mathrm{peak}} = 93.5\,\mathrm{rad\,s^{-1}}$ ($6.46\%$ below $\wnat$); $Q = 20$: $\omega_{\mathrm{peak}} = 99.94\,\mathrm{rad\,s^{-1}}$ ($0.0625\%$ below $\wnat$). (b) For $Q = 2.0$, $|X(\omega_{\mathrm{peak}})| = 2.07\,\mathrm{mm}$ vs $|X(\wnat)| = 2.00\,\mathrm{mm}$ ($3.3\%$ higher).
+    solution:
+      - kind: law
+        text: >-
+          Displacement amplitude peaks at $\omega_{\mathrm{peak}} = \wnat\sqrt{1 - 1/(2Q^2)}$ (for $Q > 1/\sqrt{2}$), while $|X(\omega)| = \dfrac{F_0/m}{\sqrt{(\wnat^2 - \omega^2)^2 + \gamma^2\omega^2}}$.
+      - kind: manipulation
+        text: >-
+          At $\omega^2 = \wnat^2 - \gamma^2/2$, the denominator squared becomes $(\gamma^2/2)^2 + \gamma^2(\wnat^2 - \gamma^2/2) = \gamma^2\wnat^2 - \gamma^4/4 = \gamma^2\wnat^2\left(1 - \dfrac{1}{4Q^2}\right)$. Taking the square root and using $F_0/(m\gamma\wnat) = Q\,F_0/k$ gives $|X(\omega_{\mathrm{peak}})| = \dfrac{Q\,F_0/k}{\sqrt{1 - 1/(4Q^2)}}$.
+      - kind: substitution
+        text: >-
+          (a) For $Q = 2.0$: $\omega_{\mathrm{peak}} = 100\sqrt{1 - 1/8} = 100\sqrt{0.875} = 93.54\,\mathrm{rad\,s^{-1}}$, a downward shift of $6.46\%$.
+          For $Q = 20$: $\omega_{\mathrm{peak}} = 100\sqrt{1 - 1/800} = 100\sqrt{0.99875} = 99.9375\,\mathrm{rad\,s^{-1}}$, a downward shift of $0.0625\%$ (about $100$ times smaller, because the shift scales as $1/Q^2$).
+          (b) For $Q = 2.0$: $|X(\wnat)| = 2.0 \times 1.00 = 2.00\,\mathrm{mm}$, whereas $|X(\omega_{\mathrm{peak}})| = \dfrac{2.00}{\sqrt{1 - 1/16}} = \dfrac{8.00}{\sqrt{15}} = 2.066\,\mathrm{mm}$ ($3.28\%$ higher than at $\wnat$).
+      - kind: result
+        text: >-
+          (a) $\omega_{\mathrm{peak}} = 93.5\,\mathrm{rad\,s^{-1}}$ ($-6.46\%$) at $Q = 2.0$ and $99.94\,\mathrm{rad\,s^{-1}}$ ($-0.0625\%$) at $Q = 20$. (b) $|X(\omega_{\mathrm{peak}})| = 2.07\,\mathrm{mm}$ vs $|X(\wnat)| = 2.00\,\mathrm{mm}$ for $Q = 2.0$.
+
+  - id: W-2.1-06
+    level: mid
+    objectives: [OBJ-2.1-4]
+    prompt: >-
+      A linear viscously damped resonator has natural angular frequency $\wnat = 1000\,\mathrm{rad\,s^{-1}}$. You are going to characterise it three different ways:
+      (a) In a free ringdown after a single tap, its **amplitude** falls to $1/e$ of its initial value in $\tau_A = 0.16\,\mathrm{s}$. Find $\gamma$ and $Q$.
+      (b) Predict the full half-power bandwidth $\Delta\omega$ (in $\mathrm{rad\,s^{-1}}$) and $\Delta f$ (in $\mathrm{Hz}$) of its swept-power curve.
+      (c) Predict the slope of its phase-lag curve $\left.\dfrac{d\varphi_{\mathrm{lag}}}{d\omega}\right|_{\wnat}$ at resonance, and comment on its numerical value compared with $\tau_A$.
+    answer: >-
+      (a) $\gamma = 12.5\,\mathrm{s^{-1}}$, $Q = 80$. (b) $\Delta\omega = 12.5\,\mathrm{rad\,s^{-1}}$, $\Delta f = 1.99\,\mathrm{Hz}$. (c) $d\varphi_{\mathrm{lag}}/d\omega|_{\wnat} = 0.16\,\mathrm{s}$, identical to $\tau_A = 2/\gamma$.
+    solution:
+      - kind: law
+        text: >-
+          Amplitude decays as $e^{-\gamma t/2}$ (so $\tau_A = 2/\gamma$), $Q = \wnat/\gamma$, half-power bandwidth $\Delta\omega = \gamma$ ($\Delta f = \Delta\omega/(2\pi)$), and phase slope at resonance $\left.\dfrac{d\varphi_{\mathrm{lag}}}{d\omega}\right|_{\wnat} = \dfrac{2}{\gamma} = \dfrac{2Q}{\wnat}$.
+      - kind: substitution
+        text: >-
+          (a) $\tau_A = 2/\gamma = 0.16\,\mathrm{s} \implies \gamma = 2/0.16 = 12.5\,\mathrm{s^{-1}}$, and $Q = 1000/12.5 = 80$.
+          (b) $\Delta\omega = \gamma = 12.5\,\mathrm{rad\,s^{-1}}$, and $\Delta f = 12.5/(2\pi) = 1.989 \approx 1.99\,\mathrm{Hz}$.
+          (c) $\left.\dfrac{d\varphi_{\mathrm{lag}}}{d\omega}\right|_{\wnat} = \dfrac{2}{\gamma} = \dfrac{2}{12.5} = 0.16\,\mathrm{s}$ (i.e. $0.16\,\mathrm{rad/(rad\,s^{-1})}$), which equals the amplitude ringdown time $\tau_A = 2/\gamma$ identically: the steeper the phase flip in frequency, the longer the oscillation rings in time.
+      - kind: units
+        text: >-
+          $[\mathrm{rad}/(\mathrm{rad\,s^{-1}})] = [\mathrm{s}]$, confirming that the phase slope at resonance literally has units of time and equals $\tau_A$.
+      - kind: result
+        text: >-
+          (a) $\gamma = 12.5\,\mathrm{s^{-1}}$, $Q = 80$; (b) $\Delta\omega = 12.5\,\mathrm{rad\,s^{-1}}$ ($\Delta f = 1.99\,\mathrm{Hz}$); (c) $d\varphi_{\mathrm{lag}}/d\omega|_{\wnat} = 0.16\,\mathrm{s} = \tau_A$.
+
+  - id: W-2.1-07
+    level: mid
+    qualitative: true
+    objectives: [OBJ-2.1-4, OBJ-2.1-6]
+    prompt: >-
+      You are handed three clean measurements of the same unlabelled resonator: a free-decay record after a kick, a swept-amplitude curve, and a swept-phase curve. State how you extract $Q$ from each, and explain what it means if the three extracted values disagree by $30\%$ (as opposed to $1\%$). Name two physical mechanisms that can cause a $30\%$ disagreement.
+    answer: >-
+      Extract $Q$ via ringdown ($Q = \wnat/\gamma$ from log-envelope fit), half-power amplitude width ($Q = \omega_{\mathrm{peak}}/\Delta\omega$ at $|X|_{\max}/\sqrt{2}$), and phase slope ($Q = (\wnat/2)\,d\varphi_{\mathrm{lag}}/d\omega$ at $\varphi_{\mathrm{lag}} = \pi/2$). A $30\%$ discrepancy signals failure of the linear viscous-damping model (e.g. dry Coulomb friction, a nonlinear spring at large amplitude, or a second nearby mode), whereas a $1\%$ discrepancy reflects expected systematic estimator bias.
+    solution:
+      - kind: law
+        text: >-
+          For a single-mode linear oscillator with viscous damping $F_{\mathrm{damp}} = -b\dot{x}$, all three observables are governed by the same parameter $\gamma = b/m$, giving $Q = \wnat/\gamma = \wnat/\Delta\omega = (\wnat/2)\left.\dfrac{d\varphi_{\mathrm{lag}}}{d\omega}\right|_{\wnat}$.
+      - kind: reasoning
+        text: >-
+          1. **Ringdown:** fit the slope $-\gamma/2$ of $\ln(\text{envelope})$ vs $t$ and count zero crossings for $\omega_d \approx \wnat$ to compute $\wnat/\gamma$.
+          2. **Amplitude sweep:** locate the peak and the two frequencies where $|X|$ falls to $|X|_{\max}/\sqrt{2}$ (half power), then compute $\omega_{\mathrm{peak}}/\Delta\omega$.
+          3. **Phase sweep:** locate where $\varphi_{\mathrm{lag}} = \pi/2$ (which gives $\wnat$ directly) and measure the slope $d\varphi_{\mathrm{lag}}/d\omega$ there to compute $(\wnat/2)\,d\varphi_{\mathrm{lag}}/d\omega$.
+          Small ($\sim 1\%$) differences between these three estimates are normal systematic errors (e.g. finite-$Q$ bandwidth asymmetry or noise floor biasing a ringdown tail). A **$30\%$ disagreement** is evidence against the physical model itself: (i) **dry (Coulomb) friction**, whose constant-magnitude drag produces linear rather than exponential decay so $Q$ depends on amplitude; (ii) **spring nonlinearity** (anharmonicity), which bends the resonance peak sideways ("backbone tilt") and distorts both bandwidth and phase slope; or (iii) **a second nearby resonance** overlapping the sweep.
+      - kind: result
+        text: >-
+          The three methods measure log-envelope slope, $|X|_{\max}/\sqrt{2}$ width, and phase slope at $\pi/2$. A $30\%$ disagreement refutes the linear single-mode viscous model (dry friction, nonlinear spring, or a nearby second mode), unlike a $\sim 1\%$ systematic estimator offset.
+
+  - id: W-2.1-08
+    level: bagrut
+    objectives: [OBJ-2.1-5]
+    prompt: >-
+      An underdamped oscillator with $Q = 10$ and period $T_0 = 2\pi/\wnat = 1.00\,\mathrm{s}$ starts from rest ($x(0) = 0$, $\dot{x}(0) = 0$) and is driven at exact resonance $F(t) = F_0\cos\wnat t$.
+      (a) Combine the steady-state solution with the homogeneous transient to derive the resonant build-up $x(t) \approx Q\dfrac{F_0}{k}\left(1 - e^{-\gamma t/2}\right)\sin\wnat t$ for $Q \gg 1$.
+      (b) How many full periods pass before the amplitude envelope reaches $95\%$ of its steady-state value $Q F_0/k$, and how does that compare with $Q/\pi$?
+      (c) If $Q$ is raised to $40$ (at fixed $m, k, F_0$), find the new factor by which the final amplitude increases and the new number of periods to reach $95\%$.
+    answer: >-
+      (a) $x(t) \approx Q(F_0/k)(1 - e^{-\gamma t/2})\sin\wnat t$. (b) $N_{95} = (Q/\pi)\ln 20 \approx 9.54$ periods (about $3.00 \times Q/\pi$, where $Q/\pi \approx 3.18$). (c) Both final amplitude and build-up time quadruple: $4\times$ larger amplitude and $N_{95} \approx 38.1$ periods.
+    solution:
+      - kind: law
+        text: >-
+          The general driven solution is $x(t) = x_{\mathrm{ss}}(t) + x_{\mathrm{tr}}(t)$, where at $\omega = \wnat$, $x_{\mathrm{ss}}(t) = Q\dfrac{F_0}{k}\cos(\wnat t - \pi/2) = Q\dfrac{F_0}{k}\sin\wnat t$, and $x_{\mathrm{tr}}(t) = e^{-\gamma t/2}(A\cos\omega_d t + B\sin\omega_d t)$.
+      - kind: manipulation
+        text: >-
+          Apply the initial conditions at $t = 0$: $x(0) = 0 + A = 0 \implies A = 0$. Differentiating gives $\dot{x}(0) = \wnat Q(F_0/k) + \omega_d B = 0 \implies B = -\dfrac{\wnat}{\omega_d}Q\dfrac{F_0}{k}$. For $Q \gg 1$, $\omega_d \approx \wnat$, so $B \approx -Q(F_0/k)$ and
+          $x(t) \approx Q\dfrac{F_0}{k}\left(1 - e^{-\gamma t/2}\right)\sin\wnat t$.
+          Setting the envelope fraction $1 - e^{-\gamma t/2} = 0.95$ gives $e^{-\gamma t/2} = 0.05 \implies \dfrac{\gamma t}{2} = \ln 20 \approx 2.996$. Since $t = N T_0 = 2\pi N / \wnat$ and $\gamma/\wnat = 1/Q$, we get $\dfrac{\pi N}{Q} = \ln 20 \implies N_{95} = \dfrac{Q}{\pi}\ln 20 \approx 3.00\,\dfrac{Q}{\pi}$.
+      - kind: substitution
+        text: >-
+          (b) At $Q = 10$: $Q/\pi = 3.18$ periods, and $N_{95} = 3.183 \times 2.996 = 9.54$ periods ($9.54\,\mathrm{s}$).
+          (c) Raising $Q$ from $10$ to $40$ (quadrupling $Q$ by quartering $b$) quadruples the steady-state amplitude $Q F_0/k$ and quadruples $N_{95}$ to $4 \times 9.54 = 38.1$ periods ($Q/\pi = 12.7$ periods).
+      - kind: limit
+        text: >-
+          As $\gamma \to 0$ ($Q \to \infty$) at fixed $t$, $1 - e^{-\gamma t/2} \approx \gamma t/2$, so $Q(F_0/k)(\gamma t/2) = \dfrac{\wnat}{\gamma}\dfrac{F_0}{m\wnat^2}\dfrac{\gamma t}{2} = \dfrac{F_0}{2m\wnat}\,t$: $\gamma$ cancels and we recover the linear secular growth $x(t) = \dfrac{F_0 t}{2m\wnat}\sin\wnat t$ of an undamped oscillator!
+      - kind: result
+        text: >-
+          $x(t) \approx Q(F_0/k)(1 - e^{-\gamma t/2})\sin\wnat t$; at $Q = 10$, $N_{95} = 9.54$ periods ($\approx 3.0\,Q/\pi$); at $Q = 40$, final amplitude is $4\times$ larger and $N_{95} = 38.1$ periods.
+
+  - id: W-2.1-09
+    level: bagrut
+    qualitative: true
+    objectives: [OBJ-2.1-5, OBJ-2.1-6]
+    prompt: >-
+      Explain the universal $Q$-trade-off — selectivity and amplification are paid for in build-up and ringdown time — for three practical systems: (1) an AM radio receiver, (2) a musical instrument such as a piano string or bell, and (3) an automobile shock absorber. Then explain qualitatively why a shock absorber's fastest settling into a small tolerance band (e.g. $1\,\mathrm{mm}$ after an $8\,\mathrm{cm}$ bump) actually occurs slightly **below** critical damping (slightly underdamped) rather than right at critical damping.
+    answer: >-
+      High $Q$ gives sharp frequency selectivity and long sustain at the cost of slow transient response (too high $Q$ smears AM modulation; musical instruments deliberately want high $Q$ for pure pitch and sustain; shock absorbers want low $Q \approx 0.5\text{--}1$ to kill bumps rapidly). Slightly underdamped ($Q$ just above $1/2$) beats critical damping for finite-band settling because allowing one tiny overshoot within the tolerance band lets the mass move faster initially instead of braking early.
+    solution:
+      - kind: law
+        text: >-
+          One dimensionless number $Q = \wnat/\gamma$ simultaneously controls gain ($|X(\wnat)| = Q F_0/k$), fractional bandwidth ($\Delta\omega/\wnat = 1/Q$), and transient duration ($\tau_A = 2/\gamma = (Q/\pi)T_0$).
+      - kind: reasoning
+        text: >-
+          (1) **AM radio receiver:** needs $Q$ high enough ($\sim 100$) to reject adjacent stations ($\Delta f \lesssim 10\,\mathrm{kHz}$), yet not so high that $\Delta f$ clips the audio sidebands or that the circuit's build-up time $2/\gamma$ smears fast speech and music.
+          (2) **Musical instrument:** a piano string or bell needs high $Q$ ($10^2\text{--}10^3$) so a single strike produces a narrow, definite pitch that sustains audibly; the trade-off is that bowed or wind instruments with high $Q$ take noticeable cycles to speak (attack time).
+          (3) **Shock absorber:** wants **no** ringing and rapid recovery after hitting a kerb, so engineers choose low $Q$ near $0.5\text{--}1$, sacrificing resonance gain completely to buy short settling time.
+          **Why slightly underdamped settles fastest into a tolerance band:** critical damping ($\gamma = 2\wnat$) guarantees **zero** overshoot, which forces heavy braking while the car is still far from equilibrium. Lowering $b$ slightly below $b_c$ reduces that braking so the suspension dives into the $\pm 1\,\mathrm{mm}$ band sooner; as long as the first small overshoot stays **inside** $\pm 1\,\mathrm{mm}$, it never leaves the acceptable band again, beating critical damping on settling time.
+      - kind: result
+        text: >-
+          $Q$ trades selectivity/sustain against response speed in radios, instruments, and suspensions; allowing a small overshoot that stays inside the target tolerance band lets a slightly underdamped damper settle faster than exact critical damping.
+
+  - id: W-2.1-10
+    level: bagrut
+    objectives: [OBJ-2.1-3, OBJ-2.1-6]
+    prompt: >-
+      A single driven oscillator with complex displacement $X(\omega) = \dfrac{F_0/m}{\wnat^2 - \omega^2 - \ii\gamma\omega}$ has complex velocity $V(\omega) = -\ii\omega X(\omega)$ and complex acceleration $A(\omega) = -\omega^2 X(\omega)$ — three distinct resonances wearing one name.
+      (a) Show that the velocity amplitude $|V(\omega)|$ peaks at $\omega_v = \wnat$ for **any** damping, and find $|V(\wnat)|$.
+      (b) Show that the acceleration amplitude $|A(\omega)|$ peaks **above** $\wnat$, at $\omega_a = \dfrac{\wnat}{\sqrt{1 - 1/(2Q^2)}}$ for $Q > 1/\sqrt{2}$, and explain what happens when $Q \le 1/\sqrt{2}$.
+      (c) Verify the exact mirror identity $\omega_{\mathrm{peak}}\,\omega_a = \wnat^2$, and evaluate $\omega_{\mathrm{peak}}$, $\omega_v$, and $\omega_a$ for $\wnat = 100\,\mathrm{rad\,s^{-1}}$ and $Q = 2.0$.
+    answer: >-
+      (a) $\omega_v = \wnat$ with $|V(\wnat)| = F_0/b$. (b) $\omega_a = \wnat/\sqrt{1 - 1/(2Q^2)}$ for $Q > 1/\sqrt{2}$; for $Q \le 1/\sqrt{2}$, $|A(\omega)|$ rises monotonically toward $F_0/m$ with no peak. (c) $\omega_{\mathrm{peak}}\,\omega_a = \wnat^2$; at $Q = 2.0$, $\omega_{\mathrm{peak}} = 93.5\,\mathrm{rad\,s^{-1}}$, $\omega_v = 100\,\mathrm{rad\,s^{-1}}$, $\omega_a = 106.9\,\mathrm{rad\,s^{-1}}$.
+    solution:
+      - kind: law
+        text: >-
+          Under $e^{-\ii\omega t}$, $V(\omega) = -\ii\omega X(\omega)$ and $A(\omega) = -\omega^2 X(\omega)$, with $X(\omega) = \dfrac{F_0/m}{\wnat^2 - \omega^2 - \ii\gamma\omega}$.
+      - kind: manipulation
+        text: >-
+          (a) $|V(\omega)| = \dfrac{\omega F_0/m}{\sqrt{(\wnat^2 - \omega^2)^2 + \gamma^2\omega^2}} = \dfrac{F_0/m}{\sqrt{(\wnat^2/\omega - \omega)^2 + \gamma^2}}$. The square $(\wnat^2/\omega - \omega)^2 \ge 0$ vanishes uniquely at $\omega_v = \wnat$ for every $\gamma > 0$, giving $|V(\wnat)| = F_0/(m\gamma) = F_0/b$.
+          (b) Divide numerator and denominator of $|A(\omega)| = \omega^2|X(\omega)|$ by $\omega^2$, and define $u \equiv \wnat^2/\omega^2 > 0$:
+          $|A(\omega)| = \dfrac{F_0/m}{\sqrt{(u - 1)^2 + u/Q^2}}$.
+          Minimising $g(u) = (u - 1)^2 + u/Q^2 = u^2 - \left(2 - \dfrac{1}{Q^2}\right)u + 1$ gives $g'(u) = 2u - \left(2 - \dfrac{1}{Q^2}\right) = 0 \implies u_a = 1 - \dfrac{1}{2Q^2}$.
+          A positive root $u_a > 0$ exists iff $Q > 1/\sqrt{2}$, yielding $\omega_a = \dfrac{\wnat}{\sqrt{u_a}} = \dfrac{\wnat}{\sqrt{1 - 1/(2Q^2)}} > \wnat$. For $Q \le 1/\sqrt{2}$, $g'(u) > 0$ for all $u > 0$, so $|A(\omega)|$ increases monotonically with $\omega$ toward $F_0/m$ (a high-pass filter with no peak).
+          (c) Multiplying gives $\omega_{\mathrm{peak}}\,\omega_a = \wnat\sqrt{1 - 1/(2Q^2)}\cdot\dfrac{\wnat}{\sqrt{1 - 1/(2Q^2)}} = \wnat^2$: on a log-frequency axis, $\omega_{\mathrm{peak}}$ and $\omega_a$ sit symmetrically on either side of $\wnat$.
+      - kind: substitution
+        text: >-
+          For $\wnat = 100\,\mathrm{rad\,s^{-1}}$ and $Q = 2.0$, $\sqrt{1 - 1/(2\cdot 4)} = \sqrt{7/8} = 0.9354$:
+          $\omega_{\mathrm{peak}} = 93.5\,\mathrm{rad\,s^{-1}}$, $\omega_v = 100\,\mathrm{rad\,s^{-1}}$, and $\omega_a = 100/0.9354 = 106.9\,\mathrm{rad\,s^{-1}}$ (check: $93.54 \times 106.90 = 10\,000 = \wnat^2$).
+      - kind: limit
+        text: >-
+          As $Q \to \infty$, all three peaks merge to $\wnat$. At $Q = 1/\sqrt{2}$ (the Butterworth condition), both the displacement peak and the acceleration peak vanish simultaneously, leaving maximally flat low-pass and high-pass responses while $|V(\omega)|$ still peaks at $\wnat$.
+      - kind: result
+        text: >-
+          $\omega_v = \wnat$ ($|V(\wnat)| = F_0/b$), $\omega_a = \wnat/\sqrt{1 - 1/(2Q^2)}$ (for $Q > 1/\sqrt{2}$), $\omega_{\mathrm{peak}}\,\omega_a = \wnat^2$; for $Q = 2.0$, the three peaks are $93.5$, $100$, and $106.9\,\mathrm{rad\,s^{-1}}$.
+
+challenge:
+  - id: W-2.1-c1
+    stars: 1
+    objectives: [OBJ-2.1-1, OBJ-2.1-4]
+    prompt: >-
+      A damped oscillator with $Q = \wnat/\gamma > 1/2$ is released from rest at $x(0) = x_0$, $\dot{x}(0) = 0$.
+      (a) Find the exact trajectory $x(t)$ and velocity $\dot{x}(t)$ in terms of $x_0$, $\gamma$, $\wnat$, and $\omega_d = \sqrt{\wnat^2 - \gamma^2/4}$.
+      (b) Compute the exact instantaneous rate of mechanical energy loss $\dfrac{dE}{dt} = -b\dot{x}^2$, and explain why $E(t)$ is **not** a smooth pure exponential $E_0 e^{-\gamma t}$ — specifically, when does $dE/dt$ vanish?
+      (c) Prove that one full damped period $T_d = 2\pi/\omega_d$ later, $E(t + T_d)/E(t) = e^{-\gamma T_d}$ holds **exactly** for any $Q > 1/2$. Then expand the finite-step quality ratio $Q_{\mathrm{step}} \equiv \dfrac{2\pi E(t)}{E(t) - E(t + T_d)}$ for $Q \gg 1$ to show that $Q_{\mathrm{step}} \approx Q + \pi$, a relative discrepancy of $+\pi/Q$.
+    answer: >-
+      (a) $x(t) = x_0 e^{-\gamma t/2}\left(\cos\omega_d t + \dfrac{\gamma}{2\omega_d}\sin\omega_d t\right)$, $\dot{x}(t) = -x_0\dfrac{\wnat^2}{\omega_d}e^{-\gamma t/2}\sin\omega_d t$. (b) $\dfrac{dE}{dt} = -b x_0^2\dfrac{\wnat^4}{\omega_d^2}e^{-\gamma t}\sin^2\omega_d t$, which vanishes at every turning point $t = n\pi/\omega_d$ (horizontal terraces twice per cycle). (c) $E(t + T_d)/E(t) = e^{-\gamma T_d}$ exactly, and $Q_{\mathrm{step}} = \dfrac{2\pi}{1 - e^{-\gamma T_d}} \approx Q + \pi$.
+    solution:
+      - kind: law
+        text: >-
+          Underdamped free motion: $x(t) = e^{-\gamma t/2}(A\cos\omega_d t + B\sin\omega_d t)$ with $\omega_d^2 + \gamma^2/4 = \wnat^2$; mechanical energy $E = \tfrac12 m\dot{x}^2 + \tfrac12 k x^2$ satisfies $\dfrac{dE}{dt} = \dot{x}(m\ddot{x} + kx) = -b\dot{x}^2$.
+      - kind: manipulation
+        text: >-
+          (a) From $x(0) = x_0$, $A = x_0$. From $\dot{x}(0) = -\dfrac{\gamma}{2}A + \omega_d B = 0$, $B = \dfrac{\gamma}{2\omega_d}x_0$. Differentiating $x(t) = x_0 e^{-\gamma t/2}\left(\cos\omega_d t + \dfrac{\gamma}{2\omega_d}\sin\omega_d t\right)$, the $\cos\omega_d t$ terms cancel identically and the $\sin\omega_d t$ coefficient is $-\left(\omega_d + \dfrac{\gamma^2}{4\omega_d}\right) = -\dfrac{\wnat^2}{\omega_d}$, giving $\dot{x}(t) = -x_0\dfrac{\wnat^2}{\omega_d}e^{-\gamma t/2}\sin\omega_d t$.
+          (b) Substituting $\dot{x}(t)$ gives $\dfrac{dE}{dt} = -b x_0^2\dfrac{\wnat^4}{\omega_d^2}e^{-\gamma t}\sin^2\omega_d t \le 0$. Whenever $\sin\omega_d t = 0$ ($t = n\pi/\omega_d$, i.e. at every turning point where $\dot{x} = 0$), viscous drag $-b\dot{x}$ momentarily vanishes and $dE/dt = 0$. Therefore $E(t)$ falls in a smooth staircase with horizontal inflection terraces twice per cycle rather than a pure smooth exponential.
+          (c) Because $\cos\omega_d(t + T_d) = \cos\omega_d t$ and $\sin\omega_d(t + T_d) = \sin\omega_d t$, both $x(t + T_d) = e^{-\gamma T_d/2}x(t)$ and $\dot{x}(t + T_d) = e^{-\gamma T_d/2}\dot{x}(t)$ hold identically for every $t$ and every $Q > 1/2$. Squaring gives $E(t + T_d) = e^{-\gamma T_d}E(t)$ **exactly**.
+          For $Q \gg 1$, $\gamma T_d = \dfrac{2\pi\gamma}{\omega_d} = \dfrac{2\pi/Q}{\sqrt{1 - 1/(4Q^2)}} = \dfrac{2\pi}{Q}\left(1 + \dfrac{1}{8Q^2} + \cdots\right)$. Using $\dfrac{u}{1 - e^{-u}} = 1 + \dfrac{u}{2} + \dfrac{u^2}{12} + \cdots$ with $u = \gamma T_d$:
+          $Q_{\mathrm{step}} = \dfrac{2\pi}{1 - e^{-\gamma T_d}} = \dfrac{2\pi}{\gamma T_d}\left(1 + \dfrac{\gamma T_d}{2} + \cdots\right) = Q\sqrt{1 - \dfrac{1}{4Q^2}}\left(1 + \dfrac{\pi}{Q} + \cdots\right) = Q + \pi + O(1/Q)$.
+      - kind: limit
+        text: >-
+          As $Q \to \infty$, the relative difference $(Q_{\mathrm{step}} - Q)/Q \approx \pi/Q \to 0$ (e.g. $3\%$ at $Q = 100$, but over $30\%$ at $Q = 10$ where $Q_{\mathrm{step}} = 13.46$ vs $Q = 10$). Using $\ln\!\big(E(t)/E(t + T_d)\big) = \gamma T_d$ removes the $O(1/Q)$ finite-step bias and agrees with $2\pi/Q$ up to $O(1/Q^2)$.
+      - kind: result
+        text: >-
+          (a) $x(t) = x_0 e^{-\gamma t/2}\left(\cos\omega_d t + \dfrac{\gamma}{2\omega_d}\sin\omega_d t\right)$, $\dot{x}(t) = -x_0\dfrac{\wnat^2}{\omega_d}e^{-\gamma t/2}\sin\omega_d t$. (b) $\dfrac{dE}{dt} = -b x_0^2\dfrac{\wnat^4}{\omega_d^2}e^{-\gamma t}\sin^2\omega_d t$ vanishes at every turning point $t = n\pi/\omega_d$. (c) $E(t + T_d)/E(t) = e^{-\gamma T_d}$ exactly, and $Q_{\mathrm{step}} \approx Q + \pi$.
+    source:
+      name: 'MIT 8.03SC Physics III: Vibrations and Waves (OpenCourseWare)'
+      year: 2016
+      problem: 'Unit I, Lecture 2: Damped Free Oscillations and Energy Dissipation'
+      url: 'https://ocw.mit.edu/courses/8-03sc-physics-iii-vibrations-and-waves-fall-2016/'
+      verified: '2026-12-04'
+      adapted: true
+
+  - id: W-2.1-c2
+    stars: 2
+    objectives: [OBJ-2.1-2, OBJ-2.1-4, OBJ-2.1-5]
+    prompt: >-
+      Consider a damped oscillator $m\ddot{x} + b\dot{x} + kx = F_0\cos\omega t$ with $\gamma = b/m > 0$ and $Q = \wnat/\gamma$.
+      (a) **Exact half-power bandwidth:** Without making any high-$Q$ approximation, solve $\langle P(\omega_\pm)\rangle = \tfrac12\langle P(\wnat)\rangle$ from the exact power formula $\langle P(\omega)\rangle = \dfrac{F_0^2}{2m}\dfrac{\gamma\omega^2}{(\wnat^2 - \omega^2)^2 + \gamma^2\omega^2}$ for the two positive half-power frequencies $\omega_+ > \omega_- > 0$. Prove that $\omega_+ - \omega_- = \gamma$ and $\omega_+\omega_- = \wnat^2$ hold **identically for every $Q > 0$** (even when overdamped!).
+      (b) **Off-resonance transient beats:** Now take $Q \gg 1$ and start from rest ($x(0) = 0, \dot{x}(0) = 0$) with a slightly detuned drive $\omega = \wnat + \delta\omega$ ($0 < |\delta\omega| \ll \wnat$). Using $x(t) \approx |X(\omega)|\left[\cos(\omega t - \varphi_{\mathrm{lag}}) - e^{-\gamma t/2}\cos(\wnat t - \varphi_{\mathrm{lag}})\right]$, derive the time-dependent amplitude envelope $A(t)$, show that the oscillation can **overshoot** its steady-state amplitude $|X(\omega)|$, and find the approximate detuning threshold $|\delta\omega|/\gamma$ needed to see a full beat dip before the transient decays by $1/e$.
+    answer: >-
+      (a) $\omega_\pm = \dfrac{\sqrt{\gamma^2 + 4\wnat^2} \pm \gamma}{2}$, giving $\omega_+ - \omega_- = \gamma$ and $\omega_+\omega_- = \wnat^2$ identically for all $Q > 0$. (b) $A(t) = |X(\omega)|\sqrt{1 + e^{-\gamma t} - 2e^{-\gamma t/2}\cos(\delta\omega\,t)}$, which overshoots $|X(\omega)|$ near $|\delta\omega|t = \pi$ and exhibits a full beat dip within $t \lesssim 2/\gamma$ when $|\delta\omega| \gtrsim \pi\gamma$.
+    solution:
+      - kind: law
+        text: >-
+          Exact power $\langle P(\omega)\rangle = \dfrac{F_0^2}{2m}\dfrac{\gamma\omega^2}{(\wnat^2 - \omega^2)^2 + \gamma^2\omega^2}$ with peak $\langle P(\wnat)\rangle = \dfrac{F_0^2}{2m\gamma}$; total driven motion is steady state plus homogeneous transient.
+      - kind: manipulation
+        text: >-
+          (a) Setting $\langle P(\omega)\rangle = \tfrac12\langle P(\wnat)\rangle$ yields
+          $\dfrac{\gamma\omega^2}{(\wnat^2 - \omega^2)^2 + \gamma^2\omega^2} = \dfrac{1}{2\gamma} \iff (\wnat^2 - \omega^2)^2 = \gamma^2\omega^2$.
+          For $\omega > 0$, taking square roots gives $\omega^2 - \wnat^2 = \pm\gamma\omega$, i.e. $\omega^2 \mp \gamma\omega - \wnat^2 = 0$. The unique positive root of each quadratic is
+          $\omega_+ = \dfrac{+\gamma + \sqrt{\gamma^2 + 4\wnat^2}}{2}$ and $\omega_- = \dfrac{-\gamma + \sqrt{\gamma^2 + 4\wnat^2}}{2}$.
+          Subtracting immediately gives $\omega_+ - \omega_- = \gamma$, and multiplying gives $\omega_+\omega_- = \dfrac{(\gamma^2 + 4\wnat^2) - \gamma^2}{4} = \wnat^2$ — both **exact** for every $\gamma > 0$, with no $Q \gg 1$ approximation!
+          (b) Write the detuned transient-plus-steady-state motion in complex form by factoring out $e^{-\ii(\wnat t - \varphi_{\mathrm{lag}})}$:
+          $x(t) \approx |X(\omega)|\,\Real\!\left[\left(e^{-\ii\delta\omega\,t} - e^{-\gamma t/2}\right)e^{-\ii(\wnat t - \varphi_{\mathrm{lag}})}\right]$.
+          The slowly varying amplitude envelope is the modulus of the bracket:
+          $A(t) = |X(\omega)|\,\left|e^{-\ii\delta\omega\,t} - e^{-\gamma t/2}\right| = |X(\omega)|\sqrt{1 + e^{-\gamma t} - 2e^{-\gamma t/2}\cos(\delta\omega\,t)}$.
+          Whenever $\cos(\delta\omega\,t) < 0$ — in particular at the first maximum near $|\delta\omega|t = \pi$ — we get $A(\pi/|\delta\omega|) = |X(\omega)|\left(1 + e^{-\pi\gamma/(2|\delta\omega|)}\right) > |X(\omega)|$, so the transient beats **overshoot** the steady-state amplitude (up to nearly $2|X(\omega)|$ for $|\delta\omega| \gg \gamma$). The first beat dip occurs after one beat period $T_{\mathrm{beat}} = 2\pi/|\delta\omega|$; for this dip to appear before the transient envelope decays to $1/e$ (at $\tau_A = 2/\gamma$), we require $T_{\mathrm{beat}} \lesssim 2/\gamma \iff |\delta\omega| \gtrsim \pi\gamma$.
+      - kind: limit
+        text: >-
+          In (a), as $Q \gg 1$, $\omega_\pm \approx \wnat \pm \gamma/2$ recovers the symmetric Lorentzian half-power points, whereas at small $Q$ the curve is asymmetric ($\omega_+ - \wnat > \wnat - \omega_-$) yet its full width remains strictly $\gamma$. In (b), letting $\delta\omega \to 0$ sets $\cos(\delta\omega\,t) = 1$, collapsing $A(t)$ directly to $|X(\wnat)|\left(1 - e^{-\gamma t/2}\right)$ — monotonic resonant build-up with no overshoot.
+      - kind: result
+        text: >-
+          (a) $\omega_\pm = \dfrac{\sqrt{\gamma^2 + 4\wnat^2} \pm \gamma}{2}$, so $\omega_+ - \omega_- = \gamma$ and $\omega_+\omega_- = \wnat^2$ identically for all $Q > 0$. (b) $A(t) = |X(\omega)|\sqrt{1 + e^{-\gamma t} - 2e^{-\gamma t/2}\cos(\delta\omega\,t)}$, which overshoots $|X(\omega)|$ near $|\delta\omega|t = \pi$ and shows a beat dip before $2/\gamma$ when $|\delta\omega| \gtrsim \pi\gamma$.
+    source:
+      name: 'MIT 8.03SC Physics III: Vibrations and Waves (OpenCourseWare)'
+      year: 2016
+      problem: 'Unit I, Lectures 3–4: Forced Damped Oscillations, Bandwidth, and Transient Beats'
+      url: 'https://ocw.mit.edu/courses/8-03sc-physics-iii-vibrations-and-waves-fall-2016/'
+      verified: '2026-12-04'
+      adapted: true

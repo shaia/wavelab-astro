@@ -1,0 +1,7 @@
+---
+/** Harmonic oscillator phase space, integrator comparison, and large-angle pendulum for lesson MDX: <Spread figure={ShoPhaseSpace} figureProps={{ mode: 'phase', x0: 1, v0: 0, dtFrac: 0.05, thetaDeg: 20, tasks: ['ellipse', 'euler-drift', 'large-angle'] }}>. */
+import ShoPhaseSpace, { type ShoPhaseSpaceProps } from './ShoPhaseSpace';
+type Props = ShoPhaseSpaceProps;
+---
+
+<ShoPhaseSpace client:visible {...Astro.props} />

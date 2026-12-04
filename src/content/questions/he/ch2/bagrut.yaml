@@ -1,0 +1,482 @@
+# שאלות החזרה של מודול 02, מבוססות על דף השאלות של WaveLab
+# (content/he/oscillations/02-damped-driven-problems.md, שאלות 1–4).
+# המזהים, הניקוד, היעדים, מפתחות התשובה, סוגי שלבי הפתרון ואורכי המחוונים זהים במדויק לקובץ באנגלית.
+lang: he
+chapter: 2
+questions:
+  - id: Q-2-bagrut-1
+    type: bagrut
+    level: bagrut
+    title: >-
+      סיווג דעיכה חופשית מרוסנת
+    prompt: >-
+      עגלה במסה $m = 0.50\,\mathrm{kg}$ על קפיץ בעל קבוע $k = 8.0\,\mathrm{N\,m^{-1}}$ משוחררת ממנוחה מ-$x_0 = 0.10\,\mathrm{m}$. מקדם הריסון הצמיגי הוא $b = 0.20\,\mathrm{kg\,s^{-1}}$. לאורך כל השאלה השתמשו במוסכמת הקורס $\gamma \equiv b/m$, כך שמשרעות חופשיות דועכות כ-$e^{-\gamma t/2}$ ו-$Q = \wnat/\gamma$.
+    parts:
+      - label: א
+        type: mc
+        points: 4
+        objectives: [OBJ-2.1-1, OBJ-2.1-4]
+        prompt: >-
+          מהם $\wnat$, $\gamma$ ו-$Q$, ובאיזה משטר ריסון נמצאת העגלה?
+        choices:
+          - text: >-
+              $\wnat = 4.0\,\mathrm{rad\,s^{-1}}$, $\gamma = 0.40\,\mathrm{s^{-1}}$, $Q = 10$ — תת-ריסון מובהק ($\gamma$ קטן פי $20$ מ-$2\wnat = 8.0\,\mathrm{s^{-1}}$).
+            correct: true
+            feedback: >-
+              נכון. $\wnat = \sqrt{8.0/0.50} = 4.0\,\mathrm{rad\,s^{-1}}$, $\gamma = 0.20/0.50 = 0.40\,\mathrm{s^{-1}}$, ו-$Q = 4.0/0.40 = 10$. מכיוון ש-$\gamma = 0.40 \ll 2\wnat = 8.0\,\mathrm{s^{-1}}$, המערכת נמצאת עמוק במשטר תת-הריסון ($\omega_d = \sqrt{16 - 0.04} \approx 3.995\,\mathrm{rad\,s^{-1}}$).
+          - text: >-
+              $\wnat = 4.0\,\mathrm{rad\,s^{-1}}$, $\gamma = 0.20\,\mathrm{s^{-1}}$, $Q = 20$ — תת-ריסון.
+            feedback: >-
+              זכרו ש-$\gamma = b/m$ (מחלקים במסה $m = 0.50\,\mathrm{kg}$), לא $\gamma = b$ או $\gamma = b/(2m)$. כאן $\gamma = 0.20/0.50 = 0.40\,\mathrm{s^{-1}}$ ו-$Q = 10$.
+          - text: >-
+              $\wnat = 16\,\mathrm{rad\,s^{-1}}$, $\gamma = 0.40\,\mathrm{s^{-1}}$, $Q = 40$ — תת-ריסון.
+            feedback: >-
+              $16\,\mathrm{s^{-2}} = k/m$ הוא $\wnat^2$. הוציאו שורש ריבועי כדי לקבל $\wnat = 4.0\,\mathrm{rad\,s^{-1}}$.
+          - text: >-
+              $\wnat = 4.0\,\mathrm{rad\,s^{-1}}$, $\gamma = 0.40\,\mathrm{s^{-1}}$, $Q = 10$ — ריסון-יתר משום ש-$b > x_0$.
+            feedback: >-
+              המשטר משווה את $\gamma$ אל $2\wnat$ (ללא תלות במשרעת ההתחלתית $x_0$). מכיוון ש-$0.40 < 8.0$, העגלה נמצאת בתת-ריסון.
+
+      - label: ב
+        type: numeric
+        points: 5
+        objectives: [OBJ-2.1-1, OBJ-2.1-4]
+        prompt: >-
+          לאחר כמה תנודות מלאות ירדה ה**אנרגיה** המכנית של העגלה ל-$1\%$ מערכה ההתחלתי?
+        answer: 7.33
+        unit: ''
+        tolerance: 0.03
+        correctFeedback: >-
+          האנרגיה דועכת כ-$e^{-\gamma t}$, ולכן $e^{-\gamma t} = 0.01 \implies t = \dfrac{\ln 100}{\gamma} = \dfrac{4.605}{0.40} = 11.51\,\mathrm{s}$. עם $T_d = 2\pi/\omega_d \approx 1.573\,\mathrm{s}$ (או $T_0 = 2\pi/\wnat = 1.571\,\mathrm{s}$), מדובר ב-$N = t/T_d = 7.32 \approx 7.33$ תנודות (או באופן שקול $\dfrac{Q\ln 100}{2\pi} \approx 7.33$).
+        wrongFeedback: >-
+          הציבו $e^{-\gamma t} = 0.01$ כדי למצוא את $t$, ואז חלקו בזמן המחזור $T_d = 2\pi/\omega_d \approx 2\pi/\wnat$.
+        commonWrong:
+          - value: 14.66
+            feedback: >-
+              $14.66$ הוא מספר התנודות שבהן ה**משרעת** ($e^{-\gamma t/2}$) יורדת ל-$1\%$. האנרגיה פרופורציונית לריבוע המשרעת ($e^{-\gamma t}$), ולכן היא מגיעה ל-$1\%$ בחצי ממספר המחזורים: $7.33$.
+          - value: 11.51
+            feedback: >-
+              $11.51\,\mathrm{s}$ הוא ה**זמן** שחלף בשניות. חלקו בזמן מחזור אחד $T_d \approx 1.573\,\mathrm{s}$ כדי לקבל את מספר התנודות ($7.33$).
+          - value: 1.59
+            feedback: >-
+              $Q/(2\pi) \approx 1.59$ תנודות הן הזמן שבו האנרגיה יורדת ל-$1/e \approx 37\%$, לא ל-$1\%$. הכפילו ב-$\ln 100 \approx 4.605$ כדי לקבל $7.33$.
+
+      - label: ג
+        type: open
+        points: 8
+        objectives: [OBJ-2.1-1]
+        prompt: >-
+          מצאו את מקדם הריסון הקריטי $b_c$ עבור מערכת העגלה והקפיץ הזו, והראו שבריסון קריטי הפתרון $x(t) = (C + Dt)e^{-\wnat t}$ מתקבל באופן חלק כגבול $\omega_d \to 0$ של פתרון תת-הריסון $x(t) = e^{-\gamma t/2}\left(A\cos\omega_d t + B\sin\omega_d t\right)$, ולא כמקרה נפרד שאינו קשור אליו.
+        solution:
+          - kind: law
+            text: >-
+              ריסון קריטי מתקיים בגבול $\gamma = 2\wnat$, כלומר $b_c = 2m\wnat = 2\sqrt{mk}$, שבו $\omega_d = \sqrt{\wnat^2 - \gamma^2/4} \to 0$.
+          - kind: substitution
+            text: >-
+              עבור $m = 0.50\,\mathrm{kg}$ ו-$k = 8.0\,\mathrm{N\,m^{-1}}$, מתקבל $b_c = 2\sqrt{0.50 \times 8.0} = 2\sqrt{4.0} = 4.0\,\mathrm{kg\,s^{-1}}$ ($\gamma_c = 8.0\,\mathrm{s^{-1}} = 2\wnat$).
+          - kind: manipulation
+            text: >-
+              כותבים את פתרון תת-הריסון באמצעות תנאי ההתחלה $(x_0, v_0)$:
+              $x(t) = e^{-\gamma t/2}\left[x_0\cos\omega_d t + \left(v_0 + \dfrac{\gamma}{2}x_0\right)\dfrac{\sin\omega_d t}{\omega_d}\right]$.
+              כעת משאיפים $\gamma \to 2\wnat^-$, כך ש-$\omega_d \to 0$ בעוד $\gamma/2 \to \wnat$. באמצעות $\cos\omega_d t \to 1$ ו-$\dfrac{\sin\omega_d t}{\omega_d} \to t$ לכל $t$ קבוע, הסוגריים שואפים ל-$x_0 + (v_0 + \wnat x_0)t$, ומתקבל $x(t) = (C + Dt)e^{-\wnat t}$ עם $C = x_0$ ו-$D = v_0 + \wnat x_0$.
+          - kind: result
+            text: >-
+              $b_c = 4.0\,\mathrm{kg\,s^{-1}}$, ולקיחת הגבול $\omega_d \to 0$ בפתרון תת-הריסון עם $\dfrac{\sin\omega_d t}{\omega_d} \to t$ מניבה בצורה חלקה $x(t) = \big(x_0 + (v_0 + \wnat x_0)t\big)e^{-\wnat t}$.
+        rubric:
+          - text: >-
+              מחשב נכון $b_c = 2\sqrt{mk} = 4.0\,\mathrm{kg\,s^{-1}}$ עם יחידות.
+          - text: >-
+              מבטא את פתרון תת-הריסון באמצעות $(x_0, v_0)$ (או משנה קנה מידה $B = D/\omega_d$) כך שגבול $\omega_d \to 0$ מוגדר היטב.
+            weight: 2
+          - text: >-
+              מפעיל $\cos\omega_d t \to 1$ ו-$(\sin\omega_d t)/\omega_d \to t$ כאשר $\omega_d \to 0$ כדי לקבל $(C + Dt)e^{-\wnat t}$.
+
+      - label: ד
+        type: open
+        points: 8
+        objectives: [OBJ-2.1-1]
+        prompt: >-
+          הוכיחו מתוך הפתרון הכללי של ריסון-יתר $x(t) = c_+ e^{r_+ t} + c_- e^{r_- t}$ (עם שורשים ממשיים שליליים $r_- < r_+ < 0$) שמתנד בריסון-יתר חוצה את $x = 0$ לכל היותר פעם אחת עבור $t > 0$. בצעו בדיקת גבול לריסון-יתר כבד ($\gamma \gg 2\wnat$) כדי להשוות את קצב הדעיכה האיטי $|r_+|$ אל קצב הדעיכה הקריטי $\wnat$.
+        solution:
+          - kind: law
+            text: >-
+              במשטר ריסון-היתר ($\gamma > 2\wnat$), השורשים האופייניים הם $r_\pm = -\dfrac{\gamma}{2} \pm \sqrt{\dfrac{\gamma^2}{4} - \wnat^2}$, שניהם ממשיים ושליליים עם $r_- < r_+ < 0$.
+          - kind: manipulation
+            text: >-
+              הצבת $x(t) = 0$ נותנת $c_+ e^{r_+ t} + c_- e^{r_- t} = 0$. אם $c_+ = 0$ או $c_- = 0$ (ולא שניהם אפס), אקספוננט יחיד לעולם אינו מתאפס עבור $t$ סופי. אם שניהם שונים מאפס, מחלקים ב-$c_+ e^{r_- t}$:
+              $e^{(r_+ - r_-)t} = -\dfrac{c_-}{c_+}$.
+              מכיוון ש-$r_+ - r_- > 0$, האגף השמאלי עולה ממש וחיובי לכל $t$. אם $-c_-/c_+ \le 1$, **אין** פתרון עבור $t > 0$; אם $-c_-/c_+ > 1$, יש פתרון **יחיד**, $t_* = \dfrac{1}{r_+ - r_-}\ln\!\left(-\dfrac{c_-}{c_+}\right) > 0$. מכאן ש-$x(t)$ חוצה את האפס לכל היותר פעם אחת.
+          - kind: limit
+            text: >-
+              עבור $\gamma \gg 2\wnat$, מפתחים את השורש: $\sqrt{\dfrac{\gamma^2}{4} - \wnat^2} = \dfrac{\gamma}{2}\sqrt{1 - \dfrac{4\wnat^2}{\gamma^2}} \approx \dfrac{\gamma}{2}\left(1 - \dfrac{2\wnat^2}{\gamma^2}\right) = \dfrac{\gamma}{2} - \dfrac{\wnat^2}{\gamma}$. לפיכך לשורש האיטי יש $|r_+| \approx \dfrac{\wnat^2}{\gamma} \ll \wnat$, מה שמאשר שריסון-יתר כבד יותר חוזר **לאט יותר** מריסון קריטי ($|r_c| = \wnat$).
+          - kind: result
+            text: >-
+              מכיוון ש-$e^{(r_+ - r_-)t} = -c_-/c_+$ מונוטונית ממש, ל-$x(t)$ יש לכל היותר אפס אחד עבור $t > 0$. בגבול הריסון הכבד $\gamma \gg 2\wnat$, מתקיים $|r_+| \approx \wnat^2/\gamma \ll \wnat$, כך שריסון-יתר זוחל חזרה לאט הרבה יותר מריסון קריטי.
+        rubric:
+          - text: >-
+              מציב $c_+ e^{r_+ t} + c_- e^{r_- t} = 0$ ומבודד $e^{(r_+ - r_-)t} = -c_-/c_+$ (תוך התייחסות למקרי אקספוננט יחיד).
+            weight: 2
+          - text: >-
+              משתמש במונוטוניות החזקה של $e^{(r_+ - r_-)t}$ כדי להסיק שקיים לכל היותר פתרון אחד $t_* > 0$.
+          - text: >-
+              מפתח את $r_+$ עבור $\gamma \gg 2\wnat$ לקבלת $|r_+| \approx \wnat^2/\gamma \ll \wnat$ ומשווה לריסון קריטי.
+
+  - id: Q-2-bagrut-2
+    type: bagrut
+    level: bagrut
+    title: >-
+      שיא המשרעת שאינו בתדירות העצמית
+    prompt: >-
+      מתנד מרוסן במסה $m$, קבוע קפיץ $k$ ומקדם ריסון $b$ מונע סינוסואידית: $m\ddot{x} + b\dot{x} + kx = F_0\cos\omega t$, עם $\wnat = \sqrt{k/m}$, $\gamma = b/m$ ו-$Q = \wnat/\gamma$.
+    parts:
+      - label: א
+        type: mc
+        points: 4
+        objectives: [OBJ-2.1-2, OBJ-2.1-3]
+        prompt: >-
+          כאשר המתנד מונע בדיוק ב-$\omega = \wnat$, מהם משרעת ההזזה במצב המתמיד $|X(\wnat)|$ ופיגור המופע $\varphi_{\mathrm{lag}}(\wnat)$?
+        choices:
+          - text: >-
+              $|X(\wnat)| = Q\,\dfrac{F_0}{k}$ ו-$\varphi_{\mathrm{lag}}(\wnat) = \dfrac{\pi}{2}$, שניהם **מדויקים** עבור כל ריסון $b > 0$.
+            correct: true
+            feedback: >-
+              נכון. ב-$\omega = \wnat$, מתקיים $\wnat^2 - \omega^2 = 0$ זהותית, ונשאר $X(\wnat) = \dfrac{F_0/m}{-\ii\gamma\wnat} = +\ii\,\dfrac{\wnat}{\gamma}\dfrac{F_0}{m\wnat^2} = \ii Q\dfrac{F_0}{k}$. אורכו הוא $Q\,F_0/k$ וזוויתו היא $+\pi/2$, ללא שום קירוב.
+          - text: >-
+              $|X(\wnat)| = Q\,\dfrac{F_0}{k}$ ו-$\varphi_{\mathrm{lag}}(\wnat) = \dfrac{\pi}{2}$, תקפים רק בקירוב $Q$ גבוה ($Q \gg 1$).
+            feedback: >-
+              לא נדרש שום קירוב $Q \gg 1$ ב-$\omega = \wnat$! החלק הממשי $\wnat^2 - \omega^2$ מתאפס זהותית עבור **כל** ריסון, ולכן שתי הנוסחאות מדויקות.
+          - text: >-
+              $|X(\wnat)| = \dfrac{F_0}{k}$ ו-$\varphi_{\mathrm{lag}}(\wnat) = 0$.
+            feedback: >-
+              אלו הערכים הסטטיים ($\omega \to 0$), לא ערכי התהודה ($\omega = \wnat$).
+          - text: >-
+              $|X(\wnat)| = Q\,\dfrac{F_0}{k}$ ו-$\varphi_{\mathrm{lag}}(\wnat) = \pi$.
+            feedback: >-
+              פיגור של $\pi$ מתקבל בגבול התדירויות הגבוהות $\omega \gg \wnat$. ב-$\omega = \wnat$, ל-$X = +\ii Q F_0/k$ יש פיגור של $\pi/2$.
+
+      - label: ב
+        type: open
+        points: 8
+        objectives: [OBJ-2.1-2]
+        prompt: >-
+          הציבו $x(t) = \Real\!\left[X\,e^{-\ii\omega t}\right]$ ו-$F(t) = \Real\!\left[F_0\,e^{-\ii\omega t}\right]$ במשוואה $m\ddot{x} + b\dot{x} + kx = F(t)$ כדי לגזור את $X(\omega) = \dfrac{F_0/m}{\wnat^2 - \omega^2 - \ii\gamma\omega}$. ציינו במפורש היכן נכנסת ההנחה "תגובת המעבר דעכה", וכתבו ביטויים סגורים עבור $|X(\omega)|$ ו-$\tan\varphi_{\mathrm{lag}}(\omega)$.
+        solution:
+          - kind: law
+            text: >-
+              שיטת המשרעת המרוכבת במוסכמת WaveLab: כותבים $x(t) = \Real\!\left[X\,e^{-\ii\omega t}\right]$ עם משרעת מרוכבת קבועה $X$, כך ש-$\dfrac{d}{dt} \leftrightarrow -\ii\omega$.
+          - kind: manipulation
+            text: >-
+              הצבה ב-$m\ddot{x} + b\dot{x} + kx = F_0\cos\omega t$ ופתרון המשוואה המרוכבת $m(-\ii\omega)^2 X e^{-\ii\omega t} + b(-\ii\omega) X e^{-\ii\omega t} + k X e^{-\ii\omega t} = F_0 e^{-\ii\omega t}$, וחלוקה ב-$m\,e^{-\ii\omega t}$:
+              $\left(\wnat^2 - \omega^2 - \ii\gamma\omega\right) X = \dfrac{F_0}{m} \implies X(\omega) = \dfrac{F_0/m}{\wnat^2 - \omega^2 - \ii\gamma\omega}$.
+              ההנחה "תגובת המעבר דעכה" נכנסת כבר בצעד הראשון — בחירת ניחוש שמתנודד **אך ורק** בתדירות האילוץ $\omega$ במשרעת קבועה $X$ משמיטה את הפתרון ההומוגני הדועך $e^{-\gamma t/2}(A\cos\omega_d t + B\sin\omega_d t)$.
+              הכפלת מונה ומכנה ב-$(\wnat^2 - \omega^2) + \ii\gamma\omega$ נותנת
+              $|X(\omega)| = \dfrac{F_0/m}{\sqrt{(\wnat^2 - \omega^2)^2 + \gamma^2\omega^2}}$ ו-$\tan\varphi_{\mathrm{lag}} = \dfrac{\Imag X}{\Real X} = \dfrac{\gamma\omega}{\wnat^2 - \omega^2}$ (עם $\varphi_{\mathrm{lag}} \in (0, \pi)$).
+          - kind: result
+            text: >-
+              $X(\omega) = \dfrac{F_0/m}{\wnat^2 - \omega^2 - \ii\gamma\omega}$, $|X(\omega)| = \dfrac{F_0/m}{\sqrt{(\wnat^2 - \omega^2)^2 + \gamma^2\omega^2}}$, ו-$\tan\varphi_{\mathrm{lag}} = \dfrac{\gamma\omega}{\wnat^2 - \omega^2}$; השמטת תגובת המעבר מובנית בניחוש החד-תדירותי $X e^{-\ii\omega t}$.
+        rubric:
+          - text: >-
+              מפעיל $\frac{d}{dt} \to -\ii\omega$ בעקביות ומחלק ב-$m\,e^{-\ii\omega t}$ לקבלת $X = (F_0/m)/(\wnat^2 - \omega^2 - \ii\gamma\omega)$.
+            weight: 2
+          - text: >-
+              מציין במפורש שבחירת ניחוש מתמיד חד-תדירותי משמיטה את תגובת המעבר ההומוגנית.
+          - text: >-
+              מחלץ נכון הן את $|X(\omega)|$ והן את $\tan\varphi_{\mathrm{lag}} = \gamma\omega/(\wnat^2 - \omega^2)$.
+
+      - label: ג
+        type: numeric
+        points: 5
+        objectives: [OBJ-2.1-3]
+        prompt: >-
+          מהנדס מבנים מודד בסריקת כוח שיא הזזה של גשר להולכי רגל ב-$f_{\mathrm{peak}} = 1.850\,\mathrm{Hz}$, ובנפרד מודד $Q = 25$ מתוך דעיכה חופשית. בכמה **מיליהרץ** ($\mathrm{mHz}$) גדולה התדירות העצמית האמיתית $f_0$ של הגשר מ-$f_{\mathrm{peak}}$?
+        answer: 0.74
+        unit: mHz
+        tolerance: 0.03
+        correctFeedback: >-
+          מתוך $f_{\mathrm{peak}} = f_0\sqrt{1 - 1/(2Q^2)}$ עם $Q = 25$, מתקבל $\sqrt{1 - 1/1250} = 0.999600$, ולכן $f_0 = 1.850 / 0.999600 = 1.85074\,\mathrm{Hz}$. ההפרש הוא $f_0 - f_{\mathrm{peak}} = 0.00074\,\mathrm{Hz} = 0.74\,\mathrm{mHz}$ (היסט של $0.040\%$).
+        wrongFeedback: >-
+          הפכו את $f_{\mathrm{peak}} = f_0\sqrt{1 - 1/(2Q^2)}$ עבור $f_0$, חשבו את $f_0 - f_{\mathrm{peak}}$ בהרץ, והמירו למיליהרץ ($1\,\mathrm{Hz} = 1000\,\mathrm{mHz}$).
+        commonWrong:
+          - value: 1.48
+            feedback: >-
+              $1.48\,\mathrm{mHz} = f_0/(2Q^2)$ שכח את הגורם $1/2$ מפיתוח השורש: $\sqrt{1 - \varepsilon} \approx 1 - \varepsilon/2$, ולכן ההיסט היחסי הוא $1/(4Q^2)$, לא $1/(2Q^2)$.
+          - value: 0.37
+            feedback: >-
+              $0.37\,\mathrm{mHz}$ משתמש ב-$\omega_d = \wnat\sqrt{1 - 1/(4Q^2)}$ (תדירות הדעיכה החופשית) במקום ב-$\omega_{\mathrm{peak}} = \wnat\sqrt{1 - 1/(2Q^2)}$ (שיא ההזזה המונעת).
+          - value: 0
+            feedback: >-
+              עבור כל $Q$ סופי, שיא ההזזה יושב ממש **מתחת** ל-$f_0$ בכ-$f_0/(4Q^2) = 0.74\,\mathrm{mHz}$, לא ב-$0$.
+            misconception: MC-resonance-peak-at-omega0
+
+      - label: ד
+        type: open
+        points: 8
+        objectives: [OBJ-2.1-3]
+        prompt: >-
+          מקסמו את $|X(\omega)|$ על ידי גזירת $D(\omega^2) = (\wnat^2 - \omega^2)^2 + \gamma^2\omega^2$ לפי $\omega^2$ כדי לגזור את $\omega_{\mathrm{peak}} = \wnat\sqrt{1 - 1/(2Q^2)}$. הראו שמקסימום פנימי קיים רק עבור $Q > 1/\sqrt{2}$, הסבירו האם המהנדס בסעיף (ג) טעה מעשית כשערבב בין $f_{\mathrm{peak}}$ ל-$f_0$, ובדקו את שני הגבולות $Q \gg 1$ ו-$Q \le 1/\sqrt{2}$.
+        solution:
+          - kind: law
+            text: >-
+              מקסום $|X(\omega)| = (F_0/m)/\sqrt{D(u)}$ (כאשר $u \equiv \omega^2 \ge 0$) שקול למזעור $D(u) = (\wnat^2 - u)^2 + \gamma^2 u$.
+          - kind: manipulation
+            text: >-
+              גוזרים לפי $u$: $\dfrac{dD}{du} = -2(\wnat^2 - u) + \gamma^2 = 0 \implies u_{\mathrm{peak}} = \wnat^2 - \dfrac{\gamma^2}{2}$.
+              מכיוון ש-$\dfrac{d^2 D}{du^2} = +2 > 0$, זהו מינימום גלובלי של $D(u)$ בתנאי ש-$u_{\mathrm{peak}} > 0$, כלומר $\wnat^2 - \gamma^2/2 > 0 \iff \dfrac{\wnat^2}{\gamma^2} = Q^2 > \dfrac{1}{2} \iff Q > \dfrac{1}{\sqrt{2}}$.
+              הוצאת שורש נותנת $\omega_{\mathrm{peak}} = \sqrt{\wnat^2 - \gamma^2/2} = \wnat\sqrt{1 - 1/(2Q^2)}$.
+              עבור הגשר בסעיף (ג) ($Q = 25$), ההפרש של $0.74\,\mathrm{mHz}$ ($0.04\%$) קטן בהרבה מדיוק ה-$0.01\,\mathrm{Hz}$ של הדיווח "$1.85\,\mathrm{Hz}$", כך שהמהנדס לא דייק **מושגית** אך היה מוצדק **מעשית** ב-$Q = 25$.
+          - kind: limit
+            text: >-
+              כאשר $Q \to \infty$ ($\gamma \to 0$), $\omega_{\mathrm{peak}} \approx \wnat\left(1 - \dfrac{1}{4Q^2}\right) \to \wnat$ (ההיסט מתאפס ריבועית ב-$1/Q$). עבור $Q \le 1/\sqrt{2}$, $u_{\mathrm{peak}} \le 0$, ולכן $dD/du > 0$ לכל $u > 0$: אין שיא תהודה פנימי ו-$|X(\omega)|$ יורדת מונוטונית מהערך הסטטי $F_0/k$ ב-$\omega = 0$ (מסנן מעביר-נמוכים).
+          - kind: result
+            text: >-
+              $\omega_{\mathrm{peak}} = \wnat\sqrt{1 - 1/(2Q^2)}$ קיים אמ"ם $Q > 1/\sqrt{2}$; עבור $Q \le 1/\sqrt{2}$ הפונקציה $|X(\omega)|$ יורדת מונוטונית מ-$F_0/k$; ב-$Q = 25$ ההיסט של $0.04\%$ קטן מדיוק המדידה, ולכן הערבוב בין $f_{\mathrm{peak}}$ ל-$f_0$ לא פגע מעשית.
+        rubric:
+          - text: >-
+              גוזר את $D(\omega^2)$ לפי $\omega^2$ ומקבל $\omega_{\mathrm{peak}} = \wnat\sqrt{1 - 1/(2Q^2)}$.
+            weight: 2
+          - text: >-
+              גוזר את סף הקיום $Q > 1/\sqrt{2}$ ומתאר את התגובה המונוטונית של מסנן מעביר-נמוכים מתחתיו.
+          - text: >-
+              בודק את שני הגבולות ($Q \gg 1$ ו-$Q \le 1/\sqrt{2}$) ומעריך כמותית את הפער של $0.04\%$ אצל המהנדס.
+
+  - id: Q-2-bagrut-3
+    type: bagrut
+    level: bagrut
+    title: >-
+      מאזן אנרגיה וצורת הקו הלורנציאנית
+    prompt: >-
+      מתנד מרוסן במסה $m$, קבוע קפיץ $k$ וריסון צמיגי $b = m\gamma$ נבחן הן בדעיכה חופשית והן במצב מתמיד תחת כוח מאלץ סינוסואידי $F(t) = F_0\cos\omega t$.
+    parts:
+      - label: א
+        type: mc
+        points: 4
+        objectives: [OBJ-2.1-3, OBJ-2.1-6]
+        prompt: >-
+          באיזו תדירות אילוץ מגיע ההספק הנבלע הממוצע למחזור $\langle P(\omega)\rangle$ במצב המתמיד לשיא, ואיזו תדירות ידווח מיקרופון המודד עוצמה אקוסטית מתמדת (הפרופורציונית להספק המוקרן)?
+        choices:
+          - text: >-
+              $\langle P(\omega)\rangle$ מגיע לשיא ב-$\wnat$ **במדויק** עבור כל ריסון, והמיקרופון ידווח את $\wnat$ (לא את שיא ההזזה הנמוך יותר $\omega_{\mathrm{peak}}$).
+            correct: true
+            feedback: >-
+              נכון. $\langle P\rangle = \tfrac12\gamma m\omega^2|X|^2$ מגיע לשיא בדיוק ב-$\wnat$ ללא תלות ב-$b$. עוצמה אקוסטית עוקבת אחר ההספק המוקרן (ריבוע המהירות), ולכן מיקרופון מודד את תהודת ההספק $\wnat$, לא את שיא ההזזה $\omega_{\mathrm{peak}}$.
+          - text: >-
+              הן משרעת ההזזה והן ההספק הנבלע מגיעים לשיא בדיוק ב-$\wnat$, כך שהמיקרופון וחיישן מיקום תמיד מסכימים.
+            feedback: >-
+              ההספק אכן מגיע לשיא בדיוק ב-$\wnat$, אך משרעת ה**הזזה** מגיעה לשיא ממש מתחת ל-$\wnat$ ב-$\wnat\sqrt{1 - 1/(2Q^2)}$; ב-$Q$ נמוך שני החיישנים נותנים ערכים שונים באופן ניכר.
+            misconception: MC-resonance-peak-at-omega0
+          - text: >-
+              $\langle P(\omega)\rangle$ מגיע לשיא ב-$\omega_{\mathrm{peak}} = \wnat\sqrt{1 - 1/(2Q^2)}$, והמיקרופון ידווח את $\omega_{\mathrm{peak}}$.
+            feedback: >-
+              מכיוון ש-$\langle P\rangle \propto \omega^2|X|^2$, גורם ה-$\omega^2$ הנוסף מבטל את ההיסט מטה של $|X|^2$ וממקם את שיא ההספק ב-$\wnat$ **במדויק**.
+          - text: >-
+              $\langle P(\omega)\rangle$ מגיע לשיא מעל $\wnat$, ב-$\wnat/\sqrt{1 - 1/(2Q^2)}$.
+            feedback: >-
+              $\wnat/\sqrt{1 - 1/(2Q^2)}$ הוא שיא משרעת ה**תאוצה** ($\omega^2|X|$). ההספק עוקב אחר ריבוע המהירות ($\omega^2|X|^2$) ומגיע לשיא בדיוק ב-$\wnat$.
+
+      - label: ב
+        type: open
+        points: 8
+        objectives: [OBJ-2.1-4, OBJ-2.1-6]
+        prompt: >-
+          (1) הראו שעבור מתנד חופשי מרוסן חלשות ($Q \gg 1$), האנרגיה המכנית דועכת כ-$E(t) \approx E_0 e^{-\gamma t}$, כך ש-$Q \equiv 2\pi E / |\Delta E|_{\mathrm{cycle}}$ מצטמצם ל-$\wnat/\gamma$, וציינו במפורש היכן נכנס הקירוב $Q \gg 1$.
+          (2) עבור המצב המתמיד המונע $x(t) = |X|\cos(\omega t - \varphi_{\mathrm{lag}})$, חשבו את ההספק הממוצע למחזור שמספק הכוח המאלץ $\langle F\dot{x}\rangle$, הראו שהוא שווה לפיזור הממוצע $\langle b\dot{x}^2\rangle = \tfrac12\gamma m\omega^2 |X|^2$, והוכיחו ש-$\langle P(\omega)\rangle$ מגיע לשיא ב-$\wnat$ במדויק עבור כל ריסון.
+        solution:
+          - kind: law
+            text: >-
+              דעיכה חופשית: $x(t) = A_0 e^{-\gamma t/2}\cos(\omega_d t + \varphi_0)$. הספק במצב מתמיד: $\langle P_{\mathrm{in}}\rangle = \langle F(t)\dot{x}(t)\rangle$ ו-$\langle P_{\mathrm{diss}}\rangle = \langle b\dot{x}(t)^2\rangle$.
+          - kind: manipulation
+            text: >-
+              (1) עבור $Q \gg 1$, $\gamma \ll \wnat$, כך ש-$\omega_d \approx \wnat$ והמעטפת $e^{-\gamma t/2}$ משתנה באופן זניח במחזור אחד $T \approx 2\pi/\wnat$. לכן $E(t) \approx \tfrac12 k A_0^2 e^{-\gamma t} = E_0 e^{-\gamma t}$, ולאורך מחזור $|\Delta E| \approx \gamma E T = \gamma E (2\pi/\wnat)$ (בשימוש בקירוב $1 - e^{-\gamma T} \approx \gamma T$, הדורש $\gamma T = 2\pi/Q \ll 1$, כלומר $Q \gg 1$). מכאן $Q = 2\pi E / |\Delta E| = \wnat/\gamma$.
+              (2) במצב המתמיד, $\dot{x} = -\omega|X|\sin(\omega t - \varphi_{\mathrm{lag}})$. באמצעות $\langle \cos(\omega t)\sin(\omega t - \varphi_{\mathrm{lag}})\rangle = -\tfrac12\sin\varphi_{\mathrm{lag}}$, מתקבל $\langle F\dot{x}\rangle = \tfrac12 F_0\omega|X|\sin\varphi_{\mathrm{lag}}$. מ-$X = (F_0/m)/(\wnat^2 - \omega^2 - \ii\gamma\omega)$ נובע $\sin\varphi_{\mathrm{lag}} = \gamma\omega\,|X|/(F_0/m)$, ולכן $\langle F\dot{x}\rangle = \tfrac12 m\gamma\omega^2|X|^2 = \tfrac12 b\omega^2|X|^2 = \langle b\dot{x}^2\rangle$ (כי $\langle\sin^2\rangle = \tfrac12$).
+              בכתיבה $\langle P\rangle = \dfrac{F_0^2\gamma}{2m}\dfrac{1}{(\wnat^2/\omega - \omega)^2 + \gamma^2}$, האיבר האי-שלילי $(\wnat^2/\omega - \omega)^2$ מתאפס באופן יחיד ב-$\omega = \wnat$, ולכן $\langle P\rangle$ מגיע לשיא בדיוק ב-$\wnat$ לכל $\gamma > 0$.
+          - kind: result
+            text: >-
+              $Q = \wnat/\gamma$ (בשימוש ב-$Q \gg 1$ עבור $\omega_d \approx \wnat$ ו-$1 - e^{-\gamma T} \approx \gamma T$), ו-$\langle F\dot{x}\rangle = \langle b\dot{x}^2\rangle = \tfrac12\gamma m\omega^2|X|^2$, המגיע לשיא בדיוק ב-$\wnat$ לכל $\gamma > 0$.
+        rubric:
+          - text: >-
+              גוזר $E(t) \approx E_0 e^{-\gamma t}$ ו-$Q = \wnat/\gamma$, ומציין במפורש היכן נעשה שימוש ב-$Q \gg 1$.
+          - text: >-
+              מחשב הן את $\langle F\dot{x}\rangle$ והן את $\langle b\dot{x}^2\rangle$ ומוכיח ששניהם שווים ל-$\tfrac12\gamma m\omega^2|X|^2$.
+            weight: 2
+          - text: >-
+              מחלק מונה ומכנה ב-$\omega^2$ כדי להוכיח ש-$\langle P(\omega)\rangle$ מגיע לשיא בדיוק ב-$\wnat$ לכל ריסון.
+
+      - label: ג
+        type: numeric
+        points: 5
+        objectives: [OBJ-2.1-4, OBJ-2.1-6]
+        prompt: >-
+          גביש קוורץ של שעון מתנודד בתדירות $f_0 = 32\,768\,\mathrm{Hz}$ עם מקדם טיב $Q = 1.00\times 10^5$. מהו רוחב הפס שלו בחצי ההספק $\Delta f$ בהרץ?
+        answer: 0.328
+        unit: Hz
+        tolerance: 0.03
+        correctFeedback: >-
+          $\Delta f = \dfrac{f_0}{Q} = \dfrac{32\,768\,\mathrm{Hz}}{1.00\times 10^5} = 0.3277\,\mathrm{Hz} \approx 0.328\,\mathrm{Hz}$.
+        wrongFeedback: >-
+          השתמשו ב-$Q = f_0 / \Delta f$, כך ש-$\Delta f = f_0 / Q$.
+        commonWrong:
+          - value: 0.164
+            feedback: >-
+              $0.164\,\mathrm{Hz} = \Delta f / 2$ הוא **חצי** הרוחב בחצי הגובה (HWHM). רוחב הפס בחצי ההספק הוא הרוחב ה**מלא** $\Delta f = f_0/Q = 0.328\,\mathrm{Hz}$.
+          - value: 2.06
+            feedback: >-
+              $2.06\,\mathrm{rad\,s^{-1}} = 2\pi\Delta f = \gamma$ הוא רוחב הפס הזוויתי $\Delta\omega$. חלקו ב-$2\pi$ כדי לבטא את $\Delta f$ בהרץ ($0.328\,\mathrm{Hz}$).
+          - value: 3.05
+            feedback: >-
+              $3.05 = Q / f_0$ הפך את היחס. רוחב הפס הוא $\Delta f = f_0 / Q = 0.328\,\mathrm{Hz}$.
+
+      - label: ד
+        type: open
+        points: 8
+        objectives: [OBJ-2.1-6, OBJ-2.1-4]
+        prompt: >-
+          בקרבת תהודה בעלת $Q$ גבוה ($|\omega - \wnat| \ll \wnat$), צמצמו את $\langle P(\omega)\rangle = \dfrac{F_0^2}{2m}\dfrac{\gamma\omega^2}{(\wnat^2 - \omega^2)^2 + \gamma^2\omega^2}$ לצורת הקו הלורנציאנית וודאו שרוחבה המלא בחצי הגובה הוא $\Delta\omega = \gamma$. בעזרת גביש הקוורץ מסעיף (ג), חשבו הן את זמן הדעיכה החופשית של האנרגיה $\tau_E = 1/\gamma$ והן של המשרעת $\tau_A = 2/\gamma$. בדקו את הגבולות $\omega = \wnat$ ו-$|\omega - \wnat| \gg \gamma/2$, וציינו מתי קירוב הלורנציאן נשבר.
+        solution:
+          - kind: law
+            text: >-
+              ההספק המדויק במצב מתמיד: $\langle P(\omega)\rangle = \dfrac{F_0^2}{2m}\dfrac{\gamma\omega^2}{(\wnat^2 - \omega^2)^2 + \gamma^2\omega^2}$.
+          - kind: manipulation
+            text: >-
+              מפרקים $\wnat^2 - \omega^2 = (\wnat + \omega)(\wnat - \omega) \approx 2\wnat(\wnat - \omega)$ ומציבים $\omega \approx \wnat$ בגורמים המשתנים לאט:
+              $\langle P(\omega)\rangle \approx \dfrac{F_0^2}{2m}\dfrac{\gamma\wnat^2}{4\wnat^2(\omega - \wnat)^2 + \gamma^2\wnat^2} = \dfrac{F_0^2}{2m\gamma}\,\dfrac{(\gamma/2)^2}{(\omega - \wnat)^2 + (\gamma/2)^2}$.
+              בחצי הגובה, $\dfrac{(\gamma/2)^2}{(\omega - \wnat)^2 + (\gamma/2)^2} = \dfrac{1}{2} \implies |\omega - \wnat| = \dfrac{\gamma}{2}$, ולכן הרוחב המלא בין $\wnat - \gamma/2$ ל-$\wnat + \gamma/2$ הוא $\Delta\omega = \gamma$.
+          - kind: substitution
+            text: >-
+              עבור גביש הקוורץ ($f_0 = 32\,768\,\mathrm{Hz}$, $\Delta f = 0.3277\,\mathrm{Hz}$):
+              $\gamma = \Delta\omega = 2\pi\Delta f = 2\pi(0.3277) = 2.059\,\mathrm{s^{-1}}$.
+              זמן דעיכת האנרגיה: $\tau_E = 1/\gamma = 0.486\,\mathrm{s}$ (כ-$1.59\times 10^4$ מחזורים).
+              זמן דעיכת המשרעת: $\tau_A = 2/\gamma = 0.971\,\mathrm{s}$ (כ-$3.18\times 10^4$ מחזורים).
+          - kind: limit
+            text: >-
+              ב-$\omega = \wnat$, הלורנציאן נותן $P_{\max} = F_0^2/(2m\gamma) = F_0^2/(2b)$, בהתאמה לתוצאה המדויקת. עבור $|\omega - \wnat| \gg \gamma/2$ (ועדיין $\ll \wnat$), מתקבל $\langle P\rangle \propto (\omega - \wnat)^{-2}$ (זנבות סימטריים הדועכים כהופכי הריבוע). הלורנציאן נשבר ב-$Q$ נמוך ($Q \lesssim 2$) או הרחק מ-$\wnat$, שם הקירוב $\omega + \wnat \approx 2\wnat$ נכשל והעקומה האמיתית אינה סימטרית ומתאפסת כאשר $\omega \to 0$.
+          - kind: result
+            text: >-
+              $\langle P(\omega)\rangle \approx \dfrac{F_0^2}{2m\gamma}\dfrac{(\gamma/2)^2}{(\omega - \wnat)^2 + (\gamma/2)^2}$ עם FWHM של $\Delta\omega = \gamma$; גביש הקוורץ דועך עם $\tau_E = 0.486\,\mathrm{s}$ ו-$\tau_A = 0.971\,\mathrm{s}$.
+        rubric:
+          - text: >-
+              מיישם $\wnat^2 - \omega^2 \approx 2\wnat(\wnat - \omega)$ לקבלת הלורנציאן וקורא ממנו FWHM של $\Delta\omega = \gamma$.
+            weight: 2
+          - text: >-
+              מחשב נכון $\gamma = 2\pi\Delta f \approx 2.06\,\mathrm{s^{-1}}$, $\tau_E = 0.486\,\mathrm{s}$ ו-$\tau_A = 0.971\,\mathrm{s}$.
+          - text: >-
+              בודק את שני הגבולות ($\omega = \wnat$ ו-$|\omega - \wnat| \gg \gamma/2$) ומציין את שבירת הקירוב ב-$Q$ נמוך או בהיסט גדול.
+
+  - id: Q-2-bagrut-4
+    type: bagrut
+    level: bagrut
+    title: >-
+      התרגום למעגל RLC טורי
+    prompt: >-
+      מעגל $RLC$ טורי מכיל משרן $L = 10.0\,\mathrm{mH}$, קבל $C = 100\,\mathrm{nF}$ ונגד $R = 20.0\,\Omega$, ומונע על ידי מקור מתח סינוסואידי $V(t) = V_0\cos\omega t$.
+    parts:
+      - label: א
+        type: mc
+        points: 4
+        objectives: [OBJ-2.1-1, OBJ-2.1-6]
+        prompt: >-
+          חוק הלולאה של קירכהוף נותן $L\ddot{q} + R\dot{q} + q/C = V_0\cos\omega t$ עבור המטען $q(t)$ על הקבל. איזה מילון מכני-חשמלי ממפה את $m\ddot{x} + b\dot{x} + kx = F_0\cos\omega t$ אל המעגל הזה?
+        choices:
+          - text: >-
+              $m \leftrightarrow L$, $b \leftrightarrow R$, $k \leftrightarrow 1/C$, $F_0 \leftrightarrow V_0$, ו-$x \leftrightarrow q$ (ולכן מהירות $\dot{x} \leftrightarrow$ זרם $I = \dot{q}$).
+            correct: true
+            feedback: >-
+              נכון. ההשראות $L$ מתנגדת לשינויים בזרם (התמדה $m$), ההתנגדות $R$ מפזרת אנרגיה כ-$I^2 R$ (ריסון $b\dot{x}^2$), והופכי הקיבול $1/C$ אוגר אנרגיה פוטנציאלית $q^2/(2C)$ (קבוע קפיץ $k$).
+          - text: >-
+              $m \leftrightarrow L$, $b \leftrightarrow R$, $k \leftrightarrow C$, $F_0 \leftrightarrow V_0$, ו-$x \leftrightarrow q$.
+            feedback: >-
+              בדקו את איבר הקבל בחוק קירכהוף: $V_C = q/C$, ולכן המקבילה של קבוע הקפיץ היא $1/C$, לא $C$ (קבל גדול יותר הוא **רך** יותר, ואוגר מטען במתח נמוך יותר).
+          - text: >-
+              $m \leftrightarrow C$, $b \leftrightarrow R$, $k \leftrightarrow 1/L$, $F_0 \leftrightarrow V_0$, ו-$x \leftrightarrow q$.
+            feedback: >-
+              כאן התחלפו המסה והקפיץ: מתח המשרן $L\ddot{q}$ נושא את הנגזרת השנייה (מסה $m$), בעוד שמתח הקבל $q/C$ נושא את $q$ עצמו (קפיץ $k$).
+          - text: >-
+              $m \leftrightarrow R$, $b \leftrightarrow L$, $k \leftrightarrow 1/C$, $F_0 \leftrightarrow V_0$, ו-$x \leftrightarrow I$.
+            feedback: >-
+              ההתנגדות $R$ כופלת את הנגזרת הראשונה $\dot{q}$ ומפזרת חום, ולכן $R$ היא הריסון $b$, ואילו $L$ היא המסה $m$.
+
+      - label: ב
+        type: numeric
+        points: 5
+        objectives: [OBJ-2.1-4, OBJ-2.1-6]
+        prompt: >-
+          בעזרת המילון מסעיף (א), חשבו את מקדם הטיב $Q$ של מעגל $RLC$ טורי זה.
+        answer: 15.8
+        unit: ''
+        tolerance: 0.03
+        correctFeedback: >-
+          $\wnat = 1/\sqrt{LC} = 1/\sqrt{(10.0\times 10^{-3})(100\times 10^{-9})} = 31\,623\,\mathrm{rad\,s^{-1}}$ ו-$\gamma = R/L = 20.0/(10.0\times 10^{-3}) = 2000\,\mathrm{s^{-1}}$, ולכן $Q = \wnat/\gamma = \dfrac{1}{R}\sqrt{\dfrac{L}{C}} = 15.81 \approx 15.8$.
+        wrongFeedback: >-
+          חשבו את $\wnat = 1/\sqrt{LC}$ ואת $\gamma = R/L$ (תוך המרת $\mathrm{mH} = 10^{-3}\,\mathrm{H}$ ו-$\mathrm{nF} = 10^{-9}\,\mathrm{F}$), ולאחר מכן הציבו ב-$Q = \wnat/\gamma = \dfrac{1}{R}\sqrt{\dfrac{L}{C}}$.
+        commonWrong:
+          - value: 31.6
+            feedback: >-
+              $31.6$ גדול פי $2$ (כאילו $\gamma = R/(2L)$). תחת $\gamma = b/m = R/L$, מתקבל $Q = \wnat/\gamma = 15.8$.
+          - value: 7.91
+            feedback: >-
+              $7.91$ הוא חצי מ-$Q$ הנכון (גורם $2$ עודף במכנה). בדקו $Q = \dfrac{1}{R}\sqrt{\dfrac{L}{C}} = \dfrac{1}{20}\sqrt{10^5} = 15.8$.
+          - value: 0.0632
+            feedback: >-
+              $0.0632 = 1/Q$ הוא רוחב הפס היחסי. הפכו אותו כדי לקבל $Q = 15.8$.
+
+      - label: ג
+        type: open
+        points: 8
+        objectives: [OBJ-2.1-6]
+        prompt: >-
+          חשבו את תדירות התהודה של המעגל $f_0$ (ב-$\mathrm{kHz}$) ואת רוחב הפס בחצי ההספק $\Delta f$ (ב-$\mathrm{Hz}$). האם מעגל מכוון בעל אותו $Q$ יכול להפריד בין שתי תחנות רדיו AM המרוחקות $10\,\mathrm{kHz}$ זו מזו סביב $1.0\,\mathrm{MHz}$? לבסוף, תנו **שתי דרכים שונות** להכפיל את $Q$ מבלי לשנות את $f_0$, וציינו מחיר מעשי אחד של כל אחת.
+        solution:
+          - kind: law
+            text: >-
+              $f_0 = \dfrac{\wnat}{2\pi} = \dfrac{1}{2\pi\sqrt{LC}}$, $\Delta f = \dfrac{f_0}{Q} = \dfrac{R}{2\pi L}$, ו-$Q = \dfrac{1}{R}\sqrt{\dfrac{L}{C}}$.
+          - kind: substitution
+            text: >-
+              $f_0 = \dfrac{31\,623}{2\pi} = 5033\,\mathrm{Hz} \approx 5.03\,\mathrm{kHz}$, ו-$\Delta f = \dfrac{R}{2\pi L} = \dfrac{20.0}{2\pi(0.010)} = 318\,\mathrm{Hz}$.
+              הפרדה בין שתי תחנות AM במרחק $10\,\mathrm{kHz}$ סביב $1.0\,\mathrm{MHz}$ דורשת $\Delta f \lesssim 10\,\mathrm{kHz}$, כלומר $Q \gtrsim 1.0\,\mathrm{MHz} / 10\,\mathrm{kHz} = 100$. ב-$Q = 15.8$, למעגל של $1.0\,\mathrm{MHz}$ יהיה $\Delta f \approx 63\,\mathrm{kHz}$, שיבלע שש תחנות יחד — **אינו** בררני מספיק.
+              שתי דרכים להכפיל את $Q$ ב-$f_0$ קבוע ($LC$ קבוע):
+              (1) הקטנת $R$ בחצי ($R \to 10.0\,\Omega$) בלי לשנות את $L, C$. מחיר מעשי: תיל בעל התנגדות נמוכה יותר עבה, כבד ויקר יותר, ולליפופי משרן אמיתי יש התנגדות פרזיטית מינימלית; בנוסף זמן דעיכת תגובת המעבר $2L/R$ מוכפל.
+              (2) הכפלת $L$ והקטנת $C$ בחצי ($L \to 20.0\,\mathrm{mH}$, $C \to 50\,\mathrm{nF}$) ב-$R$ קבוע, כך ש-$LC$ נשמר בעוד $\sqrt{L/C}$ מוכפל. מחיר מעשי: משרן גדול יותר תופס יותר נפח ומוסיף התנגדות וקיבול פרזיטיים של הסליל, והמתחים על $L$ ועל $C$ בתהודה מוכפלים ($Q V_0$).
+          - kind: units
+            text: >-
+              $[\Omega / \mathrm{H}] = [\mathrm{s^{-1}}] = [\mathrm{Hz}]$ עבור $\Delta f = R/(2\pi L)$; $[1/\sqrt{\mathrm{H\cdot F}}] = [\mathrm{s^{-1}}]$ עבור $\wnat$.
+          - kind: result
+            text: >-
+              $f_0 = 5.03\,\mathrm{kHz}$, $\Delta f = 318\,\mathrm{Hz}$; $Q = 15.8$ נמוך בהרבה מ-$Q \gtrsim 100$ הנדרש לרדיו AM; מכפילים את $Q$ ב-$f_0$ קבוע על ידי הקטנת $R$ בחצי או על ידי בחירת $(2L, C/2)$.
+        rubric:
+          - text: >-
+              מחשב נכון $f_0 = 5.03\,\mathrm{kHz}$ ו-$\Delta f = 318\,\mathrm{Hz}$ עם יחידות.
+          - text: >-
+              משווה את $Q = 15.8$ לדרישת הבררנות של AM ($Q \gtrsim 100$ או $\Delta f \approx 63\,\mathrm{kHz} \gg 10\,\mathrm{kHz}$) ומסיק שלא ניתן להפריד את התחנות.
+          - text: >-
+              מציין שתי דרכים להכפיל $Q$ ב-$LC$ קבוע ($R \to R/2$, ו-$L \to 2L, C \to C/2$) ומחיר מעשי מציאותי לכל אחת.
+            weight: 2
+
+      - label: ד
+        type: open
+        points: 8
+        objectives: [OBJ-2.1-2, OBJ-2.1-3, OBJ-2.1-6]
+        prompt: >-
+          מקלט רדיו מודד את ה**זרם** במעגל $I(t) = \dot{q}(t)$, לא את המטען $q(t)$ על הקבל. מתוך פתרון המשרעת המרוכבת עבור $q(t)$, גזרו את משרעת הזרם במצב המתמיד $|I(\omega)|$, הוכיחו ש-$|I(\omega)|$ מגיע לשיא ב-$\wnat = 1/\sqrt{LC}$ **במדויק** עבור כל התנגדות $R$ בעוד $|q(\omega)|$ מגיע לשיא מתחת ל-$\wnat$, ובדקו את הגבולות $\omega \to 0$, $\omega \to \infty$ ו-$R \to 0$.
+        solution:
+          - kind: law
+            text: >-
+              מהמילון המכני, $Q_{\mathrm{phasor}}(\omega) = \dfrac{V_0/L}{\wnat^2 - \omega^2 - \ii(R/L)\omega}$, ומ-$I(t) = \dot{q}(t)$ נובע פאזור הזרם $\hat{I}(\omega) = -\ii\omega\,Q_{\mathrm{phasor}}(\omega)$.
+          - kind: manipulation
+            text: >-
+              לוקחים ערך מוחלט ומכניסים את $\omega L$ למכנה:
+              $|I(\omega)| = \dfrac{\omega V_0 / L}{\sqrt{(\wnat^2 - \omega^2)^2 + (R/L)^2\omega^2}} = \dfrac{V_0}{\sqrt{R^2 + \left(\omega L - \dfrac{1}{\omega C}\right)^2}}$.
+              מכיוון ש-$R^2$ קבוע והאיבר $\left(\omega L - \dfrac{1}{\omega C}\right)^2 \ge 0$ מתאפס באופן יחיד כאשר $\omega L = \dfrac{1}{\omega C}$, כלומר $\omega = \dfrac{1}{\sqrt{LC}} = \wnat$, משרעת הזרם $|I(\omega)|$ מגיעה לשיא ב-$\wnat$ **במדויק** עבור **כל** $R > 0$ (בערך שיא $V_0/R$).
+              לעומת זאת, המטען $q$ מקביל ל**הזזה** $x$, ולכן ל-$|q(\omega)|$ חסר גורם ה-$\omega$ במונה והוא מגיע לשיא ממש מתחת ל-$\wnat$ ב-$\wnat\sqrt{1 - 1/(2Q^2)}$ (עבור $Q > 1/\sqrt{2}$). הזרם מקביל ל**מהירות** $\dot{x}$, שמגיעה לתהודה ב-$\wnat$ בדיוק יחד עם ההספק הנבלע $\langle P\rangle = \tfrac12 R|I|^2$.
+          - kind: limit
+            text: >-
+              כאשר $\omega \to 0$, $1/(\omega C) \to \infty$ ולכן $|I| \to 0$ (קבל חוסם זרם ישר). כאשר $\omega \to \infty$, $\omega L \to \infty$ ולכן $|I| \to 0$ (משרן חוסם תדירויות גבוהות). כאשר $R \to 0$ ב-$\omega \ne \wnat$ קבוע, $|I| \to V_0/|\omega L - 1/(\omega C)|$, המתבדר ב-$\omega = \wnat$ (זרם אינסופי בתהודה במעגל ללא הפסדים).
+          - kind: result
+            text: >-
+              $|I(\omega)| = \dfrac{V_0}{\sqrt{R^2 + (\omega L - 1/(\omega C))^2}}$ מגיע לשיא בדיוק ב-$\wnat = 1/\sqrt{LC}$ לכל $R$ (תהודת מהירות/הספק), ואילו $|q(\omega)|$ מגיע לשיא מתחת ל-$\wnat$ (תהודת הזזה); $|I| \to 0$ כש-$\omega \to 0$ ו-$\omega \to \infty$, ומתבדר ב-$\wnat$ כש-$R \to 0$.
+        rubric:
+          - text: >-
+              משתמש ב-$\hat{I} = -\ii\omega Q_{\mathrm{phasor}}$ כדי לגזור $|I(\omega)| = V_0 / \sqrt{R^2 + (\omega L - 1/(\omega C))^2}$.
+            weight: 2
+          - text: >-
+              מוכיח ש-$|I(\omega)|$ מגיע לשיא בדיוק ב-$\wnat = 1/\sqrt{LC}$ לכל $R$ ומבחין בינו (מקבילת המהירות) לבין $|q(\omega)|$ (מקבילת ההזזה, ששיאה מתחת ל-$\wnat$).
+          - text: >-
+              בודק את שלושת הגבולות ($\omega \to 0$, $\omega \to \infty$ ו-$R \to 0$) עם פירוש פיזיקלי.

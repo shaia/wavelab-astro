@@ -1,0 +1,477 @@
+# שאלות החזרה של מודול 01, מבוססות על דף השאלות של WaveLab
+# (content/he/oscillations/01-sho-problems.md, שאלות 1–4).
+# המזהים, הניקוד, היעדים, מפתחות התשובה, סוגי שלבי הפתרון ואורכי המחוונים זהים במדויק לקובץ באנגלית.
+lang: he
+chapter: 1
+questions:
+  - id: Q-1-bagrut-1
+    type: bagrut
+    level: bagrut
+    title: >-
+      קריאת משוואת התנועה
+    prompt: >-
+      עגלה בעלת מסה $m = 0.50\,\mathrm{kg}$ על מסילה אופקית חסרת חיכוך מחוברת לקפיץ אידיאלי בעל קבוע קפיץ $k = 8.0\,\mathrm{N\,m^{-1}}$. ברגע $t = 0$ העגלה נמצאת ב-$x_0 = +0.10\,\mathrm{m}$ ונעה במהירות $v_0 = +0.20\,\mathrm{m\,s^{-1}}$.
+    parts:
+      - label: א
+        type: numeric
+        points: 4
+        objectives: [OBJ-1.1-1]
+        prompt: >-
+          חשבו את התדירות הזוויתית העצמית $\wnat$ של העגלה.
+        answer: 4
+        unit: rad/s
+        tolerance: 0.03
+        correctFeedback: >-
+          $\wnat = \sqrt{k/m} = \sqrt{8.0/0.50} = \sqrt{16} = 4.0\,\mathrm{rad\,s^{-1}}$.
+        wrongFeedback: >-
+          השתמשו ב-$\wnat = \sqrt{k/m}$ עם $k = 8.0\,\mathrm{N\,m^{-1}}$ ו-$m = 0.50\,\mathrm{kg}$.
+        commonWrong:
+          - value: 16
+            feedback: >-
+              $16\,\mathrm{s^{-2}}$ הוא $\wnat^2 = k/m$. הוציאו שורש ריבועי כדי לקבל $\wnat = 4.0\,\mathrm{rad\,s^{-1}}$.
+          - value: 2
+            feedback: >-
+              הכפלתם את $k$ ב-$m$ ($\sqrt{8.0 \times 0.50} = 2$) במקום לחלק $k/m$.
+          - value: 0.25
+            feedback: >-
+              $0.25 = \sqrt{m/k}$ הוא $1/\wnat$, ההופכי של התדירות הזוויתית העצמית.
+
+      - label: ב
+        type: numeric
+        points: 5
+        objectives: [OBJ-1.1-2]
+        prompt: >-
+          חשבו את משרעת התנודה $A$ של העגלה (במטרים).
+        answer: 0.112
+        unit: m
+        tolerance: 0.03
+        correctFeedback: >-
+          $v_0/\wnat = 0.20/4.0 = 0.050\,\mathrm{m}$, ולכן $A = \sqrt{x_0^2 + (v_0/\wnat)^2} = \sqrt{0.10^2 + 0.050^2} = 0.050\sqrt{5} \approx 0.112\,\mathrm{m}$.
+        wrongFeedback: >-
+          חברו בריבועים (בניצב) את ההזזה ההתחלתית ואת המהירות ההתחלתית המנורמלת: $A = \sqrt{x_0^2 + (v_0/\wnat)^2}$.
+        commonWrong:
+          - value: 0.1
+            feedback: >-
+              $0.10\,\mathrm{m}$ הוא רק $x_0$. מכיוון ש-$v_0 = +0.20\,\mathrm{m\,s^{-1}} \ne 0$, העגלה ממשיכה הלאה מעבר ל-$x_0$ לפני שהיא מתהפכת.
+          - value: 0.15
+            feedback: >-
+              $0.10 + 0.050 = 0.15\,\mathrm{m}$ מחבר ליניארית את $x_0$ ו-$v_0/\wnat$ במקום חיבור פיתגורי ($\sqrt{x_0^2 + (v_0/\wnat)^2}$).
+          - value: 0.224
+            feedback: >-
+              חיברתם את $x_0$ ו-$v_0$ בלי לחלק את $v_0$ ב-$\wnat = 4.0\,\mathrm{rad\,s^{-1}}$.
+
+      - label: ג
+        type: open
+        points: 8
+        objectives: [OBJ-1.1-1, OBJ-1.1-2]
+        prompt: >-
+          חשבו את זמן המחזור $T$ ואת המופע $\varphi$, כתבו במפורש את המסלול $x(t) = A\cos(\wnat t + \varphi)$, ומצאו את הזמן הראשון $t_1 > 0$ שבו העגלה חוצה את הראשית יחד עם מהירותה $|v(t_1)|$ שם.
+        solution:
+          - kind: law
+            text: >-
+              עבור $m\ddot{x} + kx = 0$, הפתרון הוא $x(t) = A\cos(\wnat t + \varphi)$ כאשר $\wnat = \sqrt{k/m}$, $T = 2\pi/\wnat$, $A = \sqrt{x_0^2 + (v_0/\wnat)^2}$, ו-$\varphi = \operatorname{atan2}(-v_0/\wnat,\, x_0)$.
+          - kind: manipulation
+            text: >-
+              מכיוון ש-$x_0 > 0$ ו-$v_0 > 0$, מתקיים $\cos\varphi > 0$ ו-$\sin\varphi < 0$, ולכן $\varphi = -\arctan(v_0/(\wnat x_0)) \in (-\pi/2, 0)$. העגלה נעה תחילה ימינה אל השיא ב-$\wnat t + \varphi = 0$, מתהפכת, וחוצה את הראשית $x(t_1) = 0$ לראשונה כאשר $\wnat t_1 + \varphi = \pi/2$, כלומר $t_1 = (\pi/2 - \varphi)/\wnat$. בראשית מתקיים $|\sin(\pi/2)| = 1$, ולכן גודל המהירות שווה למהירות השיא $|v(t_1)| = \wnat A$.
+          - kind: substitution
+            text: >-
+              $T = 2\pi/4.0 = \pi/2 \approx 1.57\,\mathrm{s}$; $A = 0.050\sqrt{5} \approx 0.112\,\mathrm{m}$; $\varphi = -\arctan(0.050/0.10) = -\arctan(0.50) \approx -0.464\,\mathrm{rad}$ ($-26.6^\circ$).
+              מכאן $x(t) = 0.112\cos(4.0\,t - 0.464)\,\mathrm{m}$.
+              החצייה הראשונה של הראשית מתרחשת ב-$t_1 = (\pi/2 + 0.464)/4.0 = 2.034/4.0 \approx 0.509\,\mathrm{s}$, במהירות $|v(t_1)| = (4.0)(0.050\sqrt{5}) = 0.20\sqrt{5} \approx 0.447\,\mathrm{m\,s^{-1}}$.
+          - kind: units
+            text: >-
+              ל-$T = 2\pi/\wnat$ יש יחידות $\mathrm{s}$; ל-$t_1 = (\text{rad})/\mathrm{s^{-1}}$ יחידות $\mathrm{s}$; ל-$|v(t_1)| = \wnat A$ יחידות $\mathrm{s^{-1}\cdot m} = \mathrm{m\,s^{-1}}$.
+          - kind: result
+            text: >-
+              $T = 1.57\,\mathrm{s}$, $\varphi = -0.464\,\mathrm{rad}$, $x(t) = 0.112\cos(4.0\,t - 0.464)\,\mathrm{m}$; חצייה ראשונה של הראשית ב-$t_1 = 0.509\,\mathrm{s}$ במהירות $0.447\,\mathrm{m\,s^{-1}}$.
+        rubric:
+          - text: >-
+              מקבל $T = \pi/2 \approx 1.57\,\mathrm{s}$ ואת המופע השלילי $\varphi = -\arctan(0.5) \approx -0.464\,\mathrm{rad}$, וכותב את $x(t)$ במפורש.
+            weight: 2
+          - text: >-
+              פותר $\wnat t_1 + \varphi = \pi/2$ ומקבל $t_1 \approx 0.509\,\mathrm{s}$ (תוך התחשבות בסימן השלילי של $\varphi$).
+          - text: >-
+              מחשב את המהירות בראשית $|v(t_1)| = \wnat A \approx 0.447\,\mathrm{m\,s^{-1}}$ ביחידות נכונות.
+
+      - label: ד
+        type: open
+        points: 8
+        objectives: [OBJ-1.1-2]
+        prompt: >-
+          חבר לכיתה טוען שהמשרעת חייבת להיות $x_0 = 0.10\,\mathrm{m}$ "כי משם העגלה התחילה". הפריכו טענה זו בבדיקה ישירה באמצעות המספרים הנתונים, הסבירו פיזיקלית מדוע $A > x_0$, ובדקו את שני המקרים הגבוליים $v_0 \to 0$ ו-$x_0 \to 0$ בביטוי $A = \sqrt{x_0^2 + (v_0/\wnat)^2}$.
+        solution:
+          - kind: law
+            text: >-
+              מתנאי ההתחלה $(x_0, v_0)$ ומשימור אנרגיה $\tfrac12 k A^2 = \tfrac12 k x_0^2 + \tfrac12 m v_0^2$, המשרעת היא $A = \sqrt{x_0^2 + (v_0/\wnat)^2}$.
+          - kind: manipulation
+            text: >-
+              במספרים הנתונים, ב-$t = 0$ העגלה נמצאת ב-$x_0 = +0.10\,\mathrm{m}$ ונעה במהירות $v_0 = +0.20\,\mathrm{m\,s^{-1}} > 0$ — החוצה משיווי המשקל — ולכן מיד לאחר $t = 0$ הזזתה עוברת את $0.10\,\mathrm{m}$ (ומגיעה ל-$A = 0.112\,\mathrm{m}$ ב-$t = 0.116\,\mathrm{s}$). פיזיקלית, העגלה נושאת אנרגיה קינטית התחלתית $K_0 = \tfrac12 m v_0^2 = 0.010\,\mathrm{J}$ בנוסף לאנרגיה האלסטית ההתחלתית $U_0 = 0.040\,\mathrm{J}$; האנרגיה הקינטית הזו מומרת למתיחה נוספת של הקפיץ לפני שהעגלה נעצרת.
+          - kind: limit
+            text: >-
+              בגבול השחרור ממנוחה $v_0 \to 0$, $A = \sqrt{x_0^2 + 0} = |x_0|$: הכלל של החבר נכון **רק** כאשר העגלה מתחילה ממנוחה. בגבול ההקשה בשיווי משקל $x_0 \to 0$, $A = |v_0|/\wnat$: כל האנרגיה ההתחלתית קינטית, והמשרעת נקבעת אך ורק מן המהירות ההתחלתית (כאן $0.050\,\mathrm{m}$ אילו קיבלה נקישה מ-$x_0 = 0$).
+          - kind: result
+            text: >-
+              מכיוון ש-$v_0 = +0.20\,\mathrm{m\,s^{-1}} \ne 0$, העגלה ממשיכה מעבר ל-$x_0 = 0.10\,\mathrm{m}$ עד $A = 0.112\,\mathrm{m}$ כשהאנרגיה הקינטית ההתחלתית מומרת למתיחת הקפיץ; $A = |x_0|$ תקף רק בגבול $v_0 \to 0$, ואילו $x_0 \to 0$ נותן $A = |v_0|/\wnat$.
+        rubric:
+          - text: >-
+              מציג הפרכה קונקרטית מהמספרים הנתונים ($v_0 = +0.20\,\mathrm{m\,s^{-1}}$ מקדם את $x$ מעבר ל-$0.10\,\mathrm{m}$ עד $A = 0.112\,\mathrm{m}$, או $E = 0.050\,\mathrm{J} > U_0 = 0.040\,\mathrm{J}$).
+            weight: 2
+          - text: >-
+              מסביר פיזיקלית באמצעות אנרגיה קינטית או מהירות החוצה מדוע $A > |x_0|$ בכל פעם ש-$v_0 \ne 0$.
+          - text: >-
+              בודק את שני הגבולות: $v_0 \to 0 \Rightarrow A = |x_0|$ ו-$x_0 \to 0 \Rightarrow A = |v_0|/\wnat$.
+
+  - id: Q-1-bagrut-2
+    type: bagrut
+    level: bagrut
+    title: >-
+      נימוקי סקאלה לקפיצים ולמסות
+    prompt: >-
+      מבלי לפתור אף משוואה דיפרנציאלית, נתחו מתנדי מסה-קפיץ אידיאליים בעלי מסה $m$ וקבוע קפיץ $k$ באמצעות $\wnat = \sqrt{k/m}$, $T = 2\pi\sqrt{m/k}$, ושימור אנרגיה $E = \tfrac12 k A^2 = \tfrac12 m v_{\max}^2$.
+    parts:
+      - label: א
+        type: mc
+        points: 4
+        objectives: [OBJ-1.1-3]
+        prompt: >-
+          המסה מוכפלת פי ארבעה ($m \to 4m$) תוך שמירה על אותו קפיץ $k$ ועל אותה משרעת שחרור $A$. מה קורה לזמן המחזור $T$ ולמהירות המרבית $v_{\max}$?
+        choices:
+          - text: >-
+              $T$ מוכפל, ו-$v_{\max}$ נחצית.
+            correct: true
+            feedback: >-
+              נכון. $T = 2\pi\sqrt{m/k} \propto \sqrt{m}$ מוכפל כאשר $m \to 4m$. מכיוון שהאנרגיה האגורה $E = \tfrac12 k A^2$ אינה משתנה, $v_{\max} = \sqrt{2E/m} = A\sqrt{k/m} \propto 1/\sqrt{m}$ נחצית.
+          - text: >-
+              $T$ מוכפל פי ארבעה, ו-$v_{\max}$ יורדת לרבע.
+            feedback: >-
+              גם $T \propto \sqrt{m}$ וגם $v_{\max} \propto 1/\sqrt{m}$ תלויים ב**שורש הריבועי** של המסה, לא באופן ליניארי: $\sqrt{4} = 2$, לא $4$.
+          - text: >-
+              $T$ מוכפל, ו-$v_{\max}$ אינה משתנה.
+            feedback: >-
+              $T$ אכן מוכפל, ולכן המסה זקוקה לזמן כפול כדי לעבור את **אותה** משרעת $A$ — מהירות השיא שלה $v_{\max} = 2\pi A/T$ חייבת להיחצות.
+          - text: >-
+              $T$ אינו משתנה, ו-$v_{\max}$ נחצית.
+            feedback: >-
+              אם $v_{\max}$ נחצית על פני אותו אורך מסלול $A$, המסע הלוך ושוב אינו יכול לארוך אותו זמן: $T = 2\pi\sqrt{m/k}$ תלוי ב-$m$ ומוכפל.
+
+      - label: ב
+        type: numeric
+        points: 5
+        objectives: [OBJ-1.1-1, OBJ-1.1-3]
+        prompt: >-
+          שני קפיצים זהים בעלי קבוע קפיץ $k$ מחוברים לאותה מסה $m$: תחילה זה לצד זה (במקביל), ולאחר מכן זה אחרי זה (בטור). מהו היחס $\omega_{\text{par}}/\omega_{\text{ser}}$ בין התדירות הזוויתית העצמית בחיבור מקבילי לזו שבחיבור טורי?
+        answer: 2
+        unit: ''
+        tolerance: 0.03
+        correctFeedback: >-
+          במקביל $k_{\text{par}} = 2k$, ובטור $k_{\text{ser}} = k/2$, ולכן $k_{\text{par}}/k_{\text{ser}} = 4$ ו-$\omega_{\text{par}}/\omega_{\text{ser}} = \sqrt{k_{\text{par}}/k_{\text{ser}}} = \sqrt{4} = 2$.
+        wrongFeedback: >-
+          מצאו את קבועי הקפיץ האפקטיביים $k_{\text{par}}$ ו-$k_{\text{ser}}$ עבור שני קפיצים זהים בעלי קבוע $k$, ואז חשבו $\sqrt{k_{\text{par}}/k_{\text{ser}}}$.
+        commonWrong:
+          - value: 4
+            feedback: >-
+              $4$ הוא יחס **קבועי הקפיץ** $k_{\text{par}}/k_{\text{ser}}$. מכיוון ש-$\omega \propto \sqrt{k}$, הוציאו שורש ריבועי כדי לקבל את יחס התדירויות $2$.
+          - value: 1.414
+            feedback: >-
+              $\sqrt{2} \approx 1.414$ משווה חיבור מקבילי ($2k$) לקפיץ **בודד** ($k$), לא לשני קפיצים בטור ($k/2$).
+          - value: 0.5
+            feedback: >-
+              $0.5$ הוא היחס ההפוך $\omega_{\text{ser}}/\omega_{\text{par}}$. קפיצים במקביל קשיחים יותר, ולכן $\omega_{\text{par}} > \omega_{\text{ser}}$.
+
+      - label: ג
+        type: open
+        points: 8
+        objectives: [OBJ-1.1-1, OBJ-1.1-3]
+        prompt: >-
+          גזרו את קבועי הקפיץ האפקטיביים $k_{\text{par}}$ (במקביל) ו-$k_{\text{ser}}$ (בטור) עבור שני קפיצים זהים בעלי קבוע $k$ ישירות מאיזון כוחות ומחיבור התארכויות, והוכיחו ש-$\omega_{\text{par}}/\omega_{\text{ser}} = 2$.
+        solution:
+          - kind: law
+            text: >-
+              כל קפיץ אידיאלי מקיים את חוק הוק $F_i = -k\,\Delta x_i$, והתדירות הזוויתית העצמית עבור קשיחות אפקטיבית $k_{\text{eff}}$ היא $\omega = \sqrt{k_{\text{eff}}/m}$.
+          - kind: manipulation
+            text: >-
+              **במקביל:** הזזת המסה ב-$x$ מותחת את שני הקפיצים באותה מידה $\Delta x_1 = \Delta x_2 = x$, כך שהכוחות המחזירים מתחברים: $F = F_1 + F_2 = -kx - kx = -2kx$, ומכאן $k_{\text{par}} = 2k$ ו-$\omega_{\text{par}} = \sqrt{2k/m}$.
+              **בטור:** בשני הקפיצים חסרי המסה שוררת אותה מתיחות $F$, כך שכל אחד מהם מתארך ב-$\Delta x_1 = \Delta x_2 = -F/k$. ההזזה הכוללת של המסה היא $x = \Delta x_1 + \Delta x_2 = -2F/k$, ולכן $F = -(k/2)x$, מה שנותן $k_{\text{ser}} = k/2$ ו-$\omega_{\text{ser}} = \sqrt{k/(2m)}$.
+              לוקחים את היחס: $\dfrac{\omega_{\text{par}}}{\omega_{\text{ser}}} = \sqrt{\dfrac{k_{\text{par}}}{k_{\text{ser}}}} = \sqrt{\dfrac{2k}{k/2}} = \sqrt{4} = 2$.
+          - kind: result
+            text: >-
+              $k_{\text{par}} = 2k$, $k_{\text{ser}} = k/2$, ו-$\omega_{\text{par}}/\omega_{\text{ser}} = 2$.
+        rubric:
+          - text: >-
+              גוזר $k_{\text{par}} = 2k$ מהתארכות שווה ומחיבור כוחות.
+          - text: >-
+              גוזר $k_{\text{ser}} = k/2$ ממתיחות שווה ומחיבור התארכויות ($x = \Delta x_1 + \Delta x_2$).
+            weight: 2
+          - text: >-
+              מחשב $\omega_{\text{par}}/\omega_{\text{ser}} = \sqrt{2k / (k/2)} = 2$.
+
+      - label: ד
+        type: open
+        points: 8
+        objectives: [OBJ-1.1-3]
+        prompt: >-
+          קפיץ אחיד שאורכו הרפוי $L$ וקבוע הקפיץ שלו $k$ נחתך כך שמקטע באורך $\alpha L$ ($0 < \alpha \le 1$) נשמר ומחובר למסה המקורית $m$. גזרו את קבוע הקפיץ $k_\alpha$ ואת התדירות הזוויתית $\omega_\alpha$ של המקטע, חשבו את מקרה מחצית הקפיץ ($\alpha = 1/2$), ובדקו את הגבולות הפיזיקליים $\alpha \to 1$ ו-$\alpha \to 0^+$.
+        solution:
+          - kind: law
+            text: >-
+              תחת מתיחות סטטית אחידה $T_s$, קפיץ אחיד מתארך באופן אחיד לאורך כולו: ההתארכות הכוללת היא $\Delta x = T_s/k$.
+          - kind: manipulation
+            text: >-
+              מכיוון שההתארכות מתפלגת באופן אחיד, מקטע המהווה שבר $\alpha$ מהקפיץ המקורי נושא את אותה מתיחות $T_s$ אך מתארך רק ב-$\Delta x_\alpha = \alpha\,\Delta x = \alpha T_s/k$. לכן קבוע הקפיץ שלו הוא $k_\alpha = T_s/\Delta x_\alpha = k/\alpha$, והתדירות הזוויתית של התנודה הופכת ל-$\omega_\alpha = \sqrt{k_\alpha/m} = \sqrt{\dfrac{k}{\alpha m}} = \dfrac{\wnat}{\sqrt{\alpha}}$.
+          - kind: substitution
+            text: >-
+              חיתוך הקפיץ לשניים ($\alpha = 1/2$) **מכפיל** את קבוע הקפיץ שלו ל-$k_{1/2} = 2k$, ולכן תדירות התנודה **עולה** בגורם $\sqrt{2}$: $\omega_{1/2} = \sqrt{2}\,\wnat$. (באופן שקול, הקפיץ המקורי היה שני חצאי קפיץ בטור: $k = k_{1/2}/2 \implies k_{1/2} = 2k$.)
+          - kind: limit
+            text: >-
+              כאשר $\alpha \to 1$ (שמירת הקפיץ כולו), $k_\alpha \to k$ ו-$\omega_\alpha \to \wnat$ כנדרש. כאשר $\alpha \to 0^+$ (שמירת בדל קצר יותר ויותר), $k_\alpha = k/\alpha \to \infty$ ו-$\omega_\alpha \to \infty$: קטע זעיר בקושי מתארך תחת כוח נתון ומתנהג כמו מוט קשיח בתדירות רטט גבוהה כרצוננו (עד שמסת הכריכות וכניעת החומר שוברות את מודל הקפיץ האידיאלי).
+          - kind: result
+            text: >-
+              $k_\alpha = k/\alpha$ ו-$\omega_\alpha = \wnat/\sqrt{\alpha}$. עבור מחצית קפיץ ($\alpha = 1/2$) התדירות עולה פי $\sqrt{2}$; $\alpha \to 1$ משחזר את $\wnat$ ו-$\alpha \to 0^+$ נותן גבול קשיח בעל תדירות גבוהה.
+        rubric:
+          - text: >-
+              גוזר $k_\alpha = k/\alpha$ מתוך כך ששבר $\alpha$ של הכריכות מתארך ב-$\alpha\,\Delta x$ תחת אותה מתיחות (או מתוך התייחסות לקפיץ השלם כמקטעים בטור).
+            weight: 2
+          - text: >-
+              מסיק נכון שחיתוך הקפיץ לשניים ($\alpha = 1/2$) מעלה את התדירות פי $\sqrt{2}$.
+          - text: >-
+              בודק את שני הגבולות $\alpha \to 1$ ($\omega_\alpha \to \wnat$) ו-$\alpha \to 0^+$ ($k_\alpha \to \infty$, $\omega_\alpha \to \infty$).
+
+  - id: Q-1-bagrut-3
+    type: bagrut
+    level: bagrut
+    title: >-
+      מאזן אנרגיה ומרחב הפאזה
+    prompt: >-
+      חזרו אל העגלה חסרת החיכוך משאלה 1: מסה $m = 0.50\,\mathrm{kg}$, קבוע קפיץ $k = 8.0\,\mathrm{N\,m^{-1}}$ ($\wnat = 4.0\,\mathrm{rad\,s^{-1}}$), המתחילה ב-$t = 0$ ב-$x_0 = +0.10\,\mathrm{m}$ ובמהירות $v_0 = +0.20\,\mathrm{m\,s^{-1}}$ (הנותנים משרעת $A = 0.050\sqrt{5} \approx 0.112\,\mathrm{m}$ ומופע $\varphi = -\arctan(0.50) \approx -0.464\,\mathrm{rad}$).
+    parts:
+      - label: א
+        type: numeric
+        points: 4
+        objectives: [OBJ-1.1-4]
+        prompt: >-
+          חשבו את האנרגיה המכנית הכוללת $E$ של העגלה המתנודדת (בג'ול).
+        answer: 0.05
+        unit: J
+        tolerance: 0.03
+        correctFeedback: >-
+          $E = \tfrac12 k x_0^2 + \tfrac12 m v_0^2 = \tfrac12(8.0)(0.10)^2 + \tfrac12(0.50)(0.20)^2 = 0.040 + 0.010 = 0.050\,\mathrm{J}$, בהתאמה ל-$\tfrac12 k A^2 = \tfrac12(8.0)(0.0125) = 0.050\,\mathrm{J}$.
+        wrongFeedback: >-
+          סכמו את האנרגיה הפוטנציאלית ההתחלתית $\tfrac12 k x_0^2$ ואת האנרגיה הקינטית ההתחלתית $\tfrac12 m v_0^2$ (או חשבו $\tfrac12 k A^2$).
+        commonWrong:
+          - value: 0.04
+            feedback: >-
+              $0.040\,\mathrm{J}$ היא רק האנרגיה הפוטנציאלית ההתחלתית $\tfrac12 k x_0^2$. הוסיפו את האנרגיה הקינטית ההתחלתית $\tfrac12 m v_0^2 = 0.010\,\mathrm{J}$.
+          - value: 0.01
+            feedback: >-
+              $0.010\,\mathrm{J}$ היא רק האנרגיה הקינטית ההתחלתית $\tfrac12 m v_0^2$. הוסיפו את האנרגיה האלסטית ההתחלתית $\tfrac12 k x_0^2 = 0.040\,\mathrm{J}$.
+          - value: 0.1
+            feedback: >-
+              השמטתם את הגורם $\tfrac12$ ב-$K = \tfrac12 m v^2$ וב-$U = \tfrac12 k x^2$.
+
+      - label: ב
+        type: numeric
+        points: 5
+        objectives: [OBJ-1.1-4]
+        prompt: >-
+          באיזה מיקום חיובי $x > 0$ (במטרים) שוות האנרגיה הקינטית והאנרגיה הפוטנציאלית של העגלה ($K = U$)?
+        answer: 0.0791
+        unit: m
+        tolerance: 0.03
+        correctFeedback: >-
+          השוואת $U = \tfrac12 E$ נותנת $\tfrac12 k x^2 = \tfrac14 k A^2 \implies x = +A/\sqrt{2} = 0.050\sqrt{5/2} \approx 0.0791\,\mathrm{m}$.
+        wrongFeedback: >-
+          כאשר $K = U$, כל אחת שווה ל-$E/2$: פתרו $\tfrac12 k x^2 = \tfrac12(\tfrac12 k A^2)$ עבור $x > 0$.
+        commonWrong:
+          - value: 0.0559
+            feedback: >-
+              $0.0559\,\mathrm{m} = A/2$. מכיוון ש-$U \propto x^2$, מחצית האנרגיה נמצאת ב-$x = A/\sqrt{2} \approx 0.707\,A$, לא ב-$A/2$ (שם $U$ הוא רק $E/4$).
+          - value: 0.0707
+            feedback: >-
+              $0.0707\,\mathrm{m} = x_0/\sqrt{2}$ השתמש ב-$x_0 = 0.10\,\mathrm{m}$ במקום במשרעת האמיתית $A = 0.112\,\mathrm{m}$.
+          - value: 0.112
+            feedback: >-
+              ב-$x = A = 0.112\,\mathrm{m}$, כל האנרגיה היא פוטנציאלית ($U = E$, $K = 0$).
+
+      - label: ג
+        type: open
+        points: 8
+        objectives: [OBJ-1.1-4]
+        prompt: >-
+          כתבו את $K(t)$ ואת $U(t)$ במפורש באמצעות $E$, $\wnat$ ו-$\varphi$, הוכיחו אלגברית ש-$K(t) + U(t) = E$ קבועה בעוד שכל אחת מהאנרגיות מתנודדת בתדירות זוויתית $2\wnat$, וציינו את ארבעת ערכי זווית המופע $\theta = \wnat t + \varphi \in [0, 2\pi)$ שבהם $K$ או $U$ מגיעה לשיא במהלך מחזור אחד.
+        solution:
+          - kind: law
+            text: >-
+              עם $x(t) = A\cos(\wnat t + \varphi)$ ו-$v(t) = -A\wnat\sin(\wnat t + \varphi)$, האנרגיות הן $U(t) = \tfrac12 k x^2$ ו-$K(t) = \tfrac12 m v^2$, תוך שימוש ב-$m\wnat^2 = k$ וב-$E = \tfrac12 k A^2$.
+          - kind: manipulation
+            text: >-
+              הצבה נותנת $U(t) = E\cos^2(\wnat t + \varphi)$ ו-$K(t) = E\sin^2(\wnat t + \varphi)$. סכומן הוא $K(t) + U(t) = E\big[\sin^2(\wnat t + \varphi) + \cos^2(\wnat t + \varphi)\big] = E$, בלתי תלוי בזמן $t$ בדיוק. שימוש בזהויות הזווית הכפולה $\cos^2\theta = \tfrac12(1 + \cos 2\theta)$ ו-$\sin^2\theta = \tfrac12(1 - \cos 2\theta)$ נותן:
+              $U(t) = \tfrac12 E\big[1 + \cos(2\wnat t + 2\varphi)\big]$ ו-$K(t) = \tfrac12 E\big[1 - \cos(2\wnat t + 2\varphi)\big]$, המראים במפורש ששתיהן מתנודדות בתדירות זוויתית $2\wnat$.
+          - kind: substitution
+            text: >-
+              כאן $E = 0.050\,\mathrm{J}$ ו-$2\wnat = 8.0\,\mathrm{rad\,s^{-1}}$ (זמן מחזור $T/2 = \pi/4 \approx 0.785\,\mathrm{s}$). לאורך מחזור מכני שלם $\theta = \wnat t + \varphi \in [0, 2\pi)$:
+              $U$ מגיעה לשיא ($U = E$, $K = 0$) ב-$\theta = 0$ ($x = +A$) וב-$\theta = \pi$ ($x = -A$);
+              $K$ מגיעה לשיא ($K = E$, $U = 0$) ב-$\theta = \pi/2$ ($x = 0$, $v = -\wnat A$) וב-$\theta = 3\pi/2$ ($x = 0$, $v = +\wnat A$).
+          - kind: result
+            text: >-
+              $U(t) = \tfrac12 E[1 + \cos(2\wnat t + 2\varphi)]$ ו-$K(t) = \tfrac12 E[1 - \cos(2\wnat t + 2\varphi)]$ מתנודדות כל אחת ב-$2\wnat = 8.0\,\mathrm{rad\,s^{-1}}$ בעוד $K + U = E = 0.050\,\mathrm{J}$ נשארת קבועה; $U$ מגיעה לשיא ב-$\theta = 0, \pi$ ו-$K$ מגיעה לשיא ב-$\theta = \pi/2, 3\pi/2$.
+        rubric:
+          - text: >-
+              גוזר $U = E\cos^2(\wnat t + \varphi)$ ו-$K = E\sin^2(\wnat t + \varphi)$ תוך שימוש ב-$m\wnat^2 = k$, ומוכיח ש-$K + U = E$.
+          - text: >-
+              משתמש בזהות הזווית הכפולה כדי להוכיח שגם $K(t)$ וגם $U(t)$ מתנודדות בתדירות זוויתית $2\wnat = 8.0\,\mathrm{rad\,s^{-1}}$.
+            weight: 2
+          - text: >-
+              מזהה את כל ארבע נקודות שיא האנרגיה במחזור ($\theta = 0, \pi$ עבור $U$; $\theta = \pi/2, 3\pi/2$ עבור $K$).
+
+      - label: ד
+        type: open
+        points: 8
+        objectives: [OBJ-1.1-4]
+        prompt: >-
+          כתבו את משוואת מסלול העגלה במרחב הפאזה $(x, v)$ בצירוף חצאי-הצירים המספריים שלה, סמנו את ארבע הקואורדינטות $(x, v)$ התואמות לשיאי האנרגיה מסעיף (ג), הסבירו מדוע המסלול נסרט **בכיוון השעון**, ובדקו את הצורות הגבוליות של המסלול כאשר $E \to 0$ וכאשר $k \to 0^+$ (עבור $E > 0$ קבוע).
+        solution:
+          - kind: law
+            text: >-
+              שימור אנרגיה $\tfrac12 k x^2 + \tfrac12 m v^2 = E$ מגדיר עקומת אנרגיה קבועה במישור הפאזה $(x, v)$.
+          - kind: manipulation
+            text: >-
+              חלוקה ב-$E = \tfrac12 k A^2 = \tfrac12 m (\wnat A)^2$ נותנת את האליפסה $\dfrac{x^2}{A^2} + \dfrac{v^2}{(\wnat A)^2} = 1$, בעלת חצאי-צירים $A \approx 0.112\,\mathrm{m}$ לאורך $x$ ו-$v_{\max} = \wnat A \approx 0.447\,\mathrm{m\,s^{-1}}$ לאורך $v$.
+              ארבע נקודות שיא האנרגיה הן: שיאי $U$ ב-$(+A, 0) = (+0.112\,\mathrm{m}, 0)$ וב-$(-A, 0) = (-0.112\,\mathrm{m}, 0)$; שיאי $K$ ב-$(0, -v_{\max}) = (0, -0.447\,\mathrm{m\,s^{-1}})$ וב-$(0, +v_{\max}) = (0, +0.447\,\mathrm{m\,s^{-1}})$.
+              מכיוון ש-$\dot{x} = v$, בכל פעם שהמצב נמצא בחצי-המישור העליון ($v > 0$), $x$ גדל (תנועה ימינה); ובכל פעם שהוא בחצי-המישור התחתון ($v < 0$), $x$ קטן (תנועה שמאלה). לכן האליפסה נסרטת **בכיוון השעון**.
+          - kind: limit
+            text: >-
+              כאשר $E \to 0$, שני חצאי-הצירים $A = \sqrt{2E/k}$ ו-$v_{\max} = \sqrt{2E/m}$ מתאפסים, והאליפסה קורסת אל נקודת השבת של שיווי המשקל $(0, 0)$. כאשר $k \to 0^+$ עבור $E > 0$ קבוע, $v_{\max} = \sqrt{2E/m}$ נשארת סופית בעוד $A = \sqrt{2E/k} \to \infty$: האליפסה נמתחת אופקית לשני ישרים $v = \pm\sqrt{2E/m}$ — תנועה במהירות קבועה של חלקיק חופשי ללא קפיץ.
+          - kind: result
+            text: >-
+              האליפסה $\dfrac{x^2}{(0.112\,\mathrm{m})^2} + \dfrac{v^2}{(0.447\,\mathrm{m\,s^{-1}})^2} = 1$, הנסרטת **בכיוון השעון** (כי $\dot{x} = v$), עם שיאי $U$ ב-$(\pm A, 0)$ ושיאי $K$ ב-$(0, \pm v_{\max})$; $E \to 0$ מכווץ אותה ל-$(0, 0)$ ו-$k \to 0^+$ הופך אותה לישרי חלקיק חופשי $v = \pm\sqrt{2E/m}$.
+        rubric:
+          - text: >-
+              כותב את אליפסת מרחב הפאזה עם חצאי-צירים $A = 0.112\,\mathrm{m}$ ו-$v_{\max} = 0.447\,\mathrm{m\,s^{-1}}$ וממקם את ארבע נקודות השיא $(\pm A, 0)$ ו-$(0, \pm v_{\max})$.
+          - text: >-
+              קובע כיוון סיבוב בכיוון השעון ומנמק אותו ישירות מ-$\dot{x} = v$ ($v > 0$ נע ימינה, $v < 0$ נע שמאלה).
+            weight: 2
+          - text: >-
+              בודק את שני הגבולות: $E \to 0$ (התכווצות לנקודת שיווי המשקל $(0, 0)$) ו-$k \to 0^+$ ב-$E$ קבוע (התמתחות לישרי חלקיק חופשי $v = \pm\sqrt{2E/m}$).
+
+  - id: Q-1-bagrut-4
+    type: bagrut
+    level: bagrut
+    title: >-
+      כל עמק הוא פרבולה: דימר הארגון
+    prompt: >-
+      הפוטנציאל של לנארד-ג'ונס $U(r) = \varepsilon\left[(r_0/r)^{12} - 2(r_0/r)^{6}\right]$ מדגם את האינטראקציה בין שני אטומי ארגון (מסה מצומצמת $\mu = m_{\mathrm{Ar}}/2 = 3.32 \times 10^{-26}\,\mathrm{kg}$), עם עומק בור $\varepsilon = 1.65 \times 10^{-21}\,\mathrm{J}$ ומרחק שיווי משקל $r_0 = 3.80 \times 10^{-10}\,\mathrm{m}$.
+    parts:
+      - label: א
+        type: mc
+        points: 4
+        objectives: [OBJ-1.1-5]
+        prompt: >-
+          איזה זוג תנאים מבטיח ש-$r_0$ היא נקודת שיווי משקל **יציבה** של פוטנציאל חלק $U(r)$, ומה קובע את קבוע הקפיץ האפקטיבי $k_{\text{eff}}$ עבור רטיטות קטנות סביב $r_0$?
+        choices:
+          - text: >-
+              $U'(r_0) = 0$ ו-$U''(r_0) > 0$, כאשר $k_{\text{eff}} = U''(r_0)$.
+            correct: true
+            feedback: >-
+              נכון. $U'(r_0) = 0$ פירושו שהכוח $F = -U'(r_0)$ מתאפס; $U''(r_0) > 0$ פירושו שהעמק קעור כלפי מעלה כך שאיבר טיילור המוביל $\tfrac12 U''(r_0)(r - r_0)^2$ נותן קפיץ מחזיר שקבועו $k_{\text{eff}} = U''(r_0)$.
+          - text: >-
+              $U(r_0) = 0$ ו-$U'(r_0) > 0$, כאשר $k_{\text{eff}} = U'(r_0)$.
+            feedback: >-
+              הערך $U(r_0)$ הוא רק נקודת ייחוס שרירותית של האנרגיה (כאן $U(r_0) = -\varepsilon < 0$), ו-$U'(r_0) \ne 0$ פירושו כוח שקול שאינו אפס, לא שיווי משקל.
+          - text: >-
+              $U'(r_0) = 0$ ו-$U''(r_0) < 0$, כאשר $k_{\text{eff}} = |U''(r_0)|$.
+            feedback: >-
+              $U''(r_0) < 0$ הוא **מקסימום** מקומי (פסגת גבעה), כלומר שיווי משקל **לא יציב** שבו הזזות קטנות גדלות אקספוננציאלית במקום להתנודד.
+          - text: >-
+              $U'(r_0) = 0$ ו-$U'''(r_0) > 0$, כאשר $k_{\text{eff}} = U'''(r_0)$.
+            feedback: >-
+              הנגזרת השלישית $U'''(r_0)$ קובעת את התיקון ה**לא-הרמוני** (הא-סימטרי) המוביל, לא את הקשיחות ההרמונית (והיחידות שלה הן $\mathrm{N\,m^{-2}}$, לא $\mathrm{N\,m^{-1}}$).
+
+      - label: ב
+        type: numeric
+        points: 5
+        objectives: [OBJ-1.1-5]
+        prompt: >-
+          בעזרת הנגזרת השנייה $k_{\text{eff}} = U''(r_0) = 72\varepsilon / r_0^2$, חשבו את קבוע הקפיץ האפקטיבי $k_{\text{eff}}$ של הקשר בין שני אטומי הארגון (ביחידות $\mathrm{N\,m^{-1}}$).
+        answer: 0.823
+        unit: N/m
+        tolerance: 0.03
+        correctFeedback: >-
+          $k_{\text{eff}} = \dfrac{72 \times 1.65 \times 10^{-21}}{(3.80 \times 10^{-10})^2} = \dfrac{1.188 \times 10^{-19}}{1.444 \times 10^{-19}} \approx 0.823\,\mathrm{N\,m^{-1}}$.
+        wrongFeedback: >-
+          הציבו $\varepsilon = 1.65 \times 10^{-21}\,\mathrm{J}$ ו-$r_0 = 3.80 \times 10^{-10}\,\mathrm{m}$ לתוך $k_{\text{eff}} = 72\varepsilon/r_0^2$.
+        commonWrong:
+          - value: 0.0114
+            feedback: >-
+              חישבתם $\varepsilon/r_0^2$ והשמטתם את הגורם המספרי $72$ הנובע מגזירה פעמיים של $(r_0/r)^{12} - 2(r_0/r)^6$.
+          - value: 0.411
+            feedback: >-
+              השתמשתם ב-$36\varepsilon/r_0^2$ במקום ב-$72\varepsilon/r_0^2$. בדקו את הנגזרת השנייה: $12\times 13 - 2\times 6\times 7 = 156 - 84 = 72$.
+          - value: 1.65
+            feedback: >-
+              $1.65$ הן הספרות המובילות של $\varepsilon$; חלקו $72\varepsilon$ ב-$r_0^2 = 1.444 \times 10^{-19}\,\mathrm{m^2}$.
+
+      - label: ג
+        type: open
+        points: 8
+        objectives: [OBJ-1.1-1, OBJ-1.1-5]
+        prompt: >-
+          ודאו אנליטית ש-$U'(r_0) = 0$ וש-$U''(r_0) = 72\varepsilon/r_0^2 > 0$. לאחר מכן השתמשו במסה המצומצמת $\mu = 3.32 \times 10^{-26}\,\mathrm{kg}$ כדי לחשב את התדירות הזוויתית של הרטט ההרמוני $\wnat$, את התדירות $\nu = \wnat/(2\pi)$, ואת אורך הגל $\lambda = c/\nu$ של קרינה אלקטרומגנטית בתדירות זו ($c = 3.00 \times 10^8\,\mathrm{m\,s^{-1}}$).
+        solution:
+          - kind: law
+            text: >-
+              בקרבת מינימום יציב $U'(r_0) = 0$, $U''(r_0) > 0$, לרטט קטן של שני אטומים בעלי מסה מצומצמת $\mu$ יש $k_{\text{eff}} = U''(r_0)$ ו-$\wnat = \sqrt{k_{\text{eff}}/\mu}$.
+          - kind: manipulation
+            text: >-
+              כותבים $U(r) = \varepsilon\left(r_0^{12} r^{-12} - 2 r_0^6 r^{-6}\right)$. גזירה ראשונה:
+              $U'(r) = \varepsilon\left(-12 r_0^{12} r^{-13} + 12 r_0^6 r^{-7}\right)$. ב-$r = r_0$, $U'(r_0) = \varepsilon(-12 + 12)/r_0 = 0$.
+              גזירה שנייה:
+              $U''(r) = \varepsilon\left(156 r_0^{12} r^{-14} - 84 r_0^6 r^{-8}\right)$. ב-$r = r_0$, $U''(r_0) = \dfrac{(156 - 84)\varepsilon}{r_0^2} = \dfrac{72\varepsilon}{r_0^2} > 0$.
+          - kind: substitution
+            text: >-
+              עם $k_{\text{eff}} = 0.8227\,\mathrm{N\,m^{-1}}$ ו-$\mu = 3.32 \times 10^{-26}\,\mathrm{kg}$:
+              $\wnat = \sqrt{\dfrac{0.8227}{3.32 \times 10^{-26}}} = \sqrt{2.478 \times 10^{25}} \approx 4.98 \times 10^{12}\,\mathrm{rad\,s^{-1}}$.
+              תדירות: $\nu = \dfrac{\wnat}{2\pi} \approx 7.92 \times 10^{11}\,\mathrm{Hz} \approx 0.792\,\mathrm{THz}$.
+              אורך הגל של האור: $\lambda = \dfrac{c}{\nu} = \dfrac{3.00 \times 10^8}{7.92 \times 10^{11}} \approx 3.79 \times 10^{-4}\,\mathrm{m} = 379\,\mu\mathrm{m}$ (תחום תת-אדום רחוק / טרה-הרץ).
+          - kind: units
+            text: >-
+              $[k_{\text{eff}}] = \mathrm{J\,m^{-2}} = \mathrm{N\,m^{-1}}$; $[\wnat] = \sqrt{\mathrm{N\,m^{-1}\,kg^{-1}}} = \mathrm{s^{-1}}$; $[\lambda] = (\mathrm{m\,s^{-1}})/\mathrm{s^{-1}} = \mathrm{m}$.
+          - kind: result
+            text: >-
+              $U'(r_0) = 0$ ו-$U''(r_0) = 72\varepsilon/r_0^2 \approx 0.823\,\mathrm{N\,m^{-1}}$; $\wnat \approx 4.98 \times 10^{12}\,\mathrm{rad\,s^{-1}}$, $\nu \approx 0.792\,\mathrm{THz}$, ו-$\lambda \approx 379\,\mu\mathrm{m}$ (תת-אדום רחוק).
+        rubric:
+          - text: >-
+              גוזר את $U(r)$ פעמיים כדי להראות ש-$U'(r_0) = 0$ ו-$U''(r_0) = 72\varepsilon/r_0^2$.
+            weight: 2
+          - text: >-
+              מחשב $\wnat = \sqrt{k_{\text{eff}}/\mu} \approx 4.98 \times 10^{12}\,\mathrm{rad\,s^{-1}}$ ו-$\nu \approx 7.92 \times 10^{11}\,\mathrm{Hz}$.
+          - text: >-
+              מחשב $\lambda = c/\nu \approx 3.79 \times 10^{-4}\,\mathrm{m}$ ($379\,\mu\mathrm{m}$) ביחידות SI עקביות.
+
+      - label: ד
+        type: open
+        points: 8
+        objectives: [OBJ-1.1-5]
+        prompt: >-
+          ציינו שתי סיבות פיזיקליות נפרדות לכך שהקירוב ההרמוני חייב להיכשל בסופו של דבר עבור דימר הארגון בלנארד-ג'ונס — אחת קלאסית/גאומטרית הנראית בעקומת $U(r)$, ואחת קוונטית-מכנית. השוו את הגבולות האמיתיים $r \to 0^+$ ו-$r \to \infty$ של $U(r)$ לקירוב הפרבולי $U_{\mathrm{harm}}(r) = -\varepsilon + \tfrac12 k_{\text{eff}}(r - r_0)^2$.
+        solution:
+          - kind: law
+            text: >-
+              המודל ההרמוני משאיר רק את איבר טיילור הריבועי סביב $r_0$ ומניח אנרגיה קלאסית רציפה $E \ge -\varepsilon$.
+          - kind: manipulation
+            text: >-
+              **כשל קלאסי/גאומטרי:** $U(r)$ א-סימטרי בחדות סביב $r_0$ (קיר דחייה תלול עבור $r < r_0$ וזנב משיכה רדוד עבור $r > r_0$, כך ש-$U'''(r_0) \ne 0$). במשרעות סופיות, האיבר המעוקב ואיברים גבוהים יותר גורמים לזמן המחזור להיות תלוי במשרעת ומסיטים את אורך הקשר הממוצע החוצה (התפשטות תרמית); ובאנרגיה $E > 0$ (מעל עומק הבור הסופי $\varepsilon$) המולקולה מתפרקת לחלוטין במקום להתנודד.
+              **כשל קוונטי-מכני:** עבור דימר ואן-דר-ואלס קל, אנרגיית נקודת האפס ההרמונית $\tfrac12\hbar\wnat \approx \tfrac12(1.055 \times 10^{-34})(4.98 \times 10^{12}) \approx 2.63 \times 10^{-22}\,\mathrm{J}$ היא כבר $\approx 16\%$ מעומק הבור כולו $\varepsilon = 1.65 \times 10^{-21}\,\mathrm{J}$. האנרגיה מקוונטטת למספר קטן בלבד של רמות קשורות, ואפילו פונקציית הגל של מצב היסוד רחבה דיה כדי לדגום את הקירות הלא-הרמוניים של $U(r)$.
+          - kind: limit
+            text: >-
+              כאשר $r \to 0^+$, הפוטנציאל האמיתי מתבדר בחדות כ-$\varepsilon(r_0/r)^{12} \to +\infty$ (ומונע חפיפה בין האטומים), ואילו הפרבולה נשארת סופית ב-$r = 0$. כאשר $r \to \infty$, הפוטנציאל האמיתי משתטח אל $U(r) \to 0^-$ (אטומים חופשיים מופרדים, המאפשרים התפרקות), ואילו הפרבולה $U_{\mathrm{harm}}(r) \to +\infty$ קושרת את האטומים לנצח ללא תלות באנרגיה.
+          - kind: result
+            text: >-
+              המודל ההרמוני נכשל קלאסית משום ש-$U(r)$ א-סימטרי ובעל עומק התפרקות סופי $\varepsilon$ ($U \to +\infty$ ב-$r \to 0^+$ ו-$U \to 0^-$ ב-$r \to \infty$, בשונה מהפרבולה הסימטרית האינסופית), וקוונטית משום שאנרגיית נקודת האפס הבדידה $\tfrac12\hbar\wnat \approx 0.16\,\varepsilon$ מהווה חלק ניכר מעומק הבור.
+        rubric:
+          - text: >-
+              מזהה את הכשל הקלאסי/גאומטרי: א-סימטריה (אי-הרמוניות) של $U(r)$ ועומק בור סופי $\varepsilon$ המוביל להתפרקות.
+          - text: >-
+              מזהה את הכשל הקוונטי-מכני: רמות רטט בדידות / אנרגיית נקודת אפס $\tfrac12\hbar\wnat$ בת-השוואה ל-$\varepsilon$.
+            weight: 2
+          - text: >-
+              מעמת את שני הגבולות האמיתיים ($r \to 0^+ \Rightarrow U \to +\infty$; $r \to \infty \Rightarrow U \to 0^-$) מול הפרבולה הריבועית (סופית ב-$r = 0$, מתבדרת ל-$+\infty$ ב-$r \to \infty$).

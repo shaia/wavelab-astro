@@ -10,6 +10,8 @@ import { hydrated, overflow } from './helpers';
 
 const PAGES: string[] = [
   'practice/ch0/', 'test/ch0/', 'summary/ch0/', 'workbook/0-1/',
+  'practice/ch1/', 'test/ch1/', 'summary/ch1/', 'workbook/1-1/',
+  'practice/ch2/', 'test/ch2/', 'summary/ch2/', 'workbook/2-1/',
   'me/', 'formulas/', 'glossary/', 'search/',
 ];
 

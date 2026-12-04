@@ -1,0 +1,7 @@
+---
+/** Driven oscillator transient build-up and steady-state takeover for lesson MDX: <Spread figure={DrivenTransient} figureProps={{ q: 8, omegaRatio: 1.0, tasks: ['build-up', 'high-q-slow', 'detuned-beats'] }}>. */
+import DrivenTransient, { type DrivenTransientProps } from './DrivenTransient';
+type Props = DrivenTransientProps;
+---
+
+<DrivenTransient client:visible {...Astro.props} />

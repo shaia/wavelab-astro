@@ -1,0 +1,329 @@
+# חוברת התרגול של שיעור 1.1 (המתנד ההרמוני הפשוט).
+# שאלת התרגול W-1.1-09 מבוססת על שאלה 5 של WaveLab (איזוכרוניות המטוטלת);
+# שאלות האתגר מבוססות על MIT 8.03SC Physics III: Vibrations and Waves (OCW, סתיו 2016).
+# המזהים, הרמות, הדגלים האיכותיים, היעדים וסוגי שלבי הפתרון זהים במדויק לחוברת באנגלית.
+lang: he
+lesson: '1.1'
+practice:
+  - id: W-1.1-01
+    level: basic
+    qualitative: true
+    objectives: [OBJ-1.1-1, OBJ-1.1-3]
+    prompt: >-
+      הסבירו במילים מדוע מתיחת מסה על קפיץ ליניארי אידיאלי למרחק כפול משיווי המשקל ושחרורה ממנוחה משאירים את זמן המחזור $T$ ללא שינוי, אף שהמסה חייבת לעבור מרחק כפול. ציינו את התכונה המדויקת של חוק הוק שמייצרת את הקיזוז הזה.
+    answer: >-
+      הכפלת ההזזה מכפילה את הכוח המחזיר הליניארי $F = -kx$ בכל נקודה לאורך המסלול, מה שמכפיל את התאוצה ואת המהירות בכל מקום כך שהמרחק הכפול נעבר בדיוק באותו זמן $T = 2\pi\sqrt{m/k}$.
+    solution:
+      - kind: law
+        text: >-
+          החוק השני של ניוטון עם הכוח המחזיר הליניארי של הוק נותן $m\ddot{x} = -kx$, שתדירותו הזוויתית היא $\wnat = \sqrt{k/m}$ וזמן המחזור שלו הוא $T = 2\pi\sqrt{m/k}$.
+      - kind: reasoning
+        text: >-
+          אם משנים את ההזזה ההתחלתית $x_0 \to 2x_0$, אז בכל שבר תואם של המחזור התארכות הקפיץ כפולה, ולכן הכוח הליניארי $F = -kx$ כפול. כתוצאה מכך גם התאוצה $\ddot{x} = -(k/m)x$ וגם המהירות $v(t)$ מוכפלות בכל שלב: מעבר מרחק כפול במהירות כפולה אורך בדיוק אותו פרק זמן. הקיזוז המדויק הזה הוא תוצאה ישירה של ה**ליניאריות** של $m\ddot{x} + kx = 0$: אם $x(t)$ הוא פתרון, גם $c\,x(t)$ הוא פתרון בעל אותו זמן מחזור בדיוק.
+      - kind: result
+        text: >-
+          מכיוון ש-$F = -kx$ ליניארי בדיוק ב-$x$, הכפלת המשרעת מכפילה הן את אורך המסלול והן את המהירות בכל מקום, ומשאירה את $T = 2\pi\sqrt{m/k}$ בלתי תלוי במשרעת לחלוטין.
+
+  - id: W-1.1-02
+    level: basic
+    objectives: [OBJ-1.1-1]
+    prompt: >-
+      רוכב בעל מסה $m = 0.40\,\mathrm{kg}$ על מסילת אוויר חסרת חיכוך מחובר לקפיץ אופקי בעל קבוע קפיץ $k = 10.0\,\mathrm{N\,m^{-1}}$.
+      (א) חשבו את התדירות הזוויתית העצמית $\wnat$.
+      (ב) חשבו את זמן המחזור $T$.
+      (ג) חשבו את התדירות $\nu$.
+    answer: >-
+      (א) $\wnat = 5.0\,\mathrm{rad\,s^{-1}}$. (ב) $T = 1.26\,\mathrm{s}$. (ג) $\nu = 0.796\,\mathrm{Hz}$.
+    solution:
+      - kind: law
+        text: >-
+          עבור מתנד מסה-קפיץ ללא ריסון, $\wnat = \sqrt{k/m}$, $T = 2\pi/\wnat$, ו-$\nu = 1/T = \wnat/(2\pi)$.
+      - kind: substitution
+        text: >-
+          (א) $\wnat = \sqrt{10.0/0.40} = \sqrt{25} = 5.0\,\mathrm{rad\,s^{-1}}$.
+          (ב) $T = 2\pi / 5.0 = 0.40\pi \approx 1.26\,\mathrm{s}$.
+          (ג) $\nu = 5.0 / (2\pi) \approx 0.796\,\mathrm{Hz}$.
+      - kind: units
+        text: >-
+          $\sqrt{(\mathrm{N\,m^{-1}})/\mathrm{kg}} = \sqrt{(\mathrm{kg\,m\,s^{-2}\,m^{-1}})/\mathrm{kg}} = \mathrm{s^{-1}}$ (כלומר $\mathrm{rad\,s^{-1}}$); ל-$T$ יחידות $\mathrm{s}$; ל-$\nu = 1/T$ יחידות $\mathrm{s^{-1}} = \mathrm{Hz}$.
+      - kind: result
+        text: >-
+          (א) $\wnat = 5.0\,\mathrm{rad\,s^{-1}}$; (ב) $T = 1.26\,\mathrm{s}$; (ג) $\nu = 0.796\,\mathrm{Hz}$.
+
+  - id: W-1.1-03
+    level: basic
+    qualitative: true
+    objectives: [OBJ-1.1-4]
+    prompt: >-
+      תלמיד טוען: "המסה המתנודדת נעה מהר ביותר בנקודות המפנה, משום ששם הקפיץ מושך אותה הכי חזק." הפרידו בין שני הגדלים הפיזיקליים שהמשפט הזה מבלבל ביניהם, וציינו היכן במחזור מגיעים המהירות, התאוצה, האנרגיה הקינטית $K$ והאנרגיה הפוטנציאלית $U$ לשיאיהם ולאפסיהם.
+    answer: >-
+      המשפט מבלבל בין **כוח/תאוצה** לבין **מהירות**. הכוח והתאוצה (וגם $U$) מגיעים לשיא בנקודות המפנה $x = \pm A$, שבהן המהירות ו-$K$ שוות **לאפס**; המהירות ו-$K$ מגיעות לשיא בשיווי המשקל $x = 0$, שם הכוח, התאוצה ו-$U$ שווים לאפס.
+    solution:
+      - kind: law
+        text: >-
+          עבור $x(t) = A\cos(\wnat t + \varphi)$, המהירות היא $v(t) = -A\wnat\sin(\wnat t + \varphi)$ והתאוצה היא $a(t) = -\wnat^2 x(t) = -(k/m)x(t)$.
+      - kind: reasoning
+        text: >-
+          החוק השני של ניוטון $F = ma$ קושר כוח גדול ל**תאוצה** גדולה — קצב השינוי של המהירות — ולא למהירות גדולה עצמה. בנקודות המפנה ($x = \pm A$), הקפיץ מתוח או דחוס במידה המרבית, ולכן $|F|$, $|a| = \wnat^2 A$ ו-$U = \tfrac12 k A^2$ כולם מרביים, ואילו המסה נעצרת לרגע ($v = 0$, $K = 0$) כשהיא הופכת כיוון. אותה תאוצה חזקה בונה מהירות במשך רבע המחזור הבא עד שהמסה חוצה את שיווי המשקל ($x = 0$), שם $F = 0$, $a = 0$ ו-$U = 0$, בעוד $|v| = \wnat A$ ו-$K = E$ מגיעים לשיאם.
+      - kind: result
+        text: >-
+          הכוח, התאוצה ו-$U$ מרביים ב-$x = \pm A$ (ואפס ב-$x = 0$); המהירות ו-$K$ מרביות ב-$x = 0$ (ואפס ב-$x = \pm A$).
+
+  - id: W-1.1-04
+    level: basic
+    objectives: [OBJ-1.1-2]
+    prompt: >-
+      למתנד הרמוני פשוט יש תדירות זוויתית עצמית $\wnat = 6.0\,\mathrm{rad\,s^{-1}}$. ברגע $t = 0$ הוא נמצא ב-$x_0 = +0.080\,\mathrm{m}$ ונע במהירות $v_0 = -0.36\,\mathrm{m\,s^{-1}}$.
+      (א) מצאו את המשרעת $A$.
+      (ב) מצאו את המופע $\varphi \in (-\pi, \pi]$ בביטוי $x(t) = A\cos(\wnat t + \varphi)$.
+      (ג) כתבו את המהירות $v(t)$ במפורש וודאו ש-$x(0) = x_0$ וש-$v(0) = v_0$.
+    answer: >-
+      (א) $A = 0.100\,\mathrm{m}$. (ב) $\varphi = \arctan(3/4) \approx +0.644\,\mathrm{rad}$ ($+36.9^\circ$). (ג) $v(t) = -0.600\sin(6.0\,t + 0.644)\,\mathrm{m\,s^{-1}}$.
+    solution:
+      - kind: law
+        text: >-
+          עבור $x(t) = A\cos(\wnat t + \varphi)$ ו-$v(t) = -A\wnat\sin(\wnat t + \varphi)$, תנאי ההתחלה $(x_0, v_0)$ קובעים $A = \sqrt{x_0^2 + (v_0/\wnat)^2}$ ו-$\varphi = \operatorname{atan2}(-v_0/\wnat,\, x_0)$.
+      - kind: substitution
+        text: >-
+          מחשבים $v_0/\wnat = -0.36/6.0 = -0.060\,\mathrm{m}$.
+          (א) $A = \sqrt{0.080^2 + (-0.060)^2} = \sqrt{0.0064 + 0.0036} = 0.100\,\mathrm{m}$ (משולש ישר-זווית $3\text{--}4\text{--}5$).
+          (ב) מכיוון ש-$x_0 = +0.080 > 0$ ו-$-v_0/\wnat = +0.060 > 0$, $\varphi$ נמצא ברביע הראשון: $\cos\varphi = 4/5$, $\sin\varphi = 3/5$, ומכאן $\varphi = \arctan(3/4) \approx +0.644\,\mathrm{rad}$ ($+36.9^\circ$).
+          (ג) $v_{\max} = A\wnat = (0.100)(6.0) = 0.600\,\mathrm{m\,s^{-1}}$, ולכן $v(t) = -0.600\sin(6.0\,t + 0.644)\,\mathrm{m\,s^{-1}}$.
+          בדיקה ב-$t = 0$: $x(0) = 0.100(4/5) = +0.080\,\mathrm{m}$ ו-$v(0) = -0.600(3/5) = -0.36\,\mathrm{m\,s^{-1}}$.
+      - kind: units
+        text: >-
+          ל-$v_0/\wnat$ יש יחידות $(\mathrm{m\,s^{-1}})/\mathrm{s^{-1}} = \mathrm{m}$, התואמות ל-$x_0$; ל-$A\wnat$ יחידות $\mathrm{m\,s^{-1}}$.
+      - kind: result
+        text: >-
+          (א) $A = 0.100\,\mathrm{m}$; (ב) $\varphi = +0.644\,\mathrm{rad}$; (ג) $v(t) = -0.600\sin(6.0\,t + 0.644)\,\mathrm{m\,s^{-1}}$.
+
+  - id: W-1.1-05
+    level: mid
+    objectives: [OBJ-1.1-1, OBJ-1.1-3]
+    prompt: >-
+      תיבה בעלת מסה $m$ תלויה אנכית בכבידה אחידה $g$ מקפיץ אידיאלי חסר מסה בעל קבוע קפיץ $k$. יהי $y$ ההזזה כלפי מטה מאורכו הרפוי של הקפיץ.
+      (א) מצאו את התארכות שיווי המשקל הסטטי $y_e$.
+      (ב) החליפו משתנה להזזה $u = y - y_e$ מנקודת שיווי המשקל והוכיחו ש-$u(t)$ מקיים בדיוק את משוואת הקפיץ האופקי $m\ddot{u} + ku = 0$ עם אותה תדירות עצמית $\wnat = \sqrt{k/m}$.
+      (ג) בדקו את גבול אפס הכבידה $g \to 0$.
+    answer: >-
+      (א) $y_e = mg/k$. (ב) $m\ddot{u} + ku = 0$, הנותנת $\wnat = \sqrt{k/m}$ ללא תלות ב-$g$. (ג) כאשר $g \to 0$, $y_e \to 0$ בעוד $\wnat$ נשארת $\sqrt{k/m}$.
+    solution:
+      - kind: law
+        text: >-
+          בבחירת כיוון חיובי $+y$ כלפי מטה, החוק השני של ניוטון הוא $m\ddot{y} = mg - ky$.
+      - kind: manipulation
+        text: >-
+          (א) בשיווי משקל סטטי ($\ddot{y} = 0$), $mg - k y_e = 0 \implies y_e = mg/k$.
+          (ב) מגדירים $u(t) = y(t) - y_e$. מכיוון ש-$y_e$ קבוע, $\ddot{u} = \ddot{y}$. הצבת $y = u + y_e$ בחוק ניוטון נותנת:
+          $m\ddot{u} = mg - k(u + y_e) = (mg - k y_e) - ku = -ku$.
+          איבר הכבידה הקבוע $mg$ מתקזז בזהות מול המתיחה הסטטית $-k y_e$, ומשאיר $m\ddot{u} + ku = 0$ עם $\wnat = \sqrt{k/m}$.
+      - kind: limit
+        text: >-
+          כאשר $g \to 0$, $y_e = mg/k \to 0$ (שיווי המשקל חוזר לאורך הרפוי), בעוד $\wnat = \sqrt{k/m}$ אינה מושפעת כלל — מתנד מסה-קפיץ שומר על אותו זמן מחזור בדיוק על הירח או במסלול סביב כדור הארץ, בניגוד למטוטלת.
+      - kind: result
+        text: >-
+          $y_e = mg/k$; הכבידה מסיטה את נקודת שיווי המשקל מטה ב-$mg/k$ בלי לשנות את משוואת התנועה $m\ddot{u} + ku = 0$ או את התדירות העצמית $\wnat = \sqrt{k/m}$.
+
+  - id: W-1.1-06
+    level: mid
+    qualitative: true
+    objectives: [OBJ-1.1-4]
+    prompt: >-
+      מדוע האנרגיה הקינטית $K(t)$ והאנרגיה הפוטנציאלית $U(t)$ של מתנד הרמוני פשוט ללא ריסון מגיעות כל אחת לשיאה **פעמיים** בכל זמן מחזור מכני $T$, בעוד המיקום $x(t)$ מגיע לשיאו החיובי פעם אחת בלבד? תארו כיצד שיאים אלה תואמים לנקודות על אליפסת מרחב הפאזה $(x, v)$.
+    answer: >-
+      הן $K = \tfrac12 m v^2$ והן $U = \tfrac12 k x^2$ תלויות ב**ריבוע** של גודל בעל סימן, ולכן $+v_{\max}$ ו-$-v_{\max}$ נותנים שיאי $K$ זהים (שתי חציות שיווי משקל במחזור), ו-$+A$ ו-$-A$ נותנים שיאי $U$ זהים (שתי נקודות מפנה במחזור). על אליפסת מרחב הפאזה, $K$ מגיעה לשיא בקודקודים האנכיים $(0, \pm\wnat A)$ ו-$U$ בקודקודים האופקיים $(\pm A, 0)$.
+    solution:
+      - kind: law
+        text: >-
+          $K(t) = \tfrac12 m v(t)^2 = E\sin^2(\wnat t + \varphi)$ ו-$U(t) = \tfrac12 k x(t)^2 = E\cos^2(\wnat t + \varphi)$, כאשר $\sin^2\theta = \tfrac12(1 - \cos 2\theta)$ ו-$\cos^2\theta = \tfrac12(1 + \cos 2\theta)$.
+      - kind: reasoning
+        text: >-
+          במהלך תנודה שלמה אחת המסה חוצה את נקודת שיווי המשקל $x = 0$ פעמיים — פעם אחת בתנועה ימינה ($v = +\wnat A$) ופעם אחת בתנועה שמאלה ($v = -\wnat A$). מכיוון שהאנרגיה הקינטית תלויה ב-$v^2$, שני הכיוונים נותנים בדיוק את אותו מקסימום $K = E$. באופן דומה, הקפיץ מגיע לדחיסה מרבית ($x = -A$) ולמתיחה מרבית ($x = +A$) פעם אחת כל אחת במחזור, ומכיוון ש-$U \propto x^2$, שתי נקודות המפנה נותנות בדיוק את אותו מקסימום $U = E$. על אליפסת מרחב הפאזה $\dfrac{x^2}{A^2} + \dfrac{v^2}{(\wnat A)^2} = 1$, הקפה אחת בכיוון השעון עוברת ברצף דרך $(+A, 0)$ [שיא $U$], $(0, -\wnat A)$ [שיא $K$], $(-A, 0)$ [שיא $U$] ו-$(0, +\wnat A)$ [שיא $K$] — שני שיאים של כל אנרגיה להקפה.
+      - kind: result
+        text: >-
+          ההעלאה בריבוע מוחקת את הסימן של $x$ ושל $v$, ולכן $K$ ו-$U$ מתנודדות ב-$2\wnat$ (שני שיאים במחזור), בהתאמה לקודקודים האנכיים $(0, \pm\wnat A)$ והאופקיים $(\pm A, 0)$ של אליפסת מרחב הפאזה.
+
+  - id: W-1.1-07
+    level: mid
+    objectives: [OBJ-1.1-4]
+    prompt: >-
+      תיבה בעלת מסה $m = 0.20\,\mathrm{kg}$ מתנודדת הרמונית במשרעת $A = 0.15\,\mathrm{m}$ על קפיץ חסר חיכוך בעל קבוע קפיץ $k = 20.0\,\mathrm{N\,m^{-1}}$.
+      (א) חשבו את האנרגיה המכנית הכוללת $E$.
+      (ב) חשבו את המהירות המרבית $v_{\max}$.
+      (ג) חשבו את גודל המהירות $|v|$ של התיבה כאשר היא חוצה את $x = 0.090\,\mathrm{m}$.
+    answer: >-
+      (א) $E = 0.225\,\mathrm{J}$. (ב) $v_{\max} = 1.50\,\mathrm{m\,s^{-1}}$. (ג) $|v| = 1.20\,\mathrm{m\,s^{-1}}$.
+    solution:
+      - kind: law
+        text: >-
+          שימור אנרגיה: $E = \tfrac12 k A^2 = \tfrac12 k x^2 + \tfrac12 m v^2$, עם $\wnat = \sqrt{k/m}$, $v_{\max} = \wnat A$, ו-$|v(x)| = \wnat\sqrt{A^2 - x^2}$.
+      - kind: substitution
+        text: >-
+          ראשית $\wnat = \sqrt{20.0/0.20} = \sqrt{100} = 10.0\,\mathrm{rad\,s^{-1}}$.
+          (א) $E = \tfrac12(20.0)(0.15)^2 = 10.0 \times 0.0225 = 0.225\,\mathrm{J}$.
+          (ב) $v_{\max} = \wnat A = (10.0)(0.15) = 1.50\,\mathrm{m\,s^{-1}}$ (בדיקה: $\tfrac12(0.20)(1.50)^2 = 0.225\,\mathrm{J}$).
+          (ג) ב-$x = 0.090\,\mathrm{m}$: $|v| = 10.0\sqrt{0.15^2 - 0.090^2} = 10.0\sqrt{0.0225 - 0.0081} = 10.0\sqrt{0.0144} = 1.20\,\mathrm{m\,s^{-1}}$.
+          בדיקת אנרגיה: $U = \tfrac12(20.0)(0.090)^2 = 0.081\,\mathrm{J}$ ו-$K = \tfrac12(0.20)(1.20)^2 = 0.144\,\mathrm{J}$, וסכומן $U + K = 0.225\,\mathrm{J} = E$.
+      - kind: units
+        text: >-
+          $\mathrm{N\,m^{-1}\cdot m^2} = \mathrm{N\cdot m} = \mathrm{J}$; $\mathrm{s^{-1}\cdot m} = \mathrm{m\,s^{-1}}$.
+      - kind: result
+        text: >-
+          (א) $E = 0.225\,\mathrm{J}$; (ב) $v_{\max} = 1.50\,\mathrm{m\,s^{-1}}$; (ג) $|v| = 1.20\,\mathrm{m\,s^{-1}}$.
+
+  - id: W-1.1-08
+    level: mid
+    objectives: [OBJ-1.1-1, OBJ-1.1-5]
+    prompt: >-
+      מעגל $LC$ אידיאלי מורכב ממשרן $L = 2.5\,\mathrm{mH}$ המחובר לקבל $C = 16\,\mu\mathrm{F}$.
+      (א) כתבו את משוואת הלולאה של קירכהוף עבור המטען $q(t)$ על הקבל, וזַהו את המקבילות החשמליות של המסה $m$, קבוע הקפיץ $k$, האנרגיה הקינטית $K$ והאנרגיה הפוטנציאלית $U$.
+      (ב) חשבו את התדירות הזוויתית העצמית $\wnat$ ואת זמן המחזור $T$ של תנודות המטען.
+    answer: >-
+      (א) $L\ddot{q} + q/C = 0$, עם $m \leftrightarrow L$, $k \leftrightarrow 1/C$, $K \leftrightarrow \tfrac12 L\dot{q}^2$ (אנרגיה מגנטית), $U \leftrightarrow q^2/(2C)$ (אנרגיה חשמלית). (ב) $\wnat = 5.0 \times 10^3\,\mathrm{rad\,s^{-1}}$, $T = 1.26\,\mathrm{ms}$.
+    solution:
+      - kind: law
+        text: >-
+          חוק המתחים של קירכהוף סביב לולאת $LC$ חסרת התנגדות נותן $L\dfrac{dI}{dt} + \dfrac{q}{C} = 0$, כאשר $I = \dot{q}$ הוא הזרם.
+      - kind: manipulation
+        text: >-
+          כתיבה באמצעות $q(t)$ נותנת $L\ddot{q} + \dfrac{1}{C}q = 0$, הזהה מתמטית ל-$m\ddot{x} + kx = 0$ תחת המילון $x \leftrightarrow q$, $v \leftrightarrow I = \dot{q}$, $m \leftrightarrow L$ (ההשראות מספקת אינרציה חשמלית המתנגדת לשינוי הזרם), ו-$k \leftrightarrow 1/C$ (הופכי הקיבול מספק את המתח המחזיר). בהתאם, האנרגיה הקינטית $\tfrac12 m v^2$ ממופה לאנרגיה מגנטית $\tfrac12 L I^2$, האנרגיה הפוטנציאלית $\tfrac12 k x^2$ ממופה לאנרגיה חשמלית $\dfrac{q^2}{2C}$, ו-$\wnat = \sqrt{(1/C)/L} = \dfrac{1}{\sqrt{LC}}$.
+      - kind: substitution
+        text: >-
+          $LC = (2.5 \times 10^{-3}\,\mathrm{H})(16 \times 10^{-6}\,\mathrm{F}) = 4.0 \times 10^{-8}\,\mathrm{s^2}$, ולכן $\sqrt{LC} = 2.0 \times 10^{-4}\,\mathrm{s}$.
+          מכאן $\wnat = 1/(2.0 \times 10^{-4}\,\mathrm{s}) = 5.0 \times 10^3\,\mathrm{rad\,s^{-1}}$ ו-$T = 2\pi/\wnat = 2\pi(2.0 \times 10^{-4}) \approx 1.26 \times 10^{-3}\,\mathrm{s} = 1.26\,\mathrm{ms}$.
+      - kind: units
+        text: >-
+          $[\mathrm{H\cdot F}] = (\mathrm{V\cdot s\,A^{-1}})(\mathrm{A\cdot s\,V^{-1}}) = \mathrm{s^2}$, ולכן $[1/\sqrt{LC}] = \mathrm{s^{-1}}$.
+      - kind: result
+        text: >-
+          $L\ddot{q} + q/C = 0$ ($m \leftrightarrow L$, $k \leftrightarrow 1/C$, $K \leftrightarrow \tfrac12 L I^2$, $U \leftrightarrow q^2/(2C)$); $\wnat = 5.0 \times 10^3\,\mathrm{rad\,s^{-1}}$, $T = 1.26\,\mathrm{ms}$.
+
+  - id: W-1.1-09
+    level: bagrut
+    objectives: [OBJ-1.1-3, OBJ-1.1-5]
+    prompt: >-
+      עבור מטוטלת פשוטה באורך $\ell = 1.00\,\mathrm{m}$ ($g = 9.81\,\mathrm{m\,s^{-2}}$), זמן המחזור המדויק בזווית שחרור $\theta_0$ (ברדיאנים) מתפתח כ-$T(\theta_0) = T_{\mathrm{small}}\left(1 + \dfrac{\theta_0^2}{16} + \dfrac{11\,\theta_0^4}{3072} + \cdots\right)$, כאשר $T_{\mathrm{small}} = 2\pi\sqrt{\ell/g}$.
+      (א) חשבו את $T_{\mathrm{small}}$.
+      (ב) העריכו את התיקון היחסי המוביל $\theta_0^2/16$ עבור $\theta_0 = 5^\circ$, $20^\circ$ ו-$45^\circ$.
+      (ג) מצאו את זווית השחרור $\theta_0$ (במעלות) שבה זמן המחזור עובר לראשונה את $T_{\mathrm{small}}$ ב-$1.0\%$, ונסחו כמותית מה פירוש המשפט "האיזוכרוניות היא קירוב" עבור מטוטלת.
+    answer: >-
+      (א) $T_{\mathrm{small}} = 2.01\,\mathrm{s}$. (ב) $+0.048\%$ ב-$5^\circ$, $+0.76\%$ ב-$20^\circ$, $+3.9\%$ ב-$45^\circ$. (ג) $\theta_0 \approx 22.9^\circ$ ($0.40\,\mathrm{rad}$); האיזוכרוניות תקפה בדיוק טוב מ-$1\%$ רק מתחת לכ-$23^\circ$, ונשברת באופן מדיד בקשתות גדולות יותר.
+    solution:
+      - kind: law
+        text: >-
+          זמן המחזור בזווית קטנה $T_{\mathrm{small}} = 2\pi\sqrt{\ell/g}$, והתיקון היחסי הלא-הרמוני המוביל $\dfrac{\Delta T}{T_{\mathrm{small}}} \approx \dfrac{\theta_0^2}{16}$ כאשר $\theta_0$ ברדיאנים.
+      - kind: substitution
+        text: >-
+          (א) $T_{\mathrm{small}} = 2\pi\sqrt{1.00/9.81} \approx 2.006\,\mathrm{s} \approx 2.01\,\mathrm{s}$.
+          (ב) ממירים כל זווית לרדיאנים ($\theta_{\mathrm{rad}} = \theta_{\mathrm{deg}}\cdot\pi/180$):
+          ב-$5^\circ$ ($0.0873\,\mathrm{rad}$): $\theta_0^2/16 \approx 4.76 \times 10^{-4} = 0.048\%$;
+          ב-$20^\circ$ ($0.349\,\mathrm{rad}$): $\theta_0^2/16 \approx 7.62 \times 10^{-3} = 0.76\%$;
+          ב-$45^\circ$ ($0.785\,\mathrm{rad}$): $\theta_0^2/16 \approx 3.86 \times 10^{-2} = 3.9\%$ (הכללת איבר $\theta_0^4$ נותנת $4.0\%$).
+          (ג) דורשים $\theta_0^2/16 = 0.010 \implies \theta_0 = \sqrt{0.16} = 0.40\,\mathrm{rad} = 0.40 \times (180/\pi) \approx 22.9^\circ$.
+      - kind: limit
+        text: >-
+          כאשר $\theta_0 \to 0$, $\sin\theta/\theta = 1 - \theta^2/6 + \cdots \to 1$ והתיקון $\theta_0^2/16 \to 0$, תוך שחזור איזוכרוניות מדויקת. מנגד, מכיוון ש-$\sin\theta < \theta$ לכל $\theta > 0$, המומנט המחזיר של המטוטלת האמיתית רך יותר מליניארי, כך ש-$T(\theta_0)$ גדול תמיד מ-$T_{\mathrm{small}}$ — שעון מדויק חייב להגביל בחוזקה את $\theta_0$ או למדוד את המשרעת.
+      - kind: result
+        text: >-
+          (א) $2.01\,\mathrm{s}$; (ב) $+0.048\%$ ($5^\circ$), $+0.76\%$ ($20^\circ$), $+3.9\%$ ($45^\circ$); (ג) סטייה של $1\%$ מושגת ב-$\theta_0 \approx 22.9^\circ$, מה שמכמת את תחום התוקף בזוויות קטנות של האיזוכרוניות.
+
+  - id: W-1.1-10
+    level: bagrut
+    qualitative: true
+    objectives: [OBJ-1.1-5]
+    prompt: >-
+      חלקיק בעל מסה $m$ נע בפוטנציאל ממעלה רביעית טהורה $U(x) = \tfrac14 c x^4$ ($c > 0$). הסבירו מדוע $x = 0$ היא נקודת שיווי משקל יציבה ובכל זאת קירוב פיתוח טיילור ההרמוני קורס לחלוטין ב-$x = 0$ — אפילו במשרעות קטנות כרצוננו — והשתמשו בנימוק אנרגטי/סקאלה כדי לקבוע כיצד זמן המחזור $T(A)$ תלוי במשרעת $A$.
+    answer: >-
+      $x = 0$ הוא מינימום גלובלי ($U'(0) = 0$ ו-$U(x) > 0$ לכל $x \ne 0$), ולכן הוא יציב, אך $U''(0) = 0$: אין כלל איבר ריבועי, כך שהמודל ההרמוני חוזה $\wnat = 0$ ונכשל בכל משרעת. נימוק סקאלה נותן $T(A) \propto \sqrt{m/c}\,A^{-1}$ — משרעות גדולות יותר מתנודדות **מהר יותר**.
+    solution:
+      - kind: law
+        text: >-
+          הקירוב ההרמוני דורש $U'(x_e) = 0$ **וגם** $U''(x_e) > 0$ כך ש-$U(x) \approx U(x_e) + \tfrac12 U''(x_e)(x - x_e)^2$ ישלוט בקרבת $x_e$.
+      - kind: reasoning
+        text: >-
+          עבור $U(x) = \tfrac14 c x^4$, הנגזרת $U'(x) = c x^3$ מתאפסת ב-$x = 0$, ו-$U(x) > U(0) = 0$ לכל $x \ne 0$, ולכן כל חלקיק מופרע מרגיש כוח מחזיר $F = -c x^3$ ומתנודד ביציבות סביב $x = 0$. אולם $U''(x) = 3c x^2$ נותן $U''(0) = 0$: תחתית העמק שטוחה יותר מכל פרבולה, כך שלא קיים שום קבוע קפיץ אפקטיבי לא-אפסי $k_{\text{eff}} = U''(0)$ לא משנה כמה קטנה $A$.
+          כדי למצוא את חוק הסקאלה של $T(A)$, משווים את האנרגיה הכוללת $E = \tfrac14 c A^4$ לאנרגיה הקינטית האופיינית $\tfrac12 m v_{\mathrm{typ}}^2 \sim m (A/T)^2$: השוואת $c A^4 \sim m A^2 / T^2$ נותנת $T^2 \sim m/(c A^2)$, כלומר $T(A) \propto \sqrt{m/c}\,A^{-1}$.
+      - kind: limit
+        text: >-
+          כאשר $A \to 0$, $T(A) \propto 1/A \to \infty$ (התנודה נעשית איטית עד אינסוף משום שקרקעית העמק שטוחה), ואילו ככל ש-$A$ גדלה, הכוח המחזיר המעוקב $-cx^3$ מתקשח בחדות ו-$T(A)$ קטן ביחס הפוך ל-$A$.
+      - kind: result
+        text: >-
+          $x = 0$ יציב, אך $U''(0) = 0$ מבטל את הקירוב ההרמוני בכל משרעת; התנועה אינה איזוכרונית כלל ומקיימת $T(A) \propto \sqrt{m/c}\,A^{-1}$.
+
+challenge:
+  - id: W-1.1-c1
+    stars: 1
+    objectives: [OBJ-1.1-1, OBJ-1.1-3, OBJ-1.1-4]
+    prompt: >-
+      תיבה בעלת מסה $m$ מתנודדת אופקית על מסילה חסרת חיכוך כשהיא מחוברת לקפיץ אמיתי אחיד בעל קבוע קפיץ $k$, אורך רפוי $L$ ומסה לא זניחה $m_s$. הניחו שהקפיץ מתארך באופן אחיד לאורכו כך שאלמנט בקואורדינטת שיווי המשקל $s \in [0, L]$ נע במהירות $v(s, t) = (s/L)\dot{x}(t)$, כאשר $x(t)$ היא הזזת התיבה בקצה $s = L$.
+      (א) בצעו אינטגרציה על האנרגיה הקינטית של הקפיץ כדי להראות שהאנרגיה הכוללת של התיבה והקפיץ היא בדיוק מהצורה ההרמונית $E = \tfrac12 m_{\mathrm{eff}}\dot{x}^2 + \tfrac12 k x^2$ עם מסה אפקטיבית $m_{\mathrm{eff}} = m + \tfrac13 m_s$.
+      (ב) כתבו את התדירות הזוויתית העצמית $\wnat$ ובדקו את שני המקרים הגבוליים $m_s \ll m$ ו-$m \to 0$.
+      (ג) עבור $m = 0.30\,\mathrm{kg}$, $m_s = 0.090\,\mathrm{kg}$ ו-$k = 33.0\,\mathrm{N\,m^{-1}}$, חשבו את $\wnat$ עם תיקון מסת הקפיץ ובלעדיו, ומצאו את ההסטה באחוזים.
+    answer: >-
+      (א) $m_{\mathrm{eff}} = m + m_s/3$. (ב) $\wnat = \sqrt{\dfrac{k}{m + m_s/3}}$. (ג) $\wnat = 10.0\,\mathrm{rad\,s^{-1}}$ (לעומת $10.49\,\mathrm{rad\,s^{-1}}$ לקפיץ חסר מסה), הסטה של $-4.65\%$.
+    solution:
+      - kind: law
+        text: >-
+          האנרגיה המכנית הכוללת $E = K_{\mathrm{block}} + K_{\mathrm{spring}} + U_{\mathrm{spring}}$ נשמרת ($\dot{E} = 0$), ועבור קפיץ אחיד צפיפות המסה האורכית היא $\lambda_m = m_s / L$.
+      - kind: manipulation
+        text: >-
+          למקטע קפיץ אינפיניטסימלי $ds$ יש מסה $dm = (m_s/L)\,ds$ ומהירות $v(s) = (s/L)\dot{x}$. אינטגרציה על פני הקפיץ נותנת:
+          $K_{\mathrm{spring}} = \int_0^L \tfrac12 \left(\dfrac{m_s}{L}\,ds\right)\left(\dfrac{s}{L}\dot{x}\right)^2 = \tfrac12 m_s \dot{x}^2 \dfrac{1}{L^3}\int_0^L s^2\,ds = \tfrac12\left(\dfrac{m_s}{3}\right)\dot{x}^2$.
+          חיבור האנרגיה הקינטית של התיבה $\tfrac12 m\dot{x}^2$ והאנרגיה האלסטית של הקפיץ $\tfrac12 k x^2$ מניב $E = \tfrac12(m + m_s/3)\dot{x}^2 + \tfrac12 k x^2$. גזירת $\dot{E} = 0$ נותנת $(m + m_s/3)\ddot{x} + kx = 0$, ולכן $\wnat = \sqrt{\dfrac{k}{m + m_s/3}}$.
+      - kind: substitution
+        text: >-
+          עבור $m = 0.30\,\mathrm{kg}$, $m_s = 0.090\,\mathrm{kg}$ ו-$k = 33.0\,\mathrm{N\,m^{-1}}$:
+          $m_{\mathrm{eff}} = 0.30 + 0.090/3 = 0.33\,\mathrm{kg}$, מה שנותן $\wnat = \sqrt{33.0 / 0.33} = \sqrt{100} = 10.0\,\mathrm{rad\,s^{-1}}$.
+          הזנחת מסת הקפיץ נותנת $\omega_{\mathrm{ideal}} = \sqrt{33.0 / 0.30} = \sqrt{110} \approx 10.49\,\mathrm{rad\,s^{-1}}$.
+          ההסטה באחוזים: $(10.0 - 10.49)/10.49 \approx -4.65\%$ (בהתאמה לקירוב הבינומי מסדר ראשון $-m_s/(6m) = -5.0\%$).
+      - kind: limit
+        text: >-
+          כאשר $m_s \ll m$, $m_{\mathrm{eff}} \to m$ ו-$\wnat \to \sqrt{k/m}$ (מודל הקפיץ חסר המסה). כאשר $m \to 0$, $\wnat \to \sqrt{3k/m_s}$ נשארת סופית (בקירוב ההתארכות האחידה; האופן הנורמלי הנמוך ביותר המדויק של קפיץ אלסטי חופשי בקצהו הוא $\frac{\pi}{2}\sqrt{k/m_s} \approx 1.57\sqrt{k/m_s}$, קרוב ל-$\sqrt{3} \approx 1.73$).
+      - kind: result
+        text: >-
+          $m_{\mathrm{eff}} = m + \tfrac13 m_s$, $\wnat = \sqrt{\dfrac{k}{m + m_s/3}}$; בנתונים הנתונים $\wnat = 10.0\,\mathrm{rad\,s^{-1}}$ לעומת $10.49\,\mathrm{rad\,s^{-1}}$ ללא מסת הקפיץ ($-4.65\%$).
+    source:
+      name: 'MIT 8.03SC Physics III: Vibrations and Waves (OpenCourseWare)'
+      year: 2016
+      problem: 'Unit I, Problem Set 1: Mass-Spring Oscillator with a Massive Spring'
+      url: 'https://ocw.mit.edu/courses/8-03sc-physics-iii-vibrations-and-waves-fall-2016/'
+      verified: '2026-12-04'
+      adapted: true
+
+  - id: W-1.1-c2
+    stars: 2
+    objectives: [OBJ-1.1-1, OBJ-1.1-5]
+    prompt: >-
+      חרוז בעל מסה $m$ מחליק ללא חיכוך לאורך חישוק מעגלי קשיח ברדיוס $R$ הנמצא במישור אנכי ומסתובב במהירות זוויתית קבועה $\Omega$ סביב קוטרו האנכי. הזווית $\theta(t)$ של החרוז הנמדדת מתחתית החישוק נעה באנרגיה קינטית $K_\theta = \tfrac12 m R^2 \dot{\theta}^2$ בתוך הפוטנציאל האפקטיבי $U_{\mathrm{eff}}(\theta) = mgR(1 - \cos\theta) - \tfrac12 m\Omega^2 R^2 \sin^2\theta$.
+      (א) מצאו את כל זוויות שיווי המשקל $\theta \in [0, \pi)$ וקבעו את מהירות הסיבוב הקריטית $\Omega_c$ שמעליה שיווי המשקל התחתון $\theta = 0$ הופך ללא יציב ומופיעות שתי נקודות שיווי משקל צדיות סימטריות $\pm\theta_e$.
+      (ב) בעזרת הנגזרת השנייה $U_{\mathrm{eff}}''$ (ועם האינרציה האפקטיבית $mR^2$), גזרו את התדירות הזוויתית של תנודות הרמוניות קטנות סביב $\theta = 0$ עבור $\Omega < \Omega_c$, וסביב $\theta = \theta_e$ עבור $\Omega > \Omega_c$.
+      (ג) בדקו את הגבולות $\Omega \to 0$, $\Omega \to \Omega_c$ ו-$\Omega \gg \Omega_c$, והסבירו מדוע הקירוב ההרמוני נשבר בדיוק ב-$\Omega = \Omega_c$.
+    answer: >-
+      (א) תמיד $\theta = 0$; עבור $\Omega > \Omega_c = \sqrt{g/R}$ גם $\cos\theta_e = \Omega_c^2/\Omega^2 = g/(\Omega^2 R)$. (ב) $\omega_{\mathrm{bot}} = \sqrt{\Omega_c^2 - \Omega^2}$ ($\Omega < \Omega_c$); $\omega_{\mathrm{side}} = \Omega\sin\theta_e = \sqrt{\Omega^2 - \Omega_c^4/\Omega^2}$ ($\Omega > \Omega_c$). (ג) ב-$\Omega = \Omega_c$ מתקיים $U_{\mathrm{eff}}''(0) = 0$ והפוטנציאל המוביל הוא ממעלה רביעית טהורה $\tfrac18 mgR\,\theta^4$.
+    solution:
+      - kind: law
+        text: >-
+          נקודות שיווי משקל מקיימות $U_{\mathrm{eff}}'(\theta) = 0$; שיווי משקל יציב כאשר $U_{\mathrm{eff}}''(\theta) > 0$, ותדירות התנודות הקטנות היא $\omega = \sqrt{\dfrac{U_{\mathrm{eff}}''(\theta)}{m R^2}}$.
+      - kind: manipulation
+        text: >-
+          מגדירים $\Omega_c \equiv \sqrt{g/R}$ כך ש-$U_{\mathrm{eff}}(\theta) = mR^2\left[\Omega_c^2(1 - \cos\theta) - \tfrac12\Omega^2\sin^2\theta\right]$.
+          (א) נגזרת ראשונה: $U_{\mathrm{eff}}'(\theta) = mR^2\sin\theta\left(\Omega_c^2 - \Omega^2\cos\theta\right) = 0$.
+          למשוואה זו יש תמיד את השורש $\theta = 0$ (תחתית). שורש לא-אפסי $\theta_e \in (0, \pi/2)$ קיים רק כאשר $\cos\theta_e = \Omega_c^2/\Omega^2 < 1$, כלומר עבור $\Omega > \Omega_c = \sqrt{g/R}$.
+          (ב) נגזרת שנייה: $U_{\mathrm{eff}}''(\theta) = mR^2\left[\Omega_c^2\cos\theta - \Omega^2(\cos^2\theta - \sin^2\theta)\right]$.
+          ב-$\theta = 0$: $U_{\mathrm{eff}}''(0) = mR^2(\Omega_c^2 - \Omega^2)$, שהוא חיובי (יציב) עבור $\Omega < \Omega_c$ ושלילי (לא יציב) עבור $\Omega > \Omega_c$. עבור $\Omega < \Omega_c$, $\omega_{\mathrm{bot}} = \sqrt{\Omega_c^2 - \Omega^2} = \sqrt{g/R - \Omega^2}$.
+          ב-$\theta = \theta_e$ ($\Omega > \Omega_c$), מציבים $\Omega_c^2 = \Omega^2\cos\theta_e$:
+          $U_{\mathrm{eff}}''(\theta_e) = mR^2\left[\Omega^2\cos^2\theta_e - \Omega^2\cos^2\theta_e + \Omega^2\sin^2\theta_e\right] = mR^2\Omega^2\sin^2\theta_e > 0$.
+          מכאן $\omega_{\mathrm{side}} = \Omega\sin\theta_e = \Omega\sqrt{1 - (\Omega_c/\Omega)^4} = \sqrt{\Omega^2 - \Omega_c^4/\Omega^2}$.
+      - kind: limit
+        text: >-
+          כאשר $\Omega \to 0$, $\omega_{\mathrm{bot}} \to \Omega_c = \sqrt{g/R}$ (מטוטלת פשוטה נייחת). כאשר $\Omega \gg \Omega_c$, $\cos\theta_e \to 0$ ולכן $\theta_e \to \pi/2$ (קו המשווה) ו-$\omega_{\mathrm{side}} \to \Omega$ (הכוח הצנטריפוגלי המחזיר שולט על הכבידה). בדיוק ב-$\Omega = \Omega_c$, הן $\omega_{\mathrm{bot}}$ והן $\omega_{\mathrm{side}}$ מתאפסות משום ש-$U_{\mathrm{eff}}''(0) = 0$: פיתוח $(1 - \cos\theta) - \tfrac12\sin^2\theta = (\tfrac12\theta^2 - \tfrac{1}{24}\theta^4) - (\tfrac12\theta^2 - \tfrac16\theta^4) + \cdots = \tfrac18\theta^4 + \cdots$ מראה ש-$U_{\mathrm{eff}}(\theta) \approx \tfrac18 mgR\,\theta^4$, עמק ממעלה רביעית טהורה שבו הקירוב ההרמוני קורס בכל משרעת.
+      - kind: result
+        text: >-
+          $\Omega_c = \sqrt{g/R}$; $\theta = 0$ יציב עבור $\Omega < \Omega_c$ עם $\omega_{\mathrm{bot}} = \sqrt{\Omega_c^2 - \Omega^2}$; עבור $\Omega > \Omega_c$ החרוז מתיישב ב-$\cos\theta_e = \Omega_c^2/\Omega^2$ עם $\omega_{\mathrm{side}} = \sqrt{\Omega^2 - \Omega_c^4/\Omega^2}$; ב-$\Omega = \Omega_c$ האיבר הריבועי מתאפס ($U_{\mathrm{eff}} \approx \tfrac18 mgR\,\theta^4$).
+    source:
+      name: 'MIT 8.03SC Physics III: Vibrations and Waves (OpenCourseWare)'
+      year: 2016
+      problem: 'Unit I: Small Oscillations and Stability of a Bead on a Rotating Hoop'
+      url: 'https://ocw.mit.edu/courses/8-03sc-physics-iii-vibrations-and-waves-fall-2016/'
+      verified: '2026-12-04'
+      adapted: true

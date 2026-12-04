@@ -1,0 +1,482 @@
+# Module 02 review problems, adapted from WaveLab's problem set
+# (content/en/oscillations/02-damped-driven-problems.md, Problems 1–4).
+# Ids, points, objectives, answer keys, solution step kinds and rubric lengths match the Hebrew file identically.
+lang: en
+chapter: 2
+questions:
+  - id: Q-2-bagrut-1
+    type: bagrut
+    level: bagrut
+    title: >-
+      Classifying a damped free decay
+    prompt: >-
+      A cart of mass $m = 0.50\,\mathrm{kg}$ on a spring of stiffness $k = 8.0\,\mathrm{N\,m^{-1}}$ is released from rest at $x_0 = 0.10\,\mathrm{m}$. The viscous damping coefficient is $b = 0.20\,\mathrm{kg\,s^{-1}}$. Throughout, use the course convention $\gamma \equiv b/m$, so free amplitudes decay as $e^{-\gamma t/2}$ and $Q = \wnat/\gamma$.
+    parts:
+      - label: a
+        type: mc
+        points: 4
+        objectives: [OBJ-2.1-1, OBJ-2.1-4]
+        prompt: >-
+          What are $\wnat$, $\gamma$, and $Q$, and which damping regime is the cart in?
+        choices:
+          - text: >-
+              $\wnat = 4.0\,\mathrm{rad\,s^{-1}}$, $\gamma = 0.40\,\mathrm{s^{-1}}$, $Q = 10$ — strongly underdamped ($\gamma$ is $20$ times smaller than $2\wnat = 8.0\,\mathrm{s^{-1}}$).
+            correct: true
+            feedback: >-
+              Right. $\wnat = \sqrt{8.0/0.50} = 4.0\,\mathrm{rad\,s^{-1}}$, $\gamma = 0.20/0.50 = 0.40\,\mathrm{s^{-1}}$, and $Q = 4.0/0.40 = 10$. Since $\gamma = 0.40 \ll 2\wnat = 8.0\,\mathrm{s^{-1}}$, the system is well inside the underdamped regime ($\omega_d = \sqrt{16 - 0.04} \approx 3.995\,\mathrm{rad\,s^{-1}}$).
+          - text: >-
+              $\wnat = 4.0\,\mathrm{rad\,s^{-1}}$, $\gamma = 0.20\,\mathrm{s^{-1}}$, $Q = 20$ — underdamped.
+            feedback: >-
+              Remember $\gamma = b/m$ (divide by $m = 0.50\,\mathrm{kg}$), not $\gamma = b$ or $\gamma = b/(2m)$. Here $\gamma = 0.20/0.50 = 0.40\,\mathrm{s^{-1}}$ and $Q = 10$.
+          - text: >-
+              $\wnat = 16\,\mathrm{rad\,s^{-1}}$, $\gamma = 0.40\,\mathrm{s^{-1}}$, $Q = 40$ — underdamped.
+            feedback: >-
+              $16\,\mathrm{s^{-2}} = k/m$ is $\wnat^2$. Take the square root to get $\wnat = 4.0\,\mathrm{rad\,s^{-1}}$.
+          - text: >-
+              $\wnat = 4.0\,\mathrm{rad\,s^{-1}}$, $\gamma = 0.40\,\mathrm{s^{-1}}$, $Q = 10$ — overdamped because $b > x_0$.
+            feedback: >-
+              The regime compares $\gamma$ against $2\wnat$ (independent of initial amplitude $x_0$). Since $0.40 < 8.0$, the cart is underdamped.
+
+      - label: b
+        type: numeric
+        points: 5
+        objectives: [OBJ-2.1-1, OBJ-2.1-4]
+        prompt: >-
+          After how many full oscillations has the cart's mechanical **energy** fallen to $1\%$ of its initial value?
+        answer: 7.33
+        unit: ''
+        tolerance: 0.03
+        correctFeedback: >-
+          Energy decays as $e^{-\gamma t}$, so $e^{-\gamma t} = 0.01 \implies t = \dfrac{\ln 100}{\gamma} = \dfrac{4.605}{0.40} = 11.51\,\mathrm{s}$. With $T_d = 2\pi/\omega_d \approx 1.573\,\mathrm{s}$ (or $T_0 = 2\pi/\wnat = 1.571\,\mathrm{s}$), this is $N = t/T_d = 7.32 \approx 7.33$ oscillations (equivalently $\dfrac{Q\ln 100}{2\pi} \approx 7.33$).
+        wrongFeedback: >-
+          Set $e^{-\gamma t} = 0.01$ to solve for $t$, then divide by the oscillation period $T_d = 2\pi/\omega_d \approx 2\pi/\wnat$.
+        commonWrong:
+          - value: 14.66
+            feedback: >-
+              $14.66$ is the number of oscillations for the **amplitude** ($e^{-\gamma t/2}$) to drop to $1\%$. Energy is proportional to amplitude squared ($e^{-\gamma t}$), so it reaches $1\%$ in half as many cycles: $7.33$.
+          - value: 11.51
+            feedback: >-
+              $11.51\,\mathrm{s}$ is the elapsed **time** in seconds. Divide by one period $T_d \approx 1.573\,\mathrm{s}$ to get the number of oscillations ($7.33$).
+          - value: 1.59
+            feedback: >-
+              $Q/(2\pi) \approx 1.59$ oscillations is when the energy drops to $1/e \approx 37\%$, not to $1\%$. Multiply by $\ln 100 \approx 4.605$ to get $7.33$.
+
+      - label: c
+        type: open
+        points: 8
+        objectives: [OBJ-2.1-1]
+        prompt: >-
+          Find the critical damping coefficient $b_c$ for this cart-spring system, and show that at critical damping the solution $x(t) = (C + Dt)e^{-\wnat t}$ emerges smoothly as the $\omega_d \to 0$ limit of the underdamped solution $x(t) = e^{-\gamma t/2}\left(A\cos\omega_d t + B\sin\omega_d t\right)$, rather than as an unrelated separate case.
+        solution:
+          - kind: law
+            text: >-
+              Critical damping occurs at the boundary $\gamma = 2\wnat$, i.e. $b_c = 2m\wnat = 2\sqrt{mk}$, where $\omega_d = \sqrt{\wnat^2 - \gamma^2/4} \to 0$.
+          - kind: substitution
+            text: >-
+              With $m = 0.50\,\mathrm{kg}$ and $k = 8.0\,\mathrm{N\,m^{-1}}$, $b_c = 2\sqrt{0.50 \times 8.0} = 2\sqrt{4.0} = 4.0\,\mathrm{kg\,s^{-1}}$ ($\gamma_c = 8.0\,\mathrm{s^{-1}} = 2\wnat$).
+          - kind: manipulation
+            text: >-
+              Write the underdamped solution in terms of initial conditions $(x_0, v_0)$:
+              $x(t) = e^{-\gamma t/2}\left[x_0\cos\omega_d t + \left(v_0 + \dfrac{\gamma}{2}x_0\right)\dfrac{\sin\omega_d t}{\omega_d}\right]$.
+              Now let $\gamma \to 2\wnat^-$, so $\omega_d \to 0$ while $\gamma/2 \to \wnat$. Using $\cos\omega_d t \to 1$ and $\dfrac{\sin\omega_d t}{\omega_d} \to t$ for any fixed $t$, the bracket approaches $x_0 + (v_0 + \wnat x_0)t$, giving $x(t) = (C + Dt)e^{-\wnat t}$ with $C = x_0$ and $D = v_0 + \wnat x_0$.
+          - kind: result
+            text: >-
+              $b_c = 4.0\,\mathrm{kg\,s^{-1}}$, and taking $\omega_d \to 0$ in the underdamped solution with $\dfrac{\sin\omega_d t}{\omega_d} \to t$ yields $x(t) = \big(x_0 + (v_0 + \wnat x_0)t\big)e^{-\wnat t}$ smoothly.
+        rubric:
+          - text: >-
+              Computes $b_c = 2\sqrt{mk} = 4.0\,\mathrm{kg\,s^{-1}}$ correctly with units.
+          - text: >-
+              Expresses the underdamped solution using $(x_0, v_0)$ (or rescales $B = D/\omega_d$) so the $\omega_d \to 0$ limit is well defined.
+            weight: 2
+          - text: >-
+              Applies $\cos\omega_d t \to 1$ and $(\sin\omega_d t)/\omega_d \to t$ as $\omega_d \to 0$ to obtain $(C + Dt)e^{-\wnat t}$.
+
+      - label: d
+        type: open
+        points: 8
+        objectives: [OBJ-2.1-1]
+        prompt: >-
+          Prove from the general overdamped solution $x(t) = c_+ e^{r_+ t} + c_- e^{r_- t}$ (with real negative roots $r_- < r_+ < 0$) that an overdamped oscillator crosses $x = 0$ at most once for $t > 0$. Perform a limit check for heavy overdamping ($\gamma \gg 2\wnat$) to compare the slow decay rate $|r_+|$ against the critical decay rate $\wnat$.
+        solution:
+          - kind: law
+            text: >-
+              In the overdamped regime ($\gamma > 2\wnat$), the characteristic roots are $r_\pm = -\dfrac{\gamma}{2} \pm \sqrt{\dfrac{\gamma^2}{4} - \wnat^2}$, both real and negative with $r_- < r_+ < 0$.
+          - kind: manipulation
+            text: >-
+              Setting $x(t) = 0$ gives $c_+ e^{r_+ t} + c_- e^{r_- t} = 0$. If $c_+ = 0$ or $c_- = 0$ (and not both zero), a single exponential never vanishes for any finite $t$. If both are nonzero, divide by $c_+ e^{r_- t}$:
+              $e^{(r_+ - r_-)t} = -\dfrac{c_-}{c_+}$.
+              Because $r_+ - r_- > 0$, the left-hand side is strictly increasing and positive for all $t$. If $-c_-/c_+ \le 1$, there is **no** root for $t > 0$; if $-c_-/c_+ > 1$, there is **exactly one** root, $t_* = \dfrac{1}{r_+ - r_-}\ln\!\left(-\dfrac{c_-}{c_+}\right) > 0$. Hence $x(t)$ crosses zero at most once.
+          - kind: limit
+            text: >-
+              For $\gamma \gg 2\wnat$, expand the square root: $\sqrt{\dfrac{\gamma^2}{4} - \wnat^2} = \dfrac{\gamma}{2}\sqrt{1 - \dfrac{4\wnat^2}{\gamma^2}} \approx \dfrac{\gamma}{2}\left(1 - \dfrac{2\wnat^2}{\gamma^2}\right) = \dfrac{\gamma}{2} - \dfrac{\wnat^2}{\gamma}$. Thus the slow root has $|r_+| \approx \dfrac{\wnat^2}{\gamma} \ll \wnat$, confirming that heavier overdamping returns **more slowly** than critical damping ($|r_c| = \wnat$).
+          - kind: result
+            text: >-
+              Because $e^{(r_+ - r_-)t} = -c_-/c_+$ is strictly monotonic, $x(t)$ has at most one zero for $t > 0$. In the heavy-damping limit $\gamma \gg 2\wnat$, $|r_+| \approx \wnat^2/\gamma \ll \wnat$, so overdamping creeps back much more slowly than critical damping.
+        rubric:
+          - text: >-
+              Sets $c_+ e^{r_+ t} + c_- e^{r_- t} = 0$ and isolates $e^{(r_+ - r_-)t} = -c_-/c_+$ (handling the single-exponential cases).
+            weight: 2
+          - text: >-
+              Uses strict monotonicity of $e^{(r_+ - r_-)t}$ to conclude there is at most one solution $t_* > 0$.
+          - text: >-
+              Expands $r_+$ for $\gamma \gg 2\wnat$ to obtain $|r_+| \approx \wnat^2/\gamma \ll \wnat$ and contrasts it with critical damping.
+
+  - id: Q-2-bagrut-2
+    type: bagrut
+    level: bagrut
+    title: >-
+      The amplitude peak that is not at natural frequency
+    prompt: >-
+      A damped oscillator of mass $m$, spring constant $k$, and damping coefficient $b$ is driven sinusoidally: $m\ddot{x} + b\dot{x} + kx = F_0\cos\omega t$, with $\wnat = \sqrt{k/m}$, $\gamma = b/m$, and $Q = \wnat/\gamma$.
+    parts:
+      - label: a
+        type: mc
+        points: 4
+        objectives: [OBJ-2.1-2, OBJ-2.1-3]
+        prompt: >-
+          When driven at exact $\omega = \wnat$, what are the steady-state displacement amplitude $|X(\wnat)|$ and phase lag $\varphi_{\mathrm{lag}}(\wnat)$?
+        choices:
+          - text: >-
+              $|X(\wnat)| = Q\,\dfrac{F_0}{k}$ and $\varphi_{\mathrm{lag}}(\wnat) = \dfrac{\pi}{2}$, both **exact** for any damping $b > 0$.
+            correct: true
+            feedback: >-
+              Right. At $\omega = \wnat$, $\wnat^2 - \omega^2 = 0$ identically, leaving $X(\wnat) = \dfrac{F_0/m}{-\ii\gamma\wnat} = +\ii\,\dfrac{\wnat}{\gamma}\dfrac{F_0}{m\wnat^2} = \ii Q\dfrac{F_0}{k}$. Its modulus is $Q\,F_0/k$ and its argument is $+\pi/2$, with zero approximations.
+          - text: >-
+              $|X(\wnat)| = Q\,\dfrac{F_0}{k}$ and $\varphi_{\mathrm{lag}}(\wnat) = \dfrac{\pi}{2}$, valid only in the high-$Q$ approximation ($Q \gg 1$).
+            feedback: >-
+              No high-$Q$ approximation is needed at $\omega = \wnat$! The real part $\wnat^2 - \omega^2$ vanishes identically for **any** damping, so both formulas are exact.
+          - text: >-
+              $|X(\wnat)| = \dfrac{F_0}{k}$ and $\varphi_{\mathrm{lag}}(\wnat) = 0$.
+            feedback: >-
+              Those are the static ($\omega \to 0$) values, not the resonant ($\omega = \wnat$) values.
+          - text: >-
+              $|X(\wnat)| = Q\,\dfrac{F_0}{k}$ and $\varphi_{\mathrm{lag}}(\wnat) = \pi$.
+            feedback: >-
+              A lag of $\pi$ occurs in the high-frequency limit $\omega \gg \wnat$. At $\omega = \wnat$, $X = +\ii Q F_0/k$ has lag $\pi/2$.
+
+      - label: b
+        type: open
+        points: 8
+        objectives: [OBJ-2.1-2]
+        prompt: >-
+          Substitute $x(t) = \Real\!\left[X\,e^{-\ii\omega t}\right]$ and $F(t) = \Real\!\left[F_0\,e^{-\ii\omega t}\right]$ into $m\ddot{x} + b\dot{x} + kx = F(t)$ to derive $X(\omega) = \dfrac{F_0/m}{\wnat^2 - \omega^2 - \ii\gamma\omega}$. State explicitly where the assumption "the transient has died" enters, and write closed forms for $|X(\omega)|$ and $\tan\varphi_{\mathrm{lag}}(\omega)$.
+        solution:
+          - kind: law
+            text: >-
+              Complex-amplitude method under WaveLab's convention: write $x(t) = \Real\!\left[X\,e^{-\ii\omega t}\right]$ with a constant complex amplitude $X$, so $\dfrac{d}{dt} \leftrightarrow -\ii\omega$.
+          - kind: manipulation
+            text: >-
+              Substituting into $m\ddot{x} + b\dot{x} + kx = F_0\cos\omega t$ and solving the complex equation $m(-\ii\omega)^2 X e^{-\ii\omega t} + b(-\ii\omega) X e^{-\ii\omega t} + k X e^{-\ii\omega t} = F_0 e^{-\ii\omega t}$, divide through by $m\,e^{-\ii\omega t}$:
+              $\left(\wnat^2 - \omega^2 - \ii\gamma\omega\right) X = \dfrac{F_0}{m} \implies X(\omega) = \dfrac{F_0/m}{\wnat^2 - \omega^2 - \ii\gamma\omega}$.
+              The assumption "the transient has died" enters at the very first step — choosing an ansatz that oscillates **solely** at the drive frequency $\omega$ with a constant amplitude $X$ discards the decaying homogeneous solution $e^{-\gamma t/2}(A\cos\omega_d t + B\sin\omega_d t)$.
+              Multiplying numerator and denominator by $(\wnat^2 - \omega^2) + \ii\gamma\omega$ gives
+              $|X(\omega)| = \dfrac{F_0/m}{\sqrt{(\wnat^2 - \omega^2)^2 + \gamma^2\omega^2}}$ and $\tan\varphi_{\mathrm{lag}} = \dfrac{\Imag X}{\Real X} = \dfrac{\gamma\omega}{\wnat^2 - \omega^2}$ (with $\varphi_{\mathrm{lag}} \in (0, \pi)$).
+          - kind: result
+            text: >-
+              $X(\omega) = \dfrac{F_0/m}{\wnat^2 - \omega^2 - \ii\gamma\omega}$, $|X(\omega)| = \dfrac{F_0/m}{\sqrt{(\wnat^2 - \omega^2)^2 + \gamma^2\omega^2}}$, and $\tan\varphi_{\mathrm{lag}} = \dfrac{\gamma\omega}{\wnat^2 - \omega^2}$; discarding the transient is built into the single-frequency ansatz $X e^{-\ii\omega t}$.
+        rubric:
+          - text: >-
+              Applies $\frac{d}{dt} \to -\ii\omega$ consistently and divides out $m\,e^{-\ii\omega t}$ to obtain $X = (F_0/m)/(\wnat^2 - \omega^2 - \ii\gamma\omega)$.
+            weight: 2
+          - text: >-
+              Explicitly identifies that assuming a single-frequency steady ansatz discards the homogeneous transient.
+          - text: >-
+              Correctly extracts both $|X(\omega)|$ and $\tan\varphi_{\mathrm{lag}} = \gamma\omega/(\wnat^2 - \omega^2)$.
+
+      - label: c
+        type: numeric
+        points: 5
+        objectives: [OBJ-2.1-3]
+        prompt: >-
+          A structural engineer measures a footbridge's swept-force displacement peak at $f_{\mathrm{peak}} = 1.850\,\mathrm{Hz}$ and independently measures $Q = 25$ from a free ringdown. By how many **millihertz** ($\mathrm{mHz}$) does the bridge's true natural frequency $f_0$ exceed $f_{\mathrm{peak}}$?
+        answer: 0.74
+        unit: mHz
+        tolerance: 0.03
+        correctFeedback: >-
+          From $f_{\mathrm{peak}} = f_0\sqrt{1 - 1/(2Q^2)}$ with $Q = 25$, $\sqrt{1 - 1/1250} = 0.999600$, so $f_0 = 1.850 / 0.999600 = 1.85074\,\mathrm{Hz}$. The difference is $f_0 - f_{\mathrm{peak}} = 0.00074\,\mathrm{Hz} = 0.74\,\mathrm{mHz}$ (a $0.040\%$ shift).
+        wrongFeedback: >-
+          Invert $f_{\mathrm{peak}} = f_0\sqrt{1 - 1/(2Q^2)}$ for $f_0$, compute $f_0 - f_{\mathrm{peak}}$ in hertz, and convert to millihertz ($1\,\mathrm{Hz} = 1000\,\mathrm{mHz}$).
+        commonWrong:
+          - value: 1.48
+            feedback: >-
+              $1.48\,\mathrm{mHz} = f_0/(2Q^2)$ forgot the factor of $1/2$ from expanding the square root: $\sqrt{1 - \varepsilon} \approx 1 - \varepsilon/2$, so the fractional shift is $1/(4Q^2)$, not $1/(2Q^2)$.
+          - value: 0.37
+            feedback: >-
+              $0.37\,\mathrm{mHz}$ uses $\omega_d = \wnat\sqrt{1 - 1/(4Q^2)}$ (free ringdown frequency) instead of $\omega_{\mathrm{peak}} = \wnat\sqrt{1 - 1/(2Q^2)}$ (driven displacement peak).
+          - value: 0
+            feedback: >-
+              For any finite $Q$, the displacement peak sits strictly **below** $f_0$ by about $f_0/(4Q^2) = 0.74\,\mathrm{mHz}$, not at $0$.
+            misconception: MC-resonance-peak-at-omega0
+
+      - label: d
+        type: open
+        points: 8
+        objectives: [OBJ-2.1-3]
+        prompt: >-
+          Maximise $|X(\omega)|$ by differentiating $D(\omega^2) = (\wnat^2 - \omega^2)^2 + \gamma^2\omega^2$ with respect to $\omega^2$ to derive $\omega_{\mathrm{peak}} = \wnat\sqrt{1 - 1/(2Q^2)}$. Show that an interior maximum exists only for $Q > 1/\sqrt{2}$, explain whether the engineer in part (c) was practically wrong to conflate $f_{\mathrm{peak}}$ and $f_0$, and check both limits $Q \gg 1$ and $Q \le 1/\sqrt{2}$.
+        solution:
+          - kind: law
+            text: >-
+              Maximising $|X(\omega)| = (F_0/m)/\sqrt{D(u)}$ (where $u \equiv \omega^2 \ge 0$) is equivalent to minimising $D(u) = (\wnat^2 - u)^2 + \gamma^2 u$.
+          - kind: manipulation
+            text: >-
+              Differentiate with respect to $u$: $\dfrac{dD}{du} = -2(\wnat^2 - u) + \gamma^2 = 0 \implies u_{\mathrm{peak}} = \wnat^2 - \dfrac{\gamma^2}{2}$.
+              Since $\dfrac{d^2 D}{du^2} = +2 > 0$, this is a global minimum of $D(u)$ provided $u_{\mathrm{peak}} > 0$, i.e. $\wnat^2 - \gamma^2/2 > 0 \iff \dfrac{\wnat^2}{\gamma^2} = Q^2 > \dfrac{1}{2} \iff Q > \dfrac{1}{\sqrt{2}}$.
+              Taking the square root gives $\omega_{\mathrm{peak}} = \sqrt{\wnat^2 - \gamma^2/2} = \wnat\sqrt{1 - 1/(2Q^2)}$.
+              For the bridge in part (c) ($Q = 25$), the $0.74\,\mathrm{mHz}$ ($0.04\%$) difference is far smaller than the $0.01\,\mathrm{Hz}$ precision of "$1.85\,\mathrm{Hz}$", so the engineer was **conceptually** imprecise but **practically** justified at $Q = 25$.
+          - kind: limit
+            text: >-
+              As $Q \to \infty$ ($\gamma \to 0$), $\omega_{\mathrm{peak}} \approx \wnat\left(1 - \dfrac{1}{4Q^2}\right) \to \wnat$ (the shift vanishes quadratically in $1/Q$). For $Q \le 1/\sqrt{2}$, $u_{\mathrm{peak}} \le 0$, so $dD/du > 0$ for all $u > 0$: there is no interior resonance peak and $|X(\omega)|$ decreases monotonically from its static value $F_0/k$ at $\omega = 0$ (a low-pass filter).
+          - kind: result
+            text: >-
+              $\omega_{\mathrm{peak}} = \wnat\sqrt{1 - 1/(2Q^2)}$ exists iff $Q > 1/\sqrt{2}$; for $Q \le 1/\sqrt{2}$ $|X(\omega)|$ falls monotonically from $F_0/k$; at $Q = 25$ the $0.04\%$ shift is below measurement precision, so conflating $f_{\mathrm{peak}}$ with $f_0$ was harmless in practice.
+        rubric:
+          - text: >-
+              Differentiates $D(\omega^2)$ with respect to $\omega^2$ and obtains $\omega_{\mathrm{peak}} = \wnat\sqrt{1 - 1/(2Q^2)}$.
+            weight: 2
+          - text: >-
+              Derives the existence threshold $Q > 1/\sqrt{2}$ and describes the monotonic low-pass response below it.
+          - text: >-
+              Checks both limits ($Q \gg 1$ and $Q \le 1/\sqrt{2}$) and evaluates the engineer's $0.04\%$ discrepancy quantitatively.
+
+  - id: Q-2-bagrut-3
+    type: bagrut
+    level: bagrut
+    title: >-
+      Energy bookkeeping and the Lorentzian lineshape
+    prompt: >-
+      A damped oscillator of mass $m$, stiffness $k$, and viscous damping $b = m\gamma$ is analysed both in free decay and in steady-state sinusoidal driving $F(t) = F_0\cos\omega t$.
+    parts:
+      - label: a
+        type: mc
+        points: 4
+        objectives: [OBJ-2.1-3, OBJ-2.1-6]
+        prompt: >-
+          At which drive frequency does the steady-state cycle-averaged absorbed power $\langle P(\omega)\rangle$ peak, and which frequency would a microphone measuring steady acoustic intensity (proportional to radiated power) report?
+        choices:
+          - text: >-
+              $\langle P(\omega)\rangle$ peaks at **exact** $\wnat$ for any damping, and the microphone reports $\wnat$ (not the lower displacement peak $\omega_{\mathrm{peak}}$).
+            correct: true
+            feedback: >-
+              Right. $\langle P\rangle = \tfrac12\gamma m\omega^2|X|^2$ peaks at exact $\wnat$ regardless of $b$. Acoustic loudness/intensity tracks radiated power (velocity squared), so a microphone measures the power resonance $\wnat$, not the displacement peak $\omega_{\mathrm{peak}}$.
+          - text: >-
+              Both displacement amplitude and absorbed power peak at exact $\wnat$, so the microphone and a position sensor always agree.
+            feedback: >-
+              Power peaks at exact $\wnat$, but **displacement** amplitude peaks strictly below $\wnat$ at $\wnat\sqrt{1 - 1/(2Q^2)}$; at low $Q$ the two sensors disagree noticeably.
+            misconception: MC-resonance-peak-at-omega0
+          - text: >-
+              $\langle P(\omega)\rangle$ peaks at $\omega_{\mathrm{peak}} = \wnat\sqrt{1 - 1/(2Q^2)}$, and the microphone reports $\omega_{\mathrm{peak}}$.
+            feedback: >-
+              Because $\langle P\rangle \propto \omega^2|X|^2$, the extra $\omega^2$ factor cancels the downward shift of $|X|^2$ and puts the power peak at **exact** $\wnat$.
+          - text: >-
+              $\langle P(\omega)\rangle$ peaks above $\wnat$, at $\wnat/\sqrt{1 - 1/(2Q^2)}$.
+            feedback: >-
+              $\wnat/\sqrt{1 - 1/(2Q^2)}$ is the **acceleration** amplitude peak ($\omega^2|X|$). Power tracks velocity squared ($\omega^2|X|^2$) and peaks right at $\wnat$.
+
+      - label: b
+        type: open
+        points: 8
+        objectives: [OBJ-2.1-4, OBJ-2.1-6]
+        prompt: >-
+          (1) Show that for a lightly damped free oscillator ($Q \gg 1$), the mechanical energy decays as $E(t) \approx E_0 e^{-\gamma t}$, so $Q \equiv 2\pi E / |\Delta E|_{\mathrm{cycle}}$ reduces to $\wnat/\gamma$, stating explicitly where $Q \gg 1$ enters.
+          (2) For the driven steady state $x(t) = |X|\cos(\omega t - \varphi_{\mathrm{lag}})$, compute the cycle-averaged power delivered by the drive $\langle F\dot{x}\rangle$, show it equals the cycle-averaged dissipation $\langle b\dot{x}^2\rangle = \tfrac12\gamma m\omega^2 |X|^2$, and prove that $\langle P(\omega)\rangle$ peaks at exact $\wnat$ for any damping.
+        solution:
+          - kind: law
+            text: >-
+              Free decay: $x(t) = A_0 e^{-\gamma t/2}\cos(\omega_d t + \varphi_0)$. Steady-state power: $\langle P_{\mathrm{in}}\rangle = \langle F(t)\dot{x}(t)\rangle$ and $\langle P_{\mathrm{diss}}\rangle = \langle b\dot{x}(t)^2\rangle$.
+          - kind: manipulation
+            text: >-
+              (1) For $Q \gg 1$, $\gamma \ll \wnat$, so $\omega_d \approx \wnat$ and the envelope $e^{-\gamma t/2}$ changes negligibly over one period $T \approx 2\pi/\wnat$. Then $E(t) \approx \tfrac12 k A_0^2 e^{-\gamma t} = E_0 e^{-\gamma t}$ and over one cycle $|\Delta E| \approx \gamma E T = \gamma E (2\pi/\wnat)$ (using $1 - e^{-\gamma T} \approx \gamma T$, which requires $\gamma T = 2\pi/Q \ll 1$, i.e. $Q \gg 1$). Hence $Q = 2\pi E / |\Delta E| = \wnat/\gamma$.
+              (2) In the steady state, $\dot{x} = -\omega|X|\sin(\omega t - \varphi_{\mathrm{lag}})$. Using $\langle \cos(\omega t)\sin(\omega t - \varphi_{\mathrm{lag}})\rangle = -\tfrac12\sin\varphi_{\mathrm{lag}}$, we get $\langle F\dot{x}\rangle = \tfrac12 F_0\omega|X|\sin\varphi_{\mathrm{lag}}$. From $X = (F_0/m)/(\wnat^2 - \omega^2 - \ii\gamma\omega)$, $\sin\varphi_{\mathrm{lag}} = \gamma\omega\,|X|/(F_0/m)$, so $\langle F\dot{x}\rangle = \tfrac12 m\gamma\omega^2|X|^2 = \tfrac12 b\omega^2|X|^2 = \langle b\dot{x}^2\rangle$ (since $\langle\sin^2\rangle = \tfrac12$).
+              Writing $\langle P\rangle = \dfrac{F_0^2\gamma}{2m}\dfrac{1}{(\wnat^2/\omega - \omega)^2 + \gamma^2}$, the non-negative term $(\wnat^2/\omega - \omega)^2$ vanishes uniquely at $\omega = \wnat$, so $\langle P\rangle$ peaks at exact $\wnat$ for any $\gamma > 0$.
+          - kind: result
+            text: >-
+              $Q = \wnat/\gamma$ (using $Q \gg 1$ for $\omega_d \approx \wnat$ and $1 - e^{-\gamma T} \approx \gamma T$), and $\langle F\dot{x}\rangle = \langle b\dot{x}^2\rangle = \tfrac12\gamma m\omega^2|X|^2$, which peaks at exact $\wnat$ for all $\gamma > 0$.
+        rubric:
+          - text: >-
+              Derives $E(t) \approx E_0 e^{-\gamma t}$ and $Q = \wnat/\gamma$, explicitly noting where $Q \gg 1$ is used.
+          - text: >-
+              Evaluates both $\langle F\dot{x}\rangle$ and $\langle b\dot{x}^2\rangle$ and proves they equal $\tfrac12\gamma m\omega^2|X|^2$.
+            weight: 2
+          - text: >-
+              Divides numerator and denominator by $\omega^2$ to prove $\langle P(\omega)\rangle$ peaks at exact $\wnat$ for any damping.
+
+      - label: c
+        type: numeric
+        points: 5
+        objectives: [OBJ-2.1-4, OBJ-2.1-6]
+        prompt: >-
+          A quartz watch crystal oscillates at $f_0 = 32\,768\,\mathrm{Hz}$ with quality factor $Q = 1.00\times 10^5$. What is its half-power bandwidth $\Delta f$ in hertz?
+        answer: 0.328
+        unit: Hz
+        tolerance: 0.03
+        correctFeedback: >-
+          $\Delta f = \dfrac{f_0}{Q} = \dfrac{32\,768\,\mathrm{Hz}}{1.00\times 10^5} = 0.3277\,\mathrm{Hz} \approx 0.328\,\mathrm{Hz}$.
+        wrongFeedback: >-
+          Use $Q = f_0 / \Delta f$, so $\Delta f = f_0 / Q$.
+        commonWrong:
+          - value: 0.164
+            feedback: >-
+              $0.164\,\mathrm{Hz} = \Delta f / 2$ is the **half**-width at half maximum (HWHM). The half-power bandwidth is the **full** width $\Delta f = f_0/Q = 0.328\,\mathrm{Hz}$.
+          - value: 2.06
+            feedback: >-
+              $2.06\,\mathrm{rad\,s^{-1}} = 2\pi\Delta f = \gamma$ is the angular bandwidth $\Delta\omega$. Divide by $2\pi$ to express $\Delta f$ in hertz ($0.328\,\mathrm{Hz}$).
+          - value: 3.05
+            feedback: >-
+              $3.05 = Q / f_0$ inverted the ratio. Bandwidth is $\Delta f = f_0 / Q = 0.328\,\mathrm{Hz}$.
+
+      - label: d
+        type: open
+        points: 8
+        objectives: [OBJ-2.1-6, OBJ-2.1-4]
+        prompt: >-
+          Near a high-$Q$ resonance ($|\omega - \wnat| \ll \wnat$), reduce $\langle P(\omega)\rangle = \dfrac{F_0^2}{2m}\dfrac{\gamma\omega^2}{(\wnat^2 - \omega^2)^2 + \gamma^2\omega^2}$ to the Lorentzian lineshape and verify that its full width at half maximum is $\Delta\omega = \gamma$. Using the quartz crystal from part (c), compute both its energy ringdown time $\tau_E = 1/\gamma$ and its amplitude ringdown time $\tau_A = 2/\gamma$. Check the limits $\omega = \wnat$ and $|\omega - \wnat| \gg \gamma/2$, and state when the Lorentzian approximation breaks down.
+        solution:
+          - kind: law
+            text: >-
+              Exact steady-state power: $\langle P(\omega)\rangle = \dfrac{F_0^2}{2m}\dfrac{\gamma\omega^2}{(\wnat^2 - \omega^2)^2 + \gamma^2\omega^2}$.
+          - kind: manipulation
+            text: >-
+              Factor $\wnat^2 - \omega^2 = (\wnat + \omega)(\wnat - \omega) \approx 2\wnat(\wnat - \omega)$ and set $\omega \approx \wnat$ in slowly varying factors:
+              $\langle P(\omega)\rangle \approx \dfrac{F_0^2}{2m}\dfrac{\gamma\wnat^2}{4\wnat^2(\omega - \wnat)^2 + \gamma^2\wnat^2} = \dfrac{F_0^2}{2m\gamma}\,\dfrac{(\gamma/2)^2}{(\omega - \wnat)^2 + (\gamma/2)^2}$.
+              At half maximum, $\dfrac{(\gamma/2)^2}{(\omega - \wnat)^2 + (\gamma/2)^2} = \dfrac{1}{2} \implies |\omega - \wnat| = \dfrac{\gamma}{2}$, so the full width between $\wnat - \gamma/2$ and $\wnat + \gamma/2$ is $\Delta\omega = \gamma$.
+          - kind: substitution
+            text: >-
+              For the quartz crystal ($f_0 = 32\,768\,\mathrm{Hz}$, $\Delta f = 0.3277\,\mathrm{Hz}$):
+              $\gamma = \Delta\omega = 2\pi\Delta f = 2\pi(0.3277) = 2.059\,\mathrm{s^{-1}}$.
+              Energy ringdown time: $\tau_E = 1/\gamma = 0.486\,\mathrm{s}$ (about $1.59\times 10^4$ cycles).
+              Amplitude ringdown time: $\tau_A = 2/\gamma = 0.971\,\mathrm{s}$ (about $3.18\times 10^4$ cycles).
+          - kind: limit
+            text: >-
+              At $\omega = \wnat$, the Lorentzian gives $P_{\max} = F_0^2/(2m\gamma) = F_0^2/(2b)$, matching the exact result. For $|\omega - \wnat| \gg \gamma/2$ (but still $\ll \wnat$), $\langle P\rangle \propto (\omega - \wnat)^{-2}$ (symmetric inverse-square tails). The Lorentzian breaks down at low $Q$ ($Q \lesssim 2$) or far from $\wnat$, where $\omega + \wnat \approx 2\wnat$ fails and the true curve is asymmetric and vanishes as $\omega \to 0$.
+          - kind: result
+            text: >-
+              $\langle P(\omega)\rangle \approx \dfrac{F_0^2}{2m\gamma}\dfrac{(\gamma/2)^2}{(\omega - \wnat)^2 + (\gamma/2)^2}$ with FWHM $\Delta\omega = \gamma$; the quartz crystal rings with $\tau_E = 0.486\,\mathrm{s}$ and $\tau_A = 0.971\,\mathrm{s}$.
+        rubric:
+          - text: >-
+              Applies $\wnat^2 - \omega^2 \approx 2\wnat(\wnat - \omega)$ to obtain the Lorentzian and reads off FWHM $\Delta\omega = \gamma$.
+            weight: 2
+          - text: >-
+              Computes $\gamma = 2\pi\Delta f \approx 2.06\,\mathrm{s^{-1}}$, $\tau_E = 0.486\,\mathrm{s}$, and $\tau_A = 0.971\,\mathrm{s}$ correctly.
+          - text: >-
+              Checks both limits ($\omega = \wnat$ and $|\omega - \wnat| \gg \gamma/2$) and notes breakdown at small $Q$ or far detuning.
+
+  - id: Q-2-bagrut-4
+    type: bagrut
+    level: bagrut
+    title: >-
+      The series RLC translation
+    prompt: >-
+      A series $RLC$ circuit contains inductance $L = 10.0\,\mathrm{mH}$, capacitance $C = 100\,\mathrm{nF}$, and resistance $R = 20.0\,\Omega$, driven by a sinusoidal voltage source $V(t) = V_0\cos\omega t$.
+    parts:
+      - label: a
+        type: mc
+        points: 4
+        objectives: [OBJ-2.1-1, OBJ-2.1-6]
+        prompt: >-
+          Kirchhoff's loop rule gives $L\ddot{q} + R\dot{q} + q/C = V_0\cos\omega t$ for the capacitor charge $q(t)$. Which mechanical-to-electrical dictionary maps $m\ddot{x} + b\dot{x} + kx = F_0\cos\omega t$ onto this circuit?
+        choices:
+          - text: >-
+              $m \leftrightarrow L$, $b \leftrightarrow R$, $k \leftrightarrow 1/C$, $F_0 \leftrightarrow V_0$, and $x \leftrightarrow q$ (so velocity $\dot{x} \leftrightarrow$ current $I = \dot{q}$).
+            correct: true
+            feedback: >-
+              Right. Inductance $L$ resists changes in current (inertia $m$), resistance $R$ dissipates energy as $I^2 R$ (damping $b\dot{x}^2$), and inverse capacitance $1/C$ stores potential energy $q^2/(2C)$ (stiffness $k$).
+          - text: >-
+              $m \leftrightarrow L$, $b \leftrightarrow R$, $k \leftrightarrow C$, $F_0 \leftrightarrow V_0$, and $x \leftrightarrow q$.
+            feedback: >-
+              Check the capacitor term in Kirchhoff's law: $V_C = q/C$, so the stiffness analogue is $1/C$, not $C$ (a larger capacitor is **softer**, storing charge at lower voltage).
+          - text: >-
+              $m \leftrightarrow C$, $b \leftrightarrow R$, $k \leftrightarrow 1/L$, $F_0 \leftrightarrow V_0$, and $x \leftrightarrow q$.
+            feedback: >-
+              That swaps mass and stiffness: the inductor voltage $L\ddot{q}$ carries the second derivative (inertia $m$), while the capacitor voltage $q/C$ carries $q$ itself (spring $k$).
+          - text: >-
+              $m \leftrightarrow R$, $b \leftrightarrow L$, $k \leftrightarrow 1/C$, $F_0 \leftrightarrow V_0$, and $x \leftrightarrow I$.
+            feedback: >-
+              Resistance $R$ multiplies the first derivative $\dot{q}$ and dissipates heat, so $R$ is the damping $b$, while $L$ is the mass $m$.
+
+      - label: b
+        type: numeric
+        points: 5
+        objectives: [OBJ-2.1-4, OBJ-2.1-6]
+        prompt: >-
+          Using the dictionary from part (a), compute the quality factor $Q$ of this series $RLC$ circuit.
+        answer: 15.8
+        unit: ''
+        tolerance: 0.03
+        correctFeedback: >-
+          $\wnat = 1/\sqrt{LC} = 1/\sqrt{(10.0\times 10^{-3})(100\times 10^{-9})} = 31\,623\,\mathrm{rad\,s^{-1}}$ and $\gamma = R/L = 20.0/(10.0\times 10^{-3}) = 2000\,\mathrm{s^{-1}}$, so $Q = \wnat/\gamma = \dfrac{1}{R}\sqrt{\dfrac{L}{C}} = 15.81 \approx 15.8$.
+        wrongFeedback: >-
+          Compute $\wnat = 1/\sqrt{LC}$ and $\gamma = R/L$ (converting $\mathrm{mH} = 10^{-3}\,\mathrm{H}$ and $\mathrm{nF} = 10^{-9}\,\mathrm{F}$), then evaluate $Q = \wnat/\gamma = \dfrac{1}{R}\sqrt{\dfrac{L}{C}}$.
+        commonWrong:
+          - value: 31.6
+            feedback: >-
+              $31.6$ is off by a factor of $2$ (as if $\gamma = R/(2L)$). Under $\gamma = b/m = R/L$, $Q = \wnat/\gamma = 15.8$.
+          - value: 7.91
+            feedback: >-
+              $7.91$ is half the correct $Q$ (extra factor of $2$ in the denominator). Check $Q = \dfrac{1}{R}\sqrt{\dfrac{L}{C}} = \dfrac{1}{20}\sqrt{10^5} = 15.8$.
+          - value: 0.0632
+            feedback: >-
+              $0.0632 = 1/Q$ is the fractional bandwidth. Invert it to obtain $Q = 15.8$.
+
+      - label: c
+        type: open
+        points: 8
+        objectives: [OBJ-2.1-6]
+        prompt: >-
+          Compute the circuit's resonant frequency $f_0$ (in $\mathrm{kHz}$) and half-power bandwidth $\Delta f$ (in $\mathrm{Hz}$). Could a tuned circuit with this same $Q$ separate two AM radio stations $10\,\mathrm{kHz}$ apart around $1.0\,\mathrm{MHz}$? Finally, give **two distinct ways** to double $Q$ without changing $f_0$, stating one practical cost of each.
+        solution:
+          - kind: law
+            text: >-
+              $f_0 = \dfrac{\wnat}{2\pi} = \dfrac{1}{2\pi\sqrt{LC}}$, $\Delta f = \dfrac{f_0}{Q} = \dfrac{R}{2\pi L}$, and $Q = \dfrac{1}{R}\sqrt{\dfrac{L}{C}}$.
+          - kind: substitution
+            text: >-
+              $f_0 = \dfrac{31\,623}{2\pi} = 5033\,\mathrm{Hz} \approx 5.03\,\mathrm{kHz}$, and $\Delta f = \dfrac{R}{2\pi L} = \dfrac{20.0}{2\pi(0.010)} = 318\,\mathrm{Hz}$.
+              To separate two AM stations $10\,\mathrm{kHz}$ apart at $1.0\,\mathrm{MHz}$ requires $\Delta f \lesssim 10\,\mathrm{kHz}$, i.e. $Q \gtrsim 1.0\,\mathrm{MHz} / 10\,\mathrm{kHz} = 100$. At $Q = 15.8$, a $1.0\,\mathrm{MHz}$ circuit would have $\Delta f \approx 63\,\mathrm{kHz}$, swallowing six stations at once — **not** selective enough.
+              Two ways to double $Q$ at fixed $f_0$ (fixed $LC$):
+              (1) Halve $R$ ($R \to 10.0\,\Omega$) with $L, C$ unchanged. Practical cost: lower-resistance wire is thicker, heavier, and pricier, and real inductor windings impose a minimum parasitic resistance; also the circuit's transient settling time $2L/R$ doubles.
+              (2) Double $L$ and halve $C$ ($L \to 20.0\,\mathrm{mH}$, $C \to 50\,\mathrm{nF}$) with $R$ unchanged, keeping $LC$ fixed while $\sqrt{L/C}$ doubles. Practical cost: a larger inductor is bulkier and adds parasitic coil resistance/capacitance, and the resonant voltages across $L$ and $C$ double ($Q V_0$).
+          - kind: units
+            text: >-
+              $[\Omega / \mathrm{H}] = [\mathrm{s^{-1}}] = [\mathrm{Hz}]$ for $\Delta f = R/(2\pi L)$; $[1/\sqrt{\mathrm{H\cdot F}}] = [\mathrm{s^{-1}}]$ for $\wnat$.
+          - kind: result
+            text: >-
+              $f_0 = 5.03\,\mathrm{kHz}$, $\Delta f = 318\,\mathrm{Hz}$; $Q = 15.8$ is far below the $Q \gtrsim 100$ needed for AM radio; double $Q$ at fixed $f_0$ by halving $R$ or by setting $(2L, C/2)$.
+        rubric:
+          - text: >-
+              Computes $f_0 = 5.03\,\mathrm{kHz}$ and $\Delta f = 318\,\mathrm{Hz}$ correctly with units.
+          - text: >-
+              Compares $Q = 15.8$ against the AM selectivity requirement $Q \gtrsim 100$ (or $\Delta f \approx 63\,\mathrm{kHz} \gg 10\,\mathrm{kHz}$) and concludes it cannot separate the stations.
+          - text: >-
+              Gives both ways to double $Q$ at fixed $LC$ ($R \to R/2$, and $L \to 2L, C \to C/2$) along with a realistic practical cost for each.
+            weight: 2
+
+      - label: d
+        type: open
+        points: 8
+        objectives: [OBJ-2.1-2, OBJ-2.1-3, OBJ-2.1-6]
+        prompt: >-
+          A radio receiver measures the circuit **current** $I(t) = \dot{q}(t)$, not the capacitor charge $q(t)$. Using the complex-amplitude solution for $q(t)$, derive the steady-state current amplitude $|I(\omega)|$, prove that $|I(\omega)|$ peaks at **exact** $\wnat = 1/\sqrt{LC}$ for any resistance $R$ while $|q(\omega)|$ peaks below $\wnat$, and check the limits $\omega \to 0$, $\omega \to \infty$, and $R \to 0$.
+        solution:
+          - kind: law
+            text: >-
+              From the mechanical dictionary, $Q_{\mathrm{phasor}}(\omega) = \dfrac{V_0/L}{\wnat^2 - \omega^2 - \ii(R/L)\omega}$, and $I(t) = \dot{q}(t)$ gives the current phasor $\hat{I}(\omega) = -\ii\omega\,Q_{\mathrm{phasor}}(\omega)$.
+          - kind: manipulation
+            text: >-
+              Taking the modulus and pulling $\omega L$ into the denominator:
+              $|I(\omega)| = \dfrac{\omega V_0 / L}{\sqrt{(\wnat^2 - \omega^2)^2 + (R/L)^2\omega^2}} = \dfrac{V_0}{\sqrt{R^2 + \left(\omega L - \dfrac{1}{\omega C}\right)^2}}$.
+              Because $R^2$ is constant and $\left(\omega L - \dfrac{1}{\omega C}\right)^2 \ge 0$ vanishes uniquely when $\omega L = \dfrac{1}{\omega C}$, i.e. $\omega = \dfrac{1}{\sqrt{LC}} = \wnat$, the current amplitude $|I(\omega)|$ peaks at **exact** $\wnat$ for **every** $R > 0$ (with peak value $V_0/R$).
+              By contrast, charge $q$ is the analogue of **displacement** $x$, so $|q(\omega)|$ lacks the numerator factor of $\omega$ and peaks strictly below $\wnat$ at $\wnat\sqrt{1 - 1/(2Q^2)}$ (for $Q > 1/\sqrt{2}$). Current is the analogue of **velocity** $\dot{x}$, which resonates at exact $\wnat$ along with absorbed power $\langle P\rangle = \tfrac12 R|I|^2$.
+          - kind: limit
+            text: >-
+              As $\omega \to 0$, $1/(\omega C) \to \infty$ so $|I| \to 0$ (a capacitor blocks DC). As $\omega \to \infty$, $\omega L \to \infty$ so $|I| \to 0$ (an inductor blocks high frequencies). As $R \to 0$ at fixed $\omega \ne \wnat$, $|I| \to V_0/|\omega L - 1/(\omega C)|$, which diverges at $\omega = \wnat$ (infinite resonant current in a lossless circuit).
+          - kind: result
+            text: >-
+              $|I(\omega)| = \dfrac{V_0}{\sqrt{R^2 + (\omega L - 1/(\omega C))^2}}$ peaks at exact $\wnat = 1/\sqrt{LC}$ for any $R$ (velocity/power resonance), whereas $|q(\omega)|$ peaks below $\wnat$ (displacement resonance); $|I| \to 0$ as $\omega \to 0$ and $\omega \to \infty$, and diverges at $\wnat$ as $R \to 0$.
+        rubric:
+          - text: >-
+              Uses $\hat{I} = -\ii\omega Q_{\mathrm{phasor}}$ to derive $|I(\omega)| = V_0 / \sqrt{R^2 + (\omega L - 1/(\omega C))^2}$.
+            weight: 2
+          - text: >-
+              Proves $|I(\omega)|$ peaks at exact $\wnat = 1/\sqrt{LC}$ for any $R$ and contrasts this (velocity analogy) with $|q(\omega)|$ (displacement analogy, peaking below $\wnat$).
+          - text: >-
+              Checks all three limits ($\omega \to 0$, $\omega \to \infty$, and $R \to 0$) with physical interpretation.

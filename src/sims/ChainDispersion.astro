@@ -1,0 +1,7 @@
+---
+/** Interactive discrete chain dispersion relation and continuum-limit convergence plot for lesson MDX: <Spread figure={ChainDispersion} figureProps={{ view: 'dispersion', N: 20 }}>. */
+import ChainDispersion, { type ChainDispersionProps } from './ChainDispersion';
+type Props = ChainDispersionProps;
+---
+
+<ChainDispersion client:visible {...Astro.props} />

@@ -1,0 +1,7 @@
+---
+/** Interactive N-mass chain normal modes, triangular pluck site-vs-modal energy bars, and light-defect localized mode for lesson MDX: <Spread figure={ChainModes} figureProps={{ view: 'mode', boundary: 'fixed', N: 5, p: 1 }}>. */
+import ChainModes, { type ChainModesProps } from './ChainModes';
+type Props = ChainModesProps;
+---
+
+<ChainModes client:visible {...Astro.props} />

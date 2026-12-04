@@ -1,0 +1,568 @@
+# Lesson 7.1 question bank (Normal modes: the right basis, the N-mass chain, and the road to the continuum).
+# Core items adapt WaveLab's assessment/quizzes/07-normal-modes.en.yml (Q-07-1 … Q-07-7);
+# ids, answer keys and misconception indices are shared identically with the Hebrew bank.
+lang: en
+chapter: 7
+questions:
+  - id: Q-7.1-01
+    type: mc
+    level: basic
+    qualitative: true
+    objectives: [OBJ-7.1-3]
+    prompt: >-
+      A chain of $12$ equal masses is held between two fixed walls by $13$ identical springs. How many distinct normal-mode frequencies does it have?
+    choices:
+      - text: >-
+          Twelve — one per mass.
+        correct: true
+        feedback: >-
+          Right, and the count is forced by dimension rather than merely observed. Each mass has one degree of freedom, the normal modes form a basis for all possible motions, and a basis of a $12$-dimensional space has exactly $12$ vectors. The closed form agrees: $p$ runs from $1$ to $N = 12$, while $p = N + 1 = 13$ gives $\sin(\pi j) = 0$ at every mass, which is no motion at all.
+      - text: >-
+          Thirteen — one per spring.
+        feedback: >-
+          The springs set the stiffness matrix $K$, not the number of modes. What can move is the masses, and a system with $12$ movable masses has $12$ independent ways of moving. Stiffening the springs changes the frequencies, never the mode count.
+      - text: >-
+          Infinitely many, since the chain can be started in infinitely many ways.
+        feedback: >-
+          Infinitely many initial shapes, yes — and every single one of them is a linear combination of the same $12$ normal modes. That is why finding the modes is so powerful: an infinite family of motions reduces to $12$ numbers and $12$ frequencies.
+      - text: >-
+          Six — the modes come in equal-frequency pairs.
+        feedback: >-
+          Degenerate pairs require a symmetry such as running clockwise versus counter-clockwise around a periodic ring. A chain anchored between two fixed walls has no such degeneracy: all $12$ normal-mode frequencies $\omega_1 < \omega_2 < \dots < \omega_{12}$ are strictly distinct.
+
+  - id: Q-7.1-02
+    type: numeric
+    level: basic
+    objectives: [OBJ-7.1-3]
+    prompt: >-
+      A fixed-end uniform chain has $N = 4$ masses of $m = 0.50\,\mathrm{kg}$ joined to each other and to the walls by springs of stiffness $k_s = 8.0\,\mathrm{N\,m^{-1}}$. What is the angular frequency of its second normal mode, $\omega_2$, in $\mathrm{rad\,s^{-1}}$?
+    answer: 4.70
+    unit: rad/s
+    tolerance: 0.03
+    correctFeedback: >-
+      Using $\omega_p = 2\sqrt{k_s/m}\sin\!\left(\dfrac{p\pi}{2(N+1)}\right)$ with $2\sqrt{8.0/0.50} = 8.0\,\mathrm{rad\,s^{-1}}$ and $p = 2, N = 4$: $\omega_2 = 8.0\sin\!\left(\dfrac{2\pi}{10}\right) = 8.0\sin(36^\circ) = 8.0 \times 0.5878 = 4.70\,\mathrm{rad\,s^{-1}}$. Notice two quick sanity checks: it lies below the ceiling $\omega_{\max} = 8.0\,\mathrm{rad\,s^{-1}}$, and it is strictly less than $2\omega_1 = 4.94\,\mathrm{rad\,s^{-1}}$ because the sine bends below its tangent.
+    wrongFeedback: >-
+      Substitute $N = 4$, $p = 2$, $m = 0.50\,\mathrm{kg}$, and $k_s = 8.0\,\mathrm{N\,m^{-1}}$ into $\omega_p = 2\sqrt{k_s/m}\sin\!\left(\dfrac{p\pi}{2(N+1)}\right)$, taking the sine in radians.
+    commonWrong:
+      - value: 2.47
+        feedback: >-
+          $2.47\,\mathrm{rad\,s^{-1}} = 8.0\sin(\pi/10)$ is the **first** mode $\omega_1$ ($p = 1$). Use $p = 2$ to get $\omega_2 = 8.0\sin(\pi/5) = 4.70\,\mathrm{rad\,s^{-1}}$.
+      - value: 5.03
+        feedback: >-
+          $5.03\,\mathrm{rad\,s^{-1}} = 8.0(\pi/5)$ applies the linear continuous-string formula $p\pi c/L$ to a short $N = 4$ chain, ignoring the downward bend of $\sin(ka/2)$. The exact discrete frequency is $4.70\,\mathrm{rad\,s^{-1}}$ ($6.5\%$ lower).
+        misconception: MC-continuum-holds-all-modes
+      - value: 8
+        feedback: >-
+          $8.0\,\mathrm{rad\,s^{-1}} = 2\sqrt{k_s/m}$ is the band-edge cutoff ceiling $\omega_{\max}$. Multiply by $\sin(2\pi/10) = 0.5878$ to get $\omega_2 = 4.70\,\mathrm{rad\,s^{-1}}$.
+
+  - id: Q-7.1-03
+    type: mc
+    level: basic
+    qualitative: true
+    objectives: [OBJ-7.1-4]
+    prompt: >-
+      The dispersion relation of a uniform mass–spring chain is $\omega(k) = 2\sqrt{k_s/m}\,|\sin(ka/2)|$, where $a$ is the equilibrium spacing. Which statement about it is correct?
+    choices:
+      - text: >-
+          The curve is straight near $k = 0$ with slope $c = a\sqrt{k_s/m}$, and flattens at the band edge $k = \pi/a$, so no normal-mode frequency of the chain exceeds the cutoff $2\sqrt{k_s/m}$.
+        correct: true
+        feedback: >-
+          Both halves are right. Linear near $k = 0$ means all long waves share the same speed $c = a\sqrt{k_s/m}$, so a long pulse holds its shape just as on a continuous string. Flat at $k = \pi/a$ means adjacent masses oscillate in exact antiphase — the stiffest motion the springs can drive, setting the hard ceiling $\omega_{\max} = 2\sqrt{k_s/m}$.
+      - text: >-
+          The highest mode frequency grows without bound as identical masses are added at the same spacing, since a longer chain packs in more modes.
+        feedback: >-
+          Adding identical masses packs more discrete modes **underneath** the same ceiling! Because $|\sin(ka/2)| \le 1$, every chain of every length obeys $\omega_p \le 2\sqrt{k_s/m}$. Raising the cutoff requires stiffer springs $k_s$ or lighter masses $m$.
+        misconception: MC-more-masses-higher-cutoff
+      - text: >-
+          The dispersion relation depends on $N$, so a $5$-mass chain and a $100$-mass chain lie on completely different curves.
+        feedback: >-
+          Both chains sit on the **exact same** dispersion curve $\omega(k)$ to machine precision. A dispersion relation is a property of the medium ($m, k_s, a$); the chain length $L = (N+1)a$ chooses only which discrete wavenumbers $k_p = p\pi/L$ are sampled along it.
+      - text: >-
+          Beyond the band edge $k = \pi/a$, the frequency keeps climbing indefinitely, so sufficiently short wavelengths oscillate arbitrarily fast.
+        feedback: >-
+          There is no new motion beyond $k = \pi/a$: wavenumbers $k$ and $k + 2\pi/a$ displace every discrete mass $x_j = ja$ identically (aliasing), so $\omega(k)$ simply folds back and repeats periodically.
+
+  - id: Q-7.1-04
+    type: mc
+    level: basic
+    qualitative: true
+    objectives: [OBJ-7.1-6]
+    prompt: >-
+      A fixed-end chain of $20$ equal masses is plucked into a triangle and released from rest, with no damping anywhere in the model. You compute the energy $E_p$ in each normal mode and track it over hundreds of oscillation periods. What do the modal energies do?
+    choices:
+      - text: >-
+          Each modal energy $E_p$ stays strictly constant forever, while the energy of each individual mass varies continuously.
+        correct: true
+        feedback: >-
+          Right — that is what makes normal coordinates the right basis. Each modal coordinate $q_p$ obeys its own independent oscillator equation $\ddot{q}_p + \omega_p^2 q_p = 0$ with zero coupling to any other mode, so $E_p = \tfrac12(\dot{q}_p^2 + \omega_p^2 q_p^2)$ is strictly conserved forever, while site energies slosh via cross terms between modes.
+      - text: >-
+          They slowly equalize as the chain rings, until all $20$ modes share the total energy equally.
+        feedback: >-
+          In a linear conservative system ($M\ddot{\mathbf{x}} + K\mathbf{x} = \mathbf{0}$), modes **never** trade energy — even in Module 06's two pendulums, energy traded only between *sites*, while the symmetric and antisymmetric modal energies stayed flat forever. Mode-to-mode leakage requires nonlinear springs (the FPUT experiment).
+        misconception: MC-modes-exchange-energy
+      - text: >-
+          They oscillate back and forth in antiphase, just as the two coupled pendulums of Module 06 did.
+        feedback: >-
+          The antiphase pulsing in Module 06 belonged to the two **site** energies, not the two modal energies! In the normal-mode picture, even two weakly coupled pendulums give two flat horizontal lines.
+        misconception: MC-modes-exchange-energy
+      - text: >-
+          They all decay exponentially together, because any plucked chain eventually comes to rest.
+        feedback: >-
+          A real instrument string decays because of damping, which is deliberately absent from the conservative model $M\ddot{\mathbf{x}} + K\mathbf{x} = \mathbf{0}$. Without damping, total energy and every individual modal energy remain strictly constant.
+
+  - id: Q-7.1-05
+    type: numeric
+    level: basic
+    objectives: [OBJ-7.1-5]
+    prompt: >-
+      The lowest normal mode ($p = 1$) of a fixed-end chain of $N = 10$ masses sits $0.34\%$ below the continuous-string frequency $\omega_1^\infty = \pi c/L$ it approaches. Holding the total length $L$ fixed, roughly what is that relative error at $N = 100$, expressed as a percentage ($\%$)?
+    answer: 0.0040
+    unit: '%'
+    tolerance: 0.2
+    correctFeedback: >-
+      The continuum relative error scales as $\varepsilon(1, N) \approx \dfrac{\pi^2}{24(N+1)^2} \propto \dfrac{1}{(N+1)^2}$. Increasing from $N = 10$ to $N = 100$ shrinks the error by $\left(\dfrac{11}{101}\right)^2 \approx \dfrac{1}{84.3}$, turning $0.34\%$ into $0.0040\%$ (and the quick estimate $(10/100)^2 \times 0.34\% = 0.0034\%$ is also well within tolerance — the key insight is second-order $1/N^2$ convergence, not $1/N$).
+    wrongFeedback: >-
+      Use the second-order scaling of the continuum error, $\varepsilon(1, N) \approx \dfrac{\pi^2}{24(N+1)^2} \propto (N+1)^{-2}$, to scale $0.34\%$ from $N = 10$ to $N = 100$.
+    commonWrong:
+      - value: 0.034
+        feedback: >-
+          $0.034\%$ scales the error linearly as $1/N$ ($10\times$ smaller). Because $\sin x = x - x^3/6 + \dots$ has no $x^2$ term, the relative error falls **quadratically** as $1/(N+1)^2$, giving $0.0040\%$ ($\sim 84\times$ smaller).
+      - value: 0.34
+        feedback: >-
+          Keeping $0.34\%$ ignores that increasing $N$ at fixed length $L$ refines the spacing $a = L/(N+1)$, shrinking the low-mode error as $1/(N+1)^2$ down to $0.0040\%$.
+      - value: 0.0004
+        feedback: >-
+          $0.0004\%$ divides by $10^3$ instead of $(101/11)^2 \approx 84$. The leading sine truncation error is $O(1/(N+1)^2)$, giving $0.0040\%$.
+
+  - id: Q-7.1-06
+    type: mc
+    level: basic
+    qualitative: true
+    objectives: [OBJ-7.1-1]
+    prompt: >-
+      Given the symmetric mass and stiffness matrices $M$ and $K$ of an arbitrary linear coupled system ($M\ddot{\mathbf{x}} + K\mathbf{x} = \mathbf{0}$), you substitute $\mathbf{x}(t) = \mathbf{a}\cos(\omega t)$ to obtain $K\mathbf{a} = \omega^2 M\mathbf{a}$. What do the eigenvalues and eigenvectors mean physically, and why should a numerical code solve this using a **symmetric** eigensolver rather than a general-purpose solver?
+    choices:
+      - text: >-
+          Eigenvalues are squared mode frequencies $\omega_p^2$ and eigenvectors are mode shapes $\mathbf{a}_p$ (ratios of amplitudes); reducing via Cholesky $M = L L^T$ to symmetric $(L^{-1} K L^{-T})\mathbf{b} = \omega^2\mathbf{b}$ guarantees strictly real eigenvalues and $M$-orthogonal eigenvectors.
+        correct: true
+        feedback: >-
+          Right. Two time derivatives bring down $-\omega^2$, leaving $K\mathbf{a} = \omega^2 M\mathbf{a}$. Because $M$ is symmetric positive definite and $K$ is symmetric, the Cholesky-reduced matrix $L^{-1} K L^{-T}$ is symmetric — guaranteeing real frequencies and clean $M$-orthogonality $\mathbf{a}_p^T M \mathbf{a}_q = \delta_{pq}$, whereas a general solver can return spurious tiny imaginary parts and non-orthogonal degenerate vectors.
+      - text: >-
+          Eigenvalues are the mode frequencies $\omega_p$ themselves and eigenvectors are the exact physical displacements in metres; a symmetric solver is only chosen because it runs slightly faster.
+        feedback: >-
+          Two errors here: the eigenvalues are **squared** frequencies $\omega_p^2$ (not $\omega_p$), and eigenvectors specify only **relative** amplitude ratios (overall amplitude comes from initial conditions). Moreover, a symmetric solver guarantees exact realness and orthogonality, not merely speed.
+      - text: >-
+          Eigenvalues are the initial modal energies $E_p$ and eigenvectors are the spring forces; a general-purpose solver is preferred because physical modes often have complex frequencies.
+        feedback: >-
+          In a conservative system $M\ddot{\mathbf{x}} + K\mathbf{x} = \mathbf{0}$, the eigenvalues $\omega_p^2$ depend only on the matrices (never on initial energy), and stability requires real $\omega_p^2 \ge 0$, which a symmetric eigensolver enforces cleanly.
+      - text: >-
+          Eigenvalues are squared frequencies $\omega_p^2$, and any solver works identically because $M^{-1} K$ is always symmetric even when the masses are unequal.
+        feedback: >-
+          Watch out: when masses are unequal ($M \ne m\mathbf{I}$), the product $M^{-1} K$ is generally **not** symmetric! That is precisely why one uses Cholesky factorization $M = L L^T$ to form the genuinely symmetric matrix $L^{-1} K L^{-T}$ (or a dedicated symmetric generalized eigensolver).
+
+  - id: Q-7.1-07
+    type: mc
+    level: basic
+    qualitative: true
+    objectives: [OBJ-7.1-1]
+    prompt: >-
+      You remove both walls from a $6$-mass chain (leaving a free–free chain with $5$ springs) and pass $M$ and $K$ to a symmetric generalized eigensolver. The smallest eigenvalue comes back as $\lambda_1 = 2.3 \times 10^{-16}\,\mathrm{s^{-2}}$, giving $\omega_1 = \sqrt{\lambda_1} \approx 1.5 \times 10^{-8}\,\mathrm{rad\,s^{-1}}$, with eigenvector $(1, 1, 1, 1, 1, 1)^T/\sqrt{6m}$. What have you found?
+    choices:
+      - text: >-
+          The physical rigid-body translation mode ($\omega_1 = 0$, expressing conservation of linear momentum), perturbed only by floating-point roundoff of order $\sim 10^{-16}$ before taking the square root.
+        correct: true
+        feedback: >-
+          Right. With no anchoring walls, shifting every mass equally stretches zero springs and costs zero potential energy: $K(1,1,1,1,1,1)^T = \mathbf{0}$, so the exact eigenvalue is $\lambda_1 = 0$ and $q_1(t) = q_1(0) + \dot{q}_1(0)t$ is uniform center-of-mass drift. Taking $\sqrt{10^{-16}} = 10^{-8}$ is a classic floating-point effect, not a bug.
+      - text: >-
+          A bug in assembling the stiffness matrix $K$ or a breakdown of the eigensolver, because every physical normal mode must have a strictly positive frequency.
+        feedback: >-
+          A zero eigenvalue is not an error — it is a symmetry! Any unanchored (free or periodic) system can translate rigidly without stretching any spring, producing an exact $\omega = 0$ mode that encodes conservation of total linear momentum.
+        misconception: MC-free-zero-mode-is-error
+      - text: >-
+          An unstable mode that causes the chain to blow apart unless you clamp one end to a wall.
+        feedback: >-
+          An unstable exponential mode would have a macroscopic negative eigenvalue $\lambda < 0$ (imaginary $\omega$). Here $\lambda_1 = 0$ up to $10^{-16}$ roundoff simply means the whole chain can coast at constant velocity without distorting.
+        misconception: MC-free-zero-mode-is-error
+      - text: >-
+          A finite-size artifact that disappears as soon as $N$ becomes large enough.
+        feedback: >-
+          No matter how large $N$ gets, every row of $K_{\mathrm{free}}$ still sums to zero, so the rigid-translation mode $(1, 1, \dots, 1)^T$ at exact $\omega = 0$ exists for every $N \ge 1$.
+
+  - id: Q-7.1-08
+    type: numeric
+    level: basic
+    objectives: [OBJ-7.1-2]
+    prompt: >-
+      Two identical masses $m$ have orthonormal normal modes $\mathbf{e}_s = (1, 1)^T/\sqrt{2}$ at $\omega_s = 4.0\,\mathrm{rad\,s^{-1}}$ and $\mathbf{e}_a = (1, -1)^T/\sqrt{2}$ at $\omega_a = 5.0\,\mathrm{rad\,s^{-1}}$. The pair is released from rest with $x_1(0) = 0.10\,\mathrm{m}$ and $x_2(0) = 0$. Using project–evolve–resum, what is $x_1$ (in $\mathrm{m}$) at $t = 1.0\,\mathrm{s}$?
+    answer: -0.0185
+    unit: m
+    tolerance: 0.1
+    correctFeedback: >-
+      Project: $q_s(0) = q_a(0) = 0.10/\sqrt{2}\,\mathrm{m}$ (with zero initial velocities). Evolve: $q_s(t) = (0.10/\sqrt{2})\cos(4t)$ and $q_a(t) = (0.10/\sqrt{2})\cos(5t)$. Resum: $x_1(t) = [q_s(t) + q_a(t)]/\sqrt{2} = 0.05[\cos(4t) + \cos(5t)]$. At $t = 1.0\,\mathrm{s}$ (in radians), $\cos(4.0) = -0.6536$ and $\cos(5.0) = 0.2837$, giving $x_1(1.0) = 0.05(-0.3700) = -0.0185\,\mathrm{m}$.
+    wrongFeedback: >-
+      Project $\mathbf{x}(0) = (0.10, 0)^T$ onto $\mathbf{e}_s$ and $\mathbf{e}_a$, evolve each mode as $q_p(0)\cos(\omega_p t)$ (in radians!), and resum $x_1(t) = [q_s(t) + q_a(t)]/\sqrt{2}$ at $t = 1.0\,\mathrm{s}$.
+    commonWrong:
+      - value: -0.0469
+        feedback: >-
+          $-0.0469\,\mathrm{m} = 0.05[\cos(4.0) - \cos(5.0)]$ is the displacement of **mass 2**, $x_2(1.0)$. For mass 1, add the two modes: $0.05[\cos(4.0) + \cos(5.0)] = -0.0185\,\mathrm{m}$.
+      - value: 0.0997
+        feedback: >-
+          $0.0997\,\mathrm{m}$ evaluated $\cos(4^\circ)$ and $\cos(5^\circ)$ in **degrees** instead of radians! Because $\omega$ is in $\mathrm{rad\,s^{-1}}$, $\omega t$ is in radians, giving $-0.0185\,\mathrm{m}$.
+      - value: -0.037
+        feedback: >-
+          $-0.0370\,\mathrm{m} = 0.10[\cos(4.0) + \cos(5.0)]$ omitted the normalization factor $1/\sqrt{2}$ on both projection and resummation, doubling the answer. Including $(1/\sqrt{2})^2 = 1/2$ gives $-0.0185\,\mathrm{m}$.
+
+  - id: Q-7.1-09
+    type: numeric
+    level: mid
+    objectives: [OBJ-7.1-4]
+    prompt: >-
+      A measured phonon dispersion curve $\omega(k) = 2\sqrt{k_s/m}\,|\sin(ka/2)|$ for a 1D monatomic crystal rises from zero at $k = 0$ to its maximum $\omega_{\max} = 6.0 \times 10^{13}\,\mathrm{rad\,s^{-1}}$ at the band edge $k_{\max} = 1.6 \times 10^{10}\,\mathrm{m^{-1}}$. What is the long-wavelength speed of sound $c$ in this crystal (in $\mathrm{m\,s^{-1}}$)?
+    answer: 5890
+    unit: m/s
+    tolerance: 0.03
+    correctFeedback: >-
+      From the band edge $k_{\max} = \pi/a$ we get $a = \pi / (1.6 \times 10^{10}\,\mathrm{m^{-1}}) = 1.963 \times 10^{-10}\,\mathrm{m}$, and from $\omega_{\max} = 2\sqrt{k_s/m}$ we get $\sqrt{k_s/m} = 3.0 \times 10^{13}\,\mathrm{rad\,s^{-1}}$. Therefore $c = a\sqrt{k_s/m} = \dfrac{\pi}{2}\dfrac{\omega_{\max}}{k_{\max}} = 5890\,\mathrm{m\,s^{-1}}$ — right in the range of typical solid sound speeds ($\sim 3$–$6\,\mathrm{km\,s^{-1}}$).
+    wrongFeedback: >-
+      Extract $a = \pi/k_{\max}$ and $\sqrt{k_s/m} = \omega_{\max}/2$, then compute the small-$k$ slope $c = a\sqrt{k_s/m} = \dfrac{\pi}{2}\dfrac{\omega_{\max}}{k_{\max}}$.
+    commonWrong:
+      - value: 3750
+        feedback: >-
+          $3750\,\mathrm{m\,s^{-1}} = \omega_{\max}/k_{\max}$ is the secant slope to the top of the sine arch, not the initial tangent slope near $k = 0$. Multiply by $\pi/2$ to get $c = 5890\,\mathrm{m\,s^{-1}}$.
+      - value: 11780
+        feedback: >-
+          $11780\,\mathrm{m\,s^{-1}}$ omitted the factor of $2$ in $\omega_{\max} = 2\sqrt{k_s/m}$. Dividing by $2$ gives $c = 5890\,\mathrm{m\,s^{-1}}$.
+      - value: 1875
+        feedback: >-
+          $1875\,\mathrm{m\,s^{-1}} = \omega_{\max}/(2k_{\max})$ omitted the factor of $\pi$ from $a = \pi/k_{\max}$. Multiplying by $\pi$ gives $c = 5890\,\mathrm{m\,s^{-1}}$.
+
+  - id: Q-7.1-10
+    type: twotier
+    level: mid
+    qualitative: true
+    objectives: [OBJ-7.1-4, OBJ-7.1-3]
+    prompt: >-
+      You take a fixed-end chain of $N = 10$ equal masses ($m$, springs $k_s$, spacing $a$) and extend it to $N = 20$ by adding $10$ more identical masses and springs at the same spacing $a$. What happens to the highest normal-mode frequency $\omega_N$ relative to the cutoff $\omega_{\max} = 2\sqrt{k_s/m}$?
+    choices:
+      - text: >-
+          It inches slightly closer to $\omega_{\max} = 2\sqrt{k_s/m}$ (from $0.990\,\omega_{\max}$ to $0.997\,\omega_{\max}$), but can never exceed $\omega_{\max}$ no matter how large $N$ grows.
+        correct: true
+        feedback: >-
+          Right. $\omega_{10} = \omega_{\max}\sin(10\pi/22) = 0.990\,\omega_{\max}$ and $\omega_{20} = \omega_{\max}\sin(20\pi/42) = 0.997\,\omega_{\max}$: extending the chain nudges the top mode asymptotically toward the ceiling $\omega_{\max}$ without ever crossing it.
+      - text: >-
+          It roughly doubles, because doubling the number of masses packs in modes with twice the frequency.
+        feedback: >-
+          Adding identical masses does **not** raise the cutoff! Every mode of every chain length sits on the same arch $\omega(k) \le 2\sqrt{k_s/m}$; doubling $N$ simply packs twice as many modes beneath the exact same ceiling.
+        misconception: MC-more-masses-higher-cutoff
+      - text: >-
+          It drops by roughly half, because doubling a chain's length halves every normal-mode frequency.
+        feedback: >-
+          Doubling $L$ roughly halves the **lowest** mode $\omega_1 \approx \pi c/L$, **not** the highest mode $\omega_N$! Because the highest mode always sits near $k = \pi/a$, its frequency actually edges slightly **upward** toward $\omega_{\max}$.
+    reasonPrompt: >-
+      Why does extending the chain with identical masses and springs behave this way?
+    reasons:
+      - text: >-
+          Every mode lies on the medium dispersion curve $\omega(k) = 2\sqrt{k_s/m}\,|\sin(ka/2)| \le 2\sqrt{k_s/m}$; doubling $N$ samples the same arch more densely and moves the top wavenumber $k_N = \dfrac{N}{N+1}\dfrac{\pi}{a}$ closer to $\pi/a$.
+        correct: true
+        feedback: >-
+          Exactly. The dispersion curve belongs to the local unit cell ($m, k_s, a$), whereas $N$ controls only the sampling grid $k_p = p\pi/[(N+1)a]$ inside $(0, \pi/a)$.
+      - text: >-
+          A longer chain supports arbitrarily high harmonics $p\pi c/L$ as $p$ grows with $N$.
+        feedback: >-
+          That formula is the continuous-string approximation, which fails badly near $p = N$: at $k \approx \pi/a$, discreteness caps the frequency at $2\sqrt{k_s/m}$.
+      - text: >-
+          Every mode frequency of a chain scales inversely with total length $L = (N+1)a$.
+        feedback: >-
+          Only low modes at **fixed** $p \ll N$ scale as $1/L$. For the highest mode $p = N$, the ratio $p/(N+1) = N/(N+1)$ increases toward $1$ rather than shrinking.
+
+  - id: Q-7.1-11
+    type: twotier
+    level: mid
+    qualitative: true
+    objectives: [OBJ-7.1-5, OBJ-7.1-4]
+    prompt: >-
+      A fixed-end uniform chain has $N = 100$ equal masses ($L = 101a$). Compare the accuracy of the continuous-string formula $\omega_p^\infty = p\pi c/L$ for the lowest mode ($p = 1$) versus the highest mode ($p = 100$).
+    choices:
+      - text: >-
+          Mode $p = 1$ matches the string formula to $0.0040\%$, whereas mode $p = 100$ sits $\approx 36.3\%$ below the string formula (at $2/\pi = 63.7\%$ of $\omega_{100}^\infty$).
+        correct: true
+        feedback: >-
+          Right. At $p = 1$, $ka = \pi/101 \ll 1$, so $\sin(ka/2) \approx ka/2$ holds to $0.0040\%$. At $p = 100$, $ka = 100\pi/101 \approx \pi$, so $\omega_{100}/\omega_{100}^\infty \approx \sin(\pi/2)/(\pi/2) = 2/\pi = 63.7\%$ — a $36.3\%$ shortfall that never goes away at any $N$.
+      - text: >-
+          Because $N = 100$ is large, **all** $100$ modes match the continuous-string formula to better than $1\%$.
+        feedback: >-
+          Large $N$ makes the continuum limit accurate **only** for modes whose wavelength spans many masses ($p \ll N$). Even for $N = 10^6$, the top mode $p = N$ still misses the string formula by $36.3\%$!
+        misconception: MC-continuum-holds-all-modes
+      - text: >-
+          Mode $p = 100$ matches the string formula even more closely than mode $p = 1$, because its wavelength is much shorter than $L$.
+        feedback: >-
+          A continuum model requires the wavelength $\lambda$ to be much **larger** than the atomic spacing $a$ ($\lambda \gg a$), not smaller! Mode $p = 100$ has $\lambda \approx 2a$, where discreteness is maximal.
+    reasonPrompt: >-
+      What governs whether mode $p$ of an $N$-mass chain agrees with the continuous string?
+    reasons:
+      - text: >-
+          The relative error depends on the dimensionless product $ka = p\pi/(N+1)$ as $\varepsilon \approx (ka)^2/24 = (p\pi)^2/(24(N+1)^2)$ for $ka \ll 1$, so accuracy requires $p \ll N$ ($\lambda \gg a$), whereas at $p = N$ we always have $ka \to \pi$ and $\sin(ka/2)/(ka/2) \to 2/\pi$.
+        correct: true
+        feedback: >-
+          Exactly. Discreteness is measured by wavelength relative to spacing ($\lambda/a = 2\pi/(ka)$), never by $N$ alone: $p = 1$ spans $202$ spacings per wavelength, whereas $p = 100$ spans barely $2$ spacings per wavelength.
+      - text: >-
+          Once $a/L = 1/(N+1) \ll 1$, the chain spacing is negligible compared with the total length, so every mode behaves continuously.
+        feedback: >-
+          Comparing $a$ with $L$ checks only the **lowest** mode ($\lambda_1 = 2L$). Mode $p$ has wavelength $\lambda_p = 2L/p$, so you must compare $a$ with $\lambda_p$, which requires $p \ll N$.
+      - text: >-
+          Higher modes have more interior nodes, which forces their sampled profile closer to a smooth sine curve.
+        feedback: >-
+          Having $N - 1$ nodes on $N$ masses means adjacent masses simply alternate $+, -, +, -$ at spacing $a$ — maximally coarse sampling, not smooth sampling!
+
+  - id: Q-7.1-12
+    type: multi
+    level: mid
+    qualitative: true
+    objectives: [OBJ-7.1-1, OBJ-7.1-2]
+    prompt: >-
+      Which of the following statements about the generalized eigenproblem $K\mathbf{a}_p = \omega_p^2 M\mathbf{a}_p$ and $M$-orthogonality for a linear conservative system are **true**?
+    choices:
+      - text: >-
+          For any two modes with distinct frequencies ($\omega_p \ne \omega_q$), the mode shapes satisfy $\mathbf{a}_p^T M \mathbf{a}_q = 0$, which reduces to ordinary dot-product orthogonality $\mathbf{a}_p \cdot \mathbf{a}_q = 0$ when all masses are equal ($M = m\mathbf{I}$).
+        correct: true
+        feedback: >-
+          True. Multiplying $K\mathbf{a}_p = \omega_p^2 M\mathbf{a}_p$ by $\mathbf{a}_q^T$, subtracting the transposed $q$-equation, and using $K^T = K, M^T = M$ yields $(\omega_p^2 - \omega_q^2)\mathbf{a}_q^T M \mathbf{a}_p = 0$, forcing $\mathbf{a}_p^T M \mathbf{a}_q = 0$.
+      - text: >-
+          When the eigenvectors are normalized to $\mathbf{a}_p^T M \mathbf{a}_q = \delta_{pq}$, the initial modal coordinates follow directly by projection without inverting any matrix: $q_p(0) = \mathbf{a}_p^T M \mathbf{x}(0)$ and $\dot{q}_p(0) = \mathbf{a}_p^T M \dot{\mathbf{x}}(0)$.
+        correct: true
+        feedback: >-
+          True. Expanding $\mathbf{x}(0) = \sum_r q_r(0)\mathbf{a}_r$ and left-multiplying by $\mathbf{a}_p^T M$ collapses the sum to a single term $q_p(0)$ by $M$-orthonormality.
+      - text: >-
+          Because $M$ is symmetric positive definite and $K$ is symmetric positive semidefinite, every eigenvalue satisfies $\omega_p^2 \ge 0$, guaranteeing real frequencies (with $\omega_p = 0$ possible when the system is unanchored).
+        correct: true
+        feedback: >-
+          True. For any nonzero $\mathbf{a}$, $\omega^2 = (\mathbf{a}^T K \mathbf{a})/(\mathbf{a}^T M \mathbf{a}) \ge 0$ because kinetic energy $\tfrac12\mathbf{a}^T M\mathbf{a} > 0$ and potential energy $\tfrac12\mathbf{a}^T K\mathbf{a} \ge 0$.
+      - text: >-
+          Even when the masses are unequal ($M \ne m\mathbf{I}$), distinct mode shapes remain orthogonal under the ordinary Euclidean dot product $\mathbf{a}_p^T \mathbf{a}_q = 0$, so $M$ is never needed in the projection.
+        correct: false
+        feedback: >-
+          False! With unequal masses, $\mathbf{a}_p^T \mathbf{a}_q$ is generally **nonzero** — only the mass-weighted inner product $\mathbf{a}_p^T M \mathbf{a}_q$ vanishes. Omitting $M$ from $q_p(0) = \mathbf{a}_p^T M \mathbf{x}(0)$ mixes different modes together.
+
+  - id: Q-7.1-13
+    type: numeric
+    level: mid
+    objectives: [OBJ-7.1-3]
+    prompt: >-
+      A fixed-end uniform chain consists of $N = 3$ identical masses $m$ and $4$ identical springs $k_s$. What is the exact dimensionless frequency ratio $\omega_3 / \omega_1$ of its highest normal mode to its lowest normal mode?
+    answer: 2.41
+    unit: ''
+    tolerance: 0.03
+    correctFeedback: >-
+      From $\omega_p = 2\sqrt{k_s/m}\sin(p\pi/8)$, the ratio is $\dfrac{\omega_3}{\omega_1} = \dfrac{\sin(3\pi/8)}{\sin(\pi/8)} = \dfrac{\cos(\pi/8)}{\sin(\pi/8)} = \cot(\pi/8) = \sqrt{2} + 1 = 2.414 \approx 2.41$ (equivalently $\sqrt{(2+\sqrt{2})/(2-\sqrt{2})} = \sqrt{2} + 1$). Notice it is strictly less than the continuous-string ratio $3$ because of discrete dispersion.
+    wrongFeedback: >-
+      Compute $\dfrac{\omega_3}{\omega_1} = \dfrac{\sin(3\pi/(2(3+1)))}{\sin(\pi/(2(3+1)))} = \dfrac{\sin(3\pi/8)}{\sin(\pi/8)}$.
+    commonWrong:
+      - value: 3
+        feedback: >-
+          $3$ is the continuous-string overtone ratio $\omega_3^\infty/\omega_1^\infty$. On a short $3$-mass chain, sine curvature pulls $\omega_3$ down to only $2.41\,\omega_1$.
+      - value: 5.83
+        feedback: >-
+          $5.83 = (2 + \sqrt{2})/(2 - \sqrt{2}) = (\omega_3/\omega_1)^2$ is the ratio of **eigenvalues** ($\omega_3^2/\omega_1^2$). Take the square root to get $\omega_3/\omega_1 = \sqrt{2} + 1 = 2.41$.
+      - value: 1.85
+        feedback: >-
+          $1.85 = \omega_2/\omega_1 = \sqrt{2/(2-\sqrt{2})}$ compares the **second** mode to the first. For the highest mode $p = 3$, $\omega_3/\omega_1 = \sqrt{2} + 1 = 2.41$.
+
+  - id: Q-7.1-14
+    type: rank
+    level: mid
+    qualitative: true
+    objectives: [OBJ-7.1-3, OBJ-7.1-4]
+    prompt: >-
+      Four normal modes belong to fixed-end uniform chains built from the **same** masses $m$, springs $k_s$, and spacing $a$ (so all share the same cutoff $\omega_{\max} = 2\sqrt{k_s/m}$). Rank the four modes by angular frequency $\omega_p$, from **highest** to **lowest**, tying any modes that share the exact same frequency.
+    items:
+      - id: m1
+        label: >-
+          Mode $p = 3$ of an $N = 5$ fixed-end chain
+      - id: m2
+        label: >-
+          Mode $p = 6$ of an $N = 11$ fixed-end chain
+      - id: m3
+        label: >-
+          Mode $p = 5$ of an $N = 5$ fixed-end chain
+      - id: m4
+        label: >-
+          Mode $p = 2$ of an $N = 11$ fixed-end chain
+    order:
+      - m3
+      - [m1, m2]
+      - m4
+    correctFeedback: >-
+      Exact! Because $\omega_p = \omega_{\max}\sin\!\left(\dfrac{\pi}{2}\dfrac{p}{N+1}\right)$ increases monotonically with the ratio $\dfrac{p}{N+1} = \dfrac{k_p a}{\pi}$, compare $\dfrac{p}{N+1}$: mode $m_3$ has $5/6 \approx 0.833$ ($\omega = 0.966\,\omega_{\max}$); modes $m_1$ and $m_2$ both have $3/6 = 6/12 = 1/2$ ($\omega = 0.707\,\omega_{\max}$, an exact tie on the same dispersion curve!); and mode $m_4$ has $2/12 = 1/6$ ($\omega = 0.259\,\omega_{\max}$).
+    wrongFeedback: >-
+      Every chain with the same $m, k_s, a$ shares the dispersion curve $\omega_p = \omega_{\max}\sin\!\left(\dfrac{\pi}{2}\dfrac{p}{N+1}\right)$. Compute the dimensionless wavenumber fraction $p/(N+1)$ for each mode and rank from largest to smallest.
+
+  - id: Q-7.1-15
+    type: mc
+    level: mid
+    qualitative: true
+    objectives: [OBJ-7.1-2, OBJ-7.1-6]
+    prompt: >-
+      A fixed-end uniform chain of $N = 20$ masses is pulled into a perfectly symmetric triangle about its midpoint ($x_j(0) = x_{21-j}(0)$) and released from rest with zero damping. Which normal modes carry nonzero energy, and how do their modal energies evolve in time?
+    choices:
+      - text: >-
+          Only the **odd**-$p$ modes ($p = 1, 3, 5, \dots, 19$) carry nonzero energy, and each $E_p$ stays strictly constant forever; every even-$p$ mode remains strictly at zero energy for all time.
+        correct: true
+        feedback: >-
+          Right. Every even-$p$ mode shape $\sin(p\pi j/21)$ is **antisymmetric** about the midpoint ($a_p(21-j) = -a_p(j)$), so its projection $q_p(0) = \mathbf{a}_p^T M \mathbf{x}(0)$ cancels pairwise to zero. Because the linear modes never couple, those even-$p$ modes remain at zero energy forever while each excited odd-$p$ mode keeps its constant energy $E_p$.
+      - text: >-
+          Only odd-$p$ modes start with energy at $t = 0$, but as the triangle sharpens and reflects, energy gradually leaks into the even-$p$ modes until all $20$ modes are active.
+        feedback: >-
+          In a linear chain, modes never exchange energy — even after a million reflections! The initial symmetry $x_j(t) = x_{21-j}(t)$ is preserved identically for all $t$, and every modal energy $E_p$ stays frozen at its $t = 0$ value.
+        misconception: MC-modes-exchange-energy
+      - text: >-
+          Only the **even**-$p$ modes ($p = 2, 4, \dots, 20$) carry nonzero energy, because a symmetric initial displacement projects onto even-indexed modes.
+        feedback: >-
+          Careful with the parity of $\sin(p\pi j/(N+1))$! Mode $p = 1$ (one half-wave arch) is **symmetric** about the midpoint, whereas mode $p = 2$ (two half-waves, node at the center) is **antisymmetric**. Hence symmetric plucks excite **odd** $p$, not even $p$.
+      - text: >-
+          All $20$ modes receive equal energy at $t = 0$, because the sharp corner at the triangle's peak excites every wavenumber equally.
+        feedback: >-
+          Two reasons this fails: first, symmetry zeros out every even-$p$ mode completely; second, a corner's modal amplitudes fall rapidly as $1/p^2$ (just like the triangle wave in Module 03), so the fundamental $p = 1$ carries over $81\%$ of the total energy!
+
+  - id: Q-7.1-16
+    type: numeric
+    level: bagrut
+    objectives: [OBJ-7.1-5]
+    prompt: >-
+      For a fixed-end uniform chain of $N = 100$ equal masses, the relative frequency shortfall below the continuous-string value is $\varepsilon(p, N) \approx \dfrac{(p\pi)^2}{24(N+1)^2}$. What is the **largest integer mode number** $p$ for which the chain's mode frequency still agrees with the continuous-string formula to within $1.0\%$ ($\varepsilon \le 0.010$)?
+    answer: 15
+    unit: ''
+    tolerance: 0.03
+    correctFeedback: >-
+      Setting $\dfrac{(p\pi)^2}{24(101)^2} \le 0.010$ gives $p \le \dfrac{101\sqrt{0.24}}{\pi} = 15.75$. Taking the largest integer gives $p = 15$ (exact shortfall $0.905\% \le 1.0\%$, whereas $p = 16$ has exact shortfall $1.03\% > 1.0\%$). Thus only the lowest $15\%$ of modes behave like a string to within $1\%$.
+    wrongFeedback: >-
+      Solve $\dfrac{(p\pi)^2}{24(N+1)^2} \le 0.010$ for $p$ with $N = 100$, and round **down** to the largest integer that stays within $1.0\%$.
+    commonWrong:
+      - value: 100
+        feedback: >-
+          At $N = 100$, the highest mode $p = 100$ sits $36.3\%$ below the continuous-string frequency, nowhere near $1\%$! Only the lowest $15$ modes ($p \le 15$) stay within $1.0\%$.
+        misconception: MC-continuum-holds-all-modes
+      - value: 16
+        feedback: >-
+          $p = 16$ rounds $15.75$ **up** instead of down. Checking $p = 16$ directly gives $1 - \sin(16\pi/202)/(16\pi/202) = 1.03\%$, which exceeds the $1.0\%$ limit; the largest valid integer is $p = 15$.
+      - value: 31
+        feedback: >-
+          $p = 31$ omitted the factor of $1/2$ inside $\sin(ka/2)$ (using $6$ in the denominator instead of $24$). With $24(N+1)^2$, the bound is $15.75 \implies p = 15$.
+
+  - id: Q-7.1-17
+    type: mc
+    level: bagrut
+    qualitative: true
+    objectives: [OBJ-7.1-1, OBJ-7.1-3]
+    prompt: >-
+      Compare the normal-mode spectrum of a **fixed-end** chain of $N = 6$ equal masses ($7$ springs) with that of a **periodic ring** of $N = 6$ equal masses ($6$ springs, mass $6$ linked back to mass $1$). How do their spectra differ?
+    choices:
+      - text: >-
+          The fixed-end chain has $6$ distinct positive frequencies all strictly below $\omega_{\max}$; the periodic ring has one zero mode ($\omega = 0$), two degenerate pairs ($r = \pm 1$ and $r = \pm 2$), and one non-degenerate mode sitting right at $\omega_{\max} = 2\sqrt{k_s/m}$.
+        correct: true
+        feedback: >-
+          Right. Closing the chain into an even-$N$ ring creates two new features: rigid translation around the ring ($\omega = 0$, non-degenerate), clockwise/counter-clockwise degeneracy for $r = \pm 1, \pm 2$, and the alternating mode $(1,-1,1,-1,1,-1)^T$ ($r = 3 = N/2$) hitting the exact band edge $\omega_{\max} = 2\sqrt{k_s/m}$.
+      - text: >-
+          Both have $6$ strictly positive distinct frequencies; the periodic ring simply lacks any zero mode because every mass is attached to two springs.
+        feedback: >-
+          Even though every mass on the ring touches two springs, **nothing anchors the ring to a fixed wall**! Shifting every mass around the ring by the same amount $(1,1,1,1,1,1)^T$ stretches zero springs, forcing an exact $\omega = 0$ mode — and clockwise/counter-clockwise symmetry forces degenerate pairs.
+        misconception: MC-free-zero-mode-is-error
+      - text: >-
+          The periodic ring has only $3$ normal modes, because clockwise and counter-clockwise waves of the same wavelength are physically the same state.
+        feedback: >-
+          A $6$-mass ring still has $6$ degrees of freedom and therefore **six** linearly independent normal modes: $1$ zero mode $+ 2 \times 2$ degenerate modes $+ 1$ band-edge mode $= 6$. Opposite-running waves (or $\cos$ and $\sin$ standing waves) are linearly independent motions that happen to share the same frequency.
+      - text: >-
+          Both systems share the same degenerate pairs because both are symmetric under left–right reflection.
+        feedback: >-
+          Reflection symmetry alone does **not** force degeneracy (a fixed-end chain is reflection-symmetric yet every mode is non-degenerate!). Degenerate pairs on the ring arise from discrete **rotational** (cyclic shift) symmetry combined with reflection.
+
+  - id: Q-7.1-18
+    type: twotier
+    level: bagrut
+    qualitative: true
+    objectives: [OBJ-7.1-4, OBJ-7.1-1]
+    prompt: >-
+      In a long fixed-end uniform chain ($N = 41$, host mass $m$, springs $k_s$, band top $\omega_{\max} = 2\sqrt{k_s/m}$), you replace the single central mass at $j_0 = 21$ with a **lighter** defect mass $\alpha m$ ($\alpha = 0.3 < 1$). What happens to the highest normal mode?
+    choices:
+      - text: >-
+          A single mode splits **above** the host cutoff ($\omega_{\mathrm{def}} > 2\sqrt{k_s/m}$) and becomes exponentially **localized** around the light defect, with adjacent masses alternating in sign.
+        correct: true
+        feedback: >-
+          Right. For $\alpha = 0.3$, one mode jumps up to $\omega_{\mathrm{def}} = \omega_{\max}/\sqrt{\alpha(2-\alpha)} = 1.40\,\omega_{\max}$, while its amplitude falls off exponentially as $(-1)^{|j-21|}(0.176)^{|j-21|}$ away from the defect — trapped by the host lattice.
+      - text: >-
+          Every normal mode stays below $2\sqrt{k_s/m}$, because no vibration in a chain of springs $k_s$ can exceed the host chain's cutoff frequency.
+        feedback: >-
+          The ceiling $2\sqrt{k_s/m}$ applies only to **propagating** waves in the uniform host medium! A lighter local mass ($\alpha m < m$) oscillates faster than the host can carry, creating a single localized defect mode above $2\sqrt{k_s/m}$.
+      - text: >-
+          A single mode splits above $2\sqrt{k_s/m}$ and propagates freely down the entire chain as a faster travelling wave.
+        feedback: >-
+          No wave with $\omega > 2\sqrt{k_s/m}$ can propagate through the uniform host lattice — the host acts as a stopband that reflects it back onto the defect, forcing exponential decay (localization).
+    reasonPrompt: >-
+      How does the host dispersion relation $\omega(k) = 2\sqrt{k_s/m}\,|\sin(ka/2)|$ explain this behavior?
+    reasons:
+      - text: >-
+          In the host lattice away from the defect, $\omega > 2\sqrt{k_s/m}$ requires $|\sin(ka/2)| > 1$, which has no real wavenumber $k$ and forces a complex wavenumber $k = \pi/a + \ii\kappa$ ($\kappa > 0$), turning $e^{\ii k|j-j_0|a}$ into the alternating evanescent decay $(-1)^{|j-j_0|}e^{-\kappa|j-j_0|a}$.
+        correct: true
+        feedback: >-
+          Exactly. Since $\sin(\pi/2 + \ii\kappa a/2) = \cosh(\kappa a/2) > 1$, going above the band edge automatically makes $k$ complex with real part $\pi/a$ (alternating signs) and imaginary part $\kappa$ (exponential localization).
+      - text: >-
+          Replacing one mass with $\alpha m$ raises $2\sqrt{k_s/m}$ uniformly everywhere along the chain, allowing higher real wavenumbers to propagate.
+        feedback: >-
+          The other $40$ masses still have mass $m$, so the host medium's cutoff $2\sqrt{k_s/m}$ is completely unchanged outside site $j_0 = 21$.
+      - text: >-
+          For real wavenumbers $k > \pi/a$, $|\sin(ka/2)|$ exceeds $1$ and produces higher propagating frequencies.
+        feedback: >-
+          For any **real** $k$, $|\sin(ka/2)| \le 1$ always! Exceeding $1$ is mathematically impossible for real $k$ and is the exact reason $k$ must become complex.
+
+  - id: Q-7.1-19
+    type: numeric
+    level: bagrut
+    objectives: [OBJ-7.1-2, OBJ-7.1-6]
+    prompt: >-
+      A fixed-end chain of $N = 3$ identical masses ($m = 1.0\,\mathrm{kg}$, $k_s = 10\,\mathrm{N\,m^{-1}}$) has $M$-orthonormal mode shapes $\mathbf{e}_1 = \tfrac12(1, \sqrt{2}, 1)^T$, $\mathbf{e}_2 = \tfrac{1}{\sqrt{2}}(1, 0, -1)^T$, and $\mathbf{e}_3 = \tfrac12(1, -\sqrt{2}, 1)^T$, with squared frequencies $\omega_1^2 = 10(2-\sqrt{2})\,\mathrm{s^{-2}}$, $\omega_2^2 = 20\,\mathrm{s^{-2}}$, and $\omega_3^2 = 10(2+\sqrt{2})\,\mathrm{s^{-2}}$. The chain is released from rest with $\mathbf{x}(0) = (0, 0.10, 0)^T\,\mathrm{m}$. What percentage ($\%$) of the total mechanical energy resides in the fundamental mode $p = 1$?
+    answer: 14.6
+    unit: '%'
+    tolerance: 0.03
+    correctFeedback: >-
+      Projecting $\mathbf{x}(0) = (0, A, 0)^T$ gives $q_1(0) = A/\sqrt{2}$, $q_2(0) = 0$, and $q_3(0) = -A/\sqrt{2}$. Because the chain starts from rest, $E_p = \tfrac12\omega_p^2 q_p^2(0)$, so $E_1/E_{\mathrm{tot}} = \dfrac{\omega_1^2}{\omega_1^2 + \omega_3^2} = \dfrac{2 - \sqrt{2}}{(2 - \sqrt{2}) + (2 + \sqrt{2})} = \dfrac{2 - \sqrt{2}}{4} = 14.6\%$ (while the much stiffer mode $p = 3$ holds $85.4\%$!).
+    wrongFeedback: >-
+      Compute $q_p(0) = \mathbf{e}_p^T M \mathbf{x}(0)$ for each mode, evaluate $E_p = \tfrac12 \omega_p^2 q_p^2(0)$, and take $100 \times E_1 / (E_1 + E_2 + E_3)$.
+    commonWrong:
+      - value: 50
+        feedback: >-
+          $50\%$ compares $q_1^2(0)$ to $q_1^2(0) + q_3^2(0)$, forgetting that modal potential energy is weighted by $\omega_p^2$: $E_p = \tfrac12\omega_p^2 q_p^2(0)$. Because $\omega_3^2 \gg \omega_1^2$, mode $1$ holds only $14.6\%$ of the energy.
+      - value: 85.4
+        feedback: >-
+          $85.4\% = (2 + \sqrt{2})/4$ is the energy percentage in the **highest** mode $p = 3$. The fundamental mode $p = 1$ holds $(2 - \sqrt{2})/4 = 14.6\%$.
+      - value: 29.3
+        feedback: >-
+          $29.3\% = \omega_1/(\omega_1 + \omega_3)$ weights the modes by $\omega_p$ instead of $\omega_p^2$. Because $E_p = \tfrac12\omega_p^2 q_p^2(0)$, the fraction is $\omega_1^2/(\omega_1^2 + \omega_3^2) = 14.6\%$.
+
+  - id: Q-7.1-20
+    type: multi
+    level: bagrut
+    qualitative: true
+    objectives: [OBJ-7.1-5, OBJ-7.1-6]
+    prompt: >-
+      Which of the following statements accurately connect the discrete $N$-mass chain, its continuum string limit, and weakly nonlinear chains?
+    choices:
+      - text: >-
+          Holding total length $L = (N+1)a$, linear density $\mu = m/a$, and tension $T = k_s a$ fixed as $N \to \infty$ keeps the long-wavelength wave speed $c = a\sqrt{k_s/m} = \sqrt{T/\mu}$ constant while sending the cutoff frequency $\omega_{\max} = 2c/a \to \infty$.
+        correct: true
+        feedback: >-
+          True. In the continuum limit $a \to 0$ at fixed $c$, the straight linear region $\omega \approx ck$ stretches to arbitrarily high wavenumbers, turning the discrete chain into the nondispersive wave equation of Module 08.
+      - text: >-
+          No matter how large $N$ becomes, the topmost mode $p = N$ sits at $2/\pi \approx 63.7\%$ of the continuous-string frequency $N\pi c/L$ — the continuum limit converges non-uniformly across modes.
+        correct: true
+        feedback: >-
+          True. For any fixed $p$, $\omega_p \to \omega_p^\infty$ at rate $O(1/N^2)$; yet at the moving band edge $p = N$, the $36.3\%$ shortfall persists for every $N$.
+      - text: >-
+          In a strictly linear conservative chain ($M\ddot{\mathbf{x}} + K\mathbf{x} = \mathbf{0}$), modal energies $E_p$ never exchange; adding weak nonlinear spring forces (the FPUT experiment) breaks modal independence and lets energy flow into other modes — yet remarkably still exhibits near-recurrence rather than rapid equipartition.
+        correct: true
+        feedback: >-
+          True. Linearity is the exact assumption behind independent normal modes; Fermi, Pasta, Ulam, and Tsingou discovered in 1955 that weak nonlinearity couples modes without immediately thermalizing them.
+      - text: >-
+          Once a linear chain has enough masses ($N \ge 50$), statistical equipartition automatically forces energy to flow from mode $1$ into all $N$ modes until every mode holds $E_{\mathrm{tot}}/N$.
+        correct: false
+        feedback: >-
+          False! Increasing $N$ in a **linear** chain never creates coupling between normal modes: $E_1, \dots, E_N$ remain strictly frozen forever even for $N = 10^{23}$. Equipartition requires nonlinearity (or external coupling to a thermal bath).
+        misconception: MC-modes-exchange-energy

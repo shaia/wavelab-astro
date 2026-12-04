@@ -1,0 +1,57 @@
+# Terms introduced in lesson 7.1 (normal modes and chains).
+# Hebrew spellings and reject lists follow WaveLab's canonical glossary (glossary/terms.yml).
+- id: eigenvalue
+  term: { en: eigenvalue, he: ערך עצמי }
+  symbol: '\omega_p^2'
+  definition:
+    en: 'A scalar $\lambda_p = \omega_p^2$ solving the generalized eigenproblem $K\mathbf{a}_p = \omega_p^2 M\mathbf{a}_p$, equal to the squared angular frequency of normal mode $p$.'
+    he: 'סקלר $\lambda_p = \omega_p^2$ הפותר את בעיית הערכים העצמיים המוכללת $K\mathbf{a}_p = \omega_p^2 M\mathbf{a}_p$, השווה לריבוע התדירות הזוויתית של האופן הנורמלי $p$.'
+  lesson: '7.1'
+- id: eigenvector
+  term: { en: eigenvector, he: וקטור עצמי }
+  symbol: '\mathbf{a}_p'
+  definition:
+    en: 'A nonzero vector $\mathbf{a}_p$ solving $(K - \omega_p^2 M)\mathbf{a}_p = \mathbf{0}$, giving the fixed pattern of relative displacements of all masses in mode $p$, normalized to $\mathbf{a}_p^T M \mathbf{a}_q = \delta_{pq}$.'
+    he: 'וקטור שונה מאפס $\mathbf{a}_p$ הפותר את $(K - \omega_p^2 M)\mathbf{a}_p = \mathbf{0}$, הנותן את תבנית ההעתקים היחסיים הקבועה של כל המסות באופן $p$, ומנורמל לפי $\mathbf{a}_p^T M \mathbf{a}_q = \delta_{pq}$.'
+  lesson: '7.1'
+- id: mode-shape
+  term: { en: mode shape, he: צורת אופן }
+  symbol: 'a_p(j)'
+  definition:
+    en: 'The spatial pattern of displacement across sites $j = 1, \dots, N$ in a single normal mode; for a fixed-end uniform chain, $a_p(j) \propto \sin(p\pi j/(N+1))$ with $p-1$ interior nodes.'
+    he: 'התבנית המרחבית של ההעתק לאורך האתרים $j = 1, \dots, N$ באופן נורמלי יחיד; עבור שרשרת אחידה בעלת קצוות קבועים, $a_p(j) \propto \sin(p\pi j/(N+1))$ עם $p-1$ נקודות צומת פנימיות.'
+  lesson: '7.1'
+- id: dispersion-relation
+  term: { en: dispersion relation, he: יחס נפיצה }
+  symbol: '\omega(k)'
+  reject: ['יחס דיספרסיה']
+  definition:
+    en: 'The medium property $\omega(k)$ linking oscillation frequency to wavenumber $k$; for a discrete mass–spring chain of spacing $a$, $\omega(k) = 2\sqrt{k_s/m}\,|\sin(ka/2)|$.'
+    he: 'תכונת התווך $\omega(k)$ הקושרת את תדירות התנודה למספר הגל $k$; עבור שרשרת בדידה של מסות וקפיצים במרווח $a$, $\omega(k) = 2\sqrt{k_s/m}\,|\sin(ka/2)|$.'
+  lesson: '7.1'
+- id: continuum-limit
+  term: { en: continuum limit, he: גבול הרצף }
+  definition:
+    en: 'Taking $N \to \infty$ and $a \to 0$ at fixed length $L = (N+1)a$, density $\mu = m/a$, and tension $T = k_s a$, so low chain modes ($p \ll N$) converge to string modes $\omega_p^\infty = p\pi c/L$ with error $(p\pi)^2/(24(N+1)^2)$.'
+    he: 'מעבר לגבול $N \to \infty$ ו-$a \to 0$ באורך קבוע $L = (N+1)a$, צפיפות $\mu = m/a$ ומתיחות $T = k_s a$, כך שהאופנים הנמוכים ($p \ll N$) מתכנסים לאופני מיתר $\omega_p^\infty = p\pi c/L$ בשגיאה $(p\pi)^2/(24(N+1)^2)$.'
+  lesson: '7.1'
+- id: cutoff-frequency
+  term: { en: cutoff frequency, he: תדר קטעון }
+  symbol: '\omega_{\max}'
+  definition:
+    en: 'The highest oscillation frequency a discrete chain can support, $\omega_{\max} = 2\sqrt{k_s/m}$, reached when adjacent masses move in exact antiphase at $k = \pi/a$.'
+    he: 'התדירות הגבוהה ביותר ששרשרת בדידה מסוגלת לשאת, $\omega_{\max} = 2\sqrt{k_s/m}$, המתקבלת כשמסות שכנות נעות במופע הפוך מדויק ב-$k = \pi/a$.'
+  lesson: '7.1'
+- id: degeneracy
+  term: { en: degeneracy, he: ניוון }
+  definition:
+    en: 'Two or more linearly independent normal modes sharing the exact same frequency $\omega_p$, typically enforced by a symmetry such as clockwise/counter-clockwise invariance on a periodic ring.'
+    he: 'שני אופנים נורמליים בלתי תלויים ליניארית או יותר החולקים בדיוק אותה תדירות $\omega_p$, לרוב כתוצאה מסימטריה כגון אינווריאנטיות לכיוון התנועה בטבעת מחזורית.'
+  lesson: '7.1'
+- id: band-edge
+  term: { en: band edge, he: קצה הסרט }
+  symbol: 'k = \pi/a'
+  definition:
+    en: 'The boundary $k = \pi/a$ of the unique wavenumber range of a discrete lattice of spacing $a$, where $\omega(k)$ flattens at its maximum and $k + 2\pi/a$ aliases back to the identical displacements.'
+    he: 'גבול $k = \pi/a$ של תחום מספרי הגל הייחודיים בסריג בדיד בעל מרווח $a$, שבו $\omega(k)$ משתטח במקסימום שלו ו-$k + 2\pi/a$ מתקפל לאותם העתקים בדיוק.'
+  lesson: '7.1'

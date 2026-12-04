@@ -1,0 +1,520 @@
+# Module 08 review problems, adapted from WaveLab's problem set
+# (content/en/waves/08-wave-equation-problems.md, Problems 2, 3, 5, 6, 7).
+# Ids, points, objectives, answer keys, solution step kinds and rubric weights match the Hebrew file identically.
+lang: en
+chapter: 8
+questions:
+  - id: Q-8-bagrut-1
+    type: bagrut
+    level: bagrut
+    title: >-
+      Two derivations of the wave equation and the small-slope audit
+    prompt: >-
+      A uniform taut string of linear mass density $\mu$ under horizontal tension component $T_0$ undergoes purely transverse motion $y(x, t)$. We compare the direct continuum derivation on a short element $[x, x + \mathrm{d}x]$ (tilted at angle $\theta(x)$ with $\tan\theta = y_x$) against the continuum limit of a discrete beaded chain (mass $m$, spacing $a$, effective transverse stiffness $k_s = T_0/a$). For numerical checks, consider a guitar string of length $L = 650\,\mathrm{mm}$ plucked $h = 3.0\,\mathrm{mm}$ out of line at its midpoint ($x = L/2$).
+    parts:
+      - label: a
+        type: mc
+        points: 4
+        objectives: [OBJ-8.1-1]
+        prompt: >-
+          In the exact (unapproximated) horizontal force balance for a purely transverse string element with zero horizontal acceleration, which quantity is strictly constant along the string, and what does this imply about the tension $T(x)$ itself?
+        choices:
+          - text: >-
+              $T(x)\cos\theta(x) = T_0 = \mathrm{const}$ everywhere, so $T(x) = T_0/\cos\theta = T_0\sqrt{1 + y_x^2}$ rises slightly on tilted segments (by $\approx \tfrac12 y_x^2$ at small slope).
+            correct: true
+            feedback: >-
+              Right. Zero horizontal acceleration demands $T(x + \mathrm{d}x)\cos\theta(x + \mathrm{d}x) - T(x)\cos\theta(x) = 0$, so $T(x)\cos\theta(x) = T_0$ is spatially uniform. Since $\sec\theta = \sqrt{1 + \tan^2\theta} = \sqrt{1 + y_x^2}$, the actual tension $T(x) \approx T_0(1 + \tfrac12 y_x^2)$ stays uniform only to $O(y_x^2)$.
+          - text: >-
+              The tension $T(x)$ itself is identically constant at every point regardless of how steep the slope $|y_x|$ becomes.
+            feedback: >-
+              If $T(x)$ were strictly constant while $\theta(x)$ varied, the net horizontal force $T[\cos\theta(x + \mathrm{d}x) - \cos\theta(x)]$ would be nonzero and the string pieces would accelerate longitudinally! Purely transverse motion fixes $T\cos\theta = T_0$, not $T$.
+          - text: >-
+              $T(x)\sin\theta(x) = \mathrm{const}$ everywhere, which forces the vertical force on every element to vanish identically.
+            feedback: >-
+              $T\sin\theta$ is the **vertical** component of tension; its spatial change $\partial_x(T\sin\theta)\,\mathrm{d}x$ is precisely the net vertical restoring force that accelerates the element! It is the **horizontal** component $T\cos\theta$ that is constant.
+          - text: >-
+              $T(x)\cos\theta(x) = 0$ everywhere, because purely transverse motion exerts no horizontal pull along the string.
+            feedback: >-
+              A taut string pulls horizontally with full tension $T_0$ at both ends of every element — those two opposing pulls **cancel** each other ($T_0 - T_0 = 0$), they are not individually zero!
+
+      - label: b
+        type: numeric
+        points: 5
+        objectives: [OBJ-8.1-1]
+        prompt: >-
+          The guitar string ($L = 650\,\mathrm{mm}$) is pulled into a symmetric triangle $h = 3.0\,\mathrm{mm}$ tall at its midpoint ($x = L/2$). Using $T(x) = T_0\sqrt{1 + y_x^2}$, compute the fractional increase in tension $(T - T_0)/T_0 \approx \tfrac12 y_x^2$ along the plucked string, expressed in **parts per million** ($\mathrm{ppm}$, i.e. $\times 10^6$).
+        answer: 42.6
+        unit: ppm
+        tolerance: 0.03
+        correctFeedback: >-
+          The slope on each half of the triangle is $|y_x| = \dfrac{h}{L/2} = \dfrac{3.0\,\mathrm{mm}}{325\,\mathrm{mm}} = 9.231 \times 10^{-3}$. Hence $(T - T_0)/T_0 = \sqrt{1 + y_x^2} - 1 \approx \tfrac12 y_x^2 = \tfrac12(9.231 \times 10^{-3})^2 = 4.26 \times 10^{-5} = 42.6\,\mathrm{ppm}$ ($0.0043\%$ — confirming how accurate the small-slope model is on a real guitar!).
+        wrongFeedback: >-
+          Compute the slope $|y_x| = h/(L/2)$ over the half-length $L/2 = 325\,\mathrm{mm}$, then evaluate $\tfrac12 y_x^2$ and multiply by $10^6$ to convert to $\mathrm{ppm}$.
+        commonWrong:
+          - value: 85.2
+            feedback: >-
+              $85.2\,\mathrm{ppm} = y_x^2$ omits the binomial factor $\tfrac12$ in $\sqrt{1 + y_x^2} - 1 \approx \tfrac12 y_x^2$. Dividing by $2$ gives $42.6\,\mathrm{ppm}$.
+          - value: 10.7
+            feedback: >-
+              $10.7\,\mathrm{ppm}$ divides $h = 3.0\,\mathrm{mm}$ by the full length $L = 650\,\mathrm{mm}$ instead of the half-length $L/2 = 325\,\mathrm{mm}$, cutting the slope in half and $y_x^2$ by $4$. Using $L/2 = 325\,\mathrm{mm}$ gives $42.6\,\mathrm{ppm}$.
+          - value: 9230
+            feedback: >-
+              $9230\,\mathrm{ppm}$ is the slope $|y_x| = 9.23 \times 10^{-3}$ itself, not the second-order tension correction $\tfrac12 y_x^2 = 42.6\,\mathrm{ppm}$.
+
+      - label: c
+        type: open
+        points: 8
+        objectives: [OBJ-8.1-1]
+        prompt: >-
+          Derive the 1D wave equation $\mu y_{tt} = T_0 y_{xx}$ (with $v = \sqrt{T_0/\mu}$) by **two independent routes**: (1) write the unapproximated vertical Newton equation for a string element $[x, x + \mathrm{d}x]$ using $\sin\theta = y_x/\sqrt{1 + y_x^2}$ and arc length $\mathrm{d}s = \sqrt{1 + y_x^2}\,\mathrm{d}x$, reduce it for $|y_x| \ll 1$, and explicitly list the **three places** where the small-slope approximation enters; (2) take the continuum limit ($a \to 0$ at fixed $\mu = m/a$ and $T_0 = k_s a$) of the beaded chain $m\ddot{y}_n = (T_0/a)(y_{n+1} - 2y_n + y_{n-1})$ via Taylor expansion.
+        solution:
+          - kind: law
+            text: >-
+              Route (1) uses Newton's second law on a string element of true arc length $\mathrm{d}s = \sqrt{1 + y_x^2}\,\mathrm{d}x$ and mass $\mathrm{d}m = \mu\,\mathrm{d}s$: $\mathrm{d}m\,y_{tt} = T(x + \mathrm{d}x)\sin\theta(x + \mathrm{d}x) - T(x)\sin\theta(x)$. Route (2) uses Newton's second law on bead $n$ of mass $m$ at spacing $a$: $m\ddot{y}_n = (T_0/a)(y_{n+1} - 2y_n + y_{n-1})$.
+          - kind: manipulation
+            text: >-
+              **Route (1) — string element:** Writing $\mathrm{d}F_y = \dfrac{\partial}{\partial x}(T\sin\theta)\,\mathrm{d}x$ with $\sin\theta = \dfrac{y_x}{\sqrt{1 + y_x^2}}$ and $\mathrm{d}m = \mu\sqrt{1 + y_x^2}\,\mathrm{d}x$, the unapproximated vertical equation is
+              $\mu\sqrt{1 + y_x^2}\,y_{tt} = \dfrac{\partial}{\partial x}\!\left(T(x)\,\dfrac{y_x}{\sqrt{1 + y_x^2}}\right)$
+              (note that substituting exact $T(x) = T_0\sqrt{1 + y_x^2}$ cancels the right-hand square root to $T_0 y_{xx}$, while elastic stretching would also modify $T_0$). Applying $|y_x| \ll 1$ drops all $O(y_x^2)$ terms in **three places**:
+              (i) uniform tension $T(x) = T_0\sqrt{1 + y_x^2} \approx T_0$ (neglecting $+\tfrac12 y_x^2$),
+              (ii) replacing $\sin\theta = y_x/\sqrt{1 + y_x^2} \approx y_x$ (neglecting $-\tfrac12 y_x^2$), and
+              (iii) approximating arc length $\mathrm{d}s = \sqrt{1 + y_x^2}\,\mathrm{d}x \approx \mathrm{d}x$ (neglecting $+\tfrac12 y_x^2$ in element length/mass).
+              This yields $\mu y_{tt} = T_0 y_{xx}$, i.e. $y_{tt} = v^2 y_{xx}$ with $v = \sqrt{T_0/\mu}$.
+              **Route (2) — beaded chain:** Setting $y_n(t) = y(na, t)$ with $x = na$ and Taylor-expanding $y(x \pm a, t) = y \pm a y_x + \tfrac12 a^2 y_{xx} \pm \tfrac16 a^3 y_{xxx} + O(a^4)$ gives $y_{n+1} - 2y_n + y_{n-1} = a^2 y_{xx} + O(a^4)$. Substituting into $m\ddot{y}_n = (T_0/a)(y_{n+1} - 2y_n + y_{n-1})$ and dividing by $a$ yields
+              $\dfrac{m}{a}\,y_{tt} = T_0 y_{xx} + O(a^2)$.
+              Letting $a \to 0$ with $\mu = m/a$ and $T_0$ held fixed recovers the exact same equation $\mu y_{tt} = T_0 y_{xx}$.
+          - kind: formula
+            text: >-
+              Both routes converge to $\dfrac{\partial^2 y}{\partial t^2} = v^2\,\dfrac{\partial^2 y}{\partial x^2}$ with $v = \sqrt{\dfrac{T_0}{\mu}} = a\sqrt{\dfrac{k_s}{m}}$.
+          - kind: result
+            text: >-
+              Both the small-slope string element (dropping $O(y_x^2)$ in $T(x)$, $\sin\theta$, and $\mathrm{d}s$) and the $a \to 0$ Taylor limit of the beaded chain yield $\mu y_{tt} = T_0 y_{xx}$ with $v = \sqrt{T_0/\mu}$.
+        rubric:
+          - text: >-
+              Writes the exact vertical element equation with $\sin\theta = y_x/\sqrt{1 + y_x^2}$ and $\mathrm{d}s = \sqrt{1 + y_x^2}\,\mathrm{d}x$, and reduces it cleanly to $\mu y_{tt} = T_0 y_{xx}$.
+            weight: 3
+          - text: >-
+              Explicitly identifies all three places where $|y_x| \ll 1$ enters ($T(x) \approx T_0$, $\sin\theta \approx y_x$, $\mathrm{d}s \approx \mathrm{d}x$).
+            weight: 2
+          - text: >-
+              Performs the Taylor expansion of $y_{n+1} - 2y_n + y_{n-1} = a^2 y_{xx} + O(a^4)$ and takes $a \to 0$ at fixed $\mu = m/a$ and $T_0 = k_s a$ to recover $\mu y_{tt} = T_0 y_{xx}$.
+            weight: 3
+
+      - label: d
+        type: open
+        points: 8
+        objectives: [OBJ-8.1-1, OBJ-8.1-4]
+        prompt: >-
+          For the $650\,\mathrm{mm}$ guitar string plucked $3.0\,\mathrm{mm}$ at its midpoint, report the maximum slope $|y_x|_{\max}$ and the size of the largest fractional correction neglected in the geometric reduction of part (c), and explain why the ideal wave equation predicts amplitude-independent speed despite real tension growing with slope. Then perform **two limit checks**: (1) the small-slope limit $|y_x| \to 0$ on the exact element equation and (2) comparing the beaded-chain dispersion relation $\omega(k) = 2\sqrt{k_s/m}\,|\sin(ka/2)|$ in the continuum limit $ka \ll 1$ versus the band edge $ka \to \pi$.
+        solution:
+          - kind: law
+            text: >-
+              Each geometric approximation ($T \approx T_0$, $\sin\theta \approx y_x$, $\mathrm{d}s \approx \mathrm{d}x$) neglects fractional corrections of size $\tfrac12 y_x^2$, and the chain dispersion relation is $\omega(k) = 2\sqrt{k_s/m}\,|\sin(ka/2)|$ with $k_s a = T_0$ and $m/a = \mu$.
+          - kind: substitution
+            text: >-
+              For the guitar string ($L = 650\,\mathrm{mm}$, $h = 3.0\,\mathrm{mm}$ at $x = L/2$), the maximum slope is $|y_x|_{\max} = \dfrac{3.0}{325} = 9.23 \times 10^{-3} \approx 0.0092 \ll 1$. The largest neglected geometric correction is $\tfrac12 y_x^2 \approx 4.26 \times 10^{-5}$ ($\approx 0.0043\%$, or $43\,\mathrm{ppm}$). Even for a larger slope $|y_x| = 0.05$, $\tfrac12 y_x^2 = 1.25 \times 10^{-3}$ ($0.125\%$).
+              Once all $O(y_x^2)$ terms are dropped, $\mu y_{tt} = T_0 y_{xx}$ is strictly **linear**: scaling $y \to \alpha y$ multiplies both sides by $\alpha$, leaving $v = \sqrt{T_0/\mu}$ independent of amplitude. Real strings do sharpen slightly in pitch when plucked very hard precisely because elastic stretching adds a nonlinear $O(y_x^2)$ tension increase!
+          - kind: limit
+            text: >-
+              (1) Small-slope limit $|y_x| \to 0$: $\sqrt{1 + y_x^2} \to 1$, $T(x) \to T_0$, and $\sin\theta/y_x \to 1$, so the nonlinear element PDE converges smoothly to $\mu y_{tt} = T_0 y_{xx}$ with error $O(y_x^2)$.
+              (2) Chain dispersion limits: for $ka \ll 1$ ($\lambda \gg a$), $|\sin(ka/2)| \approx ka/2$, giving $\omega(k) \approx \left(a\sqrt{k_s/m}\right)k = \sqrt{T_0/\mu}\,k = vk$ — non-dispersive continuum waves at speed $v$! At the band edge $ka \to \pi$ ($\lambda = 2a$), $\omega(k)$ flattens to the cutoff $\omega_{\max} = 2\sqrt{k_s/m}$ with group velocity $\mathrm{d}\omega/\mathrm{d}k \to 0$ and phase speed $\omega/k = (2/\pi)v \approx 0.637\,v < v$, revealing discreteness once $\lambda \sim a$.
+          - kind: result
+            text: >-
+              $|y_x|_{\max} = 9.23 \times 10^{-3}$ and largest geometric correction $\tfrac12 y_x^2 = 4.26 \times 10^{-5}$ ($43\,\mathrm{ppm}$); dropping $O(y_x^2)$ makes the PDE linear (amplitude-independent $v$); $|y_x| \to 0$ recovers $\mu y_{tt} = T_0 y_{xx}$ and $ka \ll 1$ recovers $\omega = vk$ while $ka \to \pi$ saturates at $\omega_{\max} = 2\sqrt{k_s/m}$.
+        rubric:
+          - text: >-
+              Computes $|y_x|_{\max} = 3.0/325 = 9.23 \times 10^{-3}$ and geometric correction $\tfrac12 y_x^2 = 4.26 \times 10^{-5}$ ($43\,\mathrm{ppm}$).
+            weight: 3
+          - text: >-
+              Explains why the ideal PDE predicts amplitude-independent speed (linearity after dropping $O(y_x^2)$) and notes that real hard plucks add nonlinear tension stretch.
+            weight: 2
+          - text: >-
+              Performs both limit checks: $|y_x| \to 0$ recovering the linear PDE, and $ka \ll 1$ recovering $\omega = vk$ vs $ka \to \pi$ reaching cutoff $\omega_{\max} = 2\sqrt{k_s/m}$.
+            weight: 3
+
+  - id: Q-8-bagrut-2
+    type: bagrut
+    level: bagrut
+    title: >-
+      d'Alembert's solution: triangular pluck versus rectangular velocity strike
+    prompt: >-
+      An infinitely long uniform taut string has wave speed $v = \sqrt{T/\mu}$. We compare two initial-value problems at $t = 0$: (A) a symmetric triangular **pluck** released from rest ($y_0(x) = h(1 - |x|/\ell)$ for $|x| \le \ell$, $0$ otherwise; $w_0(x) = 0$) and (B) a rectangular **strike** from flat equilibrium ($y_0(x) = 0$; $w_0(x) = w > 0$ for $-\ell < x < \ell$, $0$ otherwise). For numerical calculations, take $v = 20\,\mathrm{m\,s^{-1}}$, $\ell = 0.50\,\mathrm{m}$, $h = 12\,\mathrm{mm}$, and $w = 1.6\,\mathrm{m\,s^{-1}}$.
+    parts:
+      - label: a
+        type: mc
+        points: 4
+        objectives: [OBJ-8.1-3]
+        prompt: >-
+          Contrast the displacement at the midpoint $x = 0$ long after release ($t \gg \ell/v$) for the triangular pluck (A) versus the rectangular velocity strike (B).
+        choices:
+          - text: >-
+              For the pluck (A), $y(0, t) = 0$ once the two half-height copies separate ($t > \ell/v$); for the strike (B), $y(0, t)$ rises to a permanent flat plateau of height $w\ell/v > 0$ that widens forever at speed $v$ in both directions.
+            correct: true
+            feedback: >-
+              Right. In d'Alembert's solution, the pluck term $\tfrac12[y_0(x - vt) + y_0(x + vt)]$ moves away and leaves $y = 0$ behind, whereas the strike integral $\tfrac{1}{2v}\int_{x-vt}^{x+vt} w_0(s)\,\mathrm{d}s$ encloses the full struck interval $[-\ell, \ell]$ once $vt > |x| + \ell$, leaving a permanent plateau of height $w\ell/v$.
+          - text: >-
+              Both (A) and (B) return to $y(0, t) = 0$ for $t \gg \ell/v$, because tension always pulls any displaced string back to the equilibrium axis.
+            feedback: >-
+              Tension pulls only where the string is **curved** ($y_{xx} \ne 0$)! Behind the two outgoing ramps of the strike, the string is completely flat ($y_{xx} = 0$) at height $w\ell/v$, so zero restoring force acts to pull it back down.
+          - text: >-
+              The pluck (A) launches one $12\,\mathrm{mm}$ triangle to one side, whereas the strike (B) splits into two $6\,\mathrm{mm}$ triangles returning to zero.
+            feedback: >-
+              Two errors: a pluck from rest splits into **two** $6\,\mathrm{mm}$ copies (never one $12\,\mathrm{mm}$ pulse), and a one-directional velocity strike leaves a permanent flat plateau rather than returning to zero.
+            misconception: MC-pluck-single-pulse
+          - text: >-
+              Both (A) and (B) settle onto permanent nonzero plateaus at $x = 0$, because neither initial condition is periodic.
+            feedback: >-
+              Only the strike (B) injects nonzero net transverse momentum $\int \mu w_0\,\mathrm{d}x \ne 0$ and leaves a plateau. A pluck from rest has zero initial velocity everywhere and leaves $y = 0$ behind once the two halves depart.
+
+      - label: b
+        type: numeric
+        points: 5
+        objectives: [OBJ-8.1-3]
+        prompt: >-
+          For the rectangular strike (B) with $v = 20\,\mathrm{m\,s^{-1}}$, $\ell = 0.50\,\mathrm{m}$, and $w = 1.6\,\mathrm{m\,s^{-1}}$, compute the height of the plateau at $x = 0$ at time $t = 3\ell/v$ (in $\mathrm{cm}$).
+        answer: 4
+        unit: cm
+        tolerance: 0.03
+        correctFeedback: >-
+          At $t = 3\ell/v$, the d'Alembert window $[-vt, +vt] = [-3\ell, +3\ell]$ completely contains $[-\ell, +\ell]$, giving $y(0, 3\ell/v) = \dfrac{1}{2v}\int_{-\ell}^{\ell} w\,\mathrm{d}s = \dfrac{w(2\ell)}{2v} = \dfrac{w\ell}{v} = \dfrac{1.6 \times 0.50}{20} = 0.040\,\mathrm{m} = 4.0\,\mathrm{cm}$.
+        wrongFeedback: >-
+          Evaluate $y(0, t) = \dfrac{1}{2v}\int_{-vt}^{vt} w_0(s)\,\mathrm{d}s$ for $vt = 3\ell > \ell$, obtaining $y = w\ell/v$, and convert metres to centimetres.
+        commonWrong:
+          - value: 8
+            feedback: >-
+              $8.0\,\mathrm{cm} = 2w\ell/v$ omits the factor of $\tfrac12$ in d'Alembert's prefactor $1/(2v)$. Including $\tfrac12$ gives $4.0\,\mathrm{cm}$.
+          - value: 2
+            feedback: >-
+              $2.0\,\mathrm{cm} = w\ell/(2v)$ forgets that the struck interval $-\ell < x < \ell$ has full width $2\ell$, dividing by $2$ twice. The full plateau height is $w\ell/v = 4.0\,\mathrm{cm}$.
+          - value: 12
+            feedback: >-
+              $12\,\mathrm{cm} = 3w\ell/v$ assumes $y(0, t) = wt$ keeps rising linearly until $t = 3\ell/v$. In fact, $y(0, t)$ stops rising at $t = \ell/v$ (height $4.0\,\mathrm{cm}$) and stays flat forever afterward.
+
+      - label: c
+        type: open
+        points: 8
+        objectives: [OBJ-8.1-3]
+        prompt: >-
+          Using d'Alembert's solution $y(x,t) = \tfrac12[y_0(x - vt) + y_0(x + vt)] + \dfrac{1}{2v}\int_{x-vt}^{x+vt} w_0(s)\,\mathrm{d}s$ for the rectangular strike (B):
+          (1) Write an explicit piecewise antiderivative $W(x) = \int_0^x w_0(s)\,\mathrm{d}s$ and express $y(x, t)$ in terms of $W$.
+          (2) Determine the exact piecewise shape of the string (maximum height, flat-top interval if any, corner positions, and edge slopes) at $t = \ell/(2v)$, $t = \ell/v$, and $t = 3\ell/v$.
+        solution:
+          - kind: law
+            text: >-
+              With $y_0 \equiv 0$, d'Alembert's formula reduces to $y(x, t) = \dfrac{1}{2v}\int_{x-vt}^{x+vt} w_0(s)\,\mathrm{d}s = \dfrac{1}{2v}\left[W(x + vt) - W(x - vt)\right]$, where $W'(s) = w_0(s)$.
+          - kind: formula
+            text: >-
+              Integrating $w_0(s) = w$ on $(-\ell, \ell)$ and $0$ elsewhere from $0$ to $x$ gives the ramp-capped antiderivative:
+              $W(x) = -\ell w$ for $x \le -\ell$, $\;W(x) = w x$ for $-\ell \le x \le \ell$, and $W(x) = +\ell w$ for $x \ge \ell$.
+          - kind: manipulation
+            text: >-
+              Evaluating $y(x,t) = \dfrac{1}{2v}[W(x + vt) - W(x - vt)]$ at each requested time (all sloping edges have slope $\pm w/(2v)$):
+              (i) **$t = \ell/(2v)$ ($vt = \ell/2$):** On $|x| \le \ell/2$, both $x \pm \ell/2 \in [-\ell, \ell]$, giving a **flat top** of height $y = \dfrac{w\ell}{2v}$. On $\ell/2 \le |x| \le 3\ell/2$, linear ramps drop from $\dfrac{w\ell}{2v}$ at $|x| = \ell/2$ to $0$ at $|x| = 3\ell/2$ (corners at $x = \pm \ell/2, \pm 3\ell/2$; zero for $|x| \ge 3\ell/2$).
+              (ii) **$t = \ell/v$ ($vt = \ell$):** The flat top shrinks to a single apex at $x = 0$ of full height $y(0, \ell/v) = \dfrac{w\ell}{v}$, forming an **isosceles triangle** with linear ramps dropping to $0$ at $x = \pm 2\ell$ (corners at $x = 0, \pm 2\ell$; zero for $|x| \ge 2\ell$).
+              (iii) **$t = 3\ell/v$ ($vt = 3\ell$):** On $|x| \le 2\ell$, $x + 3\ell \ge \ell$ and $x - 3\ell \le -\ell$, giving a wide **flat plateau** of full height $y = \dfrac{w\ell}{v}$ across $[-2\ell, +2\ell]$. Linear ramps of width $2\ell$ drop from $\dfrac{w\ell}{v}$ at $|x| = 2\ell$ to $0$ at $|x| = 4\ell$ (corners at $x = \pm 2\ell, \pm 4\ell$; zero for $|x| \ge 4\ell$).
+          - kind: result
+            text: >-
+              $y(x,t) = \dfrac{W(x + vt) - W(x - vt)}{2v}$; at $t = \ell/(2v)$ a trapezoid of height $w\ell/(2v)$ (corners $\pm\ell/2, \pm 3\ell/2$); at $t = \ell/v$ a triangle of height $w\ell/v$ (corners $0, \pm 2\ell$); at $t = 3\ell/v$ a trapezoid plateau of height $w\ell/v$ across $[-2\ell, 2\ell]$ with ramps to $\pm 4\ell$.
+        rubric:
+          - text: >-
+              Constructs the piecewise antiderivative $W(x)$ correctly ($-\ell w$, $wx$, $+\ell w$) and writes $y(x,t) = [W(x + vt) - W(x - vt)]/(2v)$.
+            weight: 2
+          - text: >-
+              Determines exact heights and corner positions at $t = \ell/(2v)$ (trapezoid height $w\ell/(2v)$, corners $\pm\ell/2, \pm 3\ell/2$) and $t = \ell/v$ (triangle height $w\ell/v$, corners $0, \pm 2\ell$).
+            weight: 3
+          - text: >-
+              Determines the $t = 3\ell/v$ plateau of height $w\ell/v$ spanning $[-2\ell, +2\ell]$ with ramps of slope $\mp w/(2v)$ reaching zero at $\pm 4\ell$.
+            weight: 3
+
+      - label: d
+        type: open
+        points: 8
+        objectives: [OBJ-8.1-3, OBJ-8.1-6]
+        prompt: >-
+          Prove from d'Alembert's solution that $y(0, t) = wt$ for $0 \le t \le \ell/v$ and $y(0, t) = w\ell/v$ for all $t \ge \ell/v$. Explain physically why the string never returns to $y = 0$ by computing the total transverse momentum $P_y = \int_{-\infty}^{\infty} \mu y_t\,\mathrm{d}x$ and the growing area $\int_{-\infty}^{\infty} y(x,t)\,\mathrm{d}x$ — and explain why attributing a "center-of-mass velocity" $P_y/M_{\mathrm{tot}}$ needs care on an infinite string. Then perform **two limit checks**: (1) the narrow-impulse limit $\ell \to 0$ at fixed total impulse $J = 2\ell\mu w$, and (2) the short-time limit $t \to 0^+$.
+        solution:
+          - kind: law
+            text: >-
+              At $x = 0$, $y(0, t) = \dfrac{1}{2v}\int_{-vt}^{vt} w_0(s)\,\mathrm{d}s$, and total transverse momentum is $P_y = \int_{-\infty}^{\infty} \mu y_t(x,t)\,\mathrm{d}x = \mu\dfrac{\mathrm{d}}{\mathrm{d}t}\int_{-\infty}^{\infty} y(x,t)\,\mathrm{d}x$.
+          - kind: manipulation
+            text: >-
+              For $0 \le t \le \ell/v$, $[-vt, vt] \subseteq [-\ell, \ell]$, so $y(0,t) = \dfrac{1}{2v}(2vt\,w) = wt$ (rising at constant rate $w$). For $t \ge \ell/v$, $[-\ell, \ell] \subseteq [-vt, vt]$, so the integral saturates at $y(0,t) = \dfrac{1}{2v}(2\ell w) = \dfrac{w\ell}{v}$ forever.
+              Physically, the strike injects net upward transverse momentum $P_y = \mu\int_{-\ell}^{\ell} w\,\mathrm{d}x = 2\ell\mu w$. With no external forces for $t > 0$ (and $y_x \to 0$ at $\pm\infty$), $\dfrac{\mathrm{d}P_y}{\mathrm{d}t} = T[y_x]_{-\infty}^{+\infty} = 0$, so $P_y$ is strictly conserved! Integrating $\mu\dfrac{\mathrm{d}}{\mathrm{d}t}\int y\,\mathrm{d}x = P_y$ gives $\int_{-\infty}^{\infty} y(x,t)\,\mathrm{d}x = \dfrac{P_y}{\mu}t = 2\ell w t$ (confirmed by the trapezoid area at $t = 3\ell/v$: $\tfrac12(4\ell + 8\ell)\tfrac{w\ell}{v} = \tfrac{6w\ell^2}{v} = 2\ell w t$!). Because the area under $y(x,t)$ must grow linearly forever, the plateau of fixed height $w\ell/v$ widens at speed $2v$ — each outgoing ramp carries momentum $P_y/2 = \ell\mu w$ upward as it lifts fresh resting string onto the plateau. On an infinite string the total mass $M_{\mathrm{tot}} = \infty$, so $P_y/M_{\mathrm{tot}} = 0$ naively vanishes; the physically well-defined finite quantity is the momentum-per-density rate $\dfrac{\mathrm{d}}{\mathrm{d}t}\int_{-\infty}^{\infty} y\,\mathrm{d}x = P_y/\mu = 2\ell w$ (or $v_{\mathrm{CM}} = P_y/(\mu L)$ on a large finite string of length $L \gg vt$ before reflections arrive).
+          - kind: limit
+            text: >-
+              (1) Narrow-impulse limit $\ell \to 0$ at fixed impulse $J = 2\ell\mu w$: the plateau height approaches $\dfrac{w\ell}{v} = \dfrac{J}{2\mu v}$ while the ramp width $2\ell \to 0$, yielding a sharp expanding boxcar $y(x,t) = \dfrac{J}{2\mu v}$ for $|x| < vt$ and $0$ for $|x| > vt$ — the exact 1D wave-equation Green function!
+              (2) Short-time limit $t \to 0^+$: for any interior point $|x| < \ell$, the narrow window $[x - vt, x + vt]$ lies inside $(-\ell, \ell)$, giving $y(x,t) = \dfrac{1}{2v}(2vt\,w) = wt = w_0(x)t$ — matching the exact initial velocity $y_t(x,0) = w_0(x)$ before news of the edges arrives.
+          - kind: result
+            text: >-
+              $y(0,t) = wt$ ($t \le \ell/v$) and $w\ell/v$ ($t \ge \ell/v$); conserved momentum $P_y = 2\ell\mu w$ forces $\int y\,\mathrm{d}x = 2\ell wt$ to grow forever via the widening plateau; $\ell \to 0$ at fixed $J$ gives the 1D Green-function boxcar $J/(2\mu v)$ on $|x| < vt$, and $t \to 0^+$ recovers $y \approx w_0(x)t$.
+        rubric:
+          - text: >-
+              Proves $y(0,t) = wt$ for $t \le \ell/v$ and $w\ell/v$ for $t \ge \ell/v$, and computes $P_y = 2\ell\mu w$ and $\int y\,\mathrm{d}x = (P_y/\mu)t = 2\ell w t$.
+            weight: 3
+          - text: >-
+              Explains physically why the plateau cannot return to zero (momentum conservation and zero curvature on the flat top) and notes the $M_{\mathrm{tot}} = \infty$ subtlety for $v_{\mathrm{CM}}$.
+            weight: 2
+          - text: >-
+              Checks both limits cleanly: $\ell \to 0$ at fixed $J$ yielding the boxcar $J/(2\mu v)$ on $|x| < vt$, and $t \to 0^+$ recovering $y \approx w_0(x)t$.
+            weight: 3
+
+  - id: Q-8-bagrut-3
+    type: bagrut
+    level: bagrut
+    title: >-
+      Measuring wave speed on a slinky and tension–length scaling
+    prompt: >-
+      A slinky of total mass $M$, Hookean spring constant $k$, and unstretched natural length $L_0$ is stretched to length $L > L_0$ along a smooth horizontal floor. A sideways pulse is launched along it and filmed with a smartphone at $f_{\mathrm{fps}} = 240\,\mathrm{frames\,s^{-1}}$. The pulse peak passes a first tape mark at frame $n_1 = 112$ and a second tape mark $d = 3.00\,\mathrm{m}$ further along at frame $n_2 = 181$.
+    parts:
+      - label: a
+        type: mc
+        points: 4
+        objectives: [OBJ-8.1-6]
+        prompt: >-
+          A small paper flag is taped to one coil midway between the two marks. What does the $240\,\mathrm{fps}$ video show the flag doing as the transverse pulse passes, and what must it **not** show if the ideal transverse string model holds?
+        choices:
+          - text: >-
+              The flag moves strictly sideways (perpendicular to the slinky), tracing the pulse shape in time and returning to its exact starting spot; it must **not** drift forward along the slinky.
+            correct: true
+            feedback: >-
+              Right. At fixed coil coordinate $x_0$, $y(x_0, t) = f(x_0 - vt)$ moves only transversely and returns to $y = 0$ once the pulse passes. Any net longitudinal drift of the flag would signal longitudinal coupling or floor slip outside the ideal transverse model.
+          - text: >-
+              The flag slides a short distance forward along the slinky in the direction of the pulse before stopping at its new position.
+            feedback: >-
+              A transverse wave transports the disturbance and energy along the slinky, **never** the coils themselves! Each coil stays at its own equilibrium coordinate $x_0$ and moves purely sideways.
+            misconception: MC-wave-carries-medium
+          - text: >-
+              The flag stays displaced sideways permanently after the pulse passes, because floor friction is negligible so nothing pulls it back.
+            feedback: >-
+              The restoring force is the slinky's **tension**, not friction! The trailing slope of the pulse pulls the flag right back to the equilibrium line as soon as the pulse finishes passing.
+          - text: >-
+              The flag races down the floor faster whenever the student flicks the slinky end harder.
+            feedback: >-
+              Flicking harder increases the flag's sideways amplitude and sideways speed $|y_t|$, **never** the propagation speed $v = \sqrt{T/\mu}$ along the slinky, and the flag never races down the floor at all!
+            misconception: MC-speed-set-by-source
+
+      - label: b
+        type: numeric
+        points: 5
+        objectives: [OBJ-8.1-4]
+        prompt: >-
+          From the smartphone recording ($f_{\mathrm{fps}} = 240\,\mathrm{s^{-1}}$, $n_1 = 112$, $n_2 = 181$, separation $d = 3.00\,\mathrm{m}$), compute the measured pulse speed $v$ (in $\mathrm{m\,s^{-1}}$).
+        answer: 10.4
+        unit: m/s
+        tolerance: 0.03
+        correctFeedback: >-
+          The transit spans $\Delta n = 181 - 112 = 69$ frames, giving $\Delta t = \dfrac{69}{240\,\mathrm{s^{-1}}} = 0.2875\,\mathrm{s}$ and $v = \dfrac{d}{\Delta t} = \dfrac{3.00\,\mathrm{m}}{0.2875\,\mathrm{s}} = \dfrac{720}{69} = 10.43 \approx 10.4\,\mathrm{m\,s^{-1}}$.
+        wrongFeedback: >-
+          Subtract the two frame numbers $\Delta n = n_2 - n_1$, divide by $240\,\mathrm{s^{-1}}$ to get $\Delta t$, and compute $v = d/\Delta t$.
+        commonWrong:
+          - value: 0.0435
+            feedback: >-
+              $0.0435\,\mathrm{m/frame} = 3.00/69$ is metres per **frame**, not metres per second! Multiply by $240\,\mathrm{frames\,s^{-1}}$ to get $10.4\,\mathrm{m\,s^{-1}}$.
+          - value: 6.43
+            feedback: >-
+              $6.43\,\mathrm{m\,s^{-1}}$ uses $n_1 = 112$ instead of the difference $\Delta n = n_2 - n_1 = 69$. Using $\Delta n = 69$ gives $10.4\,\mathrm{m\,s^{-1}}$.
+          - value: 3.98
+            feedback: >-
+              $3.98\,\mathrm{m\,s^{-1}}$ uses $n_2 = 181$ instead of $\Delta n = n_2 - n_1 = 69$. Subtract the starting frame first to get $v = 10.4\,\mathrm{m\,s^{-1}}$.
+
+      - label: c
+        type: open
+        points: 8
+        objectives: [OBJ-8.1-4]
+        prompt: >-
+          (1) Assuming each frame reading carries an independent uncertainty $\sigma_n = \pm 1$ frame (and negligible uncertainty in $d$), propagate the uncertainty to report $v \pm \sigma_v$.
+          (2) Explain why timing the pulse by averaging its rising and falling half-height frames (or computing its centroid) gives smaller timing uncertainty than picking the single peak frame by eye.
+          (3) Modeling the stretched slinky with tension $T = k(L - L_0)$ and uniform linear density $\mu = M/L$, derive both the wave speed $v(L)$ and the end-to-end crossing time $\tau(L) = L/v(L) = \sqrt{\dfrac{ML}{k(L - L_0)}}$.
+        solution:
+          - kind: law
+            text: >-
+              For independent readings $n_1, n_2$ with $\sigma_n = 1$, $\sigma_{\Delta n} = \sqrt{\sigma_n^2 + \sigma_n^2} = \sqrt{2}$, and $\dfrac{\sigma_v}{v} = \dfrac{\sigma_{\Delta t}}{\Delta t} = \dfrac{\sigma_{\Delta n}}{\Delta n}$. For a stretched Hookean slinky, $v = \sqrt{T/\mu}$ with $T = k(L - L_0)$ and $\mu = M/L$.
+          - kind: substitution
+            text: >-
+              (1) With $\Delta n = 69$ and $v = 10.435\,\mathrm{m\,s^{-1}}$, the fractional uncertainty is $\dfrac{\sigma_v}{v} = \dfrac{\sqrt{2}}{69} = 0.0205$ ($2.05\%$), giving $\sigma_v = 0.0205 \times 10.435 = 0.21\,\mathrm{m\,s^{-1}}$. Thus $v = 10.4 \pm 0.2\,\mathrm{m\,s^{-1}}$ ($10.43 \pm 0.21\,\mathrm{m\,s^{-1}}$).
+              (2) Near a smooth pulse **peak**, the vertical velocity $y_t = 0$ is flat, so displacement changes very little across several consecutive frames, making it hard to decide which single frame holds the peak. At **half-height** on the rising and falling flanks, $|y_t|$ is near its maximum, so the coil crosses the threshold cleanly within one frame; averaging the rising and falling crossings (or the centroid of the entire pulse) uses steep slopes and cancels symmetric broadening/damping bias.
+          - kind: manipulation
+            text: >-
+              (3) Substituting $T = k(L - L_0)$ and $\mu = M/L$ into $v = \sqrt{T/\mu}$:
+              $v(L) = \sqrt{\dfrac{k(L - L_0)}{M/L}} = \sqrt{\dfrac{k L(L - L_0)}{M}}$.
+              Dividing the stretched length $L$ by $v(L)$ gives the end-to-end transit time:
+              $\tau(L) = \dfrac{L}{v(L)} = L\sqrt{\dfrac{M}{k L(L - L_0)}} = \sqrt{\dfrac{M L}{k(L - L_0)}}$.
+          - kind: result
+            text: >-
+              (1) $v = 10.4 \pm 0.2\,\mathrm{m\,s^{-1}}$; (2) half-height/centroid timing uses steep flanks where $|y_t|$ is largest rather than the flat peak where $y_t = 0$; (3) $v(L) = \sqrt{kL(L - L_0)/M}$ and $\tau(L) = \sqrt{\dfrac{ML}{k(L - L_0)}}$.
+        rubric:
+          - text: >-
+              Propagates $\sigma_{\Delta n} = \sqrt{2}$ frames to obtain $\sigma_v/v = \sqrt{2}/69 \approx 2.05\%$ and $v = 10.4 \pm 0.2\,\mathrm{m\,s^{-1}}$.
+            weight: 2
+          - text: >-
+              Explains clearly why half-height averaging / centroid timing beats peak-picking (flat $y_t = 0$ at peak vs steep $|y_t|$ on flanks, plus noise averaging).
+            weight: 2
+          - text: >-
+              Derives $v(L) = \sqrt{kL(L - L_0)/M}$ and $\tau(L) = \sqrt{ML/[k(L - L_0)]}$ cleanly from $T = k(L - L_0)$ and $\mu = M/L$.
+            weight: 4
+
+      - label: d
+        type: open
+        points: 8
+        objectives: [OBJ-8.1-4]
+        prompt: >-
+          Consider a slinky with natural length $L_0 = 0.080\,\mathrm{m}$ stretched first to $L_1 = 4.0\,\mathrm{m}$ and then doubled to $L_2 = 8.0\,\mathrm{m}$. Compute the exact ratio of crossing times $\tau(8.0\,\mathrm{m})/\tau(4.0\,\mathrm{m})$, explain physically why doubling the distance barely changes the crossing time, and outline a clean two-measurement experimental test of this prediction. Then perform **two limit checks** on $\tau(L) = \sqrt{\dfrac{ML}{k(L - L_0)}}$: (1) highly stretched ($L \gg L_0$) and (2) barely stretched ($L \to L_0^+$).
+        solution:
+          - kind: law
+            text: >-
+              From part (c), $\tau(L) = \sqrt{\dfrac{M}{k}}\,\sqrt{\dfrac{L}{L - L_0}} = \sqrt{\dfrac{M}{k}}\left(1 - \dfrac{L_0}{L}\right)^{-1/2}$.
+          - kind: manipulation
+            text: >-
+              For $L_0 = 0.080\,\mathrm{m}$, comparing $L_1 = 4.0\,\mathrm{m}$ and $L_2 = 8.0\,\mathrm{m}$:
+              $\dfrac{\tau(8.0)}{\tau(4.0)} = \sqrt{\dfrac{8.0/(8.0 - 0.080)}{4.0/(4.0 - 0.080)}} = \sqrt{\dfrac{8.0 \times 3.92}{4.0 \times 7.92}} = \sqrt{\dfrac{7.84}{7.92}} = \sqrt{0.9899} = 0.995$ — a drop of only $0.5\%$ even though the pulse travels **twice as far**!
+              Physically, doubling $L$ (for $L \gg L_0$) simultaneously doubles the Hookean tension $T \approx kL$ **and** halves the linear density $\mu = M/L$, so $T/\mu$ quadruples and the wave speed $v = \sqrt{T/\mu} \propto L$ doubles right in lockstep with the distance $L$, keeping $\tau = L/v$ almost constant!
+              **Two-measurement test:** Stretch the same slinky to $L_1 = 4.0\,\mathrm{m}$ and then $L_2 = 8.0\,\mathrm{m}$ on a smooth floor, film multiple end-to-end round trips at $240\,\mathrm{fps}$ (using half-height/centroid timing to keep $\sigma_\tau/\tau \lesssim 1\%$), and verify that $\tau(8.0\,\mathrm{m})$ and $\tau(4.0\,\mathrm{m})$ agree within $\sim 1\%$ — while the **speed** $v = L/\tau$ doubles!
+          - kind: limit
+            text: >-
+              (1) Highly stretched limit $L \gg L_0$: $L/(L - L_0) \to 1$, so $\tau(L) \to \sqrt{M/k}$ (the exact natural mechanical time scale of total mass $M$ on spring $k$, completely independent of $L$, with SI units $\sqrt{\mathrm{kg}/(\mathrm{kg\,s^{-2}})} = \mathrm{s}$!).
+              (2) Barely stretched limit $L \to L_0^+$: tension $T = k(L - L_0) \to 0$ while $\mu \to M/L_0 > 0$, so $v(L) \to 0$ and $\tau(L) \to \infty$ — a slack unstretched slinky has zero restoring tension and cannot propagate a transverse wave.
+          - kind: result
+            text: >-
+              $\tau(8.0\,\mathrm{m})/\tau(4.0\,\mathrm{m}) = 0.995$ ($-0.5\%$ change) because both $T \propto L$ and $1/\mu \propto L$ double so $v \propto L$ cancels the doubled distance; $\tau(L) \to \sqrt{M/k}$ for $L \gg L_0$ and $\tau(L) \to \infty$ as $L \to L_0^+$.
+        rubric:
+          - text: >-
+              Computes $\tau(8.0)/\tau(4.0) = \sqrt{7.84/7.92} = 0.995$ and explains the physical cancellation ($T \propto L$ and $\mu \propto 1/L \implies v \propto L \implies \tau = L/v \approx \mathrm{const}$).
+            weight: 3
+          - text: >-
+              Designs a clear two-measurement test comparing $\tau$ (constant within $\sim 1\%$) and $v$ (doubling) at $L_1 = 4\,\mathrm{m}$ vs $L_2 = 8\,\mathrm{m}$ with timing precision stated.
+            weight: 2
+          - text: >-
+              Verifies both physical limits: $L \gg L_0$ giving $\tau \to \sqrt{M/k}$ (independent of $L$, right units) and $L \to L_0^+$ giving $T \to 0, v \to 0, \tau \to \infty$.
+            weight: 3
+
+  - id: Q-8-bagrut-4
+    type: bagrut
+    level: bagrut
+    title: >-
+      Leapfrog CFL stability, the magic step, grid dispersion, and von Neumann growth
+    prompt: >-
+      To integrate the 1D wave equation $\partial^2 y/\partial t^2 = v^2\,\partial^2 y/\partial x^2$ on a uniform space–time grid $x_i = i\Delta x$, $t_n = n\Delta t$, we use the explicit central-difference (**leapfrog**) update
+      $$y_i^{n+1} = 2 y_i^n - y_i^{n-1} + S^2\left(y_{i+1}^n - 2 y_i^n + y_{i-1}^n\right), \qquad S = \frac{v\Delta t}{\Delta x}.$$
+    parts:
+      - label: a
+        type: mc
+        points: 4
+        objectives: [OBJ-8.1-5]
+        prompt: >-
+          A student simulates a string ($v = 100\,\mathrm{m\,s^{-1}}$, $\Delta x = 2.0\,\mathrm{mm}$) with time step $\Delta t = 20.2\,\mu\mathrm{s}$ ($S = 1.01$). After $250$ steps, the plot explodes to $10^{15}\,\mathrm{m}$ in an alternating $+ / -$ sawtooth pattern. What caused this explosion, and how should the student fix it?
+        choices:
+          - text: >-
+              $\Delta t = 20.2\,\mu\mathrm{s}$ exceeds the discrete CFL stability bound $\Delta t_{\max} = \Delta x/v = 20.0\,\mu\mathrm{s}$ ($S > 1$); reducing $\Delta t$ so $S \le 1$ restores stability immediately because the physical PDE is completely stable.
+            correct: true
+            feedback: >-
+              Right. The alternating $+ / -$ sawtooth is the signature of the unstable Nyquist mode ($k = \pi/\Delta x$) whenever $S > 1$. Lowering $\Delta t$ to $\le 20.0\,\mu\mathrm{s}$ (keeping $S \le 1$) eliminates the instability completely.
+          - text: >-
+              The physical string is undergoing a real high-tension instability, so the student must lower the tension $T$ to a physically stable range.
+            feedback: >-
+              The physical wave equation is unconditionally stable at **every** positive tension $T$! The blow-up is strictly a numerical CFL violation caused by choosing $\Delta t > \Delta x/v$.
+            misconception: MC-cfl-blowup-is-physics
+          - text: >-
+              The spatial grid $\Delta x = 2.0\,\mathrm{mm}$ is too coarse, so halving $\Delta x$ to $1.0\,\mathrm{mm}$ while keeping $\Delta t = 20.2\,\mu\mathrm{s}$ will stabilize the simulation.
+            feedback: >-
+              Halving $\Delta x$ at fixed $\Delta t$ **doubles** the Courant number from $S = 1.01$ to $S = 2.02$, making the explosion dramatically **faster**! To refine $\Delta x$, you must shrink $\Delta t$ by at least the same factor.
+          - text: >-
+              Setting $S = 1.00$ ($\Delta t = 20.0\,\mu\mathrm{s}$) also explodes, because stability requires $S \ll 1$ strictly below the boundary.
+            feedback: >-
+              $S = 1.00$ is completely stable ($|g| = 1$ for every $k$) — in fact it is the dispersion-free **magic step**! Instability starts strictly above $S = 1$.
+
+      - label: b
+        type: numeric
+        points: 5
+        objectives: [OBJ-8.1-5]
+        prompt: >-
+          At $S = 1.01$, substituting the Nyquist mode $y_i^n = g^n (-1)^i$ ($k = \pi/\Delta x$) into the leapfrog update gives $g + g^{-1} = 2 - 4S^2$, whose unstable root has magnitude $|g| = \left(S + \sqrt{S^2 - 1}\right)^2 \approx 1.3266$. Starting from floating-point rounding noise of $10^{-16}\,\mathrm{m}$, how many time steps $N$ does this mode take to grow to an amplitude of $1.0\,\mathrm{m}$? (Round to the nearest integer.)
+        answer: 130
+        unit: ''
+        tolerance: 0.03
+        correctFeedback: >-
+          Solving $|g|^N \cdot 10^{-16} = 1.0$ gives $N = \dfrac{\ln(10^{16})}{\ln |g|} = \dfrac{16\ln 10}{\ln(1.3266)} = \dfrac{36.841}{0.2826} = 130.4 \approx 130$ steps — matching why a $1\%$ CFL violation destroys a simulation within about $130$–$140$ steps!
+        wrongFeedback: >-
+          Set $|g|^N \times 10^{-16} = 1$ and solve for $N = \dfrac{16\ln 10}{\ln |g|}$ using consistent logarithm bases.
+        commonWrong:
+          - value: 57
+            feedback: >-
+              $57$ mixes logarithm bases ($\log_{10}(10^{16}) / \ln(1.3266) = 16 / 0.2826$). Use the same base in numerator and denominator: $\dfrac{16\ln 10}{\ln 1.3266} = 130$.
+          - value: 49
+            feedback: >-
+              $49 = 16/(1.3266 - 1)$ uses linear growth instead of exponential logarithms. Solving $|g|^N = 10^{16}$ via logarithms gives $N = 130$.
+          - value: 28
+            feedback: >-
+              $28 = \ln(10^{16})/1.3266$ divides by $|g|$ instead of $\ln |g|$. Dividing by $\ln(1.3266) = 0.2826$ gives $N = 130$.
+
+      - label: c
+        type: open
+        points: 8
+        objectives: [OBJ-8.1-5]
+        prompt: >-
+          (1) Substitute the discrete plane wave $y_i^n = e^{\ii(k i\Delta x - \omega n\Delta t)}$ into the leapfrog update to derive the exact **grid dispersion relation** $\sin\!\left(\dfrac{\omega\Delta t}{2}\right) = \pm S\sin\!\left(\dfrac{k\Delta x}{2}\right)$.
+          (2) Use this relation (and the von Neumann factor $g = e^{-\ii\omega\Delta t}$) to prove that the scheme is stable ($|g| = 1$ for all grid wavenumbers $k \in [0, \pi/\Delta x]$) **if and only if** $S \le 1$, and derive the exact Nyquist growth factor $|g| = \left(S + \sqrt{S^2 - 1}\right)^2 > 1$ for $S > 1$.
+        solution:
+          - kind: law
+            text: >-
+              In the leapfrog update $y_i^{n+1} - 2y_i^n + y_i^{n-1} = S^2(y_{i+1}^n - 2y_i^n + y_{i-1}^n)$, substitute $y_i^n = e^{\ii(k i\Delta x - \omega n\Delta t)}$ (or $g^n e^{\ii k i\Delta x}$ with $g = e^{-\ii\omega\Delta t}$).
+          - kind: manipulation
+            text: >-
+              (1) Dividing both sides by $y_i^n$ and using $e^{\ii\theta} - 2 + e^{-\ii\theta} = 2\cos\theta - 2 = -4\sin^2(\theta/2)$:
+              $-4\sin^2\!\left(\dfrac{\omega\Delta t}{2}\right) = -4S^2\sin^2\!\left(\dfrac{k\Delta x}{2}\right) \implies \sin\!\left(\dfrac{\omega\Delta t}{2}\right) = \pm S\sin\!\left(\dfrac{k\Delta x}{2}\right)$.
+              (2) A real frequency $\omega$ (giving $|g| = |e^{-\ii\omega\Delta t}| = 1$, neutral stability) exists for every $k \in [0, \pi/\Delta x]$ if and only if $\left|S\sin\!\left(\dfrac{k\Delta x}{2}\right)\right| \le 1$ for all $k$. Because $\max_k |\sin(k\Delta x/2)| = 1$ at the Nyquist mode $k = \pi/\Delta x$, stability holds **if and only if** $S \le 1$ (the CFL condition).
+              When $S > 1$, at $k = \pi/\Delta x$ ($e^{\pm\ii k\Delta x} = -1$) the update gives $g - 2 + g^{-1} = -4S^2 \implies g^2 + (4S^2 - 2)g + 1 = 0$.
+              Solving the quadratic:
+              $g_\pm = -(2S^2 - 1) \mp \sqrt{(2S^2 - 1)^2 - 1} = -(2S^2 - 1) \mp 2S\sqrt{S^2 - 1} = -\left(S \pm \sqrt{S^2 - 1}\right)^2$.
+              Thus the unstable root is real and negative (flipping sign every step!) with $|g_+| = \left(S + \sqrt{S^2 - 1}\right)^2 > 1$.
+          - kind: formula
+            text: >-
+              Grid dispersion: $\sin\!\left(\dfrac{\omega\Delta t}{2}\right) = \pm S\sin\!\left(\dfrac{k\Delta x}{2}\right)$; CFL bound: $S \le 1$; Nyquist growth for $S > 1$: $|g| = \left(S + \sqrt{S^2 - 1}\right)^2$.
+          - kind: result
+            text: >-
+              $\sin(\omega\Delta t/2) = \pm S\sin(k\Delta x/2)$ enforces real $\omega$ ($|g| = 1$) across all $k \in [0, \pi/\Delta x]$ iff $S \le 1$; for $S > 1$, the Nyquist mode grows as $|g| = (S + \sqrt{S^2 - 1})^2 > 1$ per step.
+        rubric:
+          - text: >-
+              Substitutes $e^{\ii(k i\Delta x - \omega n\Delta t)}$ and applies $e^{\ii\theta} - 2 + e^{-\ii\theta} = -4\sin^2(\theta/2)$ to derive $\sin(\omega\Delta t/2) = \pm S\sin(k\Delta x/2)$.
+            weight: 3
+          - text: >-
+              Proves stability $|g| = 1$ for all $k \in [0, \pi/\Delta x]$ iff $S \le 1$ by maximizing $|\sin(k\Delta x/2)| = 1$ at $k = \pi/\Delta x$.
+            weight: 3
+          - text: >-
+              Solves $g + g^{-1} = 2 - 4S^2$ for $S > 1$ to obtain $g = -(2S^2 - 1) \mp 2S\sqrt{S^2 - 1}$ and $|g| = (S + \sqrt{S^2 - 1})^2 > 1$.
+            weight: 2
+
+      - label: d
+        type: open
+        points: 8
+        objectives: [OBJ-8.1-5, OBJ-8.1-2]
+        prompt: >-
+          At the **magic step** $S = 1$, show that the leapfrog update collapses to $y_i^{n+1} = y_{i+1}^n + y_{i-1}^n - y_i^{n-1}$ and prove that the discrete d'Alembert solution $y_i^n = F(i - n) + G(i + n)$ solves it **exactly** for any sequences $F$ and $G$. Then perform **two limit checks**: (1) expand the grid dispersion relation for long wavelengths $k\Delta x \ll 1$ to order $(k\Delta x)^2$ to obtain $v_{\mathrm{num}}/v \approx 1 - \dfrac{1 - S^2}{24}(k\Delta x)^2$ (explaining trailing ripples for $S < 1$ and their disappearance at $S = 1$); (2) expand $|g| = (S + \sqrt{S^2 - 1})^2$ just past the boundary at $S = 1 + \varepsilon$ ($0 < \varepsilon \ll 1$) to explain why a tiny $1\%$ overshoot produces a huge $33\%$ per-step growth.
+        solution:
+          - kind: law
+            text: >-
+              Setting $S = 1$ in $y_i^{n+1} = 2y_i^n - y_i^{n-1} + S^2(y_{i+1}^n - 2y_i^n + y_{i-1}^n)$ cancels the $2y_i^n$ terms identically, leaving $y_i^{n+1} = y_{i+1}^n + y_{i-1}^n - y_i^{n-1}$, or $y_i^{n+1} + y_i^{n-1} = y_{i+1}^n + y_{i-1}^n$.
+          - kind: manipulation
+            text: >-
+              Substituting $y_i^n = F(i - n) + G(i + n)$ into both sides:
+              Left-hand side: $y_i^{n+1} + y_i^{n-1} = F(i - n - 1) + G(i + n + 1) + F(i - n + 1) + G(i + n - 1)$.
+              Right-hand side: $y_{i+1}^n + y_{i-1}^n = F(i + 1 - n) + G(i + 1 + n) + F(i - 1 - n) + G(i - 1 + n)$.
+              The four terms match identically for **any** sequences $F, G$: discrete d'Alembert holds with zero truncation error at $S = 1$ (and $\sin(\omega\Delta t/2) = \sin(k\Delta x/2) \implies \omega/k = \Delta x/\Delta t = v$ identically for every $k$)!
+          - kind: limit
+            text: >-
+              (1) Long-wavelength limit $k\Delta x \ll 1$: set $\alpha = k\Delta x/2$ and $\beta = \omega\Delta t/2 = S(v_{\mathrm{num}}/v)\alpha$. Expanding $\beta - \tfrac16\beta^3 \approx S(\alpha - \tfrac16\alpha^3)$ with $\beta^3 \approx S^3\alpha^3$ gives $\beta \approx S\alpha\left[1 - \tfrac{1 - S^2}{6}\alpha^2\right]$, hence
+              $\dfrac{v_{\mathrm{num}}}{v} = \dfrac{\beta}{S\alpha} \approx 1 - \dfrac{1 - S^2}{24}(k\Delta x)^2$.
+              For $S < 1$, $v_{\mathrm{num}} < v$ drops quadratically with $k$, so high-$k$ components lag behind a narrow pulse as a trailing ripple wake; at $S = 1$, the error factor $(1 - S^2)$ vanishes identically!
+              (2) Just past the CFL boundary $S = 1 + \varepsilon$ ($0 < \varepsilon \ll 1$): $\sqrt{S^2 - 1} = \sqrt{2\varepsilon + \varepsilon^2} \approx \sqrt{2\varepsilon}$, so $|g| = (1 + \varepsilon + \sqrt{2\varepsilon})^2 \approx 1 + 2\sqrt{2\varepsilon}$ (keeping $+4\varepsilon$ gives $1.323$ at $\varepsilon = 0.01$, vs exact $1.327$). Because the departure grows as $\sqrt{\varepsilon}$ (infinite slope at $S = 1^+$!), even $\varepsilon = 0.01$ jumps immediately to $33\%$ amplification per step!
+          - kind: result
+            text: >-
+              At $S = 1$, $y_i^{n+1} = y_{i+1}^n + y_{i-1}^n - y_i^{n-1}$ is solved identically by $F(i - n) + G(i + n)$; for $k\Delta x \ll 1$, $v_{\mathrm{num}}/v \approx 1 - \tfrac{1 - S^2}{24}(k\Delta x)^2$ (trailing ripples for $S < 1$, zero at $S = 1$); for $S = 1 + \varepsilon$, $|g| \approx 1 + 2\sqrt{2\varepsilon}$ explains rapid blow-up from a $1\%$ violation.
+        rubric:
+          - text: >-
+              Reduces leapfrog at $S = 1$ to $y_i^{n+1} = y_{i+1}^n + y_{i-1}^n - y_i^{n-1}$ and verifies term-by-term that $F(i - n) + G(i + n)$ satisfies it identically.
+            weight: 3
+          - text: >-
+              Expands $\sin(\omega\Delta t/2) = S\sin(k\Delta x/2)$ to derive $v_{\mathrm{num}}/v \approx 1 - \tfrac{1 - S^2}{24}(k\Delta x)^2$ and connects it to trailing ripples for $S < 1$ and exactness at $S = 1$.
+            weight: 2
+          - text: >-
+              Expands $|g|$ at $S = 1 + \varepsilon$ to obtain the $\sqrt{\varepsilon}$ scaling $|g| \approx 1 + 2\sqrt{2\varepsilon}$ and explains the steep onset of blow-up.
+            weight: 3

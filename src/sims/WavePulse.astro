@@ -1,0 +1,7 @@
+---
+/** Interactive traveling wave pulse, dust speck, triangular pluck split, and velocity strike plateau for lesson MDX: <Spread figure={WavePulse} figureProps={{ mode: 'speck', T: 4, h: 10 }}>. */
+import WavePulse, { type WavePulseProps } from './WavePulse';
+type Props = WavePulseProps;
+---
+
+<WavePulse client:visible {...Astro.props} />

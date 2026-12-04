@@ -1,0 +1,68 @@
+# Misconceptions lesson 8.1 is built to catch. Preserves WaveLab's MC-wave-carries-medium and MC-speed-set-by-source.
+- id: MC-wave-carries-medium
+  title:
+    en: A travelling pulse drags pieces of the string along with it
+    he: פולס מתקדם גורר איתו חלקים מן המיתר
+  belief:
+    en: When a wave pulse travels down a rope, a speck of dust attached to the rope is pushed forward along the rope in the direction the wave moves.
+    he: כאשר פולס גל מתקדם לאורך חבל, גרגיר אבק הצמוד לחבל נדחף קדימה לאורך החבל בכיוון התקדמות הגל.
+  truth:
+    en: 'The disturbance (and its energy) travels along x at speed v, while every piece of string moves only transversely (up and down) at y_t = -v y_x and returns to its exact starting position once the pulse has passed.'
+    he: 'ההפרעה (והאנרגיה שלה) מתקדמת לאורך ⁦x⁩ במהירות ⁦v⁩, בעוד כל חלקיק מיתר נע רק לרוחב (למעלה ולמטה) במהירות ⁦y_t = −v y_x⁩ וחוזר בדיוק למקומו ההתחלתי לאחר שהפולס חלף.'
+  remedy:
+    lesson: '8.1'
+    anchor: speck-returns
+    label:
+      en: Follow the orange dust speck's strictly vertical trail as the pulse passes
+      he: עקבו אחר המסלול האנכי בלבד של גרגיר האבק הכתום בזמן שהפולס חולף
+
+- id: MC-speed-set-by-source
+  title:
+    en: Flicking a rope harder or faster makes the pulse travel faster
+    he: הצלפה חזקה או מהירה יותר בחבל גורמת לפולס לנוע מהר יותר
+  belief:
+    en: A taller or sharper pulse carries more energy from a harder flick and therefore races down the string faster than a gentle pulse.
+    he: פולס גבוה או חד יותר נושא יותר אנרגיה מהצלפה חזקה יותר ולכן מתקדם לאורך המיתר מהר יותר מפולס עדין.
+  truth:
+    en: 'In the linear small-slope wave equation mu y_tt = T y_xx, the propagation speed v = sqrt(T/mu) is fixed purely by the medium''s tension T and linear density mu. Flicking harder increases the amplitude and transverse speed |y_t|, never v.'
+    he: 'במשוואת הגלים הליניארית לשיפועים קטנים ⁦mu y_tt = T y_xx⁩, מהירות ההתקדמות ⁦v = sqrt(T/mu)⁩ נקבעת אך ורק על ידי מתיחות התווך ⁦T⁩ והצפיפות האורכית ⁦mu⁩. הצלפה חזקה יותר מגדילה את המשרעת ואת המהירות הרוחבית ⁦|y_t|⁩, אך לעולם לא את ⁦v⁩.'
+  remedy:
+    lesson: '8.1'
+    anchor: speed-of-medium
+    label:
+      en: Double pulse height h and confirm v is unchanged, then raise T to change v
+      he: הכפילו את גובה הפולס ⁦h⁩ וודאו ש-⁦v⁩ לא משתנה, ואז הגדילו את ⁦T⁩ כדי לשנות את ⁦v⁩
+
+- id: MC-pluck-single-pulse
+  title:
+    en: A string plucked from rest launches one full-height pulse in one direction
+    he: מיתר שנפרט ממנוחה משגר פולס אחד בגובה מלא בכיוון אחד
+  belief:
+    en: Pulling the middle of a long string into a triangle and releasing it from rest sends a single pulse of the same height running down the string.
+    he: משיכת אמצע מיתר ארוך למשולש ושחרורו ממנוחה משגרים פולס יחיד באותו גובה לאורך המיתר.
+  truth:
+    en: 'By d''Alembert''s solution with w0 = 0, y(x,t) = [y0(x - vt) + y0(x + vt)]/2: a pluck from rest has no initial velocity to pick a direction, so it MUST split symmetrically into two half-height copies moving apart at ±v.'
+    he: 'על פי פתרון ד''אלמבר עם ⁦w0 = 0⁩, מתקיים ⁦y(x,t) = [y0(x − vt) + y0(x + vt)]/2⁩: לפריטה ממנוחה אין מהירות התחלתית שתבחר כיוון, ולכן היא חייבת להתפצל בסימטריה לשני עותקים בחצי גובה הנעים בכיוונים מנוגדים במהירות ⁦±v⁩.'
+  remedy:
+    lesson: '8.1'
+    anchor: pluck-splits
+    label:
+      en: Release a triangular pluck and watch d'Alembert's two half-height copies separate
+      he: שחררו פריטה משולשת וצפו בשני עותקי חצי הגובה של ד'אלמבר נפרדים
+
+- id: MC-cfl-blowup-is-physics
+  title:
+    en: Numerical blow-up at S > 1 reflects a physical instability of the string
+    he: 'התפוצצות נומרית עבור ⁦S > 1⁩ משקפת אי-יציבות פיזיקלית של המיתר'
+  belief:
+    en: When a leapfrog string simulation explodes into huge oscillations after ~140 steps, the physical string is tearing or becoming chaotic.
+    he: כאשר סימולציית דילוג-צפרדע של מיתר מתפוצצת לתנודות ענק אחרי כ-140 צעדים, המיתר הפיזיקלי נקרע או הופך לכאוטי.
+  truth:
+    en: 'The physical wave equation is completely stable at every tension. The explosion at S = v dt/dx > 1 is purely a violation of the discrete CFL condition: the scheme asks information to jump more than one grid cell per step, amplifying grid-scale rounding noise by |g| > 1 every step.'
+    he: 'משוואת הגלים הפיזיקלית יציבה לחלוטין בכל מתיחות. ההתפוצצות עבור ⁦S = v dt/dx > 1⁩ היא הפרה טהורה של תנאי ⁦CFL⁩ הבדיד: הסכמה דורשת שמידע יקפוץ יותר מתא רשת אחד בצעד, ומגבירה רעש עיגול בסקאלת הרשת בגורם ⁦|g| > 1⁩ בכל צעד.'
+  remedy:
+    lesson: '8.1'
+    anchor: cfl-blowup
+    label:
+      en: Compare S = 1.00 against S = 1.01 and track the exponential Nyquist sawtooth growth
+      he: השוו ⁦S = 1.00⁩ מול ⁦S = 1.01⁩ ועקבו אחר הגידול המעריכי של גל שן-המסור של נייקוויסט

@@ -1,0 +1,68 @@
+# Misconceptions lesson 7.1 is built to catch. Preserves WaveLab's MC-modes-exchange-energy.
+- id: MC-modes-exchange-energy
+  title:
+    en: Normal modes of a plucked chain trade energy with one another
+    he: האופנים הנורמליים של שרשרת שנפרטה מחליפים אנרגיה זה עם זה
+  belief:
+    en: Just as two coupled pendulums pass energy back and forth, the normal modes of an N-mass chain exchange energy over time until all modes equalize.
+    he: בדיוק כפי ששתי מטוטלות מצומדות מעבירות אנרגיה הלוך ושוב, האופנים הנורמליים של שרשרת בת ⁦N⁩ מסות מחליפים אנרגיה לאורך זמן עד שכולם משתווים.
+  truth:
+    en: 'In a linear conservative system, energy sloshes only between sites (masses), NEVER between normal modes. Because each modal coordinate q_p obeys an independent harmonic oscillator equation, every modal energy E_p stays strictly constant forever.'
+    he: 'במערכת ליניארית משמרת, אנרגיה נעה הלוך ושוב רק בין אתרים (מסות), ולעולם לא בין אופנים נורמליים. מכיוון שכל קואורדינטה נורמלית ⁦q_p⁩ מקיימת משוואת מתנד הרמוני בלתי תלויה, כל אנרגיית אופן ⁦E_p⁩ נשארת קבועה לחלוטין לנצח.'
+  remedy:
+    lesson: '7.1'
+    anchor: pluck-bars
+    label:
+      en: Pluck a 12-mass chain and watch site bars slosh while modal bars stay frozen
+      he: פרטו על שרשרת בת 12 מסות וצפו בעמודות האתרים נעות בעוד עמודות האופנים קפואות
+
+- id: MC-more-masses-higher-cutoff
+  title:
+    en: Adding more masses to a chain raises its maximum frequency without bound
+    he: הוספת מסות לשרשרת מעלה את התדירות המרבית שלה ללא גבול
+  belief:
+    en: Making a chain longer by adding identical masses and springs at the same spacing packs in higher-frequency modes, so the highest mode frequency grows indefinitely with N.
+    he: הארכת שרשרת על ידי הוספת מסות וקפיצים זהים באותו מרווח דוחסת אופנים מהירים יותר, ולכן תדירות האופן הגבוה ביותר גדלה ללא גבול עם ⁦N⁩.
+  truth:
+    en: 'Every mode sits on the medium dispersion curve omega(k) = 2 sqrt(k_s/m) |sin(k a/2)| <= 2 sqrt(k_s/m). Adding more identical masses packs more discrete points underneath the SAME cutoff ceiling — raising the ceiling requires stiffer springs or lighter masses.'
+    he: 'כל אופן יושב על עקומת הנפיצה של התווך ⁦omega(k) = 2 sqrt(k_s/m) |sin(k a/2)| <= 2 sqrt(k_s/m)⁩. הוספת מסות זהות דוחסת עוד נקודות בדידות מתחת לאותה תקרת קטעון — העלאת התקרה מחייבת קפיצים קשיחים יותר או מסות קלות יותר.'
+  remedy:
+    lesson: '7.1'
+    anchor: band-edge-cutoff
+    label:
+      en: Increase N on the dispersion plot and watch every dot stay below 2 sqrt(k_s/m)
+      he: הגדילו את ⁦N⁩ בגרף הנפיצה וצפו שכל הנקודות נשארות מתחת ל-⁦2 sqrt(k_s/m)⁩
+
+- id: MC-continuum-holds-all-modes
+  title:
+    en: A large-N chain behaves like a continuous string for all its modes
+    he: 'שרשרת בעלת ⁦N⁩ גדול מתנהגת כמיתר רציף עבור כל אופניה'
+  belief:
+    en: Once N is large (say N = 100), every normal-mode frequency of the chain closely matches the uniform string formula p pi c / L.
+    he: ברגע ש-⁦N⁩ גדול (למשל ⁦N = 100⁩), כל תדירות של אופן נורמלי בשרשרת מתאימה בקירוב טוב לנוסחת המיתר הרציף ⁦p pi c / L⁩.
+  truth:
+    en: 'The continuum error scales as (p pi)^2 / (24 (N+1)^2) — it shrinks as 1/N^2 ONLY for low modes p << N. The highest mode p = N sits at 2/pi = 63.7% of the string formula (36.3% low) no matter how large N becomes.'
+    he: 'שגיאת גבול הרצף מתנהגת כ-⁦(p pi)^2 / (24 (N+1)^2)⁩ — היא קטנה כ-⁦1/N^2⁩ רק עבור אופנים נמוכים ⁦p << N⁩. האופן הגבוה ביותר ⁦p = N⁩ יושב ב-⁦2/pi = 63.7%⁩ מנוסחת המיתר (נמוך ב-⁦36.3%⁩) ללא תלות בגודל ⁦N⁩.'
+  remedy:
+    lesson: '7.1'
+    anchor: continuum-convergence
+    label:
+      en: Compare low-mode 1/N^2 convergence against the 36% shortfall at the band edge
+      he: השוו את התכנסות ⁦1/N^2⁩ של האופנים הנמוכים לפער של ⁦36%⁩ בקצה הסרט
+
+- id: MC-free-zero-mode-is-error
+  title:
+    en: A zero-frequency mode in a free or periodic chain is a numerical bug
+    he: אופן בתדירות אפס בשרשרת חופשית או מחזורית הוא שגיאה נומרית
+  belief:
+    en: Finding an eigenvalue near zero (around 10^-8 rad/s after a square root) means the stiffness matrix is broken or the eigensolver failed.
+    he: קבלת ערך עצמי קרוב לאפס (כ-⁦10^-8 rad/s⁩ לאחר הוצאת שורש) פירושה שמטריצת הקשיחות שגויה או שפותר הערכים העצמיים נכשל.
+  truth:
+    en: 'Without anchoring walls, shifting every mass equally by (1, 1, ..., 1) stretches zero springs and costs zero potential energy: omega = 0 is rigid-body translation (momentum conservation), evolving linearly as q0 + qdot0 t.'
+    he: 'ללא קירות עיגון, הזזת כל המסות במידה שווה לפי ⁦(1, 1, …, 1)⁩ אינה מותחת אף קפיץ ואינה עולה באנרגיה פוטנציאלית: ⁦omega = 0⁩ הוא תנועת העתקה קשיחה (שימור תנע), המתפתחת ליניארית כ-⁦q0 + qdot0 t⁩.'
+  remedy:
+    lesson: '7.1'
+    anchor: chain-modes-view
+    label:
+      en: Switch to free ends and inspect the rigid translation mode at omega = 0
+      he: עברו לקצוות חופשיים ובחנו את אופן ההעתקה הקשיחה ב-⁦omega = 0⁩

@@ -1,0 +1,478 @@
+---
+lang: en
+id: '8.1'
+chapter: 8
+order: 1
+title: 'The wave equation: oscillations acquire space'
+subtitle: Something crosses a taut rope while no piece of rope makes the trip; taking the continuum limit of the coupled chain or applying Newton to a string element yields one PDE whose every solution is two travelling shapes moving at the medium speed v = sqrt(T/mu)
+minutes: 85
+objectives:
+  - id: OBJ-8.1-1
+    text: "Derive d^2y/dt^2 = v^2 d^2y/dx^2 two ways — continuum limit of the coupled-mass chain, and Newton for a string element under tension — stating the small-slope assumption |dy/dx| << 1 both routes require."
+  - id: OBJ-8.1-2
+    text: 'Verify that y = f(x - v t) + g(x + v t) solves the wave equation for any twice-differentiable f, g, and identify v = sqrt(T/mu) as fixed by the medium.'
+  - id: OBJ-8.1-3
+    text: "Solve the initial-value problem by d'Alembert — split a pluck (shape, no velocity) into half-amplitude counter-propagating copies; integrate a strike (velocity, no shape)."
+  - id: OBJ-8.1-4
+    text: 'Predict how pulse speed responds to tension, density, amplitude, and shape (only T and mu matter), and check omega = v k for sinusoidal waves.'
+  - id: OBJ-8.1-5
+    text: 'Integrate the wave equation with a leapfrog scheme, state the CFL condition v dt/dx <= 1, and recognise its violation in a solution.'
+  - id: OBJ-8.1-6
+    text: 'Explain what travels and what does not — the disturbance moves at v while each medium element moves transversely about its rest position.'
+prerequisites: ['0.1', '7.1']
+figures: [fig-8-1a, fig-8-1b]
+---
+
+import WavePulse from '~/sims/WavePulse.astro';
+import CflStability from '~/sims/CflStability.astro';
+import Lab from '~/components/Lab.astro';
+
+<Spread
+  fig="fig-8-1a"
+  n="8.1a"
+  caption="A taut uniform string ($\mu = 0.010\,\mathrm{kg\,m^{-1}}$) with adjustable tension $T$ and initial height $h$: switch between a travelling pulse with an orange dust speck and its purely vertical trail, a triangular pluck released from rest splitting into d’Alembert’s two half-height counter-propagating copies, and a rectangular velocity strike rising into a flat plateau. Vertical displacement is drawn in millimetres on a string several metres long so the gentle physical slopes remain visible."
+  figure={WavePulse}
+  figureProps={{ mode: 'speck', T: 4, h: 10, tasks: ['speck-returns', 'speed-of-medium', 'pluck-splits', 'strike-plateau'] }}
+>
+
+<Hook title="Something crosses, and nothing makes the trip">
+
+At a football match, a wave goes round the stadium. You can watch it travel: a band of standing, arms-up fans sweeping along the stands, once round the ground in half a minute. And yet nobody in the stadium has moved from their seat. Each person stood up and sat down again, a little after their neighbour did.
+
+Tie a $20\,\mathrm{m}$ rope to a wall, pull it taut, and flick the end. A <Term id="pulse">pulse</Term> runs along the rope and slaps the wall a fraction of a second later — you can feel it arrive through the wall if you put your other hand on it. Yet no piece of rope made that trip.
+
+Hold that puzzle in mind as we move from discrete chains to a continuous <Term id="travelling-wave">travelling wave</Term>: something crosses the rope, and it is not rope. What is the thing that moves — what decides how fast it goes — and can you make it arrive sooner simply by flicking harder?
+
+<Note>
+
+**Two changes of letter from Module 07:** Module 07 called the chain’s long-wavelength speed $c$. From here on a wave’s speed is $v$, because $c$ is about to mean the speed of light and Module 14 needs it to mean nothing else. And where Module 07’s final equation wrote displacement as $\psi$, a string’s transverse displacement is $y$ — sideways, just like the plots. The physics is unchanged; the letters are simply being placed where they will stay.
+
+</Note>
+
+</Hook>
+
+<Predict
+  id="pred-8-1"
+  title="Predict before you calculate"
+  prompt="You send two pulses down the exact same taut rope: Pulse A is twice as tall and half as wide as Pulse B (launched by a much harder, sharper flick). Which pulse reaches the far end first?"
+  choices={[
+    'Pulse A arrives first because a harder, sharper flick launches the disturbance at a higher speed.',
+    'Pulse B arrives first because a wider, gentler pulse experiences less internal bending resistance.',
+    'Neither arrives first: both pulses cross the rope at the exact same speed because the speed depends only on the rope tension and mass per unit length.',
+    'Whichever pulse carries more total energy arrives first, so the answer depends on the exact area under each pulse.',
+  ]}
+  answer={2}
+>
+
+Commit to an answer before running anything. Everyday intuition insists that flicking harder should make a pulse race faster — and that a wave pushes matter forward along with it. Those are this module’s two core misconceptions, and Figure 8.1a tests both of them directly.
+
+</Predict>
+
+<Explore title="Watching what moves, what stays put, and how pulses split">
+
+Figure 8.1a solves the string dynamics for $\mu = 0.010\,\mathrm{kg\,m^{-1}}$ (so $T = 4\,\mathrm{N}$ gives $v = \sqrt{T/\mu} = 20\,\mathrm{m\,s^{-1}}$ and $T = 16\,\mathrm{N}$ doubles the speed to $40\,\mathrm{m\,s^{-1}}$). Every displacement is plotted in millimetres along a multi-metre string, magnifying the gentle physical slopes hundreds of times so you can see them clearly.
+
+<Step fig="fig-8-1a" set={{ mode: 'speck', T: 4, h: 10 }} id="speck-returns">
+
+**Follow the orange dust speck ($T = 4\,\mathrm{N}$, $h = 10\,\mathrm{mm}$).** Watch the pulse run along the string at $20\,\mathrm{m\,s^{-1}}$ while a single marked point on the string leaves a faint trail of everywhere it has been. The trail is a strictly vertical line: the speck rises $10\,\mathrm{mm}$ as the front of the pulse arrives, falls as the back leaves, and finishes back at $y = 0$ (within $6 \times 10^{-5}\,\mathrm{mm}$ numerically). Whatever crossed the string, none of the string travelled with it.
+
+</Step>
+
+<Step fig="fig-8-1a" set={{ mode: 'speck', T: 16, h: 20 }} id="speed-of-medium">
+
+**Double the height and raise the tension ($T = 16\,\mathrm{N}$, $h = 20\,\mathrm{mm}$).** First change only $h$ from $10\,\mathrm{mm}$ to $20\,\mathrm{mm}$ at fixed $T = 4\,\mathrm{N}$: the speck rises twice as high and twice as fast, yet the pulse crosses the string in the exact same time — <Term id="wave-speed">wave speed</Term> is blind to amplitude and shape. Now raise the <Term id="tension">tension</Term> fourfold to $T = 16\,\mathrm{N}$: only changing the medium changes $v$, doubling it from $20\,\mathrm{m\,s^{-1}}$ to $40\,\mathrm{m\,s^{-1}}$ because $v = \sqrt{T/\mu}$.
+
+</Step>
+
+<Step fig="fig-8-1a" set={{ mode: 'pluck', T: 4, h: 10 }} id="pluck-splits">
+
+**Release a triangular pluck from rest ($T = 4\,\mathrm{N}$, $h = 10\,\mathrm{mm}$).** Pull the string into a $10\,\mathrm{mm}$ triangle with zero initial velocity and let go. It cannot launch a single full-height pulse in one direction because nothing broke left–right symmetry. Instead it splits immediately into two identical $5\,\mathrm{mm}$ triangles running apart at $\pm v$, tracking the translucent overlays of <Term id="dalembert-solution">d’Alembert’s solution</Term>, $\frac{1}{2}y_0(x - vt)$ and $\frac{1}{2}y_0(x + vt)$.
+
+</Step>
+
+<Step fig="fig-8-1a" set={{ mode: 'strike', T: 4, h: 10 }} id="strike-plateau">
+
+**Strike a flat string with a hammer ($T = 4\,\mathrm{N}$, initial velocity pulse).** Now start the string completely flat ($y_0 = 0$) and give a finite segment a uniform upward velocity, like a piano hammer striking a wire. Instead of returning to zero, the struck region rises into a flat plateau whose expanding edges run outward at $\pm v$, leaving the middle permanently displaced sideways until a boundary sends a reflection back.
+
+</Step>
+
+<Note>
+
+**Model specification for the ideal taut string:** The system is the transverse displacement field $y(x,t)$ of a uniform string of length $L$, tension $T$, and linear mass density $\mu$; observables are displacement, transverse velocity $y_t$, and pulse arrival times at fixed detectors. Dynamics obey $\mu y_{tt} = T y_{xx}$, evaluated exactly by d’Alembert’s formula and integrated numerically by the explicit leapfrog scheme whose stencil is Newton’s law for masses $\mu\Delta x$ on springs $T/\Delta x$. Boundaries are fixed ends kept out of reach of the pulses (reflections are Module 10’s subject). The model **ignores** bending stiffness, damping, gravity sag, longitudinal motion, and large-slope nonlinearity. It is **valid when** slopes stay small ($|y_x| \ll 1$), the Courant number satisfies $S = v\Delta t/\Delta x \le 1$, and every pulse feature spans many grid points. Its **failure modes** are order-one slopes (where the physical model itself breaks), $S > 1$ (numerical blow-up from grid scale upward), and grid dispersion on under-resolved corners.
+
+</Note>
+
+<Lab notebook="08-wave-equation" />
+
+</Explore>
+
+<Explain title="Two routes to one PDE, d’Alembert’s theorem, and what travels" id="derive">
+
+**Route (a): Module 07’s chain, one step further.** Put beads of mass $m$ on a thread spaced by $a$ and pull the thread to tension $T$. Displace bead $n$ sideways by $y_n$. The thread segment to its right tilts at an angle whose sine is $(y_{n+1} - y_n)/\sqrt{a^2 + (y_{n+1} - y_n)^2}$, pulling the bead sideways by $T$ times that sine. For small tilts ($|y_{n+1} - y_n| \ll a$), the square root reduces to $a$, and the two neighbouring segments give
+
+$$
+m\ddot{y}_n = \frac{T}{a}\left(y_{n+1} - y_n\right) - \frac{T}{a}\left(y_n - y_{n-1}\right) = \frac{T}{a}\left(y_{n+1} - 2y_n + y_{n-1}\right)
+$$
+
+That is Module 07’s chain verbatim with spring stiffness $k_s = T/a$ — giving a physical reason for the dictionary $T = k_s a$. Now crowd the beads together ($a \to 0$) while treating $y_n(t) = y(na, t)$ as samples of a smooth function. Taylor-expanding $y_{n\pm 1}$ about $x = na$ cancels every odd power in $y_{n+1} + y_{n-1}$:
+
+$$
+y_{n+1} - 2y_n + y_{n-1} = a^2 y_{xx} + \frac{a^4}{12} y_{xxxx} + \cdots
+$$
+
+Keeping the leading $a^2 y_{xx}$ term, dividing by $a$, and defining the <Term id="linear-mass-density">linear mass density</Term> $\mu = m/a$ yields $\mu y_{tt} = T y_{xx}$. Module 07 already knew the speed: its dispersion curve $\omega(k) = 2\sqrt{k_s/m}\,|\sin(ka/2)|$ has small-$k$ slope $a\sqrt{k_s/m} = \sqrt{(T/a)\,a^2/m} = \sqrt{T/\mu}$, and the discarded $a^4 y_{xxxx}/12$ term is the exact origin of the chain’s downward curvature $\omega^2 \approx (T/\mu)k^2[1 - (ka)^2/12]$.
+
+**Route (b): Newton’s law for a continuous string element.** Forget beads and isolate an infinitesimal segment of string between $x$ and $x + \mathrm{d}x$, tilted at angle $\theta(x)$ on the left and $\theta(x + \mathrm{d}x)$ on the right. The vertical components of the two tension pulls are $-T\sin\theta(x)$ and $+T\sin\theta(x + \mathrm{d}x)$; they cancel only where the string is straight. For small slopes, $\sin\theta \approx \tan\theta = y_x$, so the net vertical force is $T[y_x(x + \mathrm{d}x) - y_x(x)] = T y_{xx}\,\mathrm{d}x$. With segment mass $\mu\,\mathrm{d}x$, Newton’s second law gives
+
+$$
+\mu\,\mathrm{d}x\;y_{tt} = T\,y_{xx}\,\mathrm{d}x \qquad\Longrightarrow\qquad \mu\,\frac{\partial^2 y}{\partial t^2} = T\,\frac{\partial^2 y}{\partial x^2}
+$$
+
+<Note>
+
+**Small slopes $|y_x| \ll 1$, spent three times:** Route (b) relies on $|y_x| \ll 1$ three separate times: replacing $\sin\theta$ by $\tan\theta = y_x$; taking the segment’s mass as $\mu\,\mathrm{d}x$ instead of $\mu\sqrt{1 + y_x^2}\,\mathrm{d}x$; and treating the tension $T$ as uniform across the element (horizontal balance $T\cos\theta = \mathrm{const}$ makes $T$ constant only to first order, since $\cos\theta = 1 - \frac{1}{2}y_x^2 + \cdots$). Route (a) hides the exact same approximation in each bead’s pull. On a $650\,\mathrm{mm}$ guitar string plucked $3\,\mathrm{mm}$ at its midpoint, $|y_x| \approx 0.0092$ and every correction is under $10^{-4}$; on a skipping rope swung in a wide arc, $|y_x| \sim 1$ and the linear model itself fails — no finer computation can fix an assumption broken in the physics.
+
+</Note>
+
+Two independent routes meeting at one equation is the core lesson. Writing the medium speed as $v = \sqrt{T/\mu}$ produces the course’s first <Term id="wave-equation">wave equation</Term>:
+
+<Formula tex="\frac{\partial^2 y}{\partial t^2} = v^2\frac{\partial^2 y}{\partial x^2}, \qquad v = \sqrt{\frac{T}{\mu}}" label="The one-dimensional wave equation and string wave speed" />
+
+Until now every equation of motion has been an ordinary differential equation for a finite list of numbers $x_1(t), \dots, x_N(t)$. Here the unknown is a <Term id="field">field</Term> $y(x,t)$ defined at every point in space and time, governed by a partial differential equation (PDE). The law is completely local — each tiny element responds only to the curvature $y_{xx}$ right where it sits — yet its consequence is global: arbitrary shapes travel rigidly over any distance at speed $v$.
+
+**D’Alembert’s theorem: every solution is two travelling shapes.** Try $y(x,t) = f(x - vt)$ for any twice-differentiable function $f$. By the chain rule, each time derivative brings down $-v$ and each space derivative brings down $1$, giving $y_{tt} = v^2 f''(x - vt) = v^2 y_{xx}$. The graph of $f(x - vt)$ is the graph of $f$ shifted right by $vt$, so it moves toward $+x$ at speed $v$ without changing shape; likewise $g(x + vt)$ moves toward $-x$. Remarkably, there are *no other solutions*. Changing variables to the characteristic coordinates $u = x - vt$ and $w = x + vt$ gives $\partial_x = \partial_u + \partial_w$ and $\partial_t = -v\partial_u + v\partial_w$, which factors the PDE directly:
+
+$$
+y_{tt} - v^2 y_{xx} = v^2\left(\partial_u - \partial_w\right)^2 y - v^2\left(\partial_u + \partial_w\right)^2 y = -4v^2\frac{\partial^2 y}{\partial u\,\partial w} = 0
+$$
+
+Integrating over $w$ shows $\partial y/\partial u$ depends only on $u$; integrating over $u$ proves that every solution on the unbounded line has the form $y(x,t) = f(x - vt) + g(x + vt)$. Notice what the theorem leaves out: $v$ sits inside the equation, while $f$ and $g$ are completely arbitrary. **The medium fixes the speed; your hand chooses only the shape.** A taller pulse is simply a constant multiple of $f$; a sharper pulse is a narrower $f$; both travel at $\sqrt{T/\mu}$.
+
+**The initial-value problem: plucks and strikes.** Given an initial shape $y(x,0) = y_0(x)$ and initial transverse velocity $y_t(x,0) = w_0(x)$, setting $t = 0$ yields $f(x) + g(x) = y_0(x)$ and $-v f'(x) + v g'(x) = w_0(x)$. Integrating the second relation gives $g(x) - f(x) = \frac{1}{v}\int_0^x w_0(s)\,\mathrm{d}s$ (up to an additive constant that cancels in $f + g$), and solving the pair produces d’Alembert’s exact formula:
+
+<Formula tex="y(x,t) = \frac{y_0(x - vt) + y_0(x + vt)}{2} + \frac{1}{2v}\int_{x - vt}^{x + vt} w_0(s)\,\mathrm{d}s" label="d’Alembert’s initial-value solution on an unbounded string" />
+
+- **A pluck ($y_0 \neq 0$, $w_0 = 0$):** the integral vanishes, leaving $y(x,t) = \frac{1}{2}y_0(x - vt) + \frac{1}{2}y_0(x + vt)$ — two copies of the initial shape, each at **half the height**, running apart at $\pm v$. A string released from rest has no velocity to pick one direction over the other, so symmetry forces an exact 50–50 split.
+- **A strike ($y_0 = 0$, $w_0 \neq 0$):** only the integral survives. For a rectangular hammer strike of speed $w$ over $[-\ell, \ell]$, the integral measures how much struck string lies inside $[x - vt, x + vt]$. At the centre, the string rises linearly at speed $w$ until $t = \ell/v$ and then holds at a flat plateau of height $w\ell/v$ whose edges expand outward at $v$. Nothing pulls the flat plateau back down because a straight horizontal segment has zero curvature ($y_{xx} = 0$).
+
+**Sinusoidal waves and $\omega = vk$.** Writing the course’s harmonic travelling wave in phasor notation,
+
+<Formula tex="y(x,t) = \Real\!\left[A\,e^{\ii(kx - \omega t)}\right] = |A|\cos(kx - \omega t + \arg A), \qquad \omega = vk" label="Sinusoidal travelling wave and linear non-dispersive relation" />
+
+where $k = 2\pi/\lambda$ is the <Term id="wavenumber">wavenumber</Term> and $\lambda$ is the <Term id="wavelength">wavelength</Term>. Factoring $kx - \omega t = k(x - (\omega/k)t)$ shows immediately that this is $f(x - vt)$ with $v = \omega/k = f\lambda$. Because every wavelength shares the exact same speed $v$, the ideal string is *non-dispersive* — which is why a composite pulse keeps its shape as it travels.
+
+**What travels, and what does not.** At a fixed position $x_0$, a right-moving pulse produces $y(x_0, t) = f(x_0 - vt)$: as time advances, the dust speck reads the pulse backwards in time and returns to zero once the pulse passes. What crosses the string is the *disturbance* (and its energy, Module 09), handed locally from neighbour to neighbour. Differentiating $y = f(x - vt)$ reveals the speck’s actual transverse velocity:
+
+<Formula tex="y_t = -v\,f'(x - vt) = -v\,y_x" label="Transverse particle velocity equals minus wave speed times local slope" />
+
+Because $|y_x| \ll 1$, every piece of string moves *far more slowly* than the wave: in the laboratory pulse ($v = 20\,\mathrm{m\,s^{-1}}$), the orange speck peaks at only $1.14\,\mathrm{m\,s^{-1}}$ and moves strictly up and down (real strings show a tiny second-order longitudinal shift too, which also returns to zero once the pulse has gone).
+
+</Explain>
+
+</Spread>
+
+<Spread
+  fig="fig-8-1b"
+  n="8.1b"
+  caption="Explicit leapfrog integration of a Gaussian pluck across the Courant stability boundary $S = v\Delta t/\Delta x$: inspect the string waveform above the logarithmic amplitude of the shortest grid-scale Nyquist mode ($k\Delta x = \pi$). At the magic step $S = 1.00$ the pluck is transported with machine-precision accuracy; at $S = 0.50$ grid dispersion slightly lags short wavelengths; at $S = 1.01$ rounding noise multiplies by $|g| \approx 1.327$ every step and overwhelms the string around step 141–148."
+  figure={CflStability}
+  figureProps={{ S: 1.00, step: 120, tasks: ['magic-step', 'cfl-subunity', 'cfl-blowup'] }}
+>
+
+<Explain title="Leapfrog integration, the CFL limit, and one PDE across physics" id="numerics-and-transfer">
+
+**How the computer solves it: the chain, rebuilt.** Sample space at $x_i = i\Delta x$ and time at $t_n = n\Delta t$, and replace both second derivatives in $y_{tt} = v^2 y_{xx}$ by centred second differences:
+
+$$
+\frac{y_i^{n+1} - 2y_i^n + y_i^{n-1}}{\Delta t^2} = v^2\frac{y_{i+1}^n - 2y_i^n + y_{i-1}^n}{\Delta x^2}
+$$
+
+Solving for the future value $y_i^{n+1}$ gives the explicit **leapfrog** (FDTD) update rule in terms of the dimensionless <Term id="courant-number">Courant number</Term> $S$:
+
+<Formula tex="y_i^{n+1} = 2y_i^n - y_i^{n-1} + S^2\!\left(y_{i+1}^n - 2y_i^n + y_{i-1}^n\right), \qquad S = \frac{v\,\Delta t}{\Delta x} \le 1" label="Explicit leapfrog stencil and Courant–Friedrichs–Lewy stability condition" />
+
+Pause and multiply the difference equation back by $\mu\Delta x$: it reads $\mu\Delta x\,\ddot{y}_i = (T/\Delta x)(y_{i+1} - 2y_i + y_{i-1})$ — literally Newton’s law for Route (a)’s discrete chain of beads $\mu\Delta x$ on springs $T/\Delta x$. Indeed, running our leapfrog string solver and Module 07’s coupled-chain integrator from identical starts agrees over $2000$ steps to $\sim 10^{-14}$. Discretisation quietly runs the continuum limit backwards.
+
+**The CFL condition and von Neumann stability.** In one time step, the stencil updates site $i$ using only $i - 1$, $i$, and $i + 1$, so numerical information can travel at most $\Delta x$ per step. Meanwhile the exact physical solution at $x_i$ depends on the interval $[x_i - v\Delta t, x_i + v\Delta t]$. If $v\Delta t > \Delta x$, the true domain of dependence spills outside the grid stencil and no explicit update can stay stable. That geometric bound is the <Term id="cfl-condition">CFL condition</Term>, $S = v\Delta t/\Delta x \le 1$.
+
+To see *how* the scheme fails, substitute a grid Fourier mode $y_i^n = g^n e^{\ii k i\Delta x}$ into the stencil (von Neumann analysis):
+
+$$
+g^2 - 2\!\left[1 - 2S^2\sin^2\!\left(\frac{k\Delta x}{2}\right)\right] g + 1 = 0
+$$
+
+The two roots multiply to $1$. While the bracket stays inside $[-1, 1]$, the roots form a complex conjugate pair on the unit circle ($|g| = 1$, purely oscillatory, stable), yielding the discrete grid dispersion relation $\sin(\omega\Delta t/2) = S\sin(k\Delta x/2)$. The bracket stays in range for every grid wavenumber $k$ if and only if $S \le 1$. For $S > 1$, the worst mode is the Nyquist sawtooth $k\Delta x = \pi$ (adjacent points in exact antiphase), whose real root exceeds $1$:
+
+<Formula tex="\sin\!\left(\frac{\omega\Delta t}{2}\right) = S\sin\!\left(\frac{k\Delta x}{2}\right) \;\; (S \le 1), \qquad |g| = \left(2S^2 - 1\right) + \sqrt{\left(2S^2 - 1\right)^2 - 1} \;\; (S > 1)" label="Discrete grid dispersion relation and Nyquist exponential blow-up rate" />
+
+<Step fig="fig-8-1b" set={{ S: 1.00, step: 120 }} id="magic-step">
+
+**The magic step ($S = 1.00$, step $120$).** At $S = 1$ exactly, the stencil collapses to $y_i^{n+1} = y_{i+1}^n + y_{i-1}^n - y_i^{n-1}$ and the grid dispersion relation reduces identically to $\omega\Delta t = k\Delta x \implies \omega = vk$. Every grid wavelength travels at the exact speed $v$ with zero grid dispersion: a pluck integrated for $400$ steps matches d’Alembert to $5.9 \times 10^{-15}$ (floating-point rounding error). Note how narrow the trick is: changing $S$ by just $1\%$ to $0.99$ drops accuracy by ten orders of magnitude (to $10^{-5}$), and a pulse started already moving loses exactness because its initial second step is only second-order accurate.
+
+</Step>
+
+<Step fig="fig-8-1b" set={{ S: 0.50, step: 120 }} id="cfl-subunity">
+
+**Sub-unity stability and grid dispersion ($S = 0.50$, step $120$).** Lowering $S$ to $0.50$ keeps the Nyquist mode strictly bounded ($|g| = 1$), so the run stays stable forever with second-order $O(\Delta x^2)$ convergence (halving $\Delta x$ and $\Delta t$ cuts the $L^2$ error by $4.000\times$) and bounded total energy (wobbling by $4.7 \times 10^{-4}$ over sixteen transits with zero drift). However, expanding $\sin(\omega\Delta t/2) = S\sin(k\Delta x/2)$ gives $\omega \approx vk[1 - (1 - S^2)(k\Delta x)^2/24]$: short wavelengths lag behind long ones, shedding a tiny trailing wake on under-resolved pulses and making photogate *peak* timing read slightly slow (by $(1 - S^2)(\Delta x/\sigma)^2/4$ for a Gaussian $e^{-x^2/\sigma^2}$ of $1/e$ half-width $\sigma$), whereas *centroid* timing tracks the exact $k \to 0$ slope $v$ to $3 \times 10^{-9}$.
+
+</Step>
+
+<Step fig="fig-8-1b" set={{ S: 1.01, step: 148 }} id="cfl-blowup">
+
+**Crossing the CFL cliff ($S = 1.01$, step $148$).** Push $S$ just $1\%$ above unity. For the first hundred steps the string looks calm, hiding a catastrophe in the logarithmic bottom panel: starting from $\sim 10^{-16}$ rounding noise, the Nyquist sawtooth climbs a straight line on the log plot, multiplying by $|g| = 1.3266$ every single step. Around step $141$ it equals the pulse height, and by step $148$ it exceeds ten times the pluck’s amplitude and destroys the solution. Nothing physical broke — the string is stable at every tension; the explicit algorithm was simply asked to outrun its own stencil.
+
+</Step>
+
+**Preview — boundaries by images and what makes a PDE hyperbolic.** Put a fixed wall at $x = 0$ ($y(0, t) = 0$ for all $t$). Extending $y_0$ to negative $x$ as an *odd* function, $y_0(-x) = -y_0(x)$, and evolving on the infinite line cancels the displacement at $x = 0$ automatically: an incoming pulse meets its inverted image and emerges **inverted**; an *even* extension gives zero slope at $x = 0$ (a free end) and returns the pulse **upright** (Module 10 derives both as limits of impedance matching). More broadly, the wave equation is the archetype of a *hyperbolic* PDE: information travels strictly along the characteristics $x \pm vt = \mathrm{const}$ at finite speed $v$, so $y(x,t)$ depends only on $[x - vt, x + vt]$. By contrast, the heat equation $y_t = D y_{xx}$ has one time derivative instead of two: it has no characteristics, smears shapes instead of transporting them, and feels disturbances everywhere instantaneously.
+
+**One equation, many media:** Because our derivation needed only a displaceable field, inertia, and a restoring pull proportional to curvature, $y_{tt} = v^2 y_{xx}$ reappears across physics with $v^2$ equal to restoring stiffness divided by inertia:
+- **Sound in a gas:** pressure disturbances travel at $v = \sqrt{\gamma p/\rho}$ ($343\,\mathrm{m\,s^{-1}}$ in room-temperature air).
+- **Seismic waves in rock:** shear waves move at $v = \sqrt{G/\rho}$ and compressional waves faster at $v = \sqrt{(K + \frac{4}{3}G)/\rho}$; their arrival-time gap locates an earthquake.
+- **Shallow-water waves:** a tsunami over ocean depth $h = 4000\,\mathrm{m}$ travels at $v = \sqrt{gh} \approx 200\,\mathrm{m\,s^{-1}}$ — airliner speed.
+- **Light in vacuum (Module 14):** Maxwell’s equations yield the exact same PDE for the electric field with $v = 1/\sqrt{\mu_0\varepsilon_0} = c$.
+- **Longitudinal waves and upcoming modules:** Reading Module 07’s chain longitudinally gives sound in a solid rod *without* any small-slope approximation; Module 09 computes the energy carried by a wave, Module 10 adds boundaries and impedance, Module 11 builds standing waves from $f + g$, and Module 13 explores real physical dispersion where $\omega \neq vk$.
+
+</Explain>
+
+</Spread>
+
+<Page>
+
+<Example id="ex-8-1-1" title="Verifying y = f(x - vt), reading a pulse’s velocity, and splitting a standing wave">
+
+Consider the one-dimensional wave equation $y_{tt} = v^2 y_{xx}$.
+
+(a) Prove by direct differentiation that $y(x,t) = f(x - vt)$ solves the wave equation for any twice-differentiable function $f$, and read off the propagation direction, wave speed $v$, and peak height of $y_1(x,t) = h\exp\!\left[-(3x + 12t)^2\right]$, where $h = 5.0\,\mathrm{mm}$, $x$ is in $\mathrm{m}$, and $t$ is in $\mathrm{s}$.
+
+(b) Rewrite the standing wave $y_2(x,t) = A\sin(kx)\cos(\omega t)$ in d’Alembert’s form $f(x - vt) + g(x + vt)$, and identify the condition on $\omega$ and $k$ for $y_2$ to satisfy $y_{tt} = v^2 y_{xx}$.
+
+<Solution>
+
+**Given:** $y(x,t) = f(x - vt)$; $y_1(x,t) = h\exp[-(3x + 12t)^2]$ with $h = 5.0\,\mathrm{mm}$; $y_2(x,t) = A\sin(kx)\cos(\omega t)$.
+
+**General law:** $y_{tt} = v^2 y_{xx}$; any solution on the unbounded line decomposes as $y(x,t) = f(x - vt) + g(x + vt)$ where $f(x - vt)$ moves toward $+x$ and $g(x + vt)$ moves toward $-x$, both at speed $v$.
+
+**Symbolic result:**
+
+$$
+y_x = f'(u), \quad y_{xx} = f''(u), \quad y_t = -v f'(u), \quad y_{tt} = v^2 f''(u) = v^2 y_{xx} \qquad (u = x - vt)
+$$
+
+$$
+A\sin(kx)\cos(\omega t) = \frac{A}{2}\sin\!\left[k\!\left(x - \frac{\omega}{k}t\right)\right] + \frac{A}{2}\sin\!\left[k\!\left(x + \frac{\omega}{k}t\right)\right], \qquad \omega = vk
+$$
+
+**Limit check:** setting $t = 0$ recovers $y_1(x,0) = h\exp(-9x^2)$ and $y_2(x,0) = A\sin(kx)$. Sending $k \to 0$ gives $\omega = vk \to 0$ and flattens $y_2$ identically to $0$; flipping $+12t$ to $-12t$ reverses the travel direction to $+x$ while keeping the speed $v = 4.0\,\mathrm{m\,s^{-1}}$ unchanged.
+
+**Units:** in $(3x + 12t)$, the coefficients carry units $3\,\mathrm{m^{-1}}$ and $12\,\mathrm{s^{-1}}$, so their ratio $v = (12\,\mathrm{s^{-1}})/(3\,\mathrm{m^{-1}}) = 4.0\,\mathrm{m\,s^{-1}}$; similarly $\omega/k$ has units $(\mathrm{rad\,s^{-1}})/(\mathrm{rad\,m^{-1}}) = \mathrm{m\,s^{-1}}$.
+
+**Substitution:**
+
+(a) Let $u = x - vt$, so $\partial u/\partial x = 1$ and $\partial u/\partial t = -v$. Applying the chain rule twice gives $y_{xx} = f''(u)$ and $y_{tt} = (-v)^2 f''(u) = v^2 f''(u)$, verifying $y_{tt} = v^2 y_{xx}$ identically for every twice-differentiable $f$. Rewriting the exponent of $y_1$ as $3x + 12t = 3(x + 4t)$ gives $y_1(x,t) = h\exp[-9(x + 4t)^2] = g(x + vt)$ with $v = 4.0\,\mathrm{m\,s^{-1}}$. Because the argument is $x + vt$, the peak stays at $x = -4t$ and travels in the **$-x$ direction** (leftward) at $4.0\,\mathrm{m\,s^{-1}}$, with constant peak height $h = 5.0\,\mathrm{mm}$.
+
+(b) Using the trigonometric identity $\sin\alpha\cos\beta = \frac{1}{2}[\sin(\alpha - \beta) + \sin(\alpha + \beta)]$ with $\alpha = kx$ and $\beta = \omega t$, we obtain $y_2(x,t) = \frac{A}{2}\sin(kx - \omega t) + \frac{A}{2}\sin(kx + \omega t)$. Factoring $k$ out of each argument gives $f(x - vt) + g(x + vt)$ with $f(u) = g(u) = \frac{A}{2}\sin(ku)$ provided $\omega/k = v$, i.e. $\omega = vk$. A standing wave is therefore simply the sum of two equal-amplitude counter-propagating travelling waves.
+
+**Result:** (a) $y_{tt} = v^2 f''(x - vt) = v^2 y_{xx}$; $y_1$ travels in the $-x$ direction at $v = 4.0\,\mathrm{m\,s^{-1}}$ with peak height $5.0\,\mathrm{mm}$; (b) $y_2 = \frac{A}{2}\sin(kx - \omega t) + \frac{A}{2}\sin(kx + \omega t)$, solving the wave equation when $\omega = vk$.
+
+</Solution>
+
+</Example>
+
+<Example id="ex-8-1-2" title="Rope transit time and tension scaling">
+
+A uniform rope of length $L = 12.0\,\mathrm{m}$ and total mass $M = 0.60\,\mathrm{kg}$ is pulled to tension $T = 80\,\mathrm{N}$ and flicked at one end.
+
+(a) Calculate the linear mass density $\mu$, the wave speed $v$, and the transit time $t_{\mathrm{tr}}$ for the pulse to reach the far end.
+
+(b) If the tension is doubled to $2T = 160\,\mathrm{N}$ on the same rope, by what exact factor does the transit time change, and what is the new transit time? What tension would halve the original transit time?
+
+<Solution>
+
+**Given:** $L = 12.0\,\mathrm{m}$, $M = 0.60\,\mathrm{kg}$, $T = 80\,\mathrm{N}$; doubled tension $T' = 2T = 160\,\mathrm{N}$.
+
+**General law:** $\mu = M/L$, $v = \sqrt{T/\mu}$, and uniform-speed transit time $t_{\mathrm{tr}} = L/v$.
+
+**Symbolic result:**
+
+$$
+v = \sqrt{\frac{T}{\mu}} = \sqrt{\frac{TL}{M}}, \qquad t_{\mathrm{tr}} = \frac{L}{v} = L\sqrt{\frac{\mu}{T}} = \sqrt{\frac{ML}{T}}, \qquad \frac{t_{\mathrm{tr}}'}{t_{\mathrm{tr}}} = \sqrt{\frac{T}{T'}}
+$$
+
+**Limit check:** as $T \to 0$, $v \to 0$ and $t_{\mathrm{tr}} \to \infty$ (a slack rope cannot propagate a transverse tension pulse). As $M \to 0$ at fixed $T$ and $L$, $v \to \infty$ and $t_{\mathrm{tr}} \to 0$. Note that neither pulse height nor pulse width appears anywhere in $t_{\mathrm{tr}}$.
+
+**Units:** $\mu = M/L$ is in $\mathrm{kg\,m^{-1}}$; $T/\mu$ has units $(\mathrm{kg\,m\,s^{-2}})/(\mathrm{kg\,m^{-1}}) = \mathrm{m^2\,s^{-2}}$, giving $v$ in $\mathrm{m\,s^{-1}}$ and $t_{\mathrm{tr}} = L/v$ in $\mathrm{s}$.
+
+**Substitution:**
+
+(a) The linear mass density is $\mu = 0.60\,\mathrm{kg} / 12.0\,\mathrm{m} = 0.050\,\mathrm{kg\,m^{-1}}$. The wave speed is $v = \sqrt{80 / 0.050} = \sqrt{1600} = 40.0\,\mathrm{m\,s^{-1}}$, so the pulse crosses the rope in $t_{\mathrm{tr}} = 12.0\,\mathrm{m} / 40.0\,\mathrm{m\,s^{-1}} = 0.30\,\mathrm{s}$.
+
+(b) Doubling the tension ($T' = 2T$) multiplies $v$ by $\sqrt{2}$ (to $v' = 40.0\sqrt{2} \approx 56.6\,\mathrm{m\,s^{-1}}$), so the transit time is multiplied by $1/\sqrt{2} \approx 0.707$ (not $1/2$!): $t_{\mathrm{tr}}' = 0.30\,\mathrm{s}/\sqrt{2} \approx 0.212\,\mathrm{s}$. To halve the original transit time ($t_{\mathrm{tr}}'' = 0.15\,\mathrm{s}$), the speed must double ($v'' = 80.0\,\mathrm{m\,s^{-1}}$), which requires **quadrupling** the tension to $T'' = 4T = 320\,\mathrm{N}$.
+
+**Result:** (a) $\mu = 0.050\,\mathrm{kg\,m^{-1}}$, $v = 40.0\,\mathrm{m\,s^{-1}}$, $t_{\mathrm{tr}} = 0.30\,\mathrm{s}$; (b) doubling $T$ multiplies $t_{\mathrm{tr}}$ by $1/\sqrt{2} \approx 0.707$ to $0.212\,\mathrm{s}$; halving $t_{\mathrm{tr}}$ requires $4T = 320\,\mathrm{N}$.
+
+</Solution>
+
+</Example>
+
+<Example id="ex-8-1-3" title="Small-slope audit on a plucked guitar string">
+
+A guitar string of length $L = 650\,\mathrm{mm}$ is plucked sideways at its midpoint by $h = 3.0\,\mathrm{mm}$, forming a symmetric triangle just before release.
+
+(a) Compute the string slope $|y_x|$ and quantify the fractional error of each of the three small-slope approximations used in Route (b): $\sin\theta \approx \tan\theta$, arc-length mass $\sqrt{1 + y_x^2}\,\mathrm{d}x \approx \mathrm{d}x$, and horizontal tension balance $\cos\theta \approx 1$.
+
+(b) Repeat the audit for a skipping rope of length $L = 3.0\,\mathrm{m}$ deflected by $h = 1.0\,\mathrm{m}$ at its centre, and explain why refining the numerical grid cannot fix the linear wave equation for the skipping rope.
+
+<Solution>
+
+**Given:** guitar string $L = 650\,\mathrm{mm}$, $h = 3.0\,\mathrm{mm}$; skipping rope $L_{\mathrm{r}} = 3.0\,\mathrm{m}$, $h_{\mathrm{r}} = 1.0\,\mathrm{m}$.
+
+**General law:** for a symmetric triangle of midpoint height $h$ over span $L$, $|y_x| = \tan\theta = 2h/L$; the exact trigonometric ratios are $\sin\theta = y_x/\sqrt{1 + y_x^2}$ and $\cos\theta = 1/\sqrt{1 + y_x^2}$, with arc length $\mathrm{d}s = \sqrt{1 + y_x^2}\,\mathrm{d}x$.
+
+**Symbolic result:**
+
+$$
+|y_x| = \frac{2h}{L}, \qquad \frac{\tan\theta - \sin\theta}{\sin\theta} = \frac{\mathrm{d}s - \mathrm{d}x}{\mathrm{d}x} = \sqrt{1 + y_x^2} - 1 \approx \frac{1}{2}y_x^2, \qquad 1 - \cos\theta = 1 - \frac{1}{\sqrt{1 + y_x^2}} \approx \frac{1}{2}y_x^2
+$$
+
+**Limit check:** as $h/L \to 0$, $|y_x| = 2h/L \to 0$ and all three fractional errors vanish quadratically as $2(h/L)^2 \to 0$, confirming that the linear wave equation becomes asymptotically exact for small deflections.
+
+**Units:** $y_x = \partial y/\partial x$, $2h/L$, $\sin\theta$, $\cos\theta$, and all fractional errors are dimensionless.
+
+**Substitution:**
+
+(a) On the guitar string, $|y_x| = 2(3.0\,\mathrm{mm}) / 650\,\mathrm{mm} = 0.00923 \approx 0.0092$, so $y_x^2 = (0.00923)^2 \approx 8.5 \times 10^{-5}$. All three approximations carry a fractional error of $\frac{1}{2}y_x^2 \approx 4.3 \times 10^{-5}$ ($0.0043\%$, well under one part in $10^4$). The linear wave equation is extraordinarily accurate here.
+
+(b) On the skipping rope, $|y_x| = 2(1.0\,\mathrm{m}) / 3.0\,\mathrm{m} = 2/3 \approx 0.67$, giving $y_x^2 = 4/9 \approx 0.44$. Evaluating the exact expressions gives $\sqrt{1 + 4/9} - 1 = \sqrt{13}/3 - 1 \approx 0.202$ ($20\%$ error in both $\sin\theta \approx \tan\theta$ and arc-length mass) and $1 - 3/\sqrt{13} \approx 0.168$ ($17\%$ error in constant tension). Because these errors sit inside the PDE itself — not in the discretisation — shrinking $\Delta x$ and $\Delta t$ merely converges more accurately to the wrong physical equation.
+
+**Result:** (a) $|y_x| = 0.0092$, $y_x^2 \approx 8.5 \times 10^{-5}$, and all three fractional errors are $\approx 4.3 \times 10^{-5}$; (b) for the skipping rope $|y_x| = 0.67$ yields $17\%$–$20\%$ model errors that grid refinement cannot cure.
+
+</Solution>
+
+</Example>
+
+<Example id="ex-8-1-4" title="Rectangular hammer strike and plateau formation via d’Alembert">
+
+An infinite taut string with wave speed $v = 20.0\,\mathrm{m\,s^{-1}}$ starts completely flat ($y_0(x) = 0$) and receives a rectangular velocity strike $w_0(x) = w = 2.0\,\mathrm{m\,s^{-1}}$ for $|x| \le \ell$ and $w_0(x) = 0$ for $|x| > \ell$, with half-width $\ell = 0.050\,\mathrm{m}$ (total hammer width $2\ell = 0.10\,\mathrm{m}$).
+
+(a) Using d’Alembert’s formula, derive the midpoint displacement $y(0, t)$ for all $t \ge 0$, showing that it grows linearly until $t_* = \ell/v$ and then remains fixed at a plateau height $y_{\mathrm{p}} = w\ell/v$ for all $t \ge \ell/v$.
+
+(b) Sketch (algebraically) the full string profile $y(x, t)$ for $t > \ell/v$, compute $t_*$, $y_{\mathrm{p}}$, and the ramp slope $|y_x|$, and explain why the plateau does not snap back to zero.
+
+<Solution>
+
+**Given:** $y_0(x) = 0$; $w_0(x) = w$ on $[-\ell, \ell]$ and $0$ elsewhere; $v = 20.0\,\mathrm{m\,s^{-1}}$, $w = 2.0\,\mathrm{m\,s^{-1}}$, $\ell = 0.050\,\mathrm{m}$.
+
+**General law:** d’Alembert’s solution with $y_0 = 0$: $y(x,t) = \frac{1}{2v}\int_{x - vt}^{x + vt} w_0(s)\,\mathrm{d}s$.
+
+**Symbolic result:**
+
+$$
+y(0,t) = \begin{cases} wt, & 0 \le t \le \ell/v \\[4pt] \dfrac{w\ell}{v}, & t \ge \ell/v \end{cases}, \qquad t_* = \frac{\ell}{v}, \qquad y_{\mathrm{p}} = \frac{w\ell}{v}
+$$
+
+**Limit check:** as $w \to 0$, $y(x,t) \to 0$ everywhere. Taking the sharp-hammer limit $\ell \to 0$ at fixed integrated velocity impulse $I = 2w\ell$ sends $t_* \to 0$ and leaves an instantaneous flat boxcar plateau of height $I/(2v)$ expanding outward at $\pm v$.
+
+**Units:** $t_* = \ell/v$ has units $\mathrm{m}/(\mathrm{m\,s^{-1}}) = \mathrm{s}$; $y_{\mathrm{p}} = w\ell/v$ has units $(\mathrm{m\,s^{-1}})(\mathrm{m})/(\mathrm{m\,s^{-1}}) = \mathrm{m}$; ramp slope $w/(2v)$ is dimensionless.
+
+**Substitution:**
+
+(a) Setting $x = 0$ gives $y(0,t) = \frac{1}{2v}\int_{-vt}^{+vt} w_0(s)\,\mathrm{d}s$. While $vt \le \ell$, the entire integration window $[-vt, +vt]$ lies inside $[-\ell, \ell]$, where $w_0 = w$, so $y(0,t) = \frac{1}{2v}\,w(2vt) = wt$. Once $vt \ge \ell$, the window covers all of $[-\ell, \ell]$ and nothing outside contributes, so $y(0,t) = \frac{1}{2v}\,w(2\ell) = w\ell/v = y_{\mathrm{p}}$ forever after.
+
+(b) For any $t > \ell/v$, the overlap of $[x - vt, x + vt]$ with $[-\ell, \ell]$ produces a flat plateau of height $y_{\mathrm{p}} = w\ell/v$ across $|x| \le vt - \ell$, two straight ramps of width $2\ell$ sloping down to zero across $vt - \ell \le |x| \le vt + \ell$ with constant slope $|y_x| = y_{\mathrm{p}}/(2\ell) = w/(2v)$, and $y = 0$ for $|x| \ge vt + \ell$. Substituting the numbers yields $t_* = 0.050 / 20.0 = 2.5 \times 10^{-3}\,\mathrm{s} = 2.5\,\mathrm{ms}$, $y_{\mathrm{p}} = (2.0)(0.050)/20.0 = 5.0 \times 10^{-3}\,\mathrm{m} = 5.0\,\mathrm{mm}$, and $|y_x| = 2.0 / (2 \times 20.0) = 0.050 \ll 1$. The plateau stays displaced because it is flat ($y_{xx} = 0$): shifting a straight horizontal stretch sideways produces zero curvature and zero net restoring force until a reflection arrives from a distant boundary.
+
+**Result:** (a) $y(0,t) = wt$ for $0 \le t \le \ell/v$ and $y_{\mathrm{p}} = w\ell/v$ for $t \ge \ell/v$; (b) $t_* = 2.5\,\mathrm{ms}$, plateau height $y_{\mathrm{p}} = 5.0\,\mathrm{mm}$, ramp slope $|y_x| = 0.050$, remaining flat and permanently displaced because $y_{xx} = 0$.
+
+</Solution>
+
+</Example>
+
+<Example id="ex-8-1-5" title="Transverse speck speed versus wave speed on a travelling pulse">
+
+A right-travelling Gaussian pulse $y(x,t) = h\exp\!\left[-(x - x_0 - vt)^2/w^2\right]$ with height $h = 10.0\,\mathrm{mm}$ and width parameter $w = 0.150\,\mathrm{m}$ runs along a taut string at wave speed $v = 20.0\,\mathrm{m\,s^{-1}}$.
+
+(a) Derive $y_t = -v y_x$ for any right-moving travelling wave $y = f(x - vt)$, and find the exact maximum transverse speed $|y_t|_{\max}$ of a dust speck on the string in terms of $v$, $h$, and $w$.
+
+(b) Evaluate $|y_t|_{\max}$ and the ratio $|y_t|_{\max}/v$ numerically, and compare with the corresponding ratio for a sinusoidal travelling wave $y(x,t) = A\cos(kx - \omega t)$.
+
+<Solution>
+
+**Given:** $y(x,t) = h\exp[-(x - x_0 - vt)^2/w^2]$ with $h = 10.0\,\mathrm{mm} = 0.0100\,\mathrm{m}$, $w = 0.150\,\mathrm{m}$, $v = 20.0\,\mathrm{m\,s^{-1}}$; harmonic wave $y = A\cos(kx - \omega t)$ with $\omega = vk$.
+
+**General law:** for $y(x,t) = f(x - vt)$, the chain rule yields $y_t = -v f'(x - vt) = -v y_x$, so $|y_t|_{\max} = v\,|y_x|_{\max}$.
+
+**Symbolic result:**
+
+$$
+y_t = -v\,y_x, \qquad |y_t|_{\max} = v\,\frac{h}{w}\sqrt{\frac{2}{e}}, \qquad \frac{|y_t|_{\max}}{v} = Ak = \frac{2\pi A}{\lambda}
+$$
+
+**Limit check:** as $h \to 0$ or $w \to \infty$ (flatter pulse), $|y_x|_{\max} \to 0$ and $|y_t|_{\max} \to 0$ while the wave speed $v = 20.0\,\mathrm{m\,s^{-1}}$ stays completely unchanged. Doubling $h$ doubles the speck’s speed $|y_t|_{\max}$ without changing $v$ at all.
+
+**Units:** $h/w$ and $Ak = (2\pi A)/\lambda$ are dimensionless slopes, so $|y_t|_{\max}$ carries the same units $\mathrm{m\,s^{-1}}$ as $v$, and $|y_t|_{\max}/v$ is dimensionless.
+
+**Substitution:**
+
+(a) Writing $u = x - x_0 - vt$, we have $y_x = f'(u)$ and $y_t = -v f'(u)$, hence $y_t = -v y_x$. For $f(u) = h e^{-u^2/w^2}$, the slope is $f'(u) = -(2hu/w^2)e^{-u^2/w^2}$. Setting $f''(u) = -(2h/w^2)(1 - 2u^2/w^2)e^{-u^2/w^2} = 0$ locates the steepest points at $u = \pm w/\sqrt{2}$, where $|y_x|_{\max} = (h/w)\sqrt{2/e}$ and therefore $|y_t|_{\max} = v(h/w)\sqrt{2/e}$.
+
+(b) Numerically, $\sqrt{2/e} \approx 0.8578$, giving maximum slope $|y_x|_{\max} = (0.0100/0.150)(0.8578) = 0.0572 \ll 1$ and maximum speck speed $|y_t|_{\max} = 20.0 \times 0.05718 = 1.14\,\mathrm{m\,s^{-1}}$. Thus the dust speck moves $17.5$ times slower than the pulse ($|y_t|_{\max}/v = 0.0572$), and only up and down. For the sinusoidal wave $y = A\cos(kx - \omega t)$, differentiating gives $y_t = A\omega\sin(kx - \omega t) = -v y_x$ with $|y_t|_{\max} = A\omega = v(Ak)$, so again $|y_t|_{\max}/v = Ak = 2\pi A/\lambda = |y_x|_{\max} \ll 1$.
+
+**Result:** (a) $y_t = -v y_x$ and $|y_t|_{\max} = v(h/w)\sqrt{2/e}$; (b) $|y_t|_{\max} = 1.14\,\mathrm{m\,s^{-1}}$ vs $v = 20.0\,\mathrm{m\,s^{-1}}$ ($|y_t|_{\max}/v = 0.0572$); for a sine wave, $|y_t|_{\max}/v = Ak = 2\pi A/\lambda$.
+
+</Solution>
+
+</Example>
+
+<Example id="ex-8-1-6" title="CFL stability bound and von Neumann blow-up rate">
+
+A taut string with tension $T = 50.0\,\mathrm{N}$ and linear mass density $\mu = 5.0\,\mathrm{g\,m^{-1}}$ is integrated with the explicit leapfrog scheme on a uniform spatial grid of spacing $\Delta x = 2.0\,\mathrm{mm}$.
+
+(a) Find the wave speed $v$ and the maximum stable time step $\Delta t_{\max}$ allowed by the CFL condition $S = v\Delta t/\Delta x \le 1$.
+
+(b) Suppose a user selects $\Delta t = 20.2\,\mu\mathrm{s}$, giving $S = 1.01$. Compute the Nyquist amplification factor $|g|$ per step from von Neumann analysis and estimate how many steps $N$ it takes for a rounding-error seed of $10^{-16}$ to grow to order $1$.
+
+<Solution>
+
+**Given:** $T = 50.0\,\mathrm{N}$, $\mu = 5.0\,\mathrm{g\,m^{-1}} = 5.0 \times 10^{-3}\,\mathrm{kg\,m^{-1}}$, $\Delta x = 2.0\,\mathrm{mm} = 2.0 \times 10^{-3}\,\mathrm{m}$; unstable step $\Delta t = 20.2\,\mu\mathrm{s}$ ($S = 1.01$).
+
+**General law:** $v = \sqrt{T/\mu}$; CFL stability requires $S = v\Delta t/\Delta x \le 1$; for $S > 1$, the worst-case Nyquist mode ($k\Delta x = \pi$) grows every step by $|g| = (2S^2 - 1) + \sqrt{(2S^2 - 1)^2 - 1}$.
+
+**Symbolic result:**
+
+$$
+\Delta t_{\max} = \frac{\Delta x}{v} = \Delta x\sqrt{\frac{\mu}{T}}, \qquad |g| = \left(2S^2 - 1\right) + \sqrt{\left(2S^2 - 1\right)^2 - 1}, \qquad N \approx \frac{\ln(10^{16})}{\ln|g|}
+$$
+
+**Limit check:** as $S \to 1^+$, $2S^2 - 1 \to 1$, so $\sqrt{(2S^2 - 1)^2 - 1} \to 0$, $|g| \to 1$, and $N \to \infty$ — the instability vanishes right at the CFL boundary. Also $\Delta t_{\max} \propto \Delta x$, so halving the spatial grid spacing requires halving the time step too.
+
+**Units:** $\mu$ in $\mathrm{kg\,m^{-1}}$ gives $v$ in $\mathrm{m\,s^{-1}}$ and $\Delta t_{\max} = \Delta x/v$ in $\mathrm{s}$; $S$, $|g|$, and $N$ are dimensionless.
+
+**Substitution:**
+
+(a) Converting to SI units, $\mu = 5.0 \times 10^{-3}\,\mathrm{kg\,m^{-1}}$, so $v = \sqrt{50.0 / (5.0 \times 10^{-3})} = \sqrt{10^4} = 100\,\mathrm{m\,s^{-1}}$. The CFL limit sets $\Delta t_{\max} = \Delta x / v = (2.0 \times 10^{-3}\,\mathrm{m}) / (100\,\mathrm{m\,s^{-1}}) = 2.0 \times 10^{-5}\,\mathrm{s} = 20\,\mu\mathrm{s}$.
+
+(b) At $\Delta t = 20.2\,\mu\mathrm{s}$, $S = 20.2 / 20.0 = 1.01$, so $S^2 = 1.0201$ and $2S^2 - 1 = 1.0402$. Hence $|g| = 1.0402 + \sqrt{(1.0402)^2 - 1} = 1.0402 + \sqrt{0.08202} = 1.0402 + 0.2864 = 1.3266 \approx 1.327$. Starting from floating-point rounding error $10^{-16}$, reaching order $1$ requires $|g|^N = 10^{16}$, or $N = (16\ln 10)/\ln(1.3266) = 36.84 / 0.2826 \approx 130$ steps (and passing ten times a pluck’s height takes only $\sim 8$–$10$ more steps, matching the blow-up around step $140$ in Figure 8.1b).
+
+**Result:** (a) $v = 100\,\mathrm{m\,s^{-1}}$ and $\Delta t_{\max} = 20\,\mu\mathrm{s}$; (b) $|g| = 1.327$ per step at $S = 1.01$, amplifying $10^{-16}$ rounding noise to order $1$ in $N \approx 130$ steps.
+
+</Solution>
+
+</Example>
+
+<Check
+  title="Check your understanding"
+  ids={['Q-8.1-01', 'Q-8.1-02', 'Q-8.1-03', 'Q-8.1-04', 'Q-8.1-05']}
+/>
+
+<Summary title="What we learned">
+
+- **Two routes meet at one PDE:** taking the continuum limit of Module 07’s bead chain ($k_s = T/a$, $\mu = m/a$) or applying Newton’s law to a string element $\mathrm{d}x$ both yield $y_{tt} = v^2 y_{xx}$ with $v = \sqrt{T/\mu}$, provided slopes stay small ($|y_x| \ll 1$, used three times in the element derivation).
+- **Every solution is two travelling shapes:** d’Alembert’s theorem proves $y(x,t) = f(x - vt) + g(x + vt)$; the medium alone fixes $v = \sqrt{T/\mu}$, while the source chooses only the shape — taller or sharper pulses never travel faster.
+- **Initial conditions select plucks and strikes:** d’Alembert’s initial-value formula splits a pluck from rest ($w_0 = 0$) into two half-height counter-propagating copies, and integrates a strike ($y_0 = 0$) into a rising, outward-expanding flat plateau of height $w\ell/v$.
+- **Disturbance travels, medium stays put:** harmonic waves $\Real[A e^{\ii(kx - \omega t)}]$ satisfy the non-dispersive relation $\omega = vk$; pieces of string move only transversely at $y_t = -v y_x$ (far slower than $v$) and return to equilibrium once the pulse passes.
+- **Leapfrog rebuilds the chain and requires $S \le 1$:** explicit integration is stable if and only if the Courant number satisfies $S = v\Delta t/\Delta x \le 1$; $S = 1$ is dispersion-free for a pluck, $S < 1$ introduces mild grid dispersion, and $S > 1$ triggers exponential Nyquist blow-up ($|g| \approx 1.327$ at $S = 1.01$) purely from numerical stencil failure.
+
+<Revisit id="pred-8-1" />
+
+</Summary>
+
+</Page>

@@ -1,0 +1,7 @@
+---
+/** Interactive CFL stability lab: string snapshot and log-scale Nyquist sawtooth growth for lesson MDX: <Spread figure={CflStability} figureProps={{ S: 1.0, step: 120 }}>. */
+import CflStability, { type CflStabilityProps } from './CflStability';
+type Props = CflStabilityProps;
+---
+
+<CflStability client:visible {...Astro.props} />

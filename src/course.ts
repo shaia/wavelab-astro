@@ -425,8 +425,116 @@ export const chapters: Chapter[] = [
       },
     ],
   },
-  planned(7, 'modes', 'Normal modes and chains', 'אופנים נורמליים ושרשראות'),
-  planned(8, 'waves', 'The wave equation', 'משוואת הגלים'),
+  {
+    n: 7,
+    part: 'modes',
+    title: { en: 'Normal modes: the right basis, the N-mass chain, and the road to the continuum', he: 'אופנים נורמליים: הבסיס הנכון, שרשרת N המסות והדרך לרצף' },
+    lessons: [
+      {
+        id: '7.1',
+        title: { en: 'Normal modes: the right basis, the N-mass chain, and the road to the continuum', he: 'אופנים נורמליים: הבסיס הנכון, שרשרת N המסות והדרך לרצף' },
+        objectives: [
+          {
+            id: 'OBJ-7.1-1',
+            text: {
+              en: 'Formulate the normal-mode problem as the generalized eigenvalue problem K a = omega^2 M a, solve it numerically, and interpret the eigenvalues as squared mode frequencies and the eigenvectors as mode shapes.',
+              he: `לנסח את בעיית האופנים הנורמליים כבעיית הערכים העצמיים המוכללת ${f('K a = omega^2 M a')}, לפתור אותה נומרית, ולפרש את הערכים העצמיים כריבועי תדירויות האופנים ואת הווקטורים העצמיים כצורות האופנים.`,
+            },
+          },
+          {
+            id: 'OBJ-7.1-2',
+            text: {
+              en: 'Decompose arbitrary initial conditions into modal coordinates using M-orthogonality, and predict the motion as a sum of independent oscillators.',
+              he: `לפרק תנאי התחלה שרירותיים לקואורדינטות נורמליות באמצעות ${f('M')}-אורתוגונליות, ולחזות את התנועה כסכום של מתנדים בלתי תלויים.`,
+            },
+          },
+          {
+            id: 'OBJ-7.1-3',
+            text: {
+              en: 'State and use the fixed-end chain results — shapes a_p(j) ~ sin(p pi j/(N+1)) and frequencies omega_p = 2 sqrt(k_s/m) sin(p pi/(2(N+1))), with exactly N modes.',
+              he: `לנסח ולהשתמש בתוצאות שרשרת בעלת קצוות קבועים — צורות ${f('a_p(j) ~ sin(p pi j/(N+1))')} ותדירויות ${f('omega_p = 2 sqrt(k_s/m) sin(p pi/(2(N+1)))')}, עם בדיוק ${f('N')} אופנים.`,
+            },
+          },
+          {
+            id: 'OBJ-7.1-4',
+            text: {
+              en: 'Plot and interpret the chain dispersion relation omega(k) = 2 sqrt(k_s/m) |sin(k a/2)| — the linear small-k regime with slope c = a sqrt(k_s/m), and the cutoff at the band edge k = pi/a.',
+              he: `לשרטט ולפרש את יחס הנפיצה של השרשרת ${f('omega(k) = 2 sqrt(k_s/m) |sin(k a/2)|')} — התחום הליניארי ב-${f('k')} קטן עם שיפוע ${f('c = a sqrt(k_s/m)')}, והקטעון בקצה הסרט ${f('k = pi/a')}.`,
+            },
+          },
+          {
+            id: 'OBJ-7.1-5',
+            text: {
+              en: 'Measure the continuum limit — show that the low chain modes converge to omega_p -> p pi c / L with a relative error scaling as 1/N^2 on a log-log plot.',
+              he: `למדוד את גבול הרצף — להראות שהאופנים הנמוכים של השרשרת מתכנסים אל ${f('omega_p → p pi c / L')} עם שגיאה יחסית הדועכת כ-${f('1/N^2')} בגרף לוג-לוג.`,
+            },
+          },
+          {
+            id: 'OBJ-7.1-6',
+            text: {
+              en: 'Explain why modal energies are separately conserved while site energies are exchanged, and use the distinction to choose the right picture for a given question.',
+              he: 'להסביר מדוע אנרגיות האופנים נשמרות בנפרד בעוד אנרגיות האתרים מתחלפות, ולהשתמש בהבחנה כדי לבחור את התמונה הנכונה לשאלה נתונה.',
+            },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    n: 8,
+    part: 'waves',
+    title: { en: 'The wave equation: oscillations acquire space', he: 'משוואת הגלים: תנודות רוכשות מרחב' },
+    lessons: [
+      {
+        id: '8.1',
+        title: { en: 'The wave equation: oscillations acquire space', he: 'משוואת הגלים: תנודות רוכשות מרחב' },
+        objectives: [
+          {
+            id: 'OBJ-8.1-1',
+            text: {
+              en: "Derive d^2y/dt^2 = v^2 d^2y/dx^2 two ways — continuum limit of the coupled-mass chain, and Newton for a string element under tension — stating the small-slope assumption |dy/dx| << 1 both routes require.",
+              he: `לגזור את ${f('d^2y/dt^2 = v^2 d^2y/dx^2')} בשתי דרכים — גבול הרצף של שרשרת המסות המצומדות, וחוק ניוטון עבור אלמנט מיתר תחת מתיחות — ולנסח את הנחת השיפועים הקטנים ${f('|dy/dx| << 1')} ששתי הדרכים דורשות.`,
+            },
+          },
+          {
+            id: 'OBJ-8.1-2',
+            text: {
+              en: 'Verify that y = f(x - v t) + g(x + v t) solves the wave equation for any twice-differentiable f, g, and identify v = sqrt(T/mu) as fixed by the medium.',
+              he: `לאמת ש-${f('y = f(x − v t) + g(x + v t)')} פותר את משוואת הגלים לכל ${f('f, g')} גזירות פעמיים, ולזהות ש-${f('v = sqrt(T/mu)')} נקבעת על ידי התווך.`,
+            },
+          },
+          {
+            id: 'OBJ-8.1-3',
+            text: {
+              en: "Solve the initial-value problem by d'Alembert — split a pluck (shape, no velocity) into half-amplitude counter-propagating copies; integrate a strike (velocity, no shape).",
+              he: `לפתור את בעיית תנאי ההתחלה באמצעות פתרון ד'אלמבר — לפצל פריטה (צורה ללא מהירות) לשני עותקים בחצי משרעת הנעים בכיוונים מנוגדים; ולבצע אינטגרציה של מכה (מהירות ללא צורה).`,
+            },
+          },
+          {
+            id: 'OBJ-8.1-4',
+            text: {
+              en: 'Predict how pulse speed responds to tension, density, amplitude, and shape (only T and mu matter), and check omega = v k for sinusoidal waves.',
+              he: `לחזות כיצד מהירות פולס מגיבה למתיחות, צפיפות, משרעת וצורה (רק ${f('T')} ו-${f('mu')} קובעים), ולבדוק את ${f('omega = v k')} עבור גלים סינוסואידליים.`,
+            },
+          },
+          {
+            id: 'OBJ-8.1-5',
+            text: {
+              en: 'Integrate the wave equation with a leapfrog scheme, state the CFL condition v dt/dx <= 1, and recognise its violation in a solution.',
+              he: `לפתור נומרית את משוואת הגלים בשיטת דילוג-צפרדע, לנסח את תנאי ${f('CFL')} (${f('v dt/dx <= 1')}), ולזהות את הפרתו בפתרון.`,
+            },
+          },
+          {
+            id: 'OBJ-8.1-6',
+            text: {
+              en: 'Explain what travels and what does not — the disturbance moves at v while each medium element moves transversely about its rest position.',
+              he: `להסביר מה מתקדם ומה אינו מתקדם — ההפרעה נעה במהירות ${f('v')} בעוד כל אלמנט של התווך נע לרוחב סביב מצב המנוחה שלו.`,
+            },
+          },
+        ],
+      },
+    ],
+  },
   planned(9, 'waves', 'Wave energy and flux', 'אנרגיית גל ושטף אנרגיה'),
   planned(10, 'waves', 'Impedance and boundaries', 'עכבה וגבולות'),
   // Planned modules from WaveLab's plans/README.md

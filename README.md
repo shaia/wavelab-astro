@@ -23,8 +23,8 @@ The guiding idea, everywhere:
 | 04 The Fourier transform and convolution | 4.1 | done |
 | 05 Impulse response and linear systems | 5.1 | done |
 | 06 Coupled oscillators | 6.1 | done |
-| 07 Normal modes and chains | 7.1 | pending |
-| 08 The wave equation | 8.1 | pending |
+| 07 Normal modes and chains | 7.1 | done |
+| 08 The wave equation | 8.1 | done |
 | 09 Wave energy and flux | 9.1 | pending |
 | 10 Impedance and boundaries | 10.1 | pending |
 

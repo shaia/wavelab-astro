@@ -1,0 +1,415 @@
+# Lesson 7.1 workbook (Normal modes: the right basis, the N-mass chain, and the road to the continuum).
+# Challenge problems are adapted from MIT 8.03SC Physics III: Vibrations and Waves (OCW, Fall 2016).
+# Ids, levels, qualitative flags, objectives and solution step kinds match the Hebrew workbook identically.
+lang: en
+lesson: '7.1'
+practice:
+  - id: W-7.1-01
+    level: basic
+    qualitative: true
+    objectives: [OBJ-7.1-1, OBJ-7.1-6]
+    prompt: >-
+      A colleague hands you the symmetric mass and stiffness matrices $M$ and $K$ of an undamped $N$-mass coupled system ($M\ddot{\mathbf{x}} + K\mathbf{x} = \mathbf{0}$).
+      (a) State the generalized eigenvalue problem that yields its normal modes, explain physically what the eigenvalues and eigenvectors mean (including why the overall amplitude is not fixed by $M$ and $K$), and explain why a numerical solver should reduce the problem via Cholesky factorization $M = L L^T$ to a **symmetric** eigenproblem rather than calling a general-purpose solver on $M^{-1} K$.
+      (b) Explain in plain physical terms why the modal energies $E_p$ stay strictly constant for all time even while the individual site energies of the $N$ masses slosh continuously.
+    answer: >-
+      (a) Solve $K\mathbf{a}_p = \omega_p^2 M\mathbf{a}_p$: eigenvalues $\omega_p^2$ are squared mode frequencies and eigenvectors $\mathbf{a}_p$ are mode shapes (amplitude ratios; overall scale comes from initial conditions). Cholesky reduction $(L^{-1} K L^{-T})\mathbf{b} = \omega^2\mathbf{b}$ yields a symmetric matrix guaranteeing strictly real eigenvalues and $M$-orthogonal eigenvectors, whereas $M^{-1} K$ is generally non-symmetric for unequal masses. (b) Each modal coordinate $q_p$ obeys an independent harmonic oscillator equation $\ddot{q}_p + \omega_p^2 q_p = 0$ with zero cross-coupling, so each $E_p$ is separately conserved, while site energies contain cross terms $q_p q_r$ that beat between modes.
+    solution:
+      - kind: law
+        text: >-
+          Trying single-frequency harmonic motion $\mathbf{x}(t) = \mathbf{a}\cos(\omega t)$ in $M\ddot{\mathbf{x}} + K\mathbf{x} = \mathbf{0}$ yields the generalized eigenproblem $K\mathbf{a} = \omega^2 M\mathbf{a}$.
+      - kind: reasoning
+        text: >-
+          (a) Each eigenvalue $\lambda_p = \omega_p^2$ is the **squared** angular frequency of normal mode $p$, and each eigenvector $\mathbf{a}_p$ gives the fixed pattern of relative displacements across the $N$ masses (a mode shape). Because the equation $(K - \omega_p^2 M)\mathbf{a}_p = \mathbf{0}$ is homogeneous, multiplying $\mathbf{a}_p$ by any nonzero scalar still solves it — the matrices fix only ratios, while initial displacements and velocities fix the overall amplitude of each mode.
+          For unequal masses ($M \ne m\mathbf{I}$), $M^{-1} K$ is generally **not** symmetric. Factoring the symmetric positive-definite mass matrix via Cholesky ($M = L L^T$) and setting $\mathbf{b} = L^T\mathbf{a}$ converts the problem into $(L^{-1} K L^{-T})\mathbf{b} = \omega^2\mathbf{b}$, whose matrix is strictly symmetric (since $K^T = K$). A symmetric eigensolver is mathematically guaranteed to return real eigenvalues and orthogonal eigenvectors $\mathbf{b}_p^T \mathbf{b}_q = \delta_{pq} \iff \mathbf{a}_p^T M \mathbf{a}_q = \delta_{pq}$, avoiding spurious tiny imaginary parts and non-orthogonal degenerate vectors.
+          (b) Expanding $\mathbf{x}(t) = \sum_p q_p(t)\mathbf{a}_p$ diagonalizes both $M$ and $K$ simultaneously, decoupling the $N$ equations into $\ddot{q}_p + \omega_p^2 q_p = 0$ with total energy $E = \sum_p E_p = \sum_p \tfrac12(\dot{q}_p^2 + \omega_p^2 q_p^2)$. Because no $q_p q_r$ cross term links different modes, each $E_p$ has nothing to trade energy with and stays frozen forever. Individual site displacements $x_j(t) = \sum_p a_p(j)q_p(t)$ mix all modes, so $x_j^2$ and $\dot{x}_j^2$ contain interference cross terms $q_p(t)q_r(t)$ oscillating at $\omega_p \pm \omega_r$, which slosh energy from mass to mass while summing to zero across the whole chain.
+      - kind: result
+        text: >-
+          (a) $K\mathbf{a}_p = \omega_p^2 M\mathbf{a}_p$ gives squared frequencies and relative mode shapes, and symmetric Cholesky reduction guarantees real $\omega_p^2$ and $M$-orthogonality; (b) modal energies $E_p$ are separately conserved because the $q_p$ are completely uncoupled, while site energies slosh via cross-mode interference.
+
+  - id: W-7.1-02
+    level: basic
+    objectives: [OBJ-7.1-3]
+    prompt: >-
+      A fixed-end uniform chain consists of $N = 5$ equal masses of $m = 0.25\,\mathrm{kg}$ joined to each other and to the two walls by $6$ identical springs of stiffness $k_s = 9.0\,\mathrm{N\,m^{-1}}$ at spacing $a = 0.10\,\mathrm{m}$.
+      (a) Compute all five normal-mode angular frequencies $\omega_1, \dots, \omega_5$ (in $\mathrm{rad\,s^{-1}}$) and compare $\omega_5$ with the band-edge cutoff $\omega_{\max} = 2\sqrt{k_s/m}$.
+      (b) Write the mode shape $a_3(j) = \sin(3\pi j/6)$ of mode $p = 3$ for $j = 1, 2, 3, 4, 5$, identify which masses sit on interior nodes, and verify $\omega_3$ directly from the equation of motion of mass $1$.
+    answer: >-
+      (a) $\omega_1 = 3.11$, $\omega_2 = 6.00$, $\omega_3 = 8.49$, $\omega_4 = 10.4$, $\omega_5 = 11.6\,\mathrm{rad\,s^{-1}}$ ($\omega_5$ sits $3.4\%$ below $\omega_{\max} = 12.0\,\mathrm{rad\,s^{-1}}$). (b) $\mathbf{a}_3 = (1, 0, -1, 0, 1)^T$: masses $2$ and $4$ sit on the $2$ interior nodes, so mass $1$ moves between two stationary boundaries with stiffness $2k_s$, giving $\omega_3 = \sqrt{2k_s/m} = 6\sqrt{2} = 8.49\,\mathrm{rad\,s^{-1}}$.
+    solution:
+      - kind: law
+        text: >-
+          For a fixed-end uniform chain of $N$ masses, $\omega_p = 2\sqrt{k_s/m}\sin\!\left(\dfrac{p\pi}{2(N+1)}\right)$ and $a_p(j) \propto \sin\!\left(\dfrac{p\pi j}{N+1}\right)$ for $p = 1, \dots, N$.
+      - kind: substitution
+        text: >-
+          (a) Here $\sqrt{k_s/m} = \sqrt{9.0/0.25} = \sqrt{36} = 6.00\,\mathrm{rad\,s^{-1}}$, so the cutoff is $\omega_{\max} = 2\sqrt{k_s/m} = 12.0\,\mathrm{rad\,s^{-1}}$. With $2(N+1) = 12$, the angles are $p\pi/12 = 15^\circ p$:
+          - $p = 1$: $\omega_1 = 12.0\sin(15^\circ) = 3(\sqrt{6} - \sqrt{2}) = 3.11\,\mathrm{rad\,s^{-1}}$,
+          - $p = 2$: $\omega_2 = 12.0\sin(30^\circ) = 6.00\,\mathrm{rad\,s^{-1}}$,
+          - $p = 3$: $\omega_3 = 12.0\sin(45^\circ) = 6\sqrt{2} = 8.49\,\mathrm{rad\,s^{-1}}$,
+          - $p = 4$: $\omega_4 = 12.0\sin(60^\circ) = 6\sqrt{3} = 10.4\,\mathrm{rad\,s^{-1}}$,
+          - $p = 5$: $\omega_5 = 12.0\sin(75^\circ) = 3(\sqrt{6} + \sqrt{2}) = 11.6\,\mathrm{rad\,s^{-1}}$.
+          The highest mode $\omega_5 = 11.59\,\mathrm{rad\,s^{-1}}$ sits $(12.0 - 11.59)/12.0 = 3.4\%$ below $\omega_{\max} = 12.0\,\mathrm{rad\,s^{-1}}$.
+          (b) Evaluating $a_3(j) = \sin(\pi j/2)$ for $j = 1, 2, 3, 4, 5$ gives $\mathbf{a}_3 = (1, 0, -1, 0, 1)^T$: exactly $p - 1 = 2$ interior nodes sitting directly on masses $j = 2$ and $j = 4$. Because $x_0 = 0$ and $x_2 \equiv 0$, mass $1$ obeys $m\ddot{x}_1 = -2k_s x_1 \implies \omega_3 = \sqrt{2k_s/m} = 6\sqrt{2} = 8.49\,\mathrm{rad\,s^{-1}}$ — exact match!
+      - kind: units
+        text: >-
+          $[\sqrt{k_s/m}] = \sqrt{(\mathrm{N\,m^{-1}})/\mathrm{kg}} = \mathrm{s^{-1}} = \mathrm{rad\,s^{-1}}$.
+      - kind: result
+        text: >-
+          (a) $\omega = \{3.11,\; 6.00,\; 8.49,\; 10.4,\; 11.6\}\,\mathrm{rad\,s^{-1}}$ ($\omega_5$ is $3.4\%$ below $\omega_{\max} = 12.0\,\mathrm{rad\,s^{-1}}$); (b) $\mathbf{a}_3 = (1, 0, -1, 0, 1)^T$ with nodes at masses $2$ and $4$, confirming $\omega_3 = \sqrt{2k_s/m} = 8.49\,\mathrm{rad\,s^{-1}}$.
+
+  - id: W-7.1-03
+    level: basic
+    qualitative: true
+    objectives: [OBJ-7.1-3, OBJ-7.1-4]
+    prompt: >-
+      Consider the dispersion relation of a uniform mass–spring chain, $\omega(k) = 2\sqrt{k_s/m}\,|\sin(ka/2)|$, for $0 \le k \le \pi/a$.
+      (a) Describe the two key features of this curve — its straight-line behavior near $k = 0$ and its flattening at the band edge $k = \pi/a$ — and state the physical meaning of each.
+      (b) Explain without calculation why adding more identical masses and springs at the same spacing $a$ never raises the maximum frequency of the chain, and why a $5$-mass chain and a $100$-mass chain lie on the **exact same** dispersion curve.
+    answer: >-
+      (a) Near $k = 0$, $\omega \approx ck$ with slope $c = a\sqrt{k_s/m}$ (nondispersive long waves that travel at uniform speed $c$ like a string); at $k = \pi/a$, $\omega$ flattens at $\omega_{\max} = 2\sqrt{k_s/m}$ where adjacent masses move in exact antiphase (the stiffest possible motion, zero group velocity). (b) $\omega(k)$ is set solely by local medium properties ($m, k_s, a$), independent of $N$; adding masses simply samples the same arch at a finer wavenumber grid $k_p = p\pi/[(N+1)a]$ inside $(0, \pi/a)$, never crossing the ceiling $2\sqrt{k_s/m}$.
+    solution:
+      - kind: law
+        text: >-
+          The chain dispersion relation $\omega(k) = 2\sqrt{k_s/m}\,|\sin(ka/2)|$ connects wavenumber $k$ to angular frequency $\omega$ for any uniform chain with mass $m$, stiffness $k_s$, and spacing $a$.
+      - kind: reasoning
+        text: >-
+          (a) For small $k$ ($ka \ll 1$, wavelength $\lambda \gg a$), $|\sin(ka/2)| \approx ka/2$, giving the straight line $\omega(k) \approx c k$ with slope $c = a\sqrt{k_s/m}$. Every long-wavelength component travels at the exact same speed $c$, so a smooth pulse keeps its shape just as on a continuous string. As $k$ approaches the band edge $\pi/a$ ($\lambda \to 2a$), the sine arch bends downward and reaches horizontal slope ($\mathrm{d}\omega/\mathrm{d}k = 0$) at $\omega_{\max} = 2\sqrt{k_s/m}$. There, adjacent masses move in exact antiphase ($+1, -1, +1, -1, \dots$), stretching every spring maximally — no oscillation of the lattice can be faster.
+          (b) Because the interior equation of motion $m\ddot{x}_j = k_s(x_{j-1} - 2x_j + x_{j+1})$ depends only on local nearest-neighbor couplings ($m, k_s, a$) and never on the total count $N$, the curve $\omega(k)$ is a property of the **medium**, not the sample size. Both a $5$-mass chain and a $100$-mass chain place their allowed wavenumbers $k_p = p\pi/[(N+1)a]$ onto the exact same sine arch; making $N$ larger simply packs more dots under the fixed ceiling $\omega_{\max} = 2\sqrt{k_s/m}$. To raise the ceiling you must change the medium itself (larger $k_s$ or smaller $m$).
+      - kind: result
+        text: >-
+          Near $k = 0$ the curve is linear with wave speed $c = a\sqrt{k_s/m}$, and at $k = \pi/a$ it flattens at the hard cutoff $\omega_{\max} = 2\sqrt{k_s/m}$; changing $N$ only changes which discrete points are sampled on that identical medium curve.
+
+  - id: W-7.1-04
+    level: mid
+    objectives: [OBJ-7.1-2]
+    prompt: >-
+      A fixed-end uniform chain of $N = 3$ masses ($m = 1.0\,\mathrm{kg}$, $k_s = 10\,\mathrm{N\,m^{-1}}$) has $M$-orthonormal mode shapes $\mathbf{e}_1 = \tfrac12(1, \sqrt{2}, 1)^T$, $\mathbf{e}_2 = \tfrac{1}{\sqrt{2}}(1, 0, -1)^T$, and $\mathbf{e}_3 = \tfrac12(1, -\sqrt{2}, 1)^T$, with squared frequencies $\omega_1^2 = 10(2 - \sqrt{2})\,\mathrm{s^{-2}}$, $\omega_2^2 = 20\,\mathrm{s^{-2}}$, and $\omega_3^2 = 10(2 + \sqrt{2})\,\mathrm{s^{-2}}$. At $t = 0$, the chain is released from rest with only mass $1$ displaced: $\mathbf{x}(0) = (0.10, 0, 0)^T\,\mathrm{m}$.
+      (a) Use $M$-orthogonal projection to find $q_1(0), q_2(0), q_3(0)$ and write explicit expressions for $x_1(t)$ and $x_3(t)$.
+      (b) Compute the exact constant modal energies $E_1, E_2, E_3$ (in $\mathrm{mJ}$) and verify that $E_1 + E_2 + E_3$ equals the initial potential energy $U(0)$ stored in the stretched springs.
+    answer: >-
+      (a) $q_1(0) = 0.050\,\mathrm{kg^{1/2}\,m}$, $q_2(0) = 0.0707\,\mathrm{kg^{1/2}\,m}$, $q_3(0) = 0.050\,\mathrm{kg^{1/2}\,m}$; $x_1(t) = 0.10\left[\tfrac14\cos(\omega_1 t) + \tfrac12\cos(\omega_2 t) + \tfrac14\cos(\omega_3 t)\right]\mathrm{m}$ and $x_3(t) = 0.10\left[\tfrac14\cos(\omega_1 t) - \tfrac12\cos(\omega_2 t) + \tfrac14\cos(\omega_3 t)\right]\mathrm{m}$. (b) $E_1 = 7.32\,\mathrm{mJ}$, $E_2 = 50.0\,\mathrm{mJ}$, $E_3 = 42.7\,\mathrm{mJ}$; sum $= 100.0\,\mathrm{mJ} = k_s x_1^2(0) = U(0)$.
+    solution:
+      - kind: law
+        text: >-
+          With $M$-orthonormal modes ($\mathbf{e}_p^T M \mathbf{e}_q = \delta_{pq}$) and release from rest ($\dot{\mathbf{x}}(0) = \mathbf{0}$), $q_p(0) = \mathbf{e}_p^T M \mathbf{x}(0)$, $q_p(t) = q_p(0)\cos(\omega_p t)$, $\mathbf{x}(t) = \sum_{p=1}^3 q_p(t)\mathbf{e}_p$, and $E_p = \tfrac12\omega_p^2 q_p^2(0)$.
+      - kind: manipulation
+        text: >-
+          (a) With $M = 1.0\,\mathbf{I}\,\mathrm{kg}$ and $\mathbf{x}(0) = (A, 0, 0)^T$ ($A = 0.10\,\mathrm{m}$):
+          $q_1(0) = \tfrac12 A\sqrt{m} = 0.050\,\mathrm{kg^{1/2}\,m}$, $\quad q_2(0) = \dfrac{A\sqrt{m}}{\sqrt{2}} = 0.0707\,\mathrm{kg^{1/2}\,m}$, $\quad q_3(0) = \tfrac12 A\sqrt{m} = 0.050\,\mathrm{kg^{1/2}\,m}$.
+          Resumming $\mathbf{x}(t) = q_1(t)\mathbf{e}_1 + q_2(t)\mathbf{e}_2 + q_3(t)\mathbf{e}_3$:
+          $x_1(t) = \tfrac12 q_1(t) + \tfrac{1}{\sqrt{2}}q_2(t) + \tfrac12 q_3(t) = A\left[\tfrac14\cos(\omega_1 t) + \tfrac12\cos(\omega_2 t) + \tfrac14\cos(\omega_3 t)\right]$,
+          $x_3(t) = \tfrac12 q_1(t) - \tfrac{1}{\sqrt{2}}q_2(t) + \tfrac12 q_3(t) = A\left[\tfrac14\cos(\omega_1 t) - \tfrac12\cos(\omega_2 t) + \tfrac14\cos(\omega_3 t)\right]$.
+          Quick check at $t = 0$: $x_1(0) = A(\tfrac14 + \tfrac12 + \tfrac14) = A$ and $x_3(0) = A(\tfrac14 - \tfrac12 + \tfrac14) = 0$ — exact!
+      - kind: substitution
+        text: >-
+          (b) Using $\omega_1^2 = 5.858\,\mathrm{s^{-2}}$, $\omega_2^2 = 20.0\,\mathrm{s^{-2}}$, $\omega_3^2 = 34.14\,\mathrm{s^{-2}}$, and $A^2 = 0.010\,\mathrm{m^2}$:
+          $E_1 = \tfrac12(5.858)(0.0025) = 0.00732\,\mathrm{J} = 7.32\,\mathrm{mJ}$,
+          $E_2 = \tfrac12(20.0)(0.0050) = 0.0500\,\mathrm{J} = 50.0\,\mathrm{mJ}$,
+          $E_3 = \tfrac12(34.14)(0.0025) = 0.0427\,\mathrm{J} = 42.7\,\mathrm{mJ}$.
+          Total modal energy: $E_1 + E_2 + E_3 = 7.32 + 50.0 + 42.7 = 100.0\,\mathrm{mJ} = 0.100\,\mathrm{J}$.
+          Direct spring check: displacing mass $1$ by $0.10\,\mathrm{m}$ stretches both its left wall spring and the spring to mass $2$ by $0.10\,\mathrm{m}$, storing $U(0) = 2 \cdot \tfrac12 k_s A^2 = k_s A^2 = 10(0.010) = 0.100\,\mathrm{J} = 100.0\,\mathrm{mJ}$ — exact agreement!
+      - kind: units
+        text: >-
+          $[\omega_p^2 q_p^2] = \mathrm{s^{-2}}\cdot(\mathrm{kg\,m^2}) = \mathrm{J}$ (since $M$-orthonormal $\mathbf{e}_p$ carries $\mathrm{kg^{-1/2}}$, $q_p = \mathbf{e}_p^T M \mathbf{x}$ carries $\mathrm{kg^{1/2}\,m}$).
+      - kind: result
+        text: >-
+          (a) $x_{1,3}(t) = 0.10\left[\tfrac14\cos(\omega_1 t) \pm \tfrac12\cos(\omega_2 t) + \tfrac14\cos(\omega_3 t)\right]\mathrm{m}$; (b) $E_1 = 7.32\,\mathrm{mJ}$, $E_2 = 50.0\,\mathrm{mJ}$, $E_3 = 42.7\,\mathrm{mJ}$, summing identically to $U(0) = 100.0\,\mathrm{mJ}$.
+
+  - id: W-7.1-05
+    level: mid
+    objectives: [OBJ-7.1-4]
+    prompt: >-
+      Model longitudinal acoustic waves in a 1D copper-like monatomic chain using atomic mass $m = 1.06 \times 10^{-25}\,\mathrm{kg}$, nearest-neighbor spacing $a = 2.56 \times 10^{-10}\,\mathrm{m}$, and measured long-wavelength sound speed $c = 4700\,\mathrm{m\,s^{-1}}$.
+      (a) Infer the effective interatomic spring constant $k_s$ (in $\mathrm{N\,m^{-1}}$) from the long-wavelength relation $c = a\sqrt{k_s/m}$.
+      (b) Predict the band-edge wavenumber $k_{\max} = \pi/a$ (in $\mathrm{m^{-1}}$), the cutoff angular frequency $\omega_{\max} = 2\sqrt{k_s/m}$ (in $\mathrm{rad\,s^{-1}}$), and the corresponding cyclic cutoff frequency $f_{\max} = \omega_{\max}/(2\pi)$ (in $\mathrm{THz}$).
+    answer: >-
+      (a) $k_s = 35.7\,\mathrm{N\,m^{-1}}$. (b) $k_{\max} = 1.23 \times 10^{10}\,\mathrm{m^{-1}}$, $\omega_{\max} = 3.67 \times 10^{13}\,\mathrm{rad\,s^{-1}}$, $f_{\max} = 5.84\,\mathrm{THz}$.
+    solution:
+      - kind: law
+        text: >-
+          For a monatomic chain, $c = a\sqrt{k_s/m}$, $k_{\max} = \pi/a$, $\omega_{\max} = 2\sqrt{k_s/m} = 2c/a$, and $f_{\max} = \omega_{\max}/(2\pi) = c/(\pi a)$.
+      - kind: substitution
+        text: >-
+          (a) First compute the characteristic ratio:
+          $\sqrt{\dfrac{k_s}{m}} = \dfrac{c}{a} = \dfrac{4700\,\mathrm{m\,s^{-1}}}{2.56 \times 10^{-10}\,\mathrm{m}} = 1.836 \times 10^{13}\,\mathrm{rad\,s^{-1}}$.
+          Squaring and multiplying by $m$:
+          $k_s = m\left(\dfrac{c}{a}\right)^2 = (1.06 \times 10^{-25}\,\mathrm{kg})(1.836 \times 10^{13}\,\mathrm{s^{-1}})^2 = 35.7\,\mathrm{N\,m^{-1}}$
+          (a realistic macroscopic-scale stiffness for a single metallic bond!).
+          (b) Band-edge wavenumber:
+          $k_{\max} = \dfrac{\pi}{a} = \dfrac{\pi}{2.56 \times 10^{-10}\,\mathrm{m}} = 1.23 \times 10^{10}\,\mathrm{m^{-1}}$.
+          Cutoff angular frequency:
+          $\omega_{\max} = \dfrac{2c}{a} = 2(1.836 \times 10^{13}) = 3.67 \times 10^{13}\,\mathrm{rad\,s^{-1}}$.
+          Cyclic cutoff frequency:
+          $f_{\max} = \dfrac{\omega_{\max}}{2\pi} = \dfrac{3.672 \times 10^{13}}{2\pi} = 5.84 \times 10^{12}\,\mathrm{Hz} = 5.84\,\mathrm{THz}$
+          (closely matching the experimental Debye frequency of copper, $\sim 6.5\,\mathrm{THz}$!).
+      - kind: units
+        text: >-
+          $[m(c/a)^2] = \mathrm{kg}\cdot\mathrm{s^{-2}} = \mathrm{N\,m^{-1}}$; $[c/(\pi a)] = \mathrm{s^{-1}} = \mathrm{Hz}$.
+      - kind: result
+        text: >-
+          (a) $k_s = 35.7\,\mathrm{N\,m^{-1}}$; (b) $k_{\max} = 1.23 \times 10^{10}\,\mathrm{m^{-1}}$, $\omega_{\max} = 3.67 \times 10^{13}\,\mathrm{rad\,s^{-1}}$, $f_{\max} = 5.84\,\mathrm{THz}$.
+
+  - id: W-7.1-06
+    level: mid
+    objectives: [OBJ-7.1-5]
+    prompt: >-
+      A fixed-end discrete chain is built to approximate a uniform continuous string of length $L = 1.00\,\mathrm{m}$ and wave speed $c = 20.0\,\mathrm{m\,s^{-1}}$ ($\omega_p^\infty = p\pi c/L = 20\pi p\,\mathrm{rad\,s^{-1}}$).
+      (a) Using the continuum relative-error formula $\varepsilon(p, N) \approx \dfrac{(p\pi)^2}{24(N+1)^2}$, determine the **minimum integer number of masses** $N$ required so that the fundamental mode ($p = 1$) agrees with $\omega_1^\infty$ to within $0.10\%$ ($\varepsilon \le 1.0 \times 10^{-3}$).
+      (b) For that exact $N$, compute the relative error of mode $p = 5$ (both from the $p^2$ scaling and from the exact sine formula) and confirm that mode $5$ is roughly $25$ times worse than mode $1$.
+    answer: >-
+      (a) $N_{\min} = 20$ masses (giving $\varepsilon(1, 20) = 0.0932\% \le 0.10\%$, whereas $N = 19$ gives $0.103\%$). (b) $\varepsilon(5, 20) \approx 25 \times 0.0932\% = 2.33\%$ (exact sine gives $2.31\%$, $24.8\times$ larger than mode $1$).
+    solution:
+      - kind: law
+        text: >-
+          For $p \ll N$, the relative shortfall of mode $p$ below $\omega_p^\infty$ is $\varepsilon(p, N) = 1 - \dfrac{\sin x_p}{x_p} \approx \dfrac{x_p^2}{6} = \dfrac{(p\pi)^2}{24(N+1)^2}$, where $x_p = \dfrac{p\pi}{2(N+1)}$.
+      - kind: substitution
+        text: >-
+          (a) Setting $p = 1$ and $\varepsilon(1, N) \le 0.0010$:
+          $\dfrac{\pi^2}{24(N+1)^2} \le 0.0010 \implies (N+1)^2 \ge \dfrac{\pi^2}{0.024} = 411.23 \implies N + 1 \ge 20.28$.
+          Thus the smallest integer is $N + 1 = 21$, i.e. $N = 20$ masses!
+          Direct check: at $N = 19$, $\varepsilon(1, 19) = \pi^2/(24 \times 400) = 0.103\% > 0.10\%$; at $N = 20$, $x_1 = \pi/42 = 0.07480$, giving $\varepsilon(1, 20) = 1 - \sin(x_1)/x_1 = 0.0932\% \le 0.10\%$.
+          (b) At $N = 20$ and $p = 5$, quadratic scaling predicts $\varepsilon(5, 20) \approx 5^2\,\varepsilon(1, 20) = 25 \times 0.09325\% = 2.33\%$.
+          Exact sine check: $x_5 = 5\pi/42 = 0.37400\,\mathrm{rad}$, $\sin(0.37400) = 0.36534$, so $\varepsilon_{\mathrm{exact}}(5, 20) = 1 - 0.36534/0.37400 = 0.02315 = 2.31\%$ — $24.8$ times worse than mode $1$ (the tiny $0.8\%$ difference from $25\times$ comes from the next Taylor term $-x_5^4/120$).
+      - kind: result
+        text: >-
+          (a) $N_{\min} = 20$ ($\varepsilon(1, 20) = 0.0932\%$); (b) at $N = 20$, mode $5$ has error $2.31\%$ ($\approx 25\times$ mode $1$'s error, matching $\varepsilon \propto p^2/(N+1)^2$).
+
+  - id: W-7.1-07
+    level: mid
+    qualitative: true
+    objectives: [OBJ-7.1-1, OBJ-7.1-2]
+    prompt: >-
+      Consider the unequal-mass coupled pair from Module 06 with $M = \operatorname{diag}(m, 2m)$ and $k_c = k$, whose two normal-mode eigenvectors are $\mathbf{a}_- = \left(1,\, \dfrac{1 + \sqrt{3}}{2}\right)^T$ and $\mathbf{a}_+ = \left(1,\, \dfrac{1 - \sqrt{3}}{2}\right)^T$ at distinct frequencies $\omega_- \ne \omega_+$.
+      (a) Compute both the ordinary Euclidean dot product $\mathbf{a}_- \cdot \mathbf{a}_+$ and the mass-weighted inner product $\mathbf{a}_-^T M \mathbf{a}_+$ explicitly.
+      (b) Using only $K\mathbf{a}_p = \omega_p^2 M\mathbf{a}_p$ and the symmetry of $M$ and $K$, prove that $\mathbf{a}_p^T M \mathbf{a}_q = 0$ holds for **every** pair of distinct-frequency modes in any conservative coupled system, and explain what goes wrong if you omit $M$ when projecting initial conditions onto the modes.
+    answer: >-
+      (a) $\mathbf{a}_- \cdot \mathbf{a}_+ = +\tfrac12 \ne 0$, whereas $\mathbf{a}_-^T M \mathbf{a}_+ = m(1 - 1) = 0$. (b) Subtracting $\mathbf{a}_p^T K \mathbf{a}_q = \omega_q^2 \mathbf{a}_p^T M \mathbf{a}_q$ from $\mathbf{a}_q^T K \mathbf{a}_p = \omega_p^2 \mathbf{a}_q^T M \mathbf{a}_p$ gives $(\omega_p^2 - \omega_q^2)\mathbf{a}_p^T M \mathbf{a}_q = 0 \implies \mathbf{a}_p^T M \mathbf{a}_q = 0$; omitting $M$ mixes modes because $\mathbf{a}_p^T \mathbf{a}_q \ne 0$.
+    solution:
+      - kind: law
+        text: >-
+          Normal modes satisfy $K\mathbf{a}_p = \omega_p^2 M\mathbf{a}_p$ with symmetric matrices $K^T = K$ and $M^T = M$.
+      - kind: manipulation
+        text: >-
+          (a) Ordinary Euclidean dot product:
+          $\mathbf{a}_- \cdot \mathbf{a}_+ = (1)(1) + \left(\dfrac{1 + \sqrt{3}}{2}\right)\left(\dfrac{1 - \sqrt{3}}{2}\right) = 1 + \dfrac{1 - 3}{4} = 1 - \dfrac{1}{2} = +\dfrac{1}{2} \ne 0$.
+          Mass-weighted inner product with $M = \operatorname{diag}(m, 2m)$:
+          $\mathbf{a}_-^T M \mathbf{a}_+ = m(1)(1) + 2m\left(\dfrac{1 + \sqrt{3}}{2}\right)\left(\dfrac{1 - \sqrt{3}}{2}\right) = m\left(1 + 2\left(-\dfrac{1}{2}\right)\right) = m(1 - 1) = 0$!
+          (b) General proof: left-multiply $K\mathbf{a}_p = \omega_p^2 M\mathbf{a}_p$ by $\mathbf{a}_q^T$ to get $\mathbf{a}_q^T K \mathbf{a}_p = \omega_p^2 \mathbf{a}_q^T M \mathbf{a}_p$. Write the same equation with $p \leftrightarrow q$ and transpose it (using $K^T = K$ and $M^T = M$): $\mathbf{a}_q^T K \mathbf{a}_p = \omega_q^2 \mathbf{a}_q^T M \mathbf{a}_p$. Subtracting the two equations yields
+          $(\omega_p^2 - \omega_q^2)\,\mathbf{a}_q^T M \mathbf{a}_p = 0$.
+          Whenever $\omega_p^2 \ne \omega_q^2$, we must have $\mathbf{a}_q^T M \mathbf{a}_p = 0$.
+      - kind: reasoning
+        text: >-
+          To extract $q_p(0)$ from $\mathbf{x}(0) = \sum_r q_r(0)\mathbf{a}_r$, you must kill every $r \ne p$ term. Multiplying by $\mathbf{a}_p^T M$ kills every $r \ne p$ term identically by $M$-orthogonality; multiplying by $\mathbf{a}_p^T$ alone fails because $\mathbf{a}_p^T \mathbf{a}_r \ne 0$ for unequal masses, contaminating $q_p(0)$ with pieces of the other modes and giving wrong trajectories and non-conserved "modal" energies.
+      - kind: result
+        text: >-
+          (a) $\mathbf{a}_- \cdot \mathbf{a}_+ = +1/2 \ne 0$ while $\mathbf{a}_-^T M \mathbf{a}_+ = 0$; (b) symmetry of $K$ and $M$ proves $(\omega_p^2 - \omega_q^2)\mathbf{a}_q^T M \mathbf{a}_p = 0$, making $M$ mandatory in modal projections whenever masses differ.
+
+  - id: W-7.1-08
+    level: bagrut
+    qualitative: true
+    objectives: [OBJ-7.1-2, OBJ-7.1-6]
+    prompt: >-
+      A fixed-end uniform chain of $N = 19$ equal masses ($N + 1 = 20$) is plucked into a sharp triangle at a single site $j_0$ (displacing $j_0$ by height $h$, with straight linear segments to the fixed walls $x_0 = x_{20} = 0$) and released from rest.
+      (a) Using the exact identity $\omega_p^2 q_p(0) = \mathbf{e}_p^T K \mathbf{x}(0)$ and noting that the net spring force $(K\mathbf{x}(0))_j$ vanishes at every site $j \ne j_0$, prove that $q_p(0) \propto \dfrac{e_p(j_0)}{\omega_p^2}$ and $E_p \propto \dfrac{\sin^2(p\pi j_0/20)}{\omega_p^2}$. Use this result to list which modes are **strictly absent** when plucked at the midpoint ($j_0 = 10$) versus the quarter point ($j_0 = 5$), and explain why a guitarist plucking near the bridge ($j_0 \ll 20$) hears a much brighter tone.
+      (b) Contrast the long-time evolution of the modal energies $E_p(t)$ in this strictly linear chain with what occurs when a weak quadratic force nonlinearity $F = k_s\delta(1 + \alpha\delta)$ (from a cubic potential, the FPUT-$\alpha$ model) is added, stating precisely which assumption of the normal-mode model is broken.
+    answer: >-
+      (a) Because $(K\mathbf{x}(0))_j = F_0\delta_{j, j_0}$ is concentrated solely at the kink $j_0$, $q_p(0) = (F_0/\omega_p^2)e_p(j_0)$ and $E_p = \tfrac12(F_0^2/\omega_p^2)e_p^2(j_0)$: midpoint pluck ($j_0 = 10$) kills all even modes ($p = 2, 4, \dots, 18$); quarter-point pluck ($j_0 = 5$) kills only multiples of $4$ ($p = 4, 8, 12, 16$) while strongly exciting $p = 2, 3, 5, \dots$; plucking near the bridge ($j_0 \ll 20$) makes $\sin(p\pi j_0/20)$ climb with $p$ up to $p \sim 10/j_0$, boosting high-frequency overtones relative to $p = 1$. (b) In the linear chain every $E_p$ stays constant forever; adding $\alpha \ne 0$ breaks **linearity**, coupling the modes so energy leaks into higher modes — yet FPUT discovered near-recurrence back to mode $1$ rather than rapid thermal equipartition.
+    solution:
+      - kind: law
+        text: >-
+          Because $K\mathbf{e}_p = \omega_p^2 M\mathbf{e}_p$ and $K^T = K$, left-multiplying by $\mathbf{x}^T(0)$ gives $\omega_p^2 q_p(0) = \omega_p^2 \mathbf{e}_p^T M \mathbf{x}(0) = \mathbf{e}_p^T K \mathbf{x}(0)$, and from rest $E_p = \tfrac12\omega_p^2 q_p^2(0)$.
+      - kind: manipulation
+        text: >-
+          (a) On each straight segment of the plucked triangle ($0 \le j \le j_0$ and $j_0 \le j \le 20$), adjacent extensions are equal, so the left and right spring forces cancel identically at every mass $j \ne j_0$: $(K\mathbf{x}(0))_j = 0$ for all $j \ne j_0$! Only the kink mass $j = j_0$ feels a nonzero net restoring force $F_0 = (K\mathbf{x}(0))_{j_0} = k_s h\!\left(\dfrac{1}{j_0} + \dfrac{1}{20 - j_0}\right)$.
+          Therefore the sum $\mathbf{e}_p^T K \mathbf{x}(0)$ collapses to a **single term**:
+          $\omega_p^2 q_p(0) = F_0\,e_p(j_0) \implies q_p(0) = \dfrac{F_0}{\omega_p^2}\,e_p(j_0)$,
+          and the modal energy is
+          $E_p = \tfrac12\omega_p^2 q_p^2(0) = \dfrac{F_0^2}{2\omega_p^2}\,e_p^2(j_0) \propto \dfrac{\sin^2(p\pi j_0/20)}{\omega_p^2}$.
+          Immediately: any mode with a **node** at the pluck point ($\sin(p\pi j_0/20) = 0$) receives **strictly zero** energy!
+          - Midpoint pluck ($j_0 = 10$): $\sin(p\pi/2) = 0$ for all even $p \in \{2, 4, 6, \dots, 18\}$ (half the spectrum missing; $p = 1$ carries $\approx 81\%$ of $E_{\mathrm{tot}}$, producing a warm, hollow tone).
+          - Quarter-point pluck ($j_0 = 5$): $\sin(p\pi/4) = 0$ only for multiples of $4$ ($p \in \{4, 8, 12, 16\}$), while $p = 2$ now receives $\approx 50\%$ as much energy as $p = 1$ (since $\sin^2(\pi/2)/\sin^2(\pi/4) = 2$ and $\omega_1^2/\omega_2^2 \approx 1/4$).
+          - Near the bridge ($j_0 = 1$ or $2$): for low $p$, $\sin(p\pi j_0/20) \approx p\pi j_0/20$ grows linearly with $p$, cancelling the $1/\omega_p^2 \propto 1/p^2$ decay so $E_p$ stays nearly **flat** across many overtones — producing the bright, metallic timbre heard when plucking near a guitar bridge!
+      - kind: reasoning
+        text: >-
+          (b) In the strictly linear model ($\alpha = 0$), the equations decouple completely and every $E_p(t)$ remains frozen for all time. Adding the quadratic force term $k_s\alpha\delta^2$ (cubic potential) violates **linearity** (superposition fails): the linear modes are no longer independent eigenstates, and quadratic cross terms of the form $q_p q_r$ appear in the equations of motion. Starting in mode $1$ now leaks energy into modes $2, 3, 4, \dots$; astonishingly, instead of equalizing across all modes as statistical equipartition predicted, Fermi, Pasta, Ulam, and Tsingou found that the energy periodically gathers back into mode $1$ (FPUT recurrence).
+      - kind: result
+        text: >-
+          (a) $E_p \propto \sin^2(p\pi j_0/20)/\omega_p^2$: midpoint pluck kills all even $p$, quarter-point kills multiples of $4$, and plucking near the bridge flattens low-overtone energy decay for a brighter timbre; (b) $\alpha \ne 0$ breaks linearity, enabling mode-to-mode energy transfer and FPUT recurrence.
+
+  - id: W-7.1-09
+    level: bagrut
+    objectives: [OBJ-7.1-1, OBJ-7.1-3]
+    prompt: >-
+      Consider a **fixed–free** uniform chain of $N$ identical masses $m$ and $N$ identical springs $k_s$ (mass $1$ is anchored to a rigid left wall by a spring $k_s$, while mass $N$ has no spring on its right).
+      (a) Express the left and right boundary conditions using phantom sites $x_0 = 0$ and $x_{N+1} = x_N$, and prove that $a_p(j) = \sin\!\left(\dfrac{(2p - 1)\pi j}{2N + 1}\right)$ ($p = 1, 2, \dots, N$) solves both boundaries and the interior recursion with $\omega_p = 2\sqrt{\dfrac{k_s}{m}}\sin\!\left(\dfrac{(2p - 1)\pi}{2(2N + 1)}\right)$.
+      (b) For $N = 2$ ($m = 1.0\,\mathrm{kg}$, $k_s = 10\,\mathrm{N\,m^{-1}}$), compute both exact frequencies $\omega_1, \omega_2$ from the closed form and verify them directly against $\det(K - \omega^2 M) = 0$. Also verify the continuum limit $p \ll N$ with length $L = (N + \tfrac12)a$.
+    answer: >-
+      (a) $a_p(0) = 0$ and $(2N+1)\theta_p = (2p-1)\pi \implies \sin((N+1)\theta_p) = \sin(N\theta_p)$, giving $\omega_p = 2\sqrt{k_s/m}\sin\!\left(\dfrac{(2p-1)\pi}{2(2N+1)}\right)$. (b) For $N = 2$: $\omega_1 = \sqrt{5(3-\sqrt{5})} = 1.95\,\mathrm{rad\,s^{-1}}$ and $\omega_2 = \sqrt{5(3+\sqrt{5})} = 5.12\,\mathrm{rad\,s^{-1}}$, matching $\lambda^2 - 3\lambda + 1 = 0$ identically; for $p \ll N$, $\omega_p \to \dfrac{(2p-1)\pi c}{2L}$ (odd quarter-wave harmonics).
+    solution:
+      - kind: law
+        text: >-
+          Every mass $j = 1, \dots, N$ obeys the uniform interior equation $m\ddot{x}_j = k_s(x_{j-1} - 2x_j + x_{j+1})$ provided the left wall fixes $x_0 = 0$ and the free right end has zero force from the phantom spring ($k_s(x_{N+1} - x_N) = 0 \iff x_{N+1} = x_N$).
+      - kind: manipulation
+        text: >-
+          (a) Substituting $x_j(t) = a(j)\cos(\omega t)$ gives $(2 - m\omega^2/k_s)a(j) = a(j-1) + a(j+1)$ with $a(0) = 0$ and $a(N+1) = a(N)$.
+          Try $a_p(j) = \sin(j\theta_p)$ with $\theta_p = \dfrac{(2p - 1)\pi}{2N + 1}$ ($p = 1, \dots, N$):
+          - Left boundary: $a_p(0) = \sin(0) = 0$ identically.
+          - Right boundary: note that $(N+1)\theta_p + N\theta_p = (2N + 1)\theta_p = (2p - 1)\pi$. Since $\sin((2p - 1)\pi - \alpha) = \sin\alpha$ for every integer $p$, we have $\sin((N+1)\theta_p) = \sin((2p - 1)\pi - N\theta_p) = \sin(N\theta_p)$, so $a_p(N+1) = a_p(N)$ identically!
+          - Interior recursion: as for any sampled sine, $a_p(j-1) + a_p(j+1) = 2\cos(\theta_p)\,a_p(j)$, forcing
+          $\dfrac{m\omega_p^2}{k_s} = 2(1 - \cos\theta_p) = 4\sin^2\!\left(\dfrac{\theta_p}{2}\right) \implies \omega_p = 2\sqrt{\dfrac{k_s}{m}}\sin\!\left(\dfrac{(2p - 1)\pi}{2(2N + 1)}\right)$.
+          (b) For $N = 2$: $M = m\mathbf{I}$ and $K = k_s\begin{pmatrix} 2 & -1 \\ -1 & 1 \end{pmatrix}$ (mass $2$ touches only one spring). Setting $\lambda = m\omega^2/k_s$:
+          $\det(K - \omega^2 M) = 0 \implies (2 - \lambda)(1 - \lambda) - 1 = \lambda^2 - 3\lambda + 1 = 0 \implies \lambda_{1,2} = \dfrac{3 \mp \sqrt{5}}{2}$.
+          Checking the closed form at $N = 2$ ($2N + 1 = 5$):
+          - $p = 1$: $4\sin^2(\pi/10) = 4\left(\dfrac{\sqrt{5}-1}{4}\right)^2 = \dfrac{6 - 2\sqrt{5}}{4} = \dfrac{3 - \sqrt{5}}{2} = 0.3820$,
+          - $p = 2$: $4\sin^2(3\pi/10) = 4\left(\dfrac{\sqrt{5}+1}{4}\right)^2 = \dfrac{6 + 2\sqrt{5}}{4} = \dfrac{3 + \sqrt{5}}{2} = 2.6180$ — exact algebraic match!
+      - kind: substitution
+        text: >-
+          With $k_s/m = 10\,\mathrm{s^{-2}}$: $\omega_1 = \sqrt{3.820} = 1.95\,\mathrm{rad\,s^{-1}}$ and $\omega_2 = \sqrt{26.18} = 5.12\,\mathrm{rad\,s^{-1}}$ (golden-ratio ratio $\omega_2/\omega_1 = (1+\sqrt{5})/2 = 1.618$!).
+      - kind: limit
+        text: >-
+          Continuum limit ($p \ll N$) with effective rod length $L = (N + \tfrac12)a = \dfrac{2N + 1}{2}a$:
+          $\omega_p \approx 2\sqrt{\dfrac{k_s}{m}}\cdot\dfrac{(2p - 1)\pi}{2(2N + 1)} = \dfrac{(2p - 1)\pi a\sqrt{k_s/m}}{2(N + \tfrac12)a} = \dfrac{(2p - 1)\pi c}{2L}$
+          — the exact odd quarter-wave harmonics ($1, 3, 5, \dots$) of a clamped–free elastic rod or closed–open acoustic pipe!
+      - kind: result
+        text: >-
+          (a) $a_p(j) = \sin\!\left(\dfrac{(2p-1)\pi j}{2N+1}\right)$ and $\omega_p = 2\sqrt{\dfrac{k_s}{m}}\sin\!\left(\dfrac{(2p-1)\pi}{2(2N+1)}\right)$; (b) for $N = 2$, $\omega_1 = 1.95\,\mathrm{rad\,s^{-1}}$ and $\omega_2 = 5.12\,\mathrm{rad\,s^{-1}}$ match $\lambda^2 - 3\lambda + 1 = 0$, and $p \ll N$ recovers $\omega_p \to (2p-1)\pi c/(2L)$.
+
+  - id: W-7.1-10
+    level: bagrut
+    objectives: [OBJ-7.1-4, OBJ-7.1-1]
+    prompt: >-
+      A semi-infinite uniform chain ($j = 1, 2, 3, \dots$; masses $m$, springs $k_s$, spacing $a$, cutoff $\omega_{\max} = 2\sqrt{k_s/m}$) acts as a **mechanical low-pass filter** when its left boundary $j = 0$ is driven sinusoidally at $x_0(t) = A\cos(\omega t)$.
+      (a) In the **passband** ($\omega < \omega_{\max}$), substitute the right-travelling wave $x_j(t) = A\cos(kja - \omega t)$ into $m\ddot{x}_j = k_s(x_{j-1} - 2x_j + x_{j+1})$ to show $\sin(ka/2) = \omega/\omega_{\max}$, and find the phase lag $ka$ per mass at $\omega = \tfrac12\omega_{\max}$ and as $\omega \to \omega_{\max}^-$.
+      (b) In the **stopband** ($\omega > \omega_{\max}$), substitute the complex wavenumber $k = \pi/a + \ii\kappa$ ($\kappa > 0$) to obtain the alternating evanescent steady state $x_j(t) = A(-1)^j e^{-\kappa j a}\cos(\omega t)$ satisfying $\cosh(\kappa a/2) = \omega/\omega_{\max}$, and compute the exact per-mass amplitude attenuation factor $e^{-\kappa a}$ when the chain is driven at $\omega = 1.25\,\omega_{\max}$.
+    answer: >-
+      (a) $\sin(ka/2) = \omega/\omega_{\max}$: $ka = \pi/3$ ($60^\circ$ lag per mass) at $\omega = \tfrac12\omega_{\max}$, and $ka \to \pi$ ($180^\circ$, exact antiphase) as $\omega \to \omega_{\max}^-$. (b) $\cosh(\kappa a/2) = \omega/\omega_{\max}$; at $\omega = 1.25\,\omega_{\max}$, $e^{\kappa a/2} = 2$ exactly, giving $e^{-\kappa a} = 1/4 = 0.25$ (every mass has one-fourth the amplitude of its left neighbor).
+    solution:
+      - kind: law
+        text: >-
+          Every site $j \ge 1$ obeys $m\ddot{x}_j = k_s(x_{j-1} - 2x_j + x_{j+1})$, driven at $x_0(t) = A\cos(\omega t) = \Real(A e^{-\ii\omega t})$.
+      - kind: manipulation
+        text: >-
+          (a) Passband ($\omega < \omega_{\max}$): trying $x_j(t) = \Real(A e^{\ii(kja - \omega t)})$ gives
+          $-m\omega^2 = k_s(e^{-\ii ka} - 2 + e^{\ii ka}) = -4k_s\sin^2(ka/2) \implies \sin\!\left(\dfrac{ka}{2}\right) = \dfrac{\omega}{2\sqrt{k_s/m}} = \dfrac{\omega}{\omega_{\max}}$.
+          Because $0 < \omega/\omega_{\max} < 1$, $k \in (0, \pi/a)$ is purely real, so the wave propagates down the chain with unattenuated amplitude $A$ and phase lag $ka$ per mass:
+          - At $\omega = \tfrac12\omega_{\max}$: $\sin(ka/2) = 1/2 \implies ka/2 = \pi/6 \implies ka = \pi/3$ ($60^\circ$ per mass).
+          - As $\omega \to \omega_{\max}^-$: $\sin(ka/2) \to 1 \implies ka \to \pi$ ($180^\circ$, adjacent masses in exact antiphase).
+          (b) Stopband ($\omega > \omega_{\max}$): no real $k$ satisfies $\sin(ka/2) = \omega/\omega_{\max} > 1$. Setting $k = \pi/a + \ii\kappa$ ($\kappa > 0$) gives
+          $e^{\ii kja} = e^{\ii\pi j} e^{-\kappa ja} = (-1)^j e^{-\kappa ja}$,
+          so $x_j(t) = \Real\!\left[A(-1)^j e^{-\kappa ja} e^{-\ii\omega t}\right] = A(-1)^j e^{-\kappa ja}\cos(\omega t)$ (all masses oscillate in phase or exact antiphase with the driver, decaying exponentially into the chain!).
+          Meanwhile $\sin\!\left(\dfrac{ka}{2}\right) = \sin\!\left(\dfrac{\pi}{2} + \dfrac{\ii\kappa a}{2}\right) = \cos\!\left(\dfrac{\ii\kappa a}{2}\right) = \cosh\!\left(\dfrac{\kappa a}{2}\right)$, yielding
+          $\cosh\!\left(\dfrac{\kappa a}{2}\right) = \dfrac{\omega}{\omega_{\max}}$.
+      - kind: substitution
+        text: >-
+          At $\omega = 1.25\,\omega_{\max} = \dfrac{5}{4}\omega_{\max}$: let $u \equiv e^{\kappa a/2} > 1$. Then
+          $\dfrac{u + u^{-1}}{2} = \dfrac{5}{4} \implies 2u^2 - 5u + 2 = 0 \implies (2u - 1)(u - 2) = 0$.
+          Since $u > 1$, we get $u = e^{\kappa a/2} = 2$ **exactly**, so $e^{\kappa a} = u^2 = 4$ and the exact per-mass attenuation factor is
+          $e^{-\kappa a} = \dfrac{1}{4} = 0.25$!
+          (After just $5$ masses, the amplitude has already dropped by a factor of $4^5 = 1024$ — illustrating why a discrete lattice is a sharp low-pass mechanical filter!)
+      - kind: limit
+        text: >-
+          As $\omega \to \omega_{\max}^+$, $\cosh(\kappa a/2) \to 1 \implies \kappa \to 0^+$ (penetration depth $1/\kappa \to \infty$, matching the passband edge); as $\omega \gg \omega_{\max}$, $e^{-\kappa a} \approx (\omega_{\max}/(2\omega))^2 \to 0$ (inertia blocks high-frequency shaking almost completely at mass $1$).
+      - kind: result
+        text: >-
+          (a) $\sin(ka/2) = \omega/\omega_{\max}$ ($ka = \pi/3$ at $\omega_{\max}/2$, $ka \to \pi$ at $\omega_{\max}$); (b) $\cosh(\kappa a/2) = \omega/\omega_{\max}$, giving exact per-mass attenuation $e^{-\kappa a} = 1/4 = 0.25$ at $\omega = 1.25\,\omega_{\max}$.
+
+challenge:
+  - id: W-7.1-c1
+    stars: 1
+    objectives: [OBJ-7.1-1, OBJ-7.1-4]
+    prompt: >-
+      Consider an infinite 1D **diatomic crystal** made of alternating masses $m_1 < m_2$ linked by identical springs of stiffness $k_s$ at nearest-neighbor spacing $a$ (so the repeating unit cell has length $d = 2a$). Label the displacement of mass $m_2$ in cell $n$ by $u_n(t)$ (at position $2na$) and mass $m_1$ in cell $n$ by $v_n(t)$ (at position $(2n+1)a$).
+      (a) Write the two coupled equations of motion for $u_n$ and $v_n$, substitute the Bloch-wave ansatz $u_n = U e^{\ii(2kna - \omega t)}$ and $v_n = V e^{\ii(k(2n+1)a - \omega t)}$, and derive the exact two-branch dispersion relation
+      $\omega_\pm^2(k) = k_s\left(\dfrac{1}{m_1} + \dfrac{1}{m_2}\right) \pm k_s\sqrt{\left(\dfrac{1}{m_1} + \dfrac{1}{m_2}\right)^2 - \dfrac{4\sin^2(ka)}{m_1 m_2}}$.
+      (b) Evaluate both the **acoustic** ($\omega_-$) and **optical** ($\omega_+$) branches and their amplitude ratios $V/U$ at $k = 0$ and at the Brillouin zone edge $k = \pi/(2a)$, identifying the **forbidden frequency gap** $(\sqrt{2k_s/m_2},\, \sqrt{2k_s/m_1})$ where no wave can propagate.
+      (c) Check two physical limits: (i) long wavelengths $ka \ll 1$ on the acoustic branch (finding the sound speed $c$ in terms of the average mass $(m_1+m_2)/2$), and (ii) equal masses $m_1 = m_2 = m$ (showing how the gap closes and the optical branch unfolds back into the upper half of the monatomic chain's dispersion curve).
+    answer: >-
+      (a) $\det\begin{pmatrix} 2k_s - m_2\omega^2 & -2k_s\cos(ka) \\ -2k_s\cos(ka) & 2k_s - m_1\omega^2 \end{pmatrix} = 0$ gives the quoted $\omega_\pm^2(k)$. (b) At $k = 0$: $\omega_- = 0$ ($V = U$, rigid translation) and $\omega_+ = \sqrt{2k_s/\mu}$ ($m_2 U + m_1 V = 0$, opposing stretch at fixed cell COM, with $\mu = m_1 m_2/(m_1+m_2)$); at $k = \pi/(2a)$: $\omega_- = \sqrt{2k_s/m_2}$ ($V = 0$, heavy masses only) and $\omega_+ = \sqrt{2k_s/m_1}$ ($U = 0$, light masses only), opening the forbidden gap $(\sqrt{2k_s/m_2}, \sqrt{2k_s/m_1})$. (c) $c = a\sqrt{2k_s/(m_1+m_2)}$; for $m_1 = m_2 = m$ the gap closes and $\omega_+ = 2\sqrt{k_s/m}\cos(ka/2)$ is the folded upper half of $2\sqrt{k_s/m}\sin(ka/2)$.
+    solution:
+      - kind: law
+        text: >-
+          Newton's second law for the two masses in cell $n$ reads $m_2\ddot{u}_n = k_s(v_n + v_{n-1} - 2u_n)$ and $m_1\ddot{v}_n = k_s(u_{n+1} + u_n - 2v_n)$.
+      - kind: manipulation
+        text: >-
+          (a) Substituting $u_n = U e^{\ii(2kna - \omega t)}$ and $v_n = V e^{\ii(k(2n+1)a - \omega t)}$:
+          $v_n + v_{n-1} = V e^{\ii(2kna - \omega t)}(e^{\ii ka} + e^{-\ii ka}) = 2V\cos(ka)\,e^{\ii(2kna - \omega t)}$,
+          and identically $u_{n+1} + u_n = 2U\cos(ka)\,e^{\ii(k(2n+1)a - \omega t)}$.
+          Dividing out the common phase factors yields the $2 \times 2$ homogeneous system:
+          $\begin{pmatrix} 2k_s - m_2\omega^2 & -2k_s\cos(ka) \\ -2k_s\cos(ka) & 2k_s - m_1\omega^2 \end{pmatrix}\begin{pmatrix} U \\ V \end{pmatrix} = \mathbf{0}$.
+          Setting the determinant to zero and using $1 - \cos^2(ka) = \sin^2(ka)$:
+          $m_1 m_2 \omega^4 - 2k_s(m_1 + m_2)\omega^2 + 4k_s^2\sin^2(ka) = 0 \implies \omega^4 - 2k_s\left(\dfrac{1}{m_1} + \dfrac{1}{m_2}\right)\omega^2 + \dfrac{4k_s^2}{m_1 m_2}\sin^2(ka) = 0$.
+          Solving the quadratic in $\omega^2$ yields
+          $\omega_\pm^2(k) = k_s\left(\dfrac{1}{m_1} + \dfrac{1}{m_2}\right) \pm k_s\sqrt{\left(\dfrac{1}{m_1} + \dfrac{1}{m_2}\right)^2 - \dfrac{4\sin^2(ka)}{m_1 m_2}}$.
+          (b) At $k = 0$ ($\sin(ka) = 0, \cos(ka) = 1$):
+          - Acoustic branch ($-$): $\omega_-(0) = 0$, and row 1 gives $2k_s(U - V) = 0 \implies V = U$ (all atoms move rigidly in phase).
+          - Optical branch ($+$): $\omega_+(0) = \sqrt{2k_s\left(\dfrac{1}{m_1} + \dfrac{1}{m_2}\right)} = \sqrt{\dfrac{2k_s}{\mu}}$ (where $\mu = \dfrac{m_1 m_2}{m_1 + m_2}$ is the reduced mass), and row 1 gives $-\dfrac{2k_s m_2}{m_1}U - 2k_s V = 0 \implies m_2 U + m_1 V = 0$ (adjacent atoms move in exact antiphase keeping each unit cell's center of mass stationary — in an ionic crystal like $\mathrm{NaCl}$, opposite charges oscillating against each other couple strongly to infrared light, hence the name "optical" branch!).
+          At the zone edge $k = \pi/(2a)$ ($\sin(ka) = 1, \cos(ka) = 0$): the $2 \times 2$ matrix is already **diagonal**!
+          - Acoustic top: $\omega_-(\pi/(2a)) = \sqrt{\dfrac{2k_s}{m_2}}$ with $V = 0$ (light masses stationary, heavy masses oscillating in alternating cells).
+          - Optical bottom: $\omega_+(\pi/(2a)) = \sqrt{\dfrac{2k_s}{m_1}}$ with $U = 0$ (heavy masses stationary, light masses oscillating in alternating cells).
+          For every frequency inside the **forbidden gap** $\sqrt{2k_s/m_2} < \omega < \sqrt{2k_s/m_1}$, $\sin^2(ka) > 1$ has no real $k$, so waves are purely evanescent and cannot propagate.
+      - kind: limit
+        text: >-
+          (i) Long-wavelength acoustic limit ($ka \ll 1$): let $S = \dfrac{1}{m_1} + \dfrac{1}{m_2} = \dfrac{m_1 + m_2}{m_1 m_2}$. Expanding the square root $\sqrt{S^2 - \dfrac{4k^2a^2}{m_1 m_2}} \approx S - \dfrac{2k^2a^2}{m_1 m_2 S}$ gives
+          $\omega_-^2 \approx \dfrac{2k_s a^2}{m_1 + m_2}k^2 \implies c = a\sqrt{\dfrac{2k_s}{m_1 + m_2}} = \sqrt{\dfrac{k_s a}{\bar\mu}}$,
+          where $\bar\mu = \dfrac{m_1 + m_2}{2a}$ is the average linear mass density!
+          (ii) Equal masses ($m_1 = m_2 = m$): the gap $[\sqrt{2k_s/m}, \sqrt{2k_s/m}]$ collapses to zero width, and $\omega_\pm^2(k) = \dfrac{2k_s}{m}(1 \pm |\cos(ka)|)$ gives $\omega_- = 2\sqrt{k_s/m}\sin(ka/2)$ and $\omega_+ = 2\sqrt{k_s/m}\cos(ka/2) = 2\sqrt{k_s/m}\sin\!\left((\pi/a - k)a/2\right)$ on $[0, \pi/(2a)]$ — simply the upper half $[\pi/(2a), \pi/a]$ of the monatomic sine arch folded back into the smaller unit-cell Brillouin zone!
+      - kind: result
+        text: >-
+          $\omega_\pm^2(k) = k_s\left(\tfrac{1}{m_1} + \tfrac{1}{m_2}\right) \pm k_s\sqrt{\left(\tfrac{1}{m_1} + \tfrac{1}{m_2}\right)^2 - \tfrac{4\sin^2(ka)}{m_1 m_2}}$, with acoustic sound speed $c = a\sqrt{2k_s/(m_1+m_2)}$, optical frequency $\sqrt{2k_s/\mu}$ at $k = 0$, forbidden gap $(\sqrt{2k_s/m_2}, \sqrt{2k_s/m_1})$ at $k = \pi/(2a)$, and smooth zone-folding back to the monatomic chain when $m_1 = m_2$.
+    source:
+      name: 'MIT 8.03SC Physics III: Vibrations and Waves (OpenCourseWare)'
+      year: 2016
+      problem: 'Unit II, Lecture 7 & Problem Set 4: Normal Modes and Dispersion Relation of a Diatomic Chain'
+      url: 'https://ocw.mit.edu/courses/8-03sc-physics-iii-vibrations-and-waves-fall-2016/'
+      verified: '2026-12-04'
+      adapted: true
+
+  - id: W-7.1-c2
+    stars: 2
+    objectives: [OBJ-7.1-1, OBJ-7.1-2, OBJ-7.1-3]
+    prompt: >-
+      A periodic ring of $N$ beads joined by $N$ identical springs of stiffness $k_s$ has twofold degenerate normal-mode pairs $\omega_r = 2\sqrt{k_s/m}\sin(\pi r/N)$ ($0 < r < N/2$) when all beads share mass $m$. Now break rotational symmetry by replacing a **single** bead (bead $j = N$) with a heavier bead of mass $M_N = (1 + \varepsilon)m$ ($\varepsilon > 0$).
+      (a) Take $N = 4$ explicitly ($M = m\operatorname{diag}(1, 1, 1, 1 + \varepsilon)$). Use reflection symmetry across the diameter through beads $2$ and $4$ ($x_1 \leftrightarrow x_3$) to prove that the odd mode $\mathbf{a}_{\mathrm{odd}} = (1, 0, -1, 0)^T$ has $\omega_{\mathrm{odd}} = \sqrt{2k_s/m}$ **strictly independent of $\varepsilon$** (to all orders!), while the remaining nonzero even-mode eigenvalues $\lambda = m\omega^2/k_s$ obey the exact quadratic $(1 + \varepsilon)\lambda^2 - (6 + 4\varepsilon)\lambda + (8 + 2\varepsilon) = 0$.
+      (b) Expand the perturbed even-mode root around $\lambda = 2$ for small $\varepsilon \ll 1$ to show that the heavy bead splits the $r = \pm 1$ degeneracy by $\dfrac{\omega_{\mathrm{odd}} - \omega_{\mathrm{even}}}{\omega_1} \approx \dfrac{\varepsilon}{4}$. Then generalize to an arbitrary $N$-bead ring using the standing-wave pair $s_j \propto \sin(2\pi r j/N)$ and $c_j \propto \cos(2\pi r j/N)$ (with Rayleigh's quotient $\omega^2 = \mathbf{a}^T K \mathbf{a}/(\mathbf{a}^T M \mathbf{a})$) to prove that **every** degenerate pair splits by $\dfrac{\Delta\omega_r}{\omega_r} \approx \dfrac{\varepsilon}{N}$.
+      (c) Check two exact limits of your $N = 4$ quadratic: (i) $\varepsilon \to 0$ (uniform periodic ring) and (ii) $\varepsilon \to \infty$ (the heavy bead becomes an immovable fixed wall — verify that the three nonzero frequencies become the exact spectrum of a $3$-mass **fixed-end** chain!).
+    answer: >-
+      (a) $\mathbf{a}_{\mathrm{odd}} = (1, 0, -1, 0)^T$ places a node on heavy bead $4$ ($a_4 = 0$), keeping $\omega_{\mathrm{odd}} = \sqrt{2k_s/m}$ exact for all $\varepsilon$; factoring $\lambda = 0$ from the even block gives $(1+\varepsilon)\lambda^2 - (6+4\varepsilon)\lambda + (8+2\varepsilon) = 0$. (b) $\lambda_{\mathrm{even}} = 2 - \varepsilon + O(\varepsilon^2) \implies \Delta\omega_1/\omega_1 \approx \varepsilon/4$; for general $N$, $s_N = 0$ stays unshifted while $c_N^2 = 2/(Nm)$ lowers $\omega_{r,\cos}^2 \approx \omega_r^2/(1 + 2\varepsilon/N)$, yielding $\Delta\omega_r/\omega_r \approx \varepsilon/N$. (c) $\varepsilon \to 0$ gives $\lambda \in \{0, 2, 2, 4\}$ (periodic ring); $\varepsilon \to \infty$ gives $\lambda^2 - 4\lambda + 2 = 0 \implies \lambda \in \{2-\sqrt{2},\, 2,\, 2+\sqrt{2}\}$ (exact $3$-mass fixed-end chain!).
+    solution:
+      - kind: law
+        text: >-
+          For the $4$-bead ring with $M = m\operatorname{diag}(1, 1, 1, 1 + \varepsilon)$ and $K = k_s\begin{pmatrix} 2 & -1 & 0 & -1 \\ -1 & 2 & -1 & 0 \\ 0 & -1 & 2 & -1 \\ -1 & 0 & -1 & 2 \end{pmatrix}$, normal modes satisfy $(K - \omega^2 M)\mathbf{a} = \mathbf{0}$.
+      - kind: manipulation
+        text: >-
+          (a) Because the system is invariant under swapping beads $1 \leftrightarrow 3$ (keeping beads $2$ and $4$ fixed), every non-degenerate mode is either odd ($a_3 = -a_1, a_2 = a_4 = 0$) or even ($a_3 = a_1$).
+          - **Odd mode:** $\mathbf{a}_{\mathrm{odd}} = (1, 0, -1, 0)^T$. Since $a_4 = 0$, the heavy bead sits on a **node** and never moves, so its extra mass $\varepsilon m$ exerts zero inertial force! Directly, $K\mathbf{a}_{\mathrm{odd}} = 2k_s(1, 0, -1, 0)^T = \dfrac{2k_s}{m}M\mathbf{a}_{\mathrm{odd}} \implies \omega_{\mathrm{odd}} = \sqrt{\dfrac{2k_s}{m}}$ identically for **every** $\varepsilon \ge 0$.
+          - **Even modes:** set $\mathbf{a} = (a_1, a_2, a_1, a_4)^T$ and $\lambda = m\omega^2/k_s$. The three distinct rows read:
+          row 1: $(2 - \lambda)a_1 - a_2 - a_4 = 0$;
+          row 2: $-2a_1 + (2 - \lambda)a_2 = 0 \implies a_2 = \dfrac{2a_1}{2 - \lambda}$;
+          row 4: $-2a_1 + [2 - (1 + \varepsilon)\lambda]a_4 = 0 \implies a_4 = \dfrac{2a_1}{2 - (1 + \varepsilon)\lambda}$.
+          Substituting $a_2$ and $a_4$ into row 1 and clearing denominators:
+          $(2 - \lambda)^2[2 - (1 + \varepsilon)\lambda] - 2[2 - (1 + \varepsilon)\lambda] - 2(2 - \lambda) = 0$.
+          Expanding gives $-(1 + \varepsilon)\lambda^3 + (6 + 4\varepsilon)\lambda^2 - (8 + 2\varepsilon)\lambda = 0$.
+          Factoring out the exact rigid-rotation zero mode $\lambda = 0$ (shape $(1, 1, 1, 1)^T$) leaves the exact quadratic for the two nonzero even modes:
+          $(1 + \varepsilon)\lambda^2 - (6 + 4\varepsilon)\lambda + (8 + 2\varepsilon) = 0$.
+          (b) For small $\varepsilon \ll 1$, set $\lambda = 2 - \delta$ ($\delta = O(\varepsilon)$) in the quadratic:
+          $(1 + \varepsilon)(4 - 4\delta) - (6 + 4\varepsilon)(2 - \delta) + (8 + 2\varepsilon) + O(\varepsilon^2) = 0 \implies 2\delta - 2\varepsilon + O(\varepsilon^2) = 0 \implies \delta = \varepsilon$.
+          Hence $\lambda_{\mathrm{even}} = 2 - \varepsilon + O(\varepsilon^2)$, so $\omega_{\mathrm{even}} = \sqrt{\dfrac{2k_s}{m}}\sqrt{1 - \dfrac{\varepsilon}{2}} \approx \omega_1\left(1 - \dfrac{\varepsilon}{4}\right)$, giving fractional splitting $\dfrac{\omega_{\mathrm{odd}} - \omega_{\mathrm{even}}}{\omega_1} \approx \dfrac{\varepsilon}{4}$!
+          General $N$-bead ring: for any degenerate pair $0 < r < N/2$, reflection symmetry about bead $N$ selects the unique real $M_0$-orthonormal standing waves
+          $s_j = \sqrt{\dfrac{2}{Nm}}\sin\!\left(\dfrac{2\pi r j}{N}\right)$ and $c_j = \sqrt{\dfrac{2}{Nm}}\cos\!\left(\dfrac{2\pi r j}{N}\right)$.
+          Because $s_N = \sqrt{\dfrac{2}{Nm}}\sin(2\pi r) = 0$, the sine mode places a node on the heavy bead and stays **strictly unshifted** ($\omega_{r,\sin} = \omega_r$) to all orders in $\varepsilon$! Meanwhile, the cosine mode places an **antinode** on bead $N$ ($c_N = \sqrt{\dfrac{2}{Nm}}$), so its first-order Rayleigh quotient with $M = M_0 + \varepsilon m\,\mathbf{e}_N\mathbf{e}_N^T$ drops to
+          $\omega_{r,\cos}^2 \approx \dfrac{\mathbf{c}^T K \mathbf{c}}{\mathbf{c}^T M_0 \mathbf{c} + \varepsilon m c_N^2} = \dfrac{\omega_r^2}{1 + 2\varepsilon/N} \approx \omega_r^2\left(1 - \dfrac{2\varepsilon}{N}\right) \implies \omega_{r,\cos} \approx \omega_r\left(1 - \dfrac{\varepsilon}{N}\right)$.
+          Therefore every degenerate pair splits by $\dfrac{\Delta\omega_r}{\omega_r} = \dfrac{\omega_{r,\sin} - \omega_{r,\cos}}{\omega_r} \approx \dfrac{\varepsilon}{N}$ (matching $\varepsilon/4$ at $N = 4$!).
+      - kind: limit
+        text: >-
+          (i) $\varepsilon \to 0$: the quadratic becomes $\lambda^2 - 6\lambda + 8 = (\lambda - 2)(\lambda - 4) = 0$, recovering the exact uniform $4$-bead ring spectrum $\lambda \in \{0,\; 2,\; 2,\; 4\}$ (degeneracy restored!).
+          (ii) $\varepsilon \to \infty$ (bead $4$ becomes infinitely massive, locking $x_4 = 0$ like a rigid wall!): dividing the quadratic by $\varepsilon$ gives $\lambda^2 - 4\lambda + 2 = 0 \implies \lambda = 2 \pm \sqrt{2}$. Combining with the unshifted odd mode $\lambda = 2$ yields $\lambda \in \{2 - \sqrt{2},\; 2,\; 2 + \sqrt{2}\}$ — the **exact** spectrum of a $3$-mass fixed-end chain!
+      - kind: result
+        text: >-
+          The heavy bead lifts ring degeneracy by pinning a node of the sine mode ($\omega_{r,\sin} = \omega_r$ unshifted) and an antinode of the cosine mode ($\Delta\omega_r/\omega_r \approx \varepsilon/N$); for $N = 4$, $(1+\varepsilon)\lambda^2 - (6+4\varepsilon)\lambda + (8+2\varepsilon) = 0$ interpolates continuously from the uniform $4$-ring ($\varepsilon = 0$) to the $3$-mass fixed-end chain ($\varepsilon \to \infty$).
+    source:
+      name: 'MIT 8.03SC Physics III: Vibrations and Waves (OpenCourseWare)'
+      year: 2016
+      problem: 'Unit I–II, Lectures 5–7 & Problem Set 3: Periodic Ring Degeneracy and Symmetry Breaking by a Mass Defect'
+      url: 'https://ocw.mit.edu/courses/8-03sc-physics-iii-vibrations-and-waves-fall-2016/'
+      verified: '2026-12-04'
+      adapted: true

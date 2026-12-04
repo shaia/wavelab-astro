@@ -1,0 +1,84 @@
+# Terms introduced in lesson 8.1 (the wave equation).
+# Hebrew spellings and reject lists follow WaveLab's canonical glossary (glossary/terms.yml).
+- id: wave-equation
+  term: { en: wave equation, he: משוואת הגלים }
+  definition:
+    en: 'The linear second-order partial differential equation $\partial^2 y/\partial t^2 = v^2 \partial^2 y/\partial x^2$ governing small-slope transverse disturbances on a uniform string with $v = \sqrt{T/\mu}$.'
+    he: 'המשוואה הדיפרנציאלית החלקית הליניארית מסדר שני $\partial^2 y/\partial t^2 = v^2 \partial^2 y/\partial x^2$, המתארת הפרעות רוחביות בעלות שיפועים קטנים על מיתר אחיד במהירות $v = \sqrt{T/\mu}$.'
+  lesson: '8.1'
+- id: travelling-wave
+  term: { en: travelling wave, he: גל מתקדם }
+  reject: ['גל נודד']
+  definition:
+    en: 'A disturbance of the form $f(x - vt)$ (moving toward $+x$) or $g(x + vt)$ (moving toward $-x$) that propagates rigidly through a non-dispersive medium at speed $v$.'
+    he: 'הפרעה מהצורה $f(x - vt)$ (הנעה בכיוון $+x$) או $g(x + vt)$ (הנעה בכיוון $-x$) המתקדמת בצורה קשיחה בתווך חסר נפיצה במהירות $v$.'
+  lesson: '8.1'
+- id: pulse
+  term: { en: pulse, he: פולס }
+  reject: ['דופק']
+  definition:
+    en: 'A localized disturbance of finite spatial extent that passes through each point of the medium and returns it to equilibrium once gone.'
+    he: 'הפרעה מקומית בעלת רוחב מרחבי סופי העוברת דרך כל נקודה בתווך ומחזירה אותה לשיווי משקל לאחר שחלפה.'
+  lesson: '8.1'
+- id: wave-speed
+  term: { en: wave speed, he: מהירות הגל }
+  symbol: 'v'
+  definition:
+    en: 'The propagation speed of a disturbance, fixed solely by medium properties — $v = \sqrt{T/\mu}$ on a taut string — independent of pulse amplitude or shape.'
+    he: 'מהירות ההתקדמות של הפרעה, הנקבעת אך ורק על ידי תכונות התווך — $v = \sqrt{T/\mu}$ במיתר מתוח — ללא תלות במשרעת הפולס או בצורתו.'
+  lesson: '8.1'
+- id: linear-mass-density
+  term: { en: linear mass density, he: צפיפות מסה אורכית }
+  symbol: '\mu'
+  definition:
+    en: 'Mass per unit length of a string or rod, $\mu = m/a = M/L$, measured in $\mathrm{kg\,m^{-1}}$.'
+    he: 'מסה ליחידת אורך של מיתר או מוט, $\mu = m/a = M/L$, הנמדדת ביחידות $\mathrm{kg\,m^{-1}}$.'
+  lesson: '8.1'
+- id: dalembert-solution
+  term: { en: "d'Alembert's solution", he: "פתרון ד'אלמבר" }
+  definition:
+    en: 'The exact general solution $y(x,t) = \frac{1}{2}[y_0(x-vt) + y_0(x+vt)] + \frac{1}{2v}\int_{x-vt}^{x+vt} w_0(s)\,\mathrm{d}s$ of the 1D wave equation on an unbounded line from initial shape $y_0$ and velocity $w_0$.'
+    he: 'הפתרון הכללי המדויק $y(x,t) = \frac{1}{2}[y_0(x-vt) + y_0(x+vt)] + \frac{1}{2v}\int_{x-vt}^{x+vt} w_0(s)\,\mathrm{d}s$ של משוואת הגלים החד-ממדית על ישר אינסופי מתוך צורה התחלתית $y_0$ ומהירות התחלתית $w_0$.'
+  lesson: '8.1'
+- id: cfl-condition
+  term: { en: CFL condition, he: 'תנאי ⁦CFL⁩' }
+  symbol: 'S \le 1'
+  definition:
+    en: 'The Courant–Friedrichs–Lewy stability criterion $S = v\Delta t/\Delta x \le 1$ requiring that a wave advance no more than one spatial grid cell per time step in an explicit leapfrog scheme.'
+    he: 'תנאי היציבות של קורנט–פרידריכס–לוי $S = v\Delta t/\Delta x \le 1$, הדורש שהגל לא יתקדם יותר מתא רשת אחד בצעד זמן אחד בשיטת דילוג-צפרדע מפורשת.'
+  lesson: '8.1'
+- id: courant-number
+  term: { en: Courant number, he: מספר קורנט }
+  symbol: 'S'
+  definition:
+    en: 'The dimensionless ratio $S = v\Delta t/\Delta x$ of physical wave travel per time step to grid spacing; $S \le 1$ is stable, $S = 1$ is dispersion-free for a pluck, and $S > 1$ blows up exponentially.'
+    he: 'היחס חסר הממד $S = v\Delta t/\Delta x$ בין המרחק שהגל עובר בצעד זמן לבין מרווח הרשת; $S \le 1$ יציב, $S = 1$ מדויק ללא נפיצת רשת לפריטה, ו-$S > 1$ מתפוצץ מעריכית.'
+  lesson: '8.1'
+- id: field
+  term: { en: field, he: שדה }
+  symbol: 'y(x,t)'
+  definition:
+    en: 'A physical quantity defined continuously at every point in space and time, such as the string displacement $y(x,t)$, governed by a partial differential equation.'
+    he: 'גודל פיזיקלי המוגדר באופן רציף בכל נקודה במרחב ובזמן, כגון העתק המיתר $y(x,t)$, הנשלט על ידי משוואה דיפרנציאלית חלקית.'
+  lesson: '8.1'
+- id: tension
+  term: { en: tension, he: מתיחות }
+  symbol: 'T'
+  definition:
+    en: 'The pulling force along a stretched string (in $\mathrm{N}$), uniform along a small-slope transverse string and supplying the restoring force proportional to curvature $T y_{xx}$.'
+    he: 'כוח המשיכה לאורך מיתר מתוח (ביחידות $\mathrm{N}$), האחיד לאורך מיתר בעל שיפועים קטנים ומספק את הכוח המחזיר הפרופורציוני לעקמומיות $T y_{xx}$.'
+  lesson: '8.1'
+- id: wavelength
+  term: { en: wavelength, he: אורך גל }
+  symbol: '\lambda'
+  definition:
+    en: 'The spatial period of a sinusoidal wave, $\lambda = 2\pi/k = v/f$, the distance between successive crests.'
+    he: 'המחזור המרחבי של גל סינוסואידלי, $\lambda = 2\pi/k = v/f$, שהוא המרחק בין שתי פסגות עוקבות.'
+  lesson: '8.1'
+- id: wavenumber
+  term: { en: wavenumber, he: מספר גל }
+  symbol: 'k'
+  definition:
+    en: 'The spatial angular frequency $k = 2\pi/\lambda$ (in $\mathrm{rad\,m^{-1}}$) appearing in $\Real[A e^{\ii(kx - \omega t)}]$, linked to $\omega$ by the dispersion relation $\omega = vk$ on an ideal string.'
+    he: 'התדירות הזוויתית המרחבית $k = 2\pi/\lambda$ (ביחידות $\mathrm{rad\,m^{-1}}$) המופיעה ב-$\Real[A e^{\ii(kx - \omega t)}]$, הקשורה ל-$\omega$ דרך יחס הנפיצה $\omega = vk$ במיתר אידיאלי.'
+  lesson: '8.1'

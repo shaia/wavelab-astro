@@ -1,0 +1,398 @@
+# Lesson 8.1 workbook (The wave equation: oscillations acquire space).
+# Challenge problems are adapted from MIT 8.03SC Physics III: Vibrations and Waves (OCW, Fall 2016).
+# Ids, levels, qualitative flags, objectives and solution step kinds match the Hebrew workbook identically.
+lang: en
+lesson: '8.1'
+practice:
+  - id: W-8.1-01
+    level: basic
+    qualitative: true
+    objectives: [OBJ-8.1-4, OBJ-8.1-6]
+    prompt: >-
+      You flick one end of a long taut horizontal rope to send a single hump-shaped pulse down it. A small orange speck of dust sits glued to the rope halfway down.
+      (a) Describe the motion of the dust speck before, during, and after the pulse passes, and explain using $y(x,t) = f(x - vt)$ what travels along the rope and what stays home.
+      (b) You now flick the rope twice as hard (making a pulse twice as tall) and twice as quickly (making it half as wide). Explain without solving numbers how the pulse's **propagation speed** $v$ and the dust speck's **peak transverse speed** $|y_t|_{\max}$ each change.
+    answer: >-
+      (a) The dust speck stays at its fixed $x_0$, rising and falling strictly vertically as $y(x_0, t) = f(x_0 - vt)$ with transverse velocity $y_t = -v y_x$, and returns to $y = 0$ once the pulse passes; only the disturbance (and its energy) travels horizontally at $v$. (b) The propagation speed $v = \sqrt{T/\mu}$ is strictly **unchanged** (set solely by $T$ and $\mu$), while the peak transverse speed $|y_t|_{\max} = v|y_x|_{\max}$ increases by a factor of **$4$** (twice as tall and half as wide makes the slope $4$ times steeper).
+    solution:
+      - kind: law
+        text: >-
+          Small-slope transverse pulses obey $\mu y_{tt} = T y_{xx}$, whose right-moving solutions $y(x, t) = f(x - vt)$ travel at the medium-fixed speed $v = \sqrt{T/\mu}$ with local transverse velocity $y_t = -v y_x$.
+      - kind: reasoning
+        text: >-
+          (a) At the dust speck's fixed coordinate $x = x_0$, its vertical displacement is $y(x_0, t) = f(x_0 - vt)$. Before the pulse arrives, $y = 0$. As the leading slope ($y_x < 0$) passes, $y_t = -v y_x > 0$ pulls the speck upward; at the peak ($y_x = 0$) it stops momentarily; as the trailing slope ($y_x > 0$) passes, $y_t = -v y_x < 0$ pulls it straight back down to $y = 0$. There is no longitudinal motion in the ideal transverse string: like a stadium wave, the **shape** and energy advance at $v$ while every piece of rope stays at its own $x_0$.
+          (b) Because $v = \sqrt{T/\mu}$ depends **only** on the rope's tension $T$ and linear mass density $\mu$, flicking harder or faster leaves $v$ completely unchanged (as long as $|y_x| \ll 1$). However, doubling the height $h \to 2h$ and halving the width $\sigma \to \sigma/2$ multiplies the maximum slope $|y_x|_{\max} \propto h/\sigma$ by $2 \times 2 = 4$, so the speck's peak vertical speed $|y_t|_{\max} = v|y_x|_{\max}$ quadruples!
+      - kind: result
+        text: >-
+          (a) The speck moves only vertically at $x_0$ and returns to $y = 0$ while the pattern travels at $v$; (b) $v = \sqrt{T/\mu}$ is unchanged, whereas the speck's maximum transverse speed $|y_t|_{\max} = v|y_x|_{\max}$ increases by a factor of $4$.
+
+  - id: W-8.1-02
+    level: basic
+    objectives: [OBJ-8.1-2, OBJ-8.1-4]
+    prompt: >-
+      (a) A pulse on a stretched string is described by $y(x, t) = h\exp\!\left[-(3.0\,x + 12.0\,t)^2\right]$, where $x$ is in metres and $t$ is in seconds. Find its direction of travel, its speed $v$, and the positions of its peak at $t = 0$ and $t = 0.50\,\mathrm{s}$.
+      (b) A sinusoidal wave on a second string is $y(x, t) = \Real\!\left[A\,e^{\ii(kx - \omega t)}\right]$ with $k = 4.0\,\mathrm{rad\,m^{-1}}$ and $\omega = 60\,\mathrm{rad\,s^{-1}}$. Find its speed $v$, wavelength $\lambda$, cyclic frequency $f$, and direction of travel; then state what to change in the exponent to make the identical wave travel in the opposite direction under the course time factor $e^{-\ii\omega t}$.
+    answer: >-
+      (a) Left-moving ($-x$ direction) at $v = 4.0\,\mathrm{m\,s^{-1}}$; peak at $x = 0$ ($t = 0$) and $x = -2.0\,\mathrm{m}$ ($t = 0.50\,\mathrm{s}$). (b) Right-moving ($+x$ direction) at $v = 15.0\,\mathrm{m\,s^{-1}}$, $\lambda = \pi/2 \approx 1.57\,\mathrm{m}$, $f = 30/\pi \approx 9.55\,\mathrm{Hz}$; flip $k \to -k$ to write $\Real[A\,e^{\ii(-kx - \omega t)}]$.
+    solution:
+      - kind: law
+        text: >-
+          A travelling wave $f(x - vt)$ moves toward $+x$ and $g(x + vt)$ moves toward $-x$ (with $v > 0$); a sinusoidal wave $\Real[A\,e^{\ii(kx - \omega t)}]$ obeys $\omega = vk$, $\lambda = 2\pi/k$, and $f = \omega/(2\pi)$.
+      - kind: substitution
+        text: >-
+          (a) Factoring the argument: $3.0\,x + 12.0\,t = 3.0(x + 4.0\,t)$, which has the form $g(x + vt)$ with $v = 12.0/3.0 = 4.0\,\mathrm{m\,s^{-1}}$ moving in the **$-x$ (left)** direction. The peak sits where $3.0\,x + 12.0\,t = 0 \implies x(t) = -4.0\,t$: at $t = 0$, $x = 0$; at $t = 0.50\,\mathrm{s}$, $x = -4.0(0.50) = -2.0\,\mathrm{m}$.
+          (b) Rewriting $kx - \omega t = k\left(x - \dfrac{\omega}{k}t\right)$ shows the wave travels in the **$+x$ (right)** direction at speed
+          $v = \dfrac{\omega}{k} = \dfrac{60\,\mathrm{rad\,s^{-1}}}{4.0\,\mathrm{rad\,m^{-1}}} = 15.0\,\mathrm{m\,s^{-1}}$.
+          Its wavelength is $\lambda = \dfrac{2\pi}{k} = \dfrac{2\pi}{4.0} = \dfrac{\pi}{2} \approx 1.57\,\mathrm{m}$, and its cyclic frequency is $f = \dfrac{\omega}{2\pi} = \dfrac{60}{2\pi} = \dfrac{30}{\pi} \approx 9.55\,\mathrm{Hz}$ (check: $\lambda f = (\pi/2)(30/\pi) = 15.0\,\mathrm{m\,s^{-1}}$!).
+          Keeping the course time factor $e^{-\ii\omega t}$, reversing the travel direction flips the spatial sign $k \to -k$: $y = \Real\!\left[A\,e^{\ii(-kx - \omega t)}\right]$ (whose argument $-k(x + vt)$ is constant as $x$ decreases).
+      - kind: units
+        text: >-
+          $[\omega/k] = (\mathrm{rad\,s^{-1}})/(\mathrm{rad\,m^{-1}}) = \mathrm{m\,s^{-1}}$; $[2\pi/k] = \mathrm{m}$; $[\omega/(2\pi)] = \mathrm{s^{-1}} = \mathrm{Hz}$.
+      - kind: result
+        text: >-
+          (a) Left-moving ($-x$), $v = 4.0\,\mathrm{m\,s^{-1}}$, peak at $x = 0$ and $x = -2.0\,\mathrm{m}$; (b) right-moving ($+x$), $v = 15.0\,\mathrm{m\,s^{-1}}$, $\lambda = 1.57\,\mathrm{m}$, $f = 9.55\,\mathrm{Hz}$, reversed by $k \to -k$ in $e^{\ii(-kx - \omega t)}$.
+
+  - id: W-8.1-03
+    level: basic
+    objectives: [OBJ-8.1-2, OBJ-8.1-4]
+    prompt: >-
+      A steel piano wire of length $L = 1.20\,\mathrm{m}$ and total mass $M = 7.20\,\mathrm{g}$ carries transverse waves at speed $v = 300\,\mathrm{m\,s^{-1}}$.
+      (a) Compute its linear mass density $\mu$ (in $\mathrm{kg\,m^{-1}}$), its tension $T$ (in $\mathrm{N}$), and the round-trip time $\tau$ for a pulse to travel from one bridge to the far bridge and back (in $\mathrm{ms}$).
+      (b) Verify from SI base units that $\sqrt{T/\mu}$ has dimensions of speed, and find what new tension $T'$ is required to increase the wave speed by $10\%$ (to $330\,\mathrm{m\,s^{-1}}$).
+    answer: >-
+      (a) $\mu = 6.00 \times 10^{-3}\,\mathrm{kg\,m^{-1}}$, $T = 540\,\mathrm{N}$, $\tau = 8.00\,\mathrm{ms}$. (b) $[\sqrt{T/\mu}] = \sqrt{(\mathrm{kg\,m\,s^{-2}})/(\mathrm{kg\,m^{-1}})} = \mathrm{m\,s^{-1}}$; $T' = 653\,\mathrm{N}$ ($+21\%$).
+    solution:
+      - kind: law
+        text: >-
+          Linear mass density is $\mu = M/L$, wave speed is $v = \sqrt{T/\mu}$ (so $T = \mu v^2$), and round-trip transit time over distance $2L$ is $\tau = 2L/v$.
+      - kind: substitution
+        text: >-
+          (a) Converting mass to kilograms: $M = 7.20 \times 10^{-3}\,\mathrm{kg}$, so
+          $\mu = \dfrac{7.20 \times 10^{-3}\,\mathrm{kg}}{1.20\,\mathrm{m}} = 6.00 \times 10^{-3}\,\mathrm{kg\,m^{-1}}$.
+          The required tension is
+          $T = \mu v^2 = (6.00 \times 10^{-3}\,\mathrm{kg\,m^{-1}})(300\,\mathrm{m\,s^{-1}})^2 = (6.00 \times 10^{-3})(9.00 \times 10^4) = 540\,\mathrm{N}$.
+          One round trip covers $2L = 2.40\,\mathrm{m}$, taking
+          $\tau = \dfrac{2L}{v} = \dfrac{2.40\,\mathrm{m}}{300\,\mathrm{m\,s^{-1}}} = 8.00 \times 10^{-3}\,\mathrm{s} = 8.00\,\mathrm{ms}$.
+          (b) Because $T = \mu v^2 \propto v^2$ at fixed $\mu$, raising $v$ by $10\%$ ($v' = 1.10\,v$) requires multiplying $T$ by $(1.10)^2 = 1.21$:
+          $T' = 1.21 \times 540\,\mathrm{N} = 653.4 \approx 653\,\mathrm{N}$ ($+21\%$ tension!).
+      - kind: units
+        text: >-
+          Starting from $\mathrm{N} = \mathrm{kg\,m\,s^{-2}}$ and $[\mu] = \mathrm{kg\,m^{-1}}$:
+          $\left[\sqrt{\dfrac{T}{\mu}}\right] = \sqrt{\dfrac{\mathrm{kg\,m\,s^{-2}}}{\mathrm{kg\,m^{-1}}}} = \sqrt{\mathrm{m^2\,s^{-2}}} = \mathrm{m\,s^{-1}}$,
+          exact SI units of velocity.
+      - kind: result
+        text: >-
+          (a) $\mu = 6.00 \times 10^{-3}\,\mathrm{kg\,m^{-1}}$, $T = 540\,\mathrm{N}$, $\tau = 8.00\,\mathrm{ms}$; (b) $[\sqrt{T/\mu}] = \mathrm{m\,s^{-1}}$, and raising $v$ by $10\%$ requires $T' = 653\,\mathrm{N}$.
+
+  - id: W-8.1-04
+    level: mid
+    qualitative: true
+    objectives: [OBJ-8.1-2]
+    prompt: >-
+      (a) Use the chain rule to prove that $y(x, t) = f(x - vt)$ satisfies $\partial^2 y/\partial t^2 = v^2\,\partial^2 y/\partial x^2$ for **any** twice-differentiable function $f$. Then prove that a wave $y(x, t) = f(x - ut)$ moving at speed $u \ne \pm v$ does **not** satisfy the wave equation unless $f$ is a straight line.
+      (b) Explain why the standing wave $y(x, t) = A\sin(kx)\cos(\omega t)$ (with $\omega = vk$) solves the wave equation even though its nodes stay stationary, by rewriting it explicitly in d'Alembert form $f(x - vt) + g(x + vt)$.
+    answer: >-
+      (a) Setting $\xi = x - ut$ gives $y_{tt} - v^2 y_{xx} = (u^2 - v^2)f''(\xi)$; this vanishes identically for arbitrary $f$ iff $u = \pm v$ (if $u \ne \pm v$, it forces $f'' \equiv 0$, a straight line). (b) $A\sin(kx)\cos(kvt) = \tfrac{A}{2}\sin[k(x - vt)] + \tfrac{A}{2}\sin[k(x + vt)]$, an exact superposition of equal-amplitude right- and left-moving waves at speed $v$.
+    solution:
+      - kind: law
+        text: >-
+          For any composite function $y(x, t) = f(\xi)$ with $\xi = x - ut$, the chain rule gives $\partial_x y = f'(\xi)\,\partial_x \xi = f'(\xi)$ and $\partial_t y = f'(\xi)\,\partial_t \xi = -u f'(\xi)$.
+      - kind: manipulation
+        text: >-
+          (a) Differentiating a second time:
+          $\dfrac{\partial^2 y}{\partial x^2} = f''(\xi), \qquad \dfrac{\partial^2 y}{\partial t^2} = (-u)^2 f''(\xi) = u^2 f''(\xi)$.
+          Substituting into the wave equation $\partial^2 y/\partial t^2 - v^2\,\partial^2 y/\partial x^2 = 0$:
+          $(u^2 - v^2)f''(x - ut) = 0$.
+          When $u = +v$ (or $u = -v$), the factor $(u^2 - v^2)$ vanishes identically, so **every** twice-differentiable shape $f(x - vt)$ (or $g(x + vt)$) is an exact solution. Conversely, if $u \ne \pm v$, dividing by $(u^2 - v^2) \ne 0$ forces $f''(\xi) \equiv 0 \implies f(\xi) = c_1\xi + c_0$ (a straight line with zero curvature — no curved pulse can ever propagate at speed $u \ne v$!).
+          (b) Using the trigonometric sum identity $\sin(\alpha - \beta) + \sin(\alpha + \beta) = 2\sin\alpha\cos\beta$ with $\alpha = kx$ and $\beta = \omega t = kvt$:
+          $y(x, t) = A\sin(kx)\cos(kvt) = \dfrac{A}{2}\sin\!\left[k(x - vt)\right] + \dfrac{A}{2}\sin\!\left[k(x + vt)\right]$.
+      - kind: reasoning
+        text: >-
+          This has the exact d'Alembert form $f(x - vt) + g(x + vt)$ with $f(\xi) = g(\xi) = \tfrac{A}{2}\sin(k\xi)$. A standing wave does not violate travelling-wave physics: it is simply two identical travelling sinusoids running in opposite directions whose crests interfere constructively at antinodes and destructively at fixed nodes.
+      - kind: result
+        text: >-
+          (a) $y_{tt} - v^2 y_{xx} = (u^2 - v^2)f''(x - ut) = 0$ holds for arbitrary curved $f$ iff $u = \pm v$; (b) $A\sin(kx)\cos(kvt) = \tfrac{A}{2}\sin[k(x - vt)] + \tfrac{A}{2}\sin[k(x + vt)]$.
+
+  - id: W-8.1-05
+    level: mid
+    objectives: [OBJ-8.1-3]
+    prompt: >-
+      A long taut string with wave speed $v = 10\,\mathrm{m\,s^{-1}}$ is plucked from rest ($w_0 = 0$) into a symmetric triangle of height $h = 20\,\mathrm{mm}$ and half-width $\ell = 0.40\,\mathrm{m}$ centred at $x = 0$: $y_0(x) = h(1 - |x|/\ell)$ for $|x| \le \ell$ and $0$ otherwise.
+      (a) Using d'Alembert's solution, compute the midpoint displacement $y(0, t)$ at $t = 0.020\,\mathrm{s}$, $t = 0.040\,\mathrm{s}$, and $t = 0.080\,\mathrm{s}$.
+      (b) Determine the exact piecewise shape of the entire string at $t = 0.020\,\mathrm{s}$ ($vt = \ell/2$), showing that it is a **flat-topped trapezoid**, and compute the midpoint's transverse velocity $y_t(0, t)$ for $0 < t < 0.040\,\mathrm{s}$.
+    answer: >-
+      (a) $y(0, 0.020\,\mathrm{s}) = 10\,\mathrm{mm}$, $y(0, 0.040\,\mathrm{s}) = 0\,\mathrm{mm}$, $y(0, 0.080\,\mathrm{s}) = 0\,\mathrm{mm}$. (b) At $t = 0.020\,\mathrm{s}$, a flat-topped trapezoid of height $10\,\mathrm{mm}$ across $-0.20\,\mathrm{m} \le x \le 0.20\,\mathrm{m}$ with linear ramps dropping to $0$ at $x = \pm 0.60\,\mathrm{m}$; $y_t(0, t) = -0.50\,\mathrm{m\,s^{-1}}$ for $0 < t < 0.040\,\mathrm{s}$.
+    solution:
+      - kind: law
+        text: >-
+          For a pluck released from rest ($w_0 \equiv 0$), d'Alembert's solution is $y(x, t) = \tfrac12\left[y_0(x - vt) + y_0(x + vt)\right]$.
+      - kind: manipulation
+        text: >-
+          Because $y_0(x)$ is even ($y_0(-s) = y_0(s)$), at $x = 0$ we get $y(0, t) = \tfrac12[y_0(-vt) + y_0(vt)] = y_0(vt) = h(1 - vt/\ell)$ for $0 \le t \le \ell/v$, and $0$ for $t \ge \ell/v$.
+          For $t = \ell/(2v)$ ($vt = \ell/2$), evaluate $\tfrac12[y_0(x - \ell/2) + y_0(x + \ell/2)]$ region by region:
+          - On $|x| \le \ell/2$: $x - \ell/2 \in [-\ell, 0]$ so $y_0(x - \ell/2) = h\left(1 + \dfrac{x - \ell/2}{\ell}\right) = h\left(\tfrac12 + \dfrac{x}{\ell}\right)$, while $x + \ell/2 \in [0, \ell]$ so $y_0(x + \ell/2) = h\left(1 - \dfrac{x + \ell/2}{\ell}\right) = h\left(\tfrac12 - \dfrac{x}{\ell}\right)$. Their average is $\tfrac12 h(\tfrac12 + x/\ell + \tfrac12 - x/\ell) = \dfrac{h}{2}$ — the opposite slopes cancel identically to create a **flat horizontal top**!
+          - On $\ell/2 \le x \le 3\ell/2$: $y_0(x + \ell/2) = 0$ and $\tfrac12 y_0(x - \ell/2) = \dfrac{h}{2}\left(\dfrac{3}{2} - \dfrac{x}{\ell}\right)$, dropping linearly from $h/2$ at $x = \ell/2$ to $0$ at $x = 3\ell/2$ (and symmetrically on $[-3\ell/2, -\ell/2]$).
+          - On $|x| \ge 3\ell/2$: $y = 0$.
+      - kind: substitution
+        text: >-
+          With $h = 20\,\mathrm{mm} = 0.020\,\mathrm{m}$, $\ell = 0.40\,\mathrm{m}$, and $v = 10\,\mathrm{m\,s^{-1}}$, the separation time is $\ell/v = 0.040\,\mathrm{s}$:
+          (a) At $t = 0.020\,\mathrm{s}$ ($vt = 0.20\,\mathrm{m} = \ell/2$): $y(0, 0.020) = 20(1 - 0.5) = 10\,\mathrm{mm}$. At $t = 0.040\,\mathrm{s}$ ($vt = 0.40\,\mathrm{m} = \ell$): $y(0, 0.040) = 0$. At $t = 0.080\,\mathrm{s}$ ($vt = 0.80\,\mathrm{m} > \ell$): $y(0, 0.080) = 0$ (the two $10\,\mathrm{mm}$ triangles are centred at $x = \pm 0.80\,\mathrm{m}$).
+          (b) At $t = 0.020\,\mathrm{s}$, the trapezoid has flat top $h/2 = 10\,\mathrm{mm}$ on $[-0.20\,\mathrm{m}, +0.20\,\mathrm{m}]$ and ramps reaching $0$ at $x = \pm 0.60\,\mathrm{m}$. Differentiating $y(0, t) = h(1 - vt/\ell)$ gives the constant downward transverse speed
+          $y_t(0, t) = -\dfrac{h v}{\ell} = -\dfrac{(0.020\,\mathrm{m})(10\,\mathrm{m\,s^{-1}})}{0.40\,\mathrm{m}} = -0.50\,\mathrm{m\,s^{-1}}$ for $0 < t < 0.040\,\mathrm{s}$ (and $0$ afterward).
+      - kind: result
+        text: >-
+          (a) $10\,\mathrm{mm}$, $0\,\mathrm{mm}$, $0\,\mathrm{mm}$; (b) flat-topped trapezoid of height $10\,\mathrm{mm}$ on $[-0.20, 0.20]\,\mathrm{m}$ with ramps to $\pm 0.60\,\mathrm{m}$, and $y_t(0, t) = -0.50\,\mathrm{m\,s^{-1}}$ for $0 < t < 0.040\,\mathrm{s}$.
+
+  - id: W-8.1-06
+    level: mid
+    qualitative: true
+    objectives: [OBJ-8.1-1, OBJ-8.1-4]
+    prompt: >-
+      (a) Suppose you do not yet know the wave equation, and hypothesize that the propagation speed $v$ of a pulse on a taut string could depend on the tension $T$, linear mass density $\mu$, pulse height $h$, and pulse width $\sigma$. Use dimensional analysis (the Buckingham $\Pi$ theorem) to prove that $v = \sqrt{T/\mu}\,\Phi(h/\sigma)$ for some dimensionless function $\Phi$.
+      (b) Explain why dimensional analysis alone does **not** rule out an amplitude-dependent speed, how the linearity of the ideal wave equation $\mu y_{tt} = T y_{xx}$ forces $\Phi$ to be a constant, and which single assumption in the string derivation would let a very steep pulse ($h/\sigma \sim 1$) escape that conclusion.
+    answer: >-
+      (a) Four parameters $(T, \mu, h, \sigma)$ in three base dimensions $(\mathrm{M}, \mathrm{L}, \mathrm{T})$ leave one dimensionless group $\Pi = h/\sigma$, while the unique velocity scale is $\sqrt{T/\mu}$, forcing $v = \sqrt{T/\mu}\,\Phi(h/\sigma)$. (b) Linearity of $\mu y_{tt} = T y_{xx}$ guarantees $y \to \alpha y$ ($h \to \alpha h$ at fixed $\sigma$) leaves $v$ unchanged, so $\Phi$ must be independent of $h/\sigma$; when $h/\sigma \sim 1$, the **small-slope assumption** $|y_x| \ll 1$ breaks down and nonlinear tension stretching allows slope-dependent speeds.
+    solution:
+      - kind: law
+        text: >-
+          Write the dimensions of each quantity in terms of mass $\mathrm{M}$, length $\mathrm{L}$, and time $\mathrm{T}$: $[v] = \mathrm{L\,T^{-1}}$, $[T] = \mathrm{M\,L\,T^{-2}}$, $[\mu] = \mathrm{M\,L^{-1}}$, $[h] = \mathrm{L}$, and $[\sigma] = \mathrm{L}$.
+      - kind: manipulation
+        text: >-
+          (a) Seek a speed combination $T^a \mu^b h^c \sigma^d$ matching $\mathrm{M}^0 \mathrm{L}^1 \mathrm{T}^{-1}$:
+          - Mass ($\mathrm{M}$): $a + b = 0 \implies b = -a$.
+          - Time ($\mathrm{T}$): $-2a = -1 \implies a = \tfrac12$, hence $b = -\tfrac12$.
+          - Length ($\mathrm{L}$): $a - b + c + d = 1 \implies \tfrac12 - (-\tfrac12) + c + d = 1 \implies c + d = 0 \implies d = -c$.
+          Thus every dimensionally valid term has the form $T^{1/2}\mu^{-1/2}(h/\sigma)^c = \sqrt{T/\mu}\,(h/\sigma)^c$. Summing or combining arbitrary powers of the single dimensionless group $h/\sigma$ yields the most general dimensionally consistent law:
+          $v = \sqrt{\dfrac{T}{\mu}}\,\Phi\!\left(\dfrac{h}{\sigma}\right)$.
+      - kind: reasoning
+        text: >-
+          (b) Dimensional analysis leaves $\Phi(h/\sigma)$ completely unconstrained because $h/\sigma$ (the characteristic slope of the pulse!) is dimensionless. To determine $\Phi$, we must invoke the physics of the PDE: because $\mu y_{tt} = T y_{xx}$ is **linear**, multiplying any solution $y(x, t)$ by an arbitrary constant $\alpha$ scales the pulse height $h \to \alpha h$ at fixed width $\sigma$ without altering the time evolution or speed at all. Hence $\Phi(\alpha h/\sigma) = \Phi(h/\sigma)$ for every $\alpha > 0$, forcing $\Phi$ to be a constant (which direct substitution fixes to $\Phi = 1$). The step that made the equation linear was the **small-slope assumption** $|y_x| \ll 1$ ($\sin\theta \approx y_x$, $\mathrm{d}s \approx \mathrm{d}x$, $T \approx T_0$); a steep pulse with $h/\sigma \sim 1$ stretches the string significantly, raising the local tension and making the speed depend on $h/\sigma$.
+      - kind: result
+        text: >-
+          (a) $v = \sqrt{T/\mu}\,\Phi(h/\sigma)$; (b) linearity of $\mu y_{tt} = T y_{xx}$ forces $\Phi = \mathrm{const}$ ($= 1$), while violating the small-slope assumption ($h/\sigma \sim 1$) restores nonlinear slope-dependent speed.
+
+  - id: W-8.1-07
+    level: mid
+    objectives: [OBJ-8.1-5]
+    prompt: >-
+      A $2.00\,\mathrm{m}$ guitar string with tension $T = 80.0\,\mathrm{N}$ and linear mass density $\mu = 2.00\,\mathrm{g\,m^{-1}}$ is simulated using the explicit leapfrog scheme on a uniform grid of $N = 800$ cells ($\Delta x = L/N = 2.50\,\mathrm{mm}$).
+      (a) Compute the wave speed $v$ (in $\mathrm{m\,s^{-1}}$) and the largest stable time step $\Delta t_{\max}$ allowed by the CFL condition (in $\mu\mathrm{s}$).
+      (b) You choose to run safely at Courant number $S = 0.50$ for a physical duration $t_{\mathrm{tot}} = 0.100\,\mathrm{s}$. How many time steps are required? If you then refine the spatial grid by halving $\Delta x$ ($N \to 1600$) while keeping $S = 0.50$, by what factor does the total computational cost (grid points $\times$ time steps) increase?
+    answer: >-
+      (a) $v = 200\,\mathrm{m\,s^{-1}}$, $\Delta t_{\max} = 12.5\,\mu\mathrm{s}$. (b) $16000$ time steps at $S = 0.50$ ($\Delta t = 6.25\,\mu\mathrm{s}$); halving $\Delta x$ at fixed $S$ multiplies total computational cost by **$4$** (scaling as $1/\Delta x^2$ in 1D).
+    solution:
+      - kind: law
+        text: >-
+          The string wave speed is $v = \sqrt{T/\mu}$, and the explicit leapfrog CFL condition is $S = \dfrac{v\Delta t}{\Delta x} \le 1$, giving $\Delta t_{\max} = \dfrac{\Delta x}{v}$.
+      - kind: substitution
+        text: >-
+          (a) Converting to SI units: $\mu = 2.00\,\mathrm{g\,m^{-1}} = 2.00 \times 10^{-3}\,\mathrm{kg\,m^{-1}}$ and $\Delta x = 2.50 \times 10^{-3}\,\mathrm{m}$.
+          Wave speed: $v = \sqrt{\dfrac{80.0}{2.00 \times 10^{-3}}} = \sqrt{4.00 \times 10^4} = 200\,\mathrm{m\,s^{-1}}$.
+          Maximum stable time step:
+          $\Delta t_{\max} = \dfrac{\Delta x}{v} = \dfrac{2.50 \times 10^{-3}\,\mathrm{m}}{200\,\mathrm{m\,s^{-1}}} = 1.25 \times 10^{-5}\,\mathrm{s} = 12.5\,\mu\mathrm{s}$.
+          (b) At $S = 0.50$, the time step is $\Delta t = S\,\Delta t_{\max} = 0.50(12.5\,\mu\mathrm{s}) = 6.25\,\mu\mathrm{s} = 6.25 \times 10^{-6}\,\mathrm{s}$.
+          Total steps to simulate $t_{\mathrm{tot}} = 0.100\,\mathrm{s}$:
+          $M_{\mathrm{steps}} = \dfrac{0.100\,\mathrm{s}}{6.25 \times 10^{-6}\,\mathrm{s}} = 16000$ steps.
+      - kind: reasoning
+        text: >-
+          Halving $\Delta x$ at fixed $S = v\Delta t/\Delta x$ forces two simultaneous doublings: the number of spatial grid points doubles ($N \propto 1/\Delta x$), **and** the CFL-allowed time step halves ($\Delta t = S\Delta x/v \propto \Delta x$), doubling the number of time steps ($M_{\mathrm{steps}} \propto 1/\Delta x$). Therefore total work $W \propto N \cdot M_{\mathrm{steps}} \propto 1/\Delta x^2$ increases by a factor of $2 \times 2 = 4$! (In $d$ spatial dimensions, $W \propto 1/\Delta x^{d+1}$, so halving $\Delta x$ in 3D costs $16\times$ more compute!)
+      - kind: units
+        text: >-
+          $[\Delta x/v] = \mathrm{m}/(\mathrm{m\,s^{-1}}) = \mathrm{s}$; $S = v\Delta t/\Delta x$ is dimensionless.
+      - kind: result
+        text: >-
+          (a) $v = 200\,\mathrm{m\,s^{-1}}$, $\Delta t_{\max} = 12.5\,\mu\mathrm{s}$; (b) $16000$ steps at $S = 0.50$, and halving $\Delta x$ quadruples ($4\times$) total computational cost.
+
+  - id: W-8.1-08
+    level: bagrut
+    qualitative: true
+    objectives: [OBJ-8.1-3, OBJ-8.1-6]
+    prompt: >-
+      Two identical smooth pulses of shape $f$ travel **toward** each other at speed $v$ on an infinite taut string: one moving right, $f(x - vt)$, and one moving left, $\pm f(x + vt)$.
+      (a) Compare the exact instant of complete overlap ($t = 0$) for **same-sign** pulses ($y = f(x - vt) + f(x + vt)$) versus **opposite-sign** pulses ($y = f(x - vt) - f(x + vt)$). In the opposite-sign case the string is completely flat ($y(x, 0) \equiv 0$) at $t = 0$: calculate $y_t(x, 0)$ explicitly in both cases and explain physically why the opposite-sign pulses emerge intact after $t = 0$ instead of dying out!
+      (b) Using d'Alembert's solution directly, prove that launching initial shape $y_0(x) = f(x)$ paired with initial velocity $w_0(x) = -v f'(x)$ produces a **pure right-moving** pulse $y(x, t) = f(x - vt)$ with identically zero left-moving companion.
+    answer: >-
+      (a) Same-sign at $t = 0$: $y(x, 0) = 2f(x)$ and $y_t(x, 0) = 0$ (momentarily at rest, $100\%$ potential energy). Opposite-sign at $t = 0$: $y(x, 0) = 0$ and $y_t(x, 0) = -2v f'(x) \ne 0$ ($100\%$ kinetic energy — the wave equation is second-order in time, so this transverse velocity profile carries both pulses straight through each other). (b) The velocity integral $\tfrac{1}{2v}\int_{x-vt}^{x+vt}(-v f'(s))\,\mathrm{d}s = \tfrac12[f(x - vt) - f(x + vt)]$ cancels the $\tfrac12 f(x + vt)$ term identically, leaving $y(x, t) = f(x - vt)$.
+    solution:
+      - kind: law
+        text: >-
+          Because the wave equation is linear and second-order in time, solutions add by superposition and the complete instantaneous state requires **both** displacement $y(x, t)$ and transverse velocity $y_t(x, t)$.
+      - kind: manipulation
+        text: >-
+          (a) Differentiating in time by the chain rule:
+          - **Same sign** $y(x, t) = f(x - vt) + f(x + vt)$:
+            $y_t(x, t) = -v f'(x - vt) + v f'(x + vt)$.
+            At $t = 0$: $y(x, 0) = 2f(x)$ (double amplitude) and $y_t(x, 0) = -v f'(x) + v f'(x) = 0$ (every piece of string is momentarily motionless — $100\%$ elastic potential energy, identical to a pluck released from rest!).
+          - **Opposite sign** $y(x, t) = f(x - vt) - f(x + vt)$:
+            $y_t(x, t) = -v f'(x - vt) - v f'(x + vt)$.
+            At $t = 0$: $y(x, 0) = f(x) - f(x) = 0$ (string lies flat on the $x$-axis — zero potential energy!), **while** $y_t(x, 0) = -2v f'(x) \ne 0$ (double transverse velocity — $100\%$ kinetic energy!).
+          (b) Substituting $y_0(x) = f(x)$ and $w_0(x) = -v f'(x)$ into d'Alembert's solution:
+          $y(x, t) = \dfrac{1}{2}\left[f(x - vt) + f(x + vt)\right] + \dfrac{1}{2v}\int_{x-vt}^{x+vt} \left(-v f'(s)\right)\,\mathrm{d}s = \dfrac{1}{2}\left[f(x - vt) + f(x + vt)\right] - \dfrac{1}{2}\left[f(x + vt) - f(x - vt)\right] = f(x - vt)$.
+      - kind: reasoning
+        text: >-
+          In the opposite-sign collision, knowing only the flat snapshot $y(x, 0) = 0$ hides the motion: every piece of string inside the overlap region is whipping vertically at speed $-2v f'(x)$, carrying the full energy of both pulses in kinetic form. Just like a pendulum passing through equilibrium at maximum speed, that inertia swings the string straight past $y = 0$ and rebuilds both pulses cleanly on the other side!
+      - kind: result
+        text: >-
+          (a) Same-sign gives $y(x, 0) = 2f(x), y_t(x, 0) = 0$ (all potential), whereas opposite-sign gives $y(x, 0) = 0, y_t(x, 0) = -2v f'(x)$ (all kinetic, preserving the pulses); (b) $w_0 = -v f'$ cancels $\tfrac12 f(x + vt)$ in d'Alembert's formula, yielding pure $y(x, t) = f(x - vt)$.
+
+  - id: W-8.1-09
+    level: bagrut
+    objectives: [OBJ-8.1-4]
+    prompt: >-
+      A student measures the speed of small-slope pulses on one uniform rope at three tensions: $(T_1, v_1) = (2.0\,\mathrm{N}, 12.0\,\mathrm{m\,s^{-1}})$, $(T_2, v_2) = (4.0\,\mathrm{N}, 16.9\,\mathrm{m\,s^{-1}})$, and $(T_3, v_3) = (8.0\,\mathrm{N}, 24.1\,\mathrm{m\,s^{-1}})$.
+      (a) Fit the power-law exponent $\alpha$ in $v = C\,T^\alpha$ using the log–log slope across these equally spaced log-tension points, check the consecutive speed ratios $v_2/v_1$ and $v_3/v_2$, and conclude whether the data support $v \propto \sqrt{T}$.
+      (b) Compute the linear mass density $\mu = T/v^2$ from each measurement, report the mean $\bar\mu$ (in $\mathrm{g\,m^{-1}}$), and assess the consistency of the three values.
+    answer: >-
+      (a) Fitted exponent $\alpha = 0.503$ (within $0.6\%$ of $0.500$), with consecutive ratios $v_2/v_1 = 1.408$ and $v_3/v_2 = 1.426$ bracketing $\sqrt{2} = 1.414$: the data strongly support $v \propto \sqrt{T}$. (b) $\mu_1 = 13.89\,\mathrm{g\,m^{-1}}$, $\mu_2 = 14.01\,\mathrm{g\,m^{-1}}$, $\mu_3 = 13.77\,\mathrm{g\,m^{-1}}$, giving mean $\bar\mu = 13.9\,\mathrm{g\,m^{-1}}$ (all within $\pm 0.9\%$ of the mean).
+    solution:
+      - kind: law
+        text: >-
+          Taking logarithms of $v = C\,T^\alpha$ gives $\ln v = \ln C + \alpha\ln T$. For three equally spaced $\ln T$ points ($T_2/T_1 = T_3/T_2 = 2$), the exact least-squares slope is $\alpha = \dfrac{\ln(v_3/v_1)}{\ln(T_3/T_1)}$, and theoretically $v = \sqrt{T/\mu} \implies \alpha = \tfrac12$ and $\mu = T/v^2$.
+      - kind: substitution
+        text: >-
+          (a) With $T_3/T_1 = 8.0/2.0 = 4.0$ and $v_3/v_1 = 24.1/12.0 = 2.0083$:
+          $\alpha = \dfrac{\ln(2.0083)}{\ln(4.0)} = \dfrac{0.6973}{1.3863} = 0.5030$,
+          just $0.6\%$ above the theoretical exponent $0.500$.
+          Checking each factor-of-$2$ step in tension:
+          $v_2/v_1 = 16.9/12.0 = 1.408$ ($-0.4\%$ from $\sqrt{2} = 1.414$), and
+          $v_3/v_2 = 24.1/16.9 = 1.426$ ($+0.8\%$ from $\sqrt{2} = 1.414$).
+          The data strongly support $v \propto \sqrt{T}$.
+          (b) Computing $\mu = T/v^2$ at each tension:
+          $\mu_1 = \dfrac{2.0}{12.0^2} = \dfrac{2.0}{144} = 0.01389\,\mathrm{kg\,m^{-1}} = 13.89\,\mathrm{g\,m^{-1}}$,
+          $\mu_2 = \dfrac{4.0}{16.9^2} = \dfrac{4.0}{285.61} = 0.01401\,\mathrm{kg\,m^{-1}} = 14.01\,\mathrm{g\,m^{-1}}$,
+          $\mu_3 = \dfrac{8.0}{24.1^2} = \dfrac{8.0}{580.81} = 0.01377\,\mathrm{kg\,m^{-1}} = 13.77\,\mathrm{g\,m^{-1}}$.
+          Mean: $\bar\mu = \dfrac{13.89 + 14.01 + 13.77}{3} = 13.89 \approx 13.9\,\mathrm{g\,m^{-1}}$ (total scatter $\pm 0.12\,\mathrm{g\,m^{-1}}$, under $1\%$, showing no systematic drift with tension).
+      - kind: units
+        text: >-
+          $[T/v^2] = (\mathrm{kg\,m\,s^{-2}})/(\mathrm{m^2\,s^{-2}}) = \mathrm{kg\,m^{-1}}$ ($1\,\mathrm{kg\,m^{-1}} = 10^3\,\mathrm{g\,m^{-1}}$).
+      - kind: result
+        text: >-
+          (a) $\alpha = 0.503 \approx 0.50$, confirming $v \propto \sqrt{T}$; (b) $\bar\mu = 13.9\,\mathrm{g\,m^{-1}}$ ($13.89, 14.01, 13.77\,\mathrm{g\,m^{-1}}$ consistent within $1\%$).
+
+  - id: W-8.1-10
+    level: bagrut
+    objectives: [OBJ-8.1-5]
+    prompt: >-
+      (a) Starting from the leapfrog grid dispersion relation $\sin(\omega\Delta t/2) = S\sin(k\Delta x/2)$, show that for well-resolved wavelengths ($k\Delta x \ll 1$) the relative phase-speed error is $\dfrac{v - v_{\mathrm{num}}}{v} \approx \dfrac{1 - S^2}{24}(k\Delta x)^2$, and compute this fractional error for a sinusoidal wave of wavelength $\lambda = 10\,\Delta x$ at $S = 0.50$ versus $S = 1.00$.
+      (b) At the magic step $S = 1.00$ ($v\Delta t = \Delta x$), the leapfrog recurrence itself propagates any discrete wave with zero truncation error — yet launching a **right-moving** pulse ($w_0 = -v y_0'$) with the standard second-order Taylor first step $y_i^1 = y_i^0 + \Delta t\,w_0(x_i) + \tfrac12\Delta t^2 v^2 y_0''(x_i)$ fails to reach machine precision! Use Taylor expansion to compute the exact leading starter error $y_i^1 - y_0(x_i - \Delta x)$ and explain why a symmetric pluck ($w_0 = 0$) initialized with $y_i^1 = \tfrac12(y_{i+1}^0 + y_{i-1}^0)$ avoids it completely.
+    answer: >-
+      (a) $\dfrac{v - v_{\mathrm{num}}}{v} \approx \dfrac{1 - S^2}{24}(k\Delta x)^2$; for $\lambda = 10\,\Delta x$, the error is $1.23\%$ (exact $1.24\%$) at $S = 0.50$ and **$0\%$** identically at $S = 1.00$. (b) $y_i^1 - y_0(x_i - \Delta x) = +\tfrac16(\Delta x)^3 y_0'''(x_i) + O(\Delta x^4)$, so the Taylor starter leaves an $O(\Delta x^3)$ local error (or $O(\Delta x^2)$ with discrete $y_{xx}$) instead of rounding level, whereas for a pluck $y_i^1 = \tfrac12(y_{i+1}^0 + y_{i-1}^0) = \tfrac12[y_0(x_i + \Delta x) + y_0(x_i - \Delta x)]$ is the **exact** d'Alembert shift at $t = \Delta t$!
+    solution:
+      - kind: law
+        text: >-
+          Leapfrog grid dispersion: $\sin(\omega\Delta t/2) = S\sin(k\Delta x/2)$ with $S = v\Delta t/\Delta x$ and numerical phase speed $v_{\mathrm{num}} = \omega/k$.
+      - kind: manipulation
+        text: >-
+          (a) Define $\alpha = k\Delta x/2$ and $\beta = \omega\Delta t/2 = S(v_{\mathrm{num}}/v)\alpha$. Expanding $\sin\beta = \beta - \tfrac16\beta^3 + O(\beta^5)$ and $S\sin\alpha = S(\alpha - \tfrac16\alpha^3 + O(\alpha^5))$:
+          $\beta \approx S\alpha - \dfrac{S}{6}\alpha^3 + \dfrac{1}{6}(S\alpha)^3 = S\alpha\left[1 - \dfrac{1 - S^2}{6}\alpha^2\right]$.
+          Dividing by $S\alpha$ and substituting $\alpha^2 = (k\Delta x)^2/4$:
+          $\dfrac{v_{\mathrm{num}}}{v} \approx 1 - \dfrac{1 - S^2}{24}(k\Delta x)^2 \implies \dfrac{v - v_{\mathrm{num}}}{v} \approx \dfrac{1 - S^2}{24}(k\Delta x)^2$.
+          (b) At $S = 1$ ($v\Delta t = \Delta x$), the exact right-moving pulse at $t_1 = \Delta t$ is $y_0(x_i - v\Delta t) = y_0(x_i - \Delta x)$. Taylor-expanding around $x_i$:
+          $y_0(x_i - \Delta x) = y_0(x_i) - \Delta x\,y_0'(x_i) + \dfrac{1}{2}(\Delta x)^2 y_0''(x_i) - \dfrac{1}{6}(\Delta x)^3 y_0'''(x_i) + O(\Delta x^4)$.
+          Meanwhile, substituting $w_0 = -v y_0'$ and $v\Delta t = \Delta x$ into the second-order Taylor starter gives
+          $y_i^1 = y_0(x_i) - \Delta x\,y_0'(x_i) + \dfrac{1}{2}(\Delta x)^2 y_0''(x_i)$.
+          Subtracting reveals the exact missing cubic term:
+          $y_i^1 - y_0(x_i - \Delta x) = +\dfrac{1}{6}(\Delta x)^3 y_0'''(x_i) + O(\Delta x^4)$!
+          (If the solver also approximates $y_0''(x_i)$ with $(y_{i+1}^0 - 2y_i^0 + y_{i-1}^0)/\Delta x^2$, the error scales as $O(\Delta x^3)$ from the omitted cubic term plus $O(\Delta x^4)$ from the centered second difference, propagating without growth through the exact $S = 1$ recurrence.)
+      - kind: substitution
+        text: >-
+          For $\lambda = 10\,\Delta x$, $k\Delta x = 2\pi\Delta x/\lambda = \pi/5 \approx 0.6283$ and $(k\Delta x)^2 = \pi^2/25 \approx 0.3948$:
+          - At $S = 0.50$: $1 - S^2 = 0.75$, giving $\dfrac{v - v_{\mathrm{num}}}{v} \approx \dfrac{0.75}{24}(0.3948) = 0.01234 = 1.23\%$ (exact value from $\arcsin(0.5\sin(\pi/10))$: $1.24\%$).
+          - At $S = 1.00$: $1 - S^2 = 0$, giving **$0\%$** phase-speed error identically.
+      - kind: limit
+        text: >-
+          Notice why a **pluck** ($w_0 = 0$) at $S = 1$ achieves machine precision ($\sim 10^{-15}$): using the discrete starter $y_i^1 = y_i^0 + \tfrac12 S^2(y_{i+1}^0 - 2y_i^0 + y_{i-1}^0)$ at $S = 1$ collapses to $y_i^1 = \tfrac12(y_{i+1}^0 + y_{i-1}^0) = \tfrac12[y_0(x_i + \Delta x) + y_0(x_i - \Delta x)]$, which is the **exact** d'Alembert solution at $t = \Delta t$ with zero truncation error!
+      - kind: result
+        text: >-
+          (a) $(v - v_{\mathrm{num}})/v \approx \tfrac{1 - S^2}{24}(k\Delta x)^2$, equal to $1.23\%$ at $S = 0.50$ and $0\%$ at $S = 1.00$ for $\lambda = 10\,\Delta x$; (b) the Taylor starter for a right-mover at $S = 1$ introduces error $+\tfrac16(\Delta x)^3 y_0'''(x_i)$, whereas a pluck's discrete starter equals exact d'Alembert $\tfrac12(y_{i+1}^0 + y_{i-1}^0)$.
+
+challenge:
+  - id: W-8.1-c1
+    stars: 1
+    objectives: [OBJ-8.1-2, OBJ-8.1-3, OBJ-8.1-6]
+    prompt: >-
+      A semi-infinite taut string occupies $x \ge 0$ with wave speed $v$. At $t = 0$ it is plucked from rest ($w_0 = 0$) into a symmetric triangle of height $h$ and half-width $\ell$ centred at $x = 3\ell$: $y_0(x) = h(1 - |x - 3\ell|/\ell)$ for $2\ell \le x \le 4\ell$, and $0$ elsewhere on $x \ge 0$.
+      (a) **Fixed wall at $x = 0$ ($y(0, t) = 0$):** Extend $y_0(x)$ to $x < 0$ as an **odd** function ($y_0(-x) = -y_0(x)$) and prove from d'Alembert's solution on $(-\infty, \infty)$ that $y(0, t) = 0$ identically for all $t \ge 0$. Describe the string on $x \ge 0$ at $t = \ell/v, 2\ell/v, 3\ell/v, 4\ell/v, 5\ell/v$, and state the height and sign of the reflected pulse.
+      (b) At $t = 3\ell/v$, the string on $0 \le x \le \ell$ is momentarily completely straight ($y = 0$). Is it at rest? Compute $y_t(x, 3\ell/v)$ explicitly on $0 < x < \ell$ using $y_t = \pm v y_x$ for the two overlapping travelling pieces, and state where the energy of that half of the pluck resides at that instant.
+      (c) **Free end at $x = 0$ (massless ring sliding freely on a frictionless vertical pole):** Repeat with an **even** extension ($y_0(-x) = +y_0(x)$), prove it satisfies the free-end boundary condition $y_x(0, t) = 0$ for all $t$, and report both the ring's maximum height at $t = 3\ell/v$ and the height and sign of the reflected pulse.
+    answer: >-
+      (a) Odd extension gives $y(0, t) = \tfrac12[y_0(-vt) + y_0(vt)] = 0$; the left-moving $+h/2$ half hits the wall at $t = 3\ell/v$ (cancelling completely to $y = 0$ on $[0, \ell]$) and reflects as an **inverted** triangle of height $-h/2$ moving right. (b) No — on $0 < x < \ell$, $y_t(x, 3\ell/v) = -vh/\ell \ne 0$ (uniformly downward), so $100\%$ of that half's energy is **kinetic**. (c) Even extension gives $y_x(0, t) = \tfrac12[y_0'(-vt) + y_0'(vt)] = 0$ (free ring); at $t = 3\ell/v$ the ring rises to full height $+h$ (momentarily at rest, $100\%$ potential energy) and reflects an **upright** triangle of height $+h/2$.
+    solution:
+      - kind: law
+        text: >-
+          Extending the initial shape $y_0(x)$ to the full line $(-\infty, \infty)$ with $w_0 \equiv 0$ lets us apply d'Alembert's solution $y(x, t) = \tfrac12[y_0(x - vt) + y_0(x + vt)]$ directly and restrict the result to the physical string $x \ge 0$.
+      - kind: manipulation
+        text: >-
+          (a) **Odd extension (fixed wall):** Define $y_0(-x) = -y_0(x)$ for $x > 0$ (placing an inverted image triangle of height $-h$ at $x = -3\ell$). At $x = 0$:
+          $y(0, t) = \dfrac{1}{2}\left[y_0(-vt) + y_0(+vt)\right] = \dfrac{1}{2}\left[-y_0(vt) + y_0(vt)\right] = 0$ for all $t \ge 0$!
+          On $x \ge 0$, the real pluck launches a right-mover ($+h/2$, centred at $3\ell + vt$) and a left-mover ($+h/2$, centred at $3\ell - vt$), while the negative image launches a right-mover ($-h/2$, centred at $-3\ell + vt$) that crosses $x = 0$ into the physical string:
+          - $t = \ell/v$: $+h/2$ triangles centred at $2\ell$ (moving left) and $4\ell$ (moving right).
+          - $t = 2\ell/v$: $+h/2$ triangles centred at $\ell$ (leading edge just touches $x = 0$) and $5\ell$.
+          - $t = 3\ell/v$: $+h/2$ left-mover centred at $0$ and $-h/2$ image right-mover centred at $0$ cancel identically on $0 \le x \le \ell$ ($y \equiv 0$ near the wall!), while the original right-mover is at $6\ell$.
+          - $t = 4\ell/v$: reflected **inverted** triangle of height $-h/2$ centred at $\ell$ (trailing edge just leaves $x = 0$), plus original $+h/2$ at $7\ell$.
+          - $t = 5\ell/v$: two right-moving pulses — inverted $-h/2$ at $2\ell$ trailing upright $+h/2$ at $8\ell$.
+          (b) At $t = 3\ell/v$ on $0 < x < \ell$: the incoming left-mover is $g(x + vt) = \tfrac{h}{2}(1 - x/\ell)$ with slope $g' = -\tfrac{h}{2\ell}$ and velocity $g_t = +v g' = -\tfrac{vh}{2\ell}$; the outgoing inverted right-mover is $f(x - vt) = -\tfrac{h}{2}(1 - x/\ell)$ with slope $f' = +\tfrac{h}{2\ell}$ and velocity $f_t = -v f' = -\tfrac{vh}{2\ell}$. Adding them gives
+          $y_t(x, 3\ell/v) = -\dfrac{vh}{2\ell} - \dfrac{vh}{2\ell} = -\dfrac{vh}{\ell} \ne 0$!
+          (c) **Even extension (free ring):** Define $y_0(-x) = +y_0(x)$ (upright image $+h$ at $x = -3\ell$). Differentiating $y_0(-x) = y_0(x)$ gives $-y_0'(-x) = y_0'(x)$ ($y_0'$ is odd), so at $x = 0$:
+          $y_x(0, t) = \dfrac{1}{2}\left[y_0'(-vt) + y_0'(+vt)\right] = \dfrac{1}{2}\left[-y_0'(vt) + y_0'(vt)\right] = 0$ for all $t \ge 0$!
+          Zero slope at $x = 0$ means zero vertical tension force $T y_x(0, t) = 0$ — the exact boundary condition of a massless ring sliding freely on a frictionless vertical pole. At $t = 3\ell/v$, the incoming $+h/2$ and upright image $+h/2$ add constructively on $0 \le x \le \ell$ to reach **full height $y(0, 3\ell/v) = +h$** with $y_t = 0$, and the reflected pulse leaves **upright** with height $+h/2$!
+      - kind: reasoning
+        text: >-
+          Notice the sharp energy contrast at the instant of bounce ($t = 3\ell/v$): at a **fixed wall**, the string goes completely flat ($U = 0$) and whips downward at $y_t = -vh/\ell$ ($100\%$ kinetic energy), inverting the pulse; at a **free ring**, the string reaches double the incoming height ($+h$) and stops momentarily ($K = 0$, $100\%$ elastic potential energy), sending the pulse back upright!
+      - kind: limit
+        text: >-
+          Check $t \gg 3\ell/v$: in both cases, all waves eventually travel strictly to the right as two separated pulses of height $\pm h/2$ and $+h/2$ separated by $6\ell$ (the round-trip distance from the pluck $3\ell$ to the wall and back).
+      - kind: result
+        text: >-
+          (a) Odd extension enforces $y(0, t) = 0$ and reflects an inverted $-h/2$ triangle; (b) at $t = 3\ell/v$, $y_t = -vh/\ell$ on $0 < x < \ell$ ($100\%$ kinetic energy); (c) even extension enforces $y_x(0, t) = 0$ (free ring), peaks at $+h$ at $t = 3\ell/v$, and reflects an upright $+h/2$ triangle.
+    source:
+      name: 'MIT 8.03SC Physics III: Vibrations and Waves (OpenCourseWare)'
+      year: 2016
+      problem: 'Unit II, Lecture 8 & Problem Set 4: Reflection of Transverse Pulses at Fixed and Free Boundaries (Method of Images)'
+      url: 'https://ocw.mit.edu/courses/8-03sc-physics-iii-vibrations-and-waves-fall-2016/'
+      verified: '2026-12-04'
+      adapted: true
+
+  - id: W-8.1-c2
+    stars: 2
+    objectives: [OBJ-8.1-1, OBJ-8.1-2, OBJ-8.1-4]
+    prompt: >-
+      A uniform flexible heavy rope of length $L$ and linear mass density $\mu$ hangs vertically from a ceiling under gravity $g$. Measure the vertical coordinate $x$ **upward** from the free bottom end ($x = 0$) to the ceiling ($x = L$), and let $y(x, t)$ be a small horizontal displacement ($|y_x| \ll 1$).
+      (a) Find the equilibrium tension $T(x)$ along the hanging rope, and apply Newton's second law to a small element $[x, x + \mathrm{d}x]$ to derive the inhomogeneous wave equation $\dfrac{\partial^2 y}{\partial t^2} = g\dfrac{\partial}{\partial x}\!\left(x\dfrac{\partial y}{\partial x}\right) = gx\dfrac{\partial^2 y}{\partial x^2} + g\dfrac{\partial y}{\partial x}$. Explain why $T(x)$ must stay **inside** the $\partial/\partial x$ derivative.
+      (b) Read off the local wave speed $v(x) = \sqrt{T(x)/\mu} = \sqrt{gx}$ (remarkably independent of $\mu$!), integrate $\mathrm{d}t = \mathrm{d}x/v(x)$ from $x = 0$ to $x = L$ to prove the exact upward transit time $\tau = 2\sqrt{L/g}$, and prove that a narrow pulse climbs the rope with **constant upward acceleration** $a = g/2$!
+      (c) Transform the spatial coordinate to the travel-time variable $u = 2\sqrt{x/g}$ to rewrite the PDE as $y_{tt} = y_{uu} + \dfrac{1}{u}y_u$, explain why a pulse does **not** keep a rigid d'Alembert shape as it climbs, and check two limits of a rope loaded with a bottom mass $M$ ($T(x) = (M + \mu x)g$): (1) heavy bottom weight $M \gg \mu L$ and (2) unloaded hanging rope $M \to 0$.
+    answer: >-
+      (a) $T(x) = \mu gx$, yielding $y_{tt} = g\partial_x(x y_x) = g x y_{xx} + g y_x$ ($T(x)$ varies across the element, so $\mathrm{d}F_y = \partial_x(T y_x)\,\mathrm{d}x \ne T y_{xx}\,\mathrm{d}x$). (b) $v(x) = \sqrt{gx}$, $\tau = \int_0^L \dfrac{\mathrm{d}x}{\sqrt{gx}} = 2\sqrt{L/g}$, and differentiating $v^2 = gx$ gives constant upward acceleration $a = \mathrm{d}v/\mathrm{d}t = g/2$. (c) With $u = 2\sqrt{x/g}$, $y_{tt} = y_{uu} + \tfrac{1}{u}y_u$ (the extra $\tfrac{1}{u}y_u$ term distorts pulses just like a 2D cylindrical wave); for $M \gg \mu L$, $\tau \to L/\sqrt{Mg/\mu}$ (uniform string), while for $M \to 0$, $\tau \to 2\sqrt{L/g}$ converges even though $v(0) = 0$.
+    solution:
+      - kind: law
+        text: >-
+          At height $x$ above the free bottom end, the rope must support the weight of the length $x$ hanging below it: $T(x) = \mu g x$. For small horizontal slopes ($|y_x| \ll 1$), the net horizontal force on $[x, x + \mathrm{d}x]$ is $\mathrm{d}F_y = T(x + \mathrm{d}x)y_x(x + \mathrm{d}x) - T(x)y_x(x) = \dfrac{\partial}{\partial x}\!\left(T(x)\dfrac{\partial y}{\partial x}\right)\mathrm{d}x$.
+      - kind: manipulation
+        text: >-
+          (a) Setting $(\mu\,\mathrm{d}x)y_{tt} = \partial_x(T(x)y_x)\,\mathrm{d}x$ and substituting $T(x) = \mu g x$ cancels $\mu$ identically:
+          $\dfrac{\partial^2 y}{\partial t^2} = \dfrac{1}{\mu}\dfrac{\partial}{\partial x}\!\left(\mu g x\,\dfrac{\partial y}{\partial x}\right) = g\dfrac{\partial}{\partial x}\!\left(x\dfrac{\partial y}{\partial x}\right) = gx\dfrac{\partial^2 y}{\partial x^2} + g\dfrac{\partial y}{\partial x}$.
+          Keeping $T(x)$ inside $\partial/\partial x$ is mandatory because the upper end of the element pulls horizontally with larger tension $T(x + \mathrm{d}x) > T(x)$, producing the extra restoring term $+g y_x$ whenever the rope is tilted!
+          (b) The coefficient of $y_{xx}$ gives the local wave speed $v(x) = \sqrt{T(x)/\mu} = \sqrt{g x}$ (independent of $\mu$, just like free fall!). Integrating the transit time from $x = 0$ to $x = L$:
+          $\tau = \int_0^L \dfrac{\mathrm{d}x}{v(x)} = \dfrac{1}{\sqrt{g}}\int_0^L x^{-1/2}\,\mathrm{d}x = \dfrac{1}{\sqrt{g}}\left[2\sqrt{x}\right]_0^L = 2\sqrt{\dfrac{L}{g}}$.
+          Squaring $v(x) = \sqrt{gx}$ gives $v^2 = gx$; differentiating in time yields $2v\dfrac{\mathrm{d}v}{\mathrm{d}t} = g\dfrac{\mathrm{d}x}{\mathrm{d}t} = gv \implies a = \dfrac{\mathrm{d}v}{\mathrm{d}t} = \dfrac{g}{2} = \mathrm{const}$! Indeed, climbing from rest at constant acceleration $g/2$ gives $x(t) = \tfrac12(g/2)t^2 = \tfrac14 g t^2 \implies \tau = 2\sqrt{L/g}$ ($\sqrt{2}$ times longer than a stone dropped from the ceiling!).
+          (c) Changing variables to $u = 2\sqrt{x/g}$ (so $x = \tfrac14 g u^2$ and $\dfrac{\mathrm{d}u}{\mathrm{d}x} = \dfrac{1}{\sqrt{gx}} = \dfrac{2}{gu}$):
+          $g\dfrac{\partial}{\partial x}\!\left(x\dfrac{\partial y}{\partial x}\right) = g\cdot\dfrac{2}{gu}\dfrac{\partial}{\partial u}\!\left(\dfrac{1}{4}gu^2 \cdot \dfrac{2}{gu}\dfrac{\partial y}{\partial u}\right) = \dfrac{1}{u}\dfrac{\partial}{\partial u}\!\left(u\dfrac{\partial y}{\partial u}\right) = \dfrac{\partial^2 y}{\partial u^2} + \dfrac{1}{u}\dfrac{\partial y}{\partial u}$.
+          Hence $y_{tt} = y_{uu} + \dfrac{1}{u}y_u$ — identical to the radial wave equation in 2D cylindrical coordinates (whose standing-wave solutions are Bessel functions $J_0(2\omega\sqrt{x/g})$)! Because of the $+\tfrac{1}{u}y_u$ term (and spatially varying speed $v(x)$), pure $f(u - t)$ is **not** an exact solution: a pulse continuously changes width, height, and leaves a wake as it travels, becoming steepest near the slack bottom $u \to 0$.
+      - kind: limit
+        text: >-
+          With a mass $M$ hung at the bottom ($T(x) = Mg + \mu gx = \mu g(x + x_0)$ where $x_0 = M/\mu$), the exact transit time is $\tau(M) = \int_0^L \dfrac{\mathrm{d}x}{\sqrt{g(x + x_0)}} = \dfrac{2}{\sqrt{g}}\left(\sqrt{L + x_0} - \sqrt{x_0}\right)$:
+          (1) Heavy bottom weight $M \gg \mu L$ ($x_0 \gg L$): $\sqrt{x_0 + L} - \sqrt{x_0} \approx \dfrac{L}{2\sqrt{x_0}}$, so $\tau(M) \to \dfrac{L}{\sqrt{g x_0}} = L\sqrt{\dfrac{\mu}{Mg}} = \dfrac{L}{v_0}$ — recovering a uniform constant-tension string at $v_0 = \sqrt{Mg/\mu}$!
+          (2) Unloaded hanging rope $M \to 0$ ($x_0 \to 0$): even though $v(x) = \sqrt{gx} \to 0$ at the free bottom end, the $x^{-1/2}$ singularity is integrable and $\tau(M) \to 2\sqrt{L/g}$ remains completely finite!
+      - kind: units
+        text: >-
+          $[\sqrt{gx}] = \sqrt{(\mathrm{m\,s^{-2}})(\mathrm{m})} = \mathrm{m\,s^{-1}}$; $[2\sqrt{L/g}] = \sqrt{\mathrm{m}/(\mathrm{m\,s^{-2}})} = \mathrm{s}$; $[u] = \mathrm{s}$.
+      - kind: result
+        text: >-
+          (a) $T(x) = \mu gx$ and $y_{tt} = g\partial_x(x y_x) = gxy_{xx} + gy_x$; (b) $v(x) = \sqrt{gx}$, $\tau = 2\sqrt{L/g}$, and constant upward acceleration $a = g/2$; (c) $y_{tt} = y_{uu} + \tfrac{1}{u}y_u$ for $u = 2\sqrt{x/g}$, with $\tau(M) \to L/\sqrt{Mg/\mu}$ for $M \gg \mu L$ and $\tau(0) = 2\sqrt{L/g}$.
+    source:
+      name: 'MIT 8.03SC Physics III: Vibrations and Waves (OpenCourseWare)'
+      year: 2016
+      problem: 'Unit II, Lecture 7 & Problem Set 4: Transverse Waves on a Hanging Heavy Rope'
+      url: 'https://ocw.mit.edu/courses/8-03sc-physics-iii-vibrations-and-waves-fall-2016/'
+      verified: '2026-12-04'
+      adapted: true

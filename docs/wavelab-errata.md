@@ -15,3 +15,9 @@ against WaveLab (`../wavelab`). Each entry gives the module, the issue, and the 
   $\omega_+^2 - \omega_-^2$ is minimized at $\delta = 0$, while $\Delta\omega$ is minimized at
   $\delta_{\min} = \kappa^2/(1+\kappa) > 0$ (indistinguishable at $k_c/k = 0.1$, visible at strong
   coupling). Clarified in `wavelab-astro`.
+- **09-wave-energy** (`assessment/quizzes/09-wave-energy.{en,he}.yml`, `Q-09-4`): Quiz gives
+  `answer: 6.1` W for $\mu = 0.080\,\mathrm{kg\,m^{-1}}$, $T = 120\,\mathrm{N}$, $f = 8.0\,\mathrm{Hz}$,
+  $A = 25\,\mathrm{mm}$, whereas $\tfrac12 \mu v \omega^2 A^2 = 0.5 \times 0.080 \times 38.73 \times 50.27^2 \times 0.025^2 = 2.45\,\mathrm{W}$.
+  Fixed in `wavelab-astro`.
+- **10-impedance** (`content/en/waves/10-impedance.md`, line 528): Contains a literal tab + `o`
+  (`Z \to 1/Z` mangled as `Z 	o 1/Z`). Fixed in `wavelab-astro`.

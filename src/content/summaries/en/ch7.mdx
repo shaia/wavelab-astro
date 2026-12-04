@@ -1,0 +1,51 @@
+---
+lang: en
+chapter: 7
+title: 'Module 07 in one page: normal modes and chains'
+---
+
+## The big idea
+
+For any conservative linear system of $N$ coupled masses, the spectral theorem guarantees $N$ real normal-mode frequencies and a complete $M$-orthonormal basis of mode shapes solving $K\mathbf{a}_p = \omega_p^2 M\mathbf{a}_p$. Changing to modal coordinates turns $N$ coupled equations into $N$ independent Module 01 oscillators whose modal energies stay strictly constant forever while site energies slosh between masses. For a uniform $N$-mass chain, all modes lie on the medium dispersion curve $\omega(k) = 2\sqrt{k_s/m}\,|\sin(ka/2)|$ — linear at long wavelengths ($c = a\sqrt{k_s/m}$), capped by a discrete cutoff at $k = \pi/a$, converging to string harmonics as $1/(N+1)^2$ for low modes ($p \ll N$), and handing off directly to Module 08’s wave equation as $a \to 0$.
+
+## What to remember
+
+<Formula tex="K\mathbf{a}_p = \omega_p^2 M\mathbf{a}_p, \qquad \mathbf{a}_p^T M \mathbf{a}_q = \delta_{pq}" label="Generalized eigenvalue problem and M-orthonormality of normal-mode shapes" />
+
+<Formula tex="q_p(0) = \mathbf{a}_p^T M \mathbf{x}(0), \qquad \dot{q}_p(0) = \mathbf{a}_p^T M \dot{\mathbf{x}}(0), \qquad E_p = \frac{1}{2}\!\left(\dot{q}_p^2 + \omega_p^2 q_p^2\right) = \mathrm{const}" label="Modal projection via M-orthogonality and separately conserved modal energies" />
+
+<Formula tex="\omega_p = 2\sqrt{\frac{k_s}{m}}\,\sin\!\left(\frac{p\pi}{2(N+1)}\right), \qquad a_p(j) \propto \sin\!\left(\frac{p\pi j}{N+1}\right), \qquad p = 1, \dots, N" label="Closed-form mode frequencies and shapes of the fixed-end uniform chain" />
+
+<Formula tex="\omega(k) = 2\sqrt{\frac{k_s}{m}}\,\left|\sin\!\left(\frac{ka}{2}\right)\right|, \qquad c = a\sqrt{\frac{k_s}{m}}, \qquad \omega_{\max} = 2\sqrt{\frac{k_s}{m}}" label="Discrete chain dispersion relation, wave speed, and band-edge cutoff" />
+
+<Formula tex="\omega_p^\infty = \frac{p\pi c}{L}, \qquad \frac{\omega_p^\infty - \omega_p}{\omega_p^\infty} = 1 - \frac{\sin x}{x} \approx \frac{(p\pi)^2}{24\,(N+1)^2}, \qquad x = \frac{p\pi}{2(N+1)}" label="Continuum string harmonics and relative discretization error" />
+
+<Formula tex="\mu\,\ddot{x}_j = T\,\frac{x_{j+1} - 2x_j + x_{j-1}}{a^2} \;\xrightarrow{\;a \to 0\;}\; \mu\,\frac{\partial^2 \psi}{\partial t^2} = T\,\frac{\partial^2 \psi}{\partial x^2}, \qquad c = \sqrt{\frac{T}{\mu}}" label="Second-difference hand-off to Module 08's continuous wave equation" />
+
+- **Spectral guarantee and Cholesky reduction:** Symmetric positive definite $M = LL^T$ turns $K\mathbf{a} = \omega^2 M\mathbf{a}$ into the symmetric ordinary eigenproblem $(L^{-1}KL^{-T})\mathbf{b} = \omega^2\mathbf{b}$, guaranteeing $N$ real frequencies and a complete $M$-orthonormal basis. See <LessonLink id="7.1" anchor="derive">eigenvalue formulation and modal projection</LessonLink>.
+- **Medium vs boundaries:** $\omega(k)$ belongs to the medium; boundary conditions only select which discrete $k_p$ fit inside the sample. Long waves ($ka \ll 1$) are non-dispersive at speed $c = a\sqrt{k_s/m}$. See <LessonLink id="7.1" anchor="dispersion-linear">linear small-k regime</LessonLink>.
+- **Boundaries, degeneracy, and defects:** Free chains carry a zero-frequency rigid-translation mode ($\omega_0 = 0$, momentum conservation); periodic rings carry symmetry-enforced degenerate pairs; a light central mass defect traps a localized exponential mode *above* the band top $\omega_{\max}$. See <LessonLink id="7.1" anchor="defect-trap">light defect mode</LessonLink>.
+
+## Common mistakes
+
+- **"Normal modes of a plucked chain trade energy until they equalize."** In a linear conservative chain, energy sloshes *only* between sites (masses), never between normal modes — every modal energy $E_p$ stays strictly constant forever. See <LessonLink id="7.1" anchor="pluck-bars">site bars vs modal bars</LessonLink>.
+- **"Adding more masses raises the chain’s maximum frequency without bound."** Every mode of any length chain sits beneath the exact same medium ceiling $\omega_{\max} = 2\sqrt{k_s/m}$ at $k = \pi/a$; raising the cutoff requires stiffer springs $k_s$ or lighter masses $m$. See <LessonLink id="7.1" anchor="band-edge-cutoff">band edge and cutoff frequency</LessonLink>.
+- **"A large-$N$ chain matches the continuous string for all its modes."** The error $(p\pi)^2/(24(N+1)^2)$ shrinks as $1/(N+1)^2$ *only* for low modes $p \ll N$. The highest mode $p = N$ sits permanently at $2/\pi = 63.7\%$ ($36.3\%$ below the string formula) for every $N$. Check <LessonLink id="7.1" anchor="continuum-convergence">continuum convergence</LessonLink>.
+- **"A zero-frequency mode ($\sim 10^{-8}\,\mathrm{rad\,s^{-1}}$ numerically) is an eigensolver bug."** Without walls, shifting all masses equally stretches zero springs ($\omega_0 = 0$, rigid translation / momentum conservation), and $\sqrt{10^{-16}} = 10^{-8}$ is simply floating-point rounding after taking a square root. See <LessonLink id="7.1" anchor="chain-modes-view">fixed vs free chain modes</LessonLink>.
+- **Forgetting $M$ in modal projection or miscounting nodes and modes.** Projection always weights by $M$ ($q_p = \mathbf{a}_p^T M\mathbf{x}$), a fixed $N$-mass chain has *exactly* $N$ modes ($p = 1, \dots, N$), and mode $p$ carries $p - 1$ interior nodes. Review <LessonLink id="7.1" anchor="higher-mode-nodes">interior nodes and frequency ordering</LessonLink>.
+
+## How to solve
+
+1. **Assemble $M$ and $K$ and check boundary rows:** verify symmetry, positive diagonal entries, tridiagonal structure ($2k_s$ interior, $1k_s$ free end), and whether row sums vanish (signalling a zero mode).
+2. **Sketch shapes and count nodes before expanding determinants:** for uniform fixed chains, write $a_p(j) \propto \sin(p\pi j/(N+1))$ and $\omega_p = 2\sqrt{k_s/m}\sin(p\pi/(2(N+1)))$; symmetry nodes often hand you one root of $\det(K - \omega^2 M) = 0$ immediately.
+3. **Project initial conditions with $M$-orthogonality:** normalize $\mathbf{a}_p^T M\mathbf{a}_p = 1$, compute $q_p(0) = \mathbf{a}_p^T M\mathbf{x}(0)$ and $\dot{q}_p(0) = \mathbf{a}_p^T M\dot{\mathbf{x}}(0)$, evolve each mode independently (using $q_0(0) + \dot{q}_0(0)\,t$ if $\omega_0 = 0$), and sum back to $\mathbf{x}(t)$.
+4. **Read dispersion curves directly from two landmarks:** extract $a = \pi/k_{\max}$ from the band edge, $\sqrt{k_s/m} = \omega_{\max}/2$ from the ceiling, and $c = a\sqrt{k_s/m} = \pi\omega_{\max}/(2k_{\max})$ for the small-$k$ slope (<LessonLink id="7.1" anchor="dispersion-and-continuum">dispersion and continuum limit</LessonLink>).
+5. **Check continuum validity and limits:** test $p \ll N$ using $(p\pi)^2/(24(N+1)^2)$ (with mesh count $N + 1$, not $N$), verify $\omega_p < 2\sqrt{k_s/m}$, check $E_{\mathrm{tot}} = \sum_p E_p = T(0) + U(0)$, and check units ($\omega$ in $\mathrm{rad\,s^{-1}}$, $k$ in $\mathrm{m^{-1}}$, $c$ in $\mathrm{m\,s^{-1}}$).
+
+## Checklist before an exam
+
+- I can formulate $K\mathbf{a} = \omega^2 M\mathbf{a}$, explain why symmetric positive definite $M$ and symmetric positive semi-definite $K$ guarantee $N$ real frequencies and $M$-orthonormal shapes, and reduce it via Cholesky factorization.
+- I can project arbitrary initial displacements and velocities onto $M$-orthonormal modes, compute exact trajectories $x_j(t)$ without time stepping, and verify that every modal energy $E_p$ stays constant while site energies vary.
+- I can solve a 3-mass fixed chain by hand (shapes first, cubic factoring second), prove that the sampled sine yields exactly $N$ modes with $p - 1$ interior nodes, and identify the zero-frequency rigid-translation mode of a free chain.
+- I can read $a$, $\sqrt{k_s/m}$, and $c$ from a dispersion plot $\omega(k) = 2\sqrt{k_s/m}\,|\sin(ka/2)|$, compare exact vs linear frequencies at small $k$, and explain the band-edge cutoff and spatial aliasing at $k = \pi/a$.
+- I can compute the continuum error $(p\pi)^2/(24(N+1)^2)$, explain why the top mode $p = N$ stays $36.3\%$ below the string formula for any $N$, and show how $m\ddot{x}_j = k_s(x_{j+1} - 2x_j + x_{j-1})$ hands off to Module 08’s wave equation.

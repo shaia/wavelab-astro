@@ -1,0 +1,49 @@
+---
+lang: en
+chapter: 8
+title: 'Module 08 in one page: the wave equation'
+---
+
+## The big idea
+
+When oscillations acquire space, Newton’s law on a taut uniform string (or the continuum limit of Module 07’s coupled-mass chain) produces one linear partial differential equation, $y_{tt} = v^2 y_{xx}$, under the small-slope assumption $|y_x| \ll 1$. D’Alembert’s theorem proves that every solution on an unbounded line is the sum of two rigid travelling shapes $f(x - vt) + g(x + vt)$ moving at the medium-fixed speed $v = \sqrt{T/\mu}$ — never set by pulse height, width, or how hard you flick. What crosses the string is the disturbance (and its energy), while every element of the string moves only transversely at $y_t = -v y_x$ and returns to rest; numerically, the explicit leapfrog scheme rebuilds the discrete chain and remains stable if and only if the Courant number satisfies $S = v\Delta t/\Delta x \le 1$.
+
+## What to remember
+
+<Formula tex="\frac{\partial^2 y}{\partial t^2} = v^2\frac{\partial^2 y}{\partial x^2}, \qquad v = \sqrt{\frac{T}{\mu}} \qquad \left(|y_x| \ll 1\right)" label="One-dimensional wave equation and medium-fixed wave speed on a string" />
+
+<Formula tex="y(x,t) = f(x - vt) + g(x + vt) = \frac{y_0(x - vt) + y_0(x + vt)}{2} + \frac{1}{2v}\int_{x - vt}^{x + vt} w_0(s)\,\mathrm{d}s" label="General d’Alembert solution and initial-value formula for plucks and strikes" />
+
+<Formula tex="y(x,t) = \Real\!\left[A\,e^{\ii(kx - \omega t)}\right], \qquad \omega = vk, \qquad v = \frac{\omega}{k} = f\lambda" label="Sinusoidal travelling wave and linear non-dispersive relation" />
+
+<Formula tex="y_t = -v\,y_x \qquad \left(y = f(x - vt)\right)" label="Transverse particle velocity equals minus wave speed times local slope" />
+
+<Formula tex="y_i^{n+1} = 2y_i^n - y_i^{n-1} + S^2\!\left(y_{i+1}^n - 2y_i^n + y_{i-1}^n\right), \qquad S = \frac{v\,\Delta t}{\Delta x} \le 1" label="Explicit leapfrog update rule and CFL stability condition" />
+
+- **Two routes, three small-slope spends:** Both the continuum limit of Module 07’s chain ($k_s = T/a$, $\mu = m/a$) and Newton’s law on a string element $\mathrm{d}x$ require $|y_x| \ll 1$ (used for $\sin\theta \approx \tan\theta$, arc length $\mathrm{d}s \approx \mathrm{d}x$, and uniform $T$ via $\cos\theta \approx 1$). See <LessonLink id="8.1" anchor="derive">two derivations and d’Alembert’s theorem</LessonLink>.
+- **Plucks split; strikes build plateaus:** Releasing a shape $y_0$ from rest ($w_0 = 0$) sends two half-height copies apart at $\pm v$; striking a flat string ($y_0 = 0$) with speed $w$ over $[-\ell, \ell]$ raises an expanding flat plateau of height $w\ell/v$ for $t \ge \ell/v$. See <LessonLink id="8.1" anchor="strike-plateau">hammer strike plateau</LessonLink>.
+- **One PDE across physics:** The same equation $y_{tt} = v^2 y_{xx}$ governs sound in gases ($v = \sqrt{\gamma p/\rho}$), seismic shear and compressional waves, shallow-water tsunamis ($v = \sqrt{gh}$), longitudinal sound in rods, and light in vacuum ($c = 1/\sqrt{\mu_0\varepsilon_0}$, Module 14).
+
+## Common mistakes
+
+- **"A travelling pulse drags pieces of the rope forward along with it."** Each piece of string moves strictly transversely (up and down) at $y_t = -v y_x$ — far slower than $v$ when $|y_x| \ll 1$ — and returns to its exact starting position once the pulse passes. See <LessonLink id="8.1" anchor="speck-returns">the orange dust speck</LessonLink>.
+- **"Flicking harder or making a taller, sharper pulse makes it travel faster."** In the linear wave equation, $v = \sqrt{T/\mu}$ depends solely on the medium; flicking harder raises amplitude and transverse speed $|y_t|$, never $v$. Also note that doubling $T$ multiplies $v$ by $\sqrt{2}$ (cutting transit time to $1/\sqrt{2} \approx 71\%$, not half). See <LessonLink id="8.1" anchor="speed-of-medium">medium-fixed wave speed</LessonLink>.
+- **"Plucking a string from rest launches a single full-height pulse in one direction."** With $w_0 = 0$, nothing picks left over right: d’Alembert’s formula forces a symmetric split into two half-height pulses moving at $\pm v$. Review <LessonLink id="8.1" anchor="pluck-splits">releasing a triangular pluck</LessonLink>.
+- **"When a leapfrog simulation blows up at $S > 1$, the physical string is becoming unstable."** The physical string is stable at every tension; the exponential Nyquist sawtooth explosion ($|g| = (2S^2 - 1) + \sqrt{(2S^2 - 1)^2 - 1}$) is purely a discrete CFL violation where $v\Delta t > \Delta x$. Check <LessonLink id="8.1" anchor="cfl-blowup">crossing the CFL cliff</LessonLink>.
+- **Confusing $S = 1$ exactness with general accuracy, or mistaking grid dispersion for physics.** Exact zero-dispersion transport at $S = 1$ holds only for exact initial steps (such as a pluck); at $S < 1$, short wavelengths lag via $\sin(\omega\Delta t/2) = S\sin(k\Delta x/2)$, biasing peak timing while leaving centroid timing exact. Review <LessonLink id="8.1" anchor="magic-step">the magic step</LessonLink>.
+
+## How to solve
+
+1. **Read direction and speed by factoring $x \mp vt$:** Rewrite arguments like $ax + bt$ as $a(x + (b/a)t)$ to read $v = |b/a|$ and direction ($-$ for $+x$, $+$ for $-x$); for harmonic waves check $\omega = vk$ and $v = f\lambda$.
+2. **Compute wave speed and scaling from medium parameters:** Convert $\mu$ to $\mathrm{kg\,m^{-1}}$ ($\mu = M/L$), evaluate $v = \sqrt{T/\mu}$ and $t_{\mathrm{tr}} = L/v$, and apply square-root scaling ($t_{\mathrm{tr}} \propto T^{-1/2}\mu^{1/2}$) whenever $T$ or $\mu$ changes.
+3. **Solve initial-value problems with d’Alembert’s formula:** For a pluck ($w_0 = 0$), shift two half-height copies by $\pm vt$ and add; for a strike ($y_0 = 0$), evaluate $\frac{1}{2v}\int_{x - vt}^{x + vt} w_0(s)\,\mathrm{d}s$ by finding the overlap of $[x - vt, x + vt]$ with the struck interval.
+4. **Separate wave speed from transverse speed and audit small slopes:** Compute $y_t = -v y_x$ (or $+v y_x$ for a left-mover), confirm $|y_x| \ll 1$ (all three derivation errors scale as $\frac{1}{2}y_x^2$), and check $S = v\Delta t/\Delta x \le 1$ before running any leapfrog grid (<LessonLink id="8.1" anchor="numerics-and-transfer">leapfrog and CFL stability</LessonLink>).
+5. **Run limit checks and unit checks on every answer:** Test $T \to 0$ ($v \to 0$, $t_{\mathrm{tr}} \to \infty$), $h/L \to 0$ (slope errors vanish), $w \to 0$ (strike vanishes), and $S \to 1^+$ ($|g| \to 1$); verify SI units throughout ($v$ in $\mathrm{m\,s^{-1}}$, $\mu$ in $\mathrm{kg\,m^{-1}}$, $S$ dimensionless).
+
+## Checklist before an exam
+
+- I can derive $y_{tt} = v^2 y_{xx}$ with $v = \sqrt{T/\mu}$ both from the continuum limit of the $N$-mass chain and from Newton’s law on a string element $\mathrm{d}x$, naming all three places where $|y_x| \ll 1$ is used.
+- I can prove d’Alembert’s theorem via $u = x - vt$ and $w = x + vt$, read the direction and speed of any $f(ax \pm bt)$, and rewrite a standing wave $A\sin(kx)\cos(\omega t)$ as a sum of two travelling waves.
+- I can apply d’Alembert’s initial-value formula to split any pluck from rest and to integrate a rectangular velocity strike into its rising ramp and expanding flat plateau $y_{\mathrm{p}} = w\ell/v$.
+- I can predict how $v$ and transit time scale with $T$, $\mu$, amplitude, and pulse width, check $\omega = vk$ for $\Real[A e^{\ii(kx - \omega t)}]$, and compute transverse particle speed $y_t = -v y_x$ versus $v$.
+- I can write the explicit leapfrog stencil, compute $\Delta t_{\max} = \Delta x / v$ from the CFL condition $S \le 1$, evaluate the von Neumann Nyquist growth factor $|g|$ for $S > 1$, and distinguish numerical instability or grid dispersion from real string physics.

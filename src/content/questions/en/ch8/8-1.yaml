@@ -1,0 +1,553 @@
+# Lesson 8.1 question bank (The wave equation: oscillations acquire space).
+# Core items Q-8.1-01 … Q-8.1-06 adapt WaveLab's assessment/quizzes/08-wave-equation.en.yml;
+# ids, answer keys and misconception indices are shared identically with the Hebrew bank.
+lang: en
+chapter: 8
+questions:
+  - id: Q-8.1-01
+    type: mc
+    level: basic
+    qualitative: true
+    objectives: [OBJ-8.1-4]
+    prompt: >-
+      Two pulses are sent along the same stretched rope, one after the other. The second is made by flicking the end twice as hard, so it is twice as tall, and twice as fast, so it is half as wide. How does its speed along the rope compare with the first pulse's?
+    choices:
+      - text: >-
+          The same — the rope's tension $T$ and linear mass density $\mu$ set the speed $v = \sqrt{T/\mu}$; the flick sets only the shape.
+        correct: true
+        feedback: >-
+          Right. The wave equation $\mu y_{tt} = T y_{xx}$ contains $T$ and $\mu$ and nothing else, so every small-slope solution travels at $v = \sqrt{T/\mu}$ whatever shape it has. Height cannot matter because the equation is linear, and width cannot matter because d'Alembert's solution $f(x - vt)$ translates any shape rigidly at speed $v$.
+      - text: >-
+          Faster — the taller, sharper pulse carries more energy and therefore outruns the first.
+        feedback: >-
+          It does carry more energy, **but** energy and propagation speed are separate quantities: $v = \sqrt{T/\mu}$ is fixed purely by the medium, and the larger energy simply rides along at that exact same speed $v$. Flicking harder changes what arrives, never when.
+        misconception: MC-speed-set-by-source
+      - text: >-
+          Slower — a sharper pulse stretches the rope more, and the extra stretch slows its progress.
+        feedback: >-
+          The extra stretch is second order in the slope ($O(y_x^2)$), and the ideal small-slope wave model has already dropped it by assuming $|y_x| \ll 1$. Within that linear model the tension is uniform everywhere and every pulse travels at the same $v = \sqrt{T/\mu}$.
+      - text: >-
+          Faster by a factor of two, because the hand moved twice as fast.
+        feedback: >-
+          The hand's speed sets how fast each piece of rope moves transversely ($y_t = -v y_x$), **not** how fast the disturbance travels horizontally along the rope. Speeding up the hand raises the transverse speed of the rope pieces while the pulse still travels at the exact same $v = \sqrt{T/\mu}$.
+        misconception: MC-speed-set-by-source
+
+  - id: Q-8.1-02
+    type: mc
+    level: basic
+    qualitative: true
+    objectives: [OBJ-8.1-6]
+    prompt: >-
+      A small speck of dust rests on a long horizontal taut string. A single hump-shaped transverse pulse travels along the string, passes the speck, and continues on. Where is the speck once the pulse has gone?
+    choices:
+      - text: >-
+          Exactly where it started — it rose and fell vertically as the pulse passed, and nothing carried it along the string.
+        correct: true
+        feedback: >-
+          Right. At the speck's fixed coordinate $x_0$, the displacement is $y(x_0, t) = f(x_0 - vt)$: it traces the pulse shape up and down and returns to $y = 0$ once the pulse has passed. The disturbance (and energy) travels at $v$; every piece of string stays at its own $x_0$.
+      - text: >-
+          Shifted a little way along the string in the direction the pulse was travelling.
+        feedback: >-
+          This is the mental picture to give up: a wave is **not** medium moving forward. Each string element is pulled up by one neighbour and back down by the other, with zero longitudinal motion in the ideal transverse string. Like a stadium wave, the pattern travels while every fan stays in their seat.
+        misconception: MC-wave-carries-medium
+      - text: >-
+          Raised slightly above the line, because the pulse lifted it and nothing pushed it back down.
+        feedback: >-
+          The trailing half of the pulse pulls it straight back down! As the back slope passes, $y_x$ reverses sign and the neighbouring string pulls the element downward back to $y = 0$. Leaving a permanent plateau requires a net initial impulse (a strike), not a passing pulse.
+      - text: >-
+          Carried along with the pulse all the way to the far end of the string.
+        feedback: >-
+          If a pulse dragged string along with it, every flick would pile rope up at the far wall and shorten the rope. What reaches the far wall is the disturbance and its energy — the dust speck stays at its original $x_0$.
+        misconception: MC-wave-carries-medium
+
+  - id: Q-8.1-03
+    type: mc
+    level: basic
+    qualitative: true
+    objectives: [OBJ-8.1-3]
+    prompt: >-
+      A long taut string is pulled into a symmetric triangle $12\,\mathrm{mm}$ tall at its middle, held completely still, and released from rest. Once the motion has had time to separate, what does the string look like?
+    choices:
+      - text: >-
+          Two triangles, each $6\,\mathrm{mm}$ tall, travelling away from each other at the wave speed $v$.
+        correct: true
+        feedback: >-
+          Right. By d'Alembert's solution for a pluck from rest ($w_0 = 0$), $y(x,t) = \tfrac12[y_0(x - vt) + y_0(x + vt)]$: half the shape runs right and half runs left. With zero initial velocity nothing prefers either direction, so symmetry forces an exact 50–50 split into two $6\,\mathrm{mm}$ copies.
+      - text: >-
+          One $12\,\mathrm{mm}$ triangle travelling in one direction at the wave speed $v$.
+        feedback: >-
+          A single right-moving triangle requires a specific nonzero initial velocity $y_t = -v y_x$ from the very first instant (front rising, back falling). Released from rest ($w_0 = 0$), the string has no velocity to pick a direction, so it must split symmetrically into two $6\,\mathrm{mm}$ halves.
+        misconception: MC-pluck-single-pulse
+      - text: >-
+          A $12\,\mathrm{mm}$ triangle that stays in the middle and oscillates up and down in place.
+        feedback: >-
+          Oscillating in place as a standing wave requires nearby boundaries to reflect the two halves back onto each other. On a long string with no nearby walls, the two travelling halves simply separate and leave.
+      - text: >-
+          Two triangles, each $12\,\mathrm{mm}$ tall, travelling away from each other.
+        feedback: >-
+          The directions are right, **but** the height is doubled: at $t = 0$ the right-moving and left-moving pieces sit directly on top of each other and must sum to $12\,\mathrm{mm}$, so each copy is half as tall ($6\,\mathrm{mm}$).
+
+  - id: Q-8.1-04
+    type: numeric
+    level: basic
+    objectives: [OBJ-8.1-2]
+    prompt: >-
+      A rope $12\,\mathrm{m}$ long with a total mass of $0.60\,\mathrm{kg}$ is held under a tension of $80\,\mathrm{N}$. How long does a pulse take to travel from one end to the other (in $\mathrm{s}$)?
+    answer: 0.3
+    unit: s
+    tolerance: 0.03
+    correctFeedback: >-
+      The linear mass density is $\mu = M/L = 0.60\,\mathrm{kg}/12\,\mathrm{m} = 0.050\,\mathrm{kg\,m^{-1}}$, giving wave speed $v = \sqrt{T/\mu} = \sqrt{80/0.050} = \sqrt{1600} = 40\,\mathrm{m\,s^{-1}}$. The transit time is $t = L/v = 12\,\mathrm{m}/(40\,\mathrm{m\,s^{-1}}) = 0.30\,\mathrm{s}$.
+    wrongFeedback: >-
+      First find the linear mass density $\mu = M/L$, compute the wave speed $v = \sqrt{T/\mu}$, and then divide the length $L$ by $v$.
+    commonWrong:
+      - value: 40
+        feedback: >-
+          $40\,\mathrm{m\,s^{-1}}$ is the wave **speed** $v = \sqrt{T/\mu}$, not the transit time. Divide the rope length $12\,\mathrm{m}$ by $40\,\mathrm{m\,s^{-1}}$ to get $0.30\,\mathrm{s}$.
+      - value: 1.04
+        feedback: >-
+          $1.04\,\mathrm{s}$ uses the total mass $M = 0.60\,\mathrm{kg}$ inside $\sqrt{T/M}$ instead of the linear mass density $\mu = M/L = 0.050\,\mathrm{kg\,m^{-1}}$. Using $\mu$ gives $v = 40\,\mathrm{m\,s^{-1}}$ and $t = 0.30\,\mathrm{s}$.
+      - value: 6
+        feedback: >-
+          $6.0\,\mathrm{s}$ comes from multiplying $T\mu$ instead of dividing $T/\mu$ under the square root. Because higher tension speeds waves up and higher density slows them down, $v = \sqrt{T/\mu} = 40\,\mathrm{m\,s^{-1}}$, giving $t = 0.30\,\mathrm{s}$.
+
+  - id: Q-8.1-05
+    type: numeric
+    level: basic
+    objectives: [OBJ-8.1-5]
+    prompt: >-
+      A string with tension $50\,\mathrm{N}$ and linear mass density $5.0\,\mathrm{g\,m^{-1}}$ is simulated with the explicit leapfrog scheme on a grid of spacing $\Delta x = 2.0\,\mathrm{mm}$. What is the largest time step $\Delta t_{\max}$ (in $\mu\mathrm{s}$) for which the scheme is stable?
+    answer: 20
+    unit: μs
+    tolerance: 0.03
+    correctFeedback: >-
+      Converting to SI units: $\mu = 5.0\,\mathrm{g\,m^{-1}} = 0.0050\,\mathrm{kg\,m^{-1}}$, so $v = \sqrt{T/\mu} = \sqrt{50/0.0050} = \sqrt{10000} = 100\,\mathrm{m\,s^{-1}}$. The CFL stability condition $S = v\Delta t/\Delta x \le 1$ gives $\Delta t_{\max} = \Delta x/v = (2.0 \times 10^{-3}\,\mathrm{m})/(100\,\mathrm{m\,s^{-1}}) = 2.0 \times 10^{-5}\,\mathrm{s} = 20.0\,\mu\mathrm{s}$.
+    wrongFeedback: >-
+      Convert $\mu$ to $\mathrm{kg\,m^{-1}}$ and $\Delta x$ to $\mathrm{m}$, compute $v = \sqrt{T/\mu}$, apply the CFL bound $\Delta t \le \Delta x/v$, and convert seconds to microseconds ($1\,\mathrm{s} = 10^6\,\mu\mathrm{s}$).
+    commonWrong:
+      - value: 632
+        feedback: >-
+          $632\,\mu\mathrm{s}$ plugs $\mu = 5.0$ directly without converting $\mathrm{g\,m^{-1}}$ to $\mathrm{kg\,m^{-1}}$ ($0.0050\,\mathrm{kg\,m^{-1}}$). With SI units, $v = 100\,\mathrm{m\,s^{-1}}$ and $\Delta t_{\max} = 20.0\,\mu\mathrm{s}$.
+      - value: 0.02
+        feedback: >-
+          $0.020\,\mathrm{ms}$ is in **milliseconds**, not microseconds! Multiply by $1000$ to convert $\mathrm{ms}$ to $\mu\mathrm{s}$: $\Delta t_{\max} = 20.0\,\mu\mathrm{s}$.
+      - value: 20000
+        feedback: >-
+          $20000\,\mu\mathrm{s}$ omits the millimetre conversion $\Delta x = 2.0\,\mathrm{mm} = 2.0 \times 10^{-3}\,\mathrm{m}$. Converting $\Delta x$ to metres gives $\Delta t_{\max} = 20.0\,\mu\mathrm{s}$.
+
+  - id: Q-8.1-06
+    type: mc
+    level: basic
+    qualitative: true
+    objectives: [OBJ-8.1-2]
+    prompt: >-
+      Two snapshots of a taut string taken $0.10\,\mathrm{s}$ apart show the same hump, unchanged in shape, whose peak has moved from $x = 3.0\,\mathrm{m}$ to $x = 2.4\,\mathrm{m}$. Keeping $v = \sqrt{T/\mu} > 0$, which travelling-wave description fits?
+    choices:
+      - text: >-
+          $y(x,t) = g(x + vt)$ with $v = 6.0\,\mathrm{m\,s^{-1}}$ — a left-moving pulse.
+        correct: true
+        feedback: >-
+          Right. The peak moved $0.60\,\mathrm{m}$ toward $-x$ in $0.10\,\mathrm{s}$, so its speed is $v = 0.60/0.10 = 6.0\,\mathrm{m\,s^{-1}}$ in the $-x$ direction. A function $g(x + vt)$ holds a constant value where $x + vt = \mathrm{const}$, so $x$ decreases at rate $v$ as $t$ grows.
+      - text: >-
+          $y(x,t) = f(x - vt)$ with $v = 6.0\,\mathrm{m\,s^{-1}}$ — a right-moving pulse.
+        feedback: >-
+          A function $f(x - vt)$ keeps its peak where $x - vt = \mathrm{const}$, moving toward **larger** $x$ as $t$ increases. Here the peak moved from $3.0\,\mathrm{m}$ to $2.4\,\mathrm{m}$ (smaller $x$), which requires the $+$ sign: $g(x + vt)$.
+      - text: >-
+          $y(x,t) = f(x - vt)$ with $v = -6.0\,\mathrm{m\,s^{-1}}$.
+        feedback: >-
+          Although algebraically equivalent to $g(x + 6t)$, the wave speed $v = \sqrt{T/\mu}$ is defined as a strictly **positive** medium property while the sign inside the argument ($x - vt$ vs $x + vt$) encodes direction. Write $g(x + vt)$ with $v = 6.0\,\mathrm{m\,s^{-1}}$.
+      - text: >-
+          $y(x,t) = g(x + vt)$ with $v = 0.60\,\mathrm{m\,s^{-1}}$.
+        feedback: >-
+          The direction is right, **but** $0.60\,\mathrm{m}$ is the distance moved in $0.10\,\mathrm{s}$, not in $1\,\mathrm{s}$. Dividing distance by time gives $v = 0.60\,\mathrm{m}/0.10\,\mathrm{s} = 6.0\,\mathrm{m\,s^{-1}}$.
+
+  - id: Q-8.1-07
+    type: mc
+    level: basic
+    qualitative: true
+    objectives: [OBJ-8.1-1]
+    prompt: >-
+      The linear wave equation $\partial^2 y/\partial t^2 = v^2\,\partial^2 y/\partial x^2$ can be derived both as the continuum limit of a beaded chain and directly from Newton's second law on a small string element. What physical approximation do **both** derivations require?
+    choices:
+      - text: >-
+          Small slopes ($|\partial y/\partial x| \ll 1$), so that $\sin\theta \approx \partial y/\partial x$, element length $\mathrm{d}s \approx \mathrm{d}x$, and tension $T$ stays nearly uniform.
+        correct: true
+        feedback: >-
+          Right. In the chain derivation, replacing the transverse tension pull $T\sin\theta$ by $T(y_{n+1} - y_n)/a$ assumes small slopes; in the string-element derivation, $|\partial y/\partial x| \ll 1$ justifies $\sin\theta \approx y_x$, $\mathrm{d}s \approx \mathrm{d}x$, and $T \approx T_0$. Without small slopes, the equation becomes nonlinear.
+      - text: >-
+          Small total displacement ($|y| \ll L$), regardless of how steep the slope $|\partial y/\partial x|$ is.
+        feedback: >-
+          A tiny displacement $y = 1\,\mathrm{mm}$ over a width of $0.5\,\mathrm{mm}$ has slope $|y_x| \sim 2$, which violently breaks $\sin\theta \approx y_x$ and stretches the string! What must be small is the **slope** $|\partial y/\partial x| \ll 1$, not merely $|y|/L$.
+      - text: >-
+          Sinusoidal motion in time ($y \propto \cos\omega t$), because only harmonic waves satisfy $\partial^2 y/\partial t^2 = v^2 \partial^2 y/\partial x^2$.
+        feedback: >-
+          Neither derivation assumes sinusoidal time dependence! The linear wave equation governs arbitrary twice-differentiable pulse shapes $f(x - vt) + g(x + vt)$, not just sinusoids.
+      - text: >-
+          Large linear mass density ($\mu \gg 1\,\mathrm{kg\,m^{-1}}$), so that gravity dominates over tension.
+        feedback: >-
+          Gravity is neglected entirely in the horizontal string derivation, and $\mu$ can be arbitrarily small (a fine guitar string has $\mu \sim 10^{-3}\,\mathrm{kg\,m^{-1}}$). Only the dimensionless slope $|y_x|$ must be small.
+
+  - id: Q-8.1-08
+    type: numeric
+    level: basic
+    objectives: [OBJ-8.1-4]
+    prompt: >-
+      A sinusoidal travelling wave on a taut string has wavelength $\lambda = 0.80\,\mathrm{m}$ and cyclic frequency $f = 25\,\mathrm{Hz}$. What is the wave speed $v$ on this string (in $\mathrm{m\,s^{-1}}$)?
+    answer: 20
+    unit: m/s
+    tolerance: 0.03
+    correctFeedback: >-
+      From $\omega = vk$ with $\omega = 2\pi f$ and $k = 2\pi/\lambda$, the $2\pi$ factors cancel to give $v = \lambda f = 0.80\,\mathrm{m} \times 25\,\mathrm{Hz} = 20\,\mathrm{m\,s^{-1}}$.
+    wrongFeedback: >-
+      Use the sinusoidal dispersion relation $\omega = vk$, which is equivalent to $v = \lambda f$.
+    commonWrong:
+      - value: 31.3
+        feedback: >-
+          $31.25$ divides $f/\lambda$ instead of multiplying $\lambda f$. Check units: $[\lambda f] = \mathrm{m}\cdot\mathrm{s^{-1}} = \mathrm{m\,s^{-1}}$, giving $v = 0.80 \times 25 = 20\,\mathrm{m\,s^{-1}}$.
+      - value: 3.18
+        feedback: >-
+          $3.18\,\mathrm{m\,s^{-1}}$ divides $\lambda f$ by $2\pi$. Because $\omega = 2\pi f$ and $k = 2\pi/\lambda$ both contain $2\pi$, $v = \omega/k = \lambda f = 20\,\mathrm{m\,s^{-1}}$ with no extra $2\pi$.
+      - value: 126
+        feedback: >-
+          $126$ multiplies $\lambda f$ by $2\pi$ (treating $25\,\mathrm{Hz}$ as $\omega$ while keeping $\lambda$ instead of $k$). Use $v = \lambda f = 20\,\mathrm{m\,s^{-1}}$.
+
+  - id: Q-8.1-09
+    type: twotier
+    level: mid
+    qualitative: true
+    objectives: [OBJ-8.1-5]
+    prompt: >-
+      A student runs a leapfrog simulation of a taut guitar string. At Courant number $S = 0.99$ the pulse glides smoothly across the screen, but increasing the time step $\Delta t$ by just $2\%$ to $S = 1.01$ makes the string erupt into alternating $+ / -$ spikes reaching $10^{15}\,\mathrm{m}$ after $250$ steps. What caused this explosion?
+    choices:
+      - text: >-
+          A purely numerical violation of the CFL stability condition ($S > 1$) in the discrete scheme — the physical string equation has no instability here.
+        correct: true
+        feedback: >-
+          Right. The PDE $\mu y_{tt} = T y_{xx}$ is completely stable at every tension. Crossing $S = 1$ breaks the explicit leapfrog scheme, turning grid-scale rounding noise into an exponentially growing Nyquist sawtooth.
+      - text: >-
+          A physical instability of the taut string, which begins tearing or behaving chaotically once the time step crosses a resonance threshold.
+        feedback: >-
+          The real string knows nothing about your computer's time step $\Delta t$! The explosion disappears the instant you choose $\Delta t \le \Delta x/v$; it is strictly a numerical artefact of violating the CFL condition $S \le 1$.
+        misconception: MC-cfl-blowup-is-physics
+      - text: >-
+          Accumulated floating-point rounding drift that grows linearly with the number of steps, independent of $S$.
+        feedback: >-
+          Linear rounding drift from $10^{-16}\,\mathrm{m}$ over $250$ steps would stay around $10^{-14}\,\mathrm{m}$, never $10^{15}\,\mathrm{m}$! Reaching $10^{15}\,\mathrm{m}$ in $250$ steps requires **exponential** amplification ($|g| > 1$ per step), which occurs specifically when $S > 1$.
+    reasonPrompt: >-
+      Why does stepping just past $S = 1$ trigger exponential growth at the shortest grid wavelength?
+    reasons:
+      - text: >-
+          When $S = v\Delta t/\Delta x > 1$, the physical wave outruns the single-cell stencil ($\Delta x/\Delta t < v$), giving the Nyquist mode ($k = \pi/\Delta x$) an amplification factor $|g| > 1$ that multiplies rounding error exponentially every step.
+        correct: true
+        feedback: >-
+          Exactly. At $k = \pi/\Delta x$, $g + g^{-1} = 2 - 4S^2 < -2$ for $S > 1$, yielding a real negative root with $|g| = (S + \sqrt{S^2 - 1})^2 > 1$ — alternating sign every step and multiplying by $\approx 1.33$ per step already at $S = 1.01$.
+      - text: >-
+          A larger time step supplies extra physical energy to the string's tension $T$, pushing the string past its breaking point.
+        feedback: >-
+          Changing $\Delta t$ does not change $T$ or any physical property of the string — it only changes the discrete numerical algorithm approximating the PDE.
+      - text: >-
+          The leapfrog scheme can represent only smooth sinusoids, so any non-sinusoidal pulse automatically diverges after $100$ steps.
+        feedback: >-
+          For $S \le 1$, the leapfrog scheme integrates arbitrary pulse shapes stably for millions of steps without diverging — and at $S = 1$ it propagates a pluck with zero dispersion!
+
+  - id: Q-8.1-10
+    type: numeric
+    level: mid
+    objectives: [OBJ-8.1-1]
+    prompt: >-
+      A discrete chain consists of beads of mass $m = 4.0\,\mathrm{g}$ spaced by $a = 2.0\,\mathrm{cm}$ along a massless thread under tension $T = 20\,\mathrm{N}$. Taking the continuum limit ($ka \ll 1$), what is the wave speed $v$ (in $\mathrm{m\,s^{-1}}$)?
+    answer: 10
+    unit: m/s
+    tolerance: 0.03
+    correctFeedback: >-
+      With linear density $\mu = m/a = (4.0 \times 10^{-3}\,\mathrm{kg})/(0.020\,\mathrm{m}) = 0.20\,\mathrm{kg\,m^{-1}}$ (equivalently effective transverse spring stiffness $k_s = T/a = 1000\,\mathrm{N\,m^{-1}}$), the continuum wave speed is $v = \sqrt{T/\mu} = a\sqrt{k_s/m} = \sqrt{20/0.20} = \sqrt{100} = 10.0\,\mathrm{m\,s^{-1}}$.
+    wrongFeedback: >-
+      Identify $\mu = m/a$ in $\mathrm{kg\,m^{-1}}$ (or $k_s = T/a$ and $v = a\sqrt{k_s/m}$) and evaluate $v = \sqrt{T/\mu}$.
+    commonWrong:
+      - value: 70.7
+        feedback: >-
+          $70.7\,\mathrm{m\,s^{-1}} = \sqrt{T/m}$ omits the bead spacing $a = 0.020\,\mathrm{m}$! You need $\mu = m/a = 0.20\,\mathrm{kg\,m^{-1}}$, giving $v = \sqrt{20/0.20} = 10.0\,\mathrm{m\,s^{-1}}$.
+      - value: 100
+        feedback: >-
+          $100\,\mathrm{m^2\,s^{-2}} = T/\mu$ is $v^2$ — do not forget the square root! Taking $\sqrt{100}$ gives $v = 10.0\,\mathrm{m\,s^{-1}}$.
+      - value: 500
+        feedback: >-
+          $500\,\mathrm{rad\,s^{-1}} = \sqrt{k_s/m}$ is an angular frequency, not a speed. Multiply by the spacing $a = 0.020\,\mathrm{m}$ to get $v = a\sqrt{k_s/m} = 10.0\,\mathrm{m\,s^{-1}}$.
+
+  - id: Q-8.1-11
+    type: mc
+    level: mid
+    qualitative: true
+    objectives: [OBJ-8.1-6, OBJ-8.1-2]
+    prompt: >-
+      A smooth positive hump $y(x,t) = f(x - vt)$ travels to the right ($+x$) along a horizontal taut string. At a fixed snapshot in time, what are the directions of the transverse velocity $y_t = \partial y/\partial t$ of string elements on the **leading** (front, right-hand) slope, at the **peak**, and on the **trailing** (back, left-hand) slope?
+    choices:
+      - text: >-
+          Leading slope moves **upward** ($y_t > 0$); peak is momentarily at rest ($y_t = 0$); trailing slope moves **downward** ($y_t < 0$).
+        correct: true
+        feedback: >-
+          Right. For a right-mover $y = f(x - vt)$, the chain rule gives $y_t = -v y_x$. On the leading (right) slope of a positive hump, $y_x < 0$, so $y_t = -v y_x > 0$ (rising to let the hump arrive); at the peak $y_x = 0 \implies y_t = 0$; on the trailing slope $y_x > 0 \implies y_t < 0$ (falling back to zero).
+      - text: >-
+          Leading slope moves **downward** ($y_t < 0$); peak moves upward ($y_t > 0$); trailing slope moves **upward** ($y_t > 0$).
+        feedback: >-
+          Check the minus sign in $y_t = -v y_x$! As a positive hump moves right, points just ahead of the peak must **rise** to become the new peak ($y_t > 0$), while points behind the peak must **fall** back to the axis ($y_t < 0$).
+      - text: >-
+          Elements on the leading slope move **forward** along $+x$ at speed $v$, while elements on the trailing slope stay stationary.
+        feedback: >-
+          No element moves horizontally along $+x$! In a transverse wave, every string piece moves strictly up and down at $y_t = -v y_x$, while only the shape advances at speed $v$.
+        misconception: MC-wave-carries-medium
+      - text: >-
+          Every element inside the hump moves upward together ($y_t > 0$) until the whole hump passes, then snaps downward at once.
+        feedback: >-
+          If the whole hump rose together, the hump would simply grow taller in place instead of moving right. Advancing to the right requires the front half to rise ($y_t > 0$) and the back half to fall ($y_t < 0$) simultaneously.
+
+  - id: Q-8.1-12
+    type: numeric
+    level: mid
+    objectives: [OBJ-8.1-3]
+    prompt: >-
+      An infinitely long straight string ($y_0(x) = 0$) with wave speed $v = 20\,\mathrm{m\,s^{-1}}$ is struck at $t = 0$ so that the segment $-0.40\,\mathrm{m} < x < 0.40\,\mathrm{m}$ receives upward initial velocity $w_0 = 3.0\,\mathrm{m\,s^{-1}}$ while the rest of the string starts at rest. Using d'Alembert's solution, what is the permanent plateau height reached at $x = 0$ once $t > 0.020\,\mathrm{s}$ (in $\mathrm{cm}$)?
+    answer: 6
+    unit: cm
+    tolerance: 0.03
+    correctFeedback: >-
+      By d'Alembert's formula with $y_0 = 0$, $y(0, t) = \dfrac{1}{2v}\int_{-vt}^{vt} w_0(s)\,\mathrm{d}s$. Once $vt \ge \ell = 0.40\,\mathrm{m}$ (i.e. $t \ge 0.020\,\mathrm{s}$), the integration window encloses the entire struck segment $[-\ell, \ell]$, giving $y = \dfrac{w_0(2\ell)}{2v} = \dfrac{w_0\ell}{v} = \dfrac{3.0 \times 0.40}{20} = 0.060\,\mathrm{m} = 6.0\,\mathrm{cm}$.
+    wrongFeedback: >-
+      Evaluate d'Alembert's velocity integral $y(0, t) = \dfrac{1}{2v}\int_{-vt}^{vt} w_0(s)\,\mathrm{d}s$ once $vt > \ell = 0.40\,\mathrm{m}$, and convert metres to centimetres.
+    commonWrong:
+      - value: 12
+        feedback: >-
+          $12\,\mathrm{cm} = 2w_0\ell/v$ omits the factor of $1/2$ in d'Alembert's prefactor $1/(2v)$. Including $1/2$ gives $y = w_0\ell/v = 6.0\,\mathrm{cm}$.
+      - value: 3
+        feedback: >-
+          $3.0\,\mathrm{cm}$ uses half-width $\ell = 0.40\,\mathrm{m}$ instead of the full struck width $2\ell = 0.80\,\mathrm{m}$ inside the integral, dividing by $2$ twice. The full integral is $2\ell w_0$, giving $y = (2\ell w_0)/(2v) = w_0\ell/v = 6.0\,\mathrm{cm}$.
+      - value: 0
+        feedback: >-
+          Unlike a pluck from rest, a one-directional velocity strike injects nonzero net transverse momentum $P_y = 2\ell\mu w_0$. On an unbounded string nothing cancels that momentum, so the string stays permanently lifted at a flat plateau of height $6.0\,\mathrm{cm}$.
+
+  - id: Q-8.1-13
+    type: multi
+    level: mid
+    qualitative: true
+    objectives: [OBJ-8.1-1, OBJ-8.1-2]
+    prompt: >-
+      Which of the following statements about the 1D linear wave equation $\partial^2 y/\partial t^2 = v^2\,\partial^2 y/\partial x^2$ and its solutions are **true**?
+    choices:
+      - text: >-
+          $y(x,t) = f(x - vt) + g(x + vt)$ satisfies the wave equation for **any** twice-differentiable functions $f$ and $g$, not only sinusoidal waves.
+        correct: true
+        feedback: >-
+          True. By the chain rule, $\partial_t^2 f(x - vt) = v^2 f''(x - vt) = v^2 \partial_x^2 f(x - vt)$ and identically for $g(x + vt)$, regardless of shape.
+      - text: >-
+          The standing wave $y(x,t) = A\sin(kx)\cos(\omega t)$ with $\omega = vk$ satisfies the wave equation because it equals $\tfrac{A}{2}[\sin(kx - \omega t) + \sin(kx + \omega t)]$.
+        correct: true
+        feedback: >-
+          True. Even though its nodes stay fixed, a standing wave is simply the superposition of two identical sinusoidal travelling waves moving in opposite directions at speed $v = \omega/k$.
+      - text: >-
+          Because the wave equation is linear, any linear combination $c_1 y_1 + c_2 y_2$ of two solutions is again a solution, so counter-propagating pulses pass straight through each other without changing shape.
+        correct: true
+        feedback: >-
+          True. Linearity gives the superposition principle: overlapping pulses add momentarily and emerge completely unaltered afterward.
+      - text: >-
+          A Gaussian pulse $y(x,t) = h\exp\!\left[-(x - ut)^2/\sigma^2\right]$ solves the wave equation for **any** chosen speed $u$, because the source controls how fast the pulse travels.
+        correct: false
+        feedback: >-
+          False! Substituting $f(x - ut)$ into $y_{tt} = v^2 y_{xx}$ gives $(u^2 - v^2)f''(x - ut) = 0$, which fails for every curved pulse unless $u = \pm v$. Only the medium's speed $v = \sqrt{T/\mu}$ solves the PDE.
+        misconception: MC-speed-set-by-source
+
+  - id: Q-8.1-14
+    type: rank
+    level: mid
+    qualitative: true
+    objectives: [OBJ-8.1-4]
+    prompt: >-
+      Four stretched strings carry small-slope transverse pulses with the listed tensions, linear mass densities, and pulse heights. Rank them by wave speed $v$ from **fastest** to **slowest**, tying any strings that share the same speed.
+    items:
+      - id: s1
+        label: >-
+          String 1: tension $T$, linear density $\mu$, pulse height $h$
+      - id: s2
+        label: >-
+          String 2: tension $4T$, linear density $\mu$, pulse height $h/2$
+      - id: s3
+        label: >-
+          String 3: tension $T$, linear density $\mu$, pulse height $3h$
+      - id: s4
+        label: >-
+          String 4: tension $2T$, linear density $8\mu$, pulse height $2h$
+    order:
+      - s2
+      - [s1, s3]
+      - s4
+    correctFeedback: >-
+      Exact! With $v_0 = \sqrt{T/\mu}$, String 2 has $v = \sqrt{4T/\mu} = 2v_0$; Strings 1 and 3 both have $v = v_0$ (tripling the pulse height $h \to 3h$ does not change $v$ at all!); and String 4 has $v = \sqrt{2T/(8\mu)} = \tfrac12 v_0$.
+    wrongFeedback: >-
+      Compute $v = \sqrt{T/\mu}$ for each string in units of $v_0 = \sqrt{T/\mu}$, remembering that pulse height $h$ has zero effect on $v$ in the linear wave equation.
+
+  - id: Q-8.1-15
+    type: twotier
+    level: mid
+    qualitative: true
+    objectives: [OBJ-8.1-3]
+    prompt: >-
+      A long taut string is pulled into an **asymmetric** ramp $8\,\mathrm{mm}$ tall (rising sharply on its left side and sloping gently down on its right side), held still ($w_0 = 0$), and released from rest. Once the disturbance has had time to separate, what do the outgoing pulses look like?
+    choices:
+      - text: >-
+          Two identical copies of the same asymmetric ramp, each $4\,\mathrm{mm}$ tall and oriented the exact same way in $x$, moving apart at $+v$ and $-v$.
+        correct: true
+        feedback: >-
+          Right. Even for an asymmetric pluck, d'Alembert's solution with $w_0 = 0$ is $y(x,t) = \tfrac12 y_0(x - vt) + \tfrac12 y_0(x + vt)$: two half-height rigid translations of $y_0$, with no mirror flip and equal $4\,\mathrm{mm}$ heights.
+      - text: >-
+          One $8\,\mathrm{mm}$ pulse travelling toward the steeper side, because the steeper slope pulls harder in that direction.
+        feedback: >-
+          A sharper slope produces a stronger local vertical curvature, **not** a net directional launch! Because $w_0 = 0$, the equation is time-reversal symmetric and splits any pluck — symmetric or asymmetric — into two equal half-height copies.
+        misconception: MC-pluck-single-pulse
+      - text: >-
+          Two pulses of unequal heights (for example $6\,\mathrm{mm}$ and $2\,\mathrm{mm}$), sending a taller pulse toward the steeper side and a shorter one toward the gentler side.
+        feedback: >-
+          Both outgoing copies have the **exact** same height $h/2 = 4\,\mathrm{mm}$! Neither copy gets a larger share because $\tfrac12 y_0(x - vt)$ and $\tfrac12 y_0(x + vt)$ carry identical prefactors $\tfrac12$.
+    reasonPrompt: >-
+      Why does d'Alembert's formula force two equal-height, unflipped copies even when $y_0(x)$ is asymmetric?
+    reasons:
+      - text: >-
+          With $w_0 = 0$, d'Alembert's formula $y(x,t) = \tfrac12[y_0(x - vt) + y_0(x + vt)]$ shifts the exact function $\tfrac12 y_0(x)$ rigidly by $+vt$ and by $-vt$ without reversing $x$ or weighting one side differently.
+        correct: true
+        feedback: >-
+          Exactly. Notice that $y_0(x + vt)$ shifts $y_0$ to the left while keeping the steep side on the left and the gentle side on the right — it does **not** mirror-reflect $y_0(x)$!
+      - text: >-
+          The steeper side has larger curvature $y_{xx}$, which forces the left-moving copy to mirror-invert so both copies carry equal slope.
+        feedback: >-
+          Shifting the argument from $x$ to $x + vt$ is a pure translation, never a mirror reflection $x \to -x$: both outgoing ramps preserve the exact left–right orientation of $y_0(x)$.
+      - text: >-
+          Only symmetric plucks split evenly; asymmetric plucks conserve momentum by sending more height toward the gentler side.
+        feedback: >-
+          A pluck from rest has zero initial transverse momentum ($w_0 = 0$) regardless of asymmetry, and d'Alembert's $\tfrac12 y_0(x - vt) + \tfrac12 y_0(x + vt)$ holds for **every** shape $y_0(x)$.
+
+  - id: Q-8.1-16
+    type: numeric
+    level: bagrut
+    objectives: [OBJ-8.1-2, OBJ-8.1-6]
+    prompt: >-
+      A Gaussian pulse $y(x,t) = h\exp\!\left[-\dfrac{(x - vt)^2}{2\sigma^2}\right]$ with peak height $h = 12\,\mathrm{mm}$, width $\sigma = 0.15\,\mathrm{m}$, and wave speed $v = 30\,\mathrm{m\,s^{-1}}$ travels along a taut string. What is the **maximum transverse speed** $|y_t|_{\max}$ of any point on the string (in $\mathrm{m\,s^{-1}}$)?
+    answer: 1.46
+    unit: m/s
+    tolerance: 0.03
+    correctFeedback: >-
+      For a right-mover $y(x,t) = f(x - vt)$, $y_t = -v y_x$. Setting $u = (x - vt)/\sigma$, the slope is $y_x = -\dfrac{h}{\sigma}\,u\,e^{-u^2/2}$, whose magnitude peaks at $u = \pm 1$ with $|y_x|_{\max} = \dfrac{h}{\sigma\sqrt{e}} = \dfrac{0.012}{0.15\sqrt{e}} = 0.0485$ (confirming small slopes!). Multiplying by $v = 30\,\mathrm{m\,s^{-1}}$ gives $|y_t|_{\max} = v|y_x|_{\max} = \dfrac{30 \times 0.012}{0.15\sqrt{e}} = \dfrac{2.40}{\sqrt{e}} = 1.46\,\mathrm{m\,s^{-1}}$ — over $20$ times slower than the wave speed $v$!
+    wrongFeedback: >-
+      Use $y_t = -v y_x$, differentiate $h\exp[-u^2/2]$ to find where $|y_x|$ peaks ($u = \pm 1$, giving factor $e^{-1/2} = 1/\sqrt{e}$), and multiply $|y_x|_{\max}$ by $v$.
+    commonWrong:
+      - value: 2.4
+        feedback: >-
+          $2.40\,\mathrm{m\,s^{-1}} = vh/\sigma$ omits the factor $e^{-1/2} = 1/\sqrt{e} \approx 0.607$ from evaluating $u\,e^{-u^2/2}$ at its maximum $u = 1$. Multiplying by $1/\sqrt{e}$ gives $1.46\,\mathrm{m\,s^{-1}}$.
+      - value: 30
+        feedback: >-
+          $30\,\mathrm{m\,s^{-1}}$ is the horizontal **wave speed** $v$, not the transverse speed $|y_t|$ of the string pieces! Because $|y_x|_{\max} \approx 0.049 \ll 1$, the pieces move much more slowly: $|y_t|_{\max} = v|y_x|_{\max} = 1.46\,\mathrm{m\,s^{-1}}$.
+      - value: 0.0485
+        feedback: >-
+          $0.0485$ is the dimensionless maximum **slope** $|y_x|_{\max} = h/(\sigma\sqrt{e})$. Multiply by $v = 30\,\mathrm{m\,s^{-1}}$ to obtain the maximum transverse speed $|y_t|_{\max} = 1.46\,\mathrm{m\,s^{-1}}$.
+
+  - id: Q-8.1-17
+    type: mc
+    level: bagrut
+    qualitative: true
+    objectives: [OBJ-8.1-4, OBJ-8.1-1]
+    prompt: >-
+      Dimensional analysis of a pulse of height $h$ and width $\sigma$ on a string of tension $T$ and linear mass density $\mu$ shows that $v = \sqrt{T/\mu}\,\Phi(h/\sigma)$ for some dimensionless function $\Phi$. Why must $\Phi(h/\sigma)$ be a **constant** in the ideal wave equation, and what changes if a pulse is steep enough that $h/\sigma \sim 1$?
+    choices:
+      - text: >-
+          Linearity of $\mu y_{tt} = T y_{xx}$ ensures scaling $y \to \alpha y$ ($h \to \alpha h$ at fixed $\sigma$) produces the same motion at the same speed, forcing $\Phi = \mathrm{const}$; if $h/\sigma \sim 1$, the small-slope assumption fails and nonlinear stretch makes speed depend on slope.
+        correct: true
+        feedback: >-
+          Right. Dimensional analysis alone cannot rule out a dependence on the dimensionless aspect ratio $h/\sigma$. Linearity of the small-slope PDE kills any $h$-dependence (and hence any $h/\sigma$-dependence); once $h/\sigma \sim 1$, extra tension from geometric stretching breaks linearity so steep pulses can indeed travel at different speeds.
+      - text: >-
+          $\Phi(h/\sigma)$ actually grows linearly with $h/\sigma$ even in the linear wave equation, because steeper pulses experience larger curvature $y_{xx}$ and accelerate faster.
+        feedback: >-
+          Larger height $h$ scales both $y_{xx}$ and $y_{tt}$ by the exact same factor $\alpha$, cancelling out of $\mu y_{tt} = T y_{xx}$! In the linear equation, $\Phi$ is strictly constant ($= 1$), completely independent of $h/\sigma$.
+        misconception: MC-speed-set-by-source
+      - text: >-
+          Dimensional analysis itself proves $\Phi(h/\sigma) = 1$, because $h/\sigma$ has no units and therefore cannot enter any physical law.
+        feedback: >-
+          Dimensionless ratios **can** and routinely do enter physical laws (such as $\sin\theta$ or Reynolds number)! Dimensional analysis narrows $v$ to $\sqrt{T/\mu}\,\Phi(h/\sigma)$; it takes the **linearity** of the small-slope PDE to prove $\Phi$ is constant.
+      - text: >-
+          $\Phi(h/\sigma) = 1$ holds for every pulse regardless of steepness, because Newton's second law is always linear even when $h/\sigma \sim 1$.
+        feedback: >-
+          Newton's second law gives the **exact** string equation, which contains $\sin\theta = y_x/\sqrt{1 + y_x^2}$ and elastic stretch — both strongly nonlinear when $h/\sigma \sim 1$. Linearity is an approximation valid only for $|y_x| \ll 1$.
+
+  - id: Q-8.1-18
+    type: numeric
+    level: bagrut
+    objectives: [OBJ-8.1-5]
+    prompt: >-
+      A 1D leapfrog simulation is run just $1\%$ past the CFL stability limit, at Courant number $S = 1.01$. For the shortest grid mode ($k = \pi/\Delta x$, alternating $+1, -1, +1, -1$ at adjacent grid points), the von Neumann amplification factor $g$ obeys $g + g^{-1} = 2 - 4S^2$. What is the magnitude $|g|$ of the unstable root (per time step)?
+    answer: 1.33
+    unit: ''
+    tolerance: 0.03
+    correctFeedback: >-
+      At $S = 1.01$, $2 - 4S^2 = 2 - 4(1.0201) = -2.0804$, so $g^2 + 2.0804\,g + 1 = 0$. The unstable root is $g = -(2S^2 - 1) - 2S\sqrt{S^2 - 1} = -\left(S + \sqrt{S^2 - 1}\right)^2 = -(1.01 + \sqrt{0.0201})^2 = -1.3266$, so $|g| = 1.33$ — a tiny $1\%$ violation amplifies rounding noise by $33\%$ **every single step**!
+    wrongFeedback: >-
+      Solve the quadratic $g^2 + (4S^2 - 2)g + 1 = 0$ at $S = 1.01$ for the root with $|g| > 1$ (equivalently $|g| = (S + \sqrt{S^2 - 1})^2$).
+    commonWrong:
+      - value: 1.01
+        feedback: >-
+          $1.01 = S$ is the Courant number itself, not the growth factor $|g|$! Because $|g| = (S + \sqrt{S^2 - 1})^2$ has a square-root singularity at $S = 1$, a $1\%$ violation produces a huge $|g| = 1.33$ per step.
+      - value: 0.754
+        feedback: >-
+          $0.754 = 1/1.327$ is the **decaying** root $|g_-| < 1$. Because $g_+ g_- = 1$, the unstable growing root is its reciprocal: $|g_+| = 1.33$.
+      - value: 2.08
+        feedback: >-
+          $2.08 = 4S^2 - 2$ is $|g + g^{-1}|$, not $|g|$. Solve $g^2 + 2.0804\,g + 1 = 0$ to obtain $|g| = 1.33$.
+
+  - id: Q-8.1-19
+    type: mc
+    level: bagrut
+    qualitative: true
+    objectives: [OBJ-8.1-5]
+    prompt: >-
+      A narrow Gaussian pulse is propagated across a string using the leapfrog scheme at $S = 0.50$. After travelling $1\,\mathrm{m}$, small numerical ripples appear on one side of the pulse. Using the leapfrog dispersion relation $\sin(\omega\Delta t/2) = S\sin(k\Delta x/2)$, which side of the pulse do the ripples appear on, and what happens if you instead run at the magic step $S = 1.00$?
+    choices:
+      - text: >-
+          The ripples **trail behind** the main pulse (since $\omega/k < v$ for short wavelengths when $S < 1$); at $S = 1.00$, $\omega/k = v$ for every $k$ and the ripples vanish completely for a pluck.
+        correct: true
+        feedback: >-
+          Right. Expanding $\sin(\omega\Delta t/2) = S\sin(k\Delta x/2)$ gives $v_{\mathrm{num}}/v \approx 1 - \tfrac{1 - S^2}{24}(k\Delta x)^2 < 1$ for $S < 1$: shorter wavelengths lag behind, forming a trailing ripple wake. At $S = 1$, $1 - S^2 = 0$ identically and leapfrog becomes exact discrete d'Alembert $y_i^{n+1} = y_{i+1}^n + y_{i-1}^n - y_i^{n-1}$!
+      - text: >-
+          The ripples **run ahead** of the main pulse (since $\omega/k > v$ when $S < 1$); running at $S = 1.00$ doubles their amplitude.
+        feedback: >-
+          Check the dispersion relation at the Nyquist mode $k\Delta x/2 = \pi/2$: $\sin(\omega\Delta t/2) = S$, so $\omega/k = \dfrac{v}{S}\,\dfrac{\arcsin S}{\pi/2} < v$ for every $S < 1$ (at $S = 0.5$, $\omega/k = \tfrac23 v < v$). Short wavelengths travel **slower** than $v$ and therefore trail behind the pulse.
+      - text: >-
+          The ripples appear symmetrically on both sides, and reducing $S$ closer to $0$ eliminates them completely.
+        feedback: >-
+          Check the error coefficient $\tfrac{1 - S^2}{24}(k\Delta x)^2$: shrinking $S \to 0$ actually **increases** $(1 - S^2)$ toward $1$, making spatial grid dispersion slightly **worse**, not better! Setting $S = 1$ cancels spatial and temporal discretization errors identically.
+      - text: >-
+          The ripples trail behind at $S = 0.50$, and setting $S = 1.00$ causes the physical string to blow up immediately because $S = 1$ is unstable.
+        feedback: >-
+          $S = 1.00$ is **not** unstable — it is the exact **magic step** where leapfrog is completely stable ($|g| = 1$) and dispersion-free! Instability begins strictly above $S = 1$, and is purely numerical.
+        misconception: MC-cfl-blowup-is-physics
+
+  - id: Q-8.1-20
+    type: mc
+    level: bagrut
+    qualitative: true
+    objectives: [OBJ-8.1-3, OBJ-8.1-6]
+    prompt: >-
+      You want to launch a **pure right-moving** pulse $y(x,t) = f(x - vt)$ (with identically zero left-moving companion) from $t = 0$ on an infinite taut string. What initial velocity profile $w_0(x) = y_t(x, 0)$ must accompany the initial shape $y_0(x) = f(x)$, and why does releasing from rest fail?
+    choices:
+      - text: >-
+          $w_0(x) = -v\,y_0'(x)$ (leading slope rising, trailing slope falling); substituting it into d'Alembert's formula cancels $y_0(x + vt)$ identically, whereas $w_0 = 0$ leaves half the shape running left.
+        correct: true
+        feedback: >-
+          Right. Substituting $w_0(s) = -v y_0'(s)$ into d'Alembert's integral gives $\tfrac{1}{2v}\int_{x-vt}^{x+vt}(-v y_0'(s))\,\mathrm{d}s = \tfrac12[y_0(x - vt) - y_0(x + vt)]$, which adds to $\tfrac12[y_0(x - vt) + y_0(x + vt)]$ to leave pure $y_0(x - vt)$!
+      - text: >-
+          $w_0(x) = +v\,y_0'(x)$; this gives the pulse an upward push on its trailing slope that propels it rightward.
+        feedback: >-
+          Check the sign: $w_0(x) = +v y_0'(x)$ cancels $y_0(x - vt)$ and launches a pure **left-moving** pulse $y_0(x + vt)$! For a right-mover $f(x - vt)$, $\partial_t f(x - vt) = -v f'(x - vt)$, so you need the minus sign.
+      - text: >-
+          $w_0(x) = 0$ — releasing an asymmetric shape skewed to the right already launches a single right-moving pulse without any initial velocity.
+        feedback: >-
+          No shape released from rest ($w_0 = 0$) can ever launch a single one-way pulse! d'Alembert's solution always splits any $w_0 = 0$ pluck into $\tfrac12 y_0(x - vt) + \tfrac12 y_0(x + vt)$.
+        misconception: MC-pluck-single-pulse
+      - text: >-
+          A uniform upward strike $w_0(x) = +v$ across the width of the pulse, matching the wave speed $v$.
+        feedback: >-
+          A uniform positive velocity $w_0 > 0$ injects net transverse momentum and creates a widening flat **plateau** moving symmetrically both ways — not a pure one-way pulse! Cancelling the left-mover requires $w_0(x) = -v y_0'(x)$, whose integral over the pulse is zero.

@@ -1,0 +1,552 @@
+# Module 07 review problems, adapted from WaveLab's problem set
+# (content/en/normal-modes/07-normal-modes-problems.md, Problems 1–7).
+# Ids, points, objectives, answer keys, solution step kinds and rubric weights match the Hebrew file identically.
+lang: en
+chapter: 7
+questions:
+  - id: Q-7-bagrut-1
+    type: bagrut
+    level: bagrut
+    title: >-
+      Three-mass fixed chain and the sampled-sine ansatz
+    prompt: >-
+      A uniform fixed-end chain consists of $N$ equal masses $m$ joined to each other and to two rigid walls by $N + 1$ identical springs of stiffness $k_s$ at equilibrium spacing $a$ (total wall-to-wall length $L = (N+1)a$). For parts (a)–(c) take $N = 3$, and for numerical calculations use $m = 0.50\,\mathrm{kg}$ and $k_s = 12.5\,\mathrm{N\,m^{-1}}$ (so $\sqrt{k_s/m} = 5.00\,\mathrm{rad\,s^{-1}}$).
+    parts:
+      - label: a
+        type: mc
+        points: 4
+        objectives: [OBJ-7.1-1, OBJ-7.1-3]
+        prompt: >-
+          In the middle normal mode ($p = 2$) of the $N = 3$ fixed-end chain, the central mass remains strictly motionless ($x_2(t) \equiv 0$) while the two outer masses oscillate in exact antiphase: $\mathbf{a}_2 = (1, 0, -1)^T$. Without expanding a determinant, what is the angular frequency $\omega_2$ of this mode and why?
+        choices:
+          - text: >-
+              $\omega_2 = \sqrt{2k_s/m}$ — because the stationary central mass acts like a rigid wall, so each outer mass oscillates between two fixed walls held by two springs $k_s$ in parallel (total stiffness $2k_s$).
+            correct: true
+            feedback: >-
+              Right. With $x_2 \equiv 0$, mass 1 feels $-k_s x_1$ from the left wall and $-k_s x_1$ from the stationary middle mass, giving $m\ddot{x}_1 = -2k_s x_1 \implies \omega_2 = \sqrt{2k_s/m}$. Meanwhile the equal and opposite forces $+k_s x_1$ and $+k_s x_3 = -k_s x_1$ on mass 2 cancel identically.
+          - text: >-
+              $\omega_2 = \sqrt{k_s/m}$ — because mass 2 does not move, so only the outer wall spring exerts a restoring force on each outer mass.
+            feedback: >-
+              Mass 2 is stationary, **not** disconnected! The inner spring attached to stationary mass 2 still stretches by $x_1$ and pulls mass 1 back with $-k_s x_1$ in addition to the wall spring, giving total stiffness $2k_s$ and $\omega_2 = \sqrt{2k_s/m}$.
+          - text: >-
+              $\omega_2 = 2\sqrt{k_s/m}$ — because each outer mass is connected to two springs, doubling its frequency.
+            feedback: >-
+              Doubling the stiffness from $k_s$ to $2k_s$ multiplies the frequency by $\sqrt{2}$, not $2$! The value $2\sqrt{k_s/m} = \sqrt{4k_s/m}$ is the band-edge cutoff $\omega_{\max}$, which lies strictly above every mode of any finite fixed-end chain.
+          - text: >-
+              $\omega_2 = \sqrt{3k_s/m}$ — because the outer masses move in antiphase and stretch three springs simultaneously.
+            feedback: >-
+              Each outer mass touches only two springs (one to the wall and one to stationary mass 2), each stretching by $x_1$, so its restoring force is $-2k_s x_1$ and $\omega_2 = \sqrt{2k_s/m}$.
+
+      - label: b
+        type: numeric
+        points: 5
+        objectives: [OBJ-7.1-3]
+        prompt: >-
+          For the $N = 3$ fixed-end chain with $m = 0.50\,\mathrm{kg}$ and $k_s = 12.5\,\mathrm{N\,m^{-1}}$, compute the **highest** normal-mode angular frequency $\omega_3$ (in $\mathrm{rad\,s^{-1}}$).
+        answer: 9.24
+        unit: rad/s
+        tolerance: 0.03
+        correctFeedback: >-
+          Using $\omega_p = 2\sqrt{k_s/m}\sin\!\left(\dfrac{p\pi}{2(N+1)}\right)$ with $2\sqrt{12.5/0.50} = 10.0\,\mathrm{rad\,s^{-1}}$ and $p = 3, N = 3$: $\omega_3 = 10.0\sin(3\pi/8) = 5.00\sqrt{2 + \sqrt{2}} = 9.24\,\mathrm{rad\,s^{-1}}$ (while $\omega_1 = 3.83\,\mathrm{rad\,s^{-1}}$ and $\omega_2 = 7.07\,\mathrm{rad\,s^{-1}}$, all strictly below the cutoff $10.0\,\mathrm{rad\,s^{-1}}$).
+        wrongFeedback: >-
+          Evaluate $\omega_3 = 2\sqrt{k_s/m}\sin(3\pi/8) = \sqrt{k_s/m}\sqrt{2 + \sqrt{2}}$ with $\sqrt{k_s/m} = 5.00\,\mathrm{rad\,s^{-1}}$.
+        commonWrong:
+          - value: 7.07
+            feedback: >-
+              $7.07\,\mathrm{rad\,s^{-1}} = \sqrt{2k_s/m}$ is the **middle** mode $\omega_2$ ($p = 2$). For the highest mode $p = 3$, use $\sin(3\pi/8)$ to get $\omega_3 = 9.24\,\mathrm{rad\,s^{-1}}$.
+          - value: 3.83
+            feedback: >-
+              $3.83\,\mathrm{rad\,s^{-1}} = 10.0\sin(\pi/8)$ is the **lowest** mode $\omega_1$ ($p = 1$). For the highest mode $p = 3$, $\omega_3 = 10.0\sin(3\pi/8) = 9.24\,\mathrm{rad\,s^{-1}}$.
+          - value: 10
+            feedback: >-
+              $10.0\,\mathrm{rad\,s^{-1}} = 2\sqrt{k_s/m}$ is the band-edge cutoff ceiling $\omega_{\max}$. On a finite fixed-end chain with $N = 3$, $\omega_3 = 10.0\sin(3\pi/8) = 9.24\,\mathrm{rad\,s^{-1}}$ sits $7.6\%$ below the ceiling.
+
+      - label: c
+        type: open
+        points: 8
+        objectives: [OBJ-7.1-1, OBJ-7.1-3]
+        prompt: >-
+          For the $N = 3$ fixed-end chain, assemble the $3 \times 3$ matrices $M$ and $K$ in $M\ddot{\mathbf{x}} + K\mathbf{x} = \mathbf{0}$. Expand $\det(K - \omega^2 M) = 0$ (using the middle-mode root from part (a) to factor the cubic cleanly), derive all three exact frequencies $\omega_1, \omega_2, \omega_3$ and their $M$-orthonormal mode shapes, and verify algebraically that they match the general fixed-end chain formulas $\omega_p = 2\sqrt{k_s/m}\sin\!\left(\dfrac{p\pi}{2(N+1)}\right)$ and $a_p(j) \propto \sin\!\left(\dfrac{p\pi j}{N+1}\right)$.
+        solution:
+          - kind: law
+            text: >-
+              Newton's second law for masses $1, 2, 3$ between fixed walls ($x_0 = x_4 = 0$) gives $m\ddot{x}_1 = k_s(-2x_1 + x_2)$, $m\ddot{x}_2 = k_s(x_1 - 2x_2 + x_3)$, and $m\ddot{x}_3 = k_s(x_2 - 2x_3)$.
+          - kind: formula
+            text: >-
+              In matrix form $M\ddot{\mathbf{x}} + K\mathbf{x} = \mathbf{0}$:
+              $M = m\mathbf{I}$ and $K = k_s\begin{pmatrix} 2 & -1 & 0 \\ -1 & 2 & -1 \\ 0 & -1 & 2 \end{pmatrix}$.
+          - kind: manipulation
+            text: >-
+              Set $u \equiv 2 - m\omega^2/k_s$. The secular determinant $\det(K - \omega^2 M) = 0$ becomes
+              $\det\begin{pmatrix} u & -1 & 0 \\ -1 & u & -1 \\ 0 & -1 & u \end{pmatrix} = u(u^2 - 1) - (-1)(-u) = u(u^2 - 2) = 0$.
+              The factor $u = 0$ is immediately the middle-mode root $m\omega_2^2/k_s = 2$ from part (a), leaving $u = \pm\sqrt{2}$. Hence the three exact frequencies are:
+              $\omega_1 = \sqrt{\dfrac{k_s}{m}}\sqrt{2 - \sqrt{2}}$, $\quad \omega_2 = \sqrt{\dfrac{k_s}{m}}\sqrt{2}$, $\quad \omega_3 = \sqrt{\dfrac{k_s}{m}}\sqrt{2 + \sqrt{2}}$.
+              Verification against $\omega_p = 2\sqrt{k_s/m}\sin(p\pi/8)$: by the half-angle identity $4\sin^2\theta = 2(1 - \cos 2\theta)$,
+              $4\sin^2(p\pi/8) = 2 - 2\cos(p\pi/4) \in \{2 - \sqrt{2},\; 2,\; 2 + \sqrt{2}\}$ for $p = 1, 2, 3$ — exact match!
+              Substituting $u \in \{+\sqrt{2}, 0, -\sqrt{2}\}$ into $(K - \omega_p^2 M)\mathbf{a}_p = \mathbf{0}$ (row 1: $u a_1 - a_2 = 0$; row 3: $-a_2 + u a_3 = 0$) gives $a_2 = u a_1$ and $a_3 = a_1$ for $u = \pm\sqrt{2}$ (and $a_2 = 0, a_3 = -a_1$ for $u = 0$). Normalizing to $\mathbf{e}_p^T M \mathbf{e}_p = 1$:
+              $\mathbf{e}_1 = \dfrac{1}{2\sqrt{m}}(1, \sqrt{2}, 1)^T$, $\mathbf{e}_2 = \dfrac{1}{\sqrt{2m}}(1, 0, -1)^T$, $\mathbf{e}_3 = \dfrac{1}{2\sqrt{m}}(1, -\sqrt{2}, 1)^T$,
+              matching $\sin(p\pi j/4)$ for $j = 1, 2, 3$ identically (with $0, 1, 2$ interior nodes respectively).
+          - kind: result
+            text: >-
+              $M = m\mathbf{I}$, $K = k_s\begin{pmatrix} 2 & -1 & 0 \\ -1 & 2 & -1 \\ 0 & -1 & 2 \end{pmatrix}$; $\omega_p = \sqrt{k_s/m}\{\sqrt{2-\sqrt{2}}, \sqrt{2}, \sqrt{2+\sqrt{2}}\}$ matching $2\sqrt{k_s/m}\sin(p\pi/8)$, with $M$-orthonormal shapes $\tfrac{1}{2\sqrt{m}}(1,\sqrt{2},1)^T$, $\tfrac{1}{\sqrt{2m}}(1,0,-1)^T$, and $\tfrac{1}{2\sqrt{m}}(1,-\sqrt{2},1)^T$.
+        rubric:
+          - text: >-
+              Assembles $M = m\mathbf{I}$ and the tridiagonal $3 \times 3$ stiffness matrix $K$ correctly.
+            weight: 2
+          - text: >-
+              Expands and factors $\det(K - \omega^2 M) = k_s^3 u(u^2 - 2) = 0$ to obtain $\omega_p = \sqrt{k_s/m}\{\sqrt{2-\sqrt{2}}, \sqrt{2}, \sqrt{2+\sqrt{2}}\}$ and verifies exact agreement with $2\sqrt{k_s/m}\sin(p\pi/8)$.
+            weight: 3
+          - text: >-
+              Derives all three $M$-orthonormal eigenvectors $\mathbf{e}_1, \mathbf{e}_2, \mathbf{e}_3$ and confirms agreement with $\sin(p\pi j/4)$.
+            weight: 3
+
+      - label: d
+        type: open
+        points: 8
+        objectives: [OBJ-7.1-3]
+        prompt: >-
+          Now generalize to an arbitrary fixed-end chain of $N$ identical masses. Write the interior equation of motion $m\ddot{x}_j = k_s(x_{j-1} - 2x_j + x_{j+1})$ ($j = 1, \dots, N$) with boundary conditions $x_0 = x_{N+1} = 0$, substitute $x_j(t) = a(j)\cos(\omega t)$, and prove using the sampled-sine ansatz $a_p(j) = \sin\!\left(\dfrac{p\pi j}{N+1}\right)$ that $\omega_p = 2\sqrt{\dfrac{k_s}{m}}\sin\!\left(\dfrac{p\pi}{2(N+1)}\right)$. Show algebraically why $p = N + 1$ gives no motion and $p + 2(N+1)$ repeats mode $p$ (leaving **exact** $N$ modes). Then perform **two limit checks**: (i) $N = 1$ (single mass between two walls) and (ii) $p \ll N$ (low modes approaching the continuous string $\omega_p^\infty = p\pi c/L$).
+        solution:
+          - kind: law
+            text: >-
+              For $j = 1, \dots, N$, $m\ddot{x}_j = k_s(x_{j-1} - 2x_j + x_{j+1})$, where $x_0 = x_{N+1} = 0$ are fixed-wall boundary conditions (not equations of motion). Substituting $x_j(t) = a(j)\cos(\omega t)$ reduces this to the spatial recursion $(2 - m\omega^2/k_s)a(j) = a(j-1) + a(j+1)$ with $a(0) = a(N+1) = 0$.
+          - kind: manipulation
+            text: >-
+              Try $a_p(j) = \sin(j\theta_p)$ with $\theta_p \equiv \dfrac{p\pi}{N+1}$ ($p \in \mathbb{Z}$).
+              Boundary checks: $a_p(0) = \sin(0) = 0$ and $a_p(N+1) = \sin(p\pi) = 0$ hold identically for every integer $p$.
+              Interior recursion: using $\sin(\alpha - \varphi) + \sin(\alpha + \varphi) = 2\sin\alpha\cos\varphi$ with $\alpha = j\theta_p$ and $\varphi = \theta_p$,
+              $a_p(j-1) + a_p(j+1) = 2\cos(\theta_p)\,a_p(j)$.
+              Comparing with $(2 - m\omega_p^2/k_s)a_p(j)$ requires
+              $\dfrac{m\omega_p^2}{k_s} = 2(1 - \cos\theta_p) = 4\sin^2\!\left(\dfrac{\theta_p}{2}\right) \implies \omega_p = 2\sqrt{\dfrac{k_s}{m}}\sin\!\left(\dfrac{p\pi}{2(N+1)}\right)$
+              for $p = 1, 2, \dots, N$.
+              Mode count: at $p = N + 1$, $a_{N+1}(j) = \sin(\pi j) = 0$ for every $j$ (trivial zero vector, not a mode); shifting $p \to p + 2(N+1)$ adds $2\pi j$ to the sine argument and leaves $a_p(j)$ identical, while $p \to 2(N+1) - p$ merely flips the overall sign ($-\sin(p\pi j/(N+1))$), describing the same mode. Thus $p = 1, \dots, N$ yields **exactly** $N$ independent modes — matching the $N$ degrees of freedom of $N$ masses.
+          - kind: limit
+            text: >-
+              (i) $N = 1$ ($p = 1$): $\omega_1 = 2\sqrt{k_s/m}\sin(\pi/4) = \sqrt{2k_s/m}$ with $a_1(1) = \sin(\pi/2) = 1$, matching a single mass held by two identical springs in parallel (effective stiffness $2k_s$).
+              (ii) Low-mode limit $p \ll N$: the argument $\dfrac{p\pi}{2(N+1)} \ll 1$, so $\sin x \approx x$ gives $\omega_p \approx 2\sqrt{\dfrac{k_s}{m}}\cdot\dfrac{p\pi}{2(N+1)} = \dfrac{p\pi a\sqrt{k_s/m}}{(N+1)a} = \dfrac{p\pi c}{L}$ with $c = a\sqrt{k_s/m}$ and $L = (N+1)a$, recovering the uniform continuous-string harmonics.
+          - kind: result
+            text: >-
+              $a_p(j) = \sin\!\left(\dfrac{p\pi j}{N+1}\right)$ solves both boundaries and the interior recursion with $\omega_p = 2\sqrt{\dfrac{k_s}{m}}\sin\!\left(\dfrac{p\pi}{2(N+1)}\right)$ for exactly $N$ modes ($p = 1, \dots, N$), passing both the $N = 1$ ($\sqrt{2k_s/m}$) and $p \ll N$ ($p\pi c/L$) limits.
+        rubric:
+          - text: >-
+              Reduces the chain equations to $(2 - m\omega^2/k_s)a(j) = a(j-1) + a(j+1)$ with $a(0) = a(N+1) = 0$ and verifies $a_p(j) = \sin(p\pi j/(N+1))$ gives $\omega_p = 2\sqrt{k_s/m}\sin(p\pi/(2(N+1)))$.
+            weight: 3
+          - text: >-
+              Proves $p = N+1$ yields zero motion and $p + 2(N+1)$ / $2(N+1) - p$ duplicate existing modes, establishing exactly $N$ distinct modes.
+            weight: 3
+          - text: >-
+              Verifies both physical limits: $N = 1 \implies \omega_1 = \sqrt{2k_s/m}$ and $p \ll N \implies \omega_p \to p\pi c/L$.
+            weight: 2
+
+  - id: Q-7-bagrut-2
+    type: bagrut
+    level: bagrut
+    title: >-
+      Free–free chain, momentum conservation, and periodic ring degeneracy
+    prompt: >-
+      Remove both anchoring walls from an $N$-mass uniform chain (masses $m$, identical springs $k_s$, equilibrium spacing $a$) to form two unanchored geometries: (A) a **free–free chain** with $N - 1$ springs between adjacent masses, and (B) a **periodic ring** with $N$ springs obtained by linking mass $N$ back to mass $1$. For numerical calculations, take $N = 4$, $m = 1.0\,\mathrm{kg}$, and $k_s = 16\,\mathrm{N\,m^{-1}}$ (so $\sqrt{k_s/m} = 4.00\,\mathrm{rad\,s^{-1}}$ and $\omega_{\max} = 8.00\,\mathrm{rad\,s^{-1}}$).
+    parts:
+      - label: a
+        type: mc
+        points: 4
+        objectives: [OBJ-7.1-1, OBJ-7.1-6]
+        prompt: >-
+          A symmetric generalized eigensolver returns $\lambda_1 = -2.1 \times 10^{-16}\,\mathrm{s^{-2}}$ for the smallest eigenvalue of the free–free chain. How should you interpret this output?
+        choices:
+          - text: >-
+              It is the physical rigid-body translation mode ($\omega_0 = 0$, conservation of linear momentum) shifted by floating-point roundoff of order $\sim 10^{-16}\omega_{\max}^2$; software should test $|\lambda_1|/\omega_{\max}^2 \ll 1$ rather than asserting $\omega_1 = 0$ exactly.
+            correct: true
+            feedback: >-
+              Right. Without walls, translating every mass equally stretches zero springs, so the exact eigenvalue is $\lambda_1 = 0$. In double precision, rounding noise of either sign around $\pm 10^{-16}\omega_{\max}^2$ is completely expected; clamping tiny $|\lambda_1|$ to $0$ before taking $\sqrt{\lambda_1}$ avoids spurious $10^{-8}\,\mathrm{rad\,s^{-1}}$ frequencies or NaNs.
+          - text: >-
+              It signals a bug in assembling the stiffness matrix $K$ or a failure of the eigensolver, because physical modes must have strictly positive eigenvalues.
+            feedback: >-
+              A zero eigenvalue is required by translation invariance, not a bug! Every row of $K_{\mathrm{free}}$ sums to zero, guaranteeing $\lambda_1 = 0$ analytically.
+            misconception: MC-free-zero-mode-is-error
+          - text: >-
+              Because $\lambda_1 < 0$, the free–free chain is dynamically unstable and will fly apart exponentially.
+            feedback: >-
+              A genuine instability would produce a macroscopic negative eigenvalue $\lambda \sim -k_s/m$, not $-2.1 \times 10^{-16}\,\mathrm{s^{-2}}$ (machine epsilon!). Physically, $K_{\mathrm{free}}$ is positive semidefinite ($\mathbf{a}^T K_{\mathrm{free}}\mathbf{a} \ge 0$).
+            misconception: MC-free-zero-mode-is-error
+          - text: >-
+              It is a boundary artifact of free ends that vanishes completely when the chain is closed into a periodic ring.
+            feedback: >-
+              Closing the chain into a periodic ring still leaves it unanchored to any wall, so rigid rotation $(1, 1, \dots, 1)^T$ around the ring **also** has exact eigenvalue $\omega_0 = 0$.
+
+      - label: b
+        type: numeric
+        points: 5
+        objectives: [OBJ-7.1-1, OBJ-7.1-3]
+        prompt: >-
+          For the **periodic ring** of $N = 4$ masses ($m = 1.0\,\mathrm{kg}$, $k_s = 16\,\mathrm{N\,m^{-1}}$), the allowed wavenumbers are $k_r = \dfrac{2\pi r}{Na}$ ($r \in \{0, \pm 1, 2\}$). Compute the angular frequency $\omega_{\pm 1}$ of the **degenerate pair** ($r = \pm 1$), in $\mathrm{rad\,s^{-1}}$.
+        answer: 5.66
+        unit: rad/s
+        tolerance: 0.03
+        correctFeedback: >-
+          Substituting $k_{\pm 1} a = \pm \dfrac{2\pi}{4} = \pm \dfrac{\pi}{2}$ into $\omega(k) = 2\sqrt{k_s/m}\,|\sin(ka/2)|$ gives $\omega_{\pm 1} = 2\sqrt{16/1.0}\sin(\pi/4) = 8.00/\sqrt{2} = 4\sqrt{2} = 5.66\,\mathrm{rad\,s^{-1}}$ (the two degenerate shapes are $(1, 0, -1, 0)^T$ and $(0, 1, 0, -1)^T$, while $r = 0$ gives $0$ and $r = 2$ gives $8.00\,\mathrm{rad\,s^{-1}}$).
+        wrongFeedback: >-
+          Evaluate $\omega_r = 2\sqrt{k_s/m}\,|\sin(\pi r/N)|$ at $r = \pm 1$ and $N = 4$, with $2\sqrt{k_s/m} = 8.00\,\mathrm{rad\,s^{-1}}$.
+        commonWrong:
+          - value: 8
+            feedback: >-
+              $8.00\,\mathrm{rad\,s^{-1}} = 2\sqrt{k_s/m}$ is the non-degenerate **band-edge** mode $r = 2$, $(1, -1, 1, -1)^T$. For the degenerate pair $r = \pm 1$, $\omega_{\pm 1} = 8.00\sin(\pi/4) = 5.66\,\mathrm{rad\,s^{-1}}$.
+          - value: 4
+            feedback: >-
+              $4.00\,\mathrm{rad\,s^{-1}} = \sqrt{k_s/m}$ omits the factor of $\sqrt{2}$ in $2\sin(\pi/4) = \sqrt{2}$. Multiply by $\sqrt{2}$ to get $5.66\,\mathrm{rad\,s^{-1}}$.
+          - value: 3.06
+            feedback: >-
+              $3.06\,\mathrm{rad\,s^{-1}} = 8.00\sin(\pi/8)$ is the lowest nonzero mode of the **free–free** $4$-mass chain, not the periodic ring! On the periodic ring, $k_{\pm 1}a/2 = \pi/4$ gives $5.66\,\mathrm{rad\,s^{-1}}$.
+
+      - label: c
+        type: open
+        points: 8
+        objectives: [OBJ-7.1-1, OBJ-7.1-6]
+        prompt: >-
+          For the general $N$-mass **free–free** chain, write the stiffness matrix $K_{\mathrm{free}}$, prove that every row sums to zero, and deduce that $\mathbf{a}_0 = \dfrac{1}{\sqrt{Nm}}(1, 1, \dots, 1)^T$ is an exact $M$-orthonormal eigenvector with $\omega_0 = 0$. Then show that the modal coordinate $q_0(t) = \mathbf{a}_0^T M \mathbf{x}(t)$ is proportional to the center-of-mass coordinate $x_{\mathrm{cm}}(t)$, prove that $\ddot{q}_0 = 0$ restates conservation of linear momentum $P$, and confirm that the modal-energy formula $E_0 = \tfrac12(\dot{q}_0^2 + \omega_0^2 q_0^2)$ still holds and equals the exact translational kinetic energy of the chain.
+        solution:
+          - kind: law
+            text: >-
+              With no walls, masses $1$ and $N$ touch only one spring each while interior masses touch two: $m\ddot{x}_1 = k_s(x_2 - x_1)$, $m\ddot{x}_j = k_s(x_{j-1} - 2x_j + x_{j+1})$ ($2 \le j \le N-1$), and $m\ddot{x}_N = k_s(x_{N-1} - x_N)$.
+          - kind: formula
+            text: >-
+              In $M\ddot{\mathbf{x}} + K_{\mathrm{free}}\mathbf{x} = \mathbf{0}$, $M = m\mathbf{I}$ and
+              $K_{\mathrm{free}} = k_s\begin{pmatrix} 1 & -1 & 0 & \cdots & 0 \\ -1 & 2 & -1 & \cdots & 0 \\ 0 & -1 & 2 & \ddots & \vdots \\ \vdots & \vdots & \ddots & 2 & -1 \\ 0 & 0 & \cdots & -1 & 1 \end{pmatrix}$.
+              Row $1$ sums to $k_s(1 - 1) = 0$; every interior row sums to $k_s(-1 + 2 - 1) = 0$; row $N$ sums to $k_s(-1 + 1) = 0$.
+          - kind: manipulation
+            text: >-
+              Multiplying $K_{\mathrm{free}}$ by the constant vector $\mathbf{1} = (1, 1, \dots, 1)^T$ computes each row sum, so $K_{\mathrm{free}}\mathbf{1} = \mathbf{0} = 0\cdot M\mathbf{1}$, proving $\omega_0 = 0$ exactly.
+              Normalization: $\mathbf{a}_0^T M \mathbf{a}_0 = \dfrac{1}{Nm}\sum_{j=1}^N m(1)^2 = 1$, so $\mathbf{a}_0 = \dfrac{1}{\sqrt{Nm}}(1, \dots, 1)^T$ is $M$-orthonormal.
+              Modal projection:
+              $q_0(t) = \mathbf{a}_0^T M \mathbf{x}(t) = \dfrac{m}{\sqrt{Nm}}\sum_{j=1}^N x_j(t) = \sqrt{Nm}\,x_{\mathrm{cm}}(t)$,
+              where $x_{\mathrm{cm}} = \dfrac{1}{N}\sum_{j=1}^N x_j$ and $M_{\mathrm{tot}} = Nm$.
+              Differentiating gives $\dot{q}_0 = \sqrt{M_{\mathrm{tot}}}\,\dot{x}_{\mathrm{cm}} = \dfrac{P}{\sqrt{M_{\mathrm{tot}}}}$, where $P = \sum_{j=1}^N m\dot{x}_j$ is the total linear momentum.
+              The decoupled modal equation $\ddot{q}_0 + \omega_0^2 q_0 = 0$ becomes $\ddot{q}_0 = 0 \implies \dot{P} = 0$, which is literally conservation of total linear momentum, with linear drift $q_0(t) = q_0(0) + \dot{q}_0(0)t$.
+              Finally, substituting $\omega_0 = 0$ into $E_0 = \tfrac12(\dot{q}_0^2 + \omega_0^2 q_0^2)$ yields
+              $E_0 = \tfrac12\dot{q}_0^2 = \dfrac{P^2}{2M_{\mathrm{tot}}} = \tfrac12 M_{\mathrm{tot}}\dot{x}_{\mathrm{cm}}^2$,
+              the exact center-of-mass kinetic energy (with zero elastic potential energy, since rigid translation stretches no springs).
+          - kind: result
+            text: >-
+              Every row of $K_{\mathrm{free}}$ sums to zero, giving $M$-orthonormal zero mode $\mathbf{a}_0 = (1, \dots, 1)^T/\sqrt{Nm}$ at $\omega_0 = 0$; $q_0 = \sqrt{Nm}\,x_{\mathrm{cm}}$, $\ddot{q}_0 = 0 \iff \dot{P} = 0$, and $E_0 = \tfrac12\dot{q}_0^2 = P^2/(2Nm)$.
+        rubric:
+          - text: >-
+              Writes $K_{\mathrm{free}}$ with end diagonal entries $k_s$ (not $2k_s$), shows every row sums to zero, and verifies $M$-normalization of $\mathbf{a}_0 = (1,\dots,1)^T/\sqrt{Nm}$.
+            weight: 3
+          - text: >-
+              Projects $q_0 = \mathbf{a}_0^T M \mathbf{x} = \sqrt{Nm}\,x_{\mathrm{cm}}$ and proves $\ddot{q}_0 = 0$ restates total momentum conservation $\dot{P} = 0$.
+            weight: 3
+          - text: >-
+              Verifies that $E_0 = \tfrac12(\dot{q}_0^2 + \omega_0^2 q_0^2) = \tfrac12\dot{q}_0^2 = P^2/(2Nm)$ equals the exact translational kinetic energy.
+            weight: 2
+
+      - label: d
+        type: open
+        points: 8
+        objectives: [OBJ-7.1-1, OBJ-7.1-3, OBJ-7.1-4]
+        prompt: >-
+          Now close the chain into a **periodic ring** ($x_{j+N} = x_j$) of $N$ identical masses (with $N$ even). Using the complex travelling-wave ansatz $x_j(t) = e^{\ii(kja - \omega t)}$, derive the allowed wavenumbers $k_r = \dfrac{2\pi r}{Na}$ ($r = 0, \pm 1, \dots, \pm(\tfrac{N}{2} - 1), \tfrac{N}{2}$) and mode frequencies $\omega_r = 2\sqrt{\dfrac{k_s}{m}}\left|\sin\!\left(\dfrac{\pi r}{N}\right)\right|$. Explain physically why every $r$ with $0 < |r| < N/2$ forms a **twofold degenerate pair** (and construct two real standing-wave modes sharing $\omega_r$), whereas $r = 0$ and $r = N/2$ are **non-degenerate**. Then perform **two limit checks**: (i) $N = 2$ (two masses joined by two springs in parallel on a ring) and (ii) the band-edge mode $r = N/2$ for any even $N$, contrasting it with a fixed-end chain.
+        solution:
+          - kind: law
+            text: >-
+              Every mass on the ring satisfies $m\ddot{x}_j = k_s(x_{j-1} - 2x_j + x_{j+1})$ with periodic boundary condition $x_{j+N} = x_j$.
+          - kind: manipulation
+            text: >-
+              Substituting $x_j(t) = e^{\ii(kja - \omega t)}$ into the equation of motion gives
+              $-m\omega^2 = k_s(e^{-\ii ka} - 2 + e^{\ii ka}) = -2k_s(1 - \cos ka) = -4k_s\sin^2(ka/2) \implies \omega(k) = 2\sqrt{\dfrac{k_s}{m}}\,|\sin(ka/2)|$.
+              The periodic condition $x_{j+N} = x_j$ requires $e^{\ii kNa} = 1 \implies kNa = 2\pi r$ ($r \in \mathbb{Z}$), so $k_r = \dfrac{2\pi r}{Na}$ and $\omega_r = 2\sqrt{\dfrac{k_s}{m}}\left|\sin\!\left(\dfrac{\pi r}{N}\right)\right|$.
+              Because shifting $r \to r + N$ adds $2\pi j$ to $k_r j a$ (leaving every $x_j$ unchanged), there are exactly $N$ distinct wavenumbers: $r = 0$, the $\tfrac{N}{2} - 1$ pairs $r = \pm 1, \dots, \pm(\tfrac{N}{2} - 1)$, and $r = \tfrac{N}{2}$ (since $r = -\tfrac{N}{2}$ differs by $N$ and is the exact same state).
+              Degeneracy: because $\omega(-k) = \omega(k)$, a wave running clockwise ($+k_r$) and an identical wave running counter-clockwise ($-k_r$) have the **exact same frequency** — forced by the ring's directional symmetry! For $0 < |r| < N/2$, $e^{+\ii k_r ja}$ and $e^{-\ii k_r ja}$ are linearly independent, so taking real combinations produces two independent real standing waves sharing $\omega_r$: $\cos(2\pi r j/N)$ and $\sin(2\pi r j/N)$.
+              By contrast, at $r = 0$ we have $e^{0} = 1$ ($\sin 0 \equiv 0$, only one constant vector $(1, \dots, 1)^T$), and at $r = N/2$ we have $e^{\ii\pi j} = (-1)^j$ ($\sin(\pi j) \equiv 0$, only one alternating vector $(1, -1, 1, -1, \dots)^T$): both are strictly **non-degenerate**. Total count: $1 + 2(\tfrac{N}{2} - 1) + 1 = N$.
+          - kind: limit
+            text: >-
+              (i) $N = 2$: the allowed values are $r = 0$ ($\omega_0 = 0$, rigid mode $(1, 1)^T$) and $r = 1$ ($\omega_1 = 2\sqrt{k_s/m}\sin(\pi/2) = 2\sqrt{k_s/m} = \sqrt{4k_s/m}$, antiphase mode $(1, -1)^T$). Direct check: on a $2$-mass ring, two springs $k_s$ link mass $1$ and mass $2$ in parallel (effective coupling $2k_s$); in antiphase each spring stretches by $2x_1$, giving net restoring force $-4k_s x_1$ and $\omega_1 = \sqrt{4k_s/m}$ identically!
+              (ii) Band-edge mode $r = N/2$ for any even $N$: $\omega_{N/2} = 2\sqrt{k_s/m}\sin(\pi/2) = \omega_{\max}$ hits the **exact** cutoff frequency! By contrast, a fixed-end chain of finite $N$ has top wavenumber $k_N = \dfrac{N}{N+1}\dfrac{\pi}{a} < \dfrac{\pi}{a}$, so its highest mode always sits strictly **below** $\omega_{\max}$ because its amplitude must taper to zero at the fixed walls.
+          - kind: result
+            text: >-
+              $k_r = \dfrac{2\pi r}{Na}$ and $\omega_r = 2\sqrt{k_s/m}\,|\sin(\pi r/N)|$; clockwise/counter-clockwise symmetry makes every $0 < |r| < N/2$ twofold degenerate ($\cos$ and $\sin$ standing waves), while $r = 0$ ($\omega = 0$) and $r = N/2$ ($\omega = \omega_{\max}$, unlike any finite fixed-end chain) are non-degenerate, matching the exact $N = 2$ two-parallel-spring limit.
+        rubric:
+          - text: >-
+              Derives $k_r = 2\pi r/(Na)$ and $\omega_r = 2\sqrt{k_s/m}\,|\sin(\pi r/N)|$ from $x_j = e^{\ii(kja - \omega t)}$ and periodicity $x_{j+N} = x_j$.
+            weight: 3
+          - text: >-
+              Explains clockwise/counter-clockwise degeneracy for $0 < |r| < N/2$ (constructing real $\cos$/$\sin$ modes) and proves $r = 0$ and $r = N/2$ are non-degenerate (total $N$ modes).
+            weight: 3
+          - text: >-
+              Verifies both limits: $N = 2$ (two parallel springs giving $\omega_1 = \sqrt{4k_s/m}$) and $r = N/2$ hitting exact $\omega_{\max}$ (contrasted with finite fixed-end chains).
+            weight: 2
+
+  - id: Q-7-bagrut-3
+    type: bagrut
+    level: bagrut
+    title: >-
+      Reading a crystal phonon dispersion curve and band-edge aliasing
+    prompt: >-
+      Inelastic neutron scattering on a 1D monatomic crystal yields a sine-arch phonon dispersion curve $\omega(k) = 2\sqrt{k_s/m}\,|\sin(ka/2)|$ that starts at $\omega(0) = 0$ and reaches its first maximum $\omega_{\max} = 6.0 \times 10^{13}\,\mathrm{rad\,s^{-1}}$ at wavenumber $k_{\max} = 1.6 \times 10^{10}\,\mathrm{m^{-1}}$.
+    parts:
+      - label: a
+        type: mc
+        points: 4
+        objectives: [OBJ-7.1-4]
+        prompt: >-
+          A colleague proposes synthesizing a crystal sample with **twice as many atoms** (doubling $N$ while keeping the same atom type, bond stiffness $k_s$, and spacing $a$) in order to raise the crystal's maximum vibrational frequency above $6.0 \times 10^{13}\,\mathrm{rad\,s^{-1}}$. Why will this fail, and what would actually raise $\omega_{\max}$?
+        choices:
+          - text: >-
+              Doubling $N$ only packs twice as many discrete modes **underneath** the same medium ceiling $\omega_{\max} = 2\sqrt{k_s/m}$; raising $\omega_{\max}$ requires stiffer interatomic bonds ($k_s$) or lighter atoms ($m$).
+            correct: true
+            feedback: >-
+              Right. Because $|\sin(ka/2)| \le 1$, the ceiling $\omega_{\max} = 2\sqrt{k_s/m}$ is a local property of the bond stiffness and atomic mass, completely independent of sample length $N$. Choosing a stiffer lattice or lighter isotope raises $\omega_{\max}$.
+          - text: >-
+              It will actually succeed — doubling $N$ doubles the highest mode index $p = N$ and pushes the top frequency higher.
+            feedback: >-
+              Adding more identical unit cells adds modes *under* the same dispersion arch, never above it! Even a macroscopic crystal with $N = 10^{23}$ atoms cannot vibrate faster than $2\sqrt{k_s/m}$.
+            misconception: MC-more-masses-higher-cutoff
+          - text: >-
+              It fails because doubling $N$ cuts the lattice spacing $a$ in half, lowering the entire dispersion curve.
+            feedback: >-
+              The problem specifies doubling the sample size at the **same** atomic spacing $a$ (fixed by interatomic chemistry). Even if $a$ changed, $\omega_{\max} = 2\sqrt{k_s/m}$ does not depend on $a$ directly.
+          - text: >-
+              It fails because every crystal vibrates at a single fixed Einstein frequency regardless of $N$ or $k$.
+            feedback: >-
+              A monatomic crystal has a continuous **band** of frequencies from $0$ up to $\omega_{\max} = 2\sqrt{k_s/m}$ governed by $\omega(k) = 2\sqrt{k_s/m}\,|\sin(ka/2)|$, not a single frequency.
+
+      - label: b
+        type: numeric
+        points: 5
+        objectives: [OBJ-7.1-4]
+        prompt: >-
+          From the measured band-edge wavenumber $k_{\max} = 1.6 \times 10^{10}\,\mathrm{m^{-1}}$, compute the equilibrium interatomic spacing $a$ of the crystal in **picometres** ($\mathrm{pm}$, where $1\,\mathrm{pm} = 10^{-12}\,\mathrm{m}$).
+        answer: 196
+        unit: pm
+        tolerance: 0.03
+        correctFeedback: >-
+          The sine arch first peaks at the band edge $k_{\max} a / 2 = \pi/2$, i.e. $k_{\max} = \pi/a$. Therefore $a = \dfrac{\pi}{k_{\max}} = \dfrac{\pi}{1.6 \times 10^{10}\,\mathrm{m^{-1}}} = 1.963 \times 10^{-10}\,\mathrm{m} = 196\,\mathrm{pm}$ ($0.196\,\mathrm{nm}$, right on the atomic scale of a real crystal!).
+        wrongFeedback: >-
+          At the first maximum of $|\sin(ka/2)|$, $k_{\max} = \pi/a$. Solve $a = \pi/k_{\max}$ in metres and convert to picometres ($1\,\mathrm{m} = 10^{12}\,\mathrm{pm}$).
+        commonWrong:
+          - value: 393
+            feedback: >-
+              $393\,\mathrm{pm} = 2\pi/k_{\max}$ uses $k_{\max} = 2\pi/a$ (a full period of the Brillouin zone) instead of the band edge $k_{\max} = \pi/a$ where $|\sin(ka/2)| = 1$. Divide by $2$ to get $196\,\mathrm{pm}$.
+          - value: 62.5
+            feedback: >-
+              $62.5\,\mathrm{pm} = 1/k_{\max}$ omits the factor of $\pi$ in $a = \pi/k_{\max}$. Multiply by $\pi$ to get $196\,\mathrm{pm}$.
+          - value: 98.2
+            feedback: >-
+              $98.2\,\mathrm{pm} = \pi/(2k_{\max})$ sets $k_{\max}a = \pi/2$ instead of $k_{\max}a/2 = \pi/2$. Multiply by $2$ to get $196\,\mathrm{pm}$.
+
+      - label: c
+        type: open
+        points: 8
+        objectives: [OBJ-7.1-4, OBJ-7.1-5]
+        prompt: >-
+          Using the measured dispersion peak ($\omega_{\max} = 6.0 \times 10^{13}\,\mathrm{rad\,s^{-1}}$ at $k_{\max} = 1.6 \times 10^{10}\,\mathrm{m^{-1}}$):
+          (i) Determine the characteristic frequency $\sqrt{k_s/m}$ and the long-wavelength sound speed $c = a\sqrt{k_s/m}$, and comment on how $c$ compares with typical speeds of sound in solids ($3$–$6\,\mathrm{km\,s^{-1}}$).
+          (ii) For a phonon of wavenumber $k = 2.0 \times 10^{9}\,\mathrm{m^{-1}}$, compute both the exact frequency $\omega_{\mathrm{exact}}$ from the sine dispersion relation and the linear approximation $\omega_{\mathrm{lin}} = ck$, and report the percentage error of the linear approximation.
+        solution:
+          - kind: law
+            text: >-
+              For $\omega(k) = 2\sqrt{k_s/m}\,|\sin(ka/2)|$, the band edge sits at $k_{\max} = \pi/a$ with $\omega_{\max} = 2\sqrt{k_s/m}$, and the small-$k$ tangent slope is $c = a\sqrt{k_s/m} = \dfrac{\pi}{2}\dfrac{\omega_{\max}}{k_{\max}}$.
+          - kind: substitution
+            text: >-
+              (i) Characteristic frequency: $\sqrt{\dfrac{k_s}{m}} = \dfrac{\omega_{\max}}{2} = \dfrac{6.0 \times 10^{13}\,\mathrm{rad\,s^{-1}}}{2} = 3.0 \times 10^{13}\,\mathrm{rad\,s^{-1}}$.
+              With $a = \dfrac{\pi}{1.6 \times 10^{10}\,\mathrm{m^{-1}}} = 1.9635 \times 10^{-10}\,\mathrm{m}$, the long-wavelength sound speed is
+              $c = a\sqrt{\dfrac{k_s}{m}} = (1.9635 \times 10^{-10}\,\mathrm{m})(3.0 \times 10^{13}\,\mathrm{s^{-1}}) = 5.89 \times 10^{3}\,\mathrm{m\,s^{-1}} = 5.89\,\mathrm{km\,s^{-1}}$.
+              This matches typical longitudinal sound speeds in crystalline solids (e.g. steel, aluminum, silicon: $5$–$6\,\mathrm{km\,s^{-1}}$), confirming that macroscopic acoustics emerges directly from atomic-scale masses and bonds!
+              (ii) At $k = 2.0 \times 10^{9}\,\mathrm{m^{-1}}$: notice $\dfrac{k}{k_{\max}} = \dfrac{2.0 \times 10^9}{1.6 \times 10^{10}} = \dfrac{1}{8}$, so $\dfrac{ka}{2} = \dfrac{\pi}{2}\cdot\dfrac{1}{8} = \dfrac{\pi}{16} = 0.19635\,\mathrm{rad}$ ($11.25^\circ$).
+              Exact frequency:
+              $\omega_{\mathrm{exact}} = (6.0 \times 10^{13}\,\mathrm{rad\,s^{-1}})\sin\!\left(\dfrac{\pi}{16}\right) = (6.0 \times 10^{13})(0.19509) = 1.171 \times 10^{13}\,\mathrm{rad\,s^{-1}}$.
+              Linear approximation:
+              $\omega_{\mathrm{lin}} = ck = (5890.5\,\mathrm{m\,s^{-1}})(2.0 \times 10^9\,\mathrm{m^{-1}}) = 1.178 \times 10^{13}\,\mathrm{rad\,s^{-1}}$
+              (equivalently $6.0 \times 10^{13} \times \pi/16 = 1.178 \times 10^{13}\,\mathrm{rad\,s^{-1}}$).
+              Percentage error:
+              $\dfrac{\omega_{\mathrm{lin}} - \omega_{\mathrm{exact}}}{\omega_{\mathrm{exact}}} = \dfrac{1.1781 - 1.1705}{1.1705} = +0.65\%$
+              (equivalently, $\omega_{\mathrm{exact}}$ sits $0.64\%$ below $\omega_{\mathrm{lin}}$, matching the leading Taylor term $(ka)^2/24 = (\pi/8)^2/24 = 0.64\%$).
+          - kind: units
+            text: >-
+              $[c] = [a][\sqrt{k_s/m}] = \mathrm{m}\cdot\mathrm{s^{-1}} = \mathrm{m\,s^{-1}}$; $[ck] = \mathrm{m\,s^{-1}}\cdot\mathrm{m^{-1}} = \mathrm{rad\,s^{-1}}$.
+          - kind: result
+            text: >-
+              (i) $\sqrt{k_s/m} = 3.0 \times 10^{13}\,\mathrm{rad\,s^{-1}}$ and $c = 5.89\,\mathrm{km\,s^{-1}}$ (typical of solids); (ii) at $k = 2.0 \times 10^{9}\,\mathrm{m^{-1}}$, $\omega_{\mathrm{exact}} = 1.171 \times 10^{13}\,\mathrm{rad\,s^{-1}}$ vs $\omega_{\mathrm{lin}} = 1.178 \times 10^{13}\,\mathrm{rad\,s^{-1}}$ (linear estimate is $0.65\%$ high).
+        rubric:
+          - text: >-
+              Extracts $\sqrt{k_s/m} = 3.0 \times 10^{13}\,\mathrm{rad\,s^{-1}}$ and $c = a\sqrt{k_s/m} = 5.89\,\mathrm{km\,s^{-1}}$, noting agreement with solid sound speeds.
+            weight: 3
+          - text: >-
+              Computes $ka/2 = \pi/16$, $\omega_{\mathrm{exact}} = 1.171 \times 10^{13}\,\mathrm{rad\,s^{-1}}$, and $\omega_{\mathrm{lin}} = 1.178 \times 10^{13}\,\mathrm{rad\,s^{-1}}$.
+            weight: 3
+          - text: >-
+              Calculates the percentage error ($\approx 0.65\%$, matching $(ka)^2/24 \approx 0.64\%$) with consistent SI units.
+            weight: 2
+
+      - label: d
+        type: open
+        points: 8
+        objectives: [OBJ-7.1-4]
+        prompt: >-
+          Explain mathematically and physically why the discrete chain has no distinct vibrational modes beyond the band edge $k = \pi/a$ (**spatial aliasing**): prove that replacing $k$ by $k' = k + 2\pi/a$ yields the exact same displacement at every atom $x_j = ja$, and show which wavenumber in the first Brillouin zone $(-\pi/a, \pi/a]$ is physically identical to $k' = \dfrac{3\pi}{2a}$ (including its exact frequency). Then derive the group velocity $v_g(k) = \dfrac{\mathrm{d}\omega}{\mathrm{d}k}$ on $0 < k < \pi/a$ and perform **two limit checks**: (i) $k \to 0^+$ (long-wavelength limit) and (ii) $k \to (\pi/a)^-$ (band-edge limit, explaining physically what $v_g \to 0$ means for wave motion).
+        solution:
+          - kind: law
+            text: >-
+              A discrete chain exists only at lattice positions $x_j = ja$ ($j \in \mathbb{Z}$), where a plane wave has displacement $u_j(t) = \Real\!\left[A e^{\ii(kja - \omega t)}\right]$ and dispersion $\omega(k) = 2\sqrt{k_s/m}\,|\sin(ka/2)|$.
+          - kind: manipulation
+            text: >-
+              Aliasing proof: shifting $k \to k' = k + \dfrac{2\pi}{a}$ multiplies the spatial factor at every atom $j$ by
+              $e^{\ii(2\pi/a)(ja)} = e^{\ii 2\pi j} = 1$ (since $j$ is an integer!).
+              Thus $e^{\ii k' j a} = e^{\ii k j a}$ identically at **every** mass — a discrete row of atoms spaced by $a$ literally cannot tell $k'$ apart from $k$ (the exact spatial counterpart of Nyquist time-sampling aliasing from Module 04, with spatial Nyquist wavenumber $k_{\mathrm{N}} = \pi/a$).
+              For $k' = \dfrac{3\pi}{2a}$: subtracting $\dfrac{2\pi}{a}$ maps it into the first Brillouin zone as
+              $k = \dfrac{3\pi}{2a} - \dfrac{2\pi}{a} = -\dfrac{\pi}{2a}$
+              — a wave of wavelength $\lambda = 4a$ propagating in the **opposite** ($-x$) direction, with frequency $\omega = 2\sqrt{\dfrac{k_s}{m}}\left|\sin\!\left(\dfrac{\pi}{4}\right)\right| = \sqrt{\dfrac{2k_s}{m}} \approx 4.24 \times 10^{13}\,\mathrm{rad\,s^{-1}}$!
+              Group velocity on $0 < k < \pi/a$: differentiating $\omega(k) = 2\sqrt{k_s/m}\sin(ka/2)$ yields
+              $v_g(k) = \dfrac{\mathrm{d}\omega}{\mathrm{d}k} = 2\sqrt{\dfrac{k_s}{m}}\cdot\dfrac{a}{2}\cos\!\left(\dfrac{ka}{2}\right) = a\sqrt{\dfrac{k_s}{m}}\cos\!\left(\dfrac{ka}{2}\right) = c\cos\!\left(\dfrac{ka}{2}\right)$.
+          - kind: limit
+            text: >-
+              (i) Long-wavelength limit $k \to 0^+$: $\cos(ka/2) \to 1 \implies v_g(0) = c = \lim_{k\to 0}\dfrac{\omega}{k}$. Because group and phase velocities match and are independent of $k$, long pulses travel nondispersively without distorting.
+              (ii) Band-edge limit $k \to (\pi/a)^-$: $\cos(\pi/2) = 0 \implies v_g(\pi/a) = 0$! Physically, at $k = \pi/a$ adjacent atoms oscillate in exact antiphase ($e^{\ii\pi j} = (-1)^j$), which is a pure **standing wave** (equal superposition of $+k$ and $-k$, since $+\pi/a$ and $-\pi/a$ alias to the same state) — it vibrates maximally in place and transports zero energy along the crystal.
+          - kind: result
+            text: >-
+              $e^{\ii(k + 2\pi/a)ja} = e^{\ii kja}$ confines all unique wavenumbers to $(-\pi/a, \pi/a]$ ($k' = 3\pi/(2a)$ aliases to $k = -\pi/(2a)$ at $\omega = \sqrt{2k_s/m}$); $v_g(k) = c\cos(ka/2)$, recovering $v_g \to c$ as $k \to 0^+$ and $v_g \to 0$ (standing wave, zero energy transport) at the band edge $k \to \pi/a$.
+        rubric:
+          - text: >-
+              Proves $e^{\ii(k + 2\pi/a)ja} = e^{\ii kja}$ for all integer $j$ and maps $k' = 3\pi/(2a)$ to $k = -\pi/(2a)$ with $\omega = \sqrt{2k_s/m}$.
+            weight: 3
+          - text: >-
+              Derives the group velocity $v_g(k) = \mathrm{d}\omega/\mathrm{d}k = c\cos(ka/2)$ on $0 < k < \pi/a$.
+            weight: 2
+          - text: >-
+              Verifies both limits: $k \to 0^+$ ($v_g \to c$, nondispersive waves) and $k \to \pi/a$ ($v_g \to 0$, antiphase standing wave with zero energy transport).
+            weight: 3
+
+  - id: Q-7-bagrut-4
+    type: bagrut
+    level: bagrut
+    title: >-
+      Continuum convergence, plucked-chain projection, and a light-mass defect mode
+    prompt: >-
+      A fixed-end uniform chain of $N$ identical masses $m$ and $N + 1$ identical springs $k_s$ has fixed wall-to-wall length $L = (N+1)a$, fixed linear mass density $\mu = m/a$, and fixed tension $T = k_s a$, so the long-wavelength wave speed $c = a\sqrt{k_s/m} = \sqrt{T/\mu}$ remains constant as $N$ varies.
+    parts:
+      - label: a
+        type: mc
+        points: 4
+        objectives: [OBJ-7.1-5]
+        prompt: >-
+          A student claims: "Once $N = 1000$, the spacing $a = L/1001$ is tiny compared with $L$, so all $1000$ normal-mode frequencies of the chain match the continuous-string formula $\omega_p^\infty = p\pi c/L$ to within a fraction of a percent." Evaluate this claim.
+        choices:
+          - text: >-
+              False — the continuum error $\varepsilon(p, N) \approx \dfrac{(p\pi)^2}{24(N+1)^2}$ shrinks as $1/N^2$ **only** for low modes with $p \ll N$; the highest mode $p = N$ always sits near $2/\pi = 63.7\%$ of the string value ($36.3\%$ low), even at $N = 1000$.
+            correct: true
+            feedback: >-
+              Right. Continuum accuracy requires wavelength $\lambda_p = 2L/p \gg a$, i.e. $p \ll N$. At $N = 1000$, mode $1$ agrees to $4 \times 10^{-5}\%$, while mode $1000$ still misses the string formula by $36.3\%$!
+          - text: >-
+              True — because $a/L < 10^{-3}$, discreteness is negligible across the entire spectrum and every mode matches $\omega_p^\infty$ to better than $0.1\%$.
+            feedback: >-
+              Comparing $a$ with $L$ tests only the fundamental mode! Near $p = N$, the wavelength shrinks to $\lambda_N \approx 2a$, so discreteness stays $O(1)$ no matter how large $N$ becomes.
+            misconception: MC-continuum-holds-all-modes
+          - text: >-
+              False — even the fundamental mode $p = 1$ stays $36.3\%$ below $\omega_1^\infty$ for every $N$.
+            feedback: >-
+              The $36.3\%$ shortfall belongs to the **highest** mode $p = N$, not $p = 1$! Mode $p = 1$ converges rapidly as $\pi^2/(24(N+1)^2)$ and agrees to $0.00004\%$ at $N = 1000$.
+          - text: >-
+              True for all odd modes $p = 1, 3, \dots, 999$, and false only for even modes because of boundary reflection symmetry.
+            feedback: >-
+              Convergence depends smoothly on $p/(N+1)$, never on whether $p$ is odd or even: both $p = 999$ and $p = 1000$ sit $\approx 36.3\%$ below $\omega_p^\infty$.
+
+      - label: b
+        type: numeric
+        points: 5
+        objectives: [OBJ-7.1-5]
+        prompt: >-
+          Using the exact chain frequency $\omega_p = 2\sqrt{k_s/m}\sin\!\left(\dfrac{p\pi}{2(N+1)}\right)$ and the continuous-string frequency $\omega_p^\infty = \dfrac{p\pi c}{L}$, compute the percentage shortfall $100 \times \left(1 - \dfrac{\omega_N}{\omega_N^\infty}\right)$ of the **highest** mode $p = N$ in the limit $N \to \infty$.
+        answer: 36.3
+        unit: '%'
+        tolerance: 0.03
+        correctFeedback: >-
+          Rewriting $\omega_p^\infty = \dfrac{p\pi a\sqrt{k_s/m}}{(N+1)a} = 2\sqrt{\dfrac{k_s}{m}}\left(\dfrac{p\pi}{2(N+1)}\right)$ gives $\dfrac{\omega_p}{\omega_p^\infty} = \dfrac{\sin x_p}{x_p}$ with $x_p = \dfrac{p\pi}{2(N+1)}$. For $p = N$, $x_N \to \dfrac{\pi}{2}$ as $N \to \infty$, so $\dfrac{\omega_N}{\omega_N^\infty} \to \dfrac{\sin(\pi/2)}{\pi/2} = \dfrac{2}{\pi} = 0.6366$, leaving a permanent shortfall of $1 - \dfrac{2}{\pi} = 36.3\%$.
+        wrongFeedback: >-
+          Evaluate $\lim_{N\to\infty} \dfrac{\omega_N}{\omega_N^\infty} = \dfrac{\sin(\pi/2)}{\pi/2} = \dfrac{2}{\pi}$, then compute $100 \times (1 - 2/\pi)$.
+        commonWrong:
+          - value: 63.7
+            feedback: >-
+              $63.7\% = 2/\pi$ is the **ratio** $\omega_N/\omega_N^\infty$, not the shortfall! Subtract from $100\%$ to get $1 - 2/\pi = 36.3\%$.
+          - value: 57.1
+            feedback: >-
+              $57.1\% = \pi/2 - 1$ normalizes the difference by $\omega_N$ instead of $\omega_N^\infty$. Dividing by $\omega_N^\infty$ gives $1 - 2/\pi = 36.3\%$.
+          - value: 41.1
+            feedback: >-
+              $41.1\% = \pi^2/24$ applies the small-angle Taylor term $x^2/6$ at $x = \pi/2$, where higher terms matter. Evaluating the exact sine gives $1 - 2/\pi = 36.3\%$.
+
+      - label: c
+        type: open
+        points: 8
+        objectives: [OBJ-7.1-5, OBJ-7.1-2, OBJ-7.1-6]
+        prompt: >-
+          (i) From $\omega_p/\omega_p^\infty = \sin(x_p)/x_p$ with $x_p = \dfrac{p\pi}{2(N+1)}$, expand $\sin x = x - x^3/6 + \dots$ to derive the continuum relative error $\varepsilon(p, N) \equiv \dfrac{\omega_p^\infty - \omega_p}{\omega_p^\infty} \approx \dfrac{(p\pi)^2}{24(N+1)^2}$ for $p \ll N$. Explain why fitting $\varepsilon(1, N)$ on a log-log plot against $N + 1$ (rather than $N$) yields exact slope $-2$ (whereas using $N$ gives $\approx -1.95$ over $N \in [10, 160]$).
+          (ii) Now pull a fixed-end chain of $N = 20$ masses into a symmetric triangle about its midpoint ($x_j(0) = x_{21-j}(0)$) and release it from rest. Using $M$-orthogonal projection $q_p(0) = \mathbf{e}_p^T M \mathbf{x}(0)$, explain why every even-$p$ coordinate vanishes identically, show how the modal energies scale with $p$ (so mode $p = 1$ holds $\approx 8/\pi^2 \approx 81\%$ of the total energy), and state how each modal energy $E_p(t)$ evolves in time.
+        solution:
+          - kind: law
+            text: >-
+              With $L = (N+1)a$ and $c = a\sqrt{k_s/m}$, $\omega_p^\infty = \dfrac{p\pi c}{L} = 2\sqrt{\dfrac{k_s}{m}}\,x_p$ where $x_p = \dfrac{p\pi}{2(N+1)}$, so $\dfrac{\omega_p}{\omega_p^\infty} = \dfrac{\sin x_p}{x_p}$.
+          - kind: manipulation
+            text: >-
+              (i) Expanding $\sin x_p = x_p - \dfrac{x_p^3}{6} + O(x_p^5)$ for $x_p \ll 1$ ($p \ll N$):
+              $\varepsilon(p, N) = 1 - \dfrac{\sin x_p}{x_p} = \dfrac{x_p^2}{6} + O(x_p^4) = \dfrac{1}{6}\left(\dfrac{p\pi}{2(N+1)}\right)^2 + O\!\left(\dfrac{p^4}{(N+1)^4}\right) \approx \dfrac{(p\pi)^2}{24(N+1)^2}$.
+              Physically, the refinement parameter is the lattice spacing $a = \dfrac{L}{N+1}$ (there are $N + 1$ spring intervals between the two walls, not $N$!). Since $\varepsilon \propto a^2 = L^2/(N+1)^2$, plotting $\log\varepsilon$ against $\log(N+1)$ measures the true power law $a^2$ with exact slope $-2$, whereas plotting against $\log N$ introduces an $O(1/N)$ bias that tilts the slope to $\approx -1.95$ on $N \in [10, 160]$.
+              (ii) For a symmetric triangle $x_j(0) = x_{21-j}(0)$, every even-$p$ mode shape satisfies $e_p(21 - j) = \sin\!\left(\dfrac{p\pi(21-j)}{21}\right) = -\sin\!\left(\dfrac{p\pi j}{21}\right) = -e_p(j)$ (antisymmetric about the center). Pairing sites $j$ and $21 - j$ in $q_p(0) = \sum_{j=1}^{20} m\,e_p(j)x_j(0)$ cancels pairwise to **exactly zero** for all even $p$.
+              For odd $p$, just like the triangle-wave Fourier series (Module 03), the corner gives $|q_p(0)| \propto 1/p^2$ (with alternating signs, $q_1/q_3 \approx -9$, $q_1/q_5 \approx +25$). Since the chain starts from rest, $E_p = \tfrac12\omega_p^2 q_p^2(0) \propto p^2 \cdot (1/p^2)^2 = 1/p^2$ for low odd $p$. Summing over odd integers $\sum_{p\text{ odd}} 1/p^2 = \pi^2/8$ shows that the fundamental mode $p = 1$ carries $\dfrac{1}{\pi^2/8} = \dfrac{8}{\pi^2} \approx 81.1\%$ of the total energy (with $\approx 9\%$ in $p = 3$ and $\approx 3\%$ in $p = 5$). Because the linear normal modes are completely uncoupled, every $E_p(t)$ remains **strictly constant** for all $t$ while site energies slosh continuously.
+          - kind: result
+            text: >-
+              (i) $\varepsilon(p, N) \approx \dfrac{(p\pi)^2}{24(N+1)^2}$ (using $N+1$ because $a = L/(N+1)$ counts the $N+1$ spring intervals); (ii) every even-$p$ projection vanishes by symmetry, odd-$p$ modal energies scale as $E_p \propto 1/p^2$ (putting $\approx 8/\pi^2 \approx 81\%$ in $p = 1$), and every $E_p(t)$ stays strictly constant forever.
+        rubric:
+          - text: >-
+              Derives $\varepsilon(p, N) \approx (p\pi)^2/(24(N+1)^2)$ from $\sin x \approx x - x^3/6$ and explains physically why $N+1$ (the number of spring intervals, $a = L/(N+1)$) is the true refinement parameter.
+            weight: 3
+          - text: >-
+              Proves from antisymmetry of even-$p$ modes that $q_p(0) = 0$ for all even $p$ and obtains $E_p \propto \omega_p^2 q_p^2 \propto 1/p^2$ with $\approx 8/\pi^2 \approx 81\%$ in $p = 1$.
+            weight: 3
+          - text: >-
+              Correctly states that all modal energies $E_p(t)$ remain strictly constant in time while site energies slosh.
+            weight: 2
+
+      - label: d
+        type: open
+        points: 8
+        objectives: [OBJ-7.1-1, OBJ-7.1-4]
+        prompt: >-
+          Now replace the single central mass at site $j_0 = 21$ of a long fixed-end chain ($N = 41$, host mass $m$, springs $k_s$) with a **defect mass** $\alpha m$. Try an alternating evanescent mode shape $a_j = (-1)^{|j - j_0|} e^{-\kappa |j - j_0| a}$ ($\kappa > 0$) centered on the defect, and define the per-mass decay factor $r \equiv e^{-\kappa a} \in (0, 1)$.
+          (i) Substitute $a_j$ into the host equation of motion ($j \ne j_0$) to relate $\omega^2$ to $r$ (confirming $\omega > \omega_{\max} = 2\sqrt{k_s/m}$ corresponds to complex wavenumber $k = \pi/a + \ii\kappa$).
+          (ii) Substitute $a_j$ into the defect equation of motion at $j = j_0$ to solve for $r(\alpha)$ and $\omega_{\mathrm{def}}(\alpha)$ in closed form, and evaluate both for $\alpha = 0.3$.
+          (iii) Perform **two limit checks**: (1) $\alpha \to 1^-$ (defect disappears) and (2) $\alpha > 1$ (a **heavy** defect — prove why no localized mode exists above or below the band, explaining the light-vs-heavy asymmetry).
+        solution:
+          - kind: law
+            text: >-
+              For $x_j(t) = a_j\cos(\omega t)$, host sites ($j \ne j_0$) obey $m\omega^2 a_j = k_s(2a_j - a_{j-1} - a_{j+1})$, while the defect site obeys $\alpha m\omega^2 a_{j_0} = k_s(2a_{j_0} - a_{j_0-1} - a_{j_0+1})$.
+          - kind: manipulation
+            text: >-
+              (i) At any host site $j = j_0 + n$ ($n \ge 1$), $a_j = (-1)^n r^n$, so $a_{j-1}/a_j = -r^{-1}$ and $a_{j+1}/a_j = -r$. Substituting into the host equation gives
+              $\dfrac{m\omega^2}{k_s} = 2 + r + r^{-1} = \dfrac{(1 + r)^2}{r} = 2 + 2\cosh(\kappa a) = 4\cosh^2\!\left(\dfrac{\kappa a}{2}\right) > 4$,
+              so $\omega = 2\sqrt{\dfrac{k_s}{m}}\cosh\!\left(\dfrac{\kappa a}{2}\right) > \omega_{\max}$. Since $\sin\!\left(\dfrac{\pi}{2} + \dfrac{\ii\kappa a}{2}\right) = \cosh\!\left(\dfrac{\kappa a}{2}\right)$, this is literally the host dispersion relation $\omega(k) = 2\sqrt{k_s/m}\sin(ka/2)$ evaluated at complex wavenumber $k = \pi/a + \ii\kappa$: waves above the band top cannot propagate and must decay exponentially (localize)!
+              (ii) At the defect $j = j_0$ ($a_{j_0} = 1$, $a_{j_0 \pm 1} = -r$):
+              $\alpha m\omega^2 (1) = k_s(2 + 2r) \implies \dfrac{m\omega^2}{k_s} = \dfrac{2(1 + r)}{\alpha}$.
+              Equating the host and defect expressions for $m\omega^2/k_s$ and dividing by $1 + r > 0$:
+              $\dfrac{(1 + r)^2}{r} = \dfrac{2(1 + r)}{\alpha} \implies \dfrac{1 + r}{r} = \dfrac{2}{\alpha} \implies r = e^{-\kappa a} = \dfrac{\alpha}{2 - \alpha}$.
+              Substituting back yields $1 + r = \dfrac{2}{2 - \alpha}$ and
+              $\dfrac{m\omega_{\mathrm{def}}^2}{k_s} = \dfrac{4}{\alpha(2 - \alpha)} \implies \omega_{\mathrm{def}} = \dfrac{2\sqrt{k_s/m}}{\sqrt{\alpha(2 - \alpha)}} = \dfrac{\omega_{\max}}{\sqrt{\alpha(2 - \alpha)}}$.
+          - kind: substitution
+            text: >-
+              For $\alpha = 0.3$:
+              per-mass decay factor $r = e^{-\kappa a} = \dfrac{0.3}{2 - 0.3} = \dfrac{3}{17} \approx 0.176$ (amplitude drops by more than a factor of $5.6$ at every single lattice step away from the defect!);
+              defect frequency $\omega_{\mathrm{def}} = \dfrac{\omega_{\max}}{\sqrt{0.3 \times 1.7}} = \dfrac{\omega_{\max}}{\sqrt{0.51}} = 1.40\,\omega_{\max} = 2.80\sqrt{\dfrac{k_s}{m}}$ ($40\%$ above the host band top).
+          - kind: limit
+            text: >-
+              (1) $\alpha \to 1^-$ (light defect approaches host mass): $r = \dfrac{\alpha}{2 - \alpha} \to 1^-$ ($\kappa \to 0^+$, localization length $1/\kappa \to \infty$ as the mode spreads across the entire chain) and $\omega_{\mathrm{def}} = \dfrac{\omega_{\max}}{\sqrt{\alpha(2-\alpha)}} \to \omega_{\max}^+$ — the defect mode separates from the band edge the instant $\alpha$ drops below $1$.
+              (2) Heavy defect ($\alpha > 1$): normalizable decay requires $0 < r < 1$, but $r = \dfrac{\alpha}{2 - \alpha}$ is $> 1$ for $1 < \alpha < 2$ and negative for $\alpha > 2$, so **no** localized mode exists above $\omega_{\max}$. Nor can a localized mode appear **below** the band, because the monatomic acoustic band already extends all the way down to $\omega = 0$ (there is no forbidden frequency gap below the band!). This explains the asymmetry: a light defect pushes a mode into the infinite stopband above $\omega_{\max}$, whereas a heavy defect only lowers frequencies into the already-occupied band $[0, \omega_{\max}]$, leaving all modes extended.
+          - kind: result
+            text: >-
+              For $0 < \alpha < 1$, $r = e^{-\kappa a} = \dfrac{\alpha}{2 - \alpha}$ and $\omega_{\mathrm{def}} = \dfrac{\omega_{\max}}{\sqrt{\alpha(2 - \alpha)}}$ (at $\alpha = 0.3$: $r = 0.176$, $\omega_{\mathrm{def}} = 1.40\,\omega_{\max}$); the mode delocalizes into $\omega_{\max}$ as $\alpha \to 1^-$, and a heavy defect ($\alpha > 1$) produces **no** localized mode because no stopband exists below $\omega = 0$.
+        rubric:
+          - text: >-
+              Substitutes $a_j = (-1)^{|j-j_0|}r^{|j-j_0|}$ into the host equation to derive $m\omega^2/k_s = (1+r)^2/r = 4\cosh^2(\kappa a/2) > 4$ and identifies complex wavenumber $k = \pi/a + \ii\kappa$.
+            weight: 3
+          - text: >-
+              Matches the defect equation to derive $r = \alpha/(2-\alpha)$ and $\omega_{\mathrm{def}} = \omega_{\max}/\sqrt{\alpha(2-\alpha)}$, evaluating $r = 0.176$ and $\omega_{\mathrm{def}} = 1.40\,\omega_{\max}$ at $\alpha = 0.3$.
+            weight: 3
+          - text: >-
+              Verifies both limits: $\alpha \to 1^-$ ($r \to 1, \omega_{\mathrm{def}} \to \omega_{\max}$) and $\alpha > 1$ (no localized mode for a heavy defect, explaining the stopband asymmetry).
+            weight: 2

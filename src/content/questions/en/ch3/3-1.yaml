@@ -1,0 +1,504 @@
+# Lesson 3.1 question bank (Fourier series).
+# Includes items adapted from WaveLab's assessment/quizzes/03-fourier-series.en.yml (Q-03-1 … Q-03-6);
+# ids, answer keys and misconception indices are shared identically with the Hebrew bank.
+lang: en
+chapter: 3
+questions:
+  - id: Q-3.1-300hz-fork
+    type: mc
+    level: basic
+    qualitative: true
+    objectives: [OBJ-3.1-4]
+    prompt: >-
+      A loudspeaker is driven by a $100\,\mathrm{Hz}$ **square** wave next to a $300\,\mathrm{Hz}$ tuning fork, and the fork rings loudly. When the same loudspeaker is driven instead by a $100\,\mathrm{Hz}$ **sine** wave of equal loudness, the fork stays silent. Why does the $300\,\mathrm{Hz}$ fork respond to one $100\,\mathrm{Hz}$ signal and not the other?
+    choices:
+      - text: >-
+          A $100\,\mathrm{Hz}$ square wave physically contains a sinusoidal $300\,\mathrm{Hz}$ third harmonic (amplitude $4/(3\pi)$ of peak) that drives the fork on resonance, whereas a pure $100\,\mathrm{Hz}$ sine wave contains only $100\,\mathrm{Hz}$.
+        correct: true
+        feedback: >-
+          Right. A resonator does not ask how often the drive repeats; it asks how much energy the drive carries at **its own** natural frequency. By linearity, the square wave's third harmonic ($3 f_0 = 300\,\mathrm{Hz}$) drives the fork into resonance as a real physical component, not mere mathematical bookkeeping.
+      - text: >-
+          A $100\,\mathrm{Hz}$ periodic signal only contains $100\,\mathrm{Hz}$ — the fork rings because the square wave's sharp edges give it random broadband clicks rather than a $300\,\mathrm{Hz}$ tone.
+        feedback: >-
+          A strictly periodic square wave carries **zero** power between integer multiples of $f_0$: its spectrum is a discrete comb at $100, 300, 500, \dots\,\mathrm{Hz}$. A $200\,\mathrm{Hz}$ or $250\,\mathrm{Hz}$ fork stays nearly silent beside it, proving the drive specifically carries a sharp $300\,\mathrm{Hz}$ harmonic.
+        misconception: MC-square-wave-no-third-harmonic
+      - text: >-
+          The tuning fork must be oscillating nonlinearly and tripling the $100\,\mathrm{Hz}$ frequency on its own.
+        feedback: >-
+          If the fork were tripling $100\,\mathrm{Hz}$ nonlinearly, it would also ring under the $100\,\mathrm{Hz}$ sine wave of the same loudness — yet under the sine wave it stays silent. The $300\,\mathrm{Hz}$ component belongs to the square-wave drive, not to nonlinearity in the fork.
+      - text: >-
+          Both signals contain $300\,\mathrm{Hz}$, but the sine wave's third harmonic has the opposite phase and cancels the fork's motion.
+        feedback: >-
+          A pure sine wave at $100\,\mathrm{Hz}$ has $c_n = 0$ for every $|n| \ne 1$ — it has no $300\,\mathrm{Hz}$ harmonic at all, regardless of phase.
+
+  - id: Q-3.1-half-wave-sym
+    type: mc
+    level: basic
+    qualitative: true
+    objectives: [OBJ-3.1-2]
+    prompt: >-
+      A periodic signal satisfies half-wave symmetry, $f(t + T/2) = -f(t)$: the second half of every period is the first half turned upside down. Which harmonics can it contain, and how do you know before computing any integral?
+    choices:
+      - text: >-
+          Odd harmonics only — every even coefficient vanishes, including the mean $c_0$.
+        correct: true
+        feedback: >-
+          Right, and it takes one substitution. Shifting the coefficient integral by $t \to t + T/2$ multiplies term $n$ by $e^{-\ii n\pi} = (-1)^n$, so $f(t + T/2) = -f(t)$ forces $c_n = -(-1)^n c_n$. For even $n$ that reads $c_n = -c_n$, so $c_n = 0$. Both the square wave and the triangle wave obey this symmetry, which is why neither has a second harmonic.
+      - text: >-
+          Even harmonics only, because the waveform repeats twice within each period.
+        feedback: >-
+          That describes the opposite condition, $f(t + T/2) = +f(t)$, which is a signal of period $T/2$ in disguise and really does keep only even harmonics of the original fundamental. The minus sign here inverts rather than repeats, deleting every even harmonic instead.
+      - text: >-
+          All harmonics — a symmetry can shift the phases of the terms but cannot force any coefficient to zero.
+        feedback: >-
+          Evenness and oddness do only fix phases (making $c_n$ purely real or purely imaginary without deleting harmonics). Half-wave symmetry relates the signal to a **shifted** copy of itself, and that shift factor $(-1)^n$ annihilates every even harmonic.
+      - text: >-
+          Nothing can be predicted without evaluating the integrals for the specific waveform shape.
+        feedback: >-
+          The substitution $t \to t + T/2$ inside the coefficient integral takes two lines and settles every even harmonic at once for **every** waveform with this symmetry, regardless of its detailed shape.
+
+  - id: Q-3.1-gibbs-limit
+    type: mc
+    level: basic
+    qualitative: true
+    objectives: [OBJ-3.1-3]
+    prompt: >-
+      The partial sum $S_N(t)$ of a square wave's Fourier series overshoots by about $9\%$ of the jump height right next to each discontinuity. What happens to that overshoot as more and more harmonics are added ($N \to \infty$)?
+    choices:
+      - text: >-
+          It narrows and slides closer to the jump (width $\propto 1/N$), but its peak height stays near $8.95\%$ of the jump forever.
+        correct: true
+        feedback: >-
+          Right. Measured directly, the overshoot is $9.21\%$ at $N = 7$, $8.97\%$ at $N = 31$, and $8.9491\%$ at $N = 511$ — settling on a nonzero constant rather than zero. What **does** shrink to zero is the RMS error ($\propto N^{-1/2}$): convergence in energy and uniform pointwise convergence are different promises.
+      - text: >-
+          It shrinks steadily and vanishes in the limit — adding more terms makes the maximum error smaller everywhere.
+        feedback: >-
+          This is the natural expectation and it is false, which is why the Gibbs phenomenon has a name. At any fixed point away from the jump $S_N(t)$ converges to $f(t)$, and at the jump it converges to the midpoint, yet the **worst-case** overshoot near the jump stays at $8.95\%$ no matter how large $N$ grows.
+        misconception: MC-more-terms-always-converge
+      - text: >-
+          It grows without bound, because each new harmonic adds another wiggle on top of the previous ones.
+        feedback: >-
+          The wiggles multiply, but they also crowd narrower and their alternating contributions remain bounded. The peak approaches the definite finite constant $\operatorname{Si}(\pi)/\pi - \tfrac{1}{2} \approx 8.95\%$ from above.
+      - text: >-
+          It is a plotting artefact caused by a coarse time grid and disappears once the sampling grid is refined.
+        feedback: >-
+          Refining the grid actually makes the measurement **more** accurate and pins the peak to $8.949\%$. A coarse or fixed measurement window causes the opposite trap: because the horn narrows as $1/N$, a coarse grid misses it and falsely reports a shrinking error.
+
+  - id: Q-3.1-decay-rate
+    type: numeric
+    level: basic
+    objectives: [OBJ-3.1-3]
+    prompt: >-
+      A periodic waveform is continuous everywhere, but its slope jumps at sharp corners (like a triangle wave). For large $n$, its Fourier coefficients decay as $|c_n| \propto 1/n^p$. What is the exponent $p$?
+    answer: 2
+    unit: ''
+    tolerance: 0.05
+    correctFeedback: >-
+      $p = 2$. Each integration by parts trades one derivative of $f$ for a factor of $1/(\ii n\wnat)$, with boundary terms cancelling by periodicity as long as the differentiated function stays continuous. A jump in $f$ gives $p = 1$; a continuous $f$ with a jump in $f'$ (a corner) gives $p = 2$.
+    wrongFeedback: >-
+      Use the smoothness-decay rule: if the $k$-th derivative is the first one with a jump discontinuity, $|c_n| \propto 1/n^{k+1}$. Here $f$ is continuous ($k = 0$ does not jump) and $f'$ jumps ($k = 1$).
+    commonWrong:
+      - value: 1
+        feedback: >-
+          $p = 1$ ($1/n$ decay) belongs to waveforms with a **jump discontinuity** in $f$ itself (square or sawtooth). A continuous waveform with corners is one degree smoother and decays faster, as $1/n^2$ ($p = 2$).
+        misconception: MC-all-waves-decay-same
+      - value: 3
+        feedback: >-
+          $p = 3$ ($1/n^3$ decay) requires both $f$ and its slope $f'$ to be continuous, with the first jump occurring in the second derivative $f''$. Here $f'$ already jumps at the corners, so $p = 2$.
+      - value: 0.5
+        feedback: >-
+          $N^{-1/2}$ is the **RMS error** decay rate of the square wave's partial sum, not the coefficient decay exponent $p$ of a continuous waveform with corners ($p = 2$).
+
+  - id: Q-3.1-square-c3
+    type: numeric
+    level: basic
+    objectives: [OBJ-3.1-4, OBJ-3.1-5]
+    prompt: >-
+      A unit square wave (switching between $+1$ and $-1$) of repetition rate $f_0$ drives a high-$Q$ resonator tuned exactly to $3f_0$. The same resonator is then driven instead by a pure sine wave of peak amplitude $1$ at its own natural frequency $3f_0$. Compute the ratio of the steady-state oscillation amplitude in the first case to that in the second case.
+    answer: 0.424
+    unit: ''
+    tolerance: 0.03
+    correctFeedback: >-
+      The resonator responds linearly and resonantly only to what the drive carries at $3f_0$. A unit square wave has third-harmonic amplitude $2|c_3| = \dfrac{4}{3\pi} \approx 0.4244$, compared with $1.0$ for the pure sine wave. Because both sit at exact resonance on the same resonator, the ratio of amplitudes is simply $\dfrac{4}{3\pi} \approx 0.424$.
+    wrongFeedback: >-
+      Expand the unit square wave as $f(t) = \dfrac{4}{\pi}\left(\sin\wnat t + \tfrac{1}{3}\sin 3\wnat t + \cdots\right)$ and compare the amplitude of its $3\wnat$ sinusoid against $1$.
+    commonWrong:
+      - value: 0
+        feedback: >-
+          A $100\%$ periodic square wave at $f_0$ genuinely carries a physical sinusoidal component at $3f_0$ of amplitude $4/(3\pi) \approx 0.424$, so the resonator responds strongly rather than staying at zero.
+        misconception: MC-square-wave-no-third-harmonic
+      - value: 0.333
+        feedback: >-
+          $1/3 \approx 0.333$ is the ratio of the third harmonic to the **fundamental** ($A_3 / A_1$), not to a unit-amplitude pure sine wave. Since the fundamental itself has amplitude $4/\pi \approx 1.273$, the third harmonic has amplitude $\dfrac{4}{3\pi} \approx 0.424$.
+      - value: 0.212
+        feedback: >-
+          $0.212 = \dfrac{2}{3\pi}$ is the single-sided complex coefficient $|c_3|$. Remember that a real sinusoid combines $c_3$ and $c_{-3} = c_3^*$, so its physical amplitude is $2|c_3| = \dfrac{4}{3\pi} \approx 0.424$.
+      - value: 1.273
+        feedback: >-
+          $1.273 = 4/\pi$ is the amplitude of the **first** harmonic (the fundamental at $f_0$), not the third harmonic at $3f_0$, which is three times smaller: $4/(3\pi) \approx 0.424$.
+
+  - id: Q-3.1-identify-sawtooth
+    type: mc
+    level: mid
+    qualitative: true
+    objectives: [OBJ-3.1-5]
+    prompt: >-
+      Four discrete spectra are measured for four periodic waveforms:
+      (i) all harmonics present ($n = 1, 2, 3, \dots$), amplitudes falling as $1/n$;
+      (ii) odd harmonics only, amplitudes falling as $1/n$;
+      (iii) odd harmonics only, amplitudes falling as $1/n^2$;
+      (iv) all harmonics present, nearly equal in size out to high $n$.
+      Which spectrum belongs to a **sawtooth** wave?
+    choices:
+      - text: >-
+          (i) — the periodic drop forces slow $1/n$ decay, and the absence of half-wave symmetry preserves the even harmonics.
+        correct: true
+        feedback: >-
+          Right — the pair of clues pins it uniquely. The $1/n$ decay signals a jump discontinuity, and surviving even harmonics rule out half-wave symmetry. For completeness: (ii) is the square wave, (iii) is the triangle wave, and (iv) is a narrow pulse train whose $\operatorname{sinc}$ envelope has not yet rolled off.
+      - text: >-
+          (ii) — the classic jump waveform, so odd harmonics only decaying as $1/n$.
+        feedback: >-
+          The $1/n$ decay is right, and for the right reason, but a sawtooth lacks half-wave symmetry: shifting it by $T/2$ gives an offset ramp, not minus itself, so its even harmonics survive. Spectrum (ii) is the **square** wave.
+      - text: >-
+          (iii) — the ramp is smooth and linear inside each period, so its coefficients decay as $1/n^2$.
+        feedback: >-
+          The ramp is smooth **inside** a period, but a periodic sawtooth jumps discontinuously at the boundary of every period. The Fourier integral sees the periodic signal on a circle, so that boundary jump locks the decay at $1/n$. Spectrum (iii) is the **triangle** wave.
+      - text: >-
+          (iv) — every harmonic appears with similar strength because the ramp visits every voltage level equally.
+        feedback: >-
+          Visiting every level equally does not produce a flat spectrum; harmonic strength is governed by feature sharpness. A nearly flat spectrum out to high $n$ belongs to a narrow pulse train, not a sawtooth.
+
+  - id: Q-3.1-orthogonality-integral
+    type: mc
+    level: basic
+    qualitative: true
+    objectives: [OBJ-3.1-1]
+    prompt: >-
+      To extract a single Fourier coefficient $c_m$ from $f(t) = \sum_{n=-\infty}^{\infty} c_n e^{\ii n\wnat t}$, you multiply both sides by $e^{-\ii m\wnat t}$ and average over one period $T$. Why does every term with $n \ne m$ disappear?
+    choices:
+      - text: >-
+          For any integer $n \ne m$, the product $e^{\ii(n-m)\wnat t}$ completes a nonzero whole number of full revolutions around the complex unit circle in one period $T$, so its average is identically zero.
+        correct: true
+        feedback: >-
+          Exact. $\dfrac{1}{T}\int_0^T e^{\ii(n-m)\wnat t}\,\mathrm{d}t = \delta_{nm}$ is the **orthogonality** of the harmonics. Only when $n = m$ does the integrand flatten to $1$ and average to $1$, projecting out $c_m$ independently of all other coefficients.
+      - text: >-
+          Higher harmonics decay quickly enough that their contributions to the integral are negligible compared with $c_m$.
+        feedback: >-
+          Orthogonality is an **exact** cancellation, not an approximation that relies on decay. Even if $c_n$ is huge compared with $c_m$, the integral of $e^{\ii(n-m)\wnat t}$ over one full period is identically $0$.
+      - text: >-
+          Multiplying by $e^{-\ii m\wnat t}$ changes the period of every other term so it is no longer periodic.
+        feedback: >-
+          For integer $n$ and $m$, $e^{\ii(n-m)\wnat t}$ is still strictly periodic with period $T$ (completing $|n - m|$ full cycles in time $T$). Completing a whole number of cycles is precisely why its integral over $T$ vanishes!
+      - text: >-
+          Only $n = m$ is real; every $n \ne m$ term is purely imaginary and gets discarded when taking the real part.
+        feedback: >-
+          Both the real part $\cos\big((n-m)\wnat t\big)$ and the imaginary part $\sin\big((n-m)\wnat t\big)$ integrate to zero over a full period when $n \ne m$; nothing is discarded by taking a real part.
+
+  - id: Q-3.1-phasor-from-cn
+    type: numeric
+    level: basic
+    objectives: [OBJ-3.1-1]
+    prompt: >-
+      A measurement of a real periodic signal returns a third complex Fourier coefficient $c_3 = -0.25\,\ii$ (so $|c_3| = 0.25$ and $\arg c_3 = -\pi/2$). If you pass this signal through a narrow filter tuned to $3\wnat$, what is the **peak amplitude** of the emerging real sinusoid?
+    answer: 0.5
+    unit: ''
+    tolerance: 0.03
+    correctFeedback: >-
+      Because $f(t)$ is real, $c_{-3} = c_3^* = +0.25\,\ii$ automatically pairs with $c_3$: together they form $c_3 e^{\ii 3\wnat t} + c_{-3} e^{-\ii 3\wnat t} = 2\Real[c_3 e^{\ii 3\wnat t}] = 2|c_3|\cos(3\wnat t - \pi/2) = 0.50\sin(3\wnat t)$. Equivalently, the course phasor is $\hat{f}_3 = 2c_3^*$, with amplitude $|\hat{f}_3| = 2|c_3| = 0.50$.
+    wrongFeedback: >-
+      Remember that a real sinusoid splits equally between $+n$ and $-n$ in the two-sided complex series, so its physical peak amplitude is $|\hat{f}_n| = 2|c_n|$, not $|c_n|$.
+    commonWrong:
+      - value: 0.25
+        feedback: >-
+          $0.25 = |c_3|$ is only half of the real sinusoid! The negative-index mirror $c_{-3} = c_3^*$ contributes the other half, giving total amplitude $2|c_3| = 0.50$.
+      - value: 1
+        feedback: >-
+          The factor connecting $|c_n|$ to the real harmonic amplitude is $2$ (from pairing $+n$ and $-n$), not $4$: $2 \times 0.25 = 0.50$.
+      - value: 0.125
+        feedback: >-
+          You divided $|c_3|$ by $2$ instead of multiplying by $2$. Each real cosine $A\cos(n\wnat t)$ has $c_{\pm n} = A/2$, so $A = 2|c_n| = 0.50$.
+
+  - id: Q-3.1-time-shift-spectrum
+    type: mc
+    level: mid
+    qualitative: true
+    objectives: [OBJ-3.1-1]
+    prompt: >-
+      Suppose you delay a periodic signal by a constant time $t_0$, forming $g(t) = f(t - t_0)$. How do the new Fourier coefficients $c_n^{(g)}$ compare with the original coefficients $c_n^{(f)}$?
+    choices:
+      - text: >-
+          Every magnitude $|c_n|$ is completely unchanged, while every phase shifts linearly with harmonic number: $\arg c_n^{(g)} = \arg c_n^{(f)} - n\wnat t_0$.
+        correct: true
+        feedback: >-
+          Right. Substituting $u = t - t_0$ into the coefficient integral gives $c_n^{(g)} = e^{-\ii n\wnat t_0} c_n^{(f)}$. Because $|e^{-\ii n\wnat t_0}| = 1$, a time shift never changes harmonic amplitudes (or timbre) — it only rotates each harmonic's phase by $-n\wnat t_0$, $n$ times faster for the $n$-th harmonic.
+      - text: >-
+          Every magnitude $|c_n|$ is unchanged, and every harmonic's phase shifts by the same constant angle $-\wnat t_0$.
+        feedback: >-
+          A fixed time delay $t_0$ is a larger fraction of a cycle for a faster harmonic: the $n$-th harmonic oscillates at $n\wnat$, so its phase shifts by $-n\wnat t_0$, proportional to $n$ — not by $-\wnat t_0$.
+      - text: >-
+          The magnitudes $|c_n|$ decay faster because delaying the signal spreads its energy out in time.
+        feedback: >-
+          Shifting the clock origin $t \to t - t_0$ changes nothing physical about the periodic signal's shape or energy; every $|c_n|$ is strictly invariant under time translation.
+      - text: >-
+          Even and odd harmonics swap roles because a time shift turns cosines into sines.
+        feedback: >-
+          A shift can turn cosines into sines (changing the **phase** of a surviving harmonic, e.g. from real to imaginary), but multiplying $c_n$ by $e^{-\ii n\wnat t_0}$ can never turn a zero coefficient into a nonzero one or vice versa.
+
+  - id: Q-3.1-symmetry-even
+    type: mc
+    level: basic
+    qualitative: true
+    objectives: [OBJ-3.1-2]
+    prompt: >-
+      A real periodic signal is **even**, meaning $f(-t) = f(t)$ (for example, a pulse train centred on $t = 0$ or a cosine wave). What does evenness alone guarantee about its complex Fourier coefficients $c_n$?
+    choices:
+      - text: >-
+          Every coefficient $c_n$ is purely real (and satisfies $c_{-n} = c_n$), corresponding to a pure cosine series with no sine terms.
+        correct: true
+        feedback: >-
+          Right. Changing $t \to -t$ inside $c_n = \frac{1}{T}\int_{-T/2}^{T/2} f(t)e^{-\ii n\wnat t}\,\mathrm{d}t$ gives $c_n = c_{-n}$ for an even function. Combining this with reality ($c_{-n} = c_n^*$) forces $c_n = c_n^*$, so every $c_n$ is real. Note that evenness alone does **not** delete odd or even harmonics.
+      - text: >-
+          Only even harmonics ($n = 0, \pm 2, \pm 4, \dots$) can be nonzero; all odd harmonics vanish.
+        feedback: >-
+          Do not confuse an **even function** ($f(-t) = f(t)$) with **even harmonics** ($n$ even)! For example, $\cos(\wnat t)$ is an even function whose only nonzero harmonic is $n = \pm 1$ (odd). Evenness makes $c_n$ real; half-wave symmetry is what deletes harmonics.
+      - text: >-
+          Every coefficient $c_n$ is purely imaginary, corresponding to a pure sine series.
+        feedback: >-
+          Purely imaginary $c_n$ belong to an **odd** real signal ($f(-t) = -f(t)$), where $c_{-n} = -c_n$ combined with $c_{-n} = c_n^*$ forces $c_n^* = -c_n$. An even signal gives $c_n^* = +c_n$, which is purely real.
+      - text: >-
+          The DC average $c_0$ must be zero, because the positive and negative halves of the period cancel.
+        feedback: >-
+          For an **even** function, $f(-t) = +f(t)$ adds constructively across $[-T/2, 0]$ and $[0, T/2]$, so $c_0$ need not vanish at all (e.g., $f(t) = |\sin\wnat t|$ has $c_0 = 2/\pi$). It is an **odd** function whose integral over a symmetric period vanishes.
+
+  - id: Q-3.1-symmetry-classify
+    type: multi
+    level: mid
+    qualitative: true
+    objectives: [OBJ-3.1-2, OBJ-3.1-5]
+    prompt: >-
+      Consider the full-wave-rectified sine wave $f(t) = |\sin(\wnat t)|$, treated as a periodic signal of period $T = 2\pi/\wnat$. Select **all** statements that are true about its Fourier coefficients $c_n$ (indexed relative to $\wnat$).
+    choices:
+      - text: >-
+          Every coefficient $c_n$ is purely real.
+        correct: true
+        feedback: >-
+          True: $|\sin(-\wnat t)| = |\sin(\wnat t)|$, so $f(t)$ is an **even** real signal and every $c_n$ is purely real.
+      - text: >-
+          Every odd harmonic vanishes ($c_n = 0$ for all odd $n$).
+        correct: true
+        feedback: >-
+          True: $f(t + T/2) = |\sin(\wnat t + \pi)| = |\sin(\wnat t)| = +f(t)$, so the signal actually repeats with period $T/2$ and contains only even multiples of $\wnat$.
+      - text: >-
+          Its nonzero coefficients decay as $|c_n| \propto 1/n^2$ for large $n$.
+        correct: true
+        feedback: >-
+          True: $|\sin(\wnat t)|$ is continuous everywhere, with sharp V-shaped **corners** where the slope jumps at $t = kT/2$, forcing $1/n^2$ decay.
+      - text: >-
+          Its DC mean $c_0$ is zero because $\sin(\wnat t)$ averages to zero over a period.
+        feedback: >-
+          False: taking the absolute value flips the negative half-cycle upward, so $f(t) \ge 0$ everywhere and its mean is strictly positive ($c_0 = 2/\pi \approx 0.637$).
+
+  - id: Q-3.1-smoothness-twotier
+    type: twotier
+    level: mid
+    qualitative: true
+    objectives: [OBJ-3.1-3, OBJ-3.1-5]
+    prompt: >-
+      A triangle wave and a square wave have the same period $T$ and the same peak amplitude $1$. Both are approximated by their partial sum $S_5(t)$, which keeps only the three odd harmonics $n = 1, 3, 5$. Which waveform is reproduced much more accurately by $S_5(t)$?
+    choices:
+      - text: >-
+          The triangle wave is reproduced much more accurately by $S_5(t)$.
+        correct: true
+        feedback: >-
+          Right. By $N = 5$, the triangle wave's partial sum is already visually almost indistinguishable from the exact triangle (RMS error $\approx 1.6\%$), while the square wave still shows big ripples and a $\sim 9\%$ overshoot.
+      - text: >-
+          The square wave is reproduced much more accurately by $S_5(t)$.
+        feedback: >-
+          The square wave's abrupt vertical jumps demand strong high harmonics that $S_5$ discards, leaving large ringing and a $9\%$ overshoot.
+      - text: >-
+          Both are reproduced with roughly the same accuracy because both keep the same three odd harmonics ($n = 1, 3, 5$).
+        feedback: >-
+          Keeping the same **number** of harmonics does not yield the same accuracy: how fast the omitted tail decays depends critically on smoothness.
+        misconception: MC-all-waves-decay-same
+    reasonPrompt: >-
+      Why is that waveform approximated so much better by just three harmonics?
+    reasons:
+      - text: >-
+          The triangle wave is continuous everywhere (only its slope jumps), so its coefficients fall as $1/n^2$ with no Gibbs overshoot — putting $98.6\%$ of its power in $n = 1$ alone — whereas the square wave's jump forces slow $1/n$ decay and an $8.95\%$ overshoot.
+        correct: true
+        feedback: >-
+          Exact. By $n = 5$, the triangle's coefficients have dropped by a factor of $25$ ($1/n^2$), whereas the square wave's have dropped by only $5$ ($1/n$).
+      - text: >-
+          Both waveforms have half-wave symmetry, which forces identical $1/n$ harmonic decay rates.
+        feedback: >-
+          Half-wave symmetry deletes even harmonics in both waves, but it says nothing about the **decay exponent** — smoothness sets that ($1/n$ vs $1/n^2$).
+      - text: >-
+          The square wave has flat plateaus, so constant-height regions require fewer harmonics than sloped lines.
+        feedback: >-
+          Flat plateaus joined by vertical cliffs are **harder**, not easier, for smooth sinusoids to mimic: it is the vertical cliff (discontinuity) that costs slow $1/n$ decay.
+
+  - id: Q-3.1-gibbs-amplifier
+    type: twotier
+    level: mid
+    qualitative: true
+    objectives: [OBJ-3.1-3]
+    prompt: >-
+      A square wave switching between $-1.0\,\mathrm{V}$ and $+1.0\,\mathrm{V}$ (jump height $2.0\,\mathrm{V}$) passes through an ideal sharp-cutoff low-pass amplifier that transmits harmonics up to $N = 31$ without distortion and blocks all higher harmonics. The output overshoots to $+1.18\,\mathrm{V}$ just after each rising edge. An engineer proposes upgrading the amplifier to transmit up to $N = 511$ harmonics in order to eliminate the overshoot. What happens to the peak overshoot voltage?
+    choices:
+      - text: >-
+          It remains at roughly $+1.18\,\mathrm{V}$ ($8.95\%$ of the $2.0\,\mathrm{V}$ jump), while the overshoot spike becomes roughly $16$ times narrower in time.
+        correct: true
+        feedback: >-
+          Right. Increasing $N$ from $31$ to $511$ reduces the overshoot from $8.97\%$ to $8.949\%$ of the $2.0\,\mathrm{V}$ jump — still $+1.179\,\mathrm{V}$ — while squeezing its duration by a factor of $\sim 511/31 \approx 16$.
+      - text: >-
+          It drops very close to $+1.00\,\mathrm{V}$ because $511$ harmonics capture over $99.9\%$ of the signal's power.
+        feedback: >-
+          Capturing $99.9\%$ of the power guarantees a tiny **RMS** error, not a tiny **peak** error. Near a jump, sharp truncation always leaves an $8.95\%$ horn.
+        misconception: MC-more-terms-always-converge
+      - text: >-
+          It climbs well above $+1.18\,\mathrm{V}$ because adding $480$ more harmonics piles up more ringing at the edge.
+        feedback: >-
+          The Gibbs peak height actually approaches its asymptotic limit $8.949\%$ slightly from **above** ($8.97\%$ at $N=31$ down to $8.949\%$ at $N=511$), never growing past it.
+    reasonPrompt: >-
+      What explains this behaviour as the sharp cutoff $N$ increases?
+    reasons:
+      - text: >-
+          The Gibbs overshoot is an intrinsic consequence of sharp spectral truncation at a jump: widening the brick-wall bandwidth lowers the RMS error ($\propto N^{-1/2}$) and narrows the horn ($\propto 1/N$), without reducing its asymptotic height.
+        correct: true
+        feedback: >-
+          Exact. To remove the overshoot you must soften the cutoff roll-off (e.g. Fejér / Gaussian weighting) rather than just push a brick-wall cutoff to higher $N$.
+      - text: >-
+          Because Parseval's theorem makes the mean-square error vanish as $N \to \infty$, the maximum pointwise error must also vanish.
+        feedback: >-
+          Mean-square (energy) convergence does **not** imply uniform pointwise convergence: a spike of fixed height $\approx 0.18\,\mathrm{V}$ and shrinking width $\propto 1/N$ carries energy $\propto 1/N \to 0$.
+      - text: >-
+          Each added odd harmonic contributes in phase at the jump, so the peak voltage grows logarithmically with $N$.
+        feedback: >-
+          At the jump itself every odd sine $\sin(n\wnat t)$ is zero, and near the jump the sum converges to the bounded sine integral $\frac{2}{\pi}\operatorname{Si}(\pi) \approx 1.179$, not a logarithmically growing peak.
+
+  - id: Q-3.1-rank-decay
+    type: rank
+    level: mid
+    qualitative: true
+    objectives: [OBJ-3.1-3, OBJ-3.1-5]
+    prompt: >-
+      Four periodic signals share the same period $T$. Rank them from the **fastest** high-$n$ decay of their Fourier coefficients $|c_n|$ (top) to the **slowest** decay (bottom).
+    items:
+      - id: smooth
+        label: >-
+          Smooth periodic bell $f(t) = e^{\cos(\wnat t)}$ (infinitely differentiable)
+      - id: cubic
+        label: >-
+          Periodic spline whose value $f$ and slope $f'$ are continuous, while $f''$ jumps
+      - id: triangle
+        label: >-
+          Triangle wave (continuous, slope $f'$ jumps at corners)
+      - id: square
+        label: >-
+          Square wave (value $f$ jumps discontinuously)
+    order: [smooth, cubic, triangle, square]
+    correctFeedback: >-
+      Right! If the $k$-th derivative is the first to jump, $|c_n| \propto 1/n^{k+1}$: infinitely smooth decays faster than any power (exponentially), jumping $f''$ gives $1/n^3$, jumping $f'$ (triangle) gives $1/n^2$, and jumping $f$ (square) gives $1/n$.
+    wrongFeedback: >-
+      Remember the smoothness-decay rule: the smoother the waveform, the faster its high harmonics vanish. Count which derivative ($f$, $f'$, $f''$, or none) is the first to have a jump discontinuity: $|c_n| \propto 1/n^{k+1}$.
+
+  - id: Q-3.1-pulse-train-zero
+    type: numeric
+    level: mid
+    objectives: [OBJ-3.1-1, OBJ-3.1-5]
+    prompt: >-
+      A periodic rectangular pulse train equals $1$ for a fraction $d = 0.20$ of each period (centred on $t = 0$) and $0$ otherwise. Its Fourier coefficients are $c_n = d\,\operatorname{sinc}(nd) = \dfrac{\sin(\pi n d)}{\pi n}$. What is the **lowest** positive harmonic index $n \ge 1$ whose coefficient $c_n$ is identically zero?
+    answer: 5
+    unit: ''
+    tolerance: 0.02
+    correctFeedback: >-
+      $c_n = \dfrac{\sin(\pi n d)}{\pi n} = 0$ whenever $nd$ is a positive integer. For $d = 0.20 = 1/5$, the first zero occurs at $n = 1/d = 5$ (followed by $n = 10, 15, \dots$).
+    wrongFeedback: >-
+      Set the numerator $\sin(\pi n d) = 0$ for the smallest integer $n \ge 1$ with $d = 0.20$.
+    commonWrong:
+      - value: 10
+        feedback: >-
+          $n = 10$ is the **second** zero of $\sin(0.20\pi n)$ ($\sin 2\pi = 0$). The first zero already occurs at $\pi n d = \pi$, i.e. $n = 1/d = 5$.
+      - value: 2
+        feedback: >-
+          Even harmonics vanish only when $d = 1/2$ (where $f - 1/2$ has half-wave symmetry). For $d = 0.20$, $c_2 = \dfrac{\sin(0.4\pi)}{2\pi} \approx 0.151 \ne 0$; the first zero is at $n = 1/d = 5$.
+      - value: 4
+        feedback: >-
+          At $n = 4$, $\sin(0.8\pi) = \sin(0.2\pi) \ne 0$. Check $nd = 1 \implies n = 1/0.20 = 5$.
+
+  - id: Q-3.1-parseval-fundamental
+    type: numeric
+    level: bagrut
+    objectives: [OBJ-3.1-1, OBJ-3.1-5]
+    prompt: >-
+      A unit square wave ($f(t) = \pm 1$) has total average power $\langle f^2 \rangle = 1$ and fundamental complex coefficients $c_{\pm 1} = \mp \dfrac{2\ii}{\pi}$. Using Parseval's theorem $\langle f^2 \rangle = \sum_{n=-\infty}^{\infty} |c_n|^2$, what **percentage** of the square wave's total power sits in the fundamental harmonic ($n = +1$ and $n = -1$ combined)?
+    answer: 81.1
+    unit: '%'
+    tolerance: 0.02
+    correctFeedback: >-
+      The fundamental combines $n = +1$ and $n = -1$, carrying power $|c_1|^2 + |c_{-1}|^2 = 2\left(\dfrac{2}{\pi}\right)^2 = \dfrac{8}{\pi^2} \approx 0.8106$, or $81.1\%$ of the total power $\langle f^2 \rangle = 1$. Equivalently, a sinusoid of amplitude $A_1 = 4/\pi$ has average power $\tfrac{1}{2}A_1^2 = 8/\pi^2 \approx 81.1\%$.
+    wrongFeedback: >-
+      Compute $|c_1|^2 + |c_{-1}|^2 = 2|c_1|^2$ (or $\tfrac{1}{2}A_1^2$ with $A_1 = 4/\pi$), divide by $\langle f^2 \rangle = 1$, and multiply by $100\%$.
+    commonWrong:
+      - value: 40.5
+        feedback: >-
+          $40.5\% = 4/\pi^2$ counts only $|c_{+1}|^2$ and forgets its partner $|c_{-1}|^2$ in the two-sided sum $\sum_{n=-\infty}^{\infty} |c_n|^2$. Including both signs doubles it to $8/\pi^2 \approx 81.1\%$.
+      - value: 63.7
+        feedback: >-
+          $63.7\% = 2/\pi$ is $|c_1|$, not $|c_1|^2$. Power scales as the **square** of amplitude: $2|c_1|^2 = 8/\pi^2 \approx 81.1\%$.
+      - value: 90.1
+        feedback: >-
+          $90.1\% = \dfrac{8}{\pi^2}(1 + 1/9)$ includes both the fundamental **and** the third harmonic. The fundamental alone holds $8/\pi^2 \approx 81.1\%$.
+
+  - id: Q-3.1-resonator-even
+    type: mc
+    level: bagrut
+    qualitative: true
+    objectives: [OBJ-3.1-2, OBJ-3.1-4]
+    prompt: >-
+      A high-$Q$ mechanical resonator ($Q = 30$) is driven by a square wave of repetition rate $f_0 = 100\,\mathrm{Hz}$. First the resonator is tuned to $300\,\mathrm{Hz}$, and then it is retuned to $200\,\mathrm{Hz}$. Compared with its steady-state response at $300\,\mathrm{Hz}$, how does it respond at $200\,\mathrm{Hz}$?
+    choices:
+      - text: >-
+          Its amplitude drops sharply (to roughly a tenth of the $300\,\mathrm{Hz}$ response), because half-wave symmetry deletes $c_2 = 0$ and the small surviving motion comes solely from the off-resonant tails of the $100\,\mathrm{Hz}$ and $300\,\mathrm{Hz}$ harmonics.
+        correct: true
+        feedback: >-
+          Right. With $c_2 = 0$, there is no resonant tooth at $200\,\mathrm{Hz}$ to receive the $Q$-fold amplification. The response is **not** identically zero because the $100\,\mathrm{Hz}$ and $300\,\mathrm{Hz}$ harmonics still push the resonator off resonance, producing a small forced tail ($\sim 1/Q$ relative to an odd-harmonic peak).
+      - text: >-
+          Its amplitude is larger than at $300\,\mathrm{Hz}$ by a factor of $3/2$, because $200\,\mathrm{Hz}$ is a lower harmonic and $|c_n| \propto 1/n$.
+        feedback: >-
+          That formula applies only to **odd** harmonics of a square wave! Half-wave symmetry forces $c_2 = 0$ identically, so there is no $200\,\mathrm{Hz}$ harmonic at all.
+      - text: >-
+          Its amplitude is strictly zero, because a resonator responds exclusively to a drive at its exact natural frequency and completely ignores all other frequencies.
+        feedback: >-
+          A finite-$Q$ resonator has a nonzero off-resonant response curve $|X(\omega)| = \dfrac{F/m}{\sqrt{(\omega_{\mathrm{res}}^2 - \omega^2)^2 + \gamma^2\omega^2}}$ at every frequency. The $100\,\mathrm{Hz}$ and $300\,\mathrm{Hz}$ harmonics still drive small off-resonant oscillations, so the amplitude is small — not strictly zero.
+      - text: >-
+          Its amplitude is nearly the same at $200\,\mathrm{Hz}$ and $300\,\mathrm{Hz}$, because a $100\,\mathrm{Hz}$ square wave contains only $100\,\mathrm{Hz}$ and drives both off resonance.
+        feedback: >-
+          A $100\,\mathrm{Hz}$ square wave genuinely contains a strong $300\,\mathrm{Hz}$ harmonic ($A_3 = 4/(3\pi)$) that puts the $300\,\mathrm{Hz}$ resonator right on resonance (amplified by $Q = 30$), whereas $200\,\mathrm{Hz}$ is missing ($c_2 = 0$).
+        misconception: MC-square-wave-no-third-harmonic
+
+  - id: Q-3.1-resonator-ratio
+    type: numeric
+    level: bagrut
+    objectives: [OBJ-3.1-4]
+    prompt: >-
+      A fixed high-$Q$ oscillator ($Q = 50$, natural frequency $\omega_{\mathrm{res}}$) is driven first by a unit **triangle** wave (peak amplitude $1$, odd harmonic amplitudes $A_n = \dfrac{8}{\pi^2 n^2}$) with repetition rate $\wnat = \omega_{\mathrm{res}}$ so its fundamental hits resonance. Next, the **same** oscillator is driven by the same unit triangle wave slowed down to repetition rate $\wnat = \omega_{\mathrm{res}}/3$, so its third harmonic hits resonance. What is the ratio of the steady-state oscillation amplitude in the second run to that in the first run?
+    answer: 0.111
+    unit: ''
+    tolerance: 0.03
+    correctFeedback: >-
+      Because the oscillator ($m, k, Q$) is unchanged and sits on exact resonance in both runs, its gain $Q/k$ cancels out completely. The ratio of resonant amplitudes is simply the triangle wave's harmonic ratio $\dfrac{A_3}{A_1} = \dfrac{8/(9\pi^2)}{8/\pi^2} = \dfrac{1}{9} \approx 0.111$.
+    wrongFeedback: >-
+      With the same high-$Q$ oscillator sitting on resonance in both runs, the steady-state amplitude is proportional to the amplitude $A_n$ of the harmonic landing on $\omega_{\mathrm{res}}$. Compare $A_3$ and $A_1$ for a **triangle** wave.
+    commonWrong:
+      - value: 0.333
+        feedback: >-
+          $1/3 \approx 0.333$ is the ratio $A_3/A_1$ for a **square** wave ($1/n$ decay). A **triangle** wave is continuous with corners, so its harmonics fall as $1/n^2$, giving $A_3/A_1 = 1/3^2 = 1/9 \approx 0.111$.
+        misconception: MC-all-waves-decay-same
+      - value: 0
+        feedback: >-
+          A triangle wave slowed to $\omega_{\mathrm{res}}/3$ still carries a physical third harmonic at $3\wnat = \omega_{\mathrm{res}}$ of amplitude $8/(9\pi^2)$, which excites the resonator to $1/9 \approx 0.111$ of the first run's amplitude.
+        misconception: MC-square-wave-no-third-harmonic
+      - value: 0.090
+        feedback: >-
+          $0.090 = \dfrac{8}{9\pi^2}$ is the absolute amplitude $A_3$ of the third harmonic (relative to a unit sine wave). Here you are comparing the second run against the **first** run (whose fundamental had amplitude $A_1 = 8/\pi^2 \approx 0.811$), so the ratio is $A_3/A_1 = 1/9 \approx 0.111$.

@@ -1,0 +1,49 @@
+---
+lang: en
+chapter: 3
+title: 'Module 03 in one page: Fourier series'
+---
+
+## The big idea
+
+Any periodic, piecewise-smooth signal of period $T$ is a discrete superposition of harmonics at integer multiples $n\wnat$ ($\wnat = 2\pi/T$). Orthogonality projects out each complex coefficient $c_n$ independently; symmetry predicts zeros and phases before any integral is computed; smoothness dictates how fast $|c_n|$ decays (and whether the $8.95\%$ Gibbs overshoot appears); and a linear damped resonator weights each harmonic independently by Module 02’s resonance curve, acting as a physical harmonic filter.
+
+## What to remember
+
+<Formula tex="f(t) = \sum_{n=-\infty}^{\infty} c_n\,e^{+\ii n\wnat t}, \qquad c_n = \frac{1}{T}\int_0^T f(t)\,e^{-\ii n\wnat t}\,\mathrm{d}t, \qquad \frac{1}{T}\int_0^T e^{\ii(m-n)\wnat t}\,\mathrm{d}t = \delta_{mn}" label="Complex Fourier series synthesis, analysis integral and orthogonality (omega0 = 2 pi / T)" />
+
+<Formula tex="c_{-n} = c_n^*, \qquad \hat{x}_n = 2c_{-n} = 2c_n^* \quad (n \ge 1), \qquad A_n = 2|c_n|, \quad \varphi_n = \arg c_n" label="Real-signal conjugate symmetry and link to Module 00 clockwise phasor" />
+
+<Formula tex="\frac{1}{T}\int_0^T |f(t)|^2\,\mathrm{d}t = \sum_{n=-\infty}^{\infty} |c_n|^2 = |c_0|^2 + 2\sum_{n=1}^{\infty} |c_n|^2" label="Parseval’s identity: total mean-square power is the sum of harmonic powers" />
+
+<Formula tex="|c_n| \sim \frac{1}{|n|^{k+1}} \qquad \left(k = 0 \Rightarrow \frac{1}{|n|},\quad k = 1 \Rightarrow \frac{1}{|n|^2}\right)" label="Spectral decay set by the first discontinuous derivative f^(k)" />
+
+<Formula tex="X_n = \frac{c_n/m}{\omega_{\mathrm{nat}}^2 - (n\wnat)^2 + \ii\gamma\,n\wnat}, \qquad \hat{X}_n = \frac{\hat{F}_n/m}{\omega_{\mathrm{nat}}^2 - (n\wnat)^2 - \ii\gamma\,n\wnat} = 2X_{-n} = 2X_n^*" label="Harmonic-by-harmonic steady-state response of a linear damped resonator" />
+
+- **Symmetry shortcuts:** even ($f(-t) = f(t)$) $\implies$ purely real $c_n$; odd ($f(-t) = -f(t)$) $\implies$ purely imaginary $c_n$ ($c_0 = 0$); half-wave anti-symmetric ($f(t + T/2) = -f(t)$) $\implies c_n = 0$ for every even $n$ including $c_0$. See <LessonLink id="3.1" anchor="derive">orthogonality, symmetry and Parseval</LessonLink>.
+- **Waveform zoo:** odd square ($c_n = 2/(\ii\pi n)$, odd $n$, $1/|n|$); even triangle ($c_n = 4/(\pi^2 n^2)$, odd $n$, $1/n^2$); odd sawtooth ($c_n = \ii(-1)^n/(\pi n)$, all $n \neq 0$, $1/|n|$); even pulse train of duty cycle $d$ ($c_n = d\,\operatorname{sinc}(nd)$, nulls at integer $n = k/d$, $1/|n|$). See <LessonLink id="3.1" anchor="pulse-sinc">pulse-train sinc envelope</LessonLink>.
+- **Gibbs overshoot:** next to any jump discontinuity $\Delta f$, the partial sum $S_N(t)$ overshoots by $\approx 8.95\%$ of $\Delta f$; raising $N$ narrows the overshoot as $1/N$ and lowers the RMS error without ever lowering the peak overshoot.
+
+## Common mistakes
+
+- **"Adding more Fourier terms eliminates the Gibbs overshoot."** Larger $N$ squeezes the overshoot horizontally toward the jump and lowers the RMS error, but its peak height remains pinned at $8.95\%$ of the jump height. Watch <LessonLink id="3.1" anchor="gibbs-horn">the stubborn Gibbs horn</LessonLink>.
+- **"A $100\,\mathrm{Hz}$ square wave only contains $100\,\mathrm{Hz}$, so it cannot excite a $300\,\mathrm{Hz}$ fork."** Non-sinusoidal periodic drives physically carry harmonics $n\wnat$; a $100\,\mathrm{Hz}$ square wave carries a $300\,\mathrm{Hz}$ harmonic of amplitude $4/(3\pi)$ that drives a $300\,\mathrm{Hz}$ resonator straight into resonance. Check <LessonLink id="3.1" anchor="resonator-filter">the resonator harmonic filter</LessonLink>.
+- **"All periodic waveforms converge at the same rate."** Jump discontinuities force slow $1/|n|$ decay (square, sawtooth) and Gibbs ringing, whereas continuous corners decay as $1/n^2$ (triangle, $98.6\%$ of total power already in $n = \pm 1$) with zero Gibbs overshoot. Compare both in <LessonLink id="3.1" anchor="triangle-fast">triangle versus square convergence</LessonLink>.
+- **"A square wave excites a resonator tuned to $2\wnat$."** Half-wave anti-symmetry deletes every even harmonic ($c_2 = 0$), leaving only tiny off-resonant tails from $n = 1$ and $n = 3$. Check <LessonLink id="3.1" anchor="square-even-silent">driving an even-tuned resonator</LessonLink>.
+- **Forgetting the factor of $2$ or the conjugate sign when bridging $c_n$ and Module 00/02 phasors.** Under $e^{+\ii n\wnat t}$ synthesis, the real harmonic amplitude is $2|c_n|$ (not $|c_n|$), the clockwise phasor is $\hat{x}_n = 2c_{-n} = 2c_n^*$, and $X_n$ carries $+\ii\gamma n\wnat$ in its denominator while $\hat{X}_n$ carries $-\ii\gamma n\wnat$.
+
+## How to solve
+
+1. **Diagnose symmetry and smoothness first:** check $f(-t)$ (real vs imaginary $c_n$), $f(t + T/2)$ (odd-only vs all harmonics), DC mean $c_0$, and the worst discontinuity ($1/|n|$ jump vs $1/n^2$ corner) before touching an integral.
+2. **Compute $c_0$ separately from $n \neq 0$:** integrate $c_0 = \frac{1}{T}\int_0^T f(t)\,\mathrm{d}t$ directly to avoid $0/0$ when dividing by $n$, then evaluate $c_n$ for $n \neq 0$ and verify $c_{-n} = c_n^*$.
+3. **Convert cleanly between $c_n$, phasors and real sinusoids:** pair $\pm n$ via $\hat{x}_n = 2c_{-n} = 2c_n^*$ so $x_n(t) = 2|c_n|\cos(n\wnat t + \arg c_n)$, and use Parseval $\sum_n |c_n|^2 = \frac{1}{T}\int_0^T |f|^2\,\mathrm{d}t$ to budget harmonic power.
+4. **Filter periodic drives harmonic by harmonic:** keep the drive fundamental $\wnat = 2\pi/T$ distinct from the resonator’s natural frequency $\omega_{\mathrm{nat}}$, divide each $c_n/m$ by $\omega_{\mathrm{nat}}^2 - (n\wnat)^2 + \ii\gamma n\wnat$, and check which tooth sits inside the passband (<LessonLink id="3.1" anchor="resonator-response">harmonic-by-harmonic response</LessonLink>).
+5. **Run limit checks:** verify $c_{-n} = c_n^*$, confirm the predicted symmetry zeros and $1/|n|^{k+1}$ decay, and test special limits such as $d \to 1/2$ or $d \to 1$ for pulse trains and $Q \to \infty$ for resonant filtering.
+
+## Checklist before an exam
+
+- I can derive $c_n = \frac{1}{T}\int_0^T f(t)e^{-\ii n\wnat t}\,\mathrm{d}t$ from orthogonality, compute $c_n$ for standard waveforms, and convert $c_n$ into Module 00’s clockwise phasor $\hat{x}_n = 2c_{-n} = 2c_n^*$ and real amplitude/phase $(2|c_n|, \arg c_n)$.
+- I can predict by inspection which harmonics vanish and whether $c_n$ are real or imaginary from even, odd, half-wave anti-symmetry and DC offset rules.
+- I can relate jump vs corner discontinuities to $1/|n|$ vs $1/n^2$ spectral decay, apply Parseval’s identity to compute harmonic power fractions, and explain why the $8.95\%$ Gibbs overshoot narrows without shrinking in height.
+- I can compute the steady-state harmonic amplitudes $2|X_n|$ of a linear damped oscillator driven by a square, sawtooth or pulse-train force, and explain why a $300\,\mathrm{Hz}$ resonator rings to a $100\,\mathrm{Hz}$ square wave but not to a $100\,\mathrm{Hz}$ sine wave.
+- I can move fluently between time-domain sketches and discrete spectra $\{c_n\}$ for square, triangle, sawtooth and rectangular pulse-train waveforms, including locating pulse-train nulls at $n = k/d$.

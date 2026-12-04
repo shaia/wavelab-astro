@@ -1,0 +1,7 @@
+---
+/** Sampling, aliasing, spectral leakage, and phase destruction for lesson MDX: <Spread figure={SamplingAliasing} figureProps={{ mode: 'aliasing', fSig: 3, fS: 10, cycles: 8.5, padFactor: 1, tasks: ['alias-fold', 'leakage-sinc', 'phase-destroy'] }}>. */
+import SamplingAliasing, { type SamplingAliasingProps } from './SamplingAliasing';
+type Props = SamplingAliasingProps;
+---
+
+<SamplingAliasing client:visible {...Astro.props} />

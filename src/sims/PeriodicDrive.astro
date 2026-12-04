@@ -1,0 +1,7 @@
+---
+/** Periodic drive exciting a harmonic resonator via its Fourier spectrum for lesson MDX: <Spread figure={PeriodicDrive} figureProps={{ wave: 'square', targetHarmonic: 3, q: 15, tasks: ['third-sings', 'second-silent', 'sine-silent'] }}>. */
+import PeriodicDrive, { type PeriodicDriveProps } from './PeriodicDrive';
+type Props = PeriodicDriveProps;
+---
+
+<PeriodicDrive client:visible {...Astro.props} />

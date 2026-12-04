@@ -1,0 +1,501 @@
+# Module 03 review problems, adapted from WaveLab's problem set
+# (content/en/foundations/03-fourier-series-problems.md, Problems 1, 2, 3 and 5).
+# Ids, points, objectives, answer keys, solution step kinds and rubric lengths match the Hebrew file identically.
+lang: en
+chapter: 3
+questions:
+  - id: Q-3-bagrut-1
+    type: bagrut
+    level: bagrut
+    title: >-
+      Two waveforms, one method: sawtooth and pulse train
+    prompt: >-
+      Consider two periodic waveforms of period $T$ ($\wnat = 2\pi/T$) under the course Fourier convention $f(t) = \sum_{n=-\infty}^{\infty} c_n e^{\ii n\wnat t}$ and $c_n = \dfrac{1}{T}\int_{-T/2}^{T/2} f(t)e^{-\ii n\wnat t}\,\mathrm{d}t$:
+      (1) the **sawtooth ramp** $f_{\mathrm{saw}}(t) = 2t/T$ for $-T/2 < t < T/2$, rising linearly from $-1$ to $+1$ across each period; and
+      (2) the **centred rectangular pulse train** $f_{\mathrm{pulse}}(t)$ equal to $1$ for $|t| < dT/2$ and $0$ for $dT/2 < |t| < T/2$, with duty cycle $0 < d < 1$.
+    parts:
+      - label: a
+        type: mc
+        points: 4
+        objectives: [OBJ-3.1-2, OBJ-3.1-5]
+        prompt: >-
+          Before evaluating any integral, compare the symmetries of $f_{\mathrm{saw}}(t)$ and $f_{\mathrm{pulse}}(t)$ (for a generic duty cycle such as $d = 0.25$). Which statement accurately describes their Fourier coefficients?
+        choices:
+          - text: >-
+              $f_{\mathrm{saw}}$ is odd without half-wave symmetry (purely imaginary $c_n$, all $n \ne 0$ present, $c_0 = 0$), while $f_{\mathrm{pulse}}$ is even without half-wave symmetry (purely real $c_n$, all $n$ present including $c_0 = d > 0$).
+            correct: true
+            feedback: >-
+              Right. $f_{\mathrm{saw}}(-t) = -f_{\mathrm{saw}}(t)$ makes its coefficients purely imaginary and sets $c_0 = 0$, while shifting by $T/2$ yields an offset ramp rather than $-f_{\mathrm{saw}}$ so even harmonics survive. $f_{\mathrm{pulse}}(-t) = +f_{\mathrm{pulse}}(t)$ makes its coefficients purely real, and its positive area gives $c_0 = d > 0$.
+          - text: >-
+              Both waveforms have half-wave symmetry, so both contain only odd harmonics ($n = \pm 1, \pm 3, \dots$).
+            feedback: >-
+              Neither waveform obeys $f(t + T/2) = -f(t)$: shifting the sawtooth by $T/2$ does not invert it, and the pulse train is non-negative everywhere so $-f_{\mathrm{pulse}}$ cannot equal a shifted copy of $f_{\mathrm{pulse}}$.
+          - text: >-
+              $f_{\mathrm{saw}}$ has purely real coefficients because it is linear, while $f_{\mathrm{pulse}}$ has purely imaginary coefficients because it jumps twice.
+            feedback: >-
+              Real vs imaginary coefficients are decided by **evenness vs oddness** about $t = 0$, not by linearity or jump count. $f_{\mathrm{saw}}$ is odd (purely imaginary $c_n$) and $f_{\mathrm{pulse}}$ is even (purely real $c_n$).
+          - text: >-
+              $f_{\mathrm{saw}}$ decays as $1/n^2$ because it is linear inside each period, while $f_{\mathrm{pulse}}$ decays as $1/n$.
+            feedback: >-
+              Both waveforms have jump discontinuities on the periodic circle ($f_{\mathrm{saw}}$ jumps from $+1$ to $-1$ at $t = \pm T/2$, and $f_{\mathrm{pulse}}$ jumps at $t = \pm dT/2$), so **both** decay as $1/n$.
+
+      - label: b
+        type: numeric
+        points: 5
+        objectives: [OBJ-3.1-1, OBJ-3.1-5]
+        prompt: >-
+          For the centred pulse train with duty cycle $d = 0.25$, compute the real harmonic amplitude $A_1 = 2|c_1|$ of the fundamental ($n = 1$).
+        answer: 0.450
+        unit: ''
+        tolerance: 0.03
+        correctFeedback: >-
+          With $c_n = \dfrac{\sin(\pi n d)}{\pi n}$, setting $n = 1$ and $d = 1/4$ gives $c_1 = \dfrac{\sin(\pi/4)}{\pi} = \dfrac{\sqrt{2}}{2\pi} \approx 0.2251$. Pairing $n = +1$ and $n = -1$ gives the real fundamental amplitude $A_1 = 2|c_1| = \dfrac{\sqrt{2}}{\pi} \approx 0.4502$.
+        wrongFeedback: >-
+          Evaluate $c_1 = \dfrac{1}{T}\int_{-dT/2}^{dT/2} e^{-\ii\wnat t}\,\mathrm{d}t = \dfrac{\sin(\pi d)}{\pi}$ at $d = 0.25$, then multiply by $2$ to get the real cosine amplitude $A_1 = 2|c_1|$.
+        commonWrong:
+          - value: 0.225
+            feedback: >-
+              $0.225 = |c_1|$ is the single-sided complex coefficient. The real sinusoid combines $c_1$ and $c_{-1}$, doubling the amplitude to $A_1 = 2|c_1| = \sqrt{2}/\pi \approx 0.450$.
+          - value: 0.25
+            feedback: >-
+              $0.25 = d$ is the DC mean $c_0$, not the fundamental amplitude $A_1 = 2d\,\operatorname{sinc}(d) = \sqrt{2}/\pi \approx 0.450$.
+          - value: 0.637
+            feedback: >-
+              $0.637 = 2/\pi$ is the fundamental amplitude for duty cycle $d = 0.50$. For $d = 0.25$, $\sin(\pi/4) = \sqrt{2}/2$, giving $\sqrt{2}/\pi \approx 0.450$.
+
+      - label: c
+        type: open
+        points: 8
+        objectives: [OBJ-3.1-1, OBJ-3.1-5]
+        prompt: >-
+          Compute the Fourier coefficients $c_n$ of the sawtooth ramp $f_{\mathrm{saw}}(t) = 2t/T$ on $(-T/2, T/2)$ directly by integration by parts. Show that every harmonic $n \ne 0$ is present with $|c_n| = 1/(\pi|n|) \propto 1/n$, write the real sine series, and identify which symmetry the square wave possesses that the sawtooth lacks.
+        solution:
+          - kind: law
+            text: >-
+              The Fourier coefficients are $c_n = \dfrac{1}{T}\int_{-T/2}^{T/2} f_{\mathrm{saw}}(t) e^{-\ii n\wnat t}\,\mathrm{d}t$ with $\wnat = 2\pi/T$.
+          - kind: manipulation
+            text: >-
+              For $n = 0$, $c_0 = \dfrac{1}{T}\int_{-T/2}^{T/2} \dfrac{2t}{T}\,\mathrm{d}t = 0$ by oddness.
+              For $n \ne 0$, substitute $u = \wnat t \in (-\pi, \pi)$ so $2t/T = u/\pi$ and $\mathrm{d}t/T = \mathrm{d}u/(2\pi)$:
+              $c_n = \dfrac{1}{2\pi^2}\int_{-\pi}^{\pi} u\,e^{-\ii n u}\,\mathrm{d}u$.
+              Integrate by parts with $U = u$, $\mathrm{d}V = e^{-\ii n u}\,\mathrm{d}u$ (so $V = \dfrac{e^{-\ii n u}}{-\ii n}$):
+              $c_n = \dfrac{1}{2\pi^2}\left[\dfrac{u\,e^{-\ii n u}}{-\ii n}\right]_{-\pi}^{\pi} + \dfrac{1}{2\pi^2\ii n}\int_{-\pi}^{\pi} e^{-\ii n u}\,\mathrm{d}u$.
+              The remaining integral vanishes for every integer $n \ne 0$. Using $e^{\mp \ii n\pi} = (-1)^n$:
+              $c_n = \dfrac{1}{2\pi^2}\dfrac{\pi(-1)^n - (-\pi)(-1)^n}{-\ii n} = \dfrac{(-1)^n}{-\ii\pi n} = \dfrac{\ii(-1)^n}{\pi n}$.
+              Hence every $n \ne 0$ is nonzero, purely imaginary, and has $|c_n| = \dfrac{1}{\pi|n|} \propto 1/n$ (forced by the jump of height $2$ at $t = \pm T/2$). Pairing $+n$ and $-n$ gives $f_{\mathrm{saw}}(t) = \dfrac{2}{\pi}\sum_{n=1}^{\infty} \dfrac{(-1)^{n+1}}{n}\sin(n\wnat t)$. Unlike the square wave, the sawtooth lacks **half-wave symmetry** ($f_{\mathrm{saw}}(t + T/2) \ne -f_{\mathrm{saw}}(t)$), which is why all even harmonics survive.
+          - kind: result
+            text: >-
+              $c_0 = 0$ and $c_n = \dfrac{\ii(-1)^n}{\pi n}$ for $n \ne 0$ ($|c_n| = \dfrac{1}{\pi|n|}$), giving $f_{\mathrm{saw}}(t) = \dfrac{2}{\pi}\sum_{n=1}^{\infty}\dfrac{(-1)^{n+1}}{n}\sin(n\wnat t)$; every harmonic survives because the sawtooth lacks half-wave symmetry.
+        rubric:
+          - text: >-
+              Sets up $c_n = \frac{1}{T}\int_{-T/2}^{T/2}(2t/T)e^{-\ii n\wnat t}\,\mathrm{d}t$ (or dimensionless $u = \wnat t$) and evaluates $c_0 = 0$.
+          - text: >-
+              Applies integration by parts cleanly and uses $e^{\mp\ii n\pi} = (-1)^n$ to obtain $c_n = \dfrac{\ii(-1)^n}{\pi n}$ and $|c_n| = 1/(\pi|n|)$.
+            weight: 2
+          - text: >-
+              Writes the real sine series and explicitly names half-wave symmetry as the symmetry the square wave has and the sawtooth lacks.
+
+      - label: d
+        type: open
+        points: 8
+        objectives: [OBJ-3.1-1, OBJ-3.1-5]
+        prompt: >-
+          Derive $c_n = d\,\operatorname{sinc}(nd)$ for the centred pulse train (with normalised $\operatorname{sinc}(x) \equiv \dfrac{\sin(\pi x)}{\pi x}$) and locate the zeros of its spectral envelope. Then perform a limit check: rescale the pulse height to $h = 1/d$ so the pulse **area** per period stays fixed at $h\,dT = T$, and examine what happens to the spectrum as $d \to 0$. State what this implies about the bandwidth needed by a short pulse.
+        solution:
+          - kind: law
+            text: >-
+              $c_n = \dfrac{1}{T}\int_{-dT/2}^{dT/2} 1\cdot e^{-\ii n\wnat t}\,\mathrm{d}t$ with $\wnat T = 2\pi$.
+          - kind: manipulation
+            text: >-
+              For $n = 0$, $c_0 = \dfrac{1}{T}\int_{-dT/2}^{dT/2} \mathrm{d}t = d$.
+              For $n \ne 0$:
+              $c_n = \dfrac{1}{T}\left[\dfrac{e^{-\ii n\wnat t}}{-\ii n\wnat}\right]_{-dT/2}^{dT/2} = \dfrac{e^{\ii\pi n d} - e^{-\ii\pi n d}}{2\pi\ii n} = \dfrac{\sin(\pi n d)}{\pi n} = d\,\dfrac{\sin(\pi n d)}{\pi n d} = d\,\operatorname{sinc}(nd)$.
+              The envelope $\operatorname{sinc}(nd)$ vanishes whenever $\pi n d = k\pi$ for nonzero integer $k$, i.e. at $n = \pm 1/d, \pm 2/d, \pm 3/d, \dots$ (whenever $1/d$ is an integer, those harmonics vanish exactly).
+          - kind: limit
+            text: >-
+              Rescaling the pulse height to $h = 1/d$ keeps the pulse area fixed at $h\cdot dT = T$ and multiplies every coefficient by $1/d$, giving $c_n = \operatorname{sinc}(nd)$ with $c_0 = 1$. As $d \to 0$ (an increasingly narrow, tall spike), the first envelope zero $n_1 = 1/d \to \infty$, and for any fixed harmonic $n$, $\operatorname{sinc}(nd) \to 1$: the discrete spectrum flattens out to equal height across more and more harmonics. Therefore a **shorter** pulse in time requires a proportionally **wider** bandwidth ($\Delta f \sim 1/(dT)$) in frequency.
+          - kind: result
+            text: >-
+              $c_n = d\,\operatorname{sinc}(nd)$ with envelope zeros at $n = k/d$ ($k = \pm 1, \pm 2, \dots$). As $d \to 0$ at fixed pulse area, $c_n = \operatorname{sinc}(nd) \to 1$ and the first zero moves to $1/d \to \infty$: shortening a pulse expands its required bandwidth inversely as $1/(dT)$.
+        rubric:
+          - text: >-
+              Evaluates the integral over $[-dT/2, dT/2]$ to obtain $c_0 = d$ and $c_n = \dfrac{\sin(\pi n d)}{\pi n} = d\,\operatorname{sinc}(nd)$.
+            weight: 2
+          - text: >-
+              Identifies the envelope zeros at $n = k/d$ ($k = \pm 1, \pm 2, \dots$).
+          - text: >-
+              Performs the fixed-area $d \to 0$ limit ($c_n = \operatorname{sinc}(nd) \to 1$, $n_1 = 1/d \to \infty$) and concludes that a shorter pulse requires proportionally wider bandwidth.
+
+  - id: Q-3-bagrut-2
+    type: bagrut
+    level: bagrut
+    title: >-
+      Symmetry does the integrals
+    prompt: >-
+      Let $f(t)$ be any real periodic signal of period $T = 2\pi/\wnat$, with complex Fourier coefficients $c_n = \dfrac{1}{T}\int_{-T/2}^{T/2} f(t)e^{-\ii n\wnat t}\,\mathrm{d}t$. Because $f(t)$ is real, its coefficients automatically satisfy $c_{-n} = c_n^{*}$.
+    parts:
+      - label: a
+        type: mc
+        points: 4
+        objectives: [OBJ-3.1-2]
+        prompt: >-
+          Suppose a real periodic signal has **both** even symmetry ($f(-t) = f(t)$) and half-wave symmetry ($f(t + T/2) = -f(t)$). What survives in its Fourier series, and what is the lowest harmonic that can be nonzero?
+        choices:
+          - text: >-
+              Purely real coefficients on odd harmonics only (a pure odd-harmonic cosine series), with lowest possible nonzero harmonic $n = 1$ (since $c_0 = 0$).
+            correct: true
+            feedback: >-
+              Right. Evenness forces every $c_n$ to be purely real (pure cosines), while half-wave symmetry kills every even $n$ including $n = 0$. The even triangle wave is the canonical example: $f(t) = \dfrac{8}{\pi^2}\left(\cos\wnat t + \tfrac{1}{9}\cos 3\wnat t + \cdots\right)$.
+          - text: >-
+              Purely real coefficients on even harmonics only, with lowest nonzero harmonic $n = 0$.
+            feedback: >-
+              Half-wave symmetry $f(t + T/2) = -f(t)$ kills every **even** harmonic (including $n = 0$), leaving only **odd** harmonics ($n = \pm 1, \pm 3, \dots$).
+          - text: >-
+              Purely imaginary coefficients on odd harmonics only, with lowest nonzero harmonic $n = 1$.
+            feedback: >-
+              Purely imaginary coefficients belong to an **odd** signal ($f(-t) = -f(t)$). Here the signal is **even**, so $c_n$ is purely real.
+          - text: >-
+              Nothing survives: the two symmetries contradict each other and force $f(t) = 0$ identically.
+            feedback: >-
+              They are completely compatible! Every odd cosine $\cos((2k+1)\wnat t)$ is both even and half-wave symmetric ($\cos(\wnat t + \pi) = -\cos\wnat t$).
+
+      - label: b
+        type: numeric
+        points: 5
+        objectives: [OBJ-3.1-1, OBJ-3.1-2]
+        prompt: >-
+          Consider the full-wave-rectified sine wave $f(t) = |\sin(\wnat t)|$ on period $T = 2\pi/\wnat$. Compute its DC coefficient $c_0$ (the time average over one period).
+        answer: 0.637
+        unit: ''
+        tolerance: 0.03
+        correctFeedback: >-
+          $c_0 = \dfrac{1}{2\pi}\int_0^{2\pi} |\sin u|\,\mathrm{d}u = \dfrac{2}{2\pi}\int_0^{\pi} \sin u\,\mathrm{d}u = \dfrac{1}{\pi}\big[-\cos u\big]_0^{\pi} = \dfrac{2}{\pi} \approx 0.6366$.
+        wrongFeedback: >-
+          Evaluate $c_0 = \dfrac{1}{T}\int_0^T |\sin(\wnat t)|\,\mathrm{d}t$: both half-cycles contribute equally and positively, giving $\dfrac{1}{\pi}\int_0^{\pi}\sin u\,\mathrm{d}u$.
+        commonWrong:
+          - value: 0
+            feedback: >-
+              $\sin(\wnat t)$ averages to zero, but $|\sin(\wnat t)| \ge 0$ flips the negative half-cycle upward, so its average is $2/\pi \approx 0.637$, not $0$.
+          - value: 0.318
+            feedback: >-
+              $1/\pi \approx 0.318$ is the average of a **half-wave** rectified sine (zero on the second half-cycle). Full-wave rectification has two identical positive arches per period, doubling $c_0$ to $2/\pi \approx 0.637$.
+          - value: 0.5
+            feedback: >-
+              $0.5$ is the average of $\sin^2(\wnat t)$ (the mean-square power $\langle f^2 \rangle$), whereas the linear average of $|\sin(\wnat t)|$ is $2/\pi \approx 0.637$.
+
+      - label: c
+        type: open
+        points: 8
+        objectives: [OBJ-3.1-2]
+        prompt: >-
+          Prove both symmetry theorems directly from the coefficient integral:
+          (1) Using $c_{-n} = c_n^{*}$ and the substitution $t \to -t$, show that an even real signal has purely real $c_n$ and an odd real signal has purely imaginary $c_n$.
+          (2) Using the substitution $t \to t + T/2$, prove that half-wave symmetry $f(t + T/2) = -f(t)$ forces $c_n = 0$ for every even integer $n$ (including $n = 0$).
+        solution:
+          - kind: law
+            text: >-
+              $c_n = \dfrac{1}{T}\int_{-T/2}^{T/2} f(t)e^{-\ii n\wnat t}\,\mathrm{d}t$, with $c_{-n} = c_n^{*}$ for real $f(t)$ and $\wnat T = 2\pi$.
+          - kind: manipulation
+            text: >-
+              (1) Let $s = -t$ (so $\mathrm{d}t = -\mathrm{d}s$, reversing the symmetric limits $[-T/2, T/2]$ back to $[-T/2, T/2]$):
+              $c_n = \dfrac{1}{T}\int_{-T/2}^{T/2} f(-s)e^{+\ii n\wnat s}\,\mathrm{d}s$.
+              If $f$ is **even** ($f(-s) = f(s)$), the right-hand side is $c_{-n}$. Combining $c_n = c_{-n}$ with reality $c_{-n} = c_n^{*}$ gives $c_n = c_n^{*}$, so every $c_n$ is **purely real**.
+              If $f$ is **odd** ($f(-s) = -f(s)$), the right-hand side is $-c_{-n}$. Combining $c_n = -c_{-n}$ with $c_{-n} = c_n^{*}$ gives $c_n = -c_n^{*}$, so every $c_n$ is **purely imaginary** (and $c_0 = -c_0 \implies c_0 = 0$).
+              (2) Since the integrand is $T$-periodic, shift the variable by $t = u + T/2$:
+              $c_n = \dfrac{1}{T}\int_T f(u + T/2)e^{-\ii n\wnat(u + T/2)}\,\mathrm{d}u = e^{-\ii n\pi}\dfrac{1}{T}\int_T \big(-f(u)\big)e^{-\ii n\wnat u}\,\mathrm{d}u = -(-1)^n c_n$.
+              For every **even** integer $n = 2k$, $(-1)^n = +1$, yielding $c_{2k} = -c_{2k} \implies c_{2k} = 0$ (including $c_0 = 0$).
+          - kind: result
+            text: >-
+              Even real $f \implies c_n = c_n^{*}$ (purely real); odd real $f \implies c_n = -c_n^{*}$ (purely imaginary); half-wave symmetry $f(t + T/2) = -f(t) \implies c_n = -(-1)^n c_n \implies c_n = 0$ for all even $n$.
+        rubric:
+          - text: >-
+              Substitutes $t \to -t$ and combines $c_n = \pm c_{-n}$ with reality $c_{-n} = c_n^{*}$ to prove purely real (even) and purely imaginary (odd) coefficients.
+            weight: 2
+          - text: >-
+              Substitutes $t \to t + T/2$, factors out $e^{-\ii n\pi} = (-1)^n$, and arrives at $c_n = -(-1)^n c_n$.
+            weight: 2
+          - text: >-
+              Concludes explicitly that $c_n = 0$ for every even $n$ including $n = 0$.
+
+      - label: d
+        type: open
+        points: 8
+        objectives: [OBJ-3.1-2, OBJ-3.1-5]
+        prompt: >-
+          Classify each of the following waveforms by inspection (stating which harmonics survive and whether $c_n$ are purely real, purely imaginary, or mixed):
+          (i) an even-shifted square wave ($+1$ for $|t| < T/4$, $-1$ for $T/4 < |t| < T/2$);
+          (ii) the full-wave-rectified sine $|\sin(\wnat t)|$;
+          (iii) a centred rectangular pulse train of duty cycle $d = 1/2$ ($1$ for $|t| < T/4$, $0$ elsewhere).
+          Finally, check how delaying the even-shifted square wave by a time shift $t_0$ transforms $c_n$, verifying both the $t_0 \to 0$ limit and the $t_0 = T/4$ case (which turns it into the odd square wave).
+        solution:
+          - kind: law
+            text: >-
+              Evenness $\implies$ real $c_n$; oddness $\implies$ imaginary $c_n$; $f(t + T/2) = -f(t)$ deletes all even $n$; $f(t + T/2) = +f(t)$ deletes all odd $n$; a time shift $f(t - t_0)$ multiplies $c_n$ by $e^{-\ii n\wnat t_0}$.
+          - kind: manipulation
+            text: >-
+              (i) **Even-shifted square wave:** even ($f(-t) = f(t)$) and half-wave symmetric ($f(t + T/2) = -f(t)$) $\implies$ **odd harmonics only**, **purely real** $c_n$ (with $c_0 = 0$).
+              (ii) **$|\sin(\wnat t)|$:** even ($|\sin(-\wnat t)| = |\sin\wnat t|$) and satisfies $f(t + T/2) = +f(t)$ $\implies$ **even harmonics only** (including $c_0 = 2/\pi > 0$), **purely real** $c_n$.
+              (iii) **Centred $d = 1/2$ pulse train:** notice $f(t) = \tfrac{1}{2} + \tfrac{1}{2}f_{\mathrm{sq,even}}(t)$. It is even, and after subtracting its mean $c_0 = 1/2$, the AC part has half-wave symmetry $\implies$ **$c_0 = 1/2$ plus odd harmonics only**, **purely real** $c_n$ (every nonzero even harmonic $n = \pm 2, \pm 4, \dots$ vanishes!).
+          - kind: limit
+            text: >-
+              Shifting the even square wave by $t_0$ gives $c_n(t_0) = e^{-\ii n\wnat t_0} c_n(0)$ (with $c_n(0)$ real and nonzero only for odd $n$). In the limit $t_0 \to 0$, $e^{-\ii n\wnat t_0} \to 1$, recovering the purely real coefficients of the even square wave with zero change to any $|c_n|$. At $t_0 = T/4$, $e^{-\ii n\pi/2} = (-\ii)^n$ is purely imaginary ($\mp\ii$) for every odd $n$, converting the real even spectrum directly into the purely imaginary spectrum of the odd square wave while preserving $|c_n| = 2/(\pi|n|)$. For generic $t_0$ (neither $0$ nor $T/4$), the coefficients are mixed complex numbers with the same magnitudes.
+          - kind: result
+            text: >-
+              (i) Odd harmonics only, purely real; (ii) even harmonics only (incl. $c_0$), purely real; (iii) $c_0 = 1/2$ and odd harmonics only, purely real. Shifting (i) by $t_0$ multiplies $c_n$ by $e^{-\ii n\wnat t_0}$, reducing to real $c_n$ as $t_0 \to 0$ and purely imaginary odd-square-wave $c_n$ at $t_0 = T/4$.
+        rubric:
+          - text: >-
+              Correctly classifies all three waveforms (surviving harmonics, DC term, and real/imaginary character).
+            weight: 2
+          - text: >-
+              Notes explicitly that the $d = 1/2$ pulse train retains $c_0 = 1/2$ while every nonzero even harmonic vanishes.
+          - text: >-
+              Applies the shift factor $e^{-\ii n\wnat t_0}$ and verifies both $t_0 \to 0$ (real) and $t_0 = T/4$ (purely imaginary odd square wave, invariant $|c_n|$).
+
+  - id: Q-3-bagrut-3
+    type: bagrut
+    level: bagrut
+    title: >-
+      Parseval's theorem and the energy budget
+    prompt: >-
+      For a real periodic signal $f(t) = \sum_{n=-\infty}^{\infty} c_n e^{\ii n\wnat t}$ of period $T$, the time-averaged power is $\langle f^2 \rangle = \dfrac{1}{T}\int_T |f(t)|^2\,\mathrm{d}t$. Consider applying this to the unit odd square wave, $f(t) = +1$ on $(0, T/2)$ and $-1$ on $(T/2, T)$, whose nonzero Fourier coefficients are $c_n = \dfrac{2}{\ii\pi n}$ for odd $n$.
+    parts:
+      - label: a
+        type: mc
+        points: 4
+        objectives: [OBJ-3.1-1, OBJ-3.1-3]
+        prompt: >-
+          What is the physical meaning of Parseval's relation $\dfrac{1}{T}\int_T |f(t)|^2\,\mathrm{d}t = \sum_{n=-\infty}^{\infty} |c_n|^2$?
+        choices:
+          - text: >-
+              The total average power of the periodic signal equals the sum of the average powers carried independently by each harmonic — cross-terms between distinct harmonics average to zero over a period by orthogonality.
+            correct: true
+            feedback: >-
+              Right. Energy (average power) is conserved between the time-domain description and the frequency-domain description, and distinct harmonics do not interfere in average power because their cross-products integrate to zero over $T$.
+          - text: >-
+              The peak amplitude squared of the signal equals the sum of the squared harmonic coefficients.
+            feedback: >-
+              Parseval equates the **time-averaged** square $\langle f^2 \rangle$ (not the peak value squared!) to $\sum |c_n|^2$. For a unit sine wave, peak squared is $1$, whereas $\langle f^2 \rangle = |c_1|^2 + |c_{-1}|^2 = 1/2$.
+          - text: >-
+              Every harmonic carries the same fraction of the signal's power.
+            feedback: >-
+              Harmonics carry powers $|c_n|^2$ that generally drop rapidly with $n$ — for the square wave, $|c_n|^2 \propto 1/n^2$, putting over $81\%$ of the power in $n = \pm 1$ alone.
+          - text: >-
+              The maximum pointwise error of a partial sum must approach zero as $N \to \infty$.
+            feedback: >-
+              Parseval governs **mean-square** (energy) error, not maximum pointwise error. Near a jump discontinuity, the energy error vanishes while the Gibbs peak stays at $8.95\%$.
+
+      - label: b
+        type: numeric
+        points: 5
+        objectives: [OBJ-3.1-1, OBJ-3.1-3]
+        prompt: >-
+          What **percentage** of the unit square wave's total average power ($\langle f^2 \rangle = 1$) is carried by its first three nonzero harmonics combined ($n = \pm 1, \pm 3, \pm 5$)?
+        answer: 93.3
+        unit: '%'
+        tolerance: 0.02
+        correctFeedback: >-
+          Each odd harmonic pair $\pm n$ carries power $2|c_n|^2 = \dfrac{8}{\pi^2 n^2}$. Summing $n = 1, 3, 5$ gives $\dfrac{8}{\pi^2}\left(1 + \dfrac{1}{9} + \dfrac{1}{25}\right) = \dfrac{8}{\pi^2}\cdot\dfrac{259}{225} \approx 0.9331$, or $93.3\%$ of the total power.
+        wrongFeedback: >-
+          Compute $\sum_{n \in \{\pm 1, \pm 3, \pm 5\}} |c_n|^2 = \dfrac{8}{\pi^2}\left(1 + \dfrac{1}{9} + \dfrac{1}{25}\right)$ and convert to percent.
+        commonWrong:
+          - value: 81.1
+            feedback: >-
+              $81.1\% = 8/\pi^2$ is the power in the **fundamental alone** ($n = \pm 1$). Add the 3rd ($1/9$) and 5th ($1/25$) harmonic terms to get $93.3\%$.
+          - value: 90.1
+            feedback: >-
+              $90.1\% = \dfrac{8}{\pi^2}(1 + 1/9)$ includes only the first **two** nonzero harmonics ($n = \pm 1, \pm 3$). Including $n = \pm 5$ raises the total to $93.3\%$.
+          - value: 46.7
+            feedback: >-
+              $46.7\%$ counts only the positive indices $n = 1, 3, 5$ and omits the equal power in $n = -1, -3, -5$. Doubling gives $93.3\%$.
+
+      - label: c
+        type: open
+        points: 8
+        objectives: [OBJ-3.1-1, OBJ-3.1-3]
+        prompt: >-
+          Derive Parseval's relation $\dfrac{1}{T}\int_T |f(t)|^2\,\mathrm{d}t = \sum_{n=-\infty}^{\infty} |c_n|^2$ using orthogonality of the harmonics. Then apply it to the unit odd square wave ($f(t) = \pm 1$) to prove the exact series identity $\sum_{n \ge 1,\text{ odd}} \dfrac{1}{n^2} = \dfrac{\pi^2}{8}$.
+        solution:
+          - kind: law
+            text: >-
+              Write $f(t) = \sum_{n} c_n e^{\ii n\wnat t}$ and $f^{*}(t) = \sum_{m} c_m^{*} e^{-\ii m\wnat t}$, and use orthogonality $\dfrac{1}{T}\int_T e^{\ii(n-m)\wnat t}\,\mathrm{d}t = \delta_{nm}$.
+          - kind: manipulation
+            text: >-
+              Expand $|f(t)|^2 = f(t)f^{*}(t)$ and average over one period $T$:
+              $\dfrac{1}{T}\int_T |f(t)|^2\,\mathrm{d}t = \sum_{n=-\infty}^{\infty}\sum_{m=-\infty}^{\infty} c_n c_m^{*} \left(\dfrac{1}{T}\int_T e^{\ii(n-m)\wnat t}\,\mathrm{d}t\right) = \sum_{n}\sum_{m} c_n c_m^{*} \delta_{nm} = \sum_{n=-\infty}^{\infty} |c_n|^2$.
+          - kind: substitution
+            text: >-
+              For the unit odd square wave, $|f(t)|^2 = (\pm 1)^2 = 1$ everywhere (except isolated jump points), so the left-hand side is $\dfrac{1}{T}\int_T 1\,\mathrm{d}t = 1$. On the right-hand side, $c_n = \dfrac{2}{\ii\pi n}$ for odd $n$ and $0$ for even $n$, so $|c_n|^2 = \dfrac{4}{\pi^2 n^2}$ and $|c_{-n}|^2 = |c_n|^2$:
+              $1 = \sum_{n\text{ odd}} \dfrac{4}{\pi^2 n^2} = 2\sum_{n \ge 1,\text{ odd}} \dfrac{4}{\pi^2 n^2} = \dfrac{8}{\pi^2}\sum_{n \ge 1,\text{ odd}} \dfrac{1}{n^2}$.
+              Multiplying by $\pi^2/8$ yields $\sum_{n \ge 1,\text{ odd}} \dfrac{1}{n^2} = \dfrac{\pi^2}{8}$.
+          - kind: result
+            text: >-
+              Orthogonality kills every $n \ne m$ cross-term, giving $\dfrac{1}{T}\int_T |f(t)|^2\,\mathrm{d}t = \sum_{n=-\infty}^{\infty}|c_n|^2$; applying this to the unit square wave proves $\sum_{n \ge 1,\text{ odd}} \dfrac{1}{n^2} = \dfrac{\pi^2}{8}$.
+        rubric:
+          - text: >-
+              Expands $|f|^2 = f f^{*}$ as a double sum and applies orthogonality $\frac{1}{T}\int_T e^{\ii(n-m)\wnat t}\,\mathrm{d}t = \delta_{nm}$ to collapse it to $\sum |c_n|^2$.
+            weight: 2
+          - text: >-
+              Evaluates $\langle f^2 \rangle = 1$ for the unit square wave and accounts for both positive and negative odd $n$ ($2 \times 4/\pi^2 = 8/\pi^2$).
+            weight: 2
+          - text: >-
+              Solves cleanly for $\sum_{n \ge 1,\text{ odd}} 1/n^2 = \pi^2/8$.
+
+      - label: d
+        type: open
+        points: 8
+        objectives: [OBJ-3.1-3]
+        prompt: >-
+          Let $S_N(t) = \sum_{n=-N}^{N} c_n e^{\ii n\wnat t}$ be the $N$-term partial sum of $f(t)$. Using Parseval's theorem, express the root-mean-square error $\epsilon_{\mathrm{RMS}}(N) \equiv \sqrt{\dfrac{1}{T}\int_T |f(t) - S_N(t)|^2\,\mathrm{d}t}$ in terms of the omitted spectral tail. Use an integral approximation to derive the asymptotic law $\epsilon_{\mathrm{RMS}}(N) \approx \dfrac{2}{\pi}N^{-1/2}$ for the unit square wave (and contrast its exponent with the triangle wave's $N^{-3/2}$), then take the $N \to \infty$ limit check comparing $\epsilon_{\mathrm{RMS}}(N)$ against the Gibbs overshoot.
+        solution:
+          - kind: law
+            text: >-
+              The error signal $e_N(t) = f(t) - S_N(t) = \sum_{|n|>N} c_n e^{\ii n\wnat t}$ has Fourier coefficients equal to $c_n$ for $|n| > N$ and $0$ for $|n| \le N$; Parseval applies directly to $e_N(t)$.
+          - kind: manipulation
+            text: >-
+              Applying Parseval to $e_N(t)$ gives the exact mean-square error
+              $\epsilon_{\mathrm{RMS}}^2(N) = \sum_{|n|>N} |c_n|^2 = 2\sum_{n > N} |c_n|^2$.
+              For the unit square wave, only odd $n$ are nonzero (spacing $\Delta n = 2$, so density $1/2$ per unit $n$) with $|c_n|^2 = \dfrac{4}{\pi^2 n^2}$:
+              $\epsilon_{\mathrm{RMS}}^2(N) = \dfrac{8}{\pi^2}\sum_{n > N,\text{ odd}} \dfrac{1}{n^2} \approx \dfrac{8}{\pi^2}\cdot\dfrac{1}{2}\int_N^{\infty} \dfrac{\mathrm{d}x}{x^2} = \dfrac{4}{\pi^2 N}$.
+              Taking the square root gives $\epsilon_{\mathrm{RMS}}(N) \approx \dfrac{2}{\pi}N^{-1/2}$.
+              By contrast, for the triangle wave $|c_n|^2 \propto 1/n^4$, so the tail integral $\int_N^{\infty} x^{-4}\,\mathrm{d}x \propto N^{-3}$ gives $\epsilon_{\mathrm{RMS}}(N) \propto N^{-3/2}$ — converging dramatically faster.
+          - kind: limit
+            text: >-
+              As $N \to \infty$, $\epsilon_{\mathrm{RMS}}(N) \approx \dfrac{2}{\pi}N^{-1/2} \to 0$ (mean-square convergence holds cleanly), yet the maximum pointwise error of the square wave near the jump approaches the fixed nonzero Gibbs overshoot $8.95\%$ of the jump height (about $0.179$ for a jump of height $2$). The two facts are consistent because the Gibbs horn has fixed height $\sim 0.179$ and shrinking width $\propto 1/N$, so its contribution to the squared-error integral scales as $1/N \to 0$.
+          - kind: result
+            text: >-
+              $\epsilon_{\mathrm{RMS}}(N) = \sqrt{\sum_{|n|>N}|c_n|^2} \approx \dfrac{2}{\pi}N^{-1/2}$ for the unit square wave (vs $N^{-3/2}$ for the triangle wave); as $N \to \infty$, $\epsilon_{\mathrm{RMS}} \to 0$ even while the Gibbs peak stays at $8.95\%$ because the horn narrows as $1/N$.
+        rubric:
+          - text: >-
+              Applies Parseval to $f - S_N$ to obtain $\epsilon_{\mathrm{RMS}}^2(N) = \sum_{|n|>N}|c_n|^2$.
+          - text: >-
+              Uses the integral approximation (with odd-harmonic density $1/2$) to derive $\epsilon_{\mathrm{RMS}}(N) \approx \dfrac{2}{\pi}N^{-1/2}$ and notes $N^{-3/2}$ for the triangle wave.
+            weight: 2
+          - text: >-
+              Performs the $N \to \infty$ limit check reconciling $\epsilon_{\mathrm{RMS}} \to 0$ with the persistent $8.95\%$ Gibbs overshoot via the shrinking $1/N$ horn width.
+
+  - id: Q-3-bagrut-4
+    type: bagrut
+    level: bagrut
+    title: >-
+      A resonator as a Fourier analyser
+    prompt: >-
+      A linear damped mechanical oscillator of fixed mass $m$ and fixed quality factor $Q = 30$ has a tunable spring stiffness $k = m\omega_{\mathrm{res}}^2$ so its natural angular frequency $\omega_{\mathrm{res}}$ can be swept while $m$ and $Q = \omega_{\mathrm{res}}/\gamma$ remain fixed. It is driven by a periodic odd square-wave force $F(t)$ of amplitude $F_0$ (switching between $+F_0$ and $-F_0$) and fixed repetition rate $\wnat$. Its $n$-th harmonic phasor (for odd $n \ge 1$) is $\hat{F}_n = 2c_n^{*} = \ii\dfrac{4F_0}{\pi n}$, and $\hat{F}_n = 0$ for all even $n$.
+    parts:
+      - label: a
+        type: mc
+        points: 4
+        objectives: [OBJ-3.1-4]
+        prompt: >-
+          As $\omega_{\mathrm{res}}$ is swept from $0.5\wnat$ to $8\wnat$, where do the sharp peaks of steady-state response appear, and why would replacing the linear spring with a nonlinear spring ruin the oscillator's use as a Fourier analyser?
+        choices:
+          - text: >-
+              Sharp peaks appear only at odd harmonics $\omega_{\mathrm{res}} = \wnat, 3\wnat, 5\wnat, 7\wnat$; a nonlinear spring breaks superposition, mixing existing harmonics and generating new frequencies that were not in $F(t)$.
+            correct: true
+            feedback: >-
+              Right. Linearity lets each harmonic $\hat{F}_n$ drive the oscillator independently through module 02's transfer function, picking out only the odd teeth of the square wave's comb. A nonlinear restoring force couples frequencies together and creates spurious harmonics.
+          - text: >-
+              Sharp peaks appear at every integer $\omega_{\mathrm{res}} = \wnat, 2\wnat, 3\wnat, \dots, 7\wnat$; a nonlinear spring only shifts their phases.
+            feedback: >-
+              Half-wave symmetry deletes every even harmonic of the square wave ($c_2 = c_4 = c_6 = 0$), so there are **no** resonance peaks at $2\wnat, 4\wnat, 6\wnat$; and nonlinearity creates new frequencies, not merely phase shifts.
+          - text: >-
+              A single peak appears at $\omega_{\mathrm{res}} = \wnat$, because the square wave repeats only at $\wnat$; a nonlinear spring would add higher peaks.
+            feedback: >-
+              A **linear** resonator already peaks strongly at $3\wnat, 5\wnat, 7\wnat$ because those harmonics are physically present inside the square wave itself!
+            misconception: MC-square-wave-no-third-harmonic
+          - text: >-
+              Sharp peaks appear only at even harmonics $2\wnat, 4\wnat, 6\wnat$, because the square wave switches twice per period.
+            feedback: >-
+              The two switches per period have **opposite** signs ($+1 \to -1$ and $-1 \to +1$), giving $f(t + T/2) = -f(t)$, which cancels even harmonics and leaves odd harmonics only.
+
+      - label: b
+        type: numeric
+        points: 5
+        objectives: [OBJ-3.1-4]
+        prompt: >-
+          With fixed mass $m$ and $Q = 30$, compare the steady-state RMS displacement $x_{\mathrm{RMS}}(\omega_{\mathrm{res}})$ when the resonator is tuned to the missing 4th harmonic ($\omega_{\mathrm{res}} = 4\wnat$) against when it is tuned to the 3rd harmonic ($\omega_{\mathrm{res}} = 3\wnat$). Compute the dimensionless ratio $x_{\mathrm{RMS}}(4\wnat) / x_{\mathrm{RMS}}(3\wnat)$ (using the dominant odd harmonics $n = 1, 3, 5$).
+        answer: 0.076
+        unit: ''
+        tolerance: 0.05
+        correctFeedback: >-
+          Measuring displacement in units of $F_0/(m\wnat^2)$: at $\omega_{\mathrm{res}} = 3\wnat$, the resonant $n = 3$ amplitude is $\dfrac{4/(3\pi)}{9/30} = \dfrac{40}{9\pi} = 1.415$, giving $x_{\mathrm{RMS}}(3\wnat) \approx 1.415/\sqrt{2} = 1.000$ (exact with all odd harmonics: $1.007$). At $\omega_{\mathrm{res}} = 4\wnat$ ($c_4 = 0$), the off-resonant odd harmonics give $|\hat{X}_1| \approx \dfrac{4/\pi}{15} = 0.0849$, $|\hat{X}_3| \approx \dfrac{4/(3\pi)}{7} = 0.0606$, $|\hat{X}_5| \approx \dfrac{4/(5\pi)}{9} = 0.0283$, yielding $x_{\mathrm{RMS}}(4\wnat) \approx \sqrt{\tfrac{1}{2}(0.0849^2 + 0.0606^2 + 0.0283^2)} = 0.0764$. The ratio is $0.0764 / 1.007 = 0.076$ (about $7.6\%$).
+        wrongFeedback: >-
+          Write $|\hat{X}_n| = \dfrac{4F_0/(\pi n m\wnat^2)}{\sqrt{(r^2 - n^2)^2 + (nr/Q)^2}}$ with $r = \omega_{\mathrm{res}}/\wnat$. Evaluate $x_{\mathrm{RMS}} = \sqrt{\tfrac{1}{2}\sum_{n\text{ odd}} |\hat{X}_n|^2}$ at $r = 3$ (dominated by $n = 3$) and at $r = 4$ (sum of off-resonant $n = 1, 3, 5$), then take their ratio.
+        commonWrong:
+          - value: 0
+            feedback: >-
+              Even though $c_4 = 0$, the response at $\omega_{\mathrm{res}} = 4\wnat$ is **not** identically zero: the off-resonant tails of the $n = 1, 3, 5$ harmonics still produce about $7.6\%$ of the $3\wnat$ RMS displacement.
+          - value: 0.135
+            feedback: >-
+              $0.135$ is the ratio when stiffness $k$ is held fixed instead of mass $m$ (which omits the $(3/4)^2 = 9/16$ factor from $k = m\omega_{\mathrm{res}}^2$): $0.135 \times 9/16 = 0.076$.
+          - value: 0.75
+            feedback: >-
+              $0.75 = 3/4$ assumes a $4\wnat$ harmonic of strength $1/4$ is present and resonates! Half-wave symmetry sets $c_4 = 0$, dropping the ratio down to $0.076$.
+
+      - label: c
+        type: open
+        points: 8
+        objectives: [OBJ-3.1-4, OBJ-3.1-1]
+        prompt: >-
+          Using module 02's complex-amplitude response curve and linear superposition, write the steady-state displacement $x(t)$ and each harmonic's complex amplitude $\hat{X}_n$ under the square-wave force $F(t)$. Apply Parseval's theorem to express the steady-state RMS displacement $x_{\mathrm{RMS}}$ in terms of $|\hat{X}_n|$, and show why at $\omega_{\mathrm{res}} = 3\wnat$ and $Q = 30$ the motion is nearly a pure sinusoid at $3\wnat$ of amplitude $Q\dfrac{4F_0}{3\pi k}$ (equivalently $\dfrac{4Q F_0}{27\pi m\wnat^2}$).
+        solution:
+          - kind: law
+            text: >-
+              By linearity of $m\ddot{x} + b\dot{x} + kx = F(t)$, each drive harmonic $\hat{F}_n e^{-\ii n\wnat t}$ produces $\hat{X}_n e^{-\ii n\wnat t}$ with $\hat{X}_n = \dfrac{\hat{F}_n / m}{\omega_{\mathrm{res}}^2 - (n\wnat)^2 - \ii\gamma\, n\wnat}$, where $\gamma = \omega_{\mathrm{res}}/Q$ and $k = m\omega_{\mathrm{res}}^2$.
+          - kind: manipulation
+            text: >-
+              Summing over all odd $n \ge 1$ gives
+              $x(t) = \sum_{n \ge 1,\text{ odd}} \Real\!\left[\hat{X}_n e^{-\ii n\wnat t}\right]$,
+              with modulus $|\hat{X}_n| = \dfrac{4F_0/(\pi n m)}{\sqrt{\left(\omega_{\mathrm{res}}^2 - n^2\wnat^2\right)^2 + \left(\omega_{\mathrm{res}} n\wnat / Q\right)^2}}$.
+              Because distinct harmonics are orthogonal over one period $T$, Parseval's theorem gives the mean-square displacement as the sum of individual harmonic mean squares ($\tfrac{1}{2}|\hat{X}_n|^2$ per real sinusoid):
+              $x_{\mathrm{RMS}} = \sqrt{\dfrac{1}{2}\sum_{n \ge 1,\text{ odd}} |\hat{X}_n|^2}$.
+          - kind: substitution
+            text: >-
+              At $\omega_{\mathrm{res}} = 3\wnat$, the real part $\omega_{\mathrm{res}}^2 - (3\wnat)^2 = 0$ vanishes for $n = 3$, leaving only the damping term in the denominator:
+              $|\hat{X}_3| = \dfrac{4F_0/(3\pi m)}{(\omega_{\mathrm{res}})(3\wnat)/Q} = Q\,\dfrac{4F_0}{3\pi m\omega_{\mathrm{res}}^2} = Q\,\dfrac{4F_0}{3\pi k} = \dfrac{4Q F_0}{27\pi m\wnat^2}$.
+              For $Q = 30$, $|\hat{X}_3| = 1.415\,\dfrac{F_0}{m\wnat^2}$, whereas the largest off-resonant neighbour is $n = 1$ with $|\hat{X}_1| \approx \dfrac{4/\pi}{9 - 1}\dfrac{F_0}{m\wnat^2} = 0.159\,\dfrac{F_0}{m\wnat^2}$ — nearly $9$ times smaller in amplitude ($80$ times smaller in power!). Hence $x(t)$ is nearly a pure sinusoid at $3\wnat$.
+          - kind: result
+            text: >-
+              $\hat{X}_n = \dfrac{\ii(4F_0/\pi n m)}{\omega_{\mathrm{res}}^2 - n^2\wnat^2 - \ii(\omega_{\mathrm{res}}/Q)n\wnat}$ (odd $n$) and $x_{\mathrm{RMS}} = \sqrt{\tfrac{1}{2}\sum_{n\text{ odd}}|\hat{X}_n|^2}$; at $\omega_{\mathrm{res}} = 3\wnat$ and $Q = 30$, the resonant $n = 3$ term $|\hat{X}_3| = Q\dfrac{4F_0}{3\pi k} = \dfrac{4Q F_0}{27\pi m\wnat^2}$ dominates by nearly an order of magnitude.
+        rubric:
+          - text: >-
+              Writes the per-harmonic transfer response $\hat{X}_n = \dfrac{\hat{F}_n/m}{\omega_{\mathrm{res}}^2 - n^2\wnat^2 - \ii\gamma n\wnat}$ for odd $n$.
+            weight: 2
+          - text: >-
+              Applies orthogonality/Parseval to write $x_{\mathrm{RMS}} = \sqrt{\tfrac{1}{2}\sum_{n\text{ odd}} |\hat{X}_n|^2}$.
+          - text: >-
+              Evaluates $|\hat{X}_3| = Q\dfrac{4F_0}{3\pi k}$ at $\omega_{\mathrm{res}} = 3\wnat$ and compares it quantitatively against off-resonant neighbours (e.g. $n = 1$) to show why the motion is nearly a pure $3\wnat$ sinusoid.
+
+      - label: d
+        type: open
+        points: 8
+        objectives: [OBJ-3.1-4, OBJ-3.1-2]
+        prompt: >-
+          Explain physically why $x_{\mathrm{RMS}}(4\wnat)$ is nonzero even though $c_4 = 0$, write the explicit off-resonant expressions for $|\hat{X}_1|$, $|\hat{X}_3|$, and $|\hat{X}_5|$ at $\omega_{\mathrm{res}} = 4\wnat$ (for $Q \gg 1$), and perform the **high-$Q$ limit check** ($Q \to \infty$) on the selectivity ratio $x_{\mathrm{RMS}}(4\wnat) / x_{\mathrm{RMS}}(3\wnat)$.
+        solution:
+          - kind: law
+            text: >-
+              At $\omega_{\mathrm{res}} = 4\wnat$, half-wave symmetry eliminates $n = 4$ ($c_4 = 0$), so every nonzero harmonic $n \in \{1, 3, 5, \dots\}$ sits off resonance with $|16 - n^2| \ge 7 \gg 4n/Q$ when $Q \gg 1$.
+          - kind: manipulation
+            text: >-
+              Because the damping term $4n/Q$ is negligible compared with $|16 - n^2|$ for every odd $n$, each off-resonant amplitude simplifies to
+              $|\hat{X}_n(4\wnat)| \approx \dfrac{4}{\pi n\,|16 - n^2|}\,\dfrac{F_0}{m\wnat^2}$.
+              Specifically:
+              $|\hat{X}_1| \approx \dfrac{4}{15\pi}\dfrac{F_0}{m\wnat^2} = 0.0849\,\dfrac{F_0}{m\wnat^2}$,
+              $|\hat{X}_3| \approx \dfrac{4}{21\pi}\dfrac{F_0}{m\wnat^2} = 0.0606\,\dfrac{F_0}{m\wnat^2}$,
+              $|\hat{X}_5| \approx \dfrac{4}{45\pi}\dfrac{F_0}{m\wnat^2} = 0.0283\,\dfrac{F_0}{m\wnat^2}$.
+              These three off-resonant tails combine to $x_{\mathrm{RMS}}(4\wnat) \approx 0.0764\,\dfrac{F_0}{m\wnat^2}$ — a nonzero, **$Q$-independent** background driven by the $1\wnat, 3\wnat, 5\wnat$ components of the square wave, not by a $4\wnat$ harmonic.
+          - kind: limit
+            text: >-
+              As $Q \to \infty$, the off-resonant RMS displacement $x_{\mathrm{RMS}}(4\wnat) \to 0.0765\,\dfrac{F_0}{m\wnat^2}$ approaches a finite constant independent of $Q$, whereas the resonant response at $3\wnat$ grows linearly with $Q$: $x_{\mathrm{RMS}}(3\wnat) \approx \dfrac{1}{\sqrt{2}}\dfrac{4Q}{27\pi}\dfrac{F_0}{m\wnat^2} = 0.03335\,Q\,\dfrac{F_0}{m\wnat^2}$. Therefore the ratio scales as
+              $\dfrac{x_{\mathrm{RMS}}(4\wnat)}{x_{\mathrm{RMS}}(3\wnat)} \approx \dfrac{2.29}{Q} \to 0$ as $Q \to \infty$ (check at $Q = 30$: $2.29/30 = 0.076$, matching part b). Higher $Q$ sharpens the resonator into an ever-cleaner spectral analyser, at the cost of a longer transient settling time $\sim 2/\gamma \propto Q$.
+          - kind: result
+            text: >-
+              $x_{\mathrm{RMS}}(4\wnat)$ is nonzero because the odd harmonics $n = 1, 3, 5, \dots$ drive the oscillator off resonance ($|\hat{X}_1| \approx 0.0849$, $|\hat{X}_3| \approx 0.0606$, $|\hat{X}_5| \approx 0.0283$ in units of $F_0/(m\wnat^2)$). As $Q \to \infty$, $x_{\mathrm{RMS}}(4\wnat)/x_{\mathrm{RMS}}(3\wnat) \approx 2.29/Q \to 0$.
+        rubric:
+          - text: >-
+              Explains physically that $c_4 = 0$ leaves no resonant tooth at $4\wnat$, while the odd harmonics ($n = 1, 3, 5, \dots$) still drive nonzero off-resonant motion.
+          - text: >-
+              Derives the $Q$-independent off-resonant amplitudes $|\hat{X}_n| \approx \dfrac{4}{\pi n|16-n^2|}\dfrac{F_0}{m\wnat^2}$ for $n = 1, 3, 5$.
+            weight: 2
+          - text: >-
+              Performs the $Q \to \infty$ limit check showing $x_{\mathrm{RMS}}(4\wnat)/x_{\mathrm{RMS}}(3\wnat) \propto 1/Q \to 0$ (and verifies the numeric scaling $2.29/30 \approx 0.076$).

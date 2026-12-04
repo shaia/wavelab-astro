@@ -1,0 +1,490 @@
+# Module 04 review problems, adapted from WaveLab's problem set
+# (content/en/foundations/04-fourier-transform-problems.md, Problems 1–6).
+# Ids, points, objectives, answer keys, solution step kinds and rubric lengths match the Hebrew file identically.
+lang: en
+chapter: 4
+questions:
+  - id: Q-4-bagrut-1
+    type: bagrut
+    level: bagrut
+    title: >-
+      The Gaussian pair and the bandwidth floor
+    prompt: >-
+      A transform-limited ultrafast laser pulse has electric-field envelope $f(t) = e^{-t^2/(2\sigma^2)}$ with width parameter $\sigma = 10\,\mathrm{fs}$ ($1.0 \times 10^{-14}\,\mathrm{s}$). Throughout, use the course Fourier convention $F(\omega) = \int_{-\infty}^{\infty} f(t)e^{-\ii\omega t}\,\mathrm{d}t$, and define the RMS widths $\Delta t_{\mathrm{rms}}$ and $\Delta\omega_{\mathrm{rms}}$ as the square roots of the second moments of $|f(t)|^2$ and $|F(\omega)|^2$ about their centroids.
+    parts:
+      - label: a
+        type: mc
+        points: 4
+        objectives: [OBJ-4.1-2, OBJ-4.1-4]
+        prompt: >-
+          Without evaluating an integral, what is the shape of $|F(\omega)|$, and what happens to its width and to the product $\Delta t_{\mathrm{rms}}\,\Delta\omega_{\mathrm{rms}}$ if the pulse is compressed to $\sigma = 5.0\,\mathrm{fs}$?
+        choices:
+          - text: >-
+              $|F(\omega)|$ is a Gaussian of width parameter $1/\sigma$; halving $\sigma$ doubles the spectral width while keeping $\Delta t_{\mathrm{rms}}\,\Delta\omega_{\mathrm{rms}} = \tfrac12$ unchanged.
+            correct: true
+            feedback: >-
+              Right. The Gaussian transforms into a Gaussian of reciprocal width $1/\sigma$, and compressing time by $2$ stretches frequency by $2$ while leaving the minimum time–bandwidth product $\tfrac12$ untouched.
+          - text: >-
+              $|F(\omega)|$ is a Gaussian of width parameter $1/\sigma$; halving $\sigma$ halves the spectral width and cuts the product by $4$.
+            feedback: >-
+              Time and frequency scale **inversely**: making the pulse half as long doubles its spectral width, keeping $\Delta t_{\mathrm{rms}}\,\Delta\omega_{\mathrm{rms}} = \tfrac12$.
+          - text: >-
+              $|F(\omega)|$ is a Lorentzian of half-width $1/\sigma$; halving $\sigma$ doubles its half-width.
+            feedback: >-
+              A Lorentzian comes from a one-sided exponential $e^{-t/\tau}\Theta(t)$ with a jump at $t = 0$. A Gaussian transforms strictly into another Gaussian.
+          - text: >-
+              $|F(\omega)|$ is an oscillating $\operatorname{sinc}$ curve whose first zero moves out by a factor of $2$ when $\sigma$ is halved.
+            feedback: >-
+              A $\operatorname{sinc}$ comes from a sharp-edged rectangular pulse. A smooth Gaussian has no sharp edges and its transform has no zeros anywhere on the real axis.
+
+      - label: b
+        type: numeric
+        points: 5
+        objectives: [OBJ-4.1-4]
+        prompt: >-
+          For the $\sigma = 10\,\mathrm{fs}$ Gaussian pulse, compute the RMS spectral width $\Delta\omega_{\mathrm{rms}}$ in units of $10^{13}\,\mathrm{rad\,s^{-1}}$.
+        answer: 7.07
+        unit: 10^13 rad/s
+        tolerance: 0.03
+        correctFeedback: >-
+          Because $|f(t)|^2 = e^{-t^2/\sigma^2}$ has variance $\sigma^2/2$, $\Delta t_{\mathrm{rms}} = \sigma/\sqrt{2} = 7.07\,\mathrm{fs}$, and $|F(\omega)|^2 \propto e^{-\sigma^2\omega^2}$ gives $\Delta\omega_{\mathrm{rms}} = \dfrac{1}{\sqrt{2}\,\sigma} = \dfrac{1}{\sqrt{2}\times 10^{-14}\,\mathrm{s}} = 7.07 \times 10^{13}\,\mathrm{rad\,s^{-1}}$ (checking: $\Delta t_{\mathrm{rms}}\,\Delta\omega_{\mathrm{rms}} = 0.500$).
+        wrongFeedback: >-
+          Use $\Delta\omega_{\mathrm{rms}} = 1/(\sqrt{2}\,\sigma)$ (or $\Delta t_{\mathrm{rms}} = \sigma/\sqrt{2}$ with $\Delta t_{\mathrm{rms}}\,\Delta\omega_{\mathrm{rms}} = \tfrac12$) and express the answer in multiples of $10^{13}\,\mathrm{rad\,s^{-1}}$.
+        commonWrong:
+          - value: 10
+            feedback: >-
+              $10 \times 10^{13}\,\mathrm{rad\,s^{-1}} = 1/\sigma$ is the width parameter of $F(\omega)$ itself. The RMS width is computed from the **squared** modulus $|F(\omega)|^2 \propto e^{-\sigma^2\omega^2}$, which is narrower by $\sqrt{2}$: $\Delta\omega_{\mathrm{rms}} = 1/(\sqrt{2}\,\sigma) = 7.07 \times 10^{13}\,\mathrm{rad\,s^{-1}}$.
+          - value: 5
+            feedback: >-
+              $5.0 \times 10^{13}\,\mathrm{rad\,s^{-1}} = 0.5/\sigma$ sets $\Delta t_{\mathrm{rms}} = \sigma$ instead of $\sigma/\sqrt{2}$. Dividing $0.5$ by $\sigma/\sqrt{2}$ gives $1/(\sqrt{2}\,\sigma) = 7.07 \times 10^{13}\,\mathrm{rad\,s^{-1}}$.
+          - value: 1.13
+            feedback: >-
+              $1.13 \times 10^{13}\,\mathrm{Hz} = \Delta\omega_{\mathrm{rms}}/(2\pi)$ gives the cyclic width $\Delta f_{\mathrm{rms}}$ rather than the angular-frequency width $\Delta\omega_{\mathrm{rms}}$.
+
+      - label: c
+        type: open
+        points: 8
+        objectives: [OBJ-4.1-1, OBJ-4.1-2]
+        prompt: >-
+          Derive $F(\omega) = \sqrt{2\pi}\,\sigma\,e^{-\sigma^2\omega^2/2}$ from $f(t) = e^{-t^2/(2\sigma^2)}$ by completing the square in the exponent. State clearly where the standard Gaussian integral $\int_{-\infty}^{\infty} e^{-u^2}\,\mathrm{d}u = \sqrt{\pi}$ enters and why shifting the integration path into the complex plane leaves the integral unchanged.
+        solution:
+          - kind: law
+            text: >-
+              By definition, $F(\omega) = \int_{-\infty}^{\infty} e^{-t^2/(2\sigma^2)}e^{-\ii\omega t}\,\mathrm{d}t$.
+          - kind: manipulation
+            text: >-
+              Complete the square in the exponent:
+              $-\dfrac{t^2}{2\sigma^2} - \ii\omega t = -\dfrac{1}{2\sigma^2}\left(t^2 + 2\ii\sigma^2\omega t - \sigma^4\omega^2\right) - \dfrac{\sigma^2\omega^2}{2} = -\dfrac{(t + \ii\sigma^2\omega)^2}{2\sigma^2} - \dfrac{\sigma^2\omega^2}{2}$.
+              Pull the $t$-independent factor $e^{-\sigma^2\omega^2/2}$ outside the integral and substitute $u = \dfrac{t + \ii\sigma^2\omega}{\sqrt{2}\,\sigma}$ ($\mathrm{d}t = \sqrt{2}\,\sigma\,\mathrm{d}u$):
+              $F(\omega) = \sqrt{2}\,\sigma\,e^{-\sigma^2\omega^2/2} \int_{-\infty + \ii\sigma\omega/\sqrt{2}}^{+\infty + \ii\sigma\omega/\sqrt{2}} e^{-u^2}\,\mathrm{d}u$.
+          - kind: formula
+            text: >-
+              Because $e^{-u^2}$ is analytic everywhere in the complex plane (no poles inside the rectangular contour joining the shifted horizontal line to the real axis) and vanishes rapidly as $\Real(u) \to \pm\infty$ on the vertical end caps ($|e^{-(R + \ii y)^2}| = e^{-R^2 + y^2} \to 0$ for fixed $y$), Cauchy's theorem lets us shift the contour back to the real axis, where the standard Gaussian integral gives $\int_{-\infty}^{\infty} e^{-u^2}\,\mathrm{d}u = \sqrt{\pi}$.
+          - kind: result
+            text: >-
+              $F(\omega) = \sqrt{2}\,\sigma\,e^{-\sigma^2\omega^2/2}\cdot\sqrt{\pi} = \sqrt{2\pi}\,\sigma\,e^{-\sigma^2\omega^2/2}$.
+        rubric:
+          - text: >-
+              Completes the square in the exponent accurately to isolate $e^{-\sigma^2\omega^2/2}$ and $(t + \ii\sigma^2\omega)^2/(2\sigma^2)$.
+            weight: 2
+          - text: >-
+              Justifies shifting the integration contour back to the real axis using analyticity of $e^{-u^2}$ and vanishing of the vertical end segments as $|\Real(u)| \to \infty$.
+          - text: >-
+              Applies $\int_{-\infty}^{\infty} e^{-u^2}\,\mathrm{d}u = \sqrt{\pi}$ with the Jacobian $\sqrt{2}\,\sigma$ to obtain $\sqrt{2\pi}\,\sigma\,e^{-\sigma^2\omega^2/2}$.
+
+      - label: d
+        type: open
+        points: 8
+        objectives: [OBJ-4.1-4]
+        prompt: >-
+          Compute $\Delta t_{\mathrm{rms}}$ and $\Delta\omega_{\mathrm{rms}}$ directly from the second moments of $|f(t)|^2$ and $|F(\omega)|^2$ to prove that each is smaller than the curve's Gaussian parameter by $\sqrt{2}$ and that $\Delta t_{\mathrm{rms}}\,\Delta\omega_{\mathrm{rms}} = \tfrac12$. Then perform a **limit check** on the supergaussian family $f_p(t) = e^{-|t/\sigma|^p}$ as $p \to \infty$ (approaching a sharp-edged rectangular pulse): explain what happens to $\Delta\omega_{\mathrm{rms}}$ and why the rectangle is a badly behaved member of this family.
+        solution:
+          - kind: law
+            text: >-
+              Because both $|f(t)|^2 = e^{-t^2/\sigma^2}$ and $|F(\omega)|^2 = 2\pi\sigma^2 e^{-\sigma^2\omega^2}$ are even, their centroids are zero and $(\Delta t_{\mathrm{rms}})^2 = \dfrac{\int_{-\infty}^{\infty} t^2|f(t)|^2\,\mathrm{d}t}{\int_{-\infty}^{\infty} |f(t)|^2\,\mathrm{d}t}$, with the analogous ratio for $(\Delta\omega_{\mathrm{rms}})^2$.
+          - kind: manipulation
+            text: >-
+              Using $\int_{-\infty}^{\infty} e^{-\alpha x^2}\,\mathrm{d}x = \sqrt{\pi/\alpha}$ and differentiating with respect to $\alpha$ to get $\int_{-\infty}^{\infty} x^2 e^{-\alpha x^2}\,\mathrm{d}x = \dfrac{1}{2\alpha}\sqrt{\pi/\alpha}$, the ratio of the two integrals is simply $\dfrac{1}{2\alpha}$.
+              For $|f(t)|^2 = e^{-t^2/\sigma^2}$, $\alpha_t = 1/\sigma^2$, so $(\Delta t_{\mathrm{rms}})^2 = \dfrac{\sigma^2}{2} \implies \Delta t_{\mathrm{rms}} = \dfrac{\sigma}{\sqrt{2}}$.
+              For $|F(\omega)|^2 \propto e^{-\sigma^2\omega^2}$, $\alpha_\omega = \sigma^2$, so $(\Delta\omega_{\mathrm{rms}})^2 = \dfrac{1}{2\sigma^2} \implies \Delta\omega_{\mathrm{rms}} = \dfrac{1}{\sqrt{2}\,\sigma}$.
+              Multiplying gives $\Delta t_{\mathrm{rms}}\,\Delta\omega_{\mathrm{rms}} = \dfrac{\sigma}{\sqrt{2}}\cdot\dfrac{1}{\sqrt{2}\,\sigma} = \dfrac{1}{2}$.
+          - kind: limit
+            text: >-
+              As $p \to \infty$, $f_p(t) = e^{-|t/\sigma|^p}$ approaches a rectangular pulse of width $2\sigma$, whose transform approaches $2\sigma\,\operatorname{sinc}(\omega\sigma) = \dfrac{2\sin(\omega\sigma)}{\omega}$. Then $|F(\omega)|^2 \propto \dfrac{\sin^2(\omega\sigma)}{\omega^2}$, so the second-moment integrand $\omega^2|F(\omega)|^2 \propto \sin^2(\omega\sigma)$ does **not** decay as $|\omega| \to \infty$ — its integral diverges! Consequently $\Delta\omega_{\mathrm{rms}} \to \infty$ and $\Delta t_{\mathrm{rms}}\,\Delta\omega_{\mathrm{rms}} \to \infty$ as $p \to \infty$: jump discontinuities carry infinite RMS bandwidth. (Meanwhile for $p = 2$, taking $\sigma \to 0$ or $\sigma \to \infty$ sends one width to $0$ and the other to $\infty$ while keeping their product locked at $\tfrac12$.)
+          - kind: result
+            text: >-
+              $\Delta t_{\mathrm{rms}} = \sigma/\sqrt{2}$, $\Delta\omega_{\mathrm{rms}} = 1/(\sqrt{2}\,\sigma)$, and $\Delta t_{\mathrm{rms}}\,\Delta\omega_{\mathrm{rms}} = \tfrac12$ identically; in the rectangular limit $p \to \infty$, the $1/\omega^2$ tails of $\operatorname{sinc}^2$ make $\int \omega^2|F(\omega)|^2\,\mathrm{d}\omega$ diverge, so $\Delta\omega_{\mathrm{rms}} \to \infty$.
+        rubric:
+          - text: >-
+              Evaluates both second moments of $|f|^2$ and $|F|^2$ to obtain $\Delta t_{\mathrm{rms}} = \sigma/\sqrt{2}$ and $\Delta\omega_{\mathrm{rms}} = 1/(\sqrt{2}\,\sigma)$, confirming the $\sqrt{2}$ factor and product $\tfrac12$.
+            weight: 2
+          - text: >-
+              Identifies that $p \to \infty$ approaches a sharp-edged rectangle whose spectrum has $\operatorname{sinc}$ tails ($|F|^2 \propto \sin^2(\omega\sigma)/\omega^2$).
+          - text: >-
+              Shows that $\omega^2|F(\omega)|^2 \propto \sin^2(\omega\sigma)$ fails to decay, causing $\Delta\omega_{\mathrm{rms}}$ and the product to diverge as $p \to \infty$.
+
+  - id: Q-4-bagrut-2
+    type: bagrut
+    level: bagrut
+    title: >-
+      Scaling, shift, and modulation theorems
+    prompt: >-
+      Fourier analysis rarely requires evaluating new integrals from scratch: three structural theorems — time scaling, time shift, and modulation — transform the pair zoo into a toolkit for composite signals. Let $p_a(t) = \operatorname{rect}(t/a)$ denote a rectangular pulse of height $1$ and full width $a$ centred at $t = 0$, whose transform is $P_a(\omega) = a\,\operatorname{sinc}(\omega a/2)$.
+    parts:
+      - label: a
+        type: mc
+        points: 4
+        objectives: [OBJ-4.1-2, OBJ-4.1-6]
+        prompt: >-
+          A rectangular pulse of width $a$ is delayed by $t_0 = 3a$: $h(t) = p_a(t - 3a)$. How does its Fourier transform $H(\omega)$ compare with $P_a(\omega)$?
+        choices:
+          - text: >-
+              $|H(\omega)| = |P_a(\omega)|$ everywhere, while the transform acquires a linear phase factor $e^{-3\ii\omega a}$.
+            correct: true
+            feedback: >-
+              Right. By the shift theorem, delaying by $t_0 = 3a$ multiplies $P_a(\omega)$ by $e^{-\ii\omega(3a)}$. Because $|e^{-3\ii\omega a}| = 1$, the magnitude spectrum is unchanged and the entire delay lives in the phase slope $-3a$.
+          - text: >-
+              $H(\omega)$ is shifted along the frequency axis to $\omega = 3a$: $H(\omega) = P_a(\omega - 3a)$.
+            feedback: >-
+              A shift in **frequency** corresponds to multiplying by $e^{+\ii\omega_0 t}$ in time (modulation). A shift in **time** multiplies the spectrum by a pure phase factor $e^{-\ii\omega t_0}$ without moving its magnitude peak.
+          - text: >-
+              $|H(\omega)|$ becomes $3$ times narrower because the pulse arrives $3a$ later.
+            feedback: >-
+              Width in frequency is set by the pulse's **duration** $a$, not by **when** it arrives ($t_0 = 3a$). Delaying a pulse changes only its spectral phase.
+          - text: >-
+              $H(\omega) = P_a(\omega)$ identically, because the Fourier transform is insensitive to time shifts.
+            feedback: >-
+              The **magnitude** $|F(\omega)|$ is insensitive to time shifts, not the full complex transform $F(\omega)$. Dropping $e^{-3\ii\omega a}$ would collapse the reconstructed pulse back to $t = 0$.
+            misconception: MC-ft-discards-time
+
+      - label: b
+        type: numeric
+        points: 5
+        objectives: [OBJ-4.1-2, OBJ-4.1-3]
+        prompt: >-
+          A baseband Gaussian message $m(t) = e^{-t^2/(2\sigma^2)}$ with $\sigma = 2.0\,\mathrm{ms}$ is amplitude-modulated onto a high-frequency radio carrier at $f_c = 1.0\,\mathrm{MHz}$: $s(t) = m(t)\cos(2\pi f_c t)$. Using the modulation theorem and the Gaussian pair, what is the peak spectral height $|S(2\pi f_c)|$ at the positive carrier frequency (in $\mathrm{ms}$)?
+        answer: 2.51
+        unit: ms
+        tolerance: 0.03
+        correctFeedback: >-
+          The baseband transform is $M(\omega) = \sqrt{2\pi}\,\sigma\,e^{-\sigma^2\omega^2/2}$, whose peak is $M(0) = \sqrt{2\pi}(2.0\,\mathrm{ms}) = 5.013\,\mathrm{ms}$. Multiplying by $\cos(\omega_c t)$ splits $M(\omega)$ into two half-height copies at $\pm\omega_c$: $S(\omega) = \tfrac12 M(\omega - \omega_c) + \tfrac12 M(\omega + \omega_c)$. Since $\sigma\omega_c \gg 1$, the opposite copy is negligible at $+\omega_c$, giving $|S(\omega_c)| = \tfrac12 M(0) = \sqrt{\pi/2}\,(2.0\,\mathrm{ms}) = 2.51\,\mathrm{ms}$.
+        wrongFeedback: >-
+          First compute $M(0) = \sqrt{2\pi}\,\sigma$ for the Gaussian baseband signal, then apply the modulation theorem $S(\omega) = \tfrac12[M(\omega - \omega_c) + M(\omega + \omega_c)]$ at $\omega = +\omega_c$.
+        commonWrong:
+          - value: 5.01
+            feedback: >-
+              $5.01\,\mathrm{ms} = \sqrt{2\pi}\,\sigma$ is the unmodulated baseband peak $M(0)$. Modulation by $\cos\omega_c t = \tfrac12(e^{\ii\omega_c t} + e^{-\ii\omega_c t})$ splits the spectrum into **two** copies at $\pm\omega_c$, each at **half** height: $2.51\,\mathrm{ms}$.
+          - value: 1
+            feedback: >-
+              $1.0\,\mathrm{ms} = \tfrac12\sigma$ omits the $\sqrt{2\pi}$ factor in the Gaussian transform $M(0) = \sqrt{2\pi}\,\sigma$. Multiply by $\sqrt{2\pi}$ to get $\tfrac12\sqrt{2\pi}\,\sigma = 2.51\,\mathrm{ms}$.
+          - value: 0.5
+            feedback: >-
+              $0.5$ is the dimensionless ratio $|S(\omega_c)|/M(0)$. Multiply by $M(0) = \sqrt{2\pi}(2.0\,\mathrm{ms}) = 5.013\,\mathrm{ms}$ to get $2.51\,\mathrm{ms}$.
+
+      - label: c
+        type: open
+        points: 8
+        objectives: [OBJ-4.1-1, OBJ-4.1-2, OBJ-4.1-6]
+        prompt: >-
+          Prove both the **scaling theorem** (if $g(t) = f(at)$ for $a > 0$, then $G(\omega) = \dfrac{1}{a}F(\omega/a)$) and the **shift theorem** (if $h(t) = f(t - t_0)$, then $H(\omega) = e^{-\ii\omega t_0}F(\omega)$) directly from the forward Fourier integral. State what happens to the total area $\int_{-\infty}^{\infty} |G(\omega)|\,\mathrm{d}\omega$ under scaling (and why that had to be so), and state what the shift theorem implies about reconstructing a signal from $|F(\omega)|$ alone.
+        solution:
+          - kind: law
+            text: >-
+              Forward transform: $F(\omega) = \int_{-\infty}^{\infty} f(t)e^{-\ii\omega t}\,\mathrm{d}t$.
+          - kind: manipulation
+            text: >-
+              **Scaling:** For $g(t) = f(at)$ ($a > 0$), substitute $u = at$, so $t = u/a$ and $\mathrm{d}t = \mathrm{d}u/a$ (limits remain $-\infty$ to $+\infty$ since $a > 0$):
+              $G(\omega) = \int_{-\infty}^{\infty} f(at)e^{-\ii\omega t}\,\mathrm{d}t = \dfrac{1}{a}\int_{-\infty}^{\infty} f(u)e^{-\ii(\omega/a)u}\,\mathrm{d}u = \dfrac{1}{a}F(\omega/a)$.
+              **Shift:** For $h(t) = f(t - t_0)$, substitute $u = t - t_0$, so $t = u + t_0$ and $\mathrm{d}t = \mathrm{d}u$:
+              $H(\omega) = \int_{-\infty}^{\infty} f(t - t_0)e^{-\ii\omega t}\,\mathrm{d}t = e^{-\ii\omega t_0}\int_{-\infty}^{\infty} f(u)e^{-\ii\omega u}\,\mathrm{d}u = e^{-\ii\omega t_0}F(\omega)$.
+          - kind: formula
+            text: >-
+              Under scaling, $\int_{-\infty}^{\infty} |G(\omega)|\,\mathrm{d}\omega = \int_{-\infty}^{\infty} \dfrac{1}{a}|F(\omega/a)|\,\mathrm{d}\omega = \int_{-\infty}^{\infty} |F(v)|\,\mathrm{d}v$ (setting $v = \omega/a$, $\mathrm{d}\omega = a\,\mathrm{d}v$): the area is **invariant**, which had to hold because stretching frequency by $a$ lowers peak height by $1/a$ so that $g(0) = \dfrac{1}{2\pi}\int G(\omega)\,\mathrm{d}\omega = f(0)$ stays unchanged. From the shift theorem, $|H(\omega)| = |e^{-\ii\omega t_0}||F(\omega)| = |F(\omega)|$ is completely blind to $t_0$, proving that $|F(\omega)|$ alone cannot locate a signal in time (and more generally cannot uniquely reconstruct $f(t)$ without $\arg F(\omega)$).
+          - kind: result
+            text: >-
+              $G(\omega) = \dfrac{1}{a}F(\omega/a)$ (with $\int |G|\,\mathrm{d}\omega$ invariant) and $H(\omega) = e^{-\ii\omega t_0}F(\omega)$ (making $|F(\omega)|$ blind to time shifts, so phase is essential for reconstruction).
+        rubric:
+          - text: >-
+              Proves $G(\omega) = \dfrac{1}{a}F(\omega/a)$ via substitution $u = at$ and proves $H(\omega) = e^{-\ii\omega t_0}F(\omega)$ via $u = t - t_0$.
+            weight: 2
+          - text: >-
+              Shows that $\int_{-\infty}^{\infty} |G(\omega)|\,\mathrm{d}\omega$ is invariant under scaling and connects it to $g(0) = f(0)$ (area-height conservation).
+          - text: >-
+              Deduces $|H(\omega)| = |F(\omega)|$ and explains that magnitude alone cannot determine when a signal occurred or reconstruct it uniquely.
+
+      - label: d
+        type: open
+        points: 8
+        objectives: [OBJ-4.1-2, OBJ-4.1-3]
+        prompt: >-
+          Consider a double rectangular pulse made of two identical pulses of width $a$ centred at $t = -d/2$ and $t = +d/2$ ($d \ge a$): $w(t) = p_a(t + d/2) + p_a(t - d/2)$. Using linearity and the shift theorem alone (no new integrals), derive $W(\omega)$ in closed form, identify its envelope and interference factor, and perform **two limit checks**: $d \to a$ (the two pulses touch) and $d \gg a$ (widely separated double pulse).
+        solution:
+          - kind: law
+            text: >-
+              Linearity and the shift theorem give $\mathcal{F}[p_a(t \pm d/2)] = e^{\pm \ii\omega d/2}P_a(\omega)$, with $P_a(\omega) = a\,\operatorname{sinc}(\omega a/2)$.
+          - kind: manipulation
+            text: >-
+              Summing the two shifted transforms and applying Euler's identity:
+              $W(\omega) = P_a(\omega)\left(e^{+\ii\omega d/2} + e^{-\ii\omega d/2}\right) = 2P_a(\omega)\cos\!\left(\dfrac{\omega d}{2}\right) = 2a\,\operatorname{sinc}\!\left(\dfrac{\omega a}{2}\right)\cos\!\left(\dfrac{\omega d}{2}\right)$.
+              Here $2a\,\operatorname{sinc}(\omega a/2)$ is the single-pulse diffraction envelope (first zero at $\omega = 2\pi/a$) and $\cos(\omega d/2)$ is the two-pulse interference modulation (fringe spacing $\Delta\omega = 2\pi/d$).
+          - kind: limit
+            text: >-
+              (1) Touching limit $d \to a$: using $\sin(\omega a/2)\cos(\omega a/2) = \tfrac12\sin(\omega a)$,
+              $W(\omega) \to 2a\,\dfrac{\sin(\omega a/2)}{\omega a/2}\cos\!\left(\dfrac{\omega a}{2}\right) = 2a\,\dfrac{\sin(\omega a)}{\omega a} = 2a\,\operatorname{sinc}(\omega a) = P_{2a}(\omega)$,
+              which is **identically** the transform of a single rectangular pulse of full width $2a$!
+              (2) Well-separated limit $d \gg a$: the cosine oscillates rapidly with spacing $\Delta\omega = 2\pi/d \ll 2\pi/a$, packing many interference fringes inside the broad single-pulse $\operatorname{sinc}$ envelope (the exact time-domain analogue of Young's double-slit diffraction pattern).
+          - kind: result
+            text: >-
+              $W(\omega) = 2a\,\operatorname{sinc}(\omega a/2)\cos(\omega d/2)$, reducing identically to $P_{2a}(\omega)$ at $d = a$ and showing fine $\Delta\omega = 2\pi/d$ fringes inside a broad $\operatorname{sinc}$ envelope for $d \gg a$.
+        rubric:
+          - text: >-
+              Applies linearity and the shift theorem to obtain $W(\omega) = 2a\,\operatorname{sinc}(\omega a/2)\cos(\omega d/2)$ without new integration.
+            weight: 2
+          - text: >-
+              Verifies the touching limit $d \to a$ via the double-angle identity to recover $P_{2a}(\omega) = 2a\,\operatorname{sinc}(\omega a)$.
+          - text: >-
+              Interprets the $d \gg a$ limit as fine interference fringes of spacing $2\pi/d$ modulated by the broader single-pulse envelope.
+
+  - id: Q-4-bagrut-3
+    type: bagrut
+    level: bagrut
+    title: >-
+      Linewidths, lifetimes, and Parseval's theorem
+    prompt: >-
+      An excited atomic state decays exponentially after excitation at $t = 0$, emitting a wave packet whose complex envelope (in the frame rotating at the transition frequency) is the one-sided exponential $f(t) = e^{-t/\tau}\,\Theta(t)$, where $\Theta(t)$ is the Heaviside step function and $\tau > 0$ is the amplitude decay time.
+    parts:
+      - label: a
+        type: mc
+        points: 4
+        objectives: [OBJ-4.1-2]
+        prompt: >-
+          Under the course convention $F(\omega) = \int_{-\infty}^{\infty} f(t)e^{-\ii\omega t}\,\mathrm{d}t$, what are $F(\omega)$, $|F(\omega)|^2$, and the full width at half maximum (FWHM) $\Delta\omega_{\mathrm{FWHM}}$ of $|F(\omega)|^2$?
+        choices:
+          - text: >-
+              $F(\omega) = \dfrac{1}{1/\tau + \ii\omega}$, $|F(\omega)|^2 = \dfrac{1}{1/\tau^2 + \omega^2}$, a Lorentzian with $\Delta\omega_{\mathrm{FWHM}} = \dfrac{2}{\tau}$.
+            correct: true
+            feedback: >-
+              Right. $\int_0^\infty e^{-(1/\tau + \ii\omega)t}\,\mathrm{d}t = (1/\tau + \ii\omega)^{-1}$. Its squared modulus peaks at $\omega = 0$ with value $\tau^2$ and drops to half maximum ($\tau^2/2$) at $\omega = \pm 1/\tau$, giving full width $\Delta\omega_{\mathrm{FWHM}} = 2/\tau$.
+          - text: >-
+              $F(\omega) = \dfrac{1}{1/\tau + \ii\omega}$, $|F(\omega)|^2 = \dfrac{1}{1/\tau^2 + \omega^2}$, with $\Delta\omega_{\mathrm{FWHM}} = \dfrac{1}{\tau}$.
+            feedback: >-
+              $1/\tau$ is the **half**-width at half maximum (from $\omega = 0$ to $\omega = +1/\tau$). The **full** width spans from $-1/\tau$ to $+1/\tau$, which is $2/\tau$.
+          - text: >-
+              $F(\omega) = \dfrac{1}{1/\tau - \ii\omega}$, $|F(\omega)|^2 = \dfrac{1}{(1/\tau - \omega)^2}$, peaking at $\omega = 1/\tau$.
+            feedback: >-
+              Remember $|a + \ii b|^2 = a^2 + b^2$, not $(a - b)^2$, and the forward transform has $e^{-\ii\omega t}$, putting $+\ii\omega$ in the denominator $1/\tau + \ii\omega$.
+          - text: >-
+              $F(\omega) = \tau\,e^{-\tau^2\omega^2/2}$, a Gaussian with FWHM proportional to $1/\tau$.
+            feedback: >-
+              Only a Gaussian transforms to a Gaussian; the one-sided exponential transforms to a Lorentzian with $1/\omega^2$ intensity tails.
+
+      - label: b
+        type: numeric
+        points: 5
+        objectives: [OBJ-4.1-2, OBJ-4.1-4]
+        prompt: >-
+          Suppose the amplitude decay time is $\tau = 2.0\,\mathrm{ns}$ ($2.0 \times 10^{-9}\,\mathrm{s}$). What is the natural full width at half maximum (FWHM) linewidth $\Delta f_{\mathrm{FWHM}} = \Delta\omega_{\mathrm{FWHM}}/(2\pi)$ of $|F(\omega)|^2$, in $\mathrm{MHz}$?
+        answer: 159
+        unit: MHz
+        tolerance: 0.03
+        correctFeedback: >-
+          $\Delta\omega_{\mathrm{FWHM}} = \dfrac{2}{\tau} = \dfrac{2}{2.0 \times 10^{-9}\,\mathrm{s}} = 1.0 \times 10^9\,\mathrm{rad\,s^{-1}}$, so $\Delta f_{\mathrm{FWHM}} = \dfrac{\Delta\omega_{\mathrm{FWHM}}}{2\pi} = \dfrac{1}{\pi\tau} = \dfrac{1.0 \times 10^9}{2\pi}\,\mathrm{Hz} \approx 159\,\mathrm{MHz}$. (At room temperature, thermal Doppler broadening in a gas is typically $\sim 1\,\mathrm{GHz}$, dominating this natural width.)
+        wrongFeedback: >-
+          Compute $\Delta\omega_{\mathrm{FWHM}} = 2/\tau$ in $\mathrm{rad\,s^{-1}}$, divide by $2\pi$ to obtain $\Delta f_{\mathrm{FWHM}}$ in $\mathrm{Hz}$, and convert to $\mathrm{MHz}$ ($10^6\,\mathrm{Hz}$).
+        commonWrong:
+          - value: 79.6
+            feedback: >-
+              $79.6\,\mathrm{MHz} = 1/(2\pi\tau)$ uses the **half**-width $1/\tau$ instead of the **full** width $\Delta\omega_{\mathrm{FWHM}} = 2/\tau$ of $|F(\omega)|^2$ for $f(t) = e^{-t/\tau}\Theta(t)$. Multiply by $2$ to get $159\,\mathrm{MHz}$.
+          - value: 1000
+            feedback: >-
+              $1000 \times 10^6\,\mathrm{rad\,s^{-1}} = 2/\tau$ is the **angular** linewidth $\Delta\omega_{\mathrm{FWHM}}$. Divide by $2\pi$ to convert to $\mathrm{MHz}$: $159\,\mathrm{MHz}$.
+          - value: 500
+            feedback: >-
+              $500 \times 10^6\,\mathrm{rad\,s^{-1}} = 1/\tau$ is the angular half-width. Convert the full width $2/\tau$ to cyclic frequency by dividing by $2\pi$: $159\,\mathrm{MHz}$.
+
+      - label: c
+        type: open
+        points: 8
+        objectives: [OBJ-4.1-1, OBJ-4.1-2]
+        prompt: >-
+          Apply Parseval's theorem $\int_{-\infty}^{\infty} |f(t)|^2\,\mathrm{d}t = \dfrac{1}{2\pi}\int_{-\infty}^{\infty} |F(\omega)|^2\,\mathrm{d}\omega$ to $f(t) = e^{-t/\tau}\Theta(t)$ to evaluate the definite integral $I = \int_{-\infty}^{\infty} \dfrac{\mathrm{d}\omega}{1/\tau^2 + \omega^2}$ without contour integration or trigonometric substitution. Check the dimensions of your result and verify it against the elementary $\arctan$ antiderivative.
+        solution:
+          - kind: law
+            text: >-
+              Parseval's theorem states $\int_{-\infty}^{\infty} |f(t)|^2\,\mathrm{d}t = \dfrac{1}{2\pi}\int_{-\infty}^{\infty} |F(\omega)|^2\,\mathrm{d}\omega$, with $f(t) = e^{-t/\tau}\Theta(t)$ and $|F(\omega)|^2 = \dfrac{1}{1/\tau^2 + \omega^2}$.
+          - kind: manipulation
+            text: >-
+              Evaluate the elementary time-domain energy integral:
+              $\int_{-\infty}^{\infty} |f(t)|^2\,\mathrm{d}t = \int_0^{\infty} e^{-2t/\tau}\,\mathrm{d}t = \left[-\dfrac{\tau}{2}e^{-2t/\tau}\right]_0^{\infty} = \dfrac{\tau}{2}$.
+              Set this equal to the frequency-domain side of Parseval:
+              $\dfrac{\tau}{2} = \dfrac{1}{2\pi}\int_{-\infty}^{\infty} \dfrac{\mathrm{d}\omega}{1/\tau^2 + \omega^2} = \dfrac{I}{2\pi} \implies I = 2\pi\cdot\dfrac{\tau}{2} = \pi\tau$.
+              Cross-check with $\arctan$: $\int_{-\infty}^{\infty} \dfrac{\mathrm{d}\omega}{a^2 + \omega^2} = \left[\dfrac{1}{a}\arctan\!\left(\dfrac{\omega}{a}\right)\right]_{-\infty}^{\infty} = \dfrac{\pi}{a} = \pi\tau$ for $a = 1/\tau$.
+          - kind: units
+            text: >-
+              In $I = \int \dfrac{\mathrm{d}\omega}{1/\tau^2 + \omega^2}$, the numerator has units $\mathrm{s^{-1}}$ and the denominator has units $\mathrm{s^{-2}}$, so $[I] = \mathrm{s^{-1}}/\mathrm{s^{-2}} = \mathrm{s}$, matching $[\pi\tau] = \mathrm{s}$.
+          - kind: result
+            text: >-
+              $I = \int_{-\infty}^{\infty} \dfrac{\mathrm{d}\omega}{1/\tau^2 + \omega^2} = \pi\tau$, verified both dimensionally and via $\arctan$.
+        rubric:
+          - text: >-
+              Computes the time-domain integral $\int_0^\infty e^{-2t/\tau}\,\mathrm{d}t = \tau/2$ correctly.
+          - text: >-
+              Equates $\tau/2 = \dfrac{1}{2\pi}I$ via Parseval's theorem (with the $1/(2\pi)$ factor on the right side) to obtain $I = \pi\tau$.
+            weight: 2
+          - text: >-
+              Verifies the dimensions $[I] = \mathrm{s}$ and checks agreement with the $\arctan$ antiderivative.
+
+      - label: d
+        type: open
+        points: 8
+        objectives: [OBJ-4.1-2, OBJ-4.1-3]
+        prompt: >-
+          A spectrometer records a measured intensity profile $M(\omega) = (L_1 * L_2)(\omega)$ that is the convolution of a true Lorentzian spectral line $L_1(\omega)$ (FWHM $\Gamma_1$) with a Lorentzian instrument function $L_2(\omega)$ (FWHM $\Gamma_2$). Using the Fourier pair $e^{-\Gamma|t|/2} \leftrightarrow \dfrac{\Gamma}{\omega^2 + (\Gamma/2)^2}$ and the convolution theorem, prove that $M(\omega)$ is again a Lorentzian with FWHM $\Gamma_{\mathrm{meas}} = \Gamma_1 + \Gamma_2$. Contrast this with the convolution of two Gaussians (widths $\sigma_1, \sigma_2$), and perform a **limit check** for $\Gamma_2 \ll \Gamma_1$ (high-resolution spectrometer) and $\Gamma_2 \gg \Gamma_1$ (instrument-limited measurement).
+        solution:
+          - kind: law
+            text: >-
+              By the convolution theorem in frequency, convolving two frequency functions corresponds to multiplying their inverse Fourier transforms in time: $\mathcal{F}^{-1}[L_1 * L_2](t) = 2\pi\,\ell_1(t)\,\ell_2(t)$, where a normalised Lorentzian $L_\Gamma(\omega) = \dfrac{\Gamma/(2\pi)}{\omega^2 + (\Gamma/2)^2}$ has inverse transform $\ell_\Gamma(t) = \dfrac{1}{2\pi}e^{-\Gamma|t|/2}$.
+          - kind: manipulation
+            text: >-
+              Multiplying the two time-domain exponentials yields
+              $2\pi\,\ell_{\Gamma_1}(t)\,\ell_{\Gamma_2}(t) = \dfrac{1}{2\pi}e^{-\Gamma_1|t|/2}\,e^{-\Gamma_2|t|/2} = \dfrac{1}{2\pi}e^{-(\Gamma_1 + \Gamma_2)|t|/2}$.
+              Taking the forward Fourier transform immediately gives the normalised Lorentzian of FWHM $\Gamma_{\mathrm{meas}} = \Gamma_1 + \Gamma_2$:
+              $M(\omega) = \dfrac{(\Gamma_1 + \Gamma_2)/(2\pi)}{\omega^2 + [(\Gamma_1 + \Gamma_2)/2]^2}$.
+              By contrast, for two Gaussians $e^{-\omega^2/(2\sigma_1^2)}$ and $e^{-\omega^2/(2\sigma_2^2)}$, the time-domain exponentials are quadratic ($e^{-\sigma_1^2 t^2/2}e^{-\sigma_2^2 t^2/2} = e^{-(\sigma_1^2+\sigma_2^2)t^2/2}$), so Gaussian widths add in **quadrature**: $\sigma_{\mathrm{meas}} = \sqrt{\sigma_1^2 + \sigma_2^2}$. (Note: Gaussian convolution generalises to any finite-variance lineshape via the Central Limit Theorem, whereas linear Lorentzian addition is specific to infinite-variance Cauchy/Lorentzian tails.)
+          - kind: limit
+            text: >-
+              (1) High-resolution limit $\Gamma_2 \ll \Gamma_1$: $L_2(\omega) \to \delta(\omega)$ and $\Gamma_{\mathrm{meas}} = \Gamma_1 + \Gamma_2 \to \Gamma_1$, so the spectrometer recovers the true atomic linewidth faithfully.
+              (2) Instrument-limited regime $\Gamma_2 \gg \Gamma_1$: $\Gamma_{\mathrm{meas}} \approx \Gamma_2$, so the recorded peak simply mirrors the spectrometer's own response and hides the narrower true line unless deconvolved.
+          - kind: result
+            text: >-
+              Convolving two Lorentzians gives a Lorentzian of FWHM $\Gamma_{\mathrm{meas}} = \Gamma_1 + \Gamma_2$ (linear addition, unlike Gaussian quadrature $\sqrt{\sigma_1^2 + \sigma_2^2}$), approaching $\Gamma_1$ for $\Gamma_2 \ll \Gamma_1$ and $\Gamma_2$ for $\Gamma_2 \gg \Gamma_1$.
+        rubric:
+          - text: >-
+              Uses the inverse transform pair $e^{-\Gamma|t|/2} \leftrightarrow \Gamma/[\omega^2 + (\Gamma/2)^2]$ and multiplies the two exponentials in time via the convolution theorem.
+            weight: 2
+          - text: >-
+              Concludes that the result is a Lorentzian with $\Gamma_{\mathrm{meas}} = \Gamma_1 + \Gamma_2$ and contrasts linear addition against Gaussian quadrature addition $\sqrt{\sigma_1^2 + \sigma_2^2}$.
+          - text: >-
+              Checks both physical limits $\Gamma_2 \ll \Gamma_1$ (true line resolved) and $\Gamma_2 \gg \Gamma_1$ (instrument-limited).
+
+  - id: Q-4-bagrut-4
+    type: bagrut
+    level: bagrut
+    title: >-
+      Sampling, spectral leakage, and sinc reconstruction
+    prompt: >-
+      An experimentalist digitises a continuous voltage signal at sampling rate $f_s = 1000\,\mathrm{Hz}$ ($\Delta t = 1.0\,\mathrm{ms}$) for a finite window of duration $T = 0.50\,\mathrm{s}$ ($N = 500$ samples), and computes the scaled DFT $F(\omega_k) \approx \Delta t\sum_{n=0}^{N-1} x_n e^{-2\pi\ii kn/N}$ with grid bin spacing $\Delta f_{\mathrm{bin}} = 1/T = 2.0\,\mathrm{Hz}$.
+    parts:
+      - label: a
+        type: numeric
+        points: 4
+        objectives: [OBJ-4.1-5]
+        prompt: >-
+          A pure sinusoidal interference tone at $f = 620\,\mathrm{Hz}$ enters the digitiser without an anti-aliasing low-pass filter. At what apparent frequency (in $\mathrm{Hz}$) does this interference peak appear in the positive-frequency FFT spectrum?
+        answer: 380
+        unit: Hz
+        tolerance: 0.03
+        correctFeedback: >-
+          The Nyquist frequency is $f_{\mathrm{N}} = f_s/2 = 500\,\mathrm{Hz}$. Since $620\,\mathrm{Hz}$ lies $120\,\mathrm{Hz}$ above Nyquist, the periodic spectral copy shifted by $-f_s$ lands at $620 - 1000 = -380\,\mathrm{Hz}$, appearing on the positive axis at $f_{\mathrm{alias}} = 1000 - 620 = 380\,\mathrm{Hz}$.
+        wrongFeedback: >-
+          Compare $620\,\mathrm{Hz}$ against $f_{\mathrm{N}} = f_s/2 = 500\,\mathrm{Hz}$ and fold it back across Nyquist: $f_{\mathrm{alias}} = f_s - f$.
+        commonWrong:
+          - value: 620
+            feedback: >-
+              $620\,\mathrm{Hz} > f_{\mathrm{N}} = 500\,\mathrm{Hz}$, so it cannot be represented at $620\,\mathrm{Hz}$ in samples taken at $f_s = 1000\,\mathrm{Hz}$; it folds down to $1000 - 620 = 380\,\mathrm{Hz}$.
+          - value: 500
+            feedback: >-
+              $500\,\mathrm{Hz}$ is the Nyquist frequency $f_s/2$, not the aliased frequency of $620\,\mathrm{Hz}$. Fold across $500\,\mathrm{Hz}$ to get $380\,\mathrm{Hz}$.
+          - value: 120
+            feedback: >-
+              $120\,\mathrm{Hz} = 620 - 500$ is the excess above Nyquist. Fold $120\,\mathrm{Hz}$ **downward** from $500\,\mathrm{Hz}$ to obtain $500 - 120 = 380\,\mathrm{Hz}$.
+
+      - label: b
+        type: mc
+        points: 5
+        objectives: [OBJ-4.1-5]
+        prompt: >-
+          Now two genuine sub-Nyquist tones at $f_1 = 200.0\,\mathrm{Hz}$ and $f_2 = 201.0\,\mathrm{Hz}$ ($\Delta f = 1.0\,\mathrm{Hz}$) are recorded in the $T = 0.50\,\mathrm{s}$ window ($\Delta f_{\mathrm{bin}} = 2.0\,\mathrm{Hz}$), so they blur into a single peak. Which action genuinely resolves them into two distinct peaks?
+        choices:
+          - text: >-
+              Extend the real recording duration to at least $T \ge 1.0\,\mathrm{s}$ (for example $T = 1.5\,\mathrm{s}$ or $2.0\,\mathrm{s}$) so the window's main-lobe width $1/T$ drops below $1.0\,\mathrm{Hz}$.
+            correct: true
+            feedback: >-
+              Right. True frequency resolution is fixed by the real observation window ($\Delta f \sim 1/T$). Only recording longer narrows the $\operatorname{sinc}$ main lobe enough to separate tones $1.0\,\mathrm{Hz}$ apart.
+          - text: >-
+              Zero-pad the $0.50\,\mathrm{s}$ record to $4.0\,\mathrm{s}$ ($N = 4000$ samples) so the plotted bin spacing becomes $0.25\,\mathrm{Hz}$.
+            feedback: >-
+              Zero-padding interpolates the **same** $0.50\,\mathrm{s}$ $\operatorname{sinc}$-broadened spectrum onto a finer grid without narrowing the $2.0\,\mathrm{Hz}$ main lobe; the two tones stay merged.
+            misconception: MC-zero-pad-adds-resolution
+          - text: >-
+              Double the sampling rate to $f_s = 2000\,\mathrm{Hz}$ while keeping the recording duration $T = 0.50\,\mathrm{s}$.
+            feedback: >-
+              Raising $f_s$ doubles the Nyquist ceiling (to $1000\,\mathrm{Hz}$) without changing $T$, so the bin spacing $1/T = 2.0\,\mathrm{Hz}$ and the main-lobe width are unchanged.
+          - text: >-
+              Apply a Hann window to the $0.50\,\mathrm{s}$ record, which cuts the main-lobe width in half.
+            feedback: >-
+              A Hann window suppresses sidelobes dramatically, **but** it roughly **doubles** the main-lobe width — trading resolution for leakage control, not improving resolution.
+
+      - label: c
+        type: open
+        points: 8
+        objectives: [OBJ-4.1-3, OBJ-4.1-5]
+        prompt: >-
+          Explain **spectral leakage** from the multiplication-in-time $\leftrightarrow$ convolution-in-frequency theorem. Show why an on-grid pure cosine ($f = m/T$, integer $m$) has zero leakage at all other DFT bins, whereas a half-bin-offset cosine ($f = (m + \tfrac12)/T$) drops in peak amplitude by the factor $|\operatorname{sinc}(\pi/2)| = 2/\pi \approx 0.637$ at the two adjacent bins. State the exact trade-off made when switching from a rectangular window to a Hann window.
+        solution:
+          - kind: law
+            text: >-
+              Recording for a finite duration $T$ multiplies the infinite signal by a rectangular window $p_T(t)$ of transform $P_T(\omega) = T\,\operatorname{sinc}(\omega T/2) = T\,\dfrac{\sin(\pi f T)}{\pi f T}$. By the convolution theorem, the measured spectrum is the true spectrum convolved with $P_T(\omega)/(2\pi)$.
+          - kind: manipulation
+            text: >-
+              A pure tone at frequency $f_0$ has a delta spike smeared into a $\operatorname{sinc}$ centred on $f_0$, sampled by the DFT at bins $f_k = k/T$: the normalised height at bin $k$ is $\left|\operatorname{sinc}\!\big(\pi(f_k - f_0)T\big)\right| = \left|\dfrac{\sin[\pi(k - f_0 T)]}{\pi(k - f_0 T)}\right|$.
+              When $f_0 = m/T$ (on-grid), $f_0 T = m$ is an integer: at $k = m$ the height is $1$, and at every other bin $k \ne m$ we have $\sin[\pi(k - m)] = 0$, so **every** other DFT bin sits exactly on a zero of the $\operatorname{sinc}$ (no visible leakage).
+          - kind: substitution
+            text: >-
+              When $f_0 = (m + \tfrac12)/T$ (halfway between bins $m$ and $m+1$), the two nearest bins sit at $k - f_0 T = \pm\tfrac12$, giving peak amplitude
+              $\left|\operatorname{sinc}\!\left(\pm\dfrac{\pi}{2}\right)\right| = \dfrac{\sin(\pi/2)}{\pi/2} = \dfrac{2}{\pi} \approx 0.637$
+              (a $36.3\%$ drop, with the remaining energy spilled across all other bins along the $1/|k - f_0 T|$ sidelobes).
+              Switching to a Hann window tapers the abrupt record ends smoothly to zero, slashing sidelobes (first sidelobe drops from $-13\,\mathrm{dB}$ to $-31.5\,\mathrm{dB}$, decaying as $1/\omega^3$ instead of $1/\omega$) at the cost of roughly **doubling** the main-lobe width (half the frequency resolution).
+          - kind: result
+            text: >-
+              Finite-window multiplication convolves the spectrum with a $\operatorname{sinc}$: on-grid tones hit the $\operatorname{sinc}$ zeros at every other bin, half-bin tones fall to $2/\pi \approx 0.637$ with $1/|\delta f|$ leakage tails, and a Hann window trades $\sim 2\times$ wider main lobe for drastically lower sidelobes.
+        rubric:
+          - text: >-
+              Connects finite-time recording (multiplying by a rect) via the convolution theorem to convolving the true spectrum with a $\operatorname{sinc}$ of zero spacing $1/T$.
+          - text: >-
+              Explains zero bin-to-bin leakage for $f_0 = m/T$ and derives the exact half-bin amplitude factor $|\operatorname{sinc}(\pi/2)| = 2/\pi \approx 0.637$.
+            weight: 2
+          - text: >-
+              States the Hann-window trade-off accurately: much lower sidelobes paid for by a roughly doubled main-lobe width.
+
+      - label: d
+        type: open
+        points: 8
+        objectives: [OBJ-4.1-5, OBJ-4.1-6]
+        prompt: >-
+          A continuous signal $f(t)$ band-limited strictly below Nyquist ($F(\omega) = 0$ for $|\omega| \ge \pi/\Delta t$) can be reconstructed everywhere from its samples $f(n\Delta t)$ by Whittaker–Shannon $\operatorname{sinc}$ interpolation: $f(t) = \sum_{n=-\infty}^{\infty} f(n\Delta t)\,\operatorname{sinc}\!\left(\dfrac{\pi(t - n\Delta t)}{\Delta t}\right)$. Explain how this formula follows from the comb-and-low-pass-filter picture using the convolution theorem, and perform **two limit checks**: (i) evaluating the sum at a sample point $t = m\Delta t$, and (ii) feeding the routine a chirp whose instantaneous frequency sweeps upward past $f_{\mathrm{N}} = 1/(2\Delta t)$ — state precisely when exact recovery fails and why.
+        solution:
+          - kind: law
+            text: >-
+              Sampling multiplies $f(t)$ by the impulse comb $\sum_n \delta(t - n\Delta t)$, which by the convolution theorem replicates $F(\omega)$ periodically at spacing $\omega_s = 2\pi/\Delta t$: $F_s(\omega) = \dfrac{1}{\Delta t}\sum_{k=-\infty}^{\infty} F(\omega - k\omega_s)$.
+          - kind: manipulation
+            text: >-
+              Because $F(\omega) = 0$ for $|\omega| \ge \pi/\Delta t$, the spectral replicas do **not** overlap. Multiplying $F_s(\omega)$ by an ideal low-pass rectangular filter $H(\omega) = \Delta t\,\operatorname{rect}\!\left(\dfrac{\omega}{2\pi/\Delta t}\right)$ isolates the central copy $F(\omega)$ **exactly**: $F(\omega) = H(\omega)F_s(\omega)$.
+              The inverse Fourier transform of $H(\omega)$ is $h(t) = \dfrac{\Delta t}{2\pi}\int_{-\pi/\Delta t}^{\pi/\Delta t} e^{\ii\omega t}\,\mathrm{d}\omega = \operatorname{sinc}\!\left(\dfrac{\pi t}{\Delta t}\right)$.
+              By the convolution theorem, multiplying in frequency equals convolving in time with $h(t)$:
+              $f(t) = \left(h * \sum_{n=-\infty}^{\infty} f(n\Delta t)\,\delta(\cdot - n\Delta t)\right)(t) = \sum_{n=-\infty}^{\infty} f(n\Delta t)\,\operatorname{sinc}\!\left(\dfrac{\pi(t - n\Delta t)}{\Delta t}\right)$.
+          - kind: limit
+            text: >-
+              (i) At any sample instant $t = m\Delta t$, the argument is $\pi(m - n)$, so $\operatorname{sinc}(\pi(m - n)) = \delta_{mn}$ ($1$ for $n = m$, $0$ for every $n \ne m$), reducing the sum identically to $f(m\Delta t)$ while smoothly interpolating every instant in between.
+              (ii) For an upward-sweeping chirp, exact recovery holds while the instantaneous frequency remains below $f_{\mathrm{N}} = 1/(2\Delta t)$ and fails **at the exact moment** the chirp crosses $f_{\mathrm{N}}$: beyond that instant, the adjacent spectral replicas spaced by $f_s = 1/\Delta t$ overlap inside $[-f_{\mathrm{N}}, +f_{\mathrm{N}}]$, so the low-pass filter passes the folded alias copy instead of the true signal, causing the reconstructed chirp to turn around and sweep downward in frequency with no warning in the samples.
+          - kind: result
+            text: >-
+              Low-pass filtering the comb-replicated spectrum in frequency is $\operatorname{sinc}$ convolution in time, giving $f(t) = \sum_n f(n\Delta t)\,\operatorname{sinc}(\pi(t - n\Delta t)/\Delta t)$; it reproduces $f(m\Delta t)$ identically at sample times and breaks down the instant a chirp crosses $f_{\mathrm{N}} = 1/(2\Delta t)$ due to overlapping spectral replicas.
+        rubric:
+          - text: >-
+              Derives $\operatorname{sinc}$ interpolation from the comb picture: multiplying replicated $F_s(\omega)$ by a low-pass boxcar of width $2\pi/\Delta t$ becomes time convolution with $\operatorname{sinc}(\pi t/\Delta t)$.
+            weight: 2
+          - text: >-
+              Verifies the sample-point check $t = m\Delta t$ using $\operatorname{sinc}(\pi(m - n)) = \delta_{mn}$.
+          - text: >-
+              Pinpoints breakdown at the moment the chirp crosses $f_{\mathrm{N}} = 1/(2\Delta t)$ and explains it via overlap of the $f_s$-spaced spectral replicas.

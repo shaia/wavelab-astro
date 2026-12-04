@@ -1,0 +1,514 @@
+---
+lang: en
+id: '3.1'
+chapter: 3
+order: 1
+title: 'Fourier series: periodic signals as harmonic sums'
+subtitle: A 300 Hz tuning fork sings to a 100 Hz square wave yet stays silent to a 100 Hz sine; orthogonality decomposes any periodic signal into harmonics whose decay reflects smoothness and whose weights a linear resonator filters one by one
+minutes: 90
+objectives:
+  - id: OBJ-3.1-1
+    text: Compute Fourier coefficients c_n = (1/T) integral over one period of f(t) e^(-i n omega0 t) dt using orthogonality, and read |c_n| and arg(c_n) as the size and timing of the nth harmonic.
+  - id: OBJ-3.1-2
+    text: Predict from symmetry alone which harmonics a waveform contains — even/odd symmetry and half-wave symmetry — before computing any integral.
+  - id: OBJ-3.1-3
+    text: Relate smoothness to coefficient decay (a jump gives 1/n, a corner 1/n^2) and identify the Gibbs overshoot as a fixed 8.9 percent of the jump that no number of terms removes.
+  - id: OBJ-3.1-4
+    text: Predict the steady-state response of a damped driven oscillator to a periodic non-sinusoidal drive by weighting each harmonic with the module 02 response curve.
+  - id: OBJ-3.1-5
+    text: Convert between time-domain and spectrum descriptions of the square, triangle, sawtooth and pulse-train waveforms.
+prerequisites: ['0.1', '2.1']
+figures: [fig-3-1a, fig-3-1b]
+---
+
+import FourierSynthesis from '~/sims/FourierSynthesis.astro';
+import PeriodicDrive from '~/sims/PeriodicDrive.astro';
+import Lab from '~/components/Lab.astro';
+
+<Spread
+  fig="fig-3-1a"
+  n="3.1a"
+  caption="Harmonic synthesis of a periodic waveform: the partial sum $S_N(t)$ overlaid on the target waveform $f(t)$ in the time domain (left) beside its discrete magnitude spectrum $|c_n|$ (right). Switching between square, triangle, sawtooth and pulse-train presets exposes how symmetry eliminates harmonics and how discontinuities govern spectral decay and the Gibbs overshoot."
+  figure={FourierSynthesis}
+  figureProps={{ wave: 'square', nMax: 7, duty: 0.25, tasks: ['gibbs', 'triangle-fast', 'pulse-sinc'] }}
+>
+
+<Hook title="The note that isn’t there">
+
+A tuning fork is a mechanical resonator with a sharply defined pitch. Stand a $300\,\mathrm{Hz}$ fork next to a loudspeaker and drive the speaker with a $100\,\mathrm{Hz}$ *square* wave — the blunt on–off waveform a cheap buzzer produces. The fork rings out clearly. Now switch the speaker to a $100\,\mathrm{Hz}$ *sine* wave of the same loudness, and the fork goes dead silent.
+
+Both waveforms repeat one hundred times every second. By any everyday description, both are “$100\,\mathrm{Hz}$ signals”. Yet one of them physically shakes a $300\,\mathrm{Hz}$ resonator into <Term id="resonance">resonance</Term> and the other does not.
+
+Where does a $100\,\mathrm{Hz}$ square wave keep its $300\,\mathrm{Hz}$ — and is that $300\,\mathrm{Hz}$ content a physical fact about the signal, or merely a mathematical way of talking about it?
+
+You have heard a second version of the same puzzle your whole life. A violin and a flute play the exact same concert A, repeating $440$ times per second. Both share the same <Term id="period">period</Term> and the same pitch, yet nobody has ever mistaken one for the other. Whatever survives sharing the exact same period is the instrument’s <Term id="timbre">timbre</Term> — and this lesson shows what it is.
+
+</Hook>
+
+<Predict
+  id="pred-3-1"
+  title="Predict before you calculate"
+  prompt="A 300 Hz tuning fork (high-Q resonator) stands in front of a loudspeaker driven first by a 100 Hz square wave and then by a 100 Hz sine wave of the same peak amplitude. What happens in the steady state?"
+  choices={[
+    'Neither wave excites the 300 Hz fork, because both signals repeat at 100 Hz and carry no 300 Hz component.',
+    'Both waves excite the 300 Hz fork equally, because 300 Hz is an integer multiple of 100 Hz.',
+    'The 100 Hz square wave makes the 300 Hz fork sing strongly, whereas the 100 Hz sine wave leaves it practically silent.',
+    'The 100 Hz sine wave makes the 300 Hz fork sing, whereas the square wave cancels out because it spends equal time at +1 and −1.',
+  ]}
+  answer={2}
+>
+
+Commit to an answer before exploring. In figure 3.1a you will watch a square wave assemble itself from sinusoids, and in figure 3.1b you will feed both drives into a $Q = 15$ resonator tuned to $3\wnat$ to settle the question directly.
+
+</Predict>
+
+<Explore title="Building waveforms one harmonic at a time">
+
+Figure 3.1a displays a periodic signal in two linked panels at once: the time-domain <Term id="partial-sum">partial sum</Term> $S_N(t)$ on the left, and its discrete <Term id="spectrum">spectrum</Term> $|c_n|$ on the right. This dual view — waveform alongside spectrum — becomes the course’s standard way of reading any signal.
+
+<Step fig="fig-3-1a" set={{ wave: 'square', nMax: 7, duty: 0.25 }} id="square-baseline">
+
+**Square wave baseline ($N = 7$).** Only odd <Term id="harmonic">harmonics</Term> ($n = 1, 3, 5, 7$) appear in the spectrum, falling gently as $1/n$; every even slot sits at exact zero. Already with four nonzero harmonics the flat plateaus and steep transitions are unmistakable, and notice that the third harmonic sits at one third the fundamental’s height.
+
+</Step>
+
+<Step fig="fig-3-1a" set={{ wave: 'square', nMax: 45, duty: 0.25 }} id="gibbs-horn">
+
+**The stubborn Gibbs horn ($N = 45$).** Raise the cutoff from $7$ to $45$. Across the flat tops the ripples flatten out cleanly, and near each jump the oscillations crowd tightly against the vertical edge. Yet look at the height of the first peak next to the jump: it *refuses* to shrink. No matter how high you push $N$, the <Term id="gibbs-phenomenon">Gibbs phenomenon</Term> pins that overshoot at about $8.95\%$ of the jump height.
+
+</Step>
+
+<Step fig="fig-3-1a" set={{ wave: 'triangle', nMax: 7, duty: 0.25 }} id="triangle-fast">
+
+**Triangle wave: corners converge fast ($N = 7$).** Switch from square to triangle at the same small cutoff $N = 7$. Again only odd harmonics appear, but now the partial sum hugs the target almost invisibly, with *no* Gibbs overshoot at all. Look at the spectrum panel for the reason: a continuous wave with sharp corners decays as $1/n^2$ instead of $1/n$, so the seventh harmonic is $1/49$ of the fundamental rather than $1/7$.
+
+</Step>
+
+<Step fig="fig-3-1a" set={{ wave: 'sawtooth', nMax: 15, duty: 0.25 }} id="sawtooth-all">
+
+**Sawtooth wave: every harmonic wakes up ($N = 15$).** Switch to the sawtooth ramp. Like the square wave, it has a jump discontinuity, so its coefficients decay slowly as $1/n$ and the $8.95\%$ Gibbs horn returns at the jump. Unlike the square wave, the second half of the period is *not* an upside-down copy of the first — so all integer harmonics ($n = 1, 2, 3, 4, \dots$), even and odd alike, are nonzero.
+
+</Step>
+
+<Step fig="fig-3-1a" set={{ wave: 'pulse', nMax: 25, duty: 0.25 }} id="pulse-sinc">
+
+**Pulse train: a $\operatorname{sinc}$ envelope with missing teeth ($N = 25$, $d = 0.25$).** Switch to the rectangular pulse train of duty cycle $d = 0.25$ (on for a quarter of each period). The spectrum now follows a $\operatorname{sinc}(nd)$ envelope, carrying a nonzero DC average $c_0 = d$ and vanishing cleanly at every fourth harmonic ($n = 4, 8, 12, \dots$). Narrow the duty cycle $d$ and watch the envelope stretch out to higher harmonics: sharper, briefer pulses demand wider bandwidth.
+
+</Step>
+
+<Note>
+
+**Model specification for the Fourier series:** A real periodic, piecewise-smooth signal $f(t + T) = f(t)$ represented by discrete complex coefficients $\{c_n\}$; observables are partial sums $S_N(t)$, harmonic amplitudes $|2c_n|$ and harmonic phases $\arg(c_n)$. The series is a change of representation, not dynamics; when feeding a linear Module 02 oscillator, harmonics drive independently by <Term id="superposition">superposition</Term>. The model assumes exact eternal periodicity and **ignores** transients and pathological non-piecewise-smooth functions. Its **failure modes** are expecting larger $N$ to erase the Gibbs overshoot, applying a discrete Fourier series to an aperiodic burst such as a single hand-clap (the subject of Module 04), and summing harmonic responses through any nonlinear element.
+
+</Note>
+
+<Lab notebook="03-fourier-series" />
+
+</Explore>
+
+<Explain title="Orthogonality, symmetry, smoothness and Parseval" id="derive">
+
+**Only integer multiples of the fundamental fit.** A signal of period $T$ repeats identically every $T$ seconds. If it is built from complex exponentials $e^{+\ii\omega t}$, each basis function must also repeat after $T$, forcing $\omega T = 2\pi n$ for an integer $n$. That restricts the allowed frequencies to integer multiples $n\wnat$ of the <Term id="fundamental-frequency">fundamental frequency</Term> $\wnat = 2\pi/T$:
+
+<Formula tex="f(t) = \sum_{n=-\infty}^{\infty} c_n\,e^{+\ii n\wnat t}, \qquad c_n = \frac{1}{T}\int_0^T f(t)\,e^{-\ii n\wnat t}\,\mathrm{d}t, \qquad \wnat \equiv \frac{2\pi}{T}" label="Complex Fourier series synthesis and analysis pair" />
+
+**Orthogonality projects out one coefficient at a time.** Why does that integral formula isolate $c_n$? Because every pair of distinct harmonics cancels over a full period:
+
+<Formula tex="\frac{1}{T}\int_0^T e^{\ii(m - n)\wnat t}\,\mathrm{d}t = \delta_{mn}" label="Orthogonality of complex harmonics over one period" />
+
+When $m = n$, the integrand is $1$ and the average is $1$. When $m \neq n$, the exponential executes $|m - n|$ complete turns around the unit circle, averaging to exact zero. Multiplying the series $f(t) = \sum_m c_m e^{+\ii m\wnat t}$ by $e^{-\ii n\wnat t}$ and averaging over one period annihilates every term except $m = n$, returning $c_n$ directly. Think of <Term id="orthogonality">orthogonality</Term> geometrically: the harmonics form an orthonormal basis of functions, and $c_n$ is the dot-product projection of $f$ onto the $n$th basis direction — each coefficient is extracted independently of all the others.
+
+**Real signals and WaveLab’s clockwise phasor.** Taking the complex conjugate of the analysis integral for a real signal $f(t) = f(t)^*$ gives the conjugate-symmetry condition
+
+<Formula tex="c_{-n} = c_n^*, \qquad \hat{x}_n = 2c_{-n} = 2c_n^* \quad (n \ge 1)" label="Conjugate symmetry for real signals and link to Module 00 phasor" />
+
+Check how cleanly this connects to Module 00’s <Term id="sign-convention">sign convention</Term>. Pairing the $+n$ and $-n$ terms in the Fourier series gives
+
+$$
+c_n\,e^{+\ii n\wnat t} + c_{-n}\,e^{-\ii n\wnat t} = \Real\!\left[\left(2c_{-n}\right)e^{-\ii n\wnat t}\right] = 2|c_n|\cos\!\left(n\wnat t + \arg c_n\right)
+$$
+
+Thus the $n$th harmonic’s Module 00 clockwise <Term id="phasor">phasor</Term> — the arrow multiplying $e^{-\ii n\wnat t}$ — is $\hat{x}_n = 2c_{-n} = 2c_n^*$. Its real <Term id="amplitude">amplitude</Term> is $A_n = 2|c_n|$, and its <Term id="phase">phase</Term> in $\cos(n\wnat t + \varphi_n)$ is $\varphi_n = \arg(c_n)$. The negative-index half $c_{-n}$ is not extra independent data; it is the mirror exponential required to keep every harmonic real.
+
+**Symmetry shortcuts before integrating.** Three one-line substitutions diagnose a spectrum on sight:
+
+- **Even signal ($f(-t) = f(t)$):** substituting $t \to -t$ in the integral gives $c_n = c_{-n}$. Combined with $c_{-n} = c_n^*$, every $c_n$ is **purely real** (cosine terms only).
+- **Odd signal ($f(-t) = -f(t)$):** substituting $t \to -t$ gives $c_n = -c_{-n} = -c_n^*$, so every $c_n$ is **purely imaginary** (sine terms only, and $c_0 = 0$).
+- **Half-wave anti-symmetry ($f(t + T/2) = -f(t)$):** shifting $t \to t + T/2$ multiplies the integrand by $-e^{+\ii n\pi} = (-1)^{n+1}$, giving $c_n = (-1)^{n+1} c_n$. For every even $n$, this forces $c_n = -c_n \implies c_n = 0$: **only odd harmonics survive**, including $c_0 = 0$.
+
+Evenness and oddness are statements about *timing* (fixing the phases of $c_n$); half-wave anti-symmetry deletes half the spectrum outright.
+
+**Smoothness governs decay — and Gibbs refuses to shrink.** Integrating $c_n = \frac{1}{T}\int_0^T f(t)e^{-\ii n\wnat t}\,\mathrm{d}t$ by parts trades one factor of $1/(\ii n\wnat)$ for one derivative of $f$; the boundary terms cancel by periodicity *if and only if* $f$ is continuous. Repeating this shows that if the $k$th derivative $f^{(k)}$ is the first to suffer a jump discontinuity, then
+
+<Formula tex="|c_n| \sim \frac{1}{|n|^{k+1}} \qquad \left(k = 0 \Rightarrow \frac{1}{|n|}, \quad k = 1 \Rightarrow \frac{1}{|n|^2}\right)" label="Asymptotic Fourier coefficient decay set by the worst discontinuity" />
+
+A jump in $f$ itself ($k = 0$: square, sawtooth, pulse train) forces slow $1/|n|$ decay; a continuous wave with a corner ($k = 1$: triangle) decays as $1/n^2$ and converges dramatically faster; an infinitely smooth periodic function decays faster than any power of $1/|n|$.
+
+Wherever $f$ has a jump discontinuity of height $\Delta f$, truncating the series at harmonic $N$ creates the **Gibbs phenomenon**: the partial sum $S_N(t)$ overshoots by a universal fraction of the jump on both sides,
+
+$$
+\frac{\Delta S_{\mathrm{over}}}{\Delta f} \;\xrightarrow{N\to\infty}\; \frac{1}{\pi}\int_0^{\pi}\frac{\sin u}{u}\,\mathrm{d}u - \frac{1}{2} \approx 0.08949 \approx 8.95\%
+$$
+
+Increasing $N$ squeezes this horn horizontally toward the jump as $1/N$, driving the root-mean-square error to zero (as $N^{-1/2}$ for a square wave and $N^{-3/2}$ for a triangle), yet the peak overshoot height *never* drops below $8.95\%$. A finite-bandwidth amplifier reproducing a square wave really rings by $9\%$ at every edge; widening its bandwidth makes the ringing briefer, not shorter.
+
+**Parseval’s identity: energy splits cleanly by harmonic.** Substituting $f(t) = \sum_n c_n e^{+\ii n\wnat t}$ into the mean-square signal power $\frac{1}{T}\int_0^T |f(t)|^2\,\mathrm{d}t$ and applying orthogonality eliminates every cross term between different harmonics:
+
+<Formula tex="\frac{1}{T}\int_0^T |f(t)|^2\,\mathrm{d}t = \sum_{n=-\infty}^{\infty} |c_n|^2 = |c_0|^2 + 2\sum_{n=1}^{\infty} |c_n|^2" label="Parseval’s identity: time-averaged power equals the sum of harmonic powers" />
+
+Harmonics do not interfere in time-averaged power. The total mean-square power is simply the DC power $|c_0|^2$ plus the sum of each harmonic’s power $2|c_n|^2 = \frac12 A_n^2$, and the mean-square error of a partial sum $S_N(t)$ is precisely the discarded tail $\sum_{|n|>N} |c_n|^2$.
+
+**The waveform zoo.** Four canonical waveforms of period $T$ anchor the rest of the course (here $\operatorname{sinc}(u) \equiv \sin(\pi u)/(\pi u)$ with $\operatorname{sinc}(0) = 1$):
+
+| Waveform | Definition on one period | Harmonics present | Coefficients $c_n$ ($n \neq 0$) | Decay |
+|---|---|---|---|---|
+| Square (odd) | $+1$ on $(0, T/2)$, $-1$ on $(T/2, T)$ | odd only | $c_n = \dfrac{2}{\ii\pi n}$ (odd $n$) | $1/|n|$ |
+| Triangle (even; figure 3.1a shows the odd $T/4$-shifted form with identical $|c_n|$) | linear $\pm 1$, peak at $t=0$ | odd only | $c_n = \dfrac{4}{\pi^2 n^2}$ (odd $n$) | $1/n^2$ |
+| Sawtooth (odd) | $2t/T$ on $(-T/2, T/2)$ | all $n \neq 0$ | $c_n = \dfrac{\ii(-1)^n}{\pi n}$ | $1/|n|$ |
+| Pulse train (even) | $1$ on $|t| < dT/2$, $0$ elsewhere | all, nulls at $n = k/d$ | $c_n = d\,\operatorname{sinc}(nd)$ ($c_0 = d$) | $1/|n|$ |
+
+</Explain>
+
+</Spread>
+
+<Spread
+  fig="fig-3-1b"
+  n="3.1b"
+  caption="A damped linear resonator of natural frequency $\omega_{\mathrm{nat}}$ and quality factor $Q$ driven by a periodic non-sinusoidal force of fundamental frequency $\wnat$: the drive spectrum $|c_n|$ overlaid with the Module 02 resonance curve $|H(n\wnat)|$ (left) and the resulting steady-state displacement $x(t)$ beside the drive waveform (right). Tuning $\omega_{\mathrm{nat}}$ onto a present harmonic selects and amplifies it by $Q$."
+  figure={PeriodicDrive}
+  figureProps={{ wave: 'square', targetHarmonic: 3, q: 15, tasks: ['third-sings', 'second-silent', 'sine-silent'] }}
+>
+
+<Explain title="The resonator as a physical harmonic filter" id="resonator-response">
+
+Now we close the opening puzzle quantitatively. Let a periodic driving force $F(t)$ of fundamental angular frequency $\wnat = 2\pi/T$ push a Module 02 damped linear oscillator of mass $m$, natural frequency $\omega_{\mathrm{nat}} = \sqrt{k/m}$, damping rate $\gamma = b/m$ and <Term id="quality-factor">quality factor</Term> $Q = \omega_{\mathrm{nat}}/\gamma$. (We write $\omega_{\mathrm{nat}}$ for the resonator and $\wnat = 2\pi/T$ for the drive’s fundamental so the two never collide.)
+
+Because the equation of motion $m\ddot{x} + b\dot{x} + kx = F(t)$ is **linear**, each harmonic $c_n e^{+\ii n\wnat t}$ of the force drives the oscillator completely independently of every other harmonic. Writing both drive and <Term id="steady-state">steady-state</Term> displacement as complex Fourier series,
+
+$$
+F(t) = \sum_{n=-\infty}^{\infty} c_n\,e^{+\ii n\wnat t}, \qquad x(t) = \sum_{n=-\infty}^{\infty} X_n\,e^{+\ii n\wnat t},
+$$
+
+and substituting into $m\ddot{x} + b\dot{x} + kx = F(t)$ brings down $+\ii n\wnat$ on every time derivative, yielding each output harmonic by one division:
+
+<Formula tex="X_n = \frac{c_n/m}{\omega_{\mathrm{nat}}^2 - (n\wnat)^2 + \ii\gamma\,n\wnat}, \qquad |X_n| = \frac{|c_n|/m}{\sqrt{\left[\omega_{\mathrm{nat}}^2 - (n\wnat)^2\right]^2 + \gamma^2(n\wnat)^2}}" label="Harmonic-by-harmonic steady-state response of a linear oscillator" />
+
+**Watch the sign of the damping term.** Notice the $+\ii\gamma n\wnat$ in the denominator of $X_n$, compared with $-\ii\gamma\omega$ in Module 02’s phasor response $\hat{X}(\omega)$. There is no contradiction — it is an exact complex-conjugate mirror! In the complex Fourier synthesis we used $e^{+\ii n\wnat t}$ (derivative $\to +\ii n\wnat$), whereas Module 02’s clockwise phasor $\hat{X}_n$ multiplies $e^{-\ii n\wnat t}$ (derivative $\to -\ii n\wnat$):
+
+<Formula tex="\hat{X}_n = \frac{\hat{F}_n/m}{\omega_{\mathrm{nat}}^2 - (n\wnat)^2 - \ii\gamma\,n\wnat} = 2X_{-n} = 2X_n^* \quad (n \ge 1)" label="Equivalence between complex Fourier output X_n and Module 02 phasor response" />
+
+Both forms give the exact same real displacement $x(t)$, the exact same harmonic amplitude $2|X_n| = |\hat{X}_n|$, and the exact same Module 02 <Term id="phase-lag">phase lag</Term> $\varphi_{\mathrm{lag}}(n\wnat) = \arctan[\gamma n\wnat/(\omega_{\mathrm{nat}}^2 - (n\wnat)^2)]$ behind the $n$th drive harmonic. And at $n = 0$, the formula handles any DC force automatically: $X_0 = c_0/(m\omega_{\mathrm{nat}}^2) = c_0/k$.
+
+Read what $X_n$ does visually in figure 3.1b. The periodic drive provides a discrete comb of teeth $\{c_n\}$; the resonator overlays its narrow <Term id="lorentzian">Lorentzian</Term>-peaked filter of <Term id="bandwidth">bandwidth</Term> $\Delta\omega = \omega_{\mathrm{nat}}/Q$ centred on $\omega_{\mathrm{nat}}$. Only a tooth that lands inside that passband gets multiplied by $Q$!
+
+<Step fig="fig-3-1b" set={{ wave: 'square', targetHarmonic: 3, q: 15 }} id="resonator-filter">
+
+**Square wave driving a $3\wnat$ resonator ($Q = 15$).** The resonator’s passband lands squarely on the square wave’s third harmonic ($|2c_3| = \frac{4}{3\pi}F_0$). That tooth is amplified by $Q = 15$ to an amplitude $\frac{20}{\pi}(F_0/k) \approx 6.37\,F_0/k$, dwarfing the off-resonant fundamental. Look at the time-domain displacement on the right: despite the square $100\,\mathrm{Hz}$ drive, the resonator executes a nearly pure sinusoid at $300\,\mathrm{Hz}$. This answers the sceptic directly: the $300\,\mathrm{Hz}$ harmonic is not bookkeeping — a physical filter extracts it as mechanical energy.
+
+</Step>
+
+<Step fig="fig-3-1b" set={{ wave: 'square', targetHarmonic: 2, q: 15 }} id="square-even-silent">
+
+**Square wave driving a $2\wnat$ resonator ($Q = 15$).** Now tune the resonator to the second harmonic ($200\,\mathrm{Hz}$). Half-wave anti-symmetry deleted $c_2 = 0$: there is no tooth under the resonance peak to amplify! The displacement collapses dramatically, leaving only tiny off-resonant tails from the $n = 1$ and $n = 3$ harmonics.
+
+</Step>
+
+<Step fig="fig-3-1b" set={{ wave: 'sine', targetHarmonic: 3, q: 15 }} id="sine-no-third">
+
+**Pure sine wave driving a $3\wnat$ resonator ($Q = 15$).** Switch the drive from a square wave to a pure sine wave at $\wnat$. Its spectrum contains only a single positive tooth at $n = 1$, leaving $c_3 = 0$. The $3\wnat$ resonator sees no resonant drive and barely stirs — closing the tuning-fork puzzle completely.
+
+</Step>
+
+<Step fig="fig-3-1b" set={{ wave: 'sawtooth', targetHarmonic: 2, q: 15 }} id="sawtooth-second">
+
+**Sawtooth wave driving a $2\wnat$ resonator ($Q = 15$).** Finally keep the resonator at $2\wnat$ and switch to a sawtooth drive. Because the sawtooth breaks half-wave anti-symmetry, $c_2 = \ii/(2\pi)\,F_0 \neq 0$ sits right beneath the peak, and the $2\wnat$ resonator suddenly sings out at twice the drive’s repetition rate!
+
+</Step>
+
+**Where linearity is essential — and where this idea travels next.** Harmonic-by-harmonic filtering works *only* because the oscillator equation is linear. Feed a pure sine wave into a nonlinear element — a rectifier diode, a guitar overdrive pedal, or a spring stretched past Hooke’s law — and the nonlinearity manufactures new harmonics that were absent from the input.
+
+The exact same Fourier-series machinery reappears throughout the rest of waves and optics:
+- **Standing waves on a string (Module 11):** clamping a string at $x = 0$ and $x = L$ admits only discrete spatial harmonics $\sin(n\pi x/L)$; any initial pluck is decomposed by the exact same orthogonality integral.
+- **Musical timbre and power grids:** the pattern of $|c_n|$ distinguishes a violin from a flute at $440\,\mathrm{Hz}$, and explains why nonlinear power rectifiers inject odd harmonics ($150\,\mathrm{Hz}$, $250\,\mathrm{Hz}$, $\dots$) that overheat $50\,\mathrm{Hz}$ transformers.
+- **Diffraction gratings (Module 31):** a periodic array of narrow slits is a spatial pulse train whose far-field diffraction pattern is a comb of sharp orders under a $\operatorname{sinc}$ envelope.
+- **Aperiodic signals (Module 04):** letting the period $T \to \infty$ closes the spacing $\wnat = 2\pi/T \to 0$ and turns this discrete harmonic sum into the continuous Fourier transform.
+
+</Explain>
+
+</Spread>
+
+<Page>
+
+<Example id="ex-3-1-1" title="Computing the square wave’s Fourier coefficients and verifying odd 1/n decay">
+
+A unit odd square wave of period $T$ and fundamental angular frequency $\wnat = 2\pi/T$ is defined on one period by $f(t) = +1$ for $0 < t < T/2$ and $f(t) = -1$ for $T/2 < t < T$.
+
+(a) Predict which coefficients vanish and whether the nonzero $c_n$ are real or imaginary using symmetry alone.
+
+(b) Compute $c_n$ directly from the analysis integral for all integers $n$, and verify the real harmonic amplitudes $A_n = 2|c_n|$ and phases $\varphi_n = \arg(c_n)$ for $n = 1, 3, 5$.
+
+<Solution>
+
+**Given:** $f(t) = +1$ on $(0, T/2)$, $f(t) = -1$ on $(T/2, T)$, period $T = 2\pi/\wnat$.
+
+**General law:** $c_n = \frac{1}{T}\int_0^T f(t)\,e^{-\ii n\wnat t}\,\mathrm{d}t$, with $\wnat T = 2\pi$.
+
+**Symbolic result:**
+
+(a) Because $f(-t) = -f(t)$ (odd), every $c_n$ must be purely imaginary ($c_0 = 0$). Because $f(t + T/2) = -f(t)$ (half-wave anti-symmetric), every even $c_n$ must vanish. Thus only odd $n$ survive, with purely imaginary $c_n$.
+
+(b) Splitting the integral at $T/2$ for $n \neq 0$:
+
+$$
+c_n = \frac{1}{T}\left[\int_0^{T/2} e^{-\ii n\wnat t}\,\mathrm{d}t - \int_{T/2}^{T} e^{-\ii n\wnat t}\,\mathrm{d}t\right] = \frac{1}{-\ii n\wnat T}\left[\left(e^{-\ii n\pi} - 1\right) - \left(e^{-\ii 2\pi n} - e^{-\ii n\pi}\right)\right] = \frac{1 - (-1)^n}{\ii\pi n}
+$$
+
+Using $1 - (-1)^n = 2$ for odd $n$ and $0$ for even $n$ (and $c_0 = \frac{1}{T}(T/2 - T/2) = 0$):
+
+$$
+c_n = \frac{2}{\ii\pi n} = -\frac{2\ii}{\pi n} \quad (n = \pm 1, \pm 3, \pm 5, \dots), \qquad c_n = 0 \quad (n = 0, \pm 2, \pm 4, \dots)
+$$
+
+**Limit check:** $c_{-n} = +2\ii/(\pi n) = c_n^*$, confirming a real signal; every $c_n$ is purely imaginary and vanishes for even $n$, matching part (a); $|c_n| = 2/(\pi|n|) \propto 1/|n|$, matching the jump-discontinuity decay rule; and summing $c_n e^{+\ii n\wnat t} + c_{-n} e^{-\ii n\wnat t}$ yields $\frac{4}{\pi}(\sin\wnat t + \frac{1}{3}\sin 3\wnat t + \frac{1}{5}\sin 5\wnat t + \cdots)$, which at $t = T/4$ equals $\frac{4}{\pi}(1 - \frac{1}{3} + \frac{1}{5} - \cdots) = \frac{4}{\pi}\cdot\frac{\pi}{4} = +1$.
+
+**Units:** $f(t)$ is dimensionless, so $c_n$ and $A_n = 2|c_n|$ are dimensionless; $\varphi_n$ is in radians.
+
+**Substitution:**
+
+(a) Symmetry predicts $c_n = 0$ for all even $n$ and purely imaginary $c_n$ for all odd $n$.
+
+(b) For positive odd harmonics, $A_n = 2|c_n| = 4/(\pi n)$ and $\varphi_n = \arg(-2\ii/(\pi n)) = -\pi/2$:
+- $n = 1$: $c_1 = -2\ii/\pi \approx -0.6366\ii$, $A_1 = 4/\pi \approx 1.273$, $\varphi_1 = -\pi/2$ (i.e. $1.273\cos(\wnat t - \pi/2) = 1.273\sin\wnat t$).
+- $n = 3$: $c_3 = -2\ii/(3\pi) \approx -0.2122\ii$, $A_3 = 4/(3\pi) \approx 0.4244$ (exactly $A_1/3$), $\varphi_3 = -\pi/2$.
+- $n = 5$: $c_5 = -2\ii/(5\pi) \approx -0.1273\ii$, $A_5 = 4/(5\pi) \approx 0.2546$ (exactly $A_1/5$), $\varphi_5 = -\pi/2$.
+
+**Result:** (a) Odd harmonics only, purely imaginary $c_n$; (b) $c_n = -2\ii/(\pi n)$ for odd $n$ and $0$ for even $n$, giving $A_1 = 1.273$, $A_3 = 0.4244$, $A_5 = 0.2546$, all with $\varphi_n = -\pi/2$.
+
+</Solution>
+
+</Example>
+
+<Example id="ex-3-1-2" title="Diagnosing a spectrum from symmetry before computing any integral">
+
+Without evaluating any Fourier integral, determine for each real periodic signal of period $T$ (i) whether $c_0$ vanishes, (ii) which harmonics $n \neq 0$ can be nonzero, and (iii) whether $c_n$ are purely real, purely imaginary, or generally complex:
+
+(a) An even unit square wave: $f_a(t) = +1$ for $|t| < T/4$ and $-1$ for $T/4 < |t| < T/2$.
+
+(b) An odd sawtooth ramp: $f_b(t) = 2t/T$ on $(-T/2, T/2)$.
+
+(c) A DC-shifted even triangle wave: $f_c(t) = 3 + f_{\mathrm{tri}}(t)$, where $f_{\mathrm{tri}}(t)$ is the zero-mean even triangle wave.
+
+(d) A full-wave-rectified sine viewed on period $T = 2\pi/\wnat$: $f_d(t) = |\sin(\wnat t)|$.
+
+<Solution>
+
+**Given:** Four real periodic waveforms of period $T$ tested under time reversal $t \to -t$ and half-period shift $t \to t + T/2$.
+
+**General law:** $f(-t) = +f(t) \implies c_n \in \mathbb{R}$; $f(-t) = -f(t) \implies c_n \in \ii\mathbb{R}$ ($c_0 = 0$); $f(t + T/2) = -f(t) \implies c_n = 0$ for all even $n$; $f(t + T/2) = +f(t) \implies c_n = 0$ for all odd $n$.
+
+**Symbolic result:**
+
+$$
+f(-t) = \pm f(t) \;\Longrightarrow\; c_n = \pm c_n^*, \qquad f\!\left(t + \frac{T}{2}\right) = \pm f(t) \;\Longrightarrow\; c_n = \pm(-1)^n c_n
+$$
+
+**Limit check:** shifting a signal in time by $t_0$ multiplies $c_n$ by $e^{-\ii n\wnat t_0}$, changing its phase (e.g. rotating odd square wave’s imaginary $c_n$ into even square wave’s real $c_n$ via $t_0 = T/4$) without changing $|c_n|$ or creating even harmonics. Adding a constant $+C$ alters *only* $c_0 \to c_0 + C$ and leaves every $c_n$ ($n \neq 0$) untouched.
+
+**Units:** All symmetry conditions are dimensionless identities on $f(t)$ and $c_n$.
+
+**Substitution:**
+
+(a) $f_a(-t) = +f_a(t)$ (even) and $f_a(t + T/2) = -f_a(t)$ (half-wave anti-symmetric). Therefore $c_0 = 0$, only **odd** harmonics survive, and every $c_n$ is **purely real** (a cosine series).
+
+(b) $f_b(-t) = -f_b(t)$ (odd), so $c_0 = 0$ and every $c_n$ is **purely imaginary**. Testing the half-period shift: at $t = T/8$, $f_b(T/8) = +1/4$ while $f_b(5T/8) = f_b(-3T/8) = -3/4 \neq -1/4$. Half-wave anti-symmetry fails, so **all** harmonics $n \neq 0$ (both even and odd) are present.
+
+(c) $f_c(-t) = 3 + f_{\mathrm{tri}}(-t) = +f_c(t)$ (even), so every $c_n$ is **purely real**. The DC offset breaks $f_c(t + T/2) = -f_c(t)$ globally, giving $c_0 = 3 \neq 0$; however, the oscillating part $f_c(t) - 3 = f_{\mathrm{tri}}(t)$ *is* half-wave anti-symmetric, so for $n \neq 0$ only **odd** harmonics survive (every nonzero even harmonic still vanishes!).
+
+(d) $f_d(-t) = |\sin(-\wnat t)| = +f_d(t)$ (even), so every $c_n$ is **purely real**. Under a half-period shift, $f_d(t + T/2) = |\sin(\wnat t + \pi)| = |-\sin(\wnat t)| = +f_d(t)$ (half-wave *symmetric* — its true fundamental period is actually $T/2$!). Thus $c_n = (-1)^n c_n$, forcing **all odd harmonics to vanish**: only $c_0 = 2/\pi > 0$ and **even** harmonics ($n = \pm 2, \pm 4, \dots$) survive.
+
+**Result:** (a) $c_0 = 0$, odd $n$, real; (b) $c_0 = 0$, all $n \neq 0$, imaginary; (c) $c_0 = 3$, odd $n$ only for $n \neq 0$, real; (d) $c_0 = 2/\pi > 0$, even $n$ only, real.
+
+</Solution>
+
+</Example>
+
+<Example id="ex-3-1-3" title="Smoothness decay (1/n² vs 1/n) and Parseval’s energy budget">
+
+Compare the unit even triangle wave ($c_n = 4/(\pi^2 n^2)$ for odd $n$, $0$ for even $n$) and the unit odd sawtooth wave ($c_n = \ii(-1)^n/(\pi n)$ for $n \neq 0$, $c_0 = 0$). Both oscillate between $-1$ and $+1$ with the same period $T$.
+
+(a) Show that both waveforms carry the exact same total mean-square power $P_{\mathrm{tot}} = \frac{1}{T}\int_0^T |f(t)|^2\,\mathrm{d}t = \frac{1}{3}$.
+
+(b) Compute the ratio $|c_5|/|c_1|$ for each waveform, and use Parseval’s identity to find the fraction of total power carried by the fundamental harmonic ($n = \pm 1$) alone in each waveform.
+
+<Solution>
+
+**Given:** Unit triangle ($c_n = 4/(\pi^2 n^2)$, odd $n$) and unit sawtooth ($c_n = \ii(-1)^n/(\pi n)$, $n \neq 0$), both with peak values $\pm 1$.
+
+**General law:** Parseval’s identity $P_{\mathrm{tot}} = \frac{1}{T}\int_0^T |f(t)|^2\,\mathrm{d}t = \sum_{n=-\infty}^{\infty} |c_n|^2$; power in the fundamental is $P_1 = |c_1|^2 + |c_{-1}|^2 = 2|c_1|^2$.
+
+**Symbolic result:**
+
+$$
+\frac{P_{1,\mathrm{tri}}}{P_{\mathrm{tot}}} = \frac{2\left(4/\pi^2\right)^2}{1/3} = \frac{96}{\pi^4}, \qquad \frac{P_{1,\mathrm{saw}}}{P_{\mathrm{tot}}} = \frac{2\left(1/\pi\right)^2}{1/3} = \frac{6}{\pi^2}
+$$
+
+**Limit check:** Both fractions must lie strictly between $0$ and $1$ (since higher harmonics are nonzero and strictly positive in power), and the smoother $1/n^2$ triangle must concentrate a far larger fraction of its energy in $n = \pm 1$ than the $1/n$ sawtooth. Summing all harmonics via Parseval recovers exact known identities: $2\sum_{k=0}^{\infty} 16/[\pi^4 (2k+1)^4] = (32/\pi^4)(\pi^4/96) = 1/3$ and $2\sum_{n=1}^{\infty} 1/(\pi^2 n^2) = (2/\pi^2)(\pi^2/6) = 1/3$.
+
+**Units:** Both waveforms and power fractions are dimensionless.
+
+**Substitution:**
+
+(a) For the sawtooth on $(-T/2, T/2)$, $f_{\mathrm{saw}}(t) = 2t/T$, so setting $u = 2t/T \in (-1, 1)$ gives $P_{\mathrm{tot}} = \frac{1}{2}\int_{-1}^{1} u^2\,\mathrm{d}u = \frac{1}{3}$. By symmetry, the triangle wave traverses linear ramps between $0$ and $\pm 1$ over each quarter-period, so its mean-square value is identically $\int_0^1 u^2\,\mathrm{d}u = \frac{1}{3}$.
+
+(b) For the triangle wave ($1/n^2$ decay): $|c_5|/|c_1| = 1/5^2 = 1/25 = 0.040$, and the fundamental power fraction is $P_{1,\mathrm{tri}}/P_{\mathrm{tot}} = 96/\pi^4 \approx 96/97.409 = 0.9855 = 98.6\%$. Less than $1.5\%$ of the triangle’s power sits in all higher harmonics combined!
+
+For the sawtooth wave ($1/n$ decay): $|c_5|/|c_1| = 1/5 = 0.200$ (five times larger than the triangle’s), and the fundamental power fraction is $P_{1,\mathrm{saw}}/P_{\mathrm{tot}} = 6/\pi^2 \approx 6/9.8696 = 0.6079 = 60.8\%$. Nearly $40\%$ of the sawtooth’s power lives in the slow $1/n$ tail needed to build its sharp jump.
+
+**Result:** (a) Both have $P_{\mathrm{tot}} = 1/3$; (b) triangle: $|c_5|/|c_1| = 0.040$ and $98.6\%$ of power in $n = \pm 1$; sawtooth: $|c_5|/|c_1| = 0.200$ and $60.8\%$ of power in $n = \pm 1$.
+
+</Solution>
+
+</Example>
+
+<Example id="ex-3-1-4" title="Pulse train spectrum and missing harmonics from the sinc envelope">
+
+An even rectangular pulse train of period $T$ and duty cycle $d$ ($0 < d < 1$) equals $1$ for $|t| < dT/2$ and $0$ for $dT/2 < |t| < T/2$.
+
+(a) Derive $c_n = d\,\operatorname{sinc}(nd)$, where $\operatorname{sinc}(u) \equiv \sin(\pi u)/(\pi u)$, and find the harmonic indices $n$ where $c_n = 0$.
+
+(b) For $d = 0.25$, compute $c_0, c_1, c_2, c_3, c_4$ and describe what happens to the first spectral null $n_1 = 1/d$ as the pulses are made narrower ($d \to 0$).
+
+<Solution>
+
+**Given:** Rectangular pulse train of height $1$, width $dT$ centred on $t = 0$, period $T$; specific value $d = 0.25$.
+
+**General law:** $c_n = \frac{1}{T}\int_{-T/2}^{T/2} f(t)\,e^{-\ii n\wnat t}\,\mathrm{d}t$ with $\wnat T = 2\pi$.
+
+**Symbolic result:**
+
+(a) For $n = 0$, $c_0 = \frac{1}{T}\int_{-dT/2}^{dT/2} 1\,\mathrm{d}t = d$. For $n \neq 0$:
+
+$$
+c_n = \frac{1}{T}\int_{-dT/2}^{dT/2} e^{-\ii n\wnat t}\,\mathrm{d}t = \frac{e^{+\ii\pi nd} - e^{-\ii\pi nd}}{2\ii\pi n} = \frac{\sin(\pi nd)}{\pi n} = d\,\operatorname{sinc}(nd)
+$$
+
+Because $\sin(\pi nd) = 0$ whenever $nd$ is a nonzero integer $k$, the harmonics vanish whenever $n = k/d$ is an integer ($k = \pm 1, \pm 2, \dots$).
+
+**Limit check:** At $d = 1/2$, $c_0 = 1/2$ and nulls occur at $n = \pm 2, \pm 4, \dots$ (recovering the even square wave shifted up by $1/2$). As $d \to 1$, $c_0 \to 1$ and $\sin(\pi n) = 0 \implies c_n \to 0$ for all $n \neq 0$ (a constant DC signal has only $n = 0$). Every $c_n$ is purely real, matching even symmetry, and the envelope falls as $1/(\pi|n|)$, matching the two jump discontinuities per period.
+
+**Units:** $f(t)$, $d$, and $c_n$ are all dimensionless.
+
+**Substitution:**
+
+(b) For $d = 0.25 = 1/4$, missing harmonics occur at $n = 4k = \pm 4, \pm 8, \pm 12, \dots$ (every fourth harmonic vanishes, just as seen in figure 3.1a):
+- $c_0 = 0.250$
+- $c_1 = \dfrac{\sin(\pi/4)}{\pi} = \dfrac{\sqrt{2}}{2\pi} \approx 0.225$
+- $c_2 = \dfrac{\sin(\pi/2)}{2\pi} = \dfrac{1}{2\pi} \approx 0.159$
+- $c_3 = \dfrac{\sin(3\pi/4)}{3\pi} = \dfrac{\sqrt{2}}{6\pi} \approx 0.0750$
+- $c_4 = \dfrac{\sin(\pi)}{4\pi} = 0$
+
+As $d \to 0$, the first null $n_1 = 1/d \to \infty$: making each pulse shorter in time stretches the $\operatorname{sinc}$ main lobe out to higher and higher harmonics — anticipating Module 04’s time–bandwidth reciprocal relation.
+
+**Result:** (a) $c_n = d\,\operatorname{sinc}(nd)$ with nulls at integer $n = k/d$; (b) at $d = 0.25$, $c_0 = 0.250$, $c_1 = 0.225$, $c_2 = 0.159$, $c_3 = 0.0750$, $c_4 = 0$, and narrowing $d \to 0$ pushes the first null $n_1 = 1/d \to \infty$.
+
+</Solution>
+
+</Example>
+
+<Example id="ex-3-1-5" title="Steady-state response of a Q = 15 resonator tuned to 3 omega0">
+
+A damped linear oscillator with natural frequency $\omega_{\mathrm{nat}} = 3\wnat$ (for example, a $300\,\mathrm{Hz}$ tuning fork) and quality factor $Q = 15$ is driven by an odd square-wave force $F(t) = F_0\,f_{\mathrm{sq}}(t)$ of fundamental angular frequency $\wnat$ (for example, $100\,\mathrm{Hz}$). Express amplitudes in units of the static deflection $x_{\mathrm{st}} = F_0/k = F_0/(m\omega_{\mathrm{nat}}^2)$.
+
+(a) Compute the steady-state real displacement amplitudes $A_n = 2|X_n|$ for the first three nonzero harmonics $n = 1, 3, 5$.
+
+(b) Compute the ratio $A_3/A_1$, and state what changes if the drive is switched to a pure sine wave $F_0\sin(\wnat t)$ of the same peak force.
+
+<Solution>
+
+**Given:** $\omega_{\mathrm{nat}} = 3\wnat$, $Q = 15$, square-wave drive force $F(t) = F_0 f_{\mathrm{sq}}(t)$ with $c_n = -2\ii F_0/(\pi n)$ for odd $n$.
+
+**General law:** $X_n = (c_n/m)/(\omega_{\mathrm{nat}}^2 - (n\wnat)^2 + \ii\gamma n\wnat)$ with $\gamma = \omega_{\mathrm{nat}}/Q$. Dividing numerator and denominator by $\omega_{\mathrm{nat}}^2 = k/m$ and defining the dimensionless ratio $u_n \equiv n\wnat/\omega_{\mathrm{nat}} = n/3$ gives the real harmonic amplitude $A_n = 2|X_n|$:
+
+**Symbolic result:**
+
+$$
+\frac{A_n}{x_{\mathrm{st}}} = \frac{4}{\pi n}\,\frac{1}{\sqrt{\left(1 - u_n^2\right)^2 + \left(u_n/Q\right)^2}}, \qquad u_n = \frac{n}{3} \quad (n = 1, 3, 5, \dots)
+$$
+
+**Limit check:** At $n = 3$, $u_3 = 1$, so the filter gain equals $Q$ exactly and $A_3/x_{\mathrm{st}} = 4Q/(3\pi)$ grows linearly with $Q$. For $Q \gg 1$, off-resonant harmonics ($u_n \neq 1$) are nearly independent of $Q$, scaling as $(4/\pi n)/|1 - u_n^2|$; hence as $Q \to \infty$, $A_3/A_1 \to \infty$ and the resonator extracts a pure $3\wnat$ sinusoid. As $n \to \infty$, $A_n \propto 1/n^3$ (one factor of $1/n$ from the square wave, two from inertial roll-off $1/u_n^2$).
+
+**Units:** $u_n$, $Q$, and $A_n/x_{\mathrm{st}}$ are dimensionless; $x_{\mathrm{st}} = F_0/k$ has units of length ($\mathrm{m}$).
+
+**Substitution:**
+
+(a) Evaluate $A_n/x_{\mathrm{st}}$ at $Q = 15$:
+- $n = 1$ ($u_1 = 1/3$): $1 - u_1^2 = 8/9$, $u_1/Q = 1/45$, so $|H(1/3)| = 1/\sqrt{(8/9)^2 + (1/45)^2} = 45/\sqrt{1601} \approx 1.125$. Thus $A_1/x_{\mathrm{st}} = (4/\pi)(1.125) \approx 1.43$.
+- $n = 3$ ($u_3 = 1$): $1 - u_3^2 = 0$, $u_3/Q = 1/15$, so $|H(1)| = 15$. Thus $A_3/x_{\mathrm{st}} = \dfrac{4}{3\pi}(15) = \dfrac{20}{\pi} \approx 6.37$.
+- $n = 5$ ($u_5 = 5/3$): $1 - u_5^2 = -16/9$, $u_5/Q = 1/9$, so $|H(5/3)| = 9/\sqrt{257} \approx 0.561$. Thus $A_5/x_{\mathrm{st}} = \dfrac{4}{5\pi}(0.561) \approx 0.143$.
+
+(b) The third harmonic dominates the fundamental by $A_3/A_1 \approx 6.37/1.43 \approx 4.45$ in displacement (and by $(3A_3/A_1)^2 \approx 178$ in kinetic energy, since velocity carries an extra factor of $n$!), while $A_5$ is only $2.2\%$ of $A_3$. Under a pure sine drive $F_0\sin(\wnat t)$, only $n = \pm 1$ exists ($|\hat{F}_1| = F_0$, $c_3 = 0$), so $A_1 = 1.125\,x_{\mathrm{st}}$ at $\wnat$ and $A_3 = 0$ — the $3\wnat$ resonance disappears completely.
+
+**Result:** (a) $A_1 = 1.43\,x_{\mathrm{st}}$, $A_3 = 6.37\,x_{\mathrm{st}}$, $A_5 = 0.143\,x_{\mathrm{st}}$; (b) $A_3/A_1 = 4.45$ under the square wave, whereas a pure sine drive gives $A_3 = 0$ and only $A_1 = 1.125\,x_{\mathrm{st}}$.
+
+</Solution>
+
+</Example>
+
+<Example id="ex-3-1-6" title="Converting complex Fourier coefficients into WaveLab’s clockwise phasors">
+
+A real periodic voltage signal $v(t)$ of fundamental angular frequency $\wnat$ has second-harmonic complex Fourier coefficient $c_2 = (1.5 - 2.0\ii)\,\mathrm{V}$ in the synthesis $v(t) = \sum_{n=-\infty}^{\infty} c_n e^{+\ii n\wnat t}$.
+
+(a) Find $c_{-2}$, the Module 00 clockwise phasor $\hat{v}_2$ multiplying $e^{-\ii 2\wnat t}$, and the real time-domain contribution $v_2(t) = A_2\cos(2\wnat t + \varphi_2)$.
+
+(b) Verify directly at $t = 0$ that both $c_2 e^{+\ii 2\wnat t} + c_{-2} e^{-\ii 2\wnat t}$ and $\Real[\hat{v}_2 e^{-\ii 2\wnat t}]$ give the exact same value $v_2(0)$ and time derivative $\dot{v}_2(0)$.
+
+<Solution>
+
+**Given:** Real signal $v(t)$ with $c_2 = (1.5 - 2.0\ii)\,\mathrm{V}$ under $e^{+\ii n\wnat t}$ synthesis.
+
+**General law:** For a real signal, $c_{-n} = c_n^*$; pairing $\pm n$ yields $c_n e^{+\ii n\wnat t} + c_{-n} e^{-\ii n\wnat t} = \Real[\hat{v}_n e^{-\ii n\wnat t}]$ with $\hat{v}_n = 2c_{-n} = 2c_n^* = A_n e^{-\ii\varphi_n}$, where $A_n = 2|c_n|$ and $\varphi_n = \arg(c_n)$.
+
+**Symbolic result:**
+
+$$
+c_{-n} = c_n^*, \qquad \hat{v}_n = 2c_{-n} = 2c_n^*, \qquad v_n(t) = 2|c_n|\cos\!\left(n\wnat t + \arg c_n\right)
+$$
+
+**Limit check:** If $c_n$ is real and positive ($c_n = a > 0$), then $\arg c_n = 0$, $\hat{v}_n = 2a$, and $v_n(t) = 2a\cos(n\wnat t)$ (pure even cosine). If $c_n = -\ii b$ ($b > 0$), then $\arg c_n = -\pi/2$, $\hat{v}_n = +2\ii b$, and $v_n(t) = 2b\cos(n\wnat t - \pi/2) = 2b\sin(n\wnat t)$ (pure odd sine, matching the square wave in Example 3.1.1).
+
+**Units:** $c_2$, $c_{-2}$, $\hat{v}_2$, and $A_2$ are in volts ($\mathrm{V}$); $\varphi_2$ is in radians; $\dot{v}_2(0)$ is in $\mathrm{V\,s^{-1}}$.
+
+**Substitution:**
+
+(a) By conjugate symmetry, $c_{-2} = c_2^* = (1.5 + 2.0\ii)\,\mathrm{V}$. The Module 00 clockwise phasor is $\hat{v}_2 = 2c_{-2} = (3.0 + 4.0\ii)\,\mathrm{V}$. Its magnitude is $A_2 = 2|c_2| = 2\sqrt{1.5^2 + (-2.0)^2} = 2(2.5) = 5.0\,\mathrm{V}$, and its phase is $\varphi_2 = \arg(1.5 - 2.0\ii) = \arctan(-4/3) \approx -0.927\,\mathrm{rad}$ ($-53.1^\circ$). Therefore
+
+$$
+v_2(t) = 5.0\cos\!\left(2\wnat t - 0.927\right)\,\mathrm{V}
+$$
+
+(b) At $t = 0$: from the Fourier pair, $v_2(0) = c_2 + c_{-2} = (1.5 - 2.0\ii) + (1.5 + 2.0\ii) = 3.0\,\mathrm{V}$, and $\dot{v}_2(0) = \ii(2\wnat)c_2 - \ii(2\wnat)c_{-2} = 2\ii\wnat(-4.0\ii\,\mathrm{V}) = +8.0\wnat\,\mathrm{V}$. From the clockwise phasor, $v_2(0) = \Real[\hat{v}_2] = 3.0\,\mathrm{V}$, and $\dot{v}_2(0) = \Real[(-\ii 2\wnat)(3.0 + 4.0\ii)\,\mathrm{V}] = \Real[(8.0 - 6.0\ii)\wnat\,\mathrm{V}] = +8.0\wnat\,\mathrm{V}$. Both agree identically!
+
+**Result:** (a) $c_{-2} = (1.5 + 2.0\ii)\,\mathrm{V}$, $\hat{v}_2 = (3.0 + 4.0\ii)\,\mathrm{V}$, $v_2(t) = 5.0\cos(2\wnat t - 0.927)\,\mathrm{V}$; (b) both forms yield $v_2(0) = 3.0\,\mathrm{V}$ and $\dot{v}_2(0) = +8.0\wnat\,\mathrm{V}$.
+
+</Solution>
+
+</Example>
+
+<Check
+  title="Check your understanding"
+  ids={['Q-3.1-300hz-fork', 'Q-3.1-gibbs-limit', 'Q-3.1-symmetry-even', 'Q-3.1-decay-rate', 'Q-3.1-square-c3']}
+/>
+
+<Summary title="What we learned">
+
+- **Orthogonality extracts every harmonic independently:** any periodic, piecewise-smooth signal of period $T$ splits into $f(t) = \sum_n c_n e^{+\ii n\wnat t}$ ($\wnat = 2\pi/T$) with $c_n = \frac{1}{T}\int_0^T f(t)e^{-\ii n\wnat t}\,\mathrm{d}t$. For real signals $c_{-n} = c_n^*$, and the $n$th harmonic’s Module 00 clockwise phasor is $\hat{x}_n = 2c_{-n} = 2c_n^*$ (amplitude $2|c_n|$, phase $\arg c_n$).
+- **Symmetry diagnoses a spectrum before integrating:** even signals have purely real $c_n$; odd signals have purely imaginary $c_n$; half-wave anti-symmetric signals ($f(t + T/2) = -f(t)$) kill every even harmonic including $c_0$.
+- **Smoothness sets decay, while Gibbs stays pinned at $8.95\%$:** a jump discontinuity forces $|c_n| \sim 1/|n|$ and a persistent $8.95\%$ overshoot that narrows as $1/N$ without ever shrinking in height; a continuous corner decays as $1/n^2$ with no Gibbs overshoot.
+- **Parseval’s identity conserves power across domains:** $\frac{1}{T}\int_0^T |f(t)|^2\,\mathrm{d}t = \sum_n |c_n|^2$, so harmonics carry power independently and partial-sum mean-square error equals the discarded spectral tail.
+- **A linear resonator is a physical harmonic filter:** each drive harmonic $c_n$ excites $X_n = (c_n/m)/(\omega_{\mathrm{nat}}^2 - (n\wnat)^2 + \ii\gamma n\wnat)$ independently — which is why a $300\,\mathrm{Hz}$ tuning fork rings loudly to a $100\,\mathrm{Hz}$ square wave ($c_3 \neq 0$) and stays silent to a $100\,\mathrm{Hz}$ sine wave ($c_3 = 0$).
+
+<Revisit id="pred-3-1" />
+
+</Summary>
+
+</Page>

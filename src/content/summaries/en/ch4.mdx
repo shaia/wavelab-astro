@@ -1,0 +1,49 @@
+---
+lang: en
+chapter: 4
+title: 'Module 04 in one page: the Fourier transform and convolution'
+---
+
+## The big idea
+
+Sending the period $T \to \infty$ closes the gaps between Fourier-series harmonics and turns any localised signal into a continuous complex density $F(\omega)$. Four transform pairs cover most of waves and optics; squeezing in time always stretches in frequency ($\Delta t_{\mathrm{rms}}\,\Delta\omega_{\mathrm{rms}} \ge 1/2$, with equality only for an unchirped Gaussian); convolution in one domain becomes multiplication in the other (explaining filtering, sampling aliasing and window leakage); and timing lives strictly in the complex phase $\arg F(\omega)$, never in $|F(\omega)|$ alone.
+
+## What to remember
+
+<Formula tex="F(\omega) = \int_{-\infty}^{\infty} f(t)\,e^{-\ii\omega t}\,\mathrm{d}t, \qquad f(t) = \frac{1}{2\pi}\int_{-\infty}^{\infty} F(\omega)\,e^{+\ii\omega t}\,\mathrm{d}\omega" label="The Fourier transform pair (minus on forward, 1/(2 pi) on inverse)" />
+
+<Formula tex="x(t) = \Real\!\left[\hat{x}\,e^{-\ii\wnat t}\right] \;\Longrightarrow\; F(\omega) = \pi\hat{x}\,\delta(\omega + \wnat) + \pi\hat{x}^{*}\,\delta(\omega - \wnat), \qquad F(-\omega) = F^{*}(\omega)" label="Two-sided real spectrum: course phasor at -omega0 and Hermitian conjugate symmetry" />
+
+<Formula tex="\Delta t_{\mathrm{rms}}\,\Delta\omega_{\mathrm{rms}} \ge \frac{1}{2}, \qquad \int_{-\infty}^{\infty} |f(t)|^2\,\mathrm{d}t = \frac{1}{2\pi}\int_{-\infty}^{\infty} |F(\omega)|^2\,\mathrm{d}\omega" label="Bandwidth theorem (equality iff unchirped Gaussian) and Plancherel's energy theorem" />
+
+<Formula tex="\mathcal{F}[f * g] = F \cdot G, \qquad \mathcal{F}[f \cdot g] = \frac{1}{2\pi}\,F * G, \qquad \mathcal{F}\!\left[f(t - t_0)\right] = F(\omega)\,e^{-\ii\omega t_0}" label="Convolution theorem in both directions and time-shift phase ramp" />
+
+<Formula tex="f_{\mathrm{N}} = \frac{f_s}{2} = \frac{1}{2\Delta t}, \qquad \omega_{\mathrm{N}} = \frac{\pi}{\Delta t}, \qquad F(\omega_k) \approx \Delta t \sum_{n=0}^{N-1} x_n\,e^{-2\pi\ii k n / N}" label="Nyquist frequency and continuous-scaled FFT approximation" />
+
+- **The four-pair zoo:** $\operatorname{rect}(t/a) \leftrightarrow a\,\operatorname{sinc}(\omega a/2)$ (zeros at $\omega = \pm 2\pi m/a$); $e^{-t^2/(2\sigma^2)} \leftrightarrow \sqrt{2\pi}\,\sigma\,e^{-\sigma^2\omega^2/2}$; $e^{-t/\tau}\Theta(t) \leftrightarrow 1/(1/\tau + \ii\omega)$ (power Lorentzian of FWHM $2/\tau$, matching Module 02’s $\gamma$ when $\tau = 2/\gamma$); Dirac comb of spacing $T \leftrightarrow$ Dirac comb of spacing $2\pi/T$. See <LessonLink id="4.1" anchor="derive">derivation, pair zoo and convolution</LessonLink>.
+- **Where the course phasor lands:** under WaveLab’s clockwise convention $e^{-\ii\wnat t}$, $\hat{x}$ sits at $-\wnat$ and $\hat{x}^*$ at $+\wnat$; keeping only one half yields the complex analytic signal. See <LessonLink id="4.1" anchor="negative-freq">two-sided spectra and the analytic signal</LessonLink>.
+- **Universal transfers:** Green functions transform to frequency responses (Module 05), spatial localisation gives $\Delta x_{\mathrm{rms}}\,\Delta k_{\mathrm{rms}} \ge 1/2$ (Modules 12–13), spectral width sets coherence time $\tau_c \sim 1/\Delta\omega$ (Module 27), and Fraunhofer diffraction is the spatial Fourier transform of an aperture (Module 29).
+
+## Common mistakes
+
+- **"The Fourier transform discards timing information."** The transform is strictly invertible: shifting a pulse by $t_0$ leaves $|F(\omega)|$ unchanged and encodes $t_0$ in the linear phase ramp $e^{-\ii\omega t_0}$. Zeroing $\arg F(\omega)$ collapses every feature onto $t = 0$. See <LessonLink id="4.1" anchor="phase-matters">why spectral phase carries timing</LessonLink>.
+- **"Negative frequencies have no physical content and can be dropped."** Every real signal requires both halves in conjugate symmetry $F(-\omega) = F^*(\omega)$; dropping one side turns a real signal into a complex analytic signal, and under $e^{-\ii\wnat t}$ the course phasor sits at $-\wnat$. Check <LessonLink id="4.1" anchor="negative-freq">where the phasor lands</LessonLink>.
+- **"Zero-padding an FFT improves frequency resolution."** Appending zeros only interpolates the exact same sinc-broadened spectrum onto a denser frequency grid without narrowing the main lobe ($\Delta f \sim 1/T$). Only recording for a longer real duration $T$ resolves closer lines. Watch <LessonLink id="4.1" anchor="leakage-pad">leakage and zero-padding</LessonLink>.
+- **"Aliasing looks like noise or can be removed after digitising."** Frequencies above $f_{\mathrm{N}} = f_s/2$ fold cleanly onto $|f_{\mathrm{sig}} - m f_s| \in [0, f_{\mathrm{N}}]$, appearing as an undistorted peak at the wrong frequency. You must filter out content above $f_{\mathrm{N}}$ *before* sampling. Review <LessonLink id="4.1" anchor="alias-fold">aliasing above Nyquist</LessonLink>.
+- **Dropping $\Delta t$ on the FFT or $1/(2\pi)$ on the inverse transform.** Raw `numpy.fft` must be multiplied by $\Delta t$ to match continuous $F(\omega_k)$; forgetting $1/(2\pi)$ breaks both Plancherel’s energy balance and $\mathcal{F}[f \cdot g] = \frac{1}{2\pi}F * G$.
+
+## How to solve
+
+1. **Try the pair zoo before integrating:** match rectangles, Gaussians, one-sided exponentials and combs directly, then apply linearity, time shifting ($e^{-\ii\omega t_0}$), or frequency modulation ($\cos\wnat t$ shifts to $\pm\wnat$).
+2. **Use the convolution theorem to avoid messy integrals:** turn time-domain convolutions (such as two Gaussians, giving $\sigma_{\mathrm{tot}} = \sqrt{\sigma_1^2 + \sigma_2^2}$) into multiplication of spectra, and turn finite windowing ($f \cdot \operatorname{rect}$) into spectral convolution with $T\,\operatorname{sinc}(\omega T/2)$.
+3. **Check duration–bandwidth bounds immediately:** compute $\Delta t_{\mathrm{rms}}$ from $|f(t)|^2$ (remembering $\Delta t_{\mathrm{rms}} = \sigma/\sqrt{2}$ for $e^{-t^2/(2\sigma^2)}$) and apply $\Delta\omega_{\mathrm{rms}} \ge 1/(2\Delta t_{\mathrm{rms}})$ with equality only for an unchirped Gaussian.
+4. **Diagnose sampled spectra systematically:** check $f_{\mathrm{N}} = f_s/2$ first (folding any $f_{\mathrm{sig}} > f_{\mathrm{N}}$ via $|f_{\mathrm{sig}} - m f_s|$), then check the record duration $T$ for the true frequency resolution $\Delta f \sim 1/T$ (<LessonLink id="4.1" anchor="sampling-and-phase">sampling, leakage and phase</LessonLink>).
+5. **Run sanity checks on every transform:** check $F(0) = \int f(t)\,\mathrm{d}t$, verify $F(-\omega) = F^*(\omega)$ for real $f(t)$, check units ($[F] = [f]\cdot\mathrm{s}$), and test narrow/wide limits.
+
+## Checklist before an exam
+
+- I can derive the Fourier transform pair from the $T \to \infty$ limit of the Fourier series, state the course sign and $1/(2\pi)$ conventions, and locate the course phasor at $-\wnat$.
+- I can sketch the transforms of a rectangle, Gaussian, one-sided exponential and Dirac comb from memory, including exact zero locations and the Lorentzian FWHM $2/\tau = \gamma$.
+- I can apply the convolution theorem in both directions — convolving Gaussians or LTI responses in time, and predicting sinc leakage from finite windowing.
+- I can prove $\Delta t_{\mathrm{rms}}\,\Delta\omega_{\mathrm{rms}} = 1/2$ for an unchirped Gaussian, estimate minimum bandwidth from pulse duration, and explain why a chirp raises the product.
+- I can scale an FFT by $\Delta t$, compute Nyquist frequencies and folded aliases, distinguish zero-padding interpolation from true $1/T$ resolution, and explain why reconstructing a signal from $|F(\omega)|$ alone destroys timing.

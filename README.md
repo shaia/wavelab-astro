@@ -19,8 +19,8 @@ The guiding idea, everywhere:
 | 00 Phasors: the language of waves (+ conventions) | 0.1 | done |
 | 01 The simple harmonic oscillator | 1.1 | done |
 | 02 Damping, resonance and the quality factor | 2.1 | done |
-| 03 Fourier series | 3.1 | pending |
-| 04 The Fourier transform and convolution | 4.1 | pending |
+| 03 Fourier series | 3.1 | done |
+| 04 The Fourier transform and convolution | 4.1 | done |
 | 05 Impulse response and linear systems | 5.1 | pending |
 | 06 Coupled oscillators | 6.1 | pending |
 | 07 Normal modes and chains | 7.1 | pending |

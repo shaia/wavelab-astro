@@ -1,0 +1,51 @@
+# Misconceptions lesson 3.1 is built to catch. Ids preserve WaveLab's assessment/misconceptions.yml.
+- id: MC-more-terms-always-converge
+  title:
+    en: Adding more Fourier terms improves the approximation everywhere
+    he: הוספת עוד איברי פורייה משפרת את הקירוב בכל נקודה
+  belief:
+    en: As the harmonic cutoff N grows, the maximum pointwise error of a square wave's partial sum shrinks smoothly to zero everywhere.
+    he: ככל שחתך ההרמוניות ⁦N⁩ גדל, השגיאה הנקודתית המרבית של הסכום החלקי של גל ריבועי קטנה לאפס בכל נקודה.
+  truth:
+    en: Near a jump discontinuity, the partial sum always overshoots by about 8.95% of the jump (the Gibbs phenomenon). Larger N squeezes the overshoot closer to the jump, lowering RMS error, without shrinking its peak height.
+    he: ליד אי-רציפות קפיצה, הסכום החלקי תמיד גולש בכ-⁦8.95%⁩ מגובה הקפיצה (תופעת גיבס). הגדלת ⁦N⁩ דוחקת את השיא קרוב יותר לקפיצה ומקטינה את שגיאת ה-RMS, בלי להנמיך את גובהו.
+  remedy:
+    lesson: '3.1'
+    anchor: gibbs-horn
+    label:
+      en: Increase N on the square wave and watch the Gibbs horn stay at 8.95%
+      he: הגדילו את ⁦N⁩ בגל הריבועי וצפו בשיא גיבס נשאר על ⁦8.95%⁩
+
+- id: MC-square-wave-no-third-harmonic
+  title:
+    en: A 100 Hz periodic signal only contains 100 Hz
+    he: אות מחזורי של 100 הרץ מכיל רק 100 הרץ
+  belief:
+    en: Because a square wave repeats at 100 Hz, it cannot excite a 300 Hz resonator.
+    he: מפני שגל ריבועי חוזר על עצמו ב-100 הרץ, הוא אינו יכול לעורר מהוד של 300 הרץ.
+  truth:
+    en: Any non-sinusoidal periodic drive is a genuine physical superposition of harmonics n*f0. A 100 Hz square wave carries a 300 Hz component of amplitude 4/(3 pi) that drives a 300 Hz tuning fork into resonance.
+    he: כל אילוץ מחזורי שאינו סינוסואידי הוא סופרפוזיציה פיזיקלית ממשית של הרמוניות ⁦n f0⁩. גל ריבועי של 100 הרץ נושא רכיב של 300 הרץ במשרעת ⁦4/(3 pi)⁩ המעורר קולן של 300 הרץ לתהודה.
+  remedy:
+    lesson: '3.1'
+    anchor: resonator-filter
+    label:
+      en: Drive a 300 Hz resonator with a 100 Hz square wave
+      he: הניעו מהוד של 300 הרץ בעזרת גל ריבועי של 100 הרץ
+
+- id: MC-all-waves-decay-same
+  title:
+    en: All periodic waveforms have the same harmonic decay rate
+    he: לכל צורות הגל המחזוריות יש אותו קצב דעיכה של הרמוניות
+  belief:
+    en: Square, triangle and sawtooth waves all need roughly the same number of harmonics to converge cleanly.
+    he: גל ריבועי, גל משולש וגל מסור זקוקים כולם לאותו מספר הרמוניות בערך כדי להתכנס היטב.
+  truth:
+    en: 'Smoothness governs spectral decay: a jump discontinuity forces 1/n decay (square, sawtooth), while a continuous wave with sharp corners decays as 1/n^2 (triangle) and converges far faster without Gibbs overshoot.'
+    he: 'החלקות קובעת את דעיכת הספקטרום: אי-רציפות קפיצה כופה דעיכה כ-⁦1/n⁩ (ריבועי, מסור), בעוד שגל רציף עם פינות חדות דועך כ-⁦1/n^2⁩ (משולש) ומתכנס הרבה יותר מהר ללא תופעת גיבס.'
+  remedy:
+    lesson: '3.1'
+    anchor: triangle-fast
+    label:
+      en: Compare the square wave's 1/n spectrum against the triangle's 1/n^2
+      he: השוו בין ספקטרום ה-⁦1/n⁩ של הגל הריבועי ל-⁦1/n^2⁩ של המשולש

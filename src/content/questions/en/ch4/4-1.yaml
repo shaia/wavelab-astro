@@ -1,0 +1,571 @@
+# Lesson 4.1 question bank (The Fourier transform and convolution).
+# Core items adapt WaveLab's assessment/quizzes/04-fourier-transform.en.yml (Q-04-1 … Q-04-6);
+# ids, answer keys and misconception indices are shared identically with the Hebrew bank.
+lang: en
+chapter: 4
+questions:
+  - id: Q-4.1-negative-freq
+    type: mc
+    level: basic
+    qualitative: true
+    objectives: [OBJ-4.1-1]
+    prompt: >-
+      The FFT of a real recording shows spectral content at negative frequencies, mirroring the positive side. What is that negative-frequency half of the spectrum?
+    choices:
+      - text: >-
+          The other half of every real oscillation — reality forces conjugate symmetry $F(-\omega) = F^*(\omega)$, and under the course's $e^{-\ii\omega t}$ convention the phasor of a cosine sits at $-\wnat$.
+        correct: true
+        feedback: >-
+          Right, and mirror symmetry is the signature. A real cosine is the sum of two counter-rotating exponentials, $\tfrac12\hat{x}e^{-\ii\wnat t} + \tfrac12\hat{x}^*e^{+\ii\wnat t}$, and the Fourier transform separates them into $\pi\hat{x}\,\delta(\omega + \wnat)$ and $\pi\hat{x}^*\,\delta(\omega - \wnat)$. Deleting one half does not simplify the signal — it changes it into the complex analytic signal.
+      - text: >-
+          Redundant numerical noise that a careful implementation discards without changing the signal.
+        feedback: >-
+          Conjugate symmetry means the negative half is **determined** by the positive half, not that it is noise. It carries exactly half the signal's energy (Parseval fails without it), and deleting it before inverting produces a different, complex-valued signal.
+        misconception: MC-negative-frequency-unphysical
+      - text: >-
+          High-frequency content above Nyquist that folded down onto the negative frequency axis.
+        feedback: >-
+          That describes aliasing, a separate sampling effect that also folds content onto the **positive** axis. The negative half of a real signal's spectrum is present even for continuous, perfectly band-limited signals with zero aliasing.
+      - text: >-
+          An artefact of the finite recording window that shrinks away as the recording duration $T \to \infty$.
+        feedback: >-
+          That describes spectral leakage, which does narrow as $T$ grows. The negative-frequency half carries half the total energy no matter how long you record, because it is built into reality of $f(t)$.
+
+  - id: Q-4.1-phasor-location
+    type: mc
+    level: mid
+    objectives: [OBJ-4.1-1]
+    prompt: >-
+      Under WaveLab's convention, a real harmonic signal $x(t) = A\cos(\wnat t + \varphi) = \Real\!\left[\hat{x}e^{-\ii\wnat t}\right]$ has phasor $\hat{x} = Ae^{-\ii\varphi}$, and the forward transform is $F(\omega) = \int_{-\infty}^{\infty} x(t)e^{-\ii\omega t}\,\mathrm{d}t$. What is $F(\omega)$?
+    choices:
+      - text: >-
+          $F(\omega) = \pi\hat{x}\,\delta(\omega + \wnat) + \pi\hat{x}^*\,\delta(\omega - \wnat)$ — the course phasor lands at $-\wnat$ and its conjugate at $+\wnat$.
+        correct: true
+        feedback: >-
+          Right. Expanding $x(t) = \tfrac12\hat{x}e^{-\ii\wnat t} + \tfrac12\hat{x}^*e^{+\ii\wnat t}$ and using $\int_{-\infty}^{\infty} e^{-\ii(\omega \pm \wnat)t}\,\mathrm{d}t = 2\pi\delta(\omega \pm \wnat)$ puts $\pi\hat{x}$ at $\omega = -\wnat$ and $\pi\hat{x}^*$ at $\omega = +\wnat$, satisfying $F(-\omega) = F^*(\omega)$.
+      - text: >-
+          $F(\omega) = 2\pi\hat{x}\,\delta(\omega - \wnat)$ only, because negative frequencies have no physical meaning.
+        feedback: >-
+          A single spike at $+\wnat$ transforms back to the **complex** exponential $\hat{x}e^{+\ii\wnat t}$, not a real cosine. A real signal requires both $\pm\wnat$ in conjugate-symmetric pairs.
+        misconception: MC-negative-frequency-unphysical
+      - text: >-
+          $F(\omega) = \pi\hat{x}\,\delta(\omega - \wnat) + \pi\hat{x}^*\,\delta(\omega + \wnat)$ — the course phasor lands at $+\wnat$.
+        feedback: >-
+          Check the sign in the forward integral: $\int e^{-\ii\wnat t}e^{-\ii\omega t}\,\mathrm{d}t = \int e^{-\ii(\omega + \wnat)t}\,\mathrm{d}t = 2\pi\delta(\omega + \wnat)$. Because both the time factor and the forward transform carry a minus sign, $\hat{x}$ lands at $-\wnat$, not $+\wnat$.
+      - text: >-
+          $F(\omega) = \tfrac12\hat{x}\,\delta(\omega + \wnat) + \tfrac12\hat{x}^*\,\delta(\omega - \wnat)$.
+        feedback: >-
+          You kept the $\tfrac12$ from Euler's formula but dropped the factor of $2\pi$ from $\int_{-\infty}^{\infty} e^{-\ii(\omega+\wnat)t}\,\mathrm{d}t = 2\pi\delta(\omega+\wnat)$. Multiplying $\tfrac12 \times 2\pi$ gives $\pi$, matching the $1/(2\pi)$ on the inverse transform.
+
+  - id: Q-4.1-series-to-transform
+    type: twotier
+    level: mid
+    qualitative: true
+    objectives: [OBJ-4.1-1]
+    prompt: >-
+      A periodic train of identical pulses separated by period $T$ has a discrete Fourier series spectrum with lines spaced by $\Delta\omega = 2\pi/T$. Keeping the shape of each individual pulse fixed, you let $T \to \infty$ so only one aperiodic pulse remains. What happens to the spectrum?
+    choices:
+      - text: >-
+          The line spacing $\Delta\omega = 2\pi/T \to 0$, and the discrete lines merge into a continuous spectral density $F(\omega) = \lim_{T\to\infty} T c_n$.
+        correct: true
+        feedback: >-
+          Right. As the period lengthens, adjacent harmonics crowd together while each individual coefficient $c_n$ shrinks as $1/T$, keeping the spectral density $T c_n \to F(\omega)$ finite and continuous.
+      - text: >-
+          The line spacing grows wider as $T \to \infty$ until only the single fundamental line survives.
+        feedback: >-
+          The spacing is $\Delta\omega = 2\pi/T$, which is **inversely** proportional to $T$. Longer period means finer, closer frequency spacing, not wider.
+      - text: >-
+          The spectrum becomes identically zero because a pulse that never repeats has no period and therefore no frequencies.
+        feedback: >-
+          A non-repeating pulse has no discrete harmonics, not no frequencies. Its energy spreads across a continuum of frequencies described by the Fourier transform $F(\omega)$.
+    reasonPrompt: >-
+      Why does the Fourier series sum turn into the inverse Fourier integral with the factor $1/(2\pi)$?
+    reasons:
+      - text: >-
+          Substituting $c_n = F(n\wnat)/T$ and $1/T = \Delta\omega/(2\pi)$ turns $f(t) = \sum_n c_n e^{\ii n\wnat t}$ into the Riemann sum $\dfrac{1}{2\pi}\sum_n F(n\wnat)e^{\ii n\wnat t}\Delta\omega$, which converges to $\dfrac{1}{2\pi}\int_{-\infty}^{\infty} F(\omega)e^{\ii\omega t}\,\mathrm{d}\omega$.
+        correct: true
+        feedback: >-
+          Exactly. The factor $1/(2\pi)$ on the inverse transform is simply $\Delta\omega/(2\pi) = 1/T$ carried smoothly into the Riemann-integral limit.
+      - text: >-
+          Because $c_n$ stays constant as $T \to \infty$, dividing the sum by $2\pi$ prevents the integral from diverging.
+        feedback: >-
+          For a finite-energy pulse, $c_n = (1/T)\int_{-T/2}^{T/2} f(t)e^{-\ii n\wnat t}\,\mathrm{d}t$ shrinks as $1/T$, while $T c_n$ approaches the finite limit $F(\omega)$. The $1/(2\pi)$ comes from converting $1/T$ into $\Delta\omega/(2\pi)$.
+      - text: >-
+          Because in the $T \to \infty$ limit only positive frequencies survive, cutting the sum in half.
+        feedback: >-
+          Both positive and negative frequencies survive in the integral from $-\infty$ to $+\infty$; the factor $1/(2\pi)$ comes from $\Delta\omega = 2\pi/T$, not from dropping half the axis.
+
+  - id: Q-4.1-dc-area
+    type: numeric
+    level: basic
+    objectives: [OBJ-4.1-1, OBJ-4.1-2]
+    prompt: >-
+      A dimensionless rectangular gate signal has height $h = 3.0$ for $|t| \le 2.0\,\mathrm{s}$ (full duration $a = 4.0\,\mathrm{s}$) and is zero elsewhere. Under the course convention $F(\omega) = \int_{-\infty}^{\infty} f(t)e^{-\ii\omega t}\,\mathrm{d}t$, what is the zero-frequency value $F(0)$?
+    answer: 12
+    unit: s
+    tolerance: 0.03
+    correctFeedback: >-
+      Setting $\omega = 0$ gives $F(0) = \int_{-\infty}^{\infty} f(t)\,\mathrm{d}t = h \cdot a = 3.0 \times 4.0\,\mathrm{s} = 12\,\mathrm{s}$. Keeping $1/(2\pi)$ on the inverse transform alone is precisely what makes $F(0)$ equal to the signal's signed area.
+    wrongFeedback: >-
+      Evaluate $F(0) = \int_{-\infty}^{\infty} f(t)e^{0}\,\mathrm{d}t$, which is simply the total area under $f(t)$ across its full width $a = 4.0\,\mathrm{s}$.
+    commonWrong:
+      - value: 6
+        feedback: >-
+          $6.0\,\mathrm{s}$ integrates only over half the pulse ($0$ to $2.0\,\mathrm{s}$). The pulse spans $|t| \le 2.0\,\mathrm{s}$, which has full width $a = 4.0\,\mathrm{s}$, giving $3.0 \times 4.0 = 12\,\mathrm{s}$.
+      - value: 1.91
+        feedback: >-
+          $12/(2\pi) \approx 1.91$ puts a $1/(2\pi)$ factor on the forward transform. In the course convention the $1/(2\pi)$ lives on the **inverse** transform alone, so $F(0) = \int f(t)\,\mathrm{d}t = 12\,\mathrm{s}$.
+      - value: 0.75
+        feedback: >-
+          $0.75 = 3.0 / 4.0$ divides height by duration instead of multiplying them. Check the units: $F(0) = \int f(t)\,\mathrm{d}t$ has units of $[f]\cdot\mathrm{s}$.
+
+  - id: Q-4.1-exp-lorentzian
+    type: mc
+    level: basic
+    qualitative: true
+    objectives: [OBJ-4.1-2]
+    prompt: >-
+      A signal switches on abruptly at $t = 0$ and then decays smoothly as $f(t) = e^{-t/\tau}\Theta(t)$ with time constant $\tau$. Without evaluating an integral, what does its magnitude spectrum $|F(\omega)|$ look like?
+    choices:
+      - text: >-
+          A single smooth hump centred on $\omega = 0$ of half-width $\sim 1/\tau$ — specifically $|F(\omega)|^2$ is a Lorentzian of FWHM $2/\tau$.
+        correct: true
+        feedback: >-
+          Right. The one-sided exponential transforms to $F(\omega) = 1/(1/\tau + \ii\omega)$, so $|F(\omega)|^2 = 1/(1/\tau^2 + \omega^2)$ is a Lorentzian of half-width $1/\tau$ (FWHM $2/\tau$). This is the linewidth–lifetime relation: faster decay produces a broader line.
+      - text: >-
+          An oscillating $\operatorname{sinc}$ curve with regularly spaced zeros along the $\omega$ axis.
+        feedback: >-
+          A $\operatorname{sinc}$ comes from a rectangle — a pulse that switches both on **and** off abruptly, producing interference between its two sharp edges. Here there is only one sharp edge at $t = 0$ and a smooth exponential tail, so no zeros occur.
+      - text: >-
+          A Gaussian bell curve, because a smooth decay falls monotonically like a bell.
+        feedback: >-
+          Only a Gaussian transforms into a Gaussian. This signal has a jump discontinuity at $t = 0$, which produces slowly decaying Lorentzian tails ($|F(\omega)| \sim 1/|\omega|$) rather than exponentially cut-off Gaussian tails.
+      - text: >-
+          Two narrow spikes at $\omega = \pm 1/\tau$.
+        feedback: >-
+          Narrow spikes belong to long-lived sinusoids that oscillate at a definite frequency. A pure decay has no carrier oscillation at all, so its spectrum is centred on $\omega = 0$ and widens as $\tau$ shrinks.
+
+  - id: Q-4.1-gaussian-width
+    type: numeric
+    level: basic
+    objectives: [OBJ-4.1-2, OBJ-4.1-4]
+    prompt: >-
+      A Gaussian pulse $f(t) = e^{-t^2/(2\sigma^2)}$ has time-width parameter $\sigma = 5.0\,\mathrm{ms}$. Its Fourier transform is $F(\omega) = \sqrt{2\pi}\,\sigma\,e^{-\omega^2/(2\sigma_\omega^2)}$. What is the spectral Gaussian width parameter $\sigma_\omega$?
+    answer: 200
+    unit: rad/s
+    tolerance: 0.03
+    correctFeedback: >-
+      The Gaussian pair maps width $\sigma$ in time to $\sigma_\omega = 1/\sigma$ in angular frequency. With $\sigma = 5.0 \times 10^{-3}\,\mathrm{s}$, $\sigma_\omega = 1 / 0.0050 = 200\,\mathrm{rad\,s^{-1}}$.
+    wrongFeedback: >-
+      Compare $F(\omega) = \sqrt{2\pi}\,\sigma\,e^{-\sigma^2\omega^2/2}$ with $e^{-\omega^2/(2\sigma_\omega^2)}$ to read off $\sigma_\omega = 1/\sigma$, converting $\sigma = 5.0\,\mathrm{ms}$ to seconds first.
+    commonWrong:
+      - value: 141.4
+        feedback: >-
+          $141.4\,\mathrm{rad\,s^{-1}} = 1/(\sqrt{2}\sigma)$ is the **RMS** width $\Delta\omega_{\mathrm{rms}}$ of $|F(\omega)|^2$, which is narrower than the Gaussian width parameter $\sigma_\omega = 1/\sigma = 200\,\mathrm{rad\,s^{-1}}$ of $F(\omega)$ by $\sqrt{2}$.
+      - value: 31.8
+        feedback: >-
+          $31.8\,\mathrm{Hz} = 200/(2\pi)$ converts $\sigma_\omega$ into cyclic frequency. The question asks for the angular-frequency parameter $\sigma_\omega = 1/\sigma = 200\,\mathrm{rad\,s^{-1}}$.
+      - value: 0.2
+        feedback: >-
+          $1/5.0 = 0.2\,\mathrm{ms^{-1}}$ leaves $\sigma$ in milliseconds. Convert $\sigma = 0.0050\,\mathrm{s}$ to get $\sigma_\omega = 200\,\mathrm{rad\,s^{-1}}$.
+
+  - id: Q-4.1-rect-first-zero
+    type: numeric
+    level: mid
+    objectives: [OBJ-4.1-2]
+    prompt: >-
+      A rectangular gate pulse has full duration $a = 20\,\mathrm{ms}$ and transform $F(\omega) = a\,\operatorname{sinc}(\omega a/2)$, where $\operatorname{sinc}(u) = (\sin u)/u$. At what lowest positive cyclic frequency $f_1 = \omega_1/(2\pi)$ does $F(\omega)$ first reach zero?
+    answer: 50
+    unit: Hz
+    tolerance: 0.03
+    correctFeedback: >-
+      The first zero of $\operatorname{sinc}(\omega a/2)$ sits at $\omega_1 a/2 = \pi \implies \omega_1 = 2\pi/a$, so the cyclic frequency is $f_1 = \omega_1/(2\pi) = 1/a = 1/0.020\,\mathrm{s} = 50\,\mathrm{Hz}$.
+    wrongFeedback: >-
+      Set the argument $\omega_1 a/2 = \pi$ to find the first positive zero $\omega_1$, then divide by $2\pi$ to obtain $f_1$ in $\mathrm{Hz}$.
+    commonWrong:
+      - value: 314.2
+        feedback: >-
+          $314.2\,\mathrm{rad\,s^{-1}} = 2\pi/a$ is the **angular** frequency $\omega_1$. Divide by $2\pi$ to convert to cyclic frequency $f_1 = 1/a = 50\,\mathrm{Hz}$.
+      - value: 25
+        feedback: >-
+          $25\,\mathrm{Hz} = 1/(2a)$ sets $\omega_1 a = \pi$ instead of $\omega_1 a/2 = \pi$. Because the pulse runs from $-a/2$ to $+a/2$, the argument is $\omega a/2$, giving $f_1 = 1/a = 50\,\mathrm{Hz}$.
+      - value: 100
+        feedback: >-
+          $100\,\mathrm{Hz}$ uses half the duration ($10\,\mathrm{ms}$) in place of the full duration $a = 20\,\mathrm{ms}$. Here $f_1 = 1/a = 50\,\mathrm{Hz}$.
+
+  - id: Q-4.1-zoo-rank
+    type: rank
+    level: mid
+    qualitative: true
+    objectives: [OBJ-4.1-2, OBJ-4.1-4]
+    prompt: >-
+      Four real pulses share the same characteristic duration scale $\tau_0$. Rank their magnitude spectra $|F(\omega)|$ by how **rapidly** their high-frequency tails decay as $|\omega| \to \infty$, from **fastest decay** to **slowest decay** (tie any that share the same asymptotic power law).
+    items:
+      - id: gauss
+        label: >-
+          Gaussian $e^{-t^2/(2\tau_0^2)}$ (infinitely smooth)
+      - id: tri
+        label: >-
+          Continuous triangle pulse $\max(0, 1 - |t|/\tau_0)$ (sharp corners, no jumps)
+      - id: rect
+        label: >-
+          Rectangular pulse of width $\tau_0$ (two jump discontinuities)
+      - id: exp
+        label: >-
+          One-sided exponential $e^{-t/\tau_0}\Theta(t)$ (one jump discontinuity at $t = 0$)
+    order:
+      - gauss
+      - tri
+      - [rect, exp]
+    correctFeedback: >-
+      Exact! Smoothness controls high-frequency decay: the infinitely smooth Gaussian decays super-exponentially ($e^{-\tau_0^2\omega^2/2}$); the continuous triangle with slope corners decays as $\operatorname{sinc}^2 \propto 1/\omega^2$; and both the rectangle ($\operatorname{sinc}$) and the one-sided exponential ($1/\sqrt{\tau_0^{-2} + \omega^2}$) have step jumps, so both decay asymptotically as $1/|\omega|$.
+    wrongFeedback: >-
+      Match the order of discontinuity to asymptotic decay: infinitely smooth $\to$ faster than any power; continuous with sharp corners $\to 1/\omega^2$; jump discontinuity $\to 1/|\omega|$. Both the rectangle and the one-sided exponential have jump discontinuities.
+
+  - id: Q-4.1-conv-theorem
+    type: mc
+    level: basic
+    qualitative: true
+    objectives: [OBJ-4.1-3]
+    prompt: >-
+      Which statement correctly gives **both** directions of the convolution theorem under the course's Fourier transform convention?
+    choices:
+      - text: >-
+          Convolving two signals in time multiplies their spectra ($\mathcal{F}[f * g] = F \cdot G$); multiplying two signals in time convolves their spectra ($\mathcal{F}[f \cdot g] = \dfrac{1}{2\pi} F * G$).
+        correct: true
+        feedback: >-
+          Right. The first direction turns any linear time-invariant filter or instrument into pointwise multiplication in frequency; the second explains why windowing (multiplying by a rect) causes spectral leakage (convolving with a sinc) and why sampling (multiplying by a comb) replicates the spectrum.
+      - text: >-
+          Convolving in time divides the spectra ($\mathcal{F}[f * g] = F / G$), whereas multiplying in time adds them ($\mathcal{F}[f \cdot g] = F + G$).
+        feedback: >-
+          Addition of spectra corresponds to **addition** (linearity) in time, not multiplication, and convolution is symmetric in $f$ and $g$, so it cannot correspond to $F/G$. Convolution in one domain is **multiplication** in the other.
+      - text: >-
+          Both convolving in time and multiplying in time correspond to multiplying the spectra in frequency space.
+        feedback: >-
+          If both mapped to $F \cdot G$, the transform would not be invertible! Convolution in time multiplies spectra, while multiplication in time **convolves** spectra (with the $1/(2\pi)$ factor).
+      - text: >-
+          The convolution theorem holds only for periodic signals in Fourier series and does not extend to continuous Fourier transforms.
+        feedback: >-
+          The continuous convolution theorem holds directly on $(-\infty, \infty)$ for square-integrable signals and is one of the central tools of continuous-time filtering, optics, and sampling theory.
+
+  - id: Q-4.1-conv-two-gaussians
+    type: numeric
+    level: mid
+    objectives: [OBJ-4.1-2, OBJ-4.1-3]
+    prompt: >-
+      An optical detector with a Gaussian impulse response $g(t) \propto e^{-t^2/(2\sigma_g^2)}$ ($\sigma_g = 3.0\,\mathrm{ps}$) measures an incoming Gaussian light pulse $f(t) \propto e^{-t^2/(2\sigma_f^2)}$ ($\sigma_f = 4.0\,\mathrm{ps}$). Using the convolution theorem, what is the Gaussian width parameter $\sigma_{\mathrm{out}}$ of the recorded output $(f * g)(t)$?
+    answer: 5
+    unit: ps
+    tolerance: 0.03
+    correctFeedback: >-
+      In frequency space, $F(\omega)G(\omega) \propto e^{-\sigma_f^2\omega^2/2}e^{-\sigma_g^2\omega^2/2} = e^{-(\sigma_f^2 + \sigma_g^2)\omega^2/2}$. Transforming back gives a Gaussian of width $\sigma_{\mathrm{out}} = \sqrt{\sigma_f^2 + \sigma_g^2} = \sqrt{4.0^2 + 3.0^2} = 5.0\,\mathrm{ps}$: Gaussian widths add in quadrature under convolution.
+    wrongFeedback: >-
+      Multiply the two Gaussian transforms $e^{-\sigma_f^2\omega^2/2}$ and $e^{-\sigma_g^2\omega^2/2}$, combine the exponents, and read off the new width parameter $\sigma_{\mathrm{out}}$.
+    commonWrong:
+      - value: 7
+        feedback: >-
+          $3.0 + 4.0 = 7.0\,\mathrm{ps}$ adds the widths linearly. Linear addition applies to **Lorentzians**; for **Gaussians**, the exponents add ($\sigma_f^2 + \sigma_g^2$), so widths add in **quadrature**: $\sqrt{3^2 + 4^2} = 5.0\,\mathrm{ps}$.
+      - value: 2.4
+        feedback: >-
+          $2.4\,\mathrm{ps} = 1/\sqrt{3^{-2} + 4^{-2}}$ is the width of the **product** $f(t)g(t)$ in time, which is narrower than either input. **Convolution** smears the pulse and makes it wider: $\sqrt{3^2 + 4^2} = 5.0\,\mathrm{ps}$.
+      - value: 3.5
+        feedback: >-
+          Convolving a pulse with an instrument response always makes it **wider** than both inputs, never their arithmetic average. Combine the variances: $\sigma_{\mathrm{out}} = \sqrt{3.0^2 + 4.0^2} = 5.0\,\mathrm{ps}$.
+
+  - id: Q-4.1-conv-applications
+    type: multi
+    level: mid
+    qualitative: true
+    objectives: [OBJ-4.1-3, OBJ-4.1-5]
+    prompt: >-
+      Which of the following effects are direct consequences of the **multiplication-in-time $\leftrightarrow$ convolution-in-frequency** direction of the convolution theorem?
+    choices:
+      - text: >-
+          Recording a pure tone for a finite duration $T$ (multiplying by a rectangle) smears its spectral spike into a $\operatorname{sinc}$ of width $\sim 2\pi/T$ (spectral leakage).
+        correct: true
+        feedback: >-
+          True. Finite-window truncation is multiplication by $\operatorname{rect}(t/T)$ in time, which convolves the true spectrum with $T\,\operatorname{sinc}(\omega T/2)$.
+      - text: >-
+          Sampling a continuous signal at intervals $\Delta t$ (multiplying by an impulse comb) replicates its spectrum every $2\pi/\Delta t$, causing aliasing if the copies overlap.
+        correct: true
+        feedback: >-
+          True. Multiplying by a time comb convolves $F(\omega)$ with a frequency comb of spacing $2\pi/\Delta t$, creating periodic spectral replicas.
+      - text: >-
+          Amplitude modulation — multiplying a baseband signal $m(t)$ by $\cos\omega_c t$ — splits its spectrum into two half-height copies shifted to $\pm\omega_c$.
+        correct: true
+        feedback: >-
+          True. Convolving $M(\omega)$ with $\pi[\delta(\omega + \omega_c) + \delta(\omega - \omega_c)]$ and dividing by $2\pi$ yields $\tfrac12[M(\omega + \omega_c) + M(\omega - \omega_c)]$.
+      - text: >-
+          Passing a signal through a linear time-invariant filter multiplies its spectrum $F(\omega)$ by the filter's frequency response $H(\omega)$.
+        correct: false
+        feedback: >-
+          False — that is the **other** direction of the theorem: **convolution in time** with the impulse response $h(t)$ becomes **multiplication in frequency** by $H(\omega)$.
+
+  - id: Q-4.1-lorentzian-conv
+    type: mc
+    level: bagrut
+    objectives: [OBJ-4.1-2, OBJ-4.1-3]
+    prompt: >-
+      A true atomic emission line has a Lorentzian profile of full width at half maximum $\Gamma_1$, and the spectrometer measuring it has a Lorentzian instrument profile of FWHM $\Gamma_2$. Recall that the inverse transform of a Lorentzian $\dfrac{\Gamma}{\omega^2 + (\Gamma/2)^2}$ is the two-sided exponential $e^{-\Gamma|t|/2}$. Using the convolution theorem, what is the shape and FWHM of the measured line?
+    choices:
+      - text: >-
+          A Lorentzian with FWHM $\Gamma_1 + \Gamma_2$ — Lorentzian widths add linearly under convolution.
+        correct: true
+        feedback: >-
+          Right. Convolving the two Lorentzians in frequency corresponds to multiplying their time-domain exponentials: $e^{-\Gamma_1|t|/2}\cdot e^{-\Gamma_2|t|/2} = e^{-(\Gamma_1+\Gamma_2)|t|/2}$. Transforming back gives a Lorentzian whose FWHM is $\Gamma_1 + \Gamma_2$.
+      - text: >-
+          A Lorentzian with FWHM $\sqrt{\Gamma_1^2 + \Gamma_2^2}$ — widths always add in quadrature under convolution.
+        feedback: >-
+          Quadrature addition ($\sqrt{\sigma_1^2 + \sigma_2^2}$) is special to **Gaussians**, where the exponent is quadratic in $t$ (or $\omega$). For Lorentzians, the time-domain exponent $-\Gamma|t|/2$ is **linear** in $\Gamma$, so FWHMs add linearly.
+      - text: >-
+          A Gaussian with FWHM $\Gamma_1 + \Gamma_2$, because convolving two curves always turns them into a Gaussian.
+        feedback: >-
+          The Central Limit Theorem requires finite variance, and a Lorentzian's $1/\omega^2$ tails have **infinite** variance. Convolving two (or $N$) Lorentzians always produces another Lorentzian, never a Gaussian.
+      - text: >-
+          A Lorentzian with FWHM $\dfrac{\Gamma_1\Gamma_2}{\Gamma_1 + \Gamma_2}$, narrower than both inputs.
+        feedback: >-
+          Convolving with an instrument response smears the true line and always makes the measured line **broader**, never narrower.
+
+  - id: Q-4.1-bandwidth-product
+    type: numeric
+    level: basic
+    objectives: [OBJ-4.1-4]
+    prompt: >-
+      A pulse has an RMS duration of $\Delta t_{\mathrm{rms}} = 2.0\,\mathrm{ms}$. What is the smallest RMS angular-frequency width $\Delta\omega_{\mathrm{rms}}$ it can possibly have?
+    answer: 250
+    unit: rad/s
+    tolerance: 0.03
+    correctFeedback: >-
+      The bandwidth theorem $\Delta t_{\mathrm{rms}}\,\Delta\omega_{\mathrm{rms}} \ge \tfrac12$ gives the floor $\Delta\omega_{\mathrm{rms}} \ge \dfrac{0.5}{0.0020\,\mathrm{s}} = 250\,\mathrm{rad\,s^{-1}}$. Only an unchirped Gaussian pulse reaches this floor; every other shape is wider.
+    wrongFeedback: >-
+      Apply the bandwidth theorem $\Delta t_{\mathrm{rms}}\,\Delta\omega_{\mathrm{rms}} \ge \tfrac12$, converting $\Delta t_{\mathrm{rms}} = 2.0\,\mathrm{ms}$ to seconds.
+    commonWrong:
+      - value: 500
+        feedback: >-
+          $500\,\mathrm{rad\,s^{-1}} = 1/\Delta t_{\mathrm{rms}}$ uses $1$ instead of $\tfrac12$ on the right-hand side of $\Delta t_{\mathrm{rms}}\,\Delta\omega_{\mathrm{rms}} \ge \tfrac12$.
+      - value: 39.8
+        feedback: >-
+          $39.8\,\mathrm{Hz} = 250/(2\pi)$ is the cyclic bandwidth $\Delta f_{\mathrm{rms}}$. The question asks for the angular-frequency width $\Delta\omega_{\mathrm{rms}} = 250\,\mathrm{rad\,s^{-1}}$.
+      - value: 0.25
+        feedback: >-
+          $0.5 / 2.0 = 0.25\,\mathrm{rad\,ms^{-1}}$ leaves the duration in milliseconds instead of converting $2.0\,\mathrm{ms} = 0.0020\,\mathrm{s}$.
+
+  - id: Q-4.1-bandwidth-scale
+    type: mc
+    level: basic
+    qualitative: true
+    objectives: [OBJ-4.1-2, OBJ-4.1-4]
+    prompt: >-
+      You compress a finite-energy pulse in time by a factor of $3$ while keeping its shape fixed: $g(t) = f(3t)$. How do its RMS spectral width $\Delta\omega_{\mathrm{rms}}$ and its time–bandwidth product $\Delta t_{\mathrm{rms}}\,\Delta\omega_{\mathrm{rms}}$ change?
+    choices:
+      - text: >-
+          $\Delta\omega_{\mathrm{rms}}$ becomes $3$ times wider, and the product $\Delta t_{\mathrm{rms}}\,\Delta\omega_{\mathrm{rms}}$ is unchanged.
+        correct: true
+        feedback: >-
+          Right. By the scaling theorem, $G(\omega) = \tfrac13 F(\omega/3)$, so squeezing time by $3$ stretches the frequency axis by $3$. Therefore $\Delta t_{\mathrm{rms}}$ drops by $3$, $\Delta\omega_{\mathrm{rms}}$ grows by $3$, and their product depends only on the pulse's **shape**, not its scale.
+      - text: >-
+          $\Delta\omega_{\mathrm{rms}}$ becomes $3$ times narrower, so the product drops by a factor of $9$.
+        feedback: >-
+          Time and frequency scale **inversely**, not together — and if rescaling could shrink the product by $9$, you could violate the universal floor $\Delta t_{\mathrm{rms}}\,\Delta\omega_{\mathrm{rms}} \ge \tfrac12$ at will!
+      - text: >-
+          $\Delta\omega_{\mathrm{rms}}$ stays unchanged because the waveform shape is the same, so the product shrinks by $3$.
+        feedback: >-
+          Compressing a waveform in time makes every oscillation and edge happen $3$ times faster, which shifts every frequency component upward by a factor of $3$.
+      - text: >-
+          $\Delta\omega_{\mathrm{rms}}$ becomes $\sqrt{3}$ times wider, so the product shrinks by $\sqrt{3}$.
+        feedback: >-
+          Time and angular frequency are reciprocally conjugate: a linear factor of $a = 3$ in $f(at)$ maps to $\omega/a = \omega/3$ in $F(\omega/a)$, scaling $\Delta\omega_{\mathrm{rms}}$ by $3$, not $\sqrt{3}$.
+
+  - id: Q-4.1-chirp-bandwidth
+    type: twotier
+    level: bagrut
+    qualitative: true
+    objectives: [OBJ-4.1-4, OBJ-4.1-6]
+    prompt: >-
+      Start with a transform-limited Gaussian pulse $f(t) = e^{-t^2/(2\sigma^2)}$ (which meets the floor $\Delta t_{\mathrm{rms}}\,\Delta\omega_{\mathrm{rms}} = \tfrac12$) and apply a quadratic phase chirp $g(t) = e^{-t^2/(2\sigma^2)}e^{-\ii\beta t^2}$ with $\beta \ne 0$. How does the time–bandwidth product of $g(t)$ compare with $\tfrac12$?
+    choices:
+      - text: >-
+          Strictly larger than $\tfrac12$: $\Delta t_{\mathrm{rms}}$ is unchanged, while the chirp broadens $\Delta\omega_{\mathrm{rms}}$.
+        correct: true
+        feedback: >-
+          Right. Since $|g(t)|^2 = |f(t)|^2$, $\Delta t_{\mathrm{rms}} = \sigma/\sqrt{2}$ is unchanged, whereas the time-varying phase injects extra frequency content so $\Delta t_{\mathrm{rms}}\,\Delta\omega_{\mathrm{rms}} = \tfrac12\sqrt{1 + 4\beta^2\sigma^4} > \tfrac12$.
+      - text: >-
+          Still equal to $\tfrac12$, because the amplitude envelope $|g(t)|$ is still a Gaussian of width $\sigma$.
+        feedback: >-
+          Only a **flat-phase** (unchirped) Gaussian achieves $\tfrac12$. Adding a quadratic phase $e^{-\ii\beta t^2}$ changes the spectrum $G(\omega)$ dramatically even though $|g(t)|$ is untouched.
+      - text: >-
+          Strictly smaller than $\tfrac12$, because the oscillating phase cancels part of the spectral width.
+        feedback: >-
+          No nonzero signal can ever beat $\Delta t_{\mathrm{rms}}\,\Delta\omega_{\mathrm{rms}} = \tfrac12$. Chirping only pushes the product **above** the floor.
+    reasonPrompt: >-
+      What physical mechanism raises $\Delta\omega_{\mathrm{rms}}$ when the phase factor $e^{-\ii\beta t^2}$ is applied?
+    reasons:
+      - text: >-
+          The phase $-\beta t^2$ creates a sweeping instantaneous frequency $\omega_{\mathrm{inst}}(t) = 2\beta t$ across the pulse, requiring a wider band of Fourier components to synthesise the sweep.
+        correct: true
+        feedback: >-
+          Exactly. Different parts of the pulse now oscillate at different local frequencies, spreading the spectral energy across a band of width $\Delta\omega_{\mathrm{rms}} = \dfrac{\sqrt{1 + 4\beta^2\sigma^4}}{\sqrt{2}\,\sigma}$.
+      - text: >-
+          Because $|e^{-\ii\beta t^2}| = 1$, the chirp leaves $|G(\omega)|$ unchanged and increases $\Delta t_{\mathrm{rms}}$ instead.
+        feedback: >-
+          A unit-modulus factor in **time** preserves $|g(t)|$ (not $|G(\omega)|$!), so $\Delta t_{\mathrm{rms}}$ is fixed while $|G(\omega)|$ broadens.
+      - text: >-
+          The bandwidth theorem $\Delta t_{\mathrm{rms}}\,\Delta\omega_{\mathrm{rms}} \ge \tfrac12$ applies only to real signals, so complex signals break the bound.
+        feedback: >-
+          The Cauchy–Schwarz proof of $\Delta t_{\mathrm{rms}}\,\Delta\omega_{\mathrm{rms}} \ge \tfrac12$ holds for all square-integrable **complex** signals as well as real ones.
+
+  - id: Q-4.1-nyquist-alias
+    type: numeric
+    level: basic
+    objectives: [OBJ-4.1-5]
+    prompt: >-
+      A pure $8.0\,\mathrm{kHz}$ cosine wave is sampled at a sampling rate of $f_s = 10.0\,\mathrm{kHz}$ without an anti-aliasing filter. At what apparent frequency does the peak appear in the positive-frequency FFT spectrum?
+    answer: 2
+    unit: kHz
+    tolerance: 0.03
+    correctFeedback: >-
+      The Nyquist frequency is $f_{\mathrm{N}} = f_s/2 = 5.0\,\mathrm{kHz}$. Because $8.0\,\mathrm{kHz}$ sits $3.0\,\mathrm{kHz}$ above $5.0\,\mathrm{kHz}$, it folds back down by $3.0\,\mathrm{kHz}$ to $f_{\mathrm{alias}} = |f_s - f| = 10.0 - 8.0 = 2.0\,\mathrm{kHz}$ — indistinguishable in the samples from a genuine $2.0\,\mathrm{kHz}$ tone.
+    wrongFeedback: >-
+      Compare $f = 8.0\,\mathrm{kHz}$ with the Nyquist frequency $f_{\mathrm{N}} = f_s/2 = 5.0\,\mathrm{kHz}$, and fold the excess back across $f_{\mathrm{N}}$: $f_{\mathrm{alias}} = f_s - f$.
+    commonWrong:
+      - value: 8
+        feedback: >-
+          $8.0\,\mathrm{kHz}$ exceeds the Nyquist frequency $f_{\mathrm{N}} = f_s/2 = 5.0\,\mathrm{kHz}$, so it cannot appear at $8.0\,\mathrm{kHz}$ in the sampled spectrum; the periodic replica shifted by $-f_s$ lands at $8.0 - 10.0 = -2.0\,\mathrm{kHz}$, whose mirror sits at $+2.0\,\mathrm{kHz}$.
+      - value: 5
+        feedback: >-
+          $5.0\,\mathrm{kHz}$ is the **Nyquist frequency** $f_s/2$, not the aliased peak location. Fold $8.0\,\mathrm{kHz}$ across $5.0\,\mathrm{kHz}$: $f_{\mathrm{alias}} = 10.0 - 8.0 = 2.0\,\mathrm{kHz}$.
+      - value: 3
+        feedback: >-
+          $3.0\,\mathrm{kHz} = 8.0 - 5.0$ is the distance **above** Nyquist. Folding across $f_{\mathrm{N}} = 5.0\,\mathrm{kHz}$ places the alias $3.0\,\mathrm{kHz}$ **below** $5.0\,\mathrm{kHz}$, at $5.0 - 3.0 = 2.0\,\mathrm{kHz}$.
+
+  - id: Q-4.1-zero-padding
+    type: mc
+    level: mid
+    qualitative: true
+    objectives: [OBJ-4.1-5]
+    prompt: >-
+      You record two nearby tones for a real duration $T = 0.50\,\mathrm{s}$ ($f_s = 1000\,\mathrm{Hz}$, $N = 500$ samples), and their FFT peaks merge into one unresolved hump. A colleague suggests appending $3500$ zeros to the end of the array (zero-padding to $N = 4000$) to resolve the two tones. What actually happens?
+    choices:
+      - text: >-
+          The plotted spectrum becomes smoother (interpolated onto a finer grid), **but** the two tones remain unresolved — true resolution ($\sim 1/T$) improves only by recording for a longer real duration $T$.
+        correct: true
+        feedback: >-
+          Right. Appending zeros does not add new information about the signal; it evaluates the **same** $\operatorname{sinc}$-broadened spectrum (main-lobe width set by the real window $T = 0.50\,\mathrm{s}$) at $8$ times as many frequency points.
+      - text: >-
+          The main-lobe width shrinks by a factor of $8$, cleanly separating the two tones into two distinct peaks.
+        feedback: >-
+          Zero-padding shrinks the **bin spacing** on the plot by $8$, not the underlying **main-lobe width**. Because the signal is still truncated to $T = 0.50\,\mathrm{s}$, the $\operatorname{sinc}$ main lobe keeps the exact same width $\sim 1/T = 2.0\,\mathrm{Hz}$.
+        misconception: MC-zero-pad-adds-resolution
+      - text: >-
+          The Nyquist frequency increases by a factor of $8$, eliminating any aliasing present in the samples.
+        feedback: >-
+          The Nyquist frequency is fixed by the sampling interval $\Delta t$ ($f_{\mathrm{N}} = 1/(2\Delta t) = 500\,\mathrm{Hz}$). Appending zeros at the end does not change $\Delta t$ or undo aliasing.
+      - text: >-
+          The total spectral energy drops by a factor of $8$ because seven-eighths of the padded array is zero.
+        feedback: >-
+          Zeros contribute nothing to the time integral $\int |f(t)|^2\,\mathrm{d}t$, so by Parseval's theorem the true continuous spectral energy is completely unchanged by zero-padding.
+
+  - id: Q-4.1-leakage-resolution
+    type: numeric
+    level: bagrut
+    objectives: [OBJ-4.1-5, OBJ-4.1-3]
+    prompt: >-
+      Two equal-amplitude pure tones sit at $f_1 = 440.0\,\mathrm{Hz}$ and $f_2 = 440.5\,\mathrm{Hz}$ (separated by $\Delta f = 0.50\,\mathrm{Hz}$). Using the rectangular-window Rayleigh resolution criterion $\Delta f \ge 1/T$ (equivalently $\Delta\omega \ge 2\pi/T$), what is the minimum real recording duration $T$ needed to resolve them, regardless of how much zero-padding you apply?
+    answer: 2
+    unit: s
+    tolerance: 0.03
+    correctFeedback: >-
+      Resolving $\Delta f = 0.50\,\mathrm{Hz}$ requires $T \ge 1/\Delta f = 1/0.50 = 2.0\,\mathrm{s}$ (equivalently $2\pi/\Delta\omega = 2.0\,\mathrm{s}$). No amount of zero-padding can substitute for real observation time.
+    wrongFeedback: >-
+      Solve the rectangular-window resolution condition $\Delta f = 1/T$ (or $\Delta\omega = 2\pi/T$) for the real observation duration $T$.
+    commonWrong:
+      - value: 0.5
+        feedback: >-
+          $0.50$ is the frequency separation $\Delta f$ in $\mathrm{Hz}$. Take its reciprocal: $T = 1/\Delta f = 2.0\,\mathrm{s}$.
+      - value: 0.25
+        feedback: >-
+          Zero-padding by a factor of $8$ does **not** let you cut the real recording time from $2.0\,\mathrm{s}$ to $0.25\,\mathrm{s}$ — it only interpolates the smeared spectrum without narrowing the main lobe.
+        misconception: MC-zero-pad-adds-resolution
+      - value: 12.57
+        feedback: >-
+          $2\pi / 0.50 \approx 12.57\,\mathrm{s}$ mixes cyclic frequency $\Delta f$ with the angular-frequency formula $T = 2\pi/\Delta\omega$. Since $\Delta\omega = 2\pi\Delta f$, the $2\pi$ cancels, leaving $T = 1/\Delta f = 2.0\,\mathrm{s}$.
+
+  - id: Q-4.1-phase-info
+    type: mc
+    level: basic
+    qualitative: true
+    objectives: [OBJ-4.1-6]
+    prompt: >-
+      Two audio recordings are found to have identical magnitude spectra: $|F_1(\omega)| = |F_2(\omega)|$ at every frequency $\omega$. What can you conclude about the two time-domain signals $f_1(t)$ and $f_2(t)$?
+    choices:
+      - text: >-
+          Very little — timing and waveform shape are carried by the spectral phase $\arg F(\omega)$, so the two signals can look completely different.
+        correct: true
+        feedback: >-
+          Right. A brief click and a long swept chirp can share the exact same $|F(\omega)|$ while looking nothing alike in time. The Fourier transform does not discard timing — it encodes it in $\arg F(\omega)$, which $|F(\omega)|$ hides.
+      - text: >-
+          They must be the same signal, at most shifted in time, because the Fourier transform discards timing details.
+        feedback: >-
+          A pure time shift is only **one** special phase change ($e^{-\ii\omega t_0}$). Every frequency's phase can be chosen independently — turning a sharp pulse into a long chirp or noise — while keeping $|F(\omega)|$ identical.
+        misconception: MC-ft-discards-time
+      - text: >-
+          They must be identical signals at every instant $t$, because the Fourier transform is invertible and $|F(\omega)|$ determines $f(t)$.
+        feedback: >-
+          Invertibility requires the **full complex** spectrum $F(\omega) = |F(\omega)|e^{\ii\phi(\omega)}$. Throwing away the phase $\phi(\omega)$ throws away half the description and makes reconstruction non-unique.
+        misconception: MC-ft-discards-time
+      - text: >-
+          They can differ only by an overall constant amplitude scale factor.
+        feedback: >-
+          An overall amplitude scale factor would scale $|F(\omega)|$ too, contradicting $|F_1(\omega)| = |F_2(\omega)|$. The two signals can still differ radically because nothing constrains their phases.
+
+  - id: Q-4.1-shift-phase-slope
+    type: numeric
+    level: bagrut
+    objectives: [OBJ-4.1-6, OBJ-4.1-1]
+    prompt: >-
+      A real symmetric pulse $f_0(t)$ centred at $t = 0$ has a strictly real, positive Fourier transform $F_0(\omega) > 0$. It is delayed to $f(t) = f_0(t - t_0)$, so $F(\omega) = F_0(\omega)e^{-\ii\omega t_0}$. Measuring the unwrapped spectral phase $\phi(\omega) = \arg F(\omega)$ reveals a straight line with slope $\dfrac{\mathrm{d}\phi}{\mathrm{d}\omega} = -15\,\mathrm{ms}$. At what time $t_0$ is the delayed pulse centred?
+    answer: 15
+    unit: ms
+    tolerance: 0.03
+    correctFeedback: >-
+      From $F(\omega) = F_0(\omega)e^{-\ii\omega t_0}$ with $F_0(\omega) > 0$, the phase is $\phi(\omega) = -\omega t_0$, so $\mathrm{d}\phi/\mathrm{d}\omega = -t_0 = -15\,\mathrm{ms} \implies t_0 = +15\,\mathrm{ms}$. Timing sits directly in the slope of the spectral phase!
+    wrongFeedback: >-
+      Read off the phase $\phi(\omega) = -\omega t_0$ from the shift factor $e^{-\ii\omega t_0}$ and differentiate with respect to $\omega$.
+    commonWrong:
+      - value: -15
+        feedback: >-
+          Check the minus sign in $e^{-\ii\omega t_0}$: a positive delay $t_0 > 0$ produces a **negative** phase slope $\mathrm{d}\phi/\mathrm{d}\omega = -t_0$, so slope $-15\,\mathrm{ms}$ means $t_0 = +15\,\mathrm{ms}$.
+      - value: 0
+        feedback: >-
+          The Fourier transform does **not** erase timing: although $|F(\omega)| = F_0(\omega)$ is blind to $t_0$, the exact delay $t_0 = -\mathrm{d}\phi/\mathrm{d}\omega = 15\,\mathrm{ms}$ is encoded cleanly in the phase slope.
+        misconception: MC-ft-discards-time
+      - value: 2.39
+        feedback: >-
+          $15/(2\pi) \approx 2.39\,\mathrm{ms}$ divides by $2\pi$ unnecessarily. Because the slope is given with respect to **angular** frequency $\omega$ (not cyclic frequency $f$), $\mathrm{d}\phi/\mathrm{d}\omega = -t_0$ directly without a $2\pi$ factor.
+
+  - id: Q-4.1-phase-vs-mag
+    type: mc
+    level: bagrut
+    qualitative: true
+    objectives: [OBJ-4.1-6]
+    prompt: >-
+      You compute the Fourier transform $F(\omega) = |F(\omega)|e^{\ii\phi(\omega)}$ of a spoken sentence $f(t)$. In Experiment A, you keep $|F(\omega)|$ exact and replace $\phi(\omega)$ with random phases before inverting. In Experiment B, you flatten $|F(\omega)|$ to $1$ everywhere and keep the exact phases $\phi(\omega)$ before inverting. Which reconstruction is far more recognisable, and why?
+    choices:
+      - text: >-
+          Experiment B (kept phases, flat magnitude) — because edge timings, transient attacks, and where features sit in time are encoded by phase alignment across frequencies, whereas randomising phases smears everything into stationary noise.
+        correct: true
+        feedback: >-
+          Right. Sharp attacks and events occur where many frequencies line up in phase at the same instant. Preserving $\phi(\omega)$ preserves that alignment (so the sentence stays intelligible, if tinny), whereas scrambling $\phi(\omega)$ destroys every transient's location.
+      - text: >-
+          Experiment A (kept magnitudes, random phases) — because $|F(\omega)|$ carries all the physical structure while phase is merely a bookkeeping convention.
+        feedback: >-
+          Keeping $|F(\omega)|$ and randomising phases produces featureless coloured noise with the same average power spectrum and none of the speech structure: timing lives in $\phi(\omega)$, not $|F(\omega)|$.
+        misconception: MC-ft-discards-time
+      - text: >-
+          Neither reconstruction is recognisable — discarding either the magnitude or the phase always produces an identically zero signal.
+        feedback: >-
+          By Parseval's theorem, both reconstructions have nonzero energy; Experiment A sounds like steady noise, while Experiment B remains remarkably recognisable because the timing structure survives in $\phi(\omega)$.
+      - text: >-
+          Both reconstructions are equally recognisable because structure is shared symmetrically between $|F(\omega)|$ and $\phi(\omega)$.
+        feedback: >-
+          In practice, phase dominates localisation of transients and edges: the phase-only reconstruction keeps recognisable temporal structure, whereas the magnitude-only reconstruction collapses into noise.

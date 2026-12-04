@@ -226,8 +226,109 @@ export const chapters: Chapter[] = [
       },
     ],
   },
-  planned(3, 'fourier', 'Fourier series', 'טורי פורייה'),
-  planned(4, 'fourier', 'The Fourier transform and convolution', 'התמרת פורייה וקונבולוציה'),
+  {
+    n: 3,
+    part: 'fourier',
+    title: { en: 'Fourier series', he: 'טורי פורייה' },
+    lessons: [
+      {
+        id: '3.1',
+        title: { en: 'Fourier series: periodic signals as harmonic sums', he: 'טורי פורייה: אותות מחזוריים כסכומים הרמוניים' },
+        objectives: [
+          {
+            id: 'OBJ-3.1-1',
+            text: {
+              en: 'Compute Fourier coefficients c_n = (1/T) integral over one period of f(t) e^(-i n omega0 t) dt using orthogonality, and read |c_n| and arg(c_n) as the size and timing of the nth harmonic.',
+              he: `לחשב מקדמי פורייה ${f('c_n = (1/T)')} אינטגרל על מחזור אחד של ${f('f(t) e^(−i n omega0 t) dt')} באמצעות אורתוגונליות, ולקרוא את ${f('|c_n|')} ואת ${f('arg(c_n)')} כגודל וכתזמון של ההרמוניה ה-${f('n')}.`,
+            },
+          },
+          {
+            id: 'OBJ-3.1-2',
+            text: {
+              en: 'Predict from symmetry alone which harmonics a waveform contains — even/odd symmetry and half-wave symmetry — before computing any integral.',
+              he: 'לחזות מתוך סימטריה בלבד אילו הרמוניות מכיל גל — סימטריה זוגית/אי-זוגית וסימטריית חצי-מחזור — לפני חישוב של אינטגרל כלשהו.',
+            },
+          },
+          {
+            id: 'OBJ-3.1-3',
+            text: {
+              en: 'Relate smoothness to coefficient decay (a jump gives 1/n, a corner 1/n^2) and identify the Gibbs overshoot as a fixed 8.9 percent of the jump that no number of terms removes.',
+              he: `לקשר בין חלקות לבין קצב הדעיכה של המקדמים (קפיצה נותנת ${f('1/n')}, פינה נותנת ${f('1/n^2')}) ולזהות את גלישת גיבס כ-${f('8.9%')} קבועים מגובה הקפיצה שאף מספר איברים אינו מסלק.`,
+            },
+          },
+          {
+            id: 'OBJ-3.1-4',
+            text: {
+              en: 'Predict the steady-state response of a damped driven oscillator to a periodic non-sinusoidal drive by weighting each harmonic with the module 02 response curve.',
+              he: 'לחזות את התגובה במצב מתמיד של מתנד מרוסן ומונע להנעה מחזורית שאינה סינוסואידלית, על ידי שקלול כל הרמוניה בעקומת התגובה של מודול 02.',
+            },
+          },
+          {
+            id: 'OBJ-3.1-5',
+            text: {
+              en: 'Convert between time-domain and spectrum descriptions of the square, triangle, sawtooth and pulse-train waveforms.',
+              he: 'להמיר בין תיאור בתחום הזמן לתיאור ספקטרלי עבור הגל הריבועי, גל המשולש, גל המסור ורכבת הפולסים.',
+            },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    n: 4,
+    part: 'fourier',
+    title: { en: 'The Fourier transform and convolution', he: 'התמרת פורייה וקונבולוציה' },
+    lessons: [
+      {
+        id: '4.1',
+        title: { en: 'The Fourier transform and convolution', he: 'התמרת פורייה וקונבולוציה' },
+        objectives: [
+          {
+            id: 'OBJ-4.1-1',
+            text: {
+              en: 'State the transform pair — forward integral of f(t) e^(-i omega t) dt, inverse (1/2 pi) times the integral of F(omega) e^(+i omega t) d omega — derive it as the T to infinity limit of the series, and say where the course phasor lands in the spectrum.',
+              he: `לנסח את זוג ההתמרה — אינטגרל קדימה של ${f('f(t) e^(−i omega t) dt')}, והופכי ${f('1/(2 pi)')} כפול האינטגרל של ${f('F(omega) e^(+i omega t) d omega')} — לגזור אותו כגבול ${f('T → ∞')} של הטור, ולומר היכן נוחת הפאזור של הקורס בספקטרום.`,
+            },
+          },
+          {
+            id: 'OBJ-4.1-2',
+            text: {
+              en: 'Use the pair zoo (rect and sinc, Gaussian and Gaussian, one-sided exponential and Lorentzian, comb and comb) to sketch spectra without evaluating an integral.',
+              he: 'להשתמש בגן החיות של הזוגות (מלבן וסינק, גאוסיאן וגאוסיאן, מעריכית חד-צדדית ולורנציאן, מסרק ומסרק) כדי לשרטט ספקטרומים בלי לחשב אינטגרל.',
+            },
+          },
+          {
+            id: 'OBJ-4.1-3',
+            text: {
+              en: 'State and apply the convolution theorem in both directions — convolving in time multiplies spectra, multiplying in time convolves them.',
+              he: 'לנסח וליישם את משפט הקונבולוציה בשני הכיוונים — קונבולוציה בזמן מכפילה ספקטרומים, הכפלה בזמן מבצעת קונבולוציה שלהם.',
+            },
+          },
+          {
+            id: 'OBJ-4.1-4',
+            text: {
+              en: 'Use Delta t times Delta omega >= 1/2 to estimate bandwidth from duration and duration from bandwidth, and name the shape that achieves equality.',
+              he: `להשתמש ב-${f('Delta t · Delta omega >= 1/2')} כדי לאמוד רוחב פס מתוך משך זמן ומשך זמן מתוך רוחב פס, ולנקוב בצורה המשיגה שוויון.`,
+            },
+          },
+          {
+            id: 'OBJ-4.1-5',
+            text: {
+              en: 'Compute a correctly scaled spectrum of sampled data with the FFT and diagnose aliasing, spectral leakage, and what zero-padding does and does not buy.',
+              he: 'לחשב ספקטרום מנורמל נכון של נתונים דגומים באמצעות FFT ולאבחן קיפול תדרים, זליגה ספקטרלית, ומה ריפוד באפסים קונה ומה לא.',
+            },
+          },
+          {
+            id: 'OBJ-4.1-6',
+            text: {
+              en: 'Explain what the complex phase of a spectrum carries, and why reconstructing a signal from its magnitude spectrum alone fails.',
+              he: 'להסביר מה נושא המופע המרוכב של ספקטרום, ומדוע שחזור אות מספקטרום הגודל שלו בלבד נכשל.',
+            },
+          },
+        ],
+      },
+    ],
+  },
   planned(5, 'response', 'Impulse response and linear systems', 'תגובת הלם ומערכות ליניאריות'),
   planned(6, 'modes', 'Coupled oscillators', 'מתנדים מצומדים'),
   planned(7, 'modes', 'Normal modes and chains', 'אופנים נורמליים ושרשראות'),

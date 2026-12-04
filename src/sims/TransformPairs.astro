@@ -1,0 +1,7 @@
+---
+/** Continuous Fourier transform pairs and time-bandwidth uncertainty for lesson MDX: <Spread figure={TransformPairs} figureProps={{ shape: 'gaussian', width: 0.8, tasks: ['narrow-wide', 'gaussian-bound', 'exp-lorentz'] }}>. */
+import TransformPairs, { type TransformPairsProps } from './TransformPairs';
+type Props = TransformPairsProps;
+---
+
+<TransformPairs client:visible {...Astro.props} />

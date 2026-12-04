@@ -1,0 +1,357 @@
+# Lesson 3.1 workbook (Fourier series).
+# Practice problems W-3.1-01, W-3.1-09 and challenge W-3.1-c2 incorporate themes from WaveLab's
+# 03-fourier-series explain prompts and Problems 4 & 6; challenge problems are adapted from
+# MIT 8.03SC Physics III: Vibrations and Waves (OCW, Fall 2016).
+# Ids, levels, qualitative flags, objectives and solution step kinds match the Hebrew workbook identically.
+lang: en
+lesson: '3.1'
+practice:
+  - id: W-3.1-01
+    level: basic
+    qualitative: true
+    objectives: [OBJ-3.1-1, OBJ-3.1-5]
+    prompt: >-
+      (a) A violin and a flute play the exact same written note A ($f_0 = 440\,\mathrm{Hz}$). Both pressure waveforms repeat $440$ times per second, yet your ear distinguishes them instantly. Explain what differs physically between the two sound waves, and why saying "they have different pitches" is wrong.
+      (b) A sceptic objects: "Saying a $100\,\mathrm{Hz}$ square wave **contains** $300\,\mathrm{Hz}$ is just mathematical bookkeeping — it is really one signal at $100\,\mathrm{Hz}$." Refute the sceptic using a physical resonator experiment, stating clearly what would have to happen if the sceptic were right.
+    answer: >-
+      (a) Both share the same pitch ($f_0 = 440\,\mathrm{Hz}$), but their **timbre** differs because their harmonic spectra $\{|c_n|\}$ differ (the flute concentrates energy in the fundamental; the bowed violin string carries rich upper harmonics). (b) A $300\,\mathrm{Hz}$ tuning fork rings beside a $100\,\mathrm{Hz}$ square wave but stays silent beside a $100\,\mathrm{Hz}$ sine wave; if the $300\,\mathrm{Hz}$ harmonic were mere bookkeeping, the fork would stay silent under both.
+    solution:
+      - kind: law
+        text: >-
+          Any periodic signal of period $T = 1/f_0$ decomposes uniquely into harmonics $f(t) = \sum_{n=-\infty}^{\infty} c_n e^{\ii n\wnat t}$ ($\wnat = 2\pi f_0$), where $f_0$ sets the pitch and $\{|c_n|\}$ sets the harmonic balance (timbre).
+      - kind: reasoning
+        text: >-
+          (a) **Pitch** is governed by the repetition rate $f_0 = 440\,\mathrm{Hz}$, which is identical for both instruments — so claiming they have different pitches is false. What differs is their **timbre**: the relative magnitudes $|c_n|$ of the integer multiples $2f_0, 3f_0, 4f_0, \dots$ (a flute's waveform is nearly sinusoidal, whereas a bowed violin string's stick-slip sawtooth motion populates many upper harmonics).
+          (b) Stand a linear high-$Q$ $300\,\mathrm{Hz}$ tuning fork beside a loudspeaker driven first by a $100\,\mathrm{Hz}$ square wave and then by a $100\,\mathrm{Hz}$ sine wave of the same loudness. If the sceptic were right that $300\,\mathrm{Hz}$ is merely a mathematical way of talking, the fork — which responds only to mechanical forcing at $300\,\mathrm{Hz}$ — would stay silent in **both** cases (or respond identically to both). Instead, it sings loudly under the square wave (driven by its physical $3f_0$ component of amplitude $4/(3\pi)$) and stays silent under the sine wave (and also stays nearly silent if tuned to $200\,\mathrm{Hz}$, where $c_2 = 0$).
+      - kind: result
+        text: >-
+          Same pitch ($440\,\mathrm{Hz}$), different harmonic spectrum $\{|c_n|\}$ (timbre); the $300\,\mathrm{Hz}$ tuning fork ringing selectively under a $100\,\mathrm{Hz}$ square wave proves harmonics are measurable physical components, not bookkeeping.
+
+  - id: W-3.1-02
+    level: basic
+    objectives: [OBJ-3.1-1]
+    prompt: >-
+      A real periodic signal of fundamental angular frequency $\wnat$ is given by $f(t) = 3 + 4\cos(\wnat t) - 6\sin(3\wnat t)$.
+      (a) Use Euler's formula to read off every nonzero complex Fourier coefficient $c_n$ in $f(t) = \sum_{n=-\infty}^{\infty} c_n e^{\ii n\wnat t}$, and verify $c_{-n} = c_n^{*}$.
+      (b) Write the course phasors $\hat{f}_1 = 2c_1^{*}$ and $\hat{f}_3 = 2c_3^{*}$ (for the time factor $e^{-\ii n\wnat t}$) and verify that $\Real[\hat{f}_3 e^{-\ii 3\wnat t}] = -6\sin(3\wnat t)$.
+      (c) Compute the average power $\langle f^2 \rangle = \dfrac{1}{T}\int_0^T f(t)^2\,\mathrm{d}t$ both directly in time and via Parseval's theorem $\sum |c_n|^2$.
+    answer: >-
+      (a) $c_0 = 3$, $c_1 = c_{-1} = 2$, $c_3 = +3\ii$, $c_{-3} = -3\ii$ (all others $0$). (b) $\hat{f}_1 = 4$, $\hat{f}_3 = -6\ii$. (c) $\langle f^2 \rangle = 35$ both ways.
+    solution:
+      - kind: law
+        text: >-
+          Euler's identities: $\cos\theta = \dfrac{e^{\ii\theta} + e^{-\ii\theta}}{2}$ and $\sin\theta = \dfrac{e^{\ii\theta} - e^{-\ii\theta}}{2\ii}$; course phasor $\hat{f}_n = 2c_n^{*}$; Parseval's theorem $\langle f^2 \rangle = \sum_{n=-\infty}^{\infty} |c_n|^2$.
+      - kind: manipulation
+        text: >-
+          (a) Expand each term into complex exponentials:
+          $f(t) = 3 + 4\cdot\dfrac{e^{\ii\wnat t} + e^{-\ii\wnat t}}{2} - 6\cdot\dfrac{e^{\ii 3\wnat t} - e^{-\ii 3\wnat t}}{2\ii} = 3 + 2e^{\ii\wnat t} + 2e^{-\ii\wnat t} + 3\ii e^{\ii 3\wnat t} - 3\ii e^{-\ii 3\wnat t}$
+          (using $-1/\ii = +\ii$). Reading off coefficients gives $c_0 = 3$, $c_1 = 2$, $c_{-1} = 2 = c_1^{*}$, $c_3 = +3\ii$, $c_{-3} = -3\ii = c_3^{*}$, and $c_n = 0$ for all other $n$.
+          (b) $\hat{f}_1 = 2c_1^{*} = 4$ and $\hat{f}_3 = 2c_3^{*} = 2(-3\ii) = -6\ii$. Checking: $\Real\!\left[-6\ii(\cos 3\wnat t - \ii\sin 3\wnat t)\right] = \Real\!\left[-6\sin 3\wnat t - 6\ii\cos 3\wnat t\right] = -6\sin(3\wnat t)$.
+      - kind: substitution
+        text: >-
+          (c) **In time:** cross-terms between $1$, $\cos(\wnat t)$, and $\sin(3\wnat t)$ average to zero over $T$, while $\langle \cos^2 \rangle = \langle \sin^2 \rangle = 1/2$, so $\langle f^2 \rangle = 3^2 + 4^2(\tfrac{1}{2}) + (-6)^2(\tfrac{1}{2}) = 9 + 8 + 18 = 35$.
+          **Via Parseval:** $\sum |c_n|^2 = |c_0|^2 + |c_1|^2 + |c_{-1}|^2 + |c_3|^2 + |c_{-3}|^2 = 3^2 + 2^2 + 2^2 + 3^2 + 3^2 = 9 + 4 + 4 + 9 + 9 = 35$.
+      - kind: result
+        text: >-
+          $c_0 = 3$, $c_{\pm 1} = 2$, $c_{\pm 3} = \pm 3\ii$; phasors $\hat{f}_1 = 4$, $\hat{f}_3 = -6\ii$; $\langle f^2 \rangle = 35$ in both time and frequency.
+
+  - id: W-3.1-03
+    level: basic
+    qualitative: true
+    objectives: [OBJ-3.1-2]
+    prompt: >-
+      Four real periodic waveforms of period $T$ are defined below. Without evaluating a single integral, predict for each one: (1) whether its DC mean $c_0$ is zero or nonzero, (2) which harmonics survive, and (3) whether its coefficients $c_n$ are purely real, purely imaginary, or mixed complex:
+      (i) even triangle wave $f_1(t) = 1 - 4|t|/T$ on $[-T/2, T/2]$;
+      (ii) odd sawtooth $f_2(t) = 2t/T$ on $(-T/2, T/2)$;
+      (iii) half-wave-rectified sine $f_3(t) = \max\big(0, \sin(\wnat t)\big)$;
+      (iv) even-shifted square wave $f_4(t) = +1$ for $|t| < T/4$ and $-1$ for $T/4 < |t| < T/2$.
+    answer: >-
+      (i) $c_0 = 0$, odd harmonics only, purely real. (ii) $c_0 = 0$, all $n \ne 0$, purely imaginary. (iii) $c_0 > 0$, fundamental ($n = \pm 1$) plus all even harmonics ($n = 0, \pm 2, \pm 4, \dots$), mixed complex (purely imaginary at $n = \pm 1$, purely real at even $n$). (iv) $c_0 = 0$, odd harmonics only, purely real.
+    solution:
+      - kind: law
+        text: >-
+          Even $f(-t) = f(t) \implies c_n$ real; odd $f(-t) = -f(t) \implies c_n$ imaginary ($c_0 = 0$); half-wave symmetry $f(t + T/2) = -f(t) \implies c_n = 0$ for all even $n$ (including $c_0$).
+      - kind: reasoning
+        text: >-
+          (i) **Even triangle wave:** $f_1(-t) = f_1(t)$ (even $\implies$ purely real $c_n$) and $f_1(t + T/2) = -f_1(t)$ (half-wave symmetric $\implies$ odd harmonics only, $c_0 = 0$).
+          (ii) **Odd sawtooth:** $f_2(-t) = -f_2(t)$ (odd $\implies$ purely imaginary $c_n$, $c_0 = 0$), but $f_2(t + T/2) \ne -f_2(t)$ (no half-wave symmetry $\implies$ every $n \ne 0$ survives).
+          (iii) **Half-wave-rectified sine:** $f_3(t) \ge 0$ is neither even nor odd, so $c_0 > 0$ and coefficients are mixed. More specifically, writing $f_3(t) = \tfrac{1}{2}\sin(\wnat t) + \tfrac{1}{2}|\sin(\wnat t)|$ splits it into an odd fundamental ($\tfrac{1}{2}\sin\wnat t$, purely imaginary at $n = \pm 1$) plus an even $T/2$-periodic wave ($\tfrac{1}{2}|\sin\wnat t|$, purely real at even $n = 0, \pm 2, \pm 4, \dots$), so every odd harmonic $|n| \ge 3$ vanishes!
+          (iv) **Even-shifted square wave:** $f_4(-t) = f_4(t)$ (even $\implies$ purely real $c_n$) and $f_4(t + T/2) = -f_4(t)$ (half-wave symmetric $\implies$ odd harmonics only, $c_0 = 0$).
+      - kind: result
+        text: >-
+          (i) $c_0 = 0$, odd only, purely real; (ii) $c_0 = 0$, all $n \ne 0$, purely imaginary; (iii) $c_0 > 0$, $n = \pm 1$ (imaginary) and all even $n$ (real), mixed overall; (iv) $c_0 = 0$, odd only, purely real.
+
+  - id: W-3.1-04
+    level: mid
+    objectives: [OBJ-3.1-1, OBJ-3.1-5]
+    prompt: >-
+      Consider the even unit triangle wave $f(t) = 1 - 4|t|/T$ on $[-T/2, T/2]$ (peaks $+1$ at $t = 0$ and $-1$ at $t = \pm T/2$).
+      (a) Differentiate $f(t)$ to connect its Fourier coefficients $c_n$ directly to those of the odd square wave (or integrate by parts twice), and prove that $c_n = \dfrac{4}{\pi^2 n^2}$ for odd $n$ and $c_n = 0$ for even $n$.
+      (b) Evaluate the series at $t = 0$ to recover $\sum_{n \ge 1,\text{ odd}} \dfrac{1}{n^2} = \dfrac{\pi^2}{8}$.
+      (c) Using $\langle f^2 \rangle = 1/3$, compute the **percentage** of the triangle wave's total power carried by its fundamental ($n = \pm 1$) alone, and compare with the square wave's $81.1\%$.
+    answer: >-
+      (a) $c_n = \dfrac{4}{\pi^2 n^2}$ for odd $n$, $0$ for even $n$ ($f(t) = \dfrac{8}{\pi^2}\sum_{n\ge 1,\text{ odd}} \dfrac{\cos(n\wnat t)}{n^2}$). (b) $f(0) = 1 = \dfrac{8}{\pi^2}\sum_{n\ge 1,\text{ odd}} 1/n^2 \implies \sum_{n\ge 1,\text{ odd}} 1/n^2 = \pi^2/8$. (c) $98.55\%$ (vs $81.1\%$ for the square wave).
+    solution:
+      - kind: law
+        text: >-
+          If $f(t)$ is continuous and periodic with coefficients $c_n$, differentiating term by term gives $f'(t)$ with coefficients $c_n' = \ii n\wnat c_n$.
+      - kind: manipulation
+        text: >-
+          (a) On $(-T/2, 0)$ the slope is $f'(t) = +4/T$, and on $(0, T/2)$ the slope is $f'(t) = -4/T$. That is simply $-\dfrac{4}{T}$ times the standard odd unit square wave $f_{\mathrm{sq}}(t)$ (which is $+1$ on $(0, T/2)$ and $-1$ on $(-T/2, 0)$)!
+          Since $f_{\mathrm{sq}}$ has $c_n^{(\mathrm{sq})} = \dfrac{2}{\ii\pi n}$ for odd $n$ and $0$ for even $n$, the derivative $f' = -\dfrac{4}{T}f_{\mathrm{sq}}$ has coefficients $c_n' = -\dfrac{4}{T}\dfrac{2}{\ii\pi n}$ for odd $n$.
+          Equating $\ii n\wnat c_n = c_n'$ with $\wnat = 2\pi/T$:
+          $c_n = \dfrac{-8/(\ii\pi n T)}{\ii n (2\pi/T)} = \dfrac{-8}{-2\pi^2 n^2} = \dfrac{4}{\pi^2 n^2}$ for odd $n$ (and $c_n = 0$ for even $n$, including $c_0 = 0$ by half-wave symmetry).
+          Pairing $\pm n$ yields $f(t) = \dfrac{8}{\pi^2}\sum_{n \ge 1,\text{ odd}} \dfrac{\cos(n\wnat t)}{n^2}$.
+          (b) Because $f(t)$ is continuous at $t = 0$, the series converges directly to $f(0) = 1$:
+          $1 = \dfrac{8}{\pi^2}\sum_{n \ge 1,\text{ odd}} \dfrac{1}{n^2} \implies \sum_{n \ge 1,\text{ odd}} \dfrac{1}{n^2} = \dfrac{\pi^2}{8}$.
+      - kind: substitution
+        text: >-
+          (c) Total power $\langle f^2 \rangle = \dfrac{2}{T}\int_0^{T/2} \left(1 - \dfrac{4t}{T}\right)^2\,\mathrm{d}t = \dfrac{1}{3}$. The fundamental ($n = \pm 1$) carries power $2|c_1|^2 = 2\left(\dfrac{4}{\pi^2}\right)^2 = \dfrac{32}{\pi^4}$. Therefore its fraction of total power is
+          $\dfrac{32/\pi^4}{1/3} = \dfrac{96}{\pi^4} \approx 0.98553 = 98.55\%$, leaving less than $1.5\%$ for all higher harmonics combined (compared with $18.9\%$ left in the square wave's upper harmonics).
+      - kind: result
+        text: >-
+          $c_n = \dfrac{4}{\pi^2 n^2}$ (odd $n$), $0$ (even $n$); $f(0) = 1$ gives $\sum_{n\ge 1,\text{ odd}} 1/n^2 = \pi^2/8$; the fundamental holds $96/\pi^4 = 98.55\%$ of the triangle wave's power.
+
+  - id: W-3.1-05
+    level: mid
+    qualitative: true
+    objectives: [OBJ-3.1-3]
+    prompt: >-
+      (a) Use integration by parts on $c_n = \dfrac{1}{T}\int_0^T f(t)e^{-\ii n\wnat t}\,\mathrm{d}t$ to explain why a periodic signal with a jump discontinuity decays as $|c_n| \sim 1/n$, whereas a continuous signal with corners (slope jumps) decays as $|c_n| \sim 1/n^2$.
+      (b) An audio amplifier has a sharp high-frequency cutoff and produces a $9\%$ overshoot when fed a square wave. A colleague suggests widening the amplifier's bandwidth by a factor of $10$ to remove the overshoot. Explain clearly what that upgrade **will** change and what it **will not** change.
+    answer: >-
+      (a) Each integration by parts brings down a factor of $1/(\ii n\wnat)$ while differentiating $f$; periodic boundary terms cancel only when the function being integrated by parts is continuous. A jump in $f$ halts the process after one step ($1/n$); continuity of $f$ with a jump in $f'$ lets you integrate by parts once cleanly and halts on the second step ($1/n^2$). (b) Widening a sharp cutoff $10\times$ shrinks the overshoot's **duration** by $10\times$ and reduces the RMS error by $\sqrt{10}\approx 3.16\times$, but it **will not** lower the $8.95\%$ overshoot **height**.
+    solution:
+      - kind: law
+        text: >-
+          Integration by parts on a $T$-periodic signal: $c_n = \dfrac{1}{T}\left[f(t)\dfrac{e^{-\ii n\wnat t}}{-\ii n\wnat}\right]_0^T + \dfrac{1}{\ii n\wnat}\cdot\dfrac{1}{T}\int_0^T f'(t)e^{-\ii n\wnat t}\,\mathrm{d}t$.
+      - kind: reasoning
+        text: >-
+          (a) If $f(t)$ has a **jump** of height $\Delta f$ at $t = t_0$, splitting the integral across $t_0$ leaves an uncancelled boundary contribution proportional to $\dfrac{\Delta f}{\ii n\wnat} e^{-\ii n\wnat t_0}$, locking the high-$n$ decay at $|c_n| \sim 1/n$. If instead $f(t)$ is **continuous** everywhere, all boundary terms cancel identically by periodicity, leaving $c_n = \dfrac{1}{\ii n\wnat} c_n^{(f')}$. Applying integration by parts a second time to $f'$ hits the jump $\Delta f'$ at the corner, yielding a boundary term proportional to $\dfrac{\Delta f'}{(\ii n\wnat)^2} \sim 1/n^2$. In general, if the $k$-th derivative is the first to jump, $|c_n| \sim 1/n^{k+1}$.
+          (b) A sharp-cutoff amplifier outputs the exact partial sum $S_N(t)$, where $N = f_{\max}/f_0$. By the Gibbs phenomenon, increasing $N$ by a factor of $10$ squeezes the overshoot horn $10$ times closer to the jump (making the ringing $10$ times briefer) and drops the RMS error by $\sqrt{10}$, **without** lowering the overshoot height below $8.95\%$ of the jump. Removing the overshoot requires replacing the brick-wall cutoff with a gentle roll-off filter, not merely pushing the sharp cutoff higher.
+      - kind: result
+        text: >-
+          Uncancelled boundary terms at the first discontinuous derivative $f^{(k)}$ force $|c_n| \sim 1/n^{k+1}$ ($1/n$ for jumps, $1/n^2$ for corners); widening a brick-wall amplifier $10\times$ makes the Gibbs overshoot $10\times$ briefer but leaves its $8.95\%$ height untouched.
+
+  - id: W-3.1-06
+    level: mid
+    objectives: [OBJ-3.1-1, OBJ-3.1-5]
+    prompt: >-
+      A digital clock generates a periodic rectangular pulse train of voltage $V_0 = 5.0\,\mathrm{V}$ and period $T = 1.00\,\mathrm{ms}$ ($f_0 = 1.00\,\mathrm{kHz}$). Each pulse stays at $5.0\,\mathrm{V}$ for duration $\tau = 0.10\,\mathrm{ms}$ (centred at $t = 0$) and $0\,\mathrm{V}$ for the rest of the period.
+      (a) Find the duty cycle $d$, the DC voltage $c_0$, and the real harmonic amplitudes $A_1, A_2, A_5$ (in $\mathrm{V}$) of the 1st, 2nd, and 5th harmonics.
+      (b) At what physical frequencies (in $\mathrm{kHz}$) do the first three **missing** harmonics (zeros of the $\operatorname{sinc}$ envelope) occur?
+    answer: >-
+      (a) $d = 0.10$, $c_0 = 0.50\,\mathrm{V}$, $A_1 = 0.984\,\mathrm{V}$, $A_2 = 0.935\,\mathrm{V}$, $A_5 = 0.637\,\mathrm{V}$. (b) $10\,\mathrm{kHz}$, $20\,\mathrm{kHz}$, and $30\,\mathrm{kHz}$ ($n = 10, 20, 30$).
+    solution:
+      - kind: law
+        text: >-
+          For a centred pulse train of height $V_0$ and duty cycle $d = \tau/T$, $c_0 = V_0 d$, $c_n = V_0 d\,\operatorname{sinc}(nd) = V_0\dfrac{\sin(\pi n d)}{\pi n}$, and the real harmonic amplitude for $n \ge 1$ is $A_n = 2|c_n| = 2V_0\dfrac{|\sin(\pi n d)|}{\pi n}$.
+      - kind: substitution
+        text: >-
+          (a) $d = \dfrac{0.10\,\mathrm{ms}}{1.00\,\mathrm{ms}} = 0.10$, so $c_0 = (5.0\,\mathrm{V})(0.10) = 0.50\,\mathrm{V}$.
+          Using $A_n = \dfrac{10.0\,\mathrm{V}}{\pi n}|\sin(0.10\pi n)|$: for $n = 1$, $A_1 = \dfrac{10.0}{\pi}\sin(0.1\pi) = 3.1831 \times 0.30902 = 0.984\,\mathrm{V}$; for $n = 2$, $A_2 = \dfrac{10.0}{2\pi}\sin(0.2\pi) = 1.5915 \times 0.58779 = 0.935\,\mathrm{V}$; for $n = 5$, $A_5 = \dfrac{10.0}{5\pi}\sin(0.5\pi) = \dfrac{2.0}{\pi} \times 1 = 0.637\,\mathrm{V}$.
+          Notice how slowly $A_n$ drops across $n = 1, 2, 5$: the narrow $10\%$ pulse has a broad, nearly flat initial spectrum!
+          (b) Envelope zeros occur when $\sin(\pi n d) = 0$, i.e. $nd = 1, 2, 3, \dots \implies n = 10, 20, 30, \dots$. Since $f_n = n f_0 = n\,(1.00\,\mathrm{kHz})$, the first three missing harmonics sit at $10\,\mathrm{kHz}$, $20\,\mathrm{kHz}$, and $30\,\mathrm{kHz}$ (multiples of $1/\tau = 10\,\mathrm{kHz}$).
+      - kind: units
+        text: >-
+          $[V_0] = \mathrm{V}$ and $\operatorname{sinc}(nd)$ is dimensionless, so $c_0, A_n$ are in $\mathrm{V}$; $[1/\tau] = [\mathrm{ms^{-1}}] = [\mathrm{kHz}]$.
+      - kind: result
+        text: >-
+          (a) $d = 0.10$, $c_0 = 0.50\,\mathrm{V}$, $A_1 = 0.984\,\mathrm{V}$, $A_2 = 0.935\,\mathrm{V}$, $A_5 = 0.637\,\mathrm{V}$; (b) missing harmonics at $10\,\mathrm{kHz}$, $20\,\mathrm{kHz}$, and $30\,\mathrm{kHz}$.
+
+  - id: W-3.1-07
+    level: mid
+    objectives: [OBJ-3.1-4]
+    prompt: >-
+      A mechanical resonator of spring stiffness $k = 200\,\mathrm{N\,m^{-1}}$, quality factor $Q = 40$, and natural frequency $f_{\mathrm{res}} = 300\,\mathrm{Hz}$ is driven by a periodic square-wave force switching between $+F_0$ and $-F_0$ with $F_0 = 2.0\,\mathrm{N}$.
+      (a) For reference, compute the static deflection $F_0/k$ and the steady-state amplitude when driven by a pure sinusoidal force $F_0\cos(2\pi f_{\mathrm{res}} t)$ right on resonance.
+      (b) Now drive the **same** resonator with the square wave at three repetition rates: $f_0 = 300\,\mathrm{Hz}$ (fundamental on resonance), $f_0 = 100\,\mathrm{Hz}$ (3rd harmonic on resonance), and $f_0 = 60\,\mathrm{Hz}$ (5th harmonic on resonance). Compute the steady-state oscillation amplitude (in $\mathrm{cm}$) in each case, and explain why the $f_0 = 300\,\mathrm{Hz}$ square wave drives the oscillator **27% larger** than the pure sine wave of the same peak force!
+    answer: >-
+      (a) $F_0/k = 1.00\,\mathrm{cm}$; pure sine on resonance: $40.0\,\mathrm{cm}$. (b) $f_0 = 300\,\mathrm{Hz}$: $50.9\,\mathrm{cm}$ ($4/\pi \approx 1.273$ times larger because the square wave's fundamental amplitude is $4F_0/\pi > F_0$); $f_0 = 100\,\mathrm{Hz}$: $17.0\,\mathrm{cm}$; $f_0 = 60\,\mathrm{Hz}$: $10.2\,\mathrm{cm}$.
+    solution:
+      - kind: law
+        text: >-
+          At exact resonance ($\omega = \omega_{\mathrm{res}}$), a sinusoidal component of amplitude $F_{\mathrm{harm}}$ produces steady-state amplitude $|X| = Q\,\dfrac{F_{\mathrm{harm}}}{k}$. For a square wave of peak force $F_0$, the $n$-th odd harmonic has force amplitude $F_n = \dfrac{4F_0}{\pi n}$.
+      - kind: substitution
+        text: >-
+          (a) Static deflection: $\dfrac{F_0}{k} = \dfrac{2.0\,\mathrm{N}}{200\,\mathrm{N\,m^{-1}}} = 0.010\,\mathrm{m} = 1.00\,\mathrm{cm}$.
+          Pure sine on resonance ($F_{\mathrm{harm}} = F_0$): $|X_{\mathrm{sine}}| = Q\dfrac{F_0}{k} = 40 \times 1.00\,\mathrm{cm} = 40.0\,\mathrm{cm}$.
+          (b) Because $Q = 40 \gg 1$, whichever odd harmonic lands on $f_{\mathrm{res}} = 300\,\mathrm{Hz}$ dominates the steady-state response: at $f_0 = 300\,\mathrm{Hz}$ ($n = 1$ on resonance), $|X| \approx Q\dfrac{4F_0/\pi}{k} = \dfrac{4}{\pi}(40.0\,\mathrm{cm}) = 50.9\,\mathrm{cm}$; at $f_0 = 100\,\mathrm{Hz}$ ($n = 3$ on resonance), $|X| \approx \dfrac{4}{3\pi}(40.0\,\mathrm{cm}) = 17.0\,\mathrm{cm}$; at $f_0 = 60\,\mathrm{Hz}$ ($n = 5$ on resonance), $|X| \approx \dfrac{4}{5\pi}(40.0\,\mathrm{cm}) = 10.2\,\mathrm{cm}$.
+          Why is $50.9\,\mathrm{cm} > 40.0\,\mathrm{cm}$? A square wave stays at full force $\pm F_0$ for the **entire** half-cycle (putting in more work per cycle than a cosine that tapers smoothly through zero), so its fundamental component has amplitude $\dfrac{4}{\pi}F_0 \approx 1.273\,F_0$ — $27.3\%$ larger than a pure sine of the same peak force!
+      - kind: units
+        text: >-
+          $[\mathrm{N}/(\mathrm{N\,m^{-1}})] = [\mathrm{m}]$, multiplied by dimensionless $Q$ and $4/(\pi n)$.
+      - kind: result
+        text: >-
+          (a) $F_0/k = 1.00\,\mathrm{cm}$, $|X_{\mathrm{sine}}| = 40.0\,\mathrm{cm}$; (b) $50.9\,\mathrm{cm}$ ($n = 1$), $17.0\,\mathrm{cm}$ ($n = 3$), $10.2\,\mathrm{cm}$ ($n = 5$); the $n = 1$ square drive beats the sine drive by $4/\pi = 1.273$ because its fundamental force amplitude exceeds $F_0$.
+
+  - id: W-3.1-08
+    level: bagrut
+    objectives: [OBJ-3.1-1, OBJ-3.1-2, OBJ-3.1-5]
+    prompt: >-
+      A full-wave bridge rectifier converts an AC voltage $\sin(\wnat t)$ into $f(t) = |\sin(\wnat t)|$ (period $T = 2\pi/\wnat$, though repeating every $T/2$).
+      (a) Compute all complex Fourier coefficients $c_n$ directly and prove that $c_n = 0$ for all odd $n$ and $c_{2k} = \dfrac{2}{\pi(1 - 4k^2)}$ for every integer $k$.
+      (b) Check that $|c_{2k}| \propto 1/k^2$ matches the smoothness-decay rule.
+      (c) Using $\langle f^2 \rangle = 1/2$, compute the percentage of total power carried by the DC component $c_0$ alone and by DC plus the lowest AC ripple ($n = \pm 2$) combined.
+    answer: >-
+      (a) $c_n = 0$ for odd $n$, $c_{2k} = \dfrac{2}{\pi(1 - 4k^2)}$ for even $n = 2k$ ($c_0 = 2/\pi$, $c_{\pm 2} = -2/(3\pi)$, $c_{\pm 4} = -2/(15\pi)$). (b) $|c_{2k}| \approx \dfrac{1}{2\pi k^2} \propto 1/k^2$ matches the V-shaped corners where $f'$ jumps. (c) DC alone carries $81.1\%$; DC plus $2\wnat$ ripple carries $99.07\%$.
+    solution:
+      - kind: law
+        text: >-
+          $c_n = \dfrac{1}{2\pi}\int_0^{2\pi} |\sin u|\,e^{-\ii n u}\,\mathrm{d}u$ (with $u = \wnat t$); Parseval $\langle f^2 \rangle = \sum |c_n|^2$.
+      - kind: manipulation
+        text: >-
+          (a) Split $[0, 2\pi]$ into $[0, \pi]$ (where $|\sin u| = +\sin u$) and $[\pi, 2\pi]$ (shift $u = v + \pi$, where $|\sin(v + \pi)| = \sin v$ and $e^{-\ii n(v+\pi)} = (-1)^n e^{-\ii n v}$):
+          $c_n = \dfrac{1 + (-1)^n}{2\pi}\int_0^{\pi} \sin u\,e^{-\ii n u}\,\mathrm{d}u$.
+          For odd $n$, $1 + (-1)^n = 0 \implies c_n = 0$. For even $n = 2k$, $1 + (-1)^{2k} = 2$, and writing $\sin u = \dfrac{e^{\ii u} - e^{-\ii u}}{2\ii}$:
+          $c_{2k} = \dfrac{1}{\pi}\int_0^{\pi} \dfrac{e^{\ii(1-2k)u} - e^{-\ii(1+2k)u}}{2\ii}\,\mathrm{d}u = \dfrac{1}{2\pi\ii}\left[\dfrac{e^{\ii(1-2k)u}}{\ii(1-2k)} + \dfrac{e^{-\ii(1+2k)u}}{\ii(1+2k)}\right]_0^{\pi}$.
+          Because $1 \pm 2k$ is odd, $e^{\pm\ii(1 \mp 2k)\pi} = -1$, so evaluating $[ \cdot ]_0^{\pi}$ gives $-2$:
+          $c_{2k} = \dfrac{-2}{-2\pi}\left(\dfrac{1}{1 - 2k} + \dfrac{1}{1 + 2k}\right) = \dfrac{1}{\pi}\cdot\dfrac{2}{1 - 4k^2} = \dfrac{2}{\pi(1 - 4k^2)}$.
+          (b) For $|k| \gg 1$, $|c_{2k}| \approx \dfrac{1}{2\pi k^2} = \dfrac{2}{\pi n^2} \propto 1/n^2$. This matches the smoothness theorem because $|\sin(\wnat t)|$ is continuous everywhere while its slope jumps from $-1$ to $+1$ at every zero crossing $t = mT/2$.
+      - kind: substitution
+        text: >-
+          (c) Total power: $\langle f^2 \rangle = \langle \sin^2(\wnat t) \rangle = \dfrac{1}{2}$.
+          DC power: $|c_0|^2 = \dfrac{4}{\pi^2} \approx 0.40528$, which is $\dfrac{4/\pi^2}{1/2} = \dfrac{8}{\pi^2} = 81.06\% \approx 81.1\%$ of total power.
+          Lowest AC ripple ($n = \pm 2$, with $c_{\pm 2} = -\dfrac{2}{3\pi}$): $2|c_2|^2 = \dfrac{8}{9\pi^2} \approx 0.09006$, adding $\dfrac{16}{9\pi^2} = 18.01\%$.
+          Combined DC + $2\wnat$ ripple: $\dfrac{8}{\pi^2}\left(1 + \dfrac{2}{9}\right) = \dfrac{88}{9\pi^2} \approx 0.9907 = 99.07\%$ — less than $1\%$ of the power sits in $4\wnat$ and higher!
+      - kind: result
+        text: >-
+          $c_{2k} = \dfrac{2}{\pi(1 - 4k^2)}$ ($c_{\text{odd}} = 0$), decaying as $1/n^2$ due to the slope-jumping corners; DC holds $81.1\%$ of total power, and DC plus the $2\wnat$ ripple holds $99.07\%$.
+
+  - id: W-3.1-09
+    level: bagrut
+    qualitative: true
+    objectives: [OBJ-3.1-3, OBJ-3.1-5]
+    prompt: >-
+      A real laboratory square wave never jumps instantaneously: each edge takes a small finite rise time $\varepsilon T$ ($\varepsilon \ll 1$), replacing the vertical cliff with a linear ramp of width $\varepsilon T$ (a **trapezoidal** wave).
+      (a) On a log-log plot of $|c_n|$ against harmonic index $n$, describe the two power-law regimes you will see — at low $n$ and at high $n$ — and estimate the crossover harmonic $n^{*}$ between them in terms of $\varepsilon$.
+      (b) Explain the physical meaning of $n^{*}$ in one paragraph, and state what it tells an engineer about the bandwidth needed to amplify a real square wave with finite rise time $\tau_r = \varepsilon T$ cleanly.
+    answer: >-
+      (a) For $n \ll n^{*} \sim 1/\varepsilon$, $|c_n| \propto 1/n$ (like an ideal square wave); for $n \gg n^{*} \sim 1/\varepsilon$, the decay steepens to $|c_n| \propto 1/n^2$ (like a continuous wave with corners). (b) Harmonics with wavelength $T/n \gg \tau_r$ cannot resolve the finite ramp and see an apparent jump ($1/n$), whereas harmonics with $T/n \ll \tau_r$ resolve the continuous ramp and see only its slope-jumping corners ($1/n^2$); thus a real amplifier only needs bandwidth $f_{\max} \sim 1/\tau_r$ (not infinite bandwidth) to reproduce a finite-rise-time pulse cleanly without severe Gibbs overshoot.
+    solution:
+      - kind: law
+        text: >-
+          Smoothness governs decay on the scale resolved by harmonic $n$: a jump gives $1/n$, a corner gives $1/n^2$, and the spatial/temporal resolution of harmonic $n$ is its period $T/n$.
+      - kind: reasoning
+        text: >-
+          (a) Analytically, convolving an ideal square wave with a boxcar of width $\varepsilon T$ multiplies each odd square-wave coefficient by $\operatorname{sinc}(n\varepsilon) = \dfrac{\sin(\pi n\varepsilon)}{\pi n\varepsilon}$, giving $|c_n| = \dfrac{2}{\pi n}|\operatorname{sinc}(n\varepsilon)|$. In the **low-$n$ regime** ($n \ll 1/\varepsilon$), $\pi n\varepsilon \ll 1$, so $\operatorname{sinc}(n\varepsilon) \approx 1$ and $|c_n| \approx \dfrac{2}{\pi n} \propto 1/n$ — indistinguishable from a true discontinuous square wave. In the **high-$n$ regime** ($n \gg 1/\varepsilon$), $|\operatorname{sinc}(n\varepsilon)| \le \dfrac{1}{\pi n\varepsilon}$, so the envelope steepens to $|c_n| \propto \dfrac{1}{\varepsilon n^2} \propto 1/n^2$ — the decay rate of a continuous waveform with corners at the ramp endpoints. The **crossover** bend on a log-log plot sits at $n^{*} \sim \dfrac{1}{\varepsilon}$ (around $n \approx 1/(\pi\varepsilon)$ to $1/\varepsilon$, e.g. $n^{*} \sim 100$ when $\varepsilon = 0.01$).
+          (b) Physically, a waveform that is smooth on a fine scale $\tau_r = \varepsilon T$ still **looks discontinuous** to low harmonics whose cycle $T/n$ is much wider than $\tau_r$. Only once $n \gtrsim n^{*} = T/\tau_r$ does the sinusoid become fine enough to see that the cliff is really a continuous ramp with corners, at which point the spectrum drops steeply as $1/n^2$. For an engineer, this means you never need infinite bandwidth to reproduce a real pulse: keeping frequencies out to a few times $f^{*} = n^{*} f_0 \sim 1/\tau_r$ captures virtually all the energy **and** suppresses Gibbs ringing because the remaining tail decays rapidly as $1/n^2$.
+      - kind: result
+        text: >-
+          Log-log $|c_n|$ falls as $1/n$ for $n \ll n^{*} \sim 1/\varepsilon$ and steepens to $1/n^2$ for $n \gg n^{*}$; reproducing a real square wave of rise time $\tau_r$ therefore requires bandwidth $f_{\max}$ of a few times $1/\tau_r$.
+
+  - id: W-3.1-10
+    level: bagrut
+    objectives: [OBJ-3.1-1, OBJ-3.1-3, OBJ-3.1-4]
+    prompt: >-
+      Compare how many harmonics it takes to approximate a unit odd square wave ($f(t) = \pm 1$, $\langle f^2 \rangle = 1$) versus an even unit triangle wave ($f(t) = 1 - 4|t|/T$, $\langle f^2 \rangle = 1/3$) to $1\%$ RMS error.
+      (a) For the unit square wave truncated at $N = 15$ (keeping odd $n = 1, 3, \dots, 15$), compute the exact fraction of power retained and the exact RMS error $\epsilon_{\mathrm{RMS}}(15)$, and compare with the asymptotic formula $\dfrac{2}{\pi\sqrt{N}}$.
+      (b) Use $\epsilon_{\mathrm{RMS}}(N) \approx \dfrac{2}{\pi\sqrt{N}}$ to estimate the harmonic cutoff $N$ needed to bring the square wave's RMS error down to $0.01$ ($1\%$).
+      (c) For the unit triangle wave, derive the analogous asymptotic absolute RMS error $\epsilon_{\mathrm{RMS}}^{(\mathrm{tri})}(N) \approx \dfrac{4}{\sqrt{3}\,\pi^2} N^{-3/2}$, find the smallest odd cutoff $N$ that achieves $\epsilon_{\mathrm{RMS}}^{(\mathrm{tri})}(N) < 0.01$, and contrast the two numbers!
+    answer: >-
+      (a) Retained power $= 97.47\%$, exact $\epsilon_{\mathrm{RMS}}(15) = 0.1591$ (vs $\dfrac{2}{\pi\sqrt{15}} = 0.1644$, within $3.3\%$). (b) Square wave needs $N \approx 4053$ harmonics ($\sim 2026$ nonzero odd terms) for $0.01$ RMS error. (c) Triangle wave achieves $\epsilon_{\mathrm{RMS}}^{(\mathrm{tri})}(9) = 0.00733 < 0.01$ (just $N = 9$, i.e. **five** nonzero odd harmonics vs over $2000$!).
+    solution:
+      - kind: law
+        text: >-
+          By Parseval's theorem, $\epsilon_{\mathrm{RMS}}^2(N) = \langle f^2 \rangle - \sum_{|n| \le N} |c_n|^2 = 2\sum_{n > N} |c_n|^2$.
+      - kind: manipulation
+        text: >-
+          (c) For the even unit triangle wave, $c_n = \dfrac{4}{\pi^2 n^2}$ for odd $n$ (density $1/2$ per integer $n$):
+          $\left(\epsilon_{\mathrm{RMS}}^{(\mathrm{tri})}(N)\right)^2 = 2\sum_{n > N,\text{ odd}} \dfrac{16}{\pi^4 n^4} = \dfrac{32}{\pi^4}\sum_{n > N,\text{ odd}} \dfrac{1}{n^4} \approx \dfrac{32}{\pi^4}\cdot\dfrac{1}{2}\int_N^{\infty} \dfrac{\mathrm{d}x}{x^4} = \dfrac{16}{3\pi^4 N^3}$.
+          Taking the square root gives $\epsilon_{\mathrm{RMS}}^{(\mathrm{tri})}(N) \approx \dfrac{4}{\sqrt{3}\,\pi^2} N^{-3/2} \approx 0.2340\,N^{-3/2}$.
+      - kind: substitution
+        text: >-
+          (a) For the square wave at $N = 15$:
+          $\sum_{n \in \{1,3,5,7,9,11,13,15\}} \dfrac{1}{n^2} = 1 + \dfrac{1}{9} + \dfrac{1}{25} + \dfrac{1}{49} + \dfrac{1}{81} + \dfrac{1}{121} + \dfrac{1}{169} + \dfrac{1}{225} = 1.20249$.
+          Power retained: $\dfrac{8}{\pi^2}(1.20249) = 0.97470 = 97.47\%$.
+          Exact RMS error: $\epsilon_{\mathrm{RMS}}(15) = \sqrt{1 - 0.97470} = \sqrt{0.02530} = 0.1591$ ($15.9\%$).
+          Asymptotic estimate: $\dfrac{2}{\pi\sqrt{15}} = 0.1644$ (and using midpoint $N + 1 = 16$ gives $\dfrac{2}{4\pi} = 0.1592$, almost exact!).
+          (b) Setting $\dfrac{2}{\pi\sqrt{N}} = 0.01$ gives $N = \dfrac{4}{\pi^2(10^{-4})} \approx 4053$ (over $2000$ odd harmonics!).
+          (c) For the triangle wave, $0.2340\,N^{-3/2} = 0.01 \implies N \approx (23.40)^{2/3} = 8.18$. Checking exact partial sums: at $N = 7$, $\epsilon_{\mathrm{RMS}}^{(\mathrm{tri})}(7) = 0.01019 > 0.01$; at $N = 9$ (just the five odd harmonics $1, 3, 5, 7, 9$), $\epsilon_{\mathrm{RMS}}^{(\mathrm{tri})}(9) = 0.00733 < 0.01$! Smoothness reduces the harmonic budget by more than two orders of magnitude.
+      - kind: result
+        text: >-
+          (a) $97.47\%$ retained, exact $\epsilon_{\mathrm{RMS}}(15) = 0.1591$ vs $0.1644$ asymptotic; (b) square wave needs $N \approx 4053$; (c) triangle wave needs only $N = 9$ (five odd harmonics, $\epsilon_{\mathrm{RMS}}^{(\mathrm{tri})}(9) = 0.00733 < 0.01$).
+
+challenge:
+  - id: W-3.1-c1
+    stars: 1
+    objectives: [OBJ-3.1-1, OBJ-3.1-2, OBJ-3.1-3]
+    prompt: >-
+      When a guitar string is plucked at a fraction $\alpha$ of its length ($0 < \alpha < 1$), its shape is an **asymmetric triangle wave** — here written as a $T$-periodic signal $f(t)$ rising linearly from $0$ at $t = 0$ to peak height $h$ at $t = \alpha T$, and falling linearly back to $0$ at $t = T$.
+      (a) Compute the DC mean $c_0$ and differentiate $f(t)$ twice (or integrate by parts twice) to prove that for all $n \ne 0$,
+      $$c_n = -\dfrac{h}{4\pi^2 n^2 \alpha(1 - \alpha)}\left(1 - e^{-\ii 2\pi n\alpha}\right) = -\dfrac{\ii h\,e^{-\ii\pi n\alpha}\sin(\pi n\alpha)}{2\pi^2 n^2 \alpha(1 - \alpha)}.$$
+      (b) Verify that $|c_n| \propto 1/n^2$ (as expected for a continuous wave with corners) and prove **Young's law**: every harmonic index $n$ for which $n\alpha$ is an integer vanishes identically ($c_n = 0$). In particular, which harmonics disappear when a string is plucked at $\alpha = 1/3$?
+      (c) Check the symmetric limit $\alpha = 1/2$ and verify that $f(t) - h/2$ matches the standard even triangle wave shifted by half a period.
+    answer: >-
+      (a) $c_0 = h/2$, $c_n = -\dfrac{\ii h\,e^{-\ii\pi n\alpha}\sin(\pi n\alpha)}{2\pi^2 n^2 \alpha(1 - \alpha)}$ for $n \ne 0$. (b) $|c_n| = \dfrac{h|\sin(\pi n\alpha)|}{2\pi^2 n^2\alpha(1-\alpha)} \propto 1/n^2$, vanishing whenever $n\alpha \in \mathbb{Z}$; at $\alpha = 1/3$, every multiple of $3$ ($n = 3, 6, 9, \dots$) vanishes. (c) At $\alpha = 1/2$, $c_{\text{even} \ne 0} = 0$ and $c_{\text{odd}} = -\dfrac{2h}{\pi^2 n^2}$, matching the standard triangle wave of peak-to-peak height $h$ shifted by $T/2$.
+    solution:
+      - kind: law
+        text: >-
+          Integrating by parts twice on a continuous $T$-periodic signal whose slope $f'(t)$ jumps by $\Delta_j$ at corners $t_j$ gives $(\ii n\wnat)^2 c_n = \dfrac{1}{T}\sum_j \Delta_j e^{-\ii n\wnat t_j}$ (or direct integration by parts on $[0, \alpha T]$ and $[\alpha T, T]$).
+      - kind: manipulation
+        text: >-
+          (a) The area of the triangle of base $T$ and height $h$ is $\tfrac{1}{2}hT$, so $c_0 = \dfrac{1}{T}\left(\tfrac{1}{2}hT\right) = \dfrac{h}{2}$.
+          For $n \ne 0$, the piecewise constant slope is $f'(t) = +\dfrac{h}{\alpha T}$ on $(0, \alpha T)$ and $f'(t) = -\dfrac{h}{(1-\alpha)T}$ on $(\alpha T, T)$.
+          Because $f$ is continuous everywhere, the first integration by parts has zero boundary terms:
+          $c_n = \dfrac{1}{\ii n\wnat T}\left[\dfrac{h}{\alpha T}\int_0^{\alpha T} e^{-\ii n\wnat t}\,\mathrm{d}t - \dfrac{h}{(1-\alpha)T}\int_{\alpha T}^{T} e^{-\ii n\wnat t}\,\mathrm{d}t\right]$.
+          Evaluating each integral (using $\wnat T = 2\pi$ and $e^{-\ii 2\pi n} = 1$):
+          $c_n = \dfrac{h}{(\ii n\wnat T)^2}\left[\dfrac{1 - e^{-\ii 2\pi n\alpha}}{\alpha} - \dfrac{e^{-\ii 2\pi n\alpha} - 1}{1 - \alpha}\right] = -\dfrac{h}{4\pi^2 n^2}\left(\dfrac{1}{\alpha} + \dfrac{1}{1-\alpha}\right)\left(1 - e^{-\ii 2\pi n\alpha}\right)$.
+          Simplifying $\dfrac{1}{\alpha} + \dfrac{1}{1-\alpha} = \dfrac{1}{\alpha(1-\alpha)}$ and factoring $1 - e^{-\ii 2\pi n\alpha} = e^{-\ii\pi n\alpha}\left(e^{\ii\pi n\alpha} - e^{-\ii\pi n\alpha}\right) = 2\ii e^{-\ii\pi n\alpha}\sin(\pi n\alpha)$ gives
+          $c_n = -\dfrac{\ii h\,e^{-\ii\pi n\alpha}\sin(\pi n\alpha)}{2\pi^2 n^2 \alpha(1 - \alpha)}$.
+          (b) Taking the modulus yields $|c_n| = \dfrac{h|\sin(\pi n\alpha)|}{2\pi^2 n^2 \alpha(1-\alpha)}$, bounded by an envelope falling as $1/n^2$ (matching the slope jumps at $t = 0$ and $t = \alpha T$). Whenever $n\alpha$ is an integer, $\sin(\pi n\alpha) = 0 \implies c_n = 0$ identically! Plucking at $\alpha = 1/3$ therefore kills harmonics $n = 3, 6, 9, \dots$ — physically, the pluck point sits right on a node of those modes, changing the guitar's timbre.
+      - kind: limit
+        text: >-
+          (c) At $\alpha = 1/2$, $\alpha(1-\alpha) = 1/4$ and $1 - e^{-\ii\pi n} = 1 - (-1)^n$, so $c_n = 0$ for every nonzero even $n$ and $c_n = -\dfrac{2h}{\pi^2 n^2}$ for every odd $n$. Notice the minus sign: for $h = 2$, $c_0 = 1$ and $c_{\text{odd}} = -\dfrac{4}{\pi^2 n^2}$, which is precisely $f(t) = 1 - f_{\mathrm{tri,even}}(t) = 1 + f_{\mathrm{tri,even}}(t - T/2)$ because our peak sits at $t = T/2$ rather than $t = 0$.
+      - kind: result
+        text: >-
+          $c_0 = h/2$ and $c_n = -\dfrac{\ii h\,e^{-\ii\pi n\alpha}\sin(\pi n\alpha)}{2\pi^2 n^2 \alpha(1-\alpha)}$; $|c_n| \propto 1/n^2$ and vanishes whenever $n\alpha \in \mathbb{Z}$ ($n = 3, 6, 9, \dots$ for $\alpha = 1/3$); $\alpha = 1/2$ recovers the shifted standard triangle wave ($c_{\text{odd}} = -2h/(\pi^2 n^2)$).
+    source:
+      name: 'MIT 8.03SC Physics III: Vibrations and Waves (OpenCourseWare)'
+      year: 2016
+      problem: 'Unit II, Lecture 10: Fourier Analysis of a Plucked String (Young''s Law)'
+      url: 'https://ocw.mit.edu/courses/8-03sc-physics-iii-vibrations-and-waves-fall-2016/'
+      verified: '2026-12-04'
+      adapted: true
+
+  - id: W-3.1-c2
+    stars: 2
+    objectives: [OBJ-3.1-1, OBJ-3.1-3]
+    prompt: >-
+      The Gibbs overshoot is caused by sharp truncation of the Fourier series, not by the harmonics themselves. Define the **Fejér (Cesàro) sum** $\sigma_N(t)$ as the running average of the first $N + 1$ partial sums: $\sigma_N(t) \equiv \dfrac{1}{N+1}\sum_{m=0}^{N} S_m(t)$, where $S_m(t) = \sum_{n=-m}^{m} c_n e^{\ii n\wnat t}$.
+      (a) Show that $\sigma_N(t)$ is a single weighted Fourier sum with linearly tapering (triangular) weights:
+      $$\sigma_N(t) = \sum_{n=-N}^{N} \left(1 - \dfrac{|n|}{N+1}\right) c_n e^{\ii n\wnat t}.$$
+      (b) Using the coefficient formula $c_n = \dfrac{1}{T}\int_T f(t - \tau)e^{-\ii n\wnat(t-\tau)}\,\mathrm{d}\tau$, prove that $\sigma_N(t) = \dfrac{1}{T}\int_T f(t - \tau)\,K_N(\tau)\,\mathrm{d}\tau$, where the **Fejér kernel** is
+      $$K_N(\tau) = \sum_{n=-N}^{N} \left(1 - \dfrac{|n|}{N+1}\right) e^{\ii n\wnat\tau} = \dfrac{1}{N+1}\left(\dfrac{\sin\!\left(\tfrac{1}{2}(N+1)\wnat\tau\right)}{\sin\!\left(\tfrac{1}{2}\wnat\tau\right)}\right)^2.$$
+      Explain why $K_N(\tau) \ge 0$ and $\dfrac{1}{T}\int_T K_N(\tau)\,\mathrm{d}\tau = 1$ **forbid** any Gibbs overshoot!
+      (c) Measure what this freedom from overshoot costs at a sharp **corner**: evaluate $1 - S_{31}(0)$ versus $1 - \sigma_{31}(0)$ at the peak $t = 0$ of the even unit triangle wave ($c_n = 4/(\pi^2 n^2)$ for odd $n$), and state the asymptotic scaling of each error as $N \to \infty$.
+    answer: >-
+      (a) Weights are $w_n = 1 - \dfrac{|n|}{N+1}$. (b) Because $K_N(\tau) \ge 0$ with unit average, $\sigma_N(t)$ is a non-negative weighted average of values of $f$, so $\inf f \le \sigma_N(t) \le \sup f$ everywhere — zero Gibbs overshoot! (c) At the triangle corner $t = 0$ for $N = 31$, $1 - S_{31}(0) = 0.0127$ ($1.27\%$, scaling as $\dfrac{4}{\pi^2 N}$), whereas $1 - \sigma_{31}(0) = 0.0726$ ($7.26\%$ — nearly $6\times$ worse, scaling as $\dfrac{4}{\pi^2}\dfrac{\ln N}{N}$).
+    solution:
+      - kind: law
+        text: >-
+          Partial sum $S_m(t) = \sum_{n=-m}^{m} c_n e^{\ii n\wnat t}$; geometric sum $\sum_{m=0}^{N} e^{\ii m\theta} = \dfrac{1 - e^{\ii(N+1)\theta}}{1 - e^{\ii\theta}}$.
+      - kind: manipulation
+        text: >-
+          (a) Swap the order of summation in $\sigma_N(t) = \dfrac{1}{N+1}\sum_{m=0}^{N}\sum_{n=-m}^{m} c_n e^{\ii n\wnat t}$. A fixed index $n$ (with $|n| \le N$) appears in $S_m$ for every $m$ from $|n|$ up to $N$ — a total of $(N - |n| + 1)$ times. Dividing by $N + 1$ gives the triangular weight $1 - \dfrac{|n|}{N+1}$:
+          $\sigma_N(t) = \sum_{n=-N}^{N}\left(1 - \dfrac{|n|}{N+1}\right) c_n e^{\ii n\wnat t}$.
+          (b) Substituting $c_n = \dfrac{1}{T}\int_T f(s)e^{-\ii n\wnat s}\,\mathrm{d}s$ and changing variable to $\tau = t - s$ yields $\sigma_N(t) = \dfrac{1}{T}\int_T f(t - \tau) K_N(\tau)\,\mathrm{d}\tau$ with $K_N(\tau) = \sum_{n=-N}^{N}\left(1 - \dfrac{|n|}{N+1}\right)e^{\ii n\wnat\tau}$.
+          To evaluate $K_N(\tau)$ in closed form, note that $\left|\sum_{k=0}^{N} e^{\ii k\wnat\tau}\right|^2 = \sum_{j=0}^{N}\sum_{k=0}^{N} e^{\ii(j-k)\wnat\tau} = \sum_{n=-N}^{N} (N + 1 - |n|) e^{\ii n\wnat\tau} = (N + 1)K_N(\tau)$!
+          Using the geometric sum $\left|\sum_{k=0}^{N} e^{\ii k\theta}\right| = \left|\dfrac{e^{\ii(N+1)\theta/2}\sin\big((N+1)\theta/2\big)}{e^{\ii\theta/2}\sin(\theta/2)}\right|$ with $\theta = \wnat\tau$ immediately gives
+          $K_N(\tau) = \dfrac{1}{N+1}\left(\dfrac{\sin\!\left(\tfrac{1}{2}(N+1)\wnat\tau\right)}{\sin\!\left(\tfrac{1}{2}\wnat\tau\right)}\right)^2 \ge 0$.
+          Moreover, the $n = 0$ term of the sum gives $\dfrac{1}{T}\int_T K_N(\tau)\,\mathrm{d}\tau = 1$. Because $K_N(\tau) \ge 0$ everywhere with unit average, $\sigma_N(t)$ is a **convex (positive-weight) average** of values of $f$: if $m \le f(s) \le M$ everywhere, then $m \le \sigma_N(t) \le M$ everywhere. Overshooting a jump is mathematically impossible!
+      - kind: substitution
+        text: >-
+          (c) For the even unit triangle wave at its corner $t = 0$ ($f(0) = 1$, $c_n = 4/(\pi^2 n^2)$ for odd $n$): the **standard partial sum** gives $S_{31}(0) = \dfrac{8}{\pi^2}\sum_{n=1,\text{ odd}}^{31} \dfrac{1}{n^2} = 0.98734$, so the corner error is $1 - S_{31}(0) = 0.01266$ ($1.27\%$). The **Fejér sum** gives $\sigma_{31}(0) = \dfrac{8}{\pi^2}\sum_{n=1,\text{ odd}}^{31}\left(1 - \dfrac{n}{32}\right)\dfrac{1}{n^2} = S_{31}(0) - \dfrac{8}{32\pi^2}\sum_{n=1,\text{ odd}}^{31}\dfrac{1}{n} = 0.98734 - \dfrac{1}{4\pi^2}(2.3681) = 0.92735$, so the corner error is $1 - \sigma_{31}(0) = 0.07265$ ($7.26\%$ — nearly $6$ times larger rounding at the corner!).
+      - kind: limit
+        text: >-
+          As $N \to \infty$, $1 - S_N(0) = \dfrac{8}{\pi^2}\sum_{n>N,\text{ odd}} \dfrac{1}{n^2} \approx \dfrac{4}{\pi^2 N} = O(1/N)$, whereas the extra tapering loss $\dfrac{8}{\pi^2(N+1)}\sum_{n=1,\text{ odd}}^{N} \dfrac{1}{n} \approx \dfrac{4}{\pi^2}\dfrac{\ln N}{N}$ dominates, giving $1 - \sigma_N(0) \sim \dfrac{4}{\pi^2}\dfrac{\ln N}{N}$. Tapering away high harmonics kills Gibbs overshoot completely, at the exact price of rounding sharp corners more slowly by a $\ln N$ factor.
+      - kind: result
+        text: >-
+          $\sigma_N(t) = \sum_{n=-N}^{N}\left(1 - \dfrac{|n|}{N+1}\right)c_n e^{\ii n\wnat t} = \dfrac{1}{T}\int_T f(t-\tau)K_N(\tau)\,\mathrm{d}\tau$ with $K_N \ge 0$ and unit average, eliminating Gibbs overshoot completely; at the triangle corner ($N = 31$), the price is $7.26\%$ rounding ($O(\frac{\ln N}{N})$) versus $1.27\%$ ($O(1/N)$) for $S_{31}$.
+    source:
+      name: 'MIT 8.03SC Physics III: Vibrations and Waves (OpenCourseWare)'
+      year: 2016
+      problem: 'Unit II, Lectures 10–11: Fourier Series Convergence, Gibbs Phenomenon, and Fejér Averaging'
+      url: 'https://ocw.mit.edu/courses/8-03sc-physics-iii-vibrations-and-waves-fall-2016/'
+      verified: '2026-12-04'
+      adapted: true

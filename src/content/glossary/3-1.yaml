@@ -1,0 +1,47 @@
+# Terms introduced in lesson 3.1 (Fourier series).
+# Hebrew spellings and reject lists follow WaveLab's canonical glossary (glossary/terms.yml).
+- id: fundamental-frequency
+  term: { en: fundamental frequency, he: תדר יסוד }
+  symbol: '\wnat'
+  definition:
+    en: The lowest angular frequency $\wnat = 2\pi/T$ of a periodic signal of period $T$; every harmonic is an integer multiple $n\wnat$.
+    he: התדירות הזוויתית הנמוכה ביותר $\wnat = 2\pi/T$ של אות מחזורי בעל זמן מחזור $T$; כל הרמוניה היא כפולה שלמה $n\wnat$.
+  lesson: '3.1'
+- id: harmonic
+  term: { en: harmonic, he: הרמוני }
+  definition:
+    en: A sinusoidal component whose frequency is an integer multiple $n\wnat$ of the fundamental frequency; its size and timing are set by $c_n$.
+    he: רכיב סינוסואידי שתדירותו היא כפולה שלמה $n\wnat$ של תדר היסוד; גודלו ותזמונו נקבעים על ידי $c_n$.
+  lesson: '3.1'
+- id: spectrum
+  term: { en: spectrum, he: ספקטרום }
+  definition:
+    en: The decomposition of a signal by frequency — discrete complex coefficients $\{c_n\}$ for a periodic signal, or a continuous complex function $F(\omega)$ for an aperiodic one.
+    he: פירוק של אות לפי תדירות — מקדמים מרוכבים בדידים $\{c_n\}$ עבור אות מחזורי, או פונקציה מרוכבת רציפה $F(\omega)$ עבור אות לא-מחזורי.
+  lesson: '3.1'
+- id: partial-sum
+  term: { en: partial sum, he: סכום חלקי }
+  symbol: 'S_N(t)'
+  definition:
+    en: The truncated Fourier series $\sum_{n=-N}^{N} c_n e^{\ii n\wnat t}$ keeping harmonics up to order $N$.
+    he: טור הפורייה הקטום $\sum_{n=-N}^{N} c_n e^{\ii n\wnat t}$ השומר הרמוניות עד סדר $N$.
+  lesson: '3.1'
+- id: gibbs-phenomenon
+  term: { en: Gibbs phenomenon, he: תופעת גיבס }
+  definition:
+    en: The persistent $\approx 8.95\%$ overshoot of Fourier partial sums next to a jump discontinuity; increasing $N$ narrows the horn without lowering its height.
+    he: הגלישה הקבועה של כ-$8.95\%$ בסכומים חלקיים של פורייה ליד אי-רציפות קפיצה; הגדלת $N$ מצרה את השיא מבלי להנמיך את גובהו.
+  lesson: '3.1'
+- id: orthogonality
+  term: { en: orthogonality, he: אורתוגונליות }
+  reject: ['ניצבות']
+  definition:
+    en: The property $(1/T)\int_0^T e^{\ii(m-n)\wnat t}\,\mathrm{d}t = \delta_{mn}$ that lets each Fourier coefficient $c_n$ be projected out independently of all others.
+    he: התכונה $(1/T)\int_0^T e^{\ii(m-n)\wnat t}\,\mathrm{d}t = \delta_{mn}$ המאפשרת לחלץ באמצעות היטל כל מקדם פורייה $c_n$ באופן בלתי תלוי בכל השאר.
+  lesson: '3.1'
+- id: timbre
+  term: { en: timbre, he: גוון צליל }
+  definition:
+    en: The acoustic colour that distinguishes two instruments playing the same pitch, determined by the relative weights (and time evolution) of their harmonics.
+    he: הצבע האקוסטי המבחין בין שני כלים המנגנים אותו גובה צליל, הנקבע לפי המשקלים היחסיים (וההתפתחות בזמן) של ההרמוניות שלהם.
+  lesson: '3.1'

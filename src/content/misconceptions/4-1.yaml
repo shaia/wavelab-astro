@@ -1,0 +1,51 @@
+# Misconceptions lesson 4.1 is built to catch. Ids preserve WaveLab's assessment/misconceptions.yml.
+- id: MC-ft-discards-time
+  title:
+    en: The Fourier transform throws away timing information
+    he: התמרת פורייה זורקת את מידע התזמון של האות
+  belief:
+    en: Converting f(t) to F(omega) loses information about when pulses occur, because time t no longer appears as an axis.
+    he: המרת ⁦f(t)⁩ ל-⁦F(omega)⁩ מאבדת את המידע על מועדי הפולסים, מפני שהזמן ⁦t⁩ כבר אינו מופיע כציר.
+  truth:
+    en: 'The Fourier transform is strictly invertible. Timing lives in the complex phase arg F(omega): a time shift t0 multiplies F(omega) by e^(-i omega t0), leaving |F(omega)| unchanged while encoding exact location in the phase.'
+    he: 'התמרת פורייה הפיכה בדיוק. התזמון נשמר במופע המרוכב ⁦arg F(omega)⁩: הזזת זמן ⁦t0⁩ מכפילה את ⁦F(omega)⁩ ב-⁦e^(−i omega t0)⁩, משאירה את ⁦|F(omega)|⁩ ללא שינוי ומקודדת את המיקום המדויק במופע.'
+  remedy:
+    lesson: '4.1'
+    anchor: phase-matters
+    label:
+      en: Zero the spectral phase and watch the pulse collapse to t = 0
+      he: אפסו את מופע הספקטרום וצפו בפולס קורס אל ⁦t = 0⁩
+
+- id: MC-negative-frequency-unphysical
+  title:
+    en: Negative frequencies have no physical content
+    he: לתדרים שליליים אין תוכן פיזיקלי
+  belief:
+    en: Only positive frequencies exist in a spectrum; the negative-omega half of F(omega) can be ignored or discarded without consequence.
+    he: רק תדרים חיוביים קיימים בספקטרום; אפשר להתעלם מהחצי השלילי של ציר ⁦omega⁩ ב-⁦F(omega)⁩ בלי השלכה.
+  truth:
+    en: A real cosine is (1/2)(e^(-i omega0 t) + e^(+i omega0 t)), needing both ±omega0 in conjugate symmetry F(-omega) = F*(omega). Keeping only one side turns the real signal into a complex analytic signal, and under WaveLab's e^(-i omega t) convention the phasor sits at −omega0.
+    he: קוסינוס ממשי הוא ⁦(1/2)(e^(−i omega0 t) + e^(+i omega0 t))⁩ וזקוק לשני הצדדים בסימטריה צמודה ⁦F(−omega) = F*(omega)⁩. שמירת צד אחד בלבד הופכת את האות הממשי לאות אנליטי מרוכב, ותחת מוסכמת ⁦e^(−i omega t)⁩ של WaveLab הפאזור יושב ב-⁦−omega0⁩.
+  remedy:
+    lesson: '4.1'
+    anchor: negative-freq
+    label:
+      en: See where the course phasor lands on the two-sided frequency axis
+      he: ראו היכן נוחת הפאזור של הקורס על ציר התדרים הדו-צדדי
+
+- id: MC-zero-pad-adds-resolution
+  title:
+    en: Zero-padding an FFT improves frequency resolution
+    he: ריפוד באפסים של FFT משפר את ההפרדה התדרית
+  belief:
+    en: Appending zeros to a short sampled record narrows spectral peaks and separates two nearby tones that were unresolved.
+    he: הוספת אפסים להקלטה קצרה מצרה את השיאים בספקטרום ומפרידה בין שני צלילים קרובים שלא הופרדו קודם.
+  truth:
+    en: Zero-padding only interpolates the same underlying sinc-broadened spectrum onto a finer frequency grid. True frequency resolution is fixed by the real observation duration T (~ 2pi/T); only recording longer narrows the main lobe.
+    he: ריפוד באפסים רק מבצע אינטרפולציה של אותו ספקטרום מרוח-סינק על רשת תדרים צפופה יותר. ההפרדה התדרית האמיתית נקבעת על ידי משך המדידה הממשי ⁦T⁩ (כ-⁦2pi/T⁩); רק הקלטה ארוכה יותר מצרה את האונה הראשית.
+  remedy:
+    lesson: '4.1'
+    anchor: leakage-pad
+    label:
+      en: Toggle zero-padding and watch the main lobe width stay fixed
+      he: הפעילו ריפוד באפסים וצפו ברוחב האונה הראשית נשאר קבוע

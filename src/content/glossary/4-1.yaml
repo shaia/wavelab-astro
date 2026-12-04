@@ -1,0 +1,46 @@
+# Terms introduced in lesson 4.1 (the Fourier transform and convolution).
+# Hebrew spellings and reject lists follow WaveLab's canonical glossary (glossary/terms.yml).
+- id: fourier-transform
+  term: { en: Fourier transform, he: התמרת פורייה }
+  definition:
+    en: The continuous frequency representation $F(\omega) = \int_{-\infty}^{\infty} f(t)e^{-\ii\omega t}\,\mathrm{d}t$, with inverse $f(t) = \frac{1}{2\pi}\int_{-\infty}^{\infty} F(\omega)e^{+\ii\omega t}\,\mathrm{d}\omega$.
+    he: הייצוג הרציף בתדירות $F(\omega) = \int_{-\infty}^{\infty} f(t)e^{-\ii\omega t}\,\mathrm{d}t$, עם ההתמרה ההפוכה $f(t) = \frac{1}{2\pi}\int_{-\infty}^{\infty} F(\omega)e^{+\ii\omega t}\,\mathrm{d}\omega$.
+  lesson: '4.1'
+- id: convolution
+  term: { en: convolution, he: קונבולוציה }
+  reject: ['עירוב']
+  definition:
+    en: The sliding overlap integral $(f * g)(t) = \int_{-\infty}^{\infty} f(\tau)g(t-\tau)\,\mathrm{d}\tau$, whose Fourier transform is the pointwise product $F(\omega)G(\omega)$.
+    he: אינטגרל החפיפה המחליק $(f * g)(t) = \int_{-\infty}^{\infty} f(\tau)g(t-\tau)\,\mathrm{d}\tau$, שהתמרת הפורייה שלו היא המכפלה הנקודתית $F(\omega)G(\omega)$.
+  lesson: '4.1'
+- id: sampling
+  term: { en: sampling, he: דגימה }
+  definition:
+    en: Recording a continuous signal at discrete intervals $\Delta t$ (rate $f_s = 1/\Delta t$), which in frequency space replicates the spectrum every $2\pi/\Delta t$.
+    he: מדידת אות רציף במרווחי זמן בדידים $\Delta t$ (בקצב $f_s = 1/\Delta t$), שמשכפלת במרחב התדרים את הספקטרום בכל $2\pi/\Delta t$.
+  lesson: '4.1'
+- id: nyquist-frequency
+  term: { en: Nyquist frequency, he: תדר נייקוויסט }
+  symbol: 'f_{\mathrm{N}}'
+  definition:
+    en: 'Half the sampling rate, $f_{\mathrm{N}} = f_s/2 = 1/(2\Delta t)$ (or $\omega_{\mathrm{N}} = \pi/\Delta t$): the highest frequency uniquely represented without aliasing.'
+    he: 'מחצית קצב הדגימה, $f_{\mathrm{N}} = f_s/2 = 1/(2\Delta t)$ (או $\omega_{\mathrm{N}} = \pi/\Delta t$): התדר הגבוה ביותר המיוצג באופן יחיד ללא קיפול תדרים.'
+  lesson: '4.1'
+- id: aliasing
+  term: { en: aliasing, he: קיפול תדרים }
+  definition:
+    en: The masquerading of frequency content above Nyquist as a lower frequency when a signal is sampled too slowly, caused by overlapping copies of the spectrum.
+    he: התחזות של תוכן תדרי מעל נייקוויסט לתדר נמוך יותר כאשר אות נדגם לאט מדי, הנגרמת מחפיפת עותקים של הספקטרום.
+  lesson: '4.1'
+- id: spectral-leakage
+  term: { en: spectral leakage, he: זליגה ספקטרלית }
+  definition:
+    en: Spreading of a pure tone's DFT energy across neighbouring bins when a finite observation window cuts off a non-integer number of cycles, equivalent to convolving the spectrum with a sinc.
+    he: התפשטות אנרגיית ה-DFT של צליל טהור לתאים שכנים כאשר חלון מדידה סופי חותך מספר לא-שלם של מחזורים, השקולה לקונבולוציה של הספקטרום עם סינק.
+  lesson: '4.1'
+- id: analytic-signal
+  term: { en: analytic signal, he: אות אנליטי }
+  definition:
+    en: A complex signal built by keeping only one side of the frequency axis (here the $e^{-\ii\omega t}$ half) and doubling it, so taking $\Real$ recovers the real waveform.
+    he: אות מרוכב הנבנה משמירת צד אחד בלבד של ציר התדרים (כאן חצי ה-$e^{-\ii\omega t}$) והכפלתו פי שניים, כך שלקיחת $\Real$ משחזרת את הגל הממשי.
+  lesson: '4.1'

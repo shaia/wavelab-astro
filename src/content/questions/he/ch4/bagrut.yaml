@@ -1,0 +1,490 @@
+# שאלות החזרה של מודול 04, מבוססות על דף הבעיות של WaveLab
+# (content/he/foundations/04-fourier-transform-problems.md, בעיות 1–6).
+# המזהים, הניקוד, היעדים, מפתחות התשובה, סוגי שלבי הפתרון ואורכי המחוונים זהים במדויק לקובץ באנגלית.
+lang: he
+chapter: 4
+questions:
+  - id: Q-4-bagrut-1
+    type: bagrut
+    level: bagrut
+    title: >-
+      הזוג הגאוסי ורצפת רוחב הפס
+    prompt: >-
+      לפולס לייזר אולטרה-מהיר מוגבל-התמרה יש מעטפת שדה חשמלי $f(t) = e^{-t^2/(2\sigma^2)}$ עם פרמטר רוחב $\sigma = 10\,\mathrm{fs}$ ($1.0 \times 10^{-14}\,\mathrm{s}$). לאורך כל השאלה השתמשו במוסכמת פורייה של הקורס $F(\omega) = \int_{-\infty}^{\infty} f(t)e^{-\ii\omega t}\,\mathrm{d}t$, והגדירו את הרוחבים הריבועיים הממוצעים $\Delta t_{\mathrm{rms}}$ ו-$\Delta\omega_{\mathrm{rms}}$ כשורש המומנט השני של $|f(t)|^2$ ושל $|F(\omega)|^2$ סביב מרכזי הכובד שלהם.
+    parts:
+      - label: א
+        type: mc
+        points: 4
+        objectives: [OBJ-4.1-2, OBJ-4.1-4]
+        prompt: >-
+          בלי לחשב אינטגרל, מהי צורתו של $|F(\omega)|$, ומה קורה לרוחבו ולמכפלה $\Delta t_{\mathrm{rms}}\,\Delta\omega_{\mathrm{rms}}$ אם דוחסים את הפולס אל $\sigma = 5.0\,\mathrm{fs}$?
+        choices:
+          - text: >-
+              $|F(\omega)|$ הוא גאוסיאן בעל פרמטר רוחב $1/\sigma$; חציית $\sigma$ מכפילה את הרוחב הספקטרלי תוך שמירה על $\Delta t_{\mathrm{rms}}\,\Delta\omega_{\mathrm{rms}} = \tfrac12$ ללא שינוי.
+            correct: true
+            feedback: >-
+              נכון. גאוסיאן מותמר לגאוסיאן בעל רוחב הופכי $1/\sigma$, ודחיסת הזמן פי $2$ מותחת את התדירות פי $2$ תוך שמירה על מכפלת הזמן–רוחב הפס המינימלית $\tfrac12$ ללא שינוי.
+          - text: >-
+              $|F(\omega)|$ הוא גאוסיאן בעל פרמטר רוחב $1/\sigma$; חציית $\sigma$ חוצה את הרוחב הספקטרלי ומקטינה את המכפלה פי $4$.
+            feedback: >-
+              זמן ותדירות משתנים ביחס **הפוך**: קיצור הפולס בחצי מכפיל את רוחבו הספקטרלי ושומר על $\Delta t_{\mathrm{rms}}\,\Delta\omega_{\mathrm{rms}} = \tfrac12$.
+          - text: >-
+              $|F(\omega)|$ הוא לורנציאן ברוחב חצי $1/\sigma$; חציית $\sigma$ מכפילה את רוחב החצי שלו.
+            feedback: >-
+              לורנציאן מגיע ממעריכית חד-צדדית $e^{-t/\tau}\Theta(t)$ בעלת קפיצה ב-$t = 0$. גאוסיאן מותמר בדיוק לגאוסיאן אחר.
+          - text: >-
+              $|F(\omega)|$ הוא עקומת $\operatorname{sinc}$ מתנודדת שהאפס הראשון שלה מתרחק פי $2$ כאשר $\sigma$ נחצה.
+            feedback: >-
+              $\operatorname{sinc}$ מגיע מפולס מלבני בעל קצוות חדים. לגאוסיאן חלק אין קצוות חדים ולהתמרתו אין שום אפסים על הציר הממשי.
+
+      - label: ב
+        type: numeric
+        points: 5
+        objectives: [OBJ-4.1-4]
+        prompt: >-
+          עבור הפולס הגאוסי בעל $\sigma = 10\,\mathrm{fs}$, חשבו את הרוחב הספקטרלי הריבועי הממוצע $\Delta\omega_{\mathrm{rms}}$ ביחידות של $10^{13}\,\mathrm{rad\,s^{-1}}$.
+        answer: 7.07
+        unit: 10^13 rad/s
+        tolerance: 0.03
+        correctFeedback: >-
+          מכיוון של-$|f(t)|^2 = e^{-t^2/\sigma^2}$ יש שונות $\sigma^2/2$, מתקיים $\Delta t_{\mathrm{rms}} = \sigma/\sqrt{2} = 7.07\,\mathrm{fs}$, ו-$|F(\omega)|^2 \propto e^{-\sigma^2\omega^2}$ נותן $\Delta\omega_{\mathrm{rms}} = \dfrac{1}{\sqrt{2}\,\sigma} = \dfrac{1}{\sqrt{2}\times 10^{-14}\,\mathrm{s}} = 7.07 \times 10^{13}\,\mathrm{rad\,s^{-1}}$ (בדיקה: $\Delta t_{\mathrm{rms}}\,\Delta\omega_{\mathrm{rms}} = 0.500$).
+        wrongFeedback: >-
+          השתמשו ב-$\Delta\omega_{\mathrm{rms}} = 1/(\sqrt{2}\,\sigma)$ (או ב-$\Delta t_{\mathrm{rms}} = \sigma/\sqrt{2}$ עם $\Delta t_{\mathrm{rms}}\,\Delta\omega_{\mathrm{rms}} = \tfrac12$) ובטאו את התשובה בכפולות של $10^{13}\,\mathrm{rad\,s^{-1}}$.
+        commonWrong:
+          - value: 10
+            feedback: >-
+              $10 \times 10^{13}\,\mathrm{rad\,s^{-1}} = 1/\sigma$ הוא פרמטר הרוחב של $F(\omega)$ עצמו. הרוחב הריבועי הממוצע מחושב מתוך ה**ריבוע** $|F(\omega)|^2 \propto e^{-\sigma^2\omega^2}$, שהוא צר יותר פי $\sqrt{2}$: $\Delta\omega_{\mathrm{rms}} = 1/(\sqrt{2}\,\sigma) = 7.07 \times 10^{13}\,\mathrm{rad\,s^{-1}}$.
+          - value: 5
+            feedback: >-
+              $5.0 \times 10^{13}\,\mathrm{rad\,s^{-1}} = 0.5/\sigma$ מציב $\Delta t_{\mathrm{rms}} = \sigma$ במקום $\sigma/\sqrt{2}$. חלוקת $0.5$ ב-$\sigma/\sqrt{2}$ נותנת $1/(\sqrt{2}\,\sigma) = 7.07 \times 10^{13}\,\mathrm{rad\,s^{-1}}$.
+          - value: 1.13
+            feedback: >-
+              $1.13 \times 10^{13}\,\mathrm{Hz} = \Delta\omega_{\mathrm{rms}}/(2\pi)$ נותן את הרוחב המחזורי $\Delta f_{\mathrm{rms}}$ במקום רוחב התדירות הזוויתית $\Delta\omega_{\mathrm{rms}}$.
+
+      - label: ג
+        type: open
+        points: 8
+        objectives: [OBJ-4.1-1, OBJ-4.1-2]
+        prompt: >-
+          גזרו את $F(\omega) = \sqrt{2\pi}\,\sigma\,e^{-\sigma^2\omega^2/2}$ מתוך $f(t) = e^{-t^2/(2\sigma^2)}$ באמצעות השלמה לריבוע במעריך. ציינו בבירור היכן נכנס האינטגרל הגאוסי הסטנדרטי $\int_{-\infty}^{\infty} e^{-u^2}\,\mathrm{d}u = \sqrt{\pi}$ ומדוע הזזת מסלול האינטגרציה אל המישור המרוכב משאירה את האינטגרל ללא שינוי.
+        solution:
+          - kind: law
+            text: >-
+              לפי ההגדרה, $F(\omega) = \int_{-\infty}^{\infty} e^{-t^2/(2\sigma^2)}e^{-\ii\omega t}\,\mathrm{d}t$.
+          - kind: manipulation
+            text: >-
+              משלימים לריבוע במעריך:
+              $-\dfrac{t^2}{2\sigma^2} - \ii\omega t = -\dfrac{1}{2\sigma^2}\left(t^2 + 2\ii\sigma^2\omega t - \sigma^4\omega^2\right) - \dfrac{\sigma^2\omega^2}{2} = -\dfrac{(t + \ii\sigma^2\omega)^2}{2\sigma^2} - \dfrac{\sigma^2\omega^2}{2}$.
+              מוציאים את הגורם הבלתי תלוי ב-$t$, $e^{-\sigma^2\omega^2/2}$, מחוץ לאינטגרל ומציבים $u = \dfrac{t + \ii\sigma^2\omega}{\sqrt{2}\,\sigma}$ ($\mathrm{d}t = \sqrt{2}\,\sigma\,\mathrm{d}u$):
+              $F(\omega) = \sqrt{2}\,\sigma\,e^{-\sigma^2\omega^2/2} \int_{-\infty + \ii\sigma\omega/\sqrt{2}}^{+\infty + \ii\sigma\omega/\sqrt{2}} e^{-u^2}\,\mathrm{d}u$.
+          - kind: formula
+            text: >-
+              מכיוון ש-$e^{-u^2}$ אנליטית בכל המישור המרוכב (אין קטבים בתוך המסלול המלבני המחבר את הישר האופקי המוזז לציר הממשי) ודועכת מהר כאשר $\Real(u) \to \pm\infty$ על הצלעות האנכיות ($|e^{-(R + \ii y)^2}| = e^{-R^2 + y^2} \to 0$ עבור $y$ קבוע), משפט קושי מתיר להזיז את המסלול חזרה אל הציר הממשי, שם האינטגרל הגאוסי הסטנדרטי נותן $\int_{-\infty}^{\infty} e^{-u^2}\,\mathrm{d}u = \sqrt{\pi}$.
+          - kind: result
+            text: >-
+              $F(\omega) = \sqrt{2}\,\sigma\,e^{-\sigma^2\omega^2/2}\cdot\sqrt{\pi} = \sqrt{2\pi}\,\sigma\,e^{-\sigma^2\omega^2/2}$.
+        rubric:
+          - text: >-
+              משלים לריבוע במעריך בצורה מדויקת כדי לבודד את $e^{-\sigma^2\omega^2/2}$ ואת $(t + \ii\sigma^2\omega)^2/(2\sigma^2)$.
+            weight: 2
+          - text: >-
+              מנמק את הזזת מסלול האינטגרציה חזרה לציר הממשי באמצעות אנליטיות של $e^{-u^2}$ והתאפסות הצלעות האנכיות כאשר $|\Real(u)| \to \infty$.
+          - text: >-
+              מפעיל את $\int_{-\infty}^{\infty} e^{-u^2}\,\mathrm{d}u = \sqrt{\pi}$ יחד עם היעקוביאן $\sqrt{2}\,\sigma$ לקבלת $\sqrt{2\pi}\,\sigma\,e^{-\sigma^2\omega^2/2}$.
+
+      - label: ד
+        type: open
+        points: 8
+        objectives: [OBJ-4.1-4]
+        prompt: >-
+          חשבו את $\Delta t_{\mathrm{rms}}$ ואת $\Delta\omega_{\mathrm{rms}}$ ישירות מהמומנטים השניים של $|f(t)|^2$ ושל $|F(\omega)|^2$ כדי להוכיח שכל אחד מהם קטן מפרמטר העקומה הגאוסית בגורם $\sqrt{2}$ וש-$\Delta t_{\mathrm{rms}}\,\Delta\omega_{\mathrm{rms}} = \tfrac12$. לאחר מכן בצעו **בדיקת גבול** על משפחת הסופר-גאוסיאנים $f_p(t) = e^{-|t/\sigma|^p}$ כאשר $p \to \infty$ (התקרבות לפולס מלבני חד-קצוות): הסבירו מה קורה ל-$\Delta\omega_{\mathrm{rms}}$ ומדוע המלבן הוא בן משפחה בעייתי.
+        solution:
+          - kind: law
+            text: >-
+              מכיוון שגם $|f(t)|^2 = e^{-t^2/\sigma^2}$ וגם $|F(\omega)|^2 = 2\pi\sigma^2 e^{-\sigma^2\omega^2}$ הן פונקציות זוגיות, מרכזי הכובד שלהן הם אפס ו-$(\Delta t_{\mathrm{rms}})^2 = \dfrac{\int_{-\infty}^{\infty} t^2|f(t)|^2\,\mathrm{d}t}{\int_{-\infty}^{\infty} |f(t)|^2\,\mathrm{d}t}$, עם יחס מקביל עבור $(\Delta\omega_{\mathrm{rms}})^2$.
+          - kind: manipulation
+            text: >-
+              בעזרת $\int_{-\infty}^{\infty} e^{-\alpha x^2}\,\mathrm{d}x = \sqrt{\pi/\alpha}$ וגזירה לפי $\alpha$ לקבלת $\int_{-\infty}^{\infty} x^2 e^{-\alpha x^2}\,\mathrm{d}x = \dfrac{1}{2\alpha}\sqrt{\pi/\alpha}$, יחס שני האינטגרלים הוא פשוט $\dfrac{1}{2\alpha}$.
+              עבור $|f(t)|^2 = e^{-t^2/\sigma^2}$ מתקיים $\alpha_t = 1/\sigma^2$, ולכן $(\Delta t_{\mathrm{rms}})^2 = \dfrac{\sigma^2}{2} \implies \Delta t_{\mathrm{rms}} = \dfrac{\sigma}{\sqrt{2}}$.
+              עבור $|F(\omega)|^2 \propto e^{-\sigma^2\omega^2}$ מתקיים $\alpha_\omega = \sigma^2$, ולכן $(\Delta\omega_{\mathrm{rms}})^2 = \dfrac{1}{2\sigma^2} \implies \Delta\omega_{\mathrm{rms}} = \dfrac{1}{\sqrt{2}\,\sigma}$.
+              הכפלה נותנת $\Delta t_{\mathrm{rms}}\,\Delta\omega_{\mathrm{rms}} = \dfrac{\sigma}{\sqrt{2}}\cdot\dfrac{1}{\sqrt{2}\,\sigma} = \dfrac{1}{2}$.
+          - kind: limit
+            text: >-
+              כאשר $p \to \infty$, הפונקציה $f_p(t) = e^{-|t/\sigma|^p}$ מתקרבת לפולס מלבני ברוחב $2\sigma$, שהתמרתו מתקרבת ל-$2\sigma\,\operatorname{sinc}(\omega\sigma) = \dfrac{2\sin(\omega\sigma)}{\omega}$. אז $|F(\omega)|^2 \propto \dfrac{\sin^2(\omega\sigma)}{\omega^2}$, כך שהאינטגרנד של המומנט השני $\omega^2|F(\omega)|^2 \propto \sin^2(\omega\sigma)$ **אינו** דועך כאשר $|\omega| \to \infty$ — והאינטגרל שלו מתבדר! לכן $\Delta\omega_{\mathrm{rms}} \to \infty$ ו-$\Delta t_{\mathrm{rms}}\,\Delta\omega_{\mathrm{rms}} \to \infty$ כאשר $p \to \infty$: אי-רציפויות קפיצה נושאות רוחב פס ריבועי ממוצע אינסופי. (לעומת זאת, עבור $p = 2$, השאפת $\sigma \to 0$ או $\sigma \to \infty$ שולחת רוחב אחד ל-$0$ ואת השני ל-$\infty$ תוך שמירת המכפלה נעולה על $\tfrac12$.)
+          - kind: result
+            text: >-
+              $\Delta t_{\mathrm{rms}} = \sigma/\sqrt{2}$, $\Delta\omega_{\mathrm{rms}} = 1/(\sqrt{2}\,\sigma)$, ו-$\Delta t_{\mathrm{rms}}\,\Delta\omega_{\mathrm{rms}} = \tfrac12$ זהותית; בגבול המלבני $p \to \infty$, זנבות ה-$1/\omega^2$ של $\operatorname{sinc}^2$ גורמים להתבדרות $\int \omega^2|F(\omega)|^2\,\mathrm{d}\omega$, ולכן $\Delta\omega_{\mathrm{rms}} \to \infty$.
+        rubric:
+          - text: >-
+              מחשב את שני המומנטים השניים של $|f|^2$ ושל $|F|^2$ לקבלת $\Delta t_{\mathrm{rms}} = \sigma/\sqrt{2}$ ו-$\Delta\omega_{\mathrm{rms}} = 1/(\sqrt{2}\,\sigma)$, ומאשר את הגורם $\sqrt{2}$ ואת המכפלה $\tfrac12$.
+            weight: 2
+          - text: >-
+              מזהה שכאשר $p \to \infty$ הפולס מתקרב למלבן חד-קצוות שספקטרומו בעל זנבות $\operatorname{sinc}$ ($|F|^2 \propto \sin^2(\omega\sigma)/\omega^2$).
+          - text: >-
+              מראה ש-$\omega^2|F(\omega)|^2 \propto \sin^2(\omega\sigma)$ אינו דועך, מה שגורם ל-$\Delta\omega_{\mathrm{rms}}$ ולמכפלה להתבדר כאשר $p \to \infty$.
+
+  - id: Q-4-bagrut-2
+    type: bagrut
+    level: bagrut
+    title: >-
+      משפטי קנה המידה, ההזזה והאפנון
+    prompt: >-
+      אנליזת פורייה נזקקת לעתים נדירות לחישוב אינטגרלים חדשים מאפס: שלושה משפטים מבניים — קנה מידה בזמן, הזזה בזמן ואפנון — הופכים את גן החיות של הזוגות לארגז כלים לאותות מורכבים. יהי $p_a(t) = \operatorname{rect}(t/a)$ פולס מלבני בגובה $1$ וברוחב מלא $a$ הממורכז ב-$t = 0$, שהתמרתו היא $P_a(\omega) = a\,\operatorname{sinc}(\omega a/2)$.
+    parts:
+      - label: א
+        type: mc
+        points: 4
+        objectives: [OBJ-4.1-2, OBJ-4.1-6]
+        prompt: >-
+          פולס מלבני ברוחב $a$ מושהה ב-$t_0 = 3a$: $h(t) = p_a(t - 3a)$. כיצד מושווית התמרת פורייה שלו $H(\omega)$ אל $P_a(\omega)$?
+        choices:
+          - text: >-
+              $|H(\omega)| = |P_a(\omega)|$ בכל מקום, בעוד ההתמרה רוכשת גורם מופע ליניארי $e^{-3\ii\omega a}$.
+            correct: true
+            feedback: >-
+              נכון. לפי משפט ההזזה, השהיה ב-$t_0 = 3a$ מכפילה את $P_a(\omega)$ ב-$e^{-\ii\omega(3a)}$. מכיוון ש-$|e^{-3\ii\omega a}| = 1$, ספקטרום הגודל אינו משתנה וכל ההשהיה שוכנת בשיפוע המופע $-3a$.
+          - text: >-
+              $H(\omega)$ מוזז לאורך ציר התדירות אל $\omega = 3a$: $H(\omega) = P_a(\omega - 3a)$.
+            feedback: >-
+              הזזה ב**תדירות** מתאימה להכפלה ב-$e^{+\ii\omega_0 t}$ בזמן (אפנון). הזזה ב**זמן** מכפילה את הספקטרום בגורם מופע טהור $e^{-\ii\omega t_0}$ בלי להזיז את שיא הגודל שלו.
+          - text: >-
+              $|H(\omega)|$ נעשה צר פי $3$ משום שהפולס מגיע מאוחר יותר ב-$3a$.
+            feedback: >-
+              הרוחב בתדירות נקבע על ידי **משך** הפולס $a$, לא על ידי **מתי** הוא מגיע ($t_0 = 3a$). השהיית פולס משנה רק את המופע הספקטרלי שלו.
+          - text: >-
+              $H(\omega) = P_a(\omega)$ זהותית, משום שהתמרת פורייה אינה רגישה להזזות בזמן.
+            feedback: >-
+              ה**גודל** $|F(\omega)|$ אינו רגיש להזזות בזמן, לא ההתמרה המרוכבת המלאה $F(\omega)$. השמטת $e^{-3\ii\omega a}$ הייתה מקריסה את הפולס המשוחזר חזרה אל $t = 0$.
+            misconception: MC-ft-discards-time
+
+      - label: ב
+        type: numeric
+        points: 5
+        objectives: [OBJ-4.1-2, OBJ-4.1-3]
+        prompt: >-
+          אות פס-בסיס גאוסי $m(t) = e^{-t^2/(2\sigma^2)}$ בעל $\sigma = 2.0\,\mathrm{ms}$ עובר אפנון משרעת על גל נושא רדיו בתדר גבוה $f_c = 1.0\,\mathrm{MHz}$: $s(t) = m(t)\cos(2\pi f_c t)$. בעזרת משפט האפנון והזוג הגאוסי, מהו גובה השיא הספקטרלי $|S(2\pi f_c)|$ בתדירות הגל הנושא החיובית (ב-$\mathrm{ms}$)?
+        answer: 2.51
+        unit: ms
+        tolerance: 0.03
+        correctFeedback: >-
+          התמרת פס-הבסיס היא $M(\omega) = \sqrt{2\pi}\,\sigma\,e^{-\sigma^2\omega^2/2}$, שגובה שיאה $M(0) = \sqrt{2\pi}(2.0\,\mathrm{ms}) = 5.013\,\mathrm{ms}$. הכפלה ב-$\cos(\omega_c t)$ מפצלת את $M(\omega)$ לשני עותקים בחצי גובה ב-$\pm\omega_c$: $S(\omega) = \tfrac12 M(\omega - \omega_c) + \tfrac12 M(\omega + \omega_c)$. מכיוון ש-$\sigma\omega_c \gg 1$, העותק הנגדי זניח ב-$+\omega_c$, ומתקבל $|S(\omega_c)| = \tfrac12 M(0) = \sqrt{\pi/2}\,(2.0\,\mathrm{ms}) = 2.51\,\mathrm{ms}$.
+        wrongFeedback: >-
+          חשבו תחילה את $M(0) = \sqrt{2\pi}\,\sigma$ עבור אות פס-הבסיס הגאוסי, ואז הפעילו את משפט האפנון $S(\omega) = \tfrac12[M(\omega - \omega_c) + M(\omega + \omega_c)]$ ב-$\omega = +\omega_c$.
+        commonWrong:
+          - value: 5.01
+            feedback: >-
+              $5.01\,\mathrm{ms} = \sqrt{2\pi}\,\sigma$ הוא שיא פס-הבסיס הבלתי מאופנן $M(0)$. אפנון ב-$\cos\omega_c t = \tfrac12(e^{\ii\omega_c t} + e^{-\ii\omega_c t})$ מפצל את הספקטרום ל**שני** עותקים ב-$\pm\omega_c$, כל אחד ב**חצי** גובה: $2.51\,\mathrm{ms}$.
+          - value: 1
+            feedback: >-
+              $1.0\,\mathrm{ms} = \tfrac12\sigma$ משמיט את הגורם $\sqrt{2\pi}$ מהתמרת הגאוסיאן $M(0) = \sqrt{2\pi}\,\sigma$. הכפילו ב-$\sqrt{2\pi}$ כדי לקבל $\tfrac12\sqrt{2\pi}\,\sigma = 2.51\,\mathrm{ms}$.
+          - value: 0.5
+            feedback: >-
+              $0.5$ הוא היחס חסר הממד $|S(\omega_c)|/M(0)$. הכפילו ב-$M(0) = \sqrt{2\pi}(2.0\,\mathrm{ms}) = 5.013\,\mathrm{ms}$ כדי לקבל $2.51\,\mathrm{ms}$.
+
+      - label: ג
+        type: open
+        points: 8
+        objectives: [OBJ-4.1-1, OBJ-4.1-2, OBJ-4.1-6]
+        prompt: >-
+          הוכיחו הן את **משפט קנה המידה** (אם $g(t) = f(at)$ עבור $a > 0$, אז $G(\omega) = \dfrac{1}{a}F(\omega/a)$) והן את **משפט ההזזה** (אם $h(t) = f(t - t_0)$, אז $H(\omega) = e^{-\ii\omega t_0}F(\omega)$) ישירות מתוך אינטגרל ההתמרה קדימה. ציינו מה קורה לשטח הכולל $\int_{-\infty}^{\infty} |G(\omega)|\,\mathrm{d}\omega$ תחת שינוי קנה מידה (ומדוע זה היה חייב להיות כך), וציינו מה מלמד משפט ההזזה על שחזור אות מתוך $|F(\omega)|$ בלבד.
+        solution:
+          - kind: law
+            text: >-
+              ההתמרה קדימה: $F(\omega) = \int_{-\infty}^{\infty} f(t)e^{-\ii\omega t}\,\mathrm{d}t$.
+          - kind: manipulation
+            text: >-
+              **קנה מידה:** עבור $g(t) = f(at)$ ($a > 0$), מציבים $u = at$, כך ש-$t = u/a$ ו-$\mathrm{d}t = \mathrm{d}u/a$ (הגבולות נשארים $-\infty$ עד $+\infty$ כי $a > 0$):
+              $G(\omega) = \int_{-\infty}^{\infty} f(at)e^{-\ii\omega t}\,\mathrm{d}t = \dfrac{1}{a}\int_{-\infty}^{\infty} f(u)e^{-\ii(\omega/a)u}\,\mathrm{d}u = \dfrac{1}{a}F(\omega/a)$.
+              **הזזה:** עבור $h(t) = f(t - t_0)$, מציבים $u = t - t_0$, כך ש-$t = u + t_0$ ו-$\mathrm{d}t = \mathrm{d}u$:
+              $H(\omega) = \int_{-\infty}^{\infty} f(t - t_0)e^{-\ii\omega t}\,\mathrm{d}t = e^{-\ii\omega t_0}\int_{-\infty}^{\infty} f(u)e^{-\ii\omega u}\,\mathrm{d}u = e^{-\ii\omega t_0}F(\omega)$.
+          - kind: formula
+            text: >-
+              תחת קנה מידה, $\int_{-\infty}^{\infty} |G(\omega)|\,\mathrm{d}\omega = \int_{-\infty}^{\infty} \dfrac{1}{a}|F(\omega/a)|\,\mathrm{d}\omega = \int_{-\infty}^{\infty} |F(v)|\,\mathrm{d}v$ (בהצבת $v = \omega/a$, $\mathrm{d}\omega = a\,\mathrm{d}v$): השטח **שמור**, וזה היה חייב להתקיים משום שמתיחת התדירות פי $a$ מנמיכה את השיא פי $1/a$ כך ש-$g(0) = \dfrac{1}{2\pi}\int G(\omega)\,\mathrm{d}\omega = f(0)$ נותר ללא שינוי. ממשפט ההזזה נובע ש-$|H(\omega)| = |e^{-\ii\omega t_0}||F(\omega)| = |F(\omega)|$ עיוור לחלוטין ל-$t_0$, מה שמוכיח ש-$|F(\omega)|$ לבדו אינו יכול למקם אות בזמן (ובאופן כללי אינו יכול לשחזר את $f(t)$ באופן יחיד ללא $\arg F(\omega)$).
+          - kind: result
+            text: >-
+              $G(\omega) = \dfrac{1}{a}F(\omega/a)$ (עם שטח $\int |G|\,\mathrm{d}\omega$ שמור) ו-$H(\omega) = e^{-\ii\omega t_0}F(\omega)$ (ההופך את $|F(\omega)|$ לעיוור להזזות בזמן, כך שהמופע חיוני לשחזור).
+        rubric:
+          - text: >-
+              מוכיח $G(\omega) = \dfrac{1}{a}F(\omega/a)$ בהצבת $u = at$ ומוכיח $H(\omega) = e^{-\ii\omega t_0}F(\omega)$ בהצבת $u = t - t_0$.
+            weight: 2
+          - text: >-
+              מראה ש-$\int_{-\infty}^{\infty} |G(\omega)|\,\mathrm{d}\omega$ שמור תחת שינוי קנה מידה ומקשר זאת ל-$g(0) = f(0)$ (שימור מכפלת רוחב וגובה).
+          - text: >-
+              מסיק $|H(\omega)| = |F(\omega)|$ ומסביר שגודל בלבד אינו קובע מתי התרחש האות ואינו משחזר אותו באופן יחיד.
+
+      - label: ד
+        type: open
+        points: 8
+        objectives: [OBJ-4.1-2, OBJ-4.1-3]
+        prompt: >-
+          נתון פולס מלבני כפול המורכב משני פולסים זהים ברוחב $a$ הממורכזים ב-$t = -d/2$ וב-$t = +d/2$ ($d \ge a$): $w(t) = p_a(t + d/2) + p_a(t - d/2)$. בעזרת ליניאריות ומשפט ההזזה בלבד (בלי אינטגרלים חדשים), גזרו את $W(\omega)$ בצורה סגורה, זהו את המעטפת ואת גורם ההתאבכות שלו, ובצעו **שתי בדיקות גבול**: $d \to a$ (שני הפולסים נוגעים זה בזה) ו-$d \gg a$ (פולס כפול מופרד היטב).
+        solution:
+          - kind: law
+            text: >-
+              ליניאריות ומשפט ההזזה נותנים $\mathcal{F}[p_a(t \pm d/2)] = e^{\pm \ii\omega d/2}P_a(\omega)$, עם $P_a(\omega) = a\,\operatorname{sinc}(\omega a/2)$.
+          - kind: manipulation
+            text: >-
+              סכימת שתי ההתמרות המוזזות והפעלת זהות אוילר:
+              $W(\omega) = P_a(\omega)\left(e^{+\ii\omega d/2} + e^{-\ii\omega d/2}\right) = 2P_a(\omega)\cos\!\left(\dfrac{\omega d}{2}\right) = 2a\,\operatorname{sinc}\!\left(\dfrac{\omega a}{2}\right)\cos\!\left(\dfrac{\omega d}{2}\right)$.
+              כאן $2a\,\operatorname{sinc}(\omega a/2)$ היא מעטפת העקיפה של פולס בודד (אפס ראשון ב-$\omega = 2\pi/a$) ו-$\cos(\omega d/2)$ הוא אפנון ההתאבכות של שני הפולסים (מרווח פסים $\Delta\omega = 2\pi/d$).
+          - kind: limit
+            text: >-
+              (1) גבול המגע $d \to a$: באמצעות $\sin(\omega a/2)\cos(\omega a/2) = \tfrac12\sin(\omega a)$,
+              $W(\omega) \to 2a\,\dfrac{\sin(\omega a/2)}{\omega a/2}\cos\!\left(\dfrac{\omega a}{2}\right) = 2a\,\dfrac{\sin(\omega a)}{\omega a} = 2a\,\operatorname{sinc}(\omega a) = P_{2a}(\omega)$,
+              שזוהי **בזהות** ההתמרה של פולס מלבני בודד ברוחב מלא $2a$!
+              (2) גבול ההפרדה הגדולה $d \gg a$: הקוסינוס מתנודד מהר במרווח $\Delta\omega = 2\pi/d \ll 2\pi/a$, ודוחס פסי התאבכות רבים בתוך מעטפת ה-$\operatorname{sinc}$ הרחבה של הפולס הבודד (האנלוג המדויק בתחום הזמן לתבנית עקיפה משני סדקים של יאנג).
+          - kind: result
+            text: >-
+              $W(\omega) = 2a\,\operatorname{sinc}(\omega a/2)\cos(\omega d/2)$, המצטמצם זהותית ל-$P_{2a}(\omega)$ ב-$d = a$ ומראה פסי התאבכות צפופים במרווח $\Delta\omega = 2\pi/d$ בתוך מעטפת $\operatorname{sinc}$ רחבה עבור $d \gg a$.
+        rubric:
+          - text: >-
+              מפעיל ליניאריות ומשפט ההזזה לקבלת $W(\omega) = 2a\,\operatorname{sinc}(\omega a/2)\cos(\omega d/2)$ ללא אינטגרציה חדשה.
+            weight: 2
+          - text: >-
+              מאמת את גבול המגע $d \to a$ בעזרת זהות הזווית הכפולה ומשחזר את $P_{2a}(\omega) = 2a\,\operatorname{sinc}(\omega a)$.
+          - text: >-
+              מפרש את הגבול $d \gg a$ כפסי התאבכות צפופים במרווח $2\pi/d$ המאופננים על ידי המעטפת הרחבה של פולס בודד.
+
+  - id: Q-4-bagrut-3
+    type: bagrut
+    level: bagrut
+    title: >-
+      רוחבי קו, זמני חיים ומשפט פרסבל
+    prompt: >-
+      מצב אטומי מעורר דועך אקספוננציאלית לאחר עירור ב-$t = 0$, ופולט חבילת גל שמעטפתה המרוכבת (במערכת המסתובבת בתדירות המעבר) היא המעריכית החד-צדדית $f(t) = e^{-t/\tau}\,\Theta(t)$, כאשר $\Theta(t)$ היא פונקציית המדרגה של הביסייד ו-$\tau > 0$ הוא זמן דעיכת המשרעת.
+    parts:
+      - label: א
+        type: mc
+        points: 4
+        objectives: [OBJ-4.1-2]
+        prompt: >-
+          במוסכמת הקורס $F(\omega) = \int_{-\infty}^{\infty} f(t)e^{-\ii\omega t}\,\mathrm{d}t$, מהם $F(\omega)$, $|F(\omega)|^2$ והרוחב המלא בחצי הגובה $\Delta\omega_{\mathrm{FWHM}}$ של $|F(\omega)|^2$?
+        choices:
+          - text: >-
+              $F(\omega) = \dfrac{1}{1/\tau + \ii\omega}$, $|F(\omega)|^2 = \dfrac{1}{1/\tau^2 + \omega^2}$, לורנציאן שרוחבו המלא בחצי הגובה הוא $\Delta\omega_{\mathrm{FWHM}} = \dfrac{2}{\tau}$.
+            correct: true
+            feedback: >-
+              נכון. $\int_0^\infty e^{-(1/\tau + \ii\omega)t}\,\mathrm{d}t = (1/\tau + \ii\omega)^{-1}$. ריבוע הערך המוחלט מגיע לשיא ב-$\omega = 0$ בערך $\tau^2$ ויורד לחצי הגובה ($\tau^2/2$) ב-$\omega = \pm 1/\tau$, ולכן הרוחב המלא הוא $\Delta\omega_{\mathrm{FWHM}} = 2/\tau$.
+          - text: >-
+              $F(\omega) = \dfrac{1}{1/\tau + \ii\omega}$, $|F(\omega)|^2 = \dfrac{1}{1/\tau^2 + \omega^2}$, עם $\Delta\omega_{\mathrm{FWHM}} = \dfrac{1}{\tau}$.
+            feedback: >-
+              $1/\tau$ הוא **חצי** הרוחב בחצי הגובה (מ-$\omega = 0$ עד $\omega = +1/\tau$). הרוחב ה**מלא** משתרע מ-$-1/\tau$ עד $+1/\tau$, כלומר $2/\tau$.
+          - text: >-
+              $F(\omega) = \dfrac{1}{1/\tau - \ii\omega}$, $|F(\omega)|^2 = \dfrac{1}{(1/\tau - \omega)^2}$, המגיע לשיא ב-$\omega = 1/\tau$.
+            feedback: >-
+              זכרו ש-$|a + \ii b|^2 = a^2 + b^2$, לא $(a - b)^2$, וההתמרה קדימה כוללת $e^{-\ii\omega t}$, המציב $+\ii\omega$ במכנה $1/\tau + \ii\omega$.
+          - text: >-
+              $F(\omega) = \tau\,e^{-\tau^2\omega^2/2}$, גאוסיאן שרוחבו המלא בחצי הגובה פרופורציוני ל-$1/\tau$.
+            feedback: >-
+              רק גאוסיאן מותמר לגאוסיאן; המעריכית החד-צדדית מותמרת ללורנציאן בעל זנבות עוצמה של $1/\omega^2$.
+
+      - label: ב
+        type: numeric
+        points: 5
+        objectives: [OBJ-4.1-2, OBJ-4.1-4]
+        prompt: >-
+          נניח שזמן דעיכת המשרעת הוא $\tau = 2.0\,\mathrm{ns}$ ($2.0 \times 10^{-9}\,\mathrm{s}$). מהו רוחב הקו הטבעי המלא בחצי הגובה $\Delta f_{\mathrm{FWHM}} = \Delta\omega_{\mathrm{FWHM}}/(2\pi)$ של $|F(\omega)|^2$, ב-$\mathrm{MHz}$?
+        answer: 159
+        unit: MHz
+        tolerance: 0.03
+        correctFeedback: >-
+          $\Delta\omega_{\mathrm{FWHM}} = \dfrac{2}{\tau} = \dfrac{2}{2.0 \times 10^{-9}\,\mathrm{s}} = 1.0 \times 10^9\,\mathrm{rad\,s^{-1}}$, ולכן $\Delta f_{\mathrm{FWHM}} = \dfrac{\Delta\omega_{\mathrm{FWHM}}}{2\pi} = \dfrac{1}{\pi\tau} = \dfrac{1.0 \times 10^9}{2\pi}\,\mathrm{Hz} \approx 159\,\mathrm{MHz}$. (בטמפרטורת החדר, הרחבת דופלר תרמית בגז היא לרוב כ-$1\,\mathrm{GHz}$ ודומיננטית על פני רוחב טבעי זה.)
+        wrongFeedback: >-
+          חשבו $\Delta\omega_{\mathrm{FWHM}} = 2/\tau$ ב-$\mathrm{rad\,s^{-1}}$, חלקו ב-$2\pi$ כדי לקבל $\Delta f_{\mathrm{FWHM}}$ ב-$\mathrm{Hz}$, והמירו ל-$\mathrm{MHz}$ ($10^6\,\mathrm{Hz}$).
+        commonWrong:
+          - value: 79.6
+            feedback: >-
+              $79.6\,\mathrm{MHz} = 1/(2\pi\tau)$ משתמש ב**חצי** הרוחב $1/\tau$ במקום ברוחב ה**מלא** $\Delta\omega_{\mathrm{FWHM}} = 2/\tau$ של $|F(\omega)|^2$ עבור $f(t) = e^{-t/\tau}\Theta(t)$. הכפילו ב-$2$ כדי לקבל $159\,\mathrm{MHz}$.
+          - value: 1000
+            feedback: >-
+              $1000 \times 10^6\,\mathrm{rad\,s^{-1}} = 2/\tau$ הוא רוחב הקו ה**זוויתי** $\Delta\omega_{\mathrm{FWHM}}$. חלקו ב-$2\pi$ כדי להמיר ל-$\mathrm{MHz}$: $159\,\mathrm{MHz}$.
+          - value: 500
+            feedback: >-
+              $500 \times 10^6\,\mathrm{rad\,s^{-1}} = 1/\tau$ הוא חצי הרוחב הזוויתי. המירו את הרוחב המלא $2/\tau$ לתדירות מחזורית על ידי חלוקה ב-$2\pi$: $159\,\mathrm{MHz}$.
+
+      - label: ג
+        type: open
+        points: 8
+        objectives: [OBJ-4.1-1, OBJ-4.1-2]
+        prompt: >-
+          הפעילו את משפט פרסבל $\int_{-\infty}^{\infty} |f(t)|^2\,\mathrm{d}t = \dfrac{1}{2\pi}\int_{-\infty}^{\infty} |F(\omega)|^2\,\mathrm{d}\omega$ על $f(t) = e^{-t/\tau}\Theta(t)$ כדי לחשב את האינטגרל המסוים $I = \int_{-\infty}^{\infty} \dfrac{\mathrm{d}\omega}{1/\tau^2 + \omega^2}$ ללא אינטגרציה במסלול מרוכב וללא הצבה טריגונומטרית. בדקו את הממדים של תוצאתכם ואמתו אותה מול הקדומה האלמנטרית $\arctan$.
+        solution:
+          - kind: law
+            text: >-
+              משפט פרסבל קובע $\int_{-\infty}^{\infty} |f(t)|^2\,\mathrm{d}t = \dfrac{1}{2\pi}\int_{-\infty}^{\infty} |F(\omega)|^2\,\mathrm{d}\omega$, עם $f(t) = e^{-t/\tau}\Theta(t)$ ו-$|F(\omega)|^2 = \dfrac{1}{1/\tau^2 + \omega^2}$.
+          - kind: manipulation
+            text: >-
+              מחשבים את אינטגרל האנרגיה האלמנטרי בתחום הזמן:
+              $\int_{-\infty}^{\infty} |f(t)|^2\,\mathrm{d}t = \int_0^{\infty} e^{-2t/\tau}\,\mathrm{d}t = \left[-\dfrac{\tau}{2}e^{-2t/\tau}\right]_0^{\infty} = \dfrac{\tau}{2}$.
+              משווים לאגף התדר של פרסבל:
+              $\dfrac{\tau}{2} = \dfrac{1}{2\pi}\int_{-\infty}^{\infty} \dfrac{\mathrm{d}\omega}{1/\tau^2 + \omega^2} = \dfrac{I}{2\pi} \implies I = 2\pi\cdot\dfrac{\tau}{2} = \pi\tau$.
+              בדיקה צולבת עם $\arctan$: $\int_{-\infty}^{\infty} \dfrac{\mathrm{d}\omega}{a^2 + \omega^2} = \left[\dfrac{1}{a}\arctan\!\left(\dfrac{\omega}{a}\right)\right]_{-\infty}^{\infty} = \dfrac{\pi}{a} = \pi\tau$ עבור $a = 1/\tau$.
+          - kind: units
+            text: >-
+              ב-$I = \int \dfrac{\mathrm{d}\omega}{1/\tau^2 + \omega^2}$, למונה יש יחידות $\mathrm{s^{-1}}$ ולמכנה יחידות $\mathrm{s^{-2}}$, ולכן $[I] = \mathrm{s^{-1}}/\mathrm{s^{-2}} = \mathrm{s}$, תואם ל-$[\pi\tau] = \mathrm{s}$.
+          - kind: result
+            text: >-
+              $I = \int_{-\infty}^{\infty} \dfrac{\mathrm{d}\omega}{1/\tau^2 + \omega^2} = \pi\tau$, מאומת ממדית ובאמצעות $\arctan$.
+        rubric:
+          - text: >-
+              מחשב נכון את האינטגרל בתחום הזמן $\int_0^\infty e^{-2t/\tau}\,\mathrm{d}t = \tau/2$.
+          - text: >-
+              משווה $\tau/2 = \dfrac{1}{2\pi}I$ בעזרת משפט פרסבל (עם הגורם $1/(2\pi)$ באגף הנכון) לקבלת $I = \pi\tau$.
+            weight: 2
+          - text: >-
+              מאמת את הממדים $[I] = \mathrm{s}$ ובודק התאמה לקדומה $\arctan$.
+
+      - label: ד
+        type: open
+        points: 8
+        objectives: [OBJ-4.1-2, OBJ-4.1-3]
+        prompt: >-
+          ספקטרומטר מקליט פרופיל עוצמה נמדד $M(\omega) = (L_1 * L_2)(\omega)$ שהוא קונבולוציה של קו ספקטרלי לורנציאן אמיתי $L_1(\omega)$ (רוחב מלא בחצי גובה $\Gamma_1$) עם פונקציית מכשיר לורנציאן $L_2(\omega)$ (רוחב מלא בחצי גובה $\Gamma_2$). בעזרת זוג פורייה $e^{-\Gamma|t|/2} \leftrightarrow \dfrac{\Gamma}{\omega^2 + (\Gamma/2)^2}$ ומשפט הקונבולוציה, הוכיחו ש-$M(\omega)$ הוא שוב לורנציאן בעל רוחב מלא בחצי גובה $\Gamma_{\mathrm{meas}} = \Gamma_1 + \Gamma_2$. העמידו זאת מול קונבולוציה של שני גאוסיאנים (ברוחבים $\sigma_1, \sigma_2$), ובצעו **בדיקת גבול** עבור $\Gamma_2 \ll \Gamma_1$ (ספקטרומטר בעל הפרדה גבוהה) ועבור $\Gamma_2 \gg \Gamma_1$ (מדידה מוגבלת-מכשיר).
+        solution:
+          - kind: law
+            text: >-
+              לפי משפט הקונבולוציה בתדר, קונבולוציה של שתי פונקציות תדר מתאימה להכפלת ההתמרות ההפוכות שלהן בזמן: $\mathcal{F}^{-1}[L_1 * L_2](t) = 2\pi\,\ell_1(t)\,\ell_2(t)$, כאשר ללורנציאן מנורמל $L_\Gamma(\omega) = \dfrac{\Gamma/(2\pi)}{\omega^2 + (\Gamma/2)^2}$ יש התמרה הפוכה $\ell_\Gamma(t) = \dfrac{1}{2\pi}e^{-\Gamma|t|/2}$.
+          - kind: manipulation
+            text: >-
+              הכפלת שני האקספוננטים בתחום הזמן מניבה
+              $2\pi\,\ell_{\Gamma_1}(t)\,\ell_{\Gamma_2}(t) = \dfrac{1}{2\pi}e^{-\Gamma_1|t|/2}\,e^{-\Gamma_2|t|/2} = \dfrac{1}{2\pi}e^{-(\Gamma_1 + \Gamma_2)|t|/2}$.
+              הפעלת התמרת פורייה קדימה נותנת מיד את הלורנציאן המנורמל שרוחבו המלא בחצי הגובה הוא $\Gamma_{\mathrm{meas}} = \Gamma_1 + \Gamma_2$:
+              $M(\omega) = \dfrac{(\Gamma_1 + \Gamma_2)/(2\pi)}{\omega^2 + [(\Gamma_1 + \Gamma_2)/2]^2}$.
+              לעומת זאת, עבור שני גאוסיאנים $e^{-\omega^2/(2\sigma_1^2)}$ ו-$e^{-\omega^2/(2\sigma_2^2)}$, האקספוננטים בתחום הזמן הם ריבועיים ($e^{-\sigma_1^2 t^2/2}e^{-\sigma_2^2 t^2/2} = e^{-(\sigma_1^2+\sigma_2^2)t^2/2}$), ולכן רוחבים גאוסיים מתחברים **ריבועית** (בסכום ריבועים): $\sigma_{\mathrm{meas}} = \sqrt{\sigma_1^2 + \sigma_2^2}$. (הערה: קונבולוציה גאוסית מתכללת לכל צורת קו בעלת שונות סופית לפי משפט הגבול המרכזי, ואילו החיבור הליניארי של לורנציאנים ייחודי לזנבות קושי/לורנציאן בעלי שונות אינסופית.)
+          - kind: limit
+            text: >-
+              (1) גבול ההפרדה הגבוהה $\Gamma_2 \ll \Gamma_1$: $L_2(\omega) \to \delta(\omega)$ ו-$\Gamma_{\mathrm{meas}} = \Gamma_1 + \Gamma_2 \to \Gamma_1$, כך שהספקטרומטר משחזר נאמנה את רוחב הקו האטומי האמיתי.
+              (2) המשטר מוגבל-המכשיר $\Gamma_2 \gg \Gamma_1$: $\Gamma_{\mathrm{meas}} \approx \Gamma_2$, כך שהשיא המוקלט משקף פשוט את תגובת הספקטרומטר עצמו ומסתיר את הקו האמיתי הצר יותר אלא אם מבצעים דה-קונבולוציה.
+          - kind: result
+            text: >-
+              קונבולוציה של שני לורנציאנים נותנת לורנציאן ברוחב מלא בחצי גובה $\Gamma_{\mathrm{meas}} = \Gamma_1 + \Gamma_2$ (חיבור ליניארי, בניגוד לחיבור הריבועי הגאוסי $\sqrt{\sigma_1^2 + \sigma_2^2}$), השואף אל $\Gamma_1$ עבור $\Gamma_2 \ll \Gamma_1$ ואל $\Gamma_2$ עבור $\Gamma_2 \gg \Gamma_1$.
+        rubric:
+          - text: >-
+              משתמש בזוג ההתמרה ההפוכה $e^{-\Gamma|t|/2} \leftrightarrow \Gamma/[\omega^2 + (\Gamma/2)^2]$ ומכפיל את שני האקספוננטים בזמן באמצעות משפט הקונבולוציה.
+            weight: 2
+          - text: >-
+              מסיק שהתוצאה היא לורנציאן עם $\Gamma_{\mathrm{meas}} = \Gamma_1 + \Gamma_2$ ומעמיד חיבור ליניארי מול חיבור ריבועי של גאוסיאנים $\sqrt{\sigma_1^2 + \sigma_2^2}$.
+          - text: >-
+              בודק את שני הגבולות הפיזיקליים $\Gamma_2 \ll \Gamma_1$ (הקו האמיתי מופרד) ו-$\Gamma_2 \gg \Gamma_1$ (מוגבל-מכשיר).
+
+  - id: Q-4-bagrut-4
+    type: bagrut
+    level: bagrut
+    title: >-
+      דגימה, זליגה ספקטרלית ושחזור בסינק
+    prompt: >-
+      ניסיונאי דוגם אות מתח רציף בקצב דגימה $f_s = 1000\,\mathrm{Hz}$ ($\Delta t = 1.0\,\mathrm{ms}$) לאורך חלון סופי במשך $T = 0.50\,\mathrm{s}$ ($N = 500$ דגימות), ומחשב את ה-DFT המנורמל $F(\omega_k) \approx \Delta t\sum_{n=0}^{N-1} x_n e^{-2\pi\ii kn/N}$ בעל מרווח תאי רשת $\Delta f_{\mathrm{bin}} = 1/T = 2.0\,\mathrm{Hz}$.
+    parts:
+      - label: א
+        type: numeric
+        points: 4
+        objectives: [OBJ-4.1-5]
+        prompt: >-
+          טון הפרעה סינוסואידי טהור בתדר $f = 620\,\mathrm{Hz}$ נכנס לדוגם ללא מסנן מעביר-נמוכים נגד קיפול תדרים. באיזה תדר לכאורה (ב-$\mathrm{Hz}$) מופיע שיא ההפרעה בספקטרום ה-FFT בתדרים החיוביים?
+        answer: 380
+        unit: Hz
+        tolerance: 0.03
+        correctFeedback: >-
+          תדר נייקוויסט הוא $f_{\mathrm{N}} = f_s/2 = 500\,\mathrm{Hz}$. מכיוון ש-$620\,\mathrm{Hz}$ נמצא $120\,\mathrm{Hz}$ מעל נייקוויסט, העותק הספקטרלי המחזורי המוזז ב-$-f_s$ נוחת ב-$620 - 1000 = -380\,\mathrm{Hz}$, ומופיע על הציר החיובי ב-$f_{\mathrm{alias}} = 1000 - 620 = 380\,\mathrm{Hz}$.
+        wrongFeedback: >-
+          השוו את $620\,\mathrm{Hz}$ אל $f_{\mathrm{N}} = f_s/2 = 500\,\mathrm{Hz}$ וקפלו אותו חזרה מעבר לנייקוויסט: $f_{\mathrm{alias}} = f_s - f$.
+        commonWrong:
+          - value: 620
+            feedback: >-
+              $620\,\mathrm{Hz} > f_{\mathrm{N}} = 500\,\mathrm{Hz}$, ולכן הוא אינו יכול להיות מיוצג ב-$620\,\mathrm{Hz}$ בדגימות שנלקחו ב-$f_s = 1000\,\mathrm{Hz}$; הוא מתקפל מטה אל $1000 - 620 = 380\,\mathrm{Hz}$.
+          - value: 500
+            feedback: >-
+              $500\,\mathrm{Hz}$ הוא תדר נייקוויסט $f_s/2$, לא התדר המקופל של $620\,\mathrm{Hz}$. קפלו מעבר ל-$500\,\mathrm{Hz}$ כדי לקבל $380\,\mathrm{Hz}$.
+          - value: 120
+            feedback: >-
+              $120\,\mathrm{Hz} = 620 - 500$ הוא העודף מעל נייקוויסט. קפלו $120\,\mathrm{Hz}$ **כלפי מטה** מ-$500\,\mathrm{Hz}$ לקבלת $500 - 120 = 380\,\mathrm{Hz}$.
+
+      - label: ב
+        type: mc
+        points: 5
+        objectives: [OBJ-4.1-5]
+        prompt: >-
+          כעת מוקלטים שני טונים אמיתיים מתחת לנייקוויסט ב-$f_1 = 200.0\,\mathrm{Hz}$ וב-$f_2 = 201.0\,\mathrm{Hz}$ ($\Delta f = 1.0\,\mathrm{Hz}$) באותו חלון של $T = 0.50\,\mathrm{s}$ ($\Delta f_{\mathrm{bin}} = 2.0\,\mathrm{Hz}$), כך שהם מיטשטשים לשיא אחד. איזו פעולה מפרידה אותם באמת לשני שיאים מובחנים?
+        choices:
+          - text: >-
+              להאריך את משך ההקלטה האמיתי לפחות ל-$T \ge 1.0\,\mathrm{s}$ (למשל $T = 1.5\,\mathrm{s}$ או $2.0\,\mathrm{s}$) כך שרוחב האונה הראשית של החלון $1/T$ יירד מתחת ל-$1.0\,\mathrm{Hz}$.
+            correct: true
+            feedback: >-
+              נכון. ההפרדה התדרית האמיתית נקבעת על ידי חלון המדידה הממשי ($\Delta f \sim 1/T$). רק הקלטה ארוכה יותר מצרה את האונה הראשית של ה-$\operatorname{sinc}$ מספיק כדי להפריד טונים במרחק $1.0\,\mathrm{Hz}$.
+          - text: >-
+              לרפד באפסים את ההקלטה של $0.50\,\mathrm{s}$ אל $4.0\,\mathrm{s}$ ($N = 4000$ דגימות) כך שמרווח התאים המשורטט יהפוך ל-$0.25\,\mathrm{Hz}$.
+            feedback: >-
+              ריפוד באפסים מבצע אינטרפולציה של **אותו** ספקטרום מרוח-$\operatorname{sinc}$ של $0.50\,\mathrm{s}$ על רשת צפופה יותר מבלי להצר את האונה הראשית של $2.0\,\mathrm{Hz}$; שני הטונים נשארים מאוחדים.
+            misconception: MC-zero-pad-adds-resolution
+          - text: >-
+              להכפיל את קצב הדגימה ל-$f_s = 2000\,\mathrm{Hz}$ תוך שמירה על משך ההקלטה $T = 0.50\,\mathrm{s}$.
+            feedback: >-
+              הגדלת $f_s$ מכפילה את תקרת נייקוויסט (ל-$1000\,\mathrm{Hz}$) בלי לשנות את $T$, כך שמרווח התאים $1/T = 2.0\,\mathrm{Hz}$ ורוחב האונה הראשית אינם משתנים.
+          - text: >-
+              להפעיל חלון האן על ההקלטה של $0.50\,\mathrm{s}$, החותך את רוחב האונה הראשית בחצי.
+            feedback: >-
+              חלון האן מנחית את אונות הצד באופן דרמטי, **אך** הוא בערך **מכפיל** את רוחב האונה הראשית — עסקה של הפרדה תמורת דיכוי זליגה, לא שיפור הפרדה.
+
+      - label: ג
+        type: open
+        points: 8
+        objectives: [OBJ-4.1-3, OBJ-4.1-5]
+        prompt: >-
+          הסבירו **זליגה ספקטרלית** מתוך הכיוון הכפלה-בזמן $\leftrightarrow$ קונבולוציה-בתדר של משפט הקונבולוציה. הראו מדוע לקוסינוס טהור היושב על הרשת ($f = m/T$, $m$ שלם) אין זליגה בשאר תאי ה-DFT, ואילו קוסינוס המוסט בחצי תא ($f = (m + \tfrac12)/T$) נופל במשרעת השיא בגורם $|\operatorname{sinc}(\pi/2)| = 2/\pi \approx 0.637$ בשני התאים השכנים. נסחו את העסקה המדויקת המתבצעת במעבר מחלון מלבני לחלון האן.
+        solution:
+          - kind: law
+            text: >-
+              הקלטה למשך זמן סופי $T$ מכפילה את האות האינסופי בחלון מלבני $p_T(t)$ שהתמרתו $P_T(\omega) = T\,\operatorname{sinc}(\omega T/2) = T\,\dfrac{\sin(\pi f T)}{\pi f T}$. לפי משפט הקונבולוציה, הספקטרום הנמדד הוא הספקטרום האמיתי בקונבולוציה עם $P_T(\omega)/(2\pi)$.
+          - kind: manipulation
+            text: >-
+              טון טהור בתדר $f_0$ בעל שיא דלתא נמרח ל-$\operatorname{sinc}$ הממורכז ב-$f_0$ ונדגם על ידי ה-DFT בתאים $f_k = k/T$: הגובה המנורמל בתא $k$ הוא $\left|\operatorname{sinc}\!\big(\pi(f_k - f_0)T\big)\right| = \left|\dfrac{\sin[\pi(k - f_0 T)]}{\pi(k - f_0 T)}\right|$.
+              כאשר $f_0 = m/T$ (על הרשת), $f_0 T = m$ הוא שלם: ב-$k = m$ הגובה הוא $1$, ובכל תא אחר $k \ne m$ מתקיים $\sin[\pi(k - m)] = 0$, כך ש**כל** שאר תאי ה-DFT יושבים בדיוק על אפסי ה-$\operatorname{sinc}$ (אין זליגה נראית).
+          - kind: substitution
+            text: >-
+              כאשר $f_0 = (m + \tfrac12)/T$ (באמצע בין התאים $m$ ו-$m+1$), שני התאים הקרובים ביותר יושבים ב-$k - f_0 T = \pm\tfrac12$, ונותנים משרעת שיא
+              $\left|\operatorname{sinc}\!\left(\pm\dfrac{\pi}{2}\right)\right| = \dfrac{\sin(\pi/2)}{\pi/2} = \dfrac{2}{\pi} \approx 0.637$
+              (ירידה של $36.3\%$, כשהאנרגיה הנותרת נשפכת אל כל שאר התאים לאורך אונות הצד הדועכות כ-$1/|k - f_0 T|$).
+              מעבר לחלון האן מחליק את הקצוות החדים של ההקלטה לאפס, ומפחית בחדות את אונות הצד (אונת הצד הראשונה יורדת מ-$-13\,\mathrm{dB}$ ל-$-31.5\,\mathrm{dB}$, בדעיכה של $1/\omega^3$ במקום $1/\omega$) במחיר של **הכפלה** בקירוב של רוחב האונה הראשית (מחצית ההפרדה התדרית).
+          - kind: result
+            text: >-
+              הכפלה בחלון סופי מבצעת קונבולוציה של הספקטרום עם $\operatorname{sinc}$: טונים על הרשת פוגעים באפסי ה-$\operatorname{sinc}$ בכל תא אחר, טונים בחצי-תא יורדים ל-$2/\pi \approx 0.637$ עם זנבות זליגה של $1/|\delta f|$, וחלון האן משלם באונה ראשית רחבה פי $\sim 2$ תמורת אונות צד נמוכות בהרבה.
+        rubric:
+          - text: >-
+              מקשר הקלטה סופית בזמן (הכפלה במלבן) דרך משפט הקונבולוציה אל קונבולוציה של הספקטרום האמיתי עם $\operatorname{sinc}$ בעל מרווח אפסים $1/T$.
+          - text: >-
+              מסביר זליגה אפסית בין תאים עבור $f_0 = m/T$ וגוזר את גורם המשרעת המדויק לחצי-תא $|\operatorname{sinc}(\pi/2)| = 2/\pi \approx 0.637$.
+            weight: 2
+          - text: >-
+              מנסח במדויק את עסקת חלון האן: אונות צד נמוכות בהרבה במחיר של אונה ראשית רחבה בערך פי שניים.
+
+      - label: ד
+        type: open
+        points: 8
+        objectives: [OBJ-4.1-5, OBJ-4.1-6]
+        prompt: >-
+          אות רציף $f(t)$ המוגבל פס ממש מתחת לנייקוויסט ($F(\omega) = 0$ לכל $|\omega| \ge \pi/\Delta t$) ניתן לשחזור בכל נקודה מדגימותיו $f(n\Delta t)$ על ידי אינטרפולציית $\operatorname{sinc}$ של ויטאקר–שאנון: $f(t) = \sum_{n=-\infty}^{\infty} f(n\Delta t)\,\operatorname{sinc}\!\left(\dfrac{\pi(t - n\Delta t)}{\Delta t}\right)$. הסבירו כיצד נוסחה זו נובעת מתמונת המסרק והמסנן מעביר-הנמוכים באמצעות משפט הקונבולוציה, ובצעו **שתי בדיקות גבול**: (i) חישוב הסכום בנקודת דגימה $t = m\Delta t$, ו-(ii) הזנת נוסחת השחזור בצ׳ירפ שתדירותו הרגעית סורקת כלפי מעלה מעבר ל-$f_{\mathrm{N}} = 1/(2\Delta t)$ — ציינו בדיוק מתי השחזור המדויק נכשל ומדוע.
+        solution:
+          - kind: law
+            text: >-
+              דגימה מכפילה את $f(t)$ במסרק הלמים $\sum_n \delta(t - n\Delta t)$, מה שלפי משפט הקונבולוציה משכפל את $F(\omega)$ במחזוריות במרווח $\omega_s = 2\pi/\Delta t$: $F_s(\omega) = \dfrac{1}{\Delta t}\sum_{k=-\infty}^{\infty} F(\omega - k\omega_s)$.
+          - kind: manipulation
+            text: >-
+              מכיוון ש-$F(\omega) = 0$ לכל $|\omega| \ge \pi/\Delta t$, העותקים הספקטרליים **אינם** חופפים. הכפלת $F_s(\omega)$ במסנן מלבני אידיאלי מעביר-נמוכים $H(\omega) = \Delta t\,\operatorname{rect}\!\left(\dfrac{\omega}{2\pi/\Delta t}\right)$ מבודדת את העותק המרכזי $F(\omega)$ **במדויק**: $F(\omega) = H(\omega)F_s(\omega)$.
+              ההתמרה ההפוכה של $H(\omega)$ היא $h(t) = \dfrac{\Delta t}{2\pi}\int_{-\pi/\Delta t}^{\pi/\Delta t} e^{\ii\omega t}\,\mathrm{d}\omega = \operatorname{sinc}\!\left(\dfrac{\pi t}{\Delta t}\right)$.
+              לפי משפט הקונבולוציה, הכפלה בתדר שקולה לקונבולוציה בזמן עם $h(t)$:
+              $f(t) = \left(h * \sum_{n=-\infty}^{\infty} f(n\Delta t)\,\delta(\cdot - n\Delta t)\right)(t) = \sum_{n=-\infty}^{\infty} f(n\Delta t)\,\operatorname{sinc}\!\left(\dfrac{\pi(t - n\Delta t)}{\Delta t}\right)$.
+          - kind: limit
+            text: >-
+              (i) בכל רגע דגימה $t = m\Delta t$, הארגומנט הוא $\pi(m - n)$, כך ש-$\operatorname{sinc}(\pi(m - n)) = \delta_{mn}$ ($1$ עבור $n = m$, ו-$0$ לכל $n \ne m$), מה שמצמצם את הסכום זהותית ל-$f(m\Delta t)$ תוך ביצוע אינטרפולציה חלקה בכל רגע שביניהן.
+              (ii) עבור צ׳ירפ הסורק כלפי מעלה, השחזור המדויק מתקיים כל עוד התדירות הרגעית נשארת מתחת ל-$f_{\mathrm{N}} = 1/(2\Delta t)$ ונכשל **בדיוק ברגע** שבו הצ׳ירפ חוצה את $f_{\mathrm{N}}$: מעבר לרגע זה, העותקים הספקטרליים השכנים במרווח $f_s = 1/\Delta t$ חופפים בתוך $[-f_{\mathrm{N}}, +f_{\mathrm{N}}]$, כך שהמסנן מעביר-הנמוכים מעביר את העותק המקופל במקום את האות האמיתי, והצ׳ירפ המשוחזר מסתובב וסורק כלפי מטה בתדירות בלי שום אזהרה בדגימות.
+          - kind: result
+            text: >-
+              סינון מעביר-נמוכים של הספקטרום המשוכפל-מסרק בתדר הוא קונבולוציה עם $\operatorname{sinc}$ בזמן, הנותנת $f(t) = \sum_n f(n\Delta t)\,\operatorname{sinc}(\pi(t - n\Delta t)/\Delta t)$; היא משחזרת זהותית את $f(m\Delta t)$ בזמני הדגימה וקורסת בדיוק ברגע שצ׳ירפ חוצה את $f_{\mathrm{N}} = 1/(2\Delta t)$ עקב חפיפת העותקים הספקטרליים.
+        rubric:
+          - text: >-
+              גוזר את אינטרפולציית ה-$\operatorname{sinc}$ מתמונת המסרק: הכפלת $F_s(\omega)$ המשוכפל במלבן מעביר-נמוכים ברוחב $2\pi/\Delta t$ הופכת לקונבולוציה בזמן עם $\operatorname{sinc}(\pi t/\Delta t)$.
+            weight: 2
+          - text: >-
+              מאמת את בדיקת נקודת הדגימה $t = m\Delta t$ באמצעות $\operatorname{sinc}(\pi(m - n)) = \delta_{mn}$.
+          - text: >-
+              מצביע במדויק על הקריסה ברגע שבו הצ׳ירפ חוצה את $f_{\mathrm{N}} = 1/(2\Delta t)$ ומסביר זאת באמצעות חפיפת העותקים הספקטרליים במרווח $f_s$.

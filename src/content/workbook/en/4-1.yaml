@@ -1,0 +1,337 @@
+# Lesson 4.1 workbook (The Fourier transform and convolution).
+# Challenge problems are adapted from MIT 8.03SC Physics III: Vibrations and Waves (OCW, Fall 2016).
+# Ids, levels, qualitative flags, objectives and solution step kinds match the Hebrew workbook identically.
+lang: en
+lesson: '4.1'
+practice:
+  - id: W-4.1-01
+    level: basic
+    qualitative: true
+    objectives: [OBJ-4.1-1]
+    prompt: >-
+      Why is "what frequency is a hand-clap?" a poorly posed question, whereas "what does its spectrum look like?" is well posed? Explain how the continuous Fourier transform emerges from the Fourier series as the period $T \to \infty$, and explain why the spectrum $F(\omega)$ of a real hand-clap still contains negative frequencies with $F(-\omega) = F^*(\omega)$.
+    answer: >-
+      A hand-clap never repeats, so it has no period $T$ and no discrete harmonic comb. Letting $T \to \infty$ sends harmonic spacing $\Delta\omega = 2\pi/T \to 0$, merging the discrete Fourier series into the continuous spectral density $F(\omega)$ — broad because a clap is brief. Because the pressure wave $f(t)$ is real, every real cosine requires both $\pm\omega$ in conjugate-symmetric pairs $F(-\omega) = F^*(\omega)$.
+    solution:
+      - kind: law
+        text: >-
+          In a Fourier series of period $T$, harmonics sit at $n\wnat = 2\pi n/T$ with spacing $\Delta\omega = 2\pi/T$. Writing $F(n\wnat) \equiv T c_n$ gives $f(t) = \dfrac{1}{2\pi}\sum_n F(n\wnat)e^{\ii n\wnat t}\Delta\omega$, which as $T \to \infty$ becomes $F(\omega) = \int_{-\infty}^{\infty} f(t)e^{-\ii\omega t}\,\mathrm{d}t$ and $f(t) = \dfrac{1}{2\pi}\int_{-\infty}^{\infty} F(\omega)e^{\ii\omega t}\,\mathrm{d}\omega$.
+      - kind: reasoning
+        text: >-
+          Asking for "the frequency" of a clap presupposes a single discrete harmonic tooth. Because an aperiodic clap has no period, the discrete comb fills in into a continuous density $F(\omega)$; its extreme brevity forces energy across a wide continuum of frequencies, which is why no pitch can be hummed back. Finally, taking the complex conjugate of $F(\omega) = \int f(t)e^{-\ii\omega t}\,\mathrm{d}t$ for real $f(t) = f^*(t)$ gives $F^*(\omega) = \int f(t)e^{+\ii\omega t}\,\mathrm{d}t = F(-\omega)$: both signs of $\omega$ are needed for the imaginary parts of $e^{\pm\ii\omega t}$ to cancel and yield a real waveform.
+      - kind: result
+        text: >-
+          As $T \to \infty$, $\Delta\omega = 2\pi/T \to 0$ turns discrete harmonics into a broad continuous spectral density $F(\omega)$, and reality of $f(t)$ enforces conjugate symmetry $F(-\omega) = F^*(\omega)$ across positive and negative frequencies.
+
+  - id: W-4.1-02
+    level: basic
+    objectives: [OBJ-4.1-1, OBJ-4.1-2]
+    prompt: >-
+      Using the course forward convention $F(\omega) = \int_{-\infty}^{\infty} f(t)e^{-\ii\omega t}\,\mathrm{d}t$, compute the Fourier transform directly for:
+      (a) A centred rectangular pulse $f(t) = A$ for $|t| \le a/2$ and $0$ otherwise, giving $F(0)$ and the first positive zero $\omega_1$.
+      (b) The harmonic signal $x(t) = 6.0\cos(100t + \pi/3)$ (with $t$ in seconds), identifying its course phasor $\hat{x} = Ae^{-\ii\varphi}$ and stating the exact complex weight and location of each delta spike in $X(\omega)$.
+    answer: >-
+      (a) $F(\omega) = Aa\,\operatorname{sinc}(\omega a/2)$, with $F(0) = Aa$ and $\omega_1 = 2\pi/a$. (b) $\hat{x} = 6.0 e^{-\ii\pi/3}$; $X(\omega) = 6\pi e^{-\ii\pi/3}\delta(\omega + 100) + 6\pi e^{+\ii\pi/3}\delta(\omega - 100)$ (weights $6\pi e^{-\ii\pi/3}$ at $-100\,\mathrm{rad\,s^{-1}}$ and $6\pi e^{+\ii\pi/3}$ at $+100\,\mathrm{rad\,s^{-1}}$).
+    solution:
+      - kind: law
+        text: >-
+          $F(\omega) = \int_{-\infty}^{\infty} f(t)e^{-\ii\omega t}\,\mathrm{d}t$, $\int_{-\infty}^{\infty} e^{-\ii(\omega - \omega')t}\,\mathrm{d}t = 2\pi\delta(\omega - \omega')$, and $x(t) = \Real[\hat{x}e^{-\ii\wnat t}] = \tfrac12\hat{x}e^{-\ii\wnat t} + \tfrac12\hat{x}^*e^{+\ii\wnat t}$ with $\hat{x} = Ae^{-\ii\varphi}$.
+      - kind: manipulation
+        text: >-
+          (a) For $\omega \ne 0$:
+          $F(\omega) = A\int_{-a/2}^{a/2} e^{-\ii\omega t}\,\mathrm{d}t = A\left[\dfrac{e^{-\ii\omega t}}{-\ii\omega}\right]_{-a/2}^{a/2} = A\,\dfrac{e^{+\ii\omega a/2} - e^{-\ii\omega a/2}}{\ii\omega} = \dfrac{2A\sin(\omega a/2)}{\omega} = Aa\,\operatorname{sinc}\!\left(\dfrac{\omega a}{2}\right)$.
+          At $\omega = 0$, $F(0) = Aa$ (the pulse area). The first positive zero occurs where $\omega_1 a/2 = \pi \implies \omega_1 = 2\pi/a$.
+          (b) For $x(t) = 6.0\cos(100t + \pi/3)$, we read off $A = 6.0$, $\wnat = 100\,\mathrm{rad\,s^{-1}}$, and $\varphi = \pi/3$, so the course phasor is $\hat{x} = 6.0 e^{-\ii\pi/3}$ and $\hat{x}^* = 6.0 e^{+\ii\pi/3}$.
+      - kind: substitution
+        text: >-
+          Expanding $x(t) = 3.0 e^{-\ii\pi/3}e^{-\ii 100 t} + 3.0 e^{+\ii\pi/3}e^{+\ii 100 t}$ and transforming term by term gives
+          $X(\omega) = 3.0 e^{-\ii\pi/3}\cdot 2\pi\delta(\omega + 100) + 3.0 e^{+\ii\pi/3}\cdot 2\pi\delta(\omega - 100) = 6\pi e^{-\ii\pi/3}\delta(\omega + 100) + 6\pi e^{+\ii\pi/3}\delta(\omega - 100)$.
+          Check: $\pi\hat{x}$ sits at $-\wnat = -100\,\mathrm{rad\,s^{-1}}$ and $\pi\hat{x}^*$ sits at $+\wnat = +100\,\mathrm{rad\,s^{-1}}$, obeying $X(-\omega) = X^*(\omega)$.
+      - kind: result
+        text: >-
+          (a) $F(\omega) = Aa\,\operatorname{sinc}(\omega a/2)$, $F(0) = Aa$, $\omega_1 = 2\pi/a$. (b) $\hat{x} = 6.0 e^{-\ii\pi/3}$; $X(\omega) = 6\pi e^{-\ii\pi/3}\delta(\omega + 100) + 6\pi e^{+\ii\pi/3}\delta(\omega - 100)$.
+
+  - id: W-4.1-03
+    level: basic
+    objectives: [OBJ-4.1-4]
+    prompt: >-
+      A mode-locked Ti:sapphire laser emits transform-limited Gaussian pulses of RMS duration $\Delta t_{\mathrm{rms}} = 25\,\mathrm{fs}$ ($2.5 \times 10^{-14}\,\mathrm{s}$) centred at wavelength $\lambda_0 = 800\,\mathrm{nm}$ (carrier angular frequency $\omega_0 = 2\pi c/\lambda_0 \approx 2.356 \times 10^{15}\,\mathrm{rad\,s^{-1}}$, taking $c = 3.00 \times 10^8\,\mathrm{m\,s^{-1}}$).
+      (a) Compute the minimum RMS angular-frequency bandwidth $\Delta\omega_{\mathrm{rms}}$ (in $\mathrm{rad\,s^{-1}}$) and cyclic bandwidth $\Delta f_{\mathrm{rms}}$ (in $\mathrm{THz}$).
+      (b) Using the small-spread relation $\Delta\lambda_{\mathrm{rms}}/\lambda_0 \approx \Delta\omega_{\mathrm{rms}}/\omega_0$, estimate the minimum RMS wavelength spread $\Delta\lambda_{\mathrm{rms}}$ in $\mathrm{nm}$.
+    answer: >-
+      (a) $\Delta\omega_{\mathrm{rms}} = 2.0 \times 10^{13}\,\mathrm{rad\,s^{-1}}$, $\Delta f_{\mathrm{rms}} = 3.18\,\mathrm{THz}$. (b) $\Delta\lambda_{\mathrm{rms}} \approx 6.79\,\mathrm{nm}$.
+    solution:
+      - kind: law
+        text: >-
+          A transform-limited Gaussian achieves equality in the bandwidth theorem: $\Delta t_{\mathrm{rms}}\,\Delta\omega_{\mathrm{rms}} = \tfrac12$, with $\Delta f_{\mathrm{rms}} = \Delta\omega_{\mathrm{rms}}/(2\pi)$ and $|\Delta\lambda|/\lambda_0 \approx \Delta\omega/\omega_0$ (from $\omega = 2\pi c/\lambda$).
+      - kind: substitution
+        text: >-
+          (a) $\Delta\omega_{\mathrm{rms}} = \dfrac{1}{2\,\Delta t_{\mathrm{rms}}} = \dfrac{0.5}{2.5 \times 10^{-14}\,\mathrm{s}} = 2.0 \times 10^{13}\,\mathrm{rad\,s^{-1}}$.
+          Converting to cyclic frequency: $\Delta f_{\mathrm{rms}} = \dfrac{2.0 \times 10^{13}}{2\pi} = 3.183 \times 10^{12}\,\mathrm{Hz} = 3.18\,\mathrm{THz}$.
+          (b) $\Delta\lambda_{\mathrm{rms}} \approx \lambda_0\dfrac{\Delta\omega_{\mathrm{rms}}}{\omega_0} = (800\,\mathrm{nm})\,\dfrac{2.0 \times 10^{13}}{2.356 \times 10^{15}} = 6.79\,\mathrm{nm}$.
+          Notice that $\Delta\omega_{\mathrm{rms}}/\omega_0 \approx 0.85\% \ll 1$, validating the linear small-spread approximation.
+      - kind: units
+        text: >-
+          $[\Delta\omega_{\mathrm{rms}}] = [1/\mathrm{s}] = \mathrm{rad\,s^{-1}}$; $[\Delta\lambda_{\mathrm{rms}}] = \mathrm{nm}\cdot(\mathrm{s^{-1}}/\mathrm{s^{-1}}) = \mathrm{nm}$.
+      - kind: result
+        text: >-
+          (a) $\Delta\omega_{\mathrm{rms}} = 2.0 \times 10^{13}\,\mathrm{rad\,s^{-1}}$ ($\Delta f_{\mathrm{rms}} = 3.18\,\mathrm{THz}$); (b) $\Delta\lambda_{\mathrm{rms}} \approx 6.79\,\mathrm{nm}$.
+
+  - id: W-4.1-04
+    level: mid
+    qualitative: true
+    objectives: [OBJ-4.1-2, OBJ-4.1-3]
+    prompt: >-
+      Using only the pair zoo and the shift, modulation, and convolution theorems — without evaluating any new integrals — describe the exact shape, peak locations, zero spacing (if any), and phase of the Fourier transform of:
+      (a) A Gaussian $e^{-t^2/(2\sigma^2)}$ multiplied by $\cos(\omega_c t)$ with $\omega_c \gg 1/\sigma$.
+      (b) A centred rectangular pulse $p_a(t)$ of width $a$ convolved with itself, $(p_a * p_a)(t)$ (a symmetric triangle of base $2a$).
+      (c) A one-sided exponential $e^{-t/\tau}\Theta(t)$ delayed by $t_0 > 0$.
+    answer: >-
+      (a) Two real, zero-phase Gaussians centred at $\pm\omega_c$, each of height $\tfrac12\sqrt{2\pi}\,\sigma$ and width $1/\sigma$. (b) $a^2\operatorname{sinc}^2(\omega a/2)$ — strictly non-negative, zero-phase, zeros at $\omega = 2\pi n/a$ ($n \ne 0$), tails decaying as $1/\omega^2$. (c) $e^{-\ii\omega t_0}/(1/\tau + \ii\omega)$ — exact same Lorentzian magnitude $1/\sqrt{1/\tau^2 + \omega^2}$, with phase $-\arctan(\omega\tau) - \omega t_0$.
+    solution:
+      - kind: law
+        text: >-
+          Zoo pairs: $e^{-t^2/(2\sigma^2)} \leftrightarrow \sqrt{2\pi}\,\sigma\,e^{-\sigma^2\omega^2/2}$, $p_a(t) \leftrightarrow a\,\operatorname{sinc}(\omega a/2)$, $e^{-t/\tau}\Theta(t) \leftrightarrow (1/\tau + \ii\omega)^{-1}$. Theorems: modulation $\mathcal{F}[m(t)\cos\omega_c t] = \tfrac12[M(\omega - \omega_c) + M(\omega + \omega_c)]$, convolution $\mathcal{F}[f * g] = F\cdot G$, shift $\mathcal{F}[f(t - t_0)] = e^{-\ii\omega t_0}F(\omega)$.
+      - kind: reasoning
+        text: >-
+          (a) Modulation splits the real baseband Gaussian into two identical half-height Gaussians centred at $+\omega_c$ and $-\omega_c$: $\tfrac12\sqrt{2\pi}\,\sigma\left[e^{-\sigma^2(\omega-\omega_c)^2/2} + e^{-\sigma^2(\omega+\omega_c)^2/2}\right]$. Each has width $1/\sigma$, no zeros, and zero phase (real and positive everywhere).
+          (b) Convolving $p_a$ with itself squares its transform: $\mathcal{F}[p_a * p_a] = [P_a(\omega)]^2 = a^2\operatorname{sinc}^2(\omega a/2)$. Squaring makes every sidelobe non-negative (zero phase everywhere), keeps the zeros at $\omega = 2\pi n/a$ ($n = \pm 1, \pm 2, \dots$), and steepens the tail decay from $1/|\omega|$ to $1/\omega^2$ — matching the fact that a triangle is continuous with sharp slope corners rather than jump discontinuities.
+          (c) Delaying $e^{-t/\tau}\Theta(t)$ by $t_0$ multiplies its transform by $e^{-\ii\omega t_0}$, giving $F(\omega) = \dfrac{e^{-\ii\omega t_0}}{1/\tau + \ii\omega}$. Its magnitude $|F(\omega)| = 1/\sqrt{1/\tau^2 + \omega^2}$ (peak $\tau$ at $\omega = 0$, no zeros) is completely unchanged, while its phase picks up the linear ramp $-\omega t_0$ on top of the intrinsic phase $-\arctan(\omega\tau)$.
+      - kind: result
+        text: >-
+          (a) Two zero-phase Gaussians at $\pm\omega_c$ (height $\tfrac12\sqrt{2\pi}\,\sigma$, width $1/\sigma$); (b) $a^2\operatorname{sinc}^2(\omega a/2)$ (non-negative, zeros at $2\pi n/a$, $1/\omega^2$ tails); (c) $e^{-\ii\omega t_0}/(1/\tau + \ii\omega)$ (unchanged Lorentzian magnitude, phase $-\arctan(\omega\tau) - \omega t_0$).
+
+  - id: W-4.1-05
+    level: mid
+    objectives: [OBJ-4.1-3, OBJ-4.1-2]
+    prompt: >-
+      A first-order low-pass $RC$ filter has impulse response $h(t) = \dfrac{1}{\tau}e^{-t/\tau}\Theta(t)$ with time constant $\tau = RC = 0.50\,\mathrm{ms}$.
+      (a) Compute its frequency response $H(\omega) = \mathcal{F}[h]$ and find its half-power ($-3\,\mathrm{dB}$) cutoff frequency $f_c = \omega_c/(2\pi)$ in $\mathrm{Hz}$.
+      (b) An exponential pulse $x(t) = e^{-t/\tau}\Theta(t)$ with the same time constant $\tau$ enters the filter. Use the convolution theorem to find the output spectrum $Y(\omega) = H(\omega)X(\omega)$, and verify by direct time-domain convolution that the output is $y(t) = \dfrac{t}{\tau}e^{-t/\tau}\Theta(t)$.
+    answer: >-
+      (a) $H(\omega) = \dfrac{1}{1 + \ii\omega\tau}$, $f_c = 318\,\mathrm{Hz}$. (b) $Y(\omega) = \dfrac{1/\tau}{(1/\tau + \ii\omega)^2}$, and direct convolution gives $y(t) = (h * x)(t) = \dfrac{t}{\tau}e^{-t/\tau}\Theta(t)$.
+    solution:
+      - kind: law
+        text: >-
+          For a linear time-invariant filter, $y(t) = (h * x)(t) = \int_{-\infty}^{\infty} h(u)x(t - u)\,\mathrm{d}u$ and $Y(\omega) = H(\omega)X(\omega)$, with $\mathcal{F}[e^{-t/\tau}\Theta(t)] = (1/\tau + \ii\omega)^{-1}$.
+      - kind: manipulation
+        text: >-
+          (a) $H(\omega) = \dfrac{1}{\tau}\cdot\dfrac{1}{1/\tau + \ii\omega} = \dfrac{1}{1 + \ii\omega\tau}$, so $|H(\omega)|^2 = \dfrac{1}{1 + \omega^2\tau^2}$. Half power ($|H(\omega_c)|^2 = \tfrac12$) occurs at $\omega_c\tau = 1 \implies \omega_c = 1/\tau$.
+          (b) Since $X(\omega) = (1/\tau + \ii\omega)^{-1}$, multiplying gives $Y(\omega) = H(\omega)X(\omega) = \dfrac{1/\tau}{(1/\tau + \ii\omega)^2}$.
+          In the time domain, both $h(u)$ and $x(t - u)$ vanish unless $0 \le u \le t$, so for $t < 0$, $y(t) = 0$, while for $t \ge 0$:
+          $y(t) = \int_0^t \dfrac{1}{\tau}e^{-u/\tau}\,e^{-(t - u)/\tau}\,\mathrm{d}u = \dfrac{1}{\tau}e^{-t/\tau}\int_0^t \mathrm{d}u = \dfrac{t}{\tau}e^{-t/\tau}$.
+          Cross-check by differentiating $\int_0^\infty e^{-\alpha t}\,\mathrm{d}t = \alpha^{-1}$ with respect to $\alpha$: $\int_0^\infty t e^{-\alpha t}\,\mathrm{d}t = \alpha^{-2}$; setting $\alpha = 1/\tau + \ii\omega$ gives $\mathcal{F}[y] = \dfrac{1}{\tau}(1/\tau + \ii\omega)^{-2} = Y(\omega)$.
+      - kind: substitution
+        text: >-
+          With $\tau = 0.50 \times 10^{-3}\,\mathrm{s}$, $\omega_c = 1/(5.0 \times 10^{-4}\,\mathrm{s}) = 2000\,\mathrm{rad\,s^{-1}}$, so $f_c = \dfrac{2000}{2\pi} = 318.3 \approx 318\,\mathrm{Hz}$.
+      - kind: units
+        text: >-
+          $[h(t)] = \mathrm{s^{-1}}$ makes $H(\omega) = \int h(t)e^{-\ii\omega t}\,\mathrm{d}t$ dimensionless; $y(t) = (t/\tau)e^{-t/\tau}$ is dimensionless, matching the input $x(t)$.
+      - kind: result
+        text: >-
+          (a) $H(\omega) = \dfrac{1}{1 + \ii\omega\tau}$ with $f_c = 318\,\mathrm{Hz}$; (b) $Y(\omega) = \dfrac{1/\tau}{(1/\tau + \ii\omega)^2}$ and $y(t) = \dfrac{t}{\tau}e^{-t/\tau}\Theta(t)$.
+
+  - id: W-4.1-06
+    level: mid
+    objectives: [OBJ-4.1-5]
+    prompt: >-
+      A film camera records a rotating spoked wheel at frame rate $f_s = 24\,\mathrm{Hz}$ ($24$ frames per second). Let $f_{\mathrm{spoke}}$ be the true rate (in $\mathrm{Hz}$) at which spokes pass a fixed reference mark.
+      (a) What is the Nyquist spoke-passing frequency $f_{\mathrm{N}}$?
+      (b) Find the apparent spoke-passing frequency — and whether the wheel appears to rotate **forwards**, **backwards**, or **frozen** — when the true rate is $f_{\mathrm{spoke}} = 10\,\mathrm{Hz}$, $20\,\mathrm{Hz}$, $24\,\mathrm{Hz}$, and $28\,\mathrm{Hz}$.
+    answer: >-
+      (a) $f_{\mathrm{N}} = 12\,\mathrm{Hz}$. (b) $10\,\mathrm{Hz}$: $10\,\mathrm{Hz}$ forward; $20\,\mathrm{Hz}$: $4\,\mathrm{Hz}$ backward; $24\,\mathrm{Hz}$: $0\,\mathrm{Hz}$ (frozen); $28\,\mathrm{Hz}$: $4\,\mathrm{Hz}$ forward.
+    solution:
+      - kind: law
+        text: >-
+          Sampling at rate $f_s$ replicates the spectrum every $f_s$, with Nyquist limit $f_{\mathrm{N}} = f_s/2$. The apparent signed frequency $f_{\mathrm{app}} \in (-f_s/2, +f_s/2]$ is the unique integer shift $f_{\mathrm{app}} = f_{\mathrm{spoke}} - k f_s$ ($k \in \mathbb{Z}$) lying inside the principal Nyquist band.
+      - kind: manipulation
+        text: >-
+          Positive $f_{\mathrm{app}} > 0$ means the spoke advances slightly past the reference mark from frame to frame (forward rotation); negative $f_{\mathrm{app}} < 0$ means the next spoke arrives just short of the mark, creating the illusion of backward rotation; $f_{\mathrm{app}} = 0$ means a spoke lands in the exact same position every frame (frozen wheel).
+      - kind: substitution
+        text: >-
+          (a) $f_{\mathrm{N}} = f_s/2 = 24/2 = 12\,\mathrm{Hz}$.
+          (b) For $f_{\mathrm{spoke}} = 10\,\mathrm{Hz}$ ($k = 0$): $f_{\mathrm{app}} = +10\,\mathrm{Hz}$ ($10\,\mathrm{Hz}$ forward, unaliased). For $20\,\mathrm{Hz}$ ($k = 1$): $f_{\mathrm{app}} = 20 - 24 = -4\,\mathrm{Hz}$ ($4\,\mathrm{Hz}$ backward!). For $24\,\mathrm{Hz}$ ($k = 1$): $f_{\mathrm{app}} = 24 - 24 = 0\,\mathrm{Hz}$ (frozen stationary spokes). For $28\,\mathrm{Hz}$ ($k = 1$): $f_{\mathrm{app}} = 28 - 24 = +4\,\mathrm{Hz}$ ($4\,\mathrm{Hz}$ forward again).
+      - kind: result
+        text: >-
+          (a) $f_{\mathrm{N}} = 12\,\mathrm{Hz}$; (b) apparent rates are $10\,\mathrm{Hz}$ forward, $4\,\mathrm{Hz}$ backward, $0\,\mathrm{Hz}$ frozen, and $4\,\mathrm{Hz}$ forward.
+
+  - id: W-4.1-07
+    level: mid
+    qualitative: true
+    objectives: [OBJ-4.1-5]
+    prompt: >-
+      A colleague records a vibration sensor for $T = 2.0\,\mathrm{s}$ at $f_s = 1000\,\mathrm{Hz}$, appends $18\,000$ zeros to extend the array to $T_{\mathrm{pad}} = 20\,\mathrm{s}$, and claims to have resolved two spectral lines $0.10\,\mathrm{Hz}$ apart because the FFT bins are now spaced by $0.05\,\mathrm{Hz}$. Diagnose the error using the convolution theorem, explain what zero-padding actually did, and state the minimum real recording duration required.
+    answer: >-
+      A $T = 2.0\,\mathrm{s}$ rectangular window convolves the true spectrum with a $\operatorname{sinc}$ of resolution $\Delta f \sim 1/T = 0.50\,\mathrm{Hz}$ — five times too coarse to separate $0.10\,\mathrm{Hz}$. Zero-padding only interpolates that same smeared curve onto a $0.05\,\mathrm{Hz}$ grid without narrowing the main lobe. Resolving $0.10\,\mathrm{Hz}$ requires at least $T \ge 1/0.10 = 10\,\mathrm{s}$ of real data (longer if a tapered window is applied).
+    solution:
+      - kind: law
+        text: >-
+          Truncating a continuous signal to a real observation window of length $T$ multiplies it by $\operatorname{rect}(t/T)$, which by the convolution theorem convolves the true spectrum with $T\,\operatorname{sinc}(\pi f T)$ whose main-lobe resolution scale is $\Delta f_{\mathrm{res}} \approx 1/T$.
+      - kind: reasoning
+        text: >-
+          With $T = 2.0\,\mathrm{s}$, the real window fixes the main-lobe width at $\Delta f_{\mathrm{res}} = 1/2.0\,\mathrm{s} = 0.50\,\mathrm{Hz}$. Two tones separated by $0.10\,\mathrm{Hz}$ lie well inside a single main lobe and merge into one peak. Appending $18\,000$ zeros does **not** lengthen the nonzero window $T$: the continuous Fourier transform of the zero-padded sequence is **identical** to that of the unpadded $2.0\,\mathrm{s}$ record. The $20\,\mathrm{s}$ FFT merely samples that same blurred curve at finer $0.05\,\mathrm{Hz}$ steps, making the plot look smoother without adding any new frequency information. To genuinely narrow the main lobe below $0.10\,\mathrm{Hz}$, the colleague must collect real data for at least $T \ge 1/\Delta f = 1/0.10 = 10\,\mathrm{s}$ (and roughly $20\,\mathrm{s}$ if using a Hann window).
+      - kind: result
+        text: >-
+          Zero-padding only interpolates the $0.50\,\mathrm{Hz}$-wide $\operatorname{sinc}$ spectrum onto a $0.05\,\mathrm{Hz}$ grid; resolving $0.10\,\mathrm{Hz}$ requires recording real data for at least $T \ge 10\,\mathrm{s}$.
+
+  - id: W-4.1-08
+    level: bagrut
+    qualitative: true
+    objectives: [OBJ-4.1-6, OBJ-4.1-1]
+    prompt: >-
+      A real modulated wave packet has the form $x(t) = A(t)\cos(\omega_c t)$, where the non-negative envelope $A(t) \ge 0$ varies slowly compared with the carrier frequency $\omega_c$ (so the transform $\tilde{A}(\omega)$ vanishes for $|\omega| \ge \omega_c$). Under WaveLab's convention ($F(\omega) = \int f(t)e^{-\ii\omega t}\,\mathrm{d}t$), which half of the frequency axis ($\omega < 0$ or $\omega > 0$) must be kept and doubled to build the course's complex **analytic signal** $z(t) = A(t)e^{-\ii\omega_c t}$? Show what $|z(t)|$ and $\Real[z(t)]$ equal, and explain what happens if you keep the opposite half instead.
+    answer: >-
+      Keep and double the **negative**-frequency half ($\omega < 0$), where the clockwise phasor $e^{-\ii\omega_c t}$ lives; this gives $z(t) = A(t)e^{-\ii\omega_c t}$, so $|z(t)| = A(t)$ recovers the envelope directly and $\Real[z(t)] = x(t)$. Keeping $\omega > 0$ instead produces the conjugate $z^*(t) = A(t)e^{+\ii\omega_c t}$, which still has the same modulus $A(t)$ and real part $x(t)$ but rotates counterclockwise.
+    solution:
+      - kind: law
+        text: >-
+          Writing $\cos(\omega_c t) = \tfrac12\left(e^{-\ii\omega_c t} + e^{+\ii\omega_c t}\right)$ and using frequency-shift gives $X(\omega) = \tfrac12\tilde{A}(\omega + \omega_c) + \tfrac12\tilde{A}(\omega - \omega_c)$.
+      - kind: reasoning
+        text: >-
+          Because $\tilde{A}(\omega)$ is confined to $|\omega| < \omega_c$, the two sidebands do not overlap: $\tfrac12\tilde{A}(\omega + \omega_c)$ sits entirely on the **negative** axis ($\omega < 0$, centred at $-\omega_c$), while $\tfrac12\tilde{A}(\omega - \omega_c)$ sits entirely on the **positive** axis ($\omega > 0$, centred at $+\omega_c$). Keeping only $\omega < 0$ and multiplying by $2$ leaves $Z(\omega) = \tilde{A}(\omega + \omega_c)$, whose inverse transform is $z(t) = A(t)e^{-\ii\omega_c t}$. Taking the modulus yields $|z(t)| = A(t)|e^{-\ii\omega_c t}| = A(t)$ — extracting the instantaneous envelope cleanly — and taking the real part yields $\Real[z(t)] = A(t)\cos(\omega_c t) = x(t)$. Keeping only $\omega > 0$ and doubling instead yields $Z_+(\omega) = \tilde{A}(\omega - \omega_c) \leftrightarrow z^*(t) = A(t)e^{+\ii\omega_c t}$: identical envelope and real part, opposite rotation sense (the engineering $e^{+\ii\omega t}$ convention).
+      - kind: limit
+        text: >-
+          If you forget to double the kept half (simply zeroing $\omega > 0$ without multiplying by $2$), you obtain $\tfrac12 A(t)e^{-\ii\omega_c t}$, whose real part is only **half** of $x(t)$ — confirming that the discarded half carried exactly half the signal.
+      - kind: result
+        text: >-
+          Keep and double $\omega < 0$ to obtain $z(t) = A(t)e^{-\ii\omega_c t}$ with $|z(t)| = A(t)$ and $\Real[z(t)] = x(t)$; keeping $\omega > 0$ yields the counterclockwise conjugate $z^*(t) = A(t)e^{+\ii\omega_c t}$.
+
+  - id: W-4.1-09
+    level: bagrut
+    objectives: [OBJ-4.1-4, OBJ-4.1-6]
+    prompt: >-
+      Consider the linearly chirped Gaussian pulse $g(t) = e^{-t^2/(2\sigma^2)}e^{-\ii\beta t^2}$, where $\sigma > 0$ and $\beta$ are real constants.
+      (a) Writing $g(t) = e^{-\alpha t^2}$ with complex parameter $\alpha = \dfrac{1}{2\sigma^2} + \ii\beta$ ($\Real\,\alpha > 0$), complete the square to show $G(\omega) = \sqrt{\dfrac{\pi}{\alpha}}\,e^{-\omega^2/(4\alpha)}$.
+      (b) Compute $|G(\omega)|^2$, read off $\Delta\omega_{\mathrm{rms}}$, and prove that $\Delta t_{\mathrm{rms}}\,\Delta\omega_{\mathrm{rms}} = \dfrac{1}{2}\sqrt{1 + 4\beta^2\sigma^4}$.
+      (c) Evaluate this time–bandwidth product for $\beta\sigma^2 = 2.0$, and verify the unchirped limit $\beta \to 0$.
+    answer: >-
+      (a) $G(\omega) = \sqrt{\pi/\alpha}\,e^{-\omega^2/(4\alpha)}$ with $\alpha = 1/(2\sigma^2) + \ii\beta$. (b) $|G(\omega)|^2 = (\pi/|\alpha|)\exp\!\left(-\dfrac{\sigma^2\omega^2}{1 + 4\beta^2\sigma^4}\right)$, giving $\Delta\omega_{\mathrm{rms}} = \dfrac{\sqrt{1 + 4\beta^2\sigma^4}}{\sqrt{2}\,\sigma}$ and $\Delta t_{\mathrm{rms}}\,\Delta\omega_{\mathrm{rms}} = \dfrac{1}{2}\sqrt{1 + 4\beta^2\sigma^4}$. (c) For $\beta\sigma^2 = 2.0$: $\sqrt{17}/2 \approx 2.06$; as $\beta \to 0$, product $\to \tfrac12$.
+    solution:
+      - kind: law
+        text: >-
+          $G(\omega) = \int_{-\infty}^{\infty} e^{-\alpha t^2 - \ii\omega t}\,\mathrm{d}t$ with $\Real(\alpha) > 0$; $\Delta t_{\mathrm{rms}}$ and $\Delta\omega_{\mathrm{rms}}$ are the RMS widths of $|g(t)|^2$ and $|G(\omega)|^2$.
+      - kind: manipulation
+        text: >-
+          (a) Complete the square: $-\alpha t^2 - \ii\omega t = -\alpha\left(t + \dfrac{\ii\omega}{2\alpha}\right)^2 - \dfrac{\omega^2}{4\alpha}$. Integrating over $t$ gives $G(\omega) = \sqrt{\dfrac{\pi}{\alpha}}\,e^{-\omega^2/(4\alpha)}$.
+          (b) Because $|g(t)|^2 = e^{-t^2/\sigma^2}$ is independent of $\beta$, $\Delta t_{\mathrm{rms}} = \dfrac{\sigma}{\sqrt{2}}$ is unchanged. For $|G(\omega)|^2 = \dfrac{\pi}{|\alpha|}\exp\!\left(-2\omega^2\Real\!\left(\dfrac{1}{4\alpha}\right)\right)$, compute
+          $\Real\!\left(\dfrac{1}{4\alpha}\right) = \dfrac{\Real(\alpha)}{4|\alpha|^2} = \dfrac{1/(2\sigma^2)}{4\left(\dfrac{1}{4\sigma^4} + \beta^2\right)} = \dfrac{\sigma^2}{2(1 + 4\beta^2\sigma^4)}$.
+          Hence $|G(\omega)|^2 = \dfrac{\pi}{|\alpha|}\exp\!\left(-\dfrac{\sigma^2\omega^2}{1 + 4\beta^2\sigma^4}\right)$. Matching the exponent $-\dfrac{\omega^2}{2(\Delta\omega_{\mathrm{rms}})^2}$ gives
+          $\Delta\omega_{\mathrm{rms}} = \dfrac{\sqrt{1 + 4\beta^2\sigma^4}}{\sqrt{2}\,\sigma}$.
+          Multiplying by $\Delta t_{\mathrm{rms}} = \sigma/\sqrt{2}$ yields $\Delta t_{\mathrm{rms}}\,\Delta\omega_{\mathrm{rms}} = \dfrac{1}{2}\sqrt{1 + 4\beta^2\sigma^4}$.
+      - kind: substitution
+        text: >-
+          (c) At $\beta\sigma^2 = 2.0$: $\Delta t_{\mathrm{rms}}\,\Delta\omega_{\mathrm{rms}} = \dfrac{1}{2}\sqrt{1 + 4(2.0)^2} = \dfrac{\sqrt{17}}{2} \approx 2.06$ — more than four times the transform-limited floor, with the entire excess coming from the phase chirp!
+      - kind: limit
+        text: >-
+          As $\beta \to 0$, $\sqrt{1 + 4\beta^2\sigma^4} \to 1$, recovering the transform-limited Gaussian floor $\Delta t_{\mathrm{rms}}\,\Delta\omega_{\mathrm{rms}} = \tfrac12$. For $|\beta|\sigma^2 \gg 1$, $\Delta\omega_{\mathrm{rms}} \approx \sqrt{2}\,|\beta|\sigma = 2|\beta|\Delta t_{\mathrm{rms}}$, matching the total sweep of the instantaneous frequency $\omega_{\mathrm{inst}}(t) = 2\beta t$ across the pulse!
+      - kind: result
+        text: >-
+          $G(\omega) = \sqrt{\pi/\alpha}\,e^{-\omega^2/(4\alpha)}$, $\Delta t_{\mathrm{rms}}\,\Delta\omega_{\mathrm{rms}} = \dfrac{1}{2}\sqrt{1 + 4\beta^2\sigma^4}$, equalling $\sqrt{17}/2 \approx 2.06$ at $\beta\sigma^2 = 2.0$ and $\tfrac12$ at $\beta = 0$.
+
+  - id: W-4.1-10
+    level: bagrut
+    objectives: [OBJ-4.1-1, OBJ-4.1-2, OBJ-4.1-3]
+    prompt: >-
+      Let $p_a(t) = \operatorname{rect}(t/a)$ be the centred rectangular pulse of height $1$ and full width $a$, with transform $P_a(\omega) = a\,\operatorname{sinc}(\omega a/2)$ (where $\operatorname{sinc}(u) = (\sin u)/u$).
+      (a) Apply Parseval's theorem to $p_a(t)$ to evaluate $\int_{-\infty}^{\infty} \operatorname{sinc}^2(u)\,\mathrm{d}u$ without contour integration.
+      (b) Now take the triangle pulse $\Lambda_a(t) = (p_a * p_a)(t) = \max(0, a - |t|)$, use the convolution theorem to write its spectrum, and apply Parseval's theorem to evaluate $\int_{-\infty}^{\infty} \operatorname{sinc}^4(u)\,\mathrm{d}u$.
+    answer: >-
+      (a) $\int_{-\infty}^{\infty} \operatorname{sinc}^2(u)\,\mathrm{d}u = \pi$. (b) $\mathcal{F}[\Lambda_a] = a^2\operatorname{sinc}^2(\omega a/2)$, and Parseval gives $\int_{-\infty}^{\infty} \operatorname{sinc}^4(u)\,\mathrm{d}u = \dfrac{2\pi}{3}$.
+    solution:
+      - kind: law
+        text: >-
+          Parseval's theorem: $\int_{-\infty}^{\infty} |f(t)|^2\,\mathrm{d}t = \dfrac{1}{2\pi}\int_{-\infty}^{\infty} |F(\omega)|^2\,\mathrm{d}\omega$; convolution theorem: $\mathcal{F}[p_a * p_a] = [P_a(\omega)]^2$.
+      - kind: manipulation
+        text: >-
+          (a) For $p_a(t)$, $\int_{-\infty}^{\infty} |p_a(t)|^2\,\mathrm{d}t = \int_{-a/2}^{a/2} 1\,\mathrm{d}t = a$. By Parseval:
+          $a = \dfrac{1}{2\pi}\int_{-\infty}^{\infty} a^2\operatorname{sinc}^2\!\left(\dfrac{\omega a}{2}\right)\mathrm{d}\omega$.
+          Substitute $u = \omega a/2$ ($\mathrm{d}\omega = \dfrac{2}{a}\mathrm{d}u$):
+          $a = \dfrac{a^2}{2\pi}\cdot\dfrac{2}{a}\int_{-\infty}^{\infty} \operatorname{sinc}^2(u)\,\mathrm{d}u = \dfrac{a}{\pi}\int_{-\infty}^{\infty} \operatorname{sinc}^2(u)\,\mathrm{d}u \implies \int_{-\infty}^{\infty} \operatorname{sinc}^2(u)\,\mathrm{d}u = \pi$.
+          (b) For $\Lambda_a(t) = (p_a * p_a)(t) = a - |t|$ on $[-a, a]$, its time-domain energy is
+          $\int_{-a}^{a} (a - |t|)^2\,\mathrm{d}t = 2\int_0^a (a - t)^2\,\mathrm{d}t = 2\left[\dfrac{s^3}{3}\right]_0^a = \dfrac{2a^3}{3}$.
+          By the convolution theorem, $\mathcal{F}[\Lambda_a](\omega) = [P_a(\omega)]^2 = a^2\operatorname{sinc}^2(\omega a/2)$. Applying Parseval and substituting $u = \omega a/2$:
+          $\dfrac{2a^3}{3} = \dfrac{1}{2\pi}\int_{-\infty}^{\infty} a^4\operatorname{sinc}^4\!\left(\dfrac{\omega a}{2}\right)\mathrm{d}\omega = \dfrac{a^3}{\pi}\int_{-\infty}^{\infty} \operatorname{sinc}^4(u)\,\mathrm{d}u \implies \int_{-\infty}^{\infty} \operatorname{sinc}^4(u)\,\mathrm{d}u = \dfrac{2\pi}{3}$.
+      - kind: limit
+        text: >-
+          Consistency checks: the arbitrary pulse width $a$ cancels identically in both results, and $\int \operatorname{sinc}^4(u)\,\mathrm{d}u = \dfrac{2\pi}{3} < \pi = \int \operatorname{sinc}^2(u)\,\mathrm{d}u$, which must hold because $|\operatorname{sinc}(u)| < 1$ for all $u \ne 0$ so $\operatorname{sinc}^4(u) < \operatorname{sinc}^2(u)$ everywhere off the origin.
+      - kind: result
+        text: >-
+          (a) $\int_{-\infty}^{\infty} \operatorname{sinc}^2(u)\,\mathrm{d}u = \pi$; (b) $\int_{-\infty}^{\infty} \operatorname{sinc}^4(u)\,\mathrm{d}u = \dfrac{2\pi}{3}$.
+
+challenge:
+  - id: W-4.1-c1
+    stars: 1
+    objectives: [OBJ-4.1-1, OBJ-4.1-2, OBJ-4.1-4]
+    prompt: >-
+      A fast optical shutter transmits a finite wave train containing exactly $N$ complete cycles of a monochromatic carrier of angular frequency $\wnat = 2\pi/T_0$ (total duration $T = N T_0$):
+      $f(t) = \cos(\wnat t)$ for $|t| \le T/2$, and $f(t) = 0$ for $|t| > T/2$.
+      (a) Express $f(t)$ as a product of a rectangular window and $\cos(\wnat t)$, and apply the modulation theorem to obtain $F(\omega)$ in closed form.
+      (b) For $N \gg 1$ (so the tail of the negative-frequency peak at $+\wnat$ is negligible), find the full angular-frequency width $\Delta\omega_{\mathrm{null}}$ between the two first zeros bracketing the peak at $\omega = +\wnat$, and prove that the fractional spectral width is $\dfrac{\Delta\omega_{\mathrm{null}}}{\wnat} = \dfrac{2}{N}$.
+      (c) How many optical cycles $N$ must a pulse contain for its fractional width $\Delta\omega_{\mathrm{null}}/\wnat$ to reach $10^{-6}$? Check both extreme limits $N \to \infty$ and $N \to 0$.
+    answer: >-
+      (a) $F(\omega) = \dfrac{T}{2}\left[\operatorname{sinc}\!\left(\dfrac{(\omega - \wnat)T}{2}\right) + \operatorname{sinc}\!\left(\dfrac{(\omega + \wnat)T}{2}\right)\right]$. (b) $\Delta\omega_{\mathrm{null}} = 4\pi/T$, so $\Delta\omega_{\mathrm{null}}/\wnat = 2/N$. (c) $N = 2.0 \times 10^6$ cycles; $N \to \infty$ recovers $\pi[\delta(\omega - \wnat) + \delta(\omega + \wnat)]$, while $N \to 0$ merges both peaks into a broad zero-centred impulse spectrum.
+    solution:
+      - kind: law
+        text: >-
+          $f(t) = p_T(t)\cos(\wnat t)$ where $P_T(\omega) = T\,\operatorname{sinc}(\omega T/2)$, and the modulation theorem gives $\mathcal{F}[p_T(t)\cos(\wnat t)] = \tfrac12[P_T(\omega - \wnat) + P_T(\omega + \wnat)]$.
+      - kind: manipulation
+        text: >-
+          (a) Substituting $P_T(\omega) = T\,\operatorname{sinc}(\omega T/2)$ yields
+          $F(\omega) = \dfrac{T}{2}\left[\operatorname{sinc}\!\left(\dfrac{(\omega - \wnat)T}{2}\right) + \operatorname{sinc}\!\left(\dfrac{(\omega + \wnat)T}{2}\right)\right]$.
+          (b) For $N \gg 1$, $\wnat T = 2\pi N \gg 1$, so the peak at $-\wnat$ contributes negligibly near $+\wnat$. The first zeros of $\operatorname{sinc}\!\left(\dfrac{(\omega - \wnat)T}{2}\right)$ sit where $\dfrac{(\omega - \wnat)T}{2} = \pm\pi \implies \omega_\pm = \wnat \pm \dfrac{2\pi}{T}$.
+          Thus the full null-to-null width is $\Delta\omega_{\mathrm{null}} = \omega_+ - \omega_- = \dfrac{4\pi}{T}$. Substituting $T = N T_0 = \dfrac{2\pi N}{\wnat}$ gives
+          $\dfrac{\Delta\omega_{\mathrm{null}}}{\wnat} = \dfrac{4\pi}{\wnat T} = \dfrac{4\pi}{2\pi N} = \dfrac{2}{N}$.
+      - kind: substitution
+        text: >-
+          (c) Setting $\dfrac{2}{N} = 10^{-6}$ requires $N = 2.0 \times 10^6$ complete oscillation cycles (for visible light at $f_0 = 5 \times 10^{14}\,\mathrm{Hz}$, a pulse duration of $T = N/f_0 = 4.0\,\mathrm{ns}$).
+      - kind: limit
+        text: >-
+          As $N \to \infty$ ($T \to \infty$), $\Delta\omega_{\mathrm{null}} \to 0$ while the area $\int_{-\infty}^{\infty} \dfrac{T}{2}\operatorname{sinc}\!\left(\dfrac{(\omega \mp \wnat)T}{2}\right)\mathrm{d}\omega = \pi$ stays fixed, so $F(\omega) \to \pi\delta(\omega - \wnat) + \pi\delta(\omega + \wnat)$ — the exact pure-cosine transform. Conversely, as $N \to 0$ ($T \ll T_0$), $\cos(\wnat t) \approx 1$ across the brief shutter window, so the two broad overlapping $\operatorname{sinc}$ curves merge into $T\,\operatorname{sinc}(\omega T/2)$ centred at $\omega = 0$ — losing all definite pitch.
+      - kind: result
+        text: >-
+          (a) $F(\omega) = \dfrac{T}{2}\left[\operatorname{sinc}\!\left(\dfrac{(\omega - \wnat)T}{2}\right) + \operatorname{sinc}\!\left(\dfrac{(\omega + \wnat)T}{2}\right)\right]$; (b) $\Delta\omega_{\mathrm{null}}/\wnat = 2/N$; (c) $N = 2.0 \times 10^6$ cycles.
+    source:
+      name: 'MIT 8.03SC Physics III: Vibrations and Waves (OpenCourseWare)'
+      year: 2016
+      problem: 'Unit II, Lecture 11: Fourier Transforms and Finite Wave Trains'
+      url: 'https://ocw.mit.edu/courses/8-03sc-physics-iii-vibrations-and-waves-fall-2016/'
+      verified: '2026-12-04'
+      adapted: true
+
+  - id: W-4.1-c2
+    stars: 2
+    objectives: [OBJ-4.1-1, OBJ-4.1-3, OBJ-4.1-4]
+    prompt: >-
+      Prove the bandwidth theorem $\Delta t_{\mathrm{rms}}\,\Delta\omega_{\mathrm{rms}} \ge \tfrac12$ directly from Fourier theory and Cauchy–Schwarz, and determine the unique family of signals that achieves equality. Let $f(t)$ be a smooth (possibly complex) signal centred at $t = 0$ and $\omega = 0$, normalised so $\int_{-\infty}^{\infty} |f(t)|^2\,\mathrm{d}t = 1$, with $t|f(t)|^2 \to 0$ as $|t| \to \infty$.
+      (a) Using $\mathcal{F}[f'](\omega) = \ii\omega F(\omega)$ and Parseval's theorem, show that $(\Delta\omega_{\mathrm{rms}})^2 = \dfrac{1}{2\pi}\int_{-\infty}^{\infty} \omega^2|F(\omega)|^2\,\mathrm{d}\omega = \int_{-\infty}^{\infty} |f'(t)|^2\,\mathrm{d}t$.
+      (b) Apply Cauchy–Schwarz, $\left(\int |A|^2\,\mathrm{d}t\right)\left(\int |B|^2\,\mathrm{d}t\right) \ge \left|\int A^* B\,\mathrm{d}t\right|^2$, with $A(t) = t f(t)$ and $B(t) = f'(t)$, and integrate $2\,\Real\int t f^*(t)f'(t)\,\mathrm{d}t = \int t\dfrac{\mathrm{d}}{\mathrm{d}t}|f(t)|^2\,\mathrm{d}t$ by parts to prove $\Delta t_{\mathrm{rms}}\,\Delta\omega_{\mathrm{rms}} \ge \tfrac12$.
+      (c) Deduce the differential equation $f'(t) = -c\,t f(t)$ (with $c > 0$ real) required for equality, solve it to prove that **only** an unchirped Gaussian reaches $\tfrac12$, and check what physical signal corresponds to a complex $c = a + \ii b$ ($a > 0, b \ne 0$).
+    answer: >-
+      (a) Parseval on $\mathcal{F}[f'] = \ii\omega F(\omega)$ gives $(\Delta\omega_{\mathrm{rms}})^2 = \int |f'(t)|^2\,\mathrm{d}t$. (b) Cauchy–Schwarz + integration by parts gives $(\Delta t_{\mathrm{rms}})^2(\Delta\omega_{\mathrm{rms}})^2 \ge \left(\Real\int t f^* f'\,\mathrm{d}t\right)^2 = (-1/2)^2 = 1/4 \implies \Delta t_{\mathrm{rms}}\,\Delta\omega_{\mathrm{rms}} \ge 1/2$. (c) Equality requires $f'(t) = -c\,t f(t)$ with $c > 0$ real, giving uniquely the unchirped Gaussian $f(t) = C e^{-ct^2/2}$; complex $c = a + \ii b$ gives a chirped Gaussian whose imaginary part pushes the product to $\tfrac12\sqrt{1 + (b/a)^2} > \tfrac12$.
+    solution:
+      - kind: law
+        text: >-
+          Derivative property $\mathcal{F}[f'](\omega) = \ii\omega F(\omega)$ (by integration by parts), Parseval's theorem $\int |g|^2\,\mathrm{d}t = \dfrac{1}{2\pi}\int |G|^2\,\mathrm{d}\omega$, and the Cauchy–Schwarz inequality $\left(\int |A|^2\,\mathrm{d}t\right)\left(\int |B|^2\,\mathrm{d}t\right) \ge \left|\int A^* B\,\mathrm{d}t\right|^2$.
+      - kind: manipulation
+        text: >-
+          (a) Integrating by parts with $f(\pm\infty) = 0$: $\mathcal{F}[f'](\omega) = \int_{-\infty}^{\infty} f'(t)e^{-\ii\omega t}\,\mathrm{d}t = \ii\omega F(\omega)$. By Parseval and normalisation $\dfrac{1}{2\pi}\int |F|^2\,\mathrm{d}\omega = \int |f|^2\,\mathrm{d}t = 1$:
+          $(\Delta\omega_{\mathrm{rms}})^2 = \dfrac{1}{2\pi}\int_{-\infty}^{\infty} \omega^2|F(\omega)|^2\,\mathrm{d}\omega = \dfrac{1}{2\pi}\int_{-\infty}^{\infty} |\ii\omega F(\omega)|^2\,\mathrm{d}\omega = \int_{-\infty}^{\infty} |f'(t)|^2\,\mathrm{d}t$.
+          (b) Set $A(t) = t f(t)$ and $B(t) = f'(t)$. Then
+          $(\Delta t_{\mathrm{rms}})^2(\Delta\omega_{\mathrm{rms}})^2 = \left(\int_{-\infty}^{\infty} t^2|f|^2\,\mathrm{d}t\right)\left(\int_{-\infty}^{\infty} |f'|^2\,\mathrm{d}t\right) \ge \left|\int_{-\infty}^{\infty} t f^* f'\,\mathrm{d}t\right|^2 \ge \left(\Real\int_{-\infty}^{\infty} t f^* f'\,\mathrm{d}t\right)^2$.
+          Since $\Real(f^* f') = \tfrac12(f^* f' + f (f')^*) = \tfrac12\dfrac{\mathrm{d}}{\mathrm{d}t}|f(t)|^2$, integrating by parts using $t|f(t)|^2 \to 0$ gives
+          $\Real\int_{-\infty}^{\infty} t f^* f'\,\mathrm{d}t = \dfrac{1}{2}\left[t|f(t)|^2\right]_{-\infty}^{\infty} - \dfrac{1}{2}\int_{-\infty}^{\infty} |f(t)|^2\,\mathrm{d}t = -\dfrac{1}{2}$.
+          Squaring yields $(\Delta t_{\mathrm{rms}})^2(\Delta\omega_{\mathrm{rms}})^2 \ge \dfrac{1}{4}$, hence $\Delta t_{\mathrm{rms}}\,\Delta\omega_{\mathrm{rms}} \ge \dfrac{1}{2}$.
+          (c) Equality requires **both** inequalities to saturate: (i) Cauchy–Schwarz equality holds iff $B = -c A$, i.e. $f'(t) = -c\,t f(t)$ for some constant $c \in \mathbb{C}$; (ii) $|z| = |\Real\,z|$ holds iff $\Imag\int t f^* f'\,\mathrm{d}t = -\Imag(c)\int t^2|f|^2\,\mathrm{d}t = 0$, forcing $\Imag(c) = 0$ ($c$ real). Normalisability requires $c > 0$. Integrating $f'/f = -ct$ gives uniquely the unchirped Gaussian $f(t) = C e^{-ct^2/2}$ (with $c = 1/\sigma^2$).
+      - kind: limit
+        text: >-
+          If $c = a + \ii b$ is complex ($a > 0, b \ne 0$), solving $f'(t) = -(a + \ii b)t f(t)$ gives $f(t) = C e^{-at^2/2}e^{-\ii b t^2/2}$ — a **chirped Gaussian**! Cauchy–Schwarz itself still holds with equality, **but** $\Imag\int t f^* f'\,\mathrm{d}t = -b(\Delta t_{\mathrm{rms}})^2 = -\dfrac{b}{2a} \ne 0$ breaks the second equality, raising the product strictly to $\sqrt{(-1/2)^2 + (-b/(2a))^2} = \dfrac{1}{2}\sqrt{1 + (b/a)^2} > \dfrac{1}{2}$ (recovering $\tfrac12$ only in the unchirped limit $b \to 0$).
+      - kind: result
+        text: >-
+          $(\Delta\omega_{\mathrm{rms}})^2 = \int |f'|^2\,\mathrm{d}t$, giving $\Delta t_{\mathrm{rms}}\,\Delta\omega_{\mathrm{rms}} \ge \tfrac12$ via Cauchy–Schwarz; equality holds uniquely for the unchirped Gaussian $f(t) = C e^{-ct^2/2}$ ($c > 0$), while complex $c = a + \ii b$ describes a chirped Gaussian with product $\tfrac12\sqrt{1 + (b/a)^2} > \tfrac12$.
+    source:
+      name: 'MIT 8.03SC Physics III: Vibrations and Waves (OpenCourseWare)'
+      year: 2016
+      problem: 'Unit II, Lecture 11 & Problem Set 6: The Uncertainty Principle and Bandwidth Theorem'
+      url: 'https://ocw.mit.edu/courses/8-03sc-physics-iii-vibrations-and-waves-fall-2016/'
+      verified: '2026-12-04'
+      adapted: true

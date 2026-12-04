@@ -1,0 +1,433 @@
+# חוברת התרגול של שיעור 9.1 (אנרגיית גל: מה באמת מתקדם).
+# תרגילי התרגול W-9.1-01 … W-9.1-10 מבוססים על content/en/waves/09-wave-energy-problems.md;
+# שאלות האתגר מבוססות על MIT 8.03SC Physics III: Vibrations and Waves (OCW, סתיו 2016).
+# המזהים, הרמות, הדגלים האיכותיים, היעדים וסוגי שלבי הפתרון זהים במדויק לחוברת באנגלית.
+lang: he
+lesson: '9.1'
+practice:
+  - id: W-9.1-01
+    level: basic
+    qualitative: true
+    objectives: [OBJ-9.1-2]
+    prompt: >-
+      (א) אלמנט קצר של מיתר מתוח באורך מנוחה $\mathrm{d}x$ תחת מתיחות קבועה $T$ נטוי בשיפוע קטן $y_x = \partial y/\partial x$. רשמו את אורך הקשת המתוח האמיתי שלו $\mathrm{d}s$, פתחו את $\mathrm{d}s - \mathrm{d}x$ עבור $|y_x| \ll 1$, והוכיחו שהאנרגיה הפוטנציאלית האלסטית האגורה באלמנט היא $\mathrm{d}U = \tfrac12 T y_x^2\,\mathrm{d}x$ בסדר המוביל. ציינו את הגודל היחסי של האיבר הראשון שהושמט ביחס לאיבר המוביל שנשמר.
+      (ב) אותו מיתר מורם כעת כולו כמקשה אחת, ישר ואופקי, ב-$3.0\,\mathrm{mm}$ הצידה ומוחזק במנוחה. כמה אנרגיה אלסטית אגורה בו? יישבו את תשובתכם עם האינטואיציה שלפיה המיתר ״הוזז ממקומו״.
+    answer: >-
+      (א) $\mathrm{d}s = \sqrt{1 + y_x^2}\,\mathrm{d}x \approx (1 + \tfrac12 y_x^2 - \tfrac18 y_x^4)\,\mathrm{d}x$, ולכן $\mathrm{d}U = T(\mathrm{d}s - \mathrm{d}x) \approx \tfrac12 T y_x^2\,\mathrm{d}x$; האיבר הראשון שהושמט ($-\tfrac18 T y_x^4\,\mathrm{d}x$) קטן מן האיבר שנשמר ביחס $-\tfrac14 y_x^2$. (ב) **אפס** אנרגיה במדויק — הרמת מיתר ישר כולו כמקשה אחת יוצרת שיפוע אפס ($y_x = 0$) ואפס התארכות ($\mathrm{d}s = \mathrm{d}x$); ההעתק $y$ עצמו אינו אוגר דבר.
+    solution:
+      - kind: law
+        text: >-
+          העבודה הנעשית כנגד מתיחות קבועה $T$ במתיחת אלמנט מאורך מנוחה $\mathrm{d}x$ לאורך קשת נטוי $\mathrm{d}s = \sqrt{\mathrm{d}x^2 + \mathrm{d}y^2} = \sqrt{1 + y_x^2}\,\mathrm{d}x$ היא $\mathrm{d}U = T(\mathrm{d}s - \mathrm{d}x)$.
+      - kind: manipulation
+        text: >-
+          (א) בפיתוח $\sqrt{1 + y_x^2}$ בטור הבינום $(1 + \varepsilon)^{1/2} = 1 + \tfrac12\varepsilon - \tfrac18\varepsilon^2 + O(\varepsilon^3)$ עם $\varepsilon = y_x^2 \ll 1$:
+          $\mathrm{d}s - \mathrm{d}x = \left(\sqrt{1 + y_x^2} - 1\right)\mathrm{d}x = \left(\dfrac{1}{2}y_x^2 - \dfrac{1}{8}y_x^4 + O(y_x^6)\right)\mathrm{d}x$.
+          הכפלה במתיחות $T$ נותנת $\mathrm{d}U = \tfrac12 T y_x^2\,\mathrm{d}x - \tfrac18 T y_x^4\,\mathrm{d}x + \dots$, ומכאן צפיפות האנרגיה הפוטנציאלית האלסטית $u_P = \dfrac{\mathrm{d}U}{\mathrm{d}x} = \tfrac12 T y_x^2$ בסדר המוביל.
+          היחס בין האיבר הראשון שהושמט לבין האיבר המוביל שנשמר הוא $\dfrac{-\tfrac18 T y_x^4}{\tfrac12 T y_x^2} = -\dfrac{1}{4}y_x^2$ (עבור $|y_x| = 0.02$, תיקון זעיר של $10^{-4}$!).
+      - kind: reasoning
+        text: >-
+          (ב) אם המיתר כולו מוזז בקשיחות ל-$y(x) = 3.0\,\mathrm{mm} = \mathrm{const}$ ומוחזק נייח, לכל קטע יש שיפוע $y_x = 0$ ומהירות $y_t = 0$: מתקיים $\mathrm{d}s = \mathrm{d}x$ בכל מקום, שום דבר לא נמתח כנגד $T$, והאנרגיה האגורה היא $0\,\mathrm{J}$ זהותית. בשונה ממסה על קפיץ המעוגן לקיר, לאלמנט מיתר חופשי אין כוח מחזיר לעבר $y = 0$ — רק הטיה יחסית ($y_x \ne 0$) מותחת אותו ואוגרת אנרגיה!
+      - kind: result
+        text: >-
+          (א) $u_P = \tfrac12 T y_x^2$ עם תיקון יחסי ראשון שהושמט $-\tfrac14 y_x^2$; (ב) הרמה כמקשה אחת אוגרת $0\,\mathrm{J}$ מפני ש-$y_x = 0$ פירושו אפס התארכות.
+
+  - id: W-9.1-02
+    level: basic
+    objectives: [OBJ-9.1-2, OBJ-9.1-3]
+    prompt: >-
+      (א) מיתר גיטרה באורך $L = 650\,\mathrm{mm}$ וצפיפות מסה אורכית $\mu = 1.1\,\mathrm{g\,m^{-1}}$ תחת מתיחות $T = 75\,\mathrm{N}$ נמשך הצידה ב-$h = 3.0\,\mathrm{mm}$ בדיוק באמצעו ($x = L/2$) לצורת משולש סימטרי ומוחזק במנוחה. הוכיחו אלגברית שהאנרגיה הכוללת האגורה היא $E = \dfrac{2Th^2}{L}$, חשבו את $E$ ב-$\mathrm{mJ}$, והסבירו מדוע $E$ אינה תלויה ב-$\mu$ — תוך ציון מה $\mu$ **כן** קובעת מרגע שחרור המיתר.
+      (ב) על מיתר שני במתיחות $T = 20\,\mathrm{N}$, תמונת מצב בנקודה אחת מראה שיפוע $y_x = +0.012$ ומהירות רוחבית $y_t = -0.30\,\mathrm{m\,s^{-1}}$. חשבו את שטף האנרגיה $P$ (ב-$\mathrm{mW}$), ציינו את כיוון זרימת האנרגיה, אמתו את הממדים של $P = -T y_x y_t$ מתוך $[T]$ בלבד, וציינו איזה נתון נוסף יחיד יקבע אם נקודה זו שייכת לגל טהור המתקדם ימינה.
+    answer: >-
+      (א) $E = 2Th^2/L = 2.08\,\mathrm{mJ}$; $E$ היא אנרגיית מתיחה סטטית טהורה ($u_K = 0$), ולכן $\mu$ אינה נכנסת ל-$E$, בעוד $\mu$ קובעת את מהירות הגל $v = \sqrt{T/\mu} = 261\,\mathrm{m\,s^{-1}}$ ואת תדר היסוד $f_1 = v/(2L) = 201\,\mathrm{Hz}$ לאחר השחרור. (ב) $P = +0.072\,\mathrm{W} = +72\,\mathrm{mW}$ הזורם בכיוון $+x$; $[P] = \mathrm{N}\cdot 1 \cdot (\mathrm{m\,s^{-1}}) = \mathrm{W}$; הידיעה אם מהירות הגל במיתר $v = \sqrt{T/\mu}$ שווה ל-$-y_t/y_x = 25\,\mathrm{m\,s^{-1}}$ מכריעה אם מדובר בגל טהור הנע ימינה.
+    solution:
+      - kind: law
+        text: >-
+          האנרגיה האלסטית הסטטית היא $E = \int_0^L \tfrac12 T y_x^2\,\mathrm{d}x$, ושטף האנרגיה הרגעי הוא $P = -T y_x y_t$.
+      - kind: manipulation
+        text: >-
+          (א) ב-$0 < x < L/2$ השיפוע קבוע $y_x = +\dfrac{h}{L/2} = +\dfrac{2h}{L}$; ב-$L/2 < x < L$ מתקיים $y_x = -\dfrac{2h}{L}$. מכיוון ש-$y_x^2 = \dfrac{4h^2}{L^2}$ אחיד בכל $[0, L]$:
+          $E = \int_0^L \dfrac{1}{2}T\left(\dfrac{2h}{L}\right)^2\mathrm{d}x = \dfrac{1}{2}T\cdot\dfrac{4h^2}{L^2}\cdot L = \dfrac{2Th^2}{L}$.
+          מכיוון שהמיתר מוחזק במנוחה ($y_t = 0$), כל האנרגיה פוטנציאלית ($u_P$) ו-$\mu$ כלל אינה מופיעה בעבודה הסטטית של הפריטה. מרגע השחרור, $\mu$ שולטת בהתמדה — וקובעת את מהירות הגל $v = \sqrt{T/\mu}$ ואת תדירות התנודה $f_1 = v/(2L)$!
+      - kind: substitution
+        text: >-
+          (א) בהמרה ליחידות ⁦SI⁩ ($h = 3.0 \times 10^{-3}\,\mathrm{m}$, $L = 0.650\,\mathrm{m}$, $\mu = 1.1 \times 10^{-3}\,\mathrm{kg\,m^{-1}}$):
+          $E = \dfrac{2(75\,\mathrm{N})(3.0 \times 10^{-3}\,\mathrm{m})^2}{0.650\,\mathrm{m}} = \dfrac{1.35 \times 10^{-3}}{0.650} = 2.08 \times 10^{-3}\,\mathrm{J} = 2.08\,\mathrm{mJ}$.
+          לאחר השחרור, $v = \sqrt{75 / (1.1 \times 10^{-3})} = 261\,\mathrm{m\,s^{-1}}$ ו-$f_1 = 261/(1.30) = 201\,\mathrm{Hz}$.
+          (ב) בנקודת תמונת המצב:
+          $P = -T y_x y_t = -(20\,\mathrm{N})(+0.012)(-0.30\,\mathrm{m\,s^{-1}}) = +0.072\,\mathrm{W} = +72\,\mathrm{mW}$.
+          מכיוון ש-$P > 0$, אנרגיה זורמת בכיוון **$+x$** (ימינה). גל טהור הנע ימינה מקיים $y_t = -v y_x$, מה שמחייב $v = -y_t/y_x = 0.30/0.012 = 25.0\,\mathrm{m\,s^{-1}}$ — לכן ידיעת מהירות הגל בתווך $v = \sqrt{T/\mu}$ (או $\mu$) מכריעה אם מדובר בגל ימני טהור ($v = 25\,\mathrm{m\,s^{-1}}$) או בסופרפוזיציה דו-כיוונית ($v \ne 25\,\mathrm{m\,s^{-1}}$).
+      - kind: units
+        text: >-
+          מכיוון ש-$y_x = \partial y/\partial x$ חסר ממד ו-$[y_t] = \mathrm{m\,s^{-1}}$, מתקבל $[P] = [T][y_x][y_t] = \mathrm{N}\cdot 1\cdot \mathrm{m\,s^{-1}} = \mathrm{J\,s^{-1}} = \mathrm{W}$ ישירות מתוך $[T] = \mathrm{N}$.
+      - kind: result
+        text: >-
+          (א) $E = 2Th^2/L = 2.08\,\mathrm{mJ}$ (בלתי תלוי ב-$\mu$, הקובעת במקום זאת $v = 261\,\mathrm{m\,s^{-1}}$ ו-$f_1 = 201\,\mathrm{Hz}$); (ב) $P = +72\,\mathrm{mW}$ בכיוון $+x$, $[P] = \mathrm{W}$, והשוואת $v = \sqrt{T/\mu}$ ל-$25\,\mathrm{m\,s^{-1}}$ מכריעה אם מדובר בגל ימני טהור.
+
+  - id: W-9.1-03
+    level: basic
+    objectives: [OBJ-9.1-4]
+    prompt: >-
+      (א) החל מ-$\langle P \rangle = \tfrac12\mu v\omega^2 A^2$ עבור גל סינוסואידלי המתקדם ימינה $y = \Real\!\left[A e^{\ii(kx - \omega t)}\right]$, כתבו את $\langle P \rangle$ בשתי צורות שימושיות נוספות: (1) בעזרת העכבה $Z = \sqrt{T\mu}$ והמהירות הרוחבית המרבית $v_{\perp,\max} = \omega A$, ו-(2) בעזרת המתיחות $T$, מהירות הגל $v$, מספר הגל $k$ ו-$A$. אמתו שלשלוש הצורות יש יחידות ⁦SI⁩ של וואט.
+      (ב) חבל בעל $\mu = 0.080\,\mathrm{kg\,m^{-1}}$ במתיחות $T = 120\,\mathrm{N}$ מונע בתדירות $f = 8.0\,\mathrm{Hz}$ ובמשרעת $A = 25\,\mathrm{mm}$. חשבו את $v$, את אורך הגל $\lambda$, ואת ההספק הממוצע $\langle P \rangle$ (ב-$\mathrm{W}$). לאחר מכן מצאו את המשרעת החדשה $A'$ שתקטין במחצית את $\langle P \rangle$ ב-$f$ קבועה, ואת התדירות החדשה $f'$ שתקטין במחצית את $\langle P \rangle$ ב-$A$ קבועה.
+    answer: >-
+      (א) $\langle P \rangle = \tfrac12 Z v_{\perp,\max}^2 = \tfrac12 T v k^2 A^2$, כולן ביחידות $\mathrm{W}$. (ב) $v = 38.7\,\mathrm{m\,s^{-1}}$, $\lambda = 4.84\,\mathrm{m}$, $\langle P \rangle = 2.45\,\mathrm{W}$; הקטנת ההספק בחצי דורשת $A' = A/\sqrt{2} = 17.7\,\mathrm{mm}$ (ב-$f$ קבועה) או $f' = f/\sqrt{2} = 5.66\,\mathrm{Hz}$ (ב-$A$ קבועה).
+    solution:
+      - kind: law
+        text: >-
+          עבור סינוס מתקדם על מיתר אידיאלי, $\langle P \rangle = \tfrac12\mu v\omega^2 A^2$, $v = \sqrt{T/\mu}$, $\omega = vk$, והעכבה המכנית היא $Z = \mu v = \sqrt{T\mu} = T/v$.
+      - kind: manipulation
+        text: >-
+          (א) הצבת $Z = \mu v$ ו-$v_{\perp,\max} = \omega A$:
+          $\langle P \rangle = \dfrac{1}{2}(\mu v)(\omega A)^2 = \dfrac{1}{2}Z\,v_{\perp,\max}^2$.
+          לחלופין, הצבת $\mu = T/v^2$ ו-$\omega = vk$:
+          $\langle P \rangle = \dfrac{1}{2}\left(\dfrac{T}{v^2}\right)v(vk)^2 A^2 = \dfrac{1}{2}T v k^2 A^2$.
+      - kind: substitution
+        text: >-
+          (ב) עם $\mu = 0.080\,\mathrm{kg\,m^{-1}}$, $T = 120\,\mathrm{N}$, $f = 8.0\,\mathrm{Hz}$ ו-$A = 0.025\,\mathrm{m}$:
+          $v = \sqrt{\dfrac{120}{0.080}} = \sqrt{1500} = 38.73\,\mathrm{m\,s^{-1}}$, $\qquad \lambda = \dfrac{v}{f} = \dfrac{38.73}{8.0} = 4.84\,\mathrm{m}$,
+          $\omega = 2\pi(8.0) = 16\pi = 50.27\,\mathrm{rad\,s^{-1}}$.
+          הספק ממוצע:
+          $\langle P \rangle = \dfrac{1}{2}(0.080)(38.73)(50.27)^2(0.025)^2 = 1.549 \times 1.579 = 2.45\,\mathrm{W}$.
+          מכיוון ש-$\langle P \rangle \propto f^2 A^2$, הקטנת $\langle P \rangle$ בחצי דורשת הקטנת $A$ או $f$ בגורם $\sqrt{2}$:
+          $A' = \dfrac{25\,\mathrm{mm}}{\sqrt{2}} = 17.7\,\mathrm{mm}$ (ב-$f$ קבועה), $\qquad f' = \dfrac{8.0\,\mathrm{Hz}}{\sqrt{2}} = 5.66\,\mathrm{Hz}$ (ב-$A$ קבועה).
+      - kind: units
+        text: >-
+          $[\mu v\omega^2 A^2] = (\mathrm{kg\,m^{-1}})(\mathrm{m\,s^{-1}})(\mathrm{s^{-2}})(\mathrm{m^2}) = \mathrm{kg\,m^2\,s^{-3}} = \mathrm{W}$;
+          $[Z v_{\perp,\max}^2] = (\mathrm{kg\,s^{-1}})(\mathrm{m^2\,s^{-2}}) = \mathrm{W}$;
+          $[T v k^2 A^2] = \mathrm{N}(\mathrm{m\,s^{-1}})(\mathrm{m^{-2}})(\mathrm{m^2}) = \mathrm{N\,m\,s^{-1}} = \mathrm{W}$.
+      - kind: result
+        text: >-
+          (א) $\langle P \rangle = \tfrac12 Z v_{\perp,\max}^2 = \tfrac12 T v k^2 A^2$ (כולן ב-$\mathrm{W}$); (ב) $v = 38.7\,\mathrm{m\,s^{-1}}$, $\lambda = 4.84\,\mathrm{m}$, $\langle P \rangle = 2.45\,\mathrm{W}$, $A' = 17.7\,\mathrm{mm}$ ו-$f' = 5.66\,\mathrm{Hz}$.
+
+  - id: W-9.1-04
+    level: mid
+    qualitative: true
+    objectives: [OBJ-9.1-3, OBJ-9.1-4]
+    prompt: >-
+      (א) דמיינו חתך במיתר מתוח בקואורדינטה $x$ ופרקו לרכיבים את כוח המתיחות שבו הקטע השמאלי מושך את הקטע הימני. הראו שבשיפועים קטנים ($|y_x| \ll 1$) הכוח הרוחבי הוא $F_y = -T y_x$, ולכן קצב העבודה שמבצע הקטע השמאלי על הקטע הימני הוא $P = -T y_x y_t$. אמתו כי $P \ge 0$ לכל גל המתקדם ימינה.
+      (ב) יהי $y(x, t) = f(x - vt)$ עבור צורת פולס **שרירותית** $f$ הגזירה פעמיים. בטאו את $u_K$, $u_P$ ו-$P$ באמצעות $f'$ בלבד, אמתו כי $u_K = u_P$ ו-$P = vu$ מבלי להניח סינוס, והוכיחו $\dfrac{\partial u}{\partial t} + \dfrac{\partial P}{\partial x} = 0$ בגזירה ישירה.
+    answer: >-
+      (א) המיתר השמאלי מושך אחורה ומטה לאורך המשיק, ונותן $F_y = -T\sin\theta \approx -T y_x$ ו-$P = F_y y_t = -T y_x y_t$; עבור גל הנע ימינה $y_t = -v y_x$, ולכן $P = T v y_x^2 \ge 0$. (ב) $u_K = u_P = \tfrac12 T (f')^2$, $u = T(f')^2$, $P = v T (f')^2 = vu$, ו-$\partial_t u + \partial_x P = -2Tv f' f'' + 2Tv f' f'' = 0$ זהותית לכל $f$ גזירה פעמיים.
+    solution:
+      - kind: law
+        text: >-
+          ההספק המכני העובר דרך חתך ב-$x$ הוא $P = \mathbf{F}_{\mathrm{L}\to\mathrm{R}} \cdot \mathbf{v}_{\mathrm{cut}} = F_y y_t$ (שכן המהירות האורכית היא אפס במודל הרוחבי לשיפועים קטנים), עם $\mu v^2 = T$.
+      - kind: manipulation
+        text: >-
+          (א) היכן שהמיתר עולה ימינה בזווית $\theta$ ($\tan\theta = y_x > 0$), הקטע השמאלי מושך את הקטע הימני מטה ושמאלה במתיחות $T$, כך שרכיבו האנכי הוא $F_y = -T\sin\theta \approx -T\tan\theta = -T y_x$ עבור $|y_x| \ll 1$. הכפלה במהירות האנכית $y_t$ של הנקודה ב-$x$ נותנת את ההספק הזורם משמאל לימין:
+          $P(x, t) = F_y y_t = -T y_x y_t$.
+          (ב) עבור $y(x, t) = f(\xi)$ עם $\xi = x - vt$, כלל השרשרת נותן $y_x = f'(\xi)$ ו-$y_t = -v f'(\xi)$. בהצבה ישירה:
+          $u_P = \dfrac{1}{2}T(f')^2, \qquad u_K = \dfrac{1}{2}\mu(-v f')^2 = \dfrac{1}{2}(\mu v^2)(f')^2 = \dfrac{1}{2}T(f')^2 = u_P$.
+          חיבור נותן $u = u_K + u_P = T(f')^2$, והשטף הוא
+          $P = -T(f')(-v f') = T v(f')^2 = v u \ge 0$.
+          גזירה ישירה של $u = T[f'(x - vt)]^2$ ושל $P = T v[f'(x - vt)]^2$:
+          $\dfrac{\partial u}{\partial t} = 2T f'(\xi) f''(\xi)(-v) = -2Tv f' f''$,
+          $\dfrac{\partial P}{\partial x} = 2Tv f'(\xi) f''(\xi)(+1) = +2Tv f' f''$.
+          חיבורם מניב $\dfrac{\partial u}{\partial t} + \dfrac{\partial P}{\partial x} = 0$ זהותית!
+      - kind: reasoning
+        text: >-
+          שימו לב ששום שלב בהוכחה לא הניח ש-$f$ סינוסואידלית או סימטרית: **כל** פולס חד-כיווני מקיים חלוקה שווה של אנרגיה נקודתית $u_K = u_P$, מסיע אנרגיה בדיוק ב-$P/u = v$, ומקיים שימור אנרגיה מקומי.
+      - kind: result
+        text: >-
+          (א) $F_y = -T y_x \implies P = -T y_x y_t \ge 0$ לגלים הנעים ימינה; (ב) $u_K = u_P = \tfrac12 T(f')^2$, $P = vu$ ו-$\partial_t u + \partial_x P = 0$ מתקיימים לכל $f(x - vt)$ גזירה פעמיים.
+
+  - id: W-9.1-05
+    level: mid
+    objectives: [OBJ-9.1-1]
+    prompt: >-
+      (א) לגל סינוסואידלי מתקדם על מיתר מתוח יש מהירות גל $v = 20\,\mathrm{m\,s^{-1}}$, משרעת $A = 2.0\,\mathrm{mm}$ ותדירות $f = 50\,\mathrm{Hz}$. חשבו את המהירות הרוחבית המרבית $|y_t|_{\max}$, את השיפוע התלול ביותר $|y_x|_{\max}$ ואת מהירות הסעת האנרגיה $v_E = P/u$. ציינו אילו מהירויות נקבעות בידי התווך ואיזו נבחרת בידי המקור.
+      (ב) באותה תדירות $f = 50\,\mathrm{Hz}$, מצאו את המשרעת $A_*$ שבה הנוסחה הליניארית הייתה חוזה $|y_t|_{\max} = v$, ציינו איזה שיפוע תלול ביותר משתמע ממשרעת זו, והסבירו מה משתבש פיזיקלית. לאחר מכן הסבירו מדוע מתיחה חזקה ככל שנרצה של מיתר אמיתי אינה יכולה לשגר אנרגיית גל מהר יותר ממהירות האור $c$.
+    answer: >-
+      (א) $|y_t|_{\max} = 0.628\,\mathrm{m\,s^{-1}}$ (המקור), $|y_x|_{\max} = 0.0314$, $v = v_E = 20\,\mathrm{m\,s^{-1}}$ (התווך). (ב) $A_* = v/\omega = 63.7\,\mathrm{mm}$, המשתמע ממנה $|y_x|_{\max} = 1$ (הטיה של $45^\circ$!) — הפרה מוחלטת של $|y_x| \ll 1$ (מיתר אמיתי נמתח באופן לא-ליניארי ונקרע); מתיחת מיתר אינה עוברת את $c$ מפני שחומרים אמיתיים נקרעים במאמץ הכניעה $\sigma_y$ ($v_{\max} = \sqrt{\sigma_y/\rho} \ll c$), וגם תאורטית תורת היחסות חוסמת מאמץ אלסטי מתחת ל-$\rho c^2$.
+    solution:
+      - kind: law
+        text: >-
+          עבור סינוס המתקדם ימינה מתקיים $y_t = -v y_x$, ולכן $|y_t|_{\max} = A\omega$, $|y_x|_{\max} = |y_t|_{\max}/v = kA$ ו-$v_E = P/u = v$.
+      - kind: substitution
+        text: >-
+          (א) עם $f = 50\,\mathrm{Hz}$, $\omega = 2\pi(50) = 100\pi = 314.2\,\mathrm{rad\,s^{-1}}$:
+          $|y_t|_{\max} = A\omega = (2.0 \times 10^{-3}\,\mathrm{m})(100\pi\,\mathrm{s^{-1}}) = 0.20\pi = 0.628\,\mathrm{m\,s^{-1}}$,
+          $|y_x|_{\max} = \dfrac{|y_t|_{\max}}{v} = \dfrac{0.6283}{20} = 0.0314 \ll 1$,
+          $v_E = \dfrac{P}{u} = v = 20\,\mathrm{m\,s^{-1}}$.
+          הן $v$ והן $v_E$ נקבעות בידי התווך ($T$ ו-$\mu$); $|y_t|_{\max} = A\omega$ נבחרת בחופשיות בידי המקור.
+          (ב) השוואת $|y_t|_{\max} = A_*\omega = v$:
+          $A_* = \dfrac{v}{\omega} = \dfrac{20\,\mathrm{m\,s^{-1}}}{100\pi\,\mathrm{s^{-1}}} = \dfrac{1}{5\pi}\,\mathrm{m} = 0.0637\,\mathrm{m} = 63.7\,\mathrm{mm}$.
+          ב-$A = A_*$ מתקבל $|y_x|_{\max} = |y_t|_{\max}/v = 1.00$ — הטיה של $45^\circ$!
+      - kind: reasoning
+        text: >-
+          כאשר $|y_x|_{\max} = 1$, הנחת השיפועים הקטנים $|y_x| \ll 1$ קרסה לחלוטין: הקירוב $\sin\theta \approx y_x$ טועה ב-$30\%$, ההתארכות הגאומטרית מאריכה את המיתר ב-$\sqrt{2} - 1 \approx 41\%$, המתיחות עולה באופן לא-ליניארי, ומיתר אמיתי נקרע או משגר גלים אורכיים ולא-ליניאריים עזים.
+      - kind: limit
+        text: >-
+          הניסיון לדחוף את $v = \sqrt{T/\mu} = \sqrt{\sigma_{\mathrm{stress}}/\rho}$ אל מעבר ל-$c$ נכשל בשתי רמות: ראשית, כל מוצק אמיתי נקרע בחוזק הקריעה שלו $\sigma_y$ הרבה לפני ש-$v$ מגיעה אפילו למהירות הקול האורכית ($\sim 5\,\mathrm{km\,s^{-1}} \sim 10^{-5}c$ בפלדה!); שנית, בתורת היחסות הפרטית שקילות המסה והאנרגיה מחייבת שצפיפות אנרגיית המתיחה תישאר קטנה מ-$\rho c^2$, וחוסמת $v \le c$ באופן עקרוני.
+      - kind: result
+        text: >-
+          (א) $|y_t|_{\max} = 0.628\,\mathrm{m\,s^{-1}}$, $|y_x|_{\max} = 0.0314$, $v_E = v = 20\,\mathrm{m\,s^{-1}}$; (ב) $A_* = 63.7\,\mathrm{mm}$ נותנת $|y_x|_{\max} = 1$ (קריסת המודל הליניארי), וחוזק החומר (ולבסוף היחסות) שומרים $v \ll c$.
+
+  - id: W-9.1-06
+    level: mid
+    qualitative: true
+    objectives: [OBJ-9.1-2, OBJ-9.1-4]
+    prompt: >-
+      מיתר מתוח אינסופי (מתיחות $T$, מהירות $v$) נפרט ממנוחה ($w_0 \equiv 0$) לגבשושית מקומית סימטרית $y_0(x)$ בעלת רוחב אופייני $\sigma$ ואנרגיה התחלתית $E_0 = \int_{-\infty}^{\infty} \tfrac12 T (y_0')^2\,\mathrm{d}x$, ומשוחרר ב-$t = 0$.
+      (א) בעזרת פתרון ד׳אלמבר $y(x, t) = \tfrac12[y_0(x - vt) + y_0(x + vt)]$, הוכיחו שמרגע ששני העותקים בחצי גובה נפרדו לחלוטין ($t \gg \sigma/v$), כל עותק נושא $\tfrac14 E_0$ כאנרגיה פוטנציאלית ו-$\tfrac14 E_0$ כאנרגיה קינטית, ואמתו שארבעת הרבעים מסתכמים ל-$E_0$.
+      (ב) ציינו את סקלת הזמן הפיזיקלית $\tau$ שבה האנרגיה הקינטית הכוללת עולה מ-$0$ אל $\tfrac12 E_0$ (והפוטנציאלית יורדת מ-$E_0$ אל $\tfrac12 E_0$), והסבירו מדוע החידה התמימה ״לשני עותקים בחצי גובה יש רק $2 \times \tfrac14 E_0 = \tfrac12 E_0$, כך שמחצית האנרגיה נעלמה״ שגויה.
+    answer: >-
+      (א) לכל חצי-עותק נפרד יש שיפוע $\tfrac12 y_0'$, ולכן האנרגיה הפוטנציאלית שלו היא $\tfrac12 T\int(\tfrac12 y_0')^2\,\mathrm{d}x = \tfrac14 E_0$; מכיוון שהוא גל מתקדם טהור ($u_K = u_P$), גם האנרגיה הקינטית שלו היא $\tfrac14 E_0$, ובסך הכול $2(\tfrac14 E_0 + \tfrac14 E_0) = E_0$. (ב) המעבר אורך $\tau \sim \sigma/v$ (הזמן שבו שני החצאים גולשים זה מעל זה); הפרדוקס התמים סופר רק את $E_P$ ושוכח את האנרגיה הקינטית $E_K = \tfrac12 E_0$ שנרכשת כשהפולסים מתחילים לנוע.
+    solution:
+      - kind: law
+        text: >-
+          עבור שחרור ממנוחה, פתרון ד׳אלמבר הוא $y(x, t) = \tfrac12 y_0(x - vt) + \tfrac12 y_0(x + vt)$, עם אנרגיה התחלתית $E_0 = E_P(0) = \tfrac12 T\int_{-\infty}^{\infty} [y_0'(s)]^2\,\mathrm{d}s$ ו-$E_K(0) = 0$.
+      - kind: manipulation
+        text: >-
+          (א) מרגע ש-$vt \gg \sigma$, החלק המתקדם ימינה $y_R = \tfrac12 y_0(x - vt)$ והחלק המתקדם שמאלה $y_L = \tfrac12 y_0(x + vt)$ אינם חופפים עוד, ולכן מבצעים אינטגרציה של האנרגיות שלהם בנפרד:
+          - עבור $y_R$: מתקיים $(y_R)_x = \tfrac12 y_0'(x - vt)$ ו-$(y_R)_t = -\tfrac12 v y_0'(x - vt)$. מכאן
+            $E_{P,R} = \int \dfrac{1}{2}T\left(\dfrac{1}{2}y_0'\right)^2\mathrm{d}x = \dfrac{1}{4}\left(\dfrac{1}{2}T\int (y_0')^2\,\mathrm{d}x\right) = \dfrac{1}{4}E_0$,
+            $E_{K,R} = \int \dfrac{1}{2}\mu\left(-\dfrac{1}{2}v y_0'\right)^2\mathrm{d}x = \dfrac{1}{4}\left(\dfrac{1}{2}\mu v^2\int (y_0')^2\,\mathrm{d}x\right) = \dfrac{1}{4}E_0$.
+          - באלגברה זהה עבור $y_L$: $E_{P,L} = \tfrac14 E_0$ ו-$E_{K,L} = \tfrac14 E_0$.
+          חיבור ארבעת הרבעים:
+          $E_{\mathrm{tot}} = E_{P,R} + E_{K,R} + E_{P,L} + E_{K,L} = \dfrac{1}{4}E_0 + \dfrac{1}{4}E_0 + \dfrac{1}{4}E_0 + \dfrac{1}{4}E_0 = E_0$!
+      - kind: reasoning
+        text: >-
+          (ב) ב-$t = 0$ לשני החצאים החופפים שיפועים שווים (המסתכמים ל-$y_0'$) ומהירויות מנוגדות (המתבטלות ל-$0$), ולכן $100\%$ מ-$E_0$ היא פוטנציאלית. כשהעותקים נפרדים על פני מרחק $\sim \sigma$, איבר ההצלבה $+2(\tfrac12 y_0')(\tfrac12 y_0')$ ב-$u_P$ ו-$-2(\tfrac12 y_0')(\tfrac12 y_0')$ ב-$u_K$ מתאפסים שניהם בסקלת הזמן $\tau \sim \sigma/v$, ומעבירים בצורה חלקה מחצית מ-$E_0$ מפוטנציאלית לקינטית! הפרדוקס התמים (״לכל חצי-עותק יש $\tfrac14$ מהאנרגיה, סך הכול $\tfrac12 E_0$״) סופר **רק** אנרגיה פוטנציאלית $E_P$ ושוכח שכל עותק מתקדם נושא גם $\tfrac14 E_0$ שווה לה כאנרגיה קינטית!
+      - kind: result
+        text: >-
+          (א) כל פולס נפרד נושא $\tfrac14 E_0$ פוטנציאלית ועוד $\tfrac14 E_0$ קינטית ($\tfrac12 E_0$ כל אחד, סך הכול $E_0$); (ב) המעבר מפוטנציאלית לקינטית מתרחש בסקלת הזמן $\tau \sim \sigma/v$, ומיישב לחלוטין את פרדוקס חצי הגובה.
+
+  - id: W-9.1-07
+    level: mid
+    objectives: [OBJ-9.1-5, OBJ-9.1-3]
+    prompt: >-
+      מיתר גיטרה באורך $L = 0.60\,\mathrm{m}$, מתיחות $T = 60\,\mathrm{N}$ ומהירות גל $v = 120\,\mathrm{m\,s^{-1}}$ מתנודד באופן הנורמלי השני שלו $y(x, t) = A\sin(kx)\cos(\omega t)$ בעל אורך גל $\lambda = L = 0.60\,\mathrm{m}$ ($k = 2\pi/L$) ומשרעת $A = 3.0\,\mathrm{mm}$.
+      (א) חשבו את התדירות $f$, התדירות הזוויתית $\omega$, מספר הגל $k$, ואת האנרגיה המכנית הכוללת $E_{\mathrm{tot}}$ האגורה במיתר (ב-$\mathrm{mJ}$).
+      (ב) חשבו את שיא השטף הרגעי $P_{\max} = \tfrac14 T k\omega A^2$ החוצה את $x = \lambda/8 = 7.5\,\mathrm{cm}$ (ב-$\mathrm{W}$), ובצעו אינטגרציה של $P(\lambda/8, t) = P_{\max}\sin(2\omega t)$ על פני רבע מחזור אחד ($0 \le t \le \pi/(2\omega)$) כדי למצוא כמה אנרגיה $\Delta E$ (ב-$\mathrm{mJ}$) זורמת מתוך $[0, \lambda/8]$ אל $[\lambda/8, \lambda/4]$ בכל רבע מחזור — תוך אימות ש-$\langle P \rangle = 0$ על פני מחזור שלם.
+    answer: >-
+      (א) $f = 200\,\mathrm{Hz}$, $\omega = 400\pi \approx 1257\,\mathrm{rad\,s^{-1}}$, $k = 10\pi/3 \approx 10.47\,\mathrm{rad\,m^{-1}}$, $E_{\mathrm{tot}} = \tfrac14 T k^2 A^2 L = 8.88\,\mathrm{mJ}$. (ב) $P_{\max} = 1.78\,\mathrm{W}$; $\Delta E = P_{\max}/\omega = \tfrac14 T k A^2 = 1.41\,\mathrm{mJ}$ זורמים ימינה ברבע המחזור הראשון ו-$-1.41\,\mathrm{mJ}$ חוזרים ברבע הבא, ומשאירים $\langle P \rangle = 0$.
+    solution:
+      - kind: law
+        text: >-
+          עבור גל עומד $y(x, t) = A\sin(kx)\cos(\omega t)$ ב-$[0, L]$ עם $kL = 2\pi$, האנרגיה הכוללת שווה ל-$E_P(0) = \int_0^L \tfrac12 T k^2 A^2\cos^2(kx)\,\mathrm{d}x = \tfrac14 T k^2 A^2 L$, והשטף הרגעי הוא $P(x, t) = \tfrac14 T k\omega A^2\sin(2kx)\sin(2\omega t)$.
+      - kind: manipulation
+        text: >-
+          ב-$x = \lambda/8$ ($2kx = \pi/2$) מתקיים $P(\lambda/8, t) = P_{\max}\sin(2\omega t)$ עם $P_{\max} = \tfrac14 T k\omega A^2$. אינטגרציה על רבע המחזור הראשון $0 \le t \le \pi/(2\omega)$:
+          $\Delta E = \int_0^{\pi/(2\omega)} P_{\max}\sin(2\omega t)\,\mathrm{d}t = P_{\max}\left[-\dfrac{\cos(2\omega t)}{2\omega}\right]_0^{\pi/(2\omega)} = P_{\max}\dfrac{1 - (-1)}{2\omega} = \dfrac{P_{\max}}{\omega} = \dfrac{1}{4}T k A^2$.
+          במהלך רבע המחזור השני $\pi/(2\omega) \le t \le \pi/\omega$, מתקיים $\sin(2\omega t) \le 0$ ואותה כמות $-\Delta E$ חוזרת במדויק דרך $x = \lambda/8$, כך שהאינטגרל על מחזור שלם ו-$\langle P \rangle$ מתאפסים זהותית.
+      - kind: substitution
+        text: >-
+          (א) $f = \dfrac{v}{\lambda} = \dfrac{120}{0.60} = 200\,\mathrm{Hz}$, $\omega = 2\pi(200) = 400\pi = 1257\,\mathrm{rad\,s^{-1}}$, $k = \dfrac{2\pi}{0.60} = \dfrac{10\pi}{3} = 10.47\,\mathrm{rad\,m^{-1}}$ ($k^2 = 109.7\,\mathrm{m^{-2}}$).
+          עם $A = 3.0 \times 10^{-3}\,\mathrm{m}$ ($A^2 = 9.0 \times 10^{-6}\,\mathrm{m^2}$):
+          $E_{\mathrm{tot}} = \dfrac{1}{4}(60)(109.66)(9.0 \times 10^{-6})(0.60) = 8.88 \times 10^{-3}\,\mathrm{J} = 8.88\,\mathrm{mJ}$.
+          (ב) שיא השטף הרגעי ב-$x = \lambda/8 = 7.5\,\mathrm{cm}$:
+          $P_{\max} = \dfrac{1}{4}(60)\left(\dfrac{10\pi}{3}\right)(400\pi)(9.0 \times 10^{-6}) = 0.180\pi^2 = 1.78\,\mathrm{W}$.
+          האנרגיה החוצה את $x = \lambda/8$ בכל רבע מחזור:
+          $\Delta E = \dfrac{P_{\max}}{\omega} = \dfrac{0.180\pi^2}{400\pi} = 4.50 \times 10^{-4}\pi = 1.41 \times 10^{-3}\,\mathrm{J} = 1.41\,\mathrm{mJ}$ (מתוך $E_{\mathrm{tot}}/4 = 2.22\,\mathrm{mJ}$ שבתוך תא רבע אורך הגל $[0, \lambda/4]$!).
+      - kind: units
+        text: >-
+          $[T k^2 A^2 L] = \mathrm{N}(\mathrm{m^{-2}})(\mathrm{m^2})(\mathrm{m}) = \mathrm{N\,m} = \mathrm{J}$; $[P_{\max}/\omega] = \mathrm{W}/(\mathrm{s^{-1}}) = \mathrm{J}$.
+      - kind: result
+        text: >-
+          (א) $f = 200\,\mathrm{Hz}$, $\omega = 1257\,\mathrm{rad\,s^{-1}}$, $k = 10.47\,\mathrm{rad\,m^{-1}}$, $E_{\mathrm{tot}} = 8.88\,\mathrm{mJ}$; (ב) $P_{\max} = 1.78\,\mathrm{W}$ ו-$\Delta E = 1.41\,\mathrm{mJ}$ זורמים הלוך ושוב בכל רבע מחזור עם $\langle P \rangle = 0$.
+
+  - id: W-9.1-08
+    level: bagrut
+    qualitative: true
+    objectives: [OBJ-9.1-1, OBJ-9.1-2, OBJ-9.1-3]
+    prompt: >-
+      (א) חשבו את ה**תנע הרוחבי** הכולל $P_y = \int_{-\infty}^{\infty} \mu y_t\,\mathrm{d}x$ של פולס מקומי שרירותי המתקדם ימינה $y(x, t) = f(x - vt)$ שמתחיל ומסתיים שטוח ($f(\pm\infty) = 0$), ופרשו מדוע $P_y = 0$ אף שהפולס נושא אנרגיה שונה מאפס $E > 0$.
+      (ב) כעת שאלו על תנועה **אורכית**: הראו שאם אלמנט מיתר באורך מנוחה $\mathrm{d}x$ אינו ניתן למתיחה, הטייתו לשיפוע $y_x$ מקצרת את ההיטל האופקי שלו בשיעור $\approx \tfrac12 y_x^2\,\mathrm{d}x$, כך שכל העתק אורכי הוא מסדר שני ($O(y_x^2)$) בשיפוע. זהו היכן הושלכו כבר איברים מסדר $O(y_x^2)$ בגזירת משוואת הגלים הרוחבית האידיאלית, והסבירו את ההבדל בין ״הפיזיקה אינה יודעת את התנע האורכי״ לבין ״מודל המיתר האידיאלי אינו מסוגל לייצג שאלה זו״.
+    answer: >-
+      (א) $P_y = -\mu v\int_{-\infty}^{\infty} f'(\xi)\,\mathrm{d}\xi = -\mu v[f(+\infty) - f(-\infty)] = 0$: התנע כלפי מעלה בדופן הקדמית העולה מבטל זהותית את התנע כלפי מטה בדופן האחורית היורדת, בעוד שהאנרגיה מעלה בריבוע $y_t^2 \ge 0$ כך ששתי הדפנות מצטברות בחיוב. (ב) ההיטל האופקי הוא $\mathrm{d}x_{\mathrm{proj}} = \mathrm{d}s/\sqrt{1 + y_x^2} \approx (1 - \tfrac12 y_x^2)\,\mathrm{d}x$, משיכה אורכית מסדר $O(y_x^2)$ — בדיוק הסדר שהושלך בקירובים $\cos\theta \approx 1$, $T \approx T_0$ ו-$\mathrm{d}s \approx \mathrm{d}x$; לכן המודל הרוחבי האידיאלי אינו יכול לייצג תנע אורכי (מיתר אלסטי אמיתי בעל גמישות אורכית כן יכול!).
+    solution:
+      - kind: law
+        text: >-
+          עבור $y(x, t) = f(x - vt)$ מתקיים $y_t = -v f'(x - vt)$, ועבור קטע בלתי נמתח באורך $\mathrm{d}s = \mathrm{d}x$ הנטוי בזווית $\tan\theta = y_x$, מפתחו האופקי הוא $\mathrm{d}x_{\mathrm{proj}} = \mathrm{d}x\cos\theta = \mathrm{d}x/\sqrt{1 + y_x^2}$.
+      - kind: manipulation
+        text: >-
+          (א) אינטגרציה של $\mu y_t$ על המיתר כולו (עם $\xi = x - vt$):
+          $P_y = \int_{-\infty}^{\infty} \mu y_t\,\mathrm{d}x = -\mu v\int_{-\infty}^{\infty} f'(\xi)\,\mathrm{d}\xi = -\mu v\left[f(+\infty) - f(-\infty)\right] = 0$.
+          כל פיסת מיתר עולה בדופן הקדמית ($y_t > 0$) ויורדת בדיוק באותה מידה בדופן האחורית ($y_t < 0$), כך שהתנע המכוון מתבטל לאפס בעוד גדלים ריבועיים ($u_K \propto y_t^2 \ge 0$) מצטברים באופן חיובי ממש!
+          (ב) פיתוח ההיטל האופקי של אלמנט בלתי נמתח באורך $\mathrm{d}x$:
+          $\mathrm{d}x - \mathrm{d}x_{\mathrm{proj}} = \mathrm{d}x\left(1 - \dfrac{1}{\sqrt{1 + y_x^2}}\right) = \mathrm{d}x\left(\dfrac{1}{2}y_x^2 + O(y_x^4)\right)$.
+          לכן ההתכווצות האורכית וההעתק האורכי $u_{\mathrm{long}}(x, t)$ הם במהותם **מסדר שני** ($O(y_x^2)$) בשיפוע.
+      - kind: reasoning
+        text: >-
+          בגזירת $\mu y_{tt} = T y_{xx}$ השלכנו תיקוני $O(y_x^2)$ בשלושה מקומות ($\cos\theta \approx 1 \implies T \approx T_0$, $\sin\theta \approx y_x$ ו-$\mathrm{d}s \approx \mathrm{d}x$) וקבענו תנועה אורכית כאפס במדויק. חישוב אנרגיה בסדר מוביל $O(y_x^2)$ עובד בצורה נקייה משום שההעתק הרוחבי הוא $O(y_x)$ ולכן $y_t^2, y_x^2 \sim O(y_x^2)$; שאלה על תנע אורכי בוחנת דינמיקה אורכית מסדר $O(y_x^2)$ שהמודל האידיאלי השליך במכוון! לפיזיקה **יש** תשובה מדויקת ברגע שכוללים את הגמישות האורכית של המיתר (מודול יאנג) ואת משוואת הגלים האורכיים — פשוט **מודל מפושט זה** אינו יכול לייצג את השאלה.
+      - kind: result
+        text: >-
+          (א) $P_y = -\mu v[f(+\infty) - f(-\infty)] = 0$ (התנע בדופן הקדמית ובאחורית מתבטל, בשונה מ-$u \propto y_t^2 > 0$); (ב) הקיצור האופקי הוא $\tfrac12 y_x^2\,\mathrm{d}x = O(y_x^2)$, מחוץ לסדר הקירוב של המודל הרוחבי האידיאלי — מגבלת מודל, לא נעלם בפיזיקה.
+
+  - id: W-9.1-09
+    level: bagrut
+    objectives: [OBJ-9.1-3, OBJ-9.1-5]
+    prompt: >-
+      רכבת גלים סינוסואידלית ($A = 2.0\,\mathrm{mm}$, $f = 50\,\mathrm{Hz}$) מתקדמת ימינה לאורך מיתר עם $T = 4.0\,\mathrm{N}$ ו-$v = 20\,\mathrm{m\,s^{-1}}$ ($\mu = T/v^2 = 0.010\,\mathrm{kg\,m^{-1}}$). חיישנים דוגמים את העתקי המיתר על רשת במרווח $\Delta x = 6.25\,\mathrm{mm}$ בכל $\Delta t$, כשכל מדידה נושאת רעש גאוסי בלתי תלוי $\varepsilon$ בעל ממוצע אפס וסטיית תקן $\sigma$.
+      (א) אומד 1 משתמש בהפרשים מרכזיים $\hat{y}_x = \dfrac{\tilde{y}_{i+1}^n - \tilde{y}_{i-1}^n}{2\Delta x}$ ו-$\hat{y}_t = \dfrac{\tilde{y}_i^{n+1} - \tilde{y}_i^{n-1}}{2\Delta t}$ בתוך $\hat{P}_1 = -T\hat{y}_x\hat{y}_t$, ואילו אומד 2 משתמש בזהות הגל הימני $\hat{P}_2 = T v\hat{y}_x^2$. הוכיחו כי $\langle \hat{P}_1 \rangle = P_{\mathrm{true}}$ (חסר הטיה!), ואילו $\langle \hat{P}_2 \rangle = P_{\mathrm{true}} + \dfrac{T v\sigma^2}{2\Delta x^2}$ נושא הטיה חיובית שלעולם אינה קטנה במיצוע של יותר דגימות.
+      (ב) עבור רעש $\sigma = 0.05\,A = 0.10\,\mathrm{mm}$, חשבו את ההטיה $\Delta P = \dfrac{T v\sigma^2}{2\Delta x^2}$ (ב-$\mathrm{mW}$), השוו אותה להספק הממוצע האמיתי $\langle P \rangle = \tfrac12\mu v\omega^2 A^2$ (ב-$\mathrm{mW}$), ונסחו את הלקח הכללי למדידת גדלי גל ריבועיים (כגון עוצמת אור) בגלאים רועשים.
+    answer: >-
+      (א) דגימות הרעש המרחביות והזמניות נפרדות ובלתי תלויות ($\langle \delta y_x\,\delta y_t \rangle = 0$), כך ש-$\hat{P}_1$ חסר הטיה; העלאת $\hat{y}_x$ הרועש בריבוע מוסיפה $\langle (\varepsilon_{i+1} - \varepsilon_{i-1})^2 \rangle/(4\Delta x^2) = \sigma^2/(2\Delta x^2)$, ויוצרת הטיה חיובית קבועה $\Delta P = T v\sigma^2/(2\Delta x^2)$. (ב) $\Delta P = 10.2\,\mathrm{mW}$ לעומת $\langle P \rangle = 39.5\,\mathrm{mW}$ האמיתי — הערכת יתר שיטתית עצומה של $+26\%$ מתוך $5\%$ רעש העתק בלבד! העלאת אות רועש בריבוע מיישרת רעש בעל ממוצע אפס להסטה חיובית קבועה שמיצוע בזמן אינו מסלק.
+    solution:
+      - kind: law
+        text: >-
+          עבור דגימות רעש בלתי תלויות בעלות ממוצע אפס $\varepsilon_k$ המקיימות $\langle \varepsilon_k \rangle = 0$ ו-$\langle \varepsilon_j \varepsilon_k \rangle = \sigma^2\delta_{jk}$, נכתוב $\hat{y}_x = y_x + \delta_x$ ו-$\hat{y}_t = y_t + \delta_t$.
+      - kind: manipulation
+        text: >-
+          (א) איברי הרעש בשני ההפרשים המרכזיים הם $\delta_x = \dfrac{\varepsilon_{i+1}^n - \varepsilon_{i-1}^n}{2\Delta x}$ ו-$\delta_t = \dfrac{\varepsilon_i^{n+1} - \varepsilon_i^{n-1}}{2\Delta t}$. הם נלקחים מ**ארבע דגימות מרחב–זמן שונות**, כך ש-$\langle \delta_x \rangle = \langle \delta_t \rangle = 0$ ו-$\langle \delta_x \delta_t \rangle = 0$! מכאן עבור אומד 1:
+          $\langle \hat{P}_1 \rangle = -T\langle (y_x + \delta_x)(y_t + \delta_t) \rangle = -T(y_x y_t + y_x\langle \delta_t \rangle + y_t\langle \delta_x \rangle + \langle \delta_x\delta_t \rangle) = -T y_x y_t = P_{\mathrm{true}}$ (אפס הטיה!).
+          עבור אומד 2, העלאת $\hat{y}_x = y_x + \delta_x$ בריבוע מייצרת איבר **רעש בריבוע** שאינו יכול להתמצע לאפס:
+          $\langle \delta_x^2 \rangle = \dfrac{\langle (\varepsilon_{i+1}^n)^2 \rangle - 2\langle \varepsilon_{i+1}^n\varepsilon_{i-1}^n \rangle + \langle (\varepsilon_{i-1}^n)^2 \rangle}{4\Delta x^2} = \dfrac{\sigma^2 - 0 + \sigma^2}{4\Delta x^2} = \dfrac{\sigma^2}{2\Delta x^2}$.
+          לכן:
+          $\langle \hat{P}_2 \rangle = T v\left(y_x^2 + \langle \delta_x^2 \rangle\right) = P_{\mathrm{true}} + \dfrac{T v\sigma^2}{2\Delta x^2}$.
+          מכיוון ש-$\Delta P > 0$ זהה בכל דגימה, מיצוע $N$ דגימות מקטין את הפיזור האקראי ב-$1/\sqrt{N}$ בלי לגעת בהסטה $\Delta P$ כלל!
+      - kind: substitution
+        text: >-
+          (ב) עם $T = 4.0\,\mathrm{N}$, $v = 20\,\mathrm{m\,s^{-1}}$, $\Delta x = 6.25 \times 10^{-3}\,\mathrm{m}$ ו-$\sigma = 0.10\,\mathrm{mm} = 1.0 \times 10^{-4}\,\mathrm{m}$:
+          $\Delta P = \dfrac{(4.0)(20)(1.0 \times 10^{-4})^2}{2(6.25 \times 10^{-3})^2} = \dfrac{8.0 \times 10^{-7}}{7.8125 \times 10^{-5}} = 0.01024\,\mathrm{W} = 10.2\,\mathrm{mW}$.
+          ההספק הממוצע האמיתי ($\mu = T/v^2 = 0.010\,\mathrm{kg\,m^{-1}}$, $\omega = 2\pi(50) = 100\pi\,\mathrm{rad\,s^{-1}}$, $A = 2.0 \times 10^{-3}\,\mathrm{m}$):
+          $\langle P \rangle = \dfrac{1}{2}(0.010)(20)(100\pi)^2(2.0 \times 10^{-3})^2 = 0.03948\,\mathrm{W} = 39.5\,\mathrm{mW}$.
+          השגיאה השיטתית היחסית היא $\dfrac{\Delta P}{\langle P \rangle} = \dfrac{10.24}{39.48} = 0.259 \approx +26\%$ — הטיה חמורה, לא תיקון קטן!
+      - kind: reasoning
+        text: >-
+          כלל כללי: **לעולם אל תעלו בריבוע מדידה רועשת אחת כשאפשר להצליב שתי מדידות בלתי תלויות** (או למדוד ולחסר את שונות הרעש $\sigma^2$ ממדידת רקע ללא אות). אותה הטיית יישור-רעש בדיוק מופיעה כשמעלים בריבוע אותות רועשים של שדה חשמלי או מתח פוטוגלאי כדי לאמוד עוצמה אופטית!
+      - kind: result
+        text: >-
+          (א) $\langle \hat{P}_1 \rangle = P_{\mathrm{true}}$ (חסר הטיה בזכות רעש בלתי תלוי), בעוד $\langle \hat{P}_2 \rangle = P_{\mathrm{true}} + T v\sigma^2/(2\Delta x^2)$; (ב) $\Delta P = 10.2\,\mathrm{mW}$ הוא $+26\%$ מתוך $\langle P \rangle = 39.5\,\mathrm{mW}$ — העלאת נתונים רועשים בריבוע יוצרת הטיה חיובית קבועה.
+
+  - id: W-9.1-10
+    level: bagrut
+    objectives: [OBJ-9.1-1, OBJ-9.1-2]
+    prompt: >-
+      קפיץ סלינקי במסה כוללת $M = 0.22\,\mathrm{kg}$ המתוח לאורך $L = 4.0\,\mathrm{m}$ על רצפה חלקה מצולם בקצב $240$ פריימים לשנייה בזמן שפולס רוחבי חולף בו. מסימוני הסרט עולה שהפולס עובר $3.00\,\mathrm{m}$ בתוך $69$ פריימים ($v = 10.43\,\mathrm{m\,s^{-1}}$). דגלון קטן המודבק לכריכה אחת עולה מ-$0$ לשיא העתק $A = 42\,\mathrm{mm}$ וחוזר אל $0$ במשך $11$ פריימים ($\tau = 11/240\,\mathrm{s}$), בהתאמה טובה לפולס חצי-סינוס $y(t) = A\sin(\pi t/\tau)$ עבור $0 \le t \le \tau$.
+      (א) חשבו את המהירות הרוחבית המרבית של הדגלון $v_{\perp,\max}$ (ב-$\mathrm{m\,s^{-1}}$), השתמשו ב-$y_t = -v y_x$ כדי למצוא את השיפוע התלול ביותר של הפולס $|y_x|_{\max}$, וחשבו את גודל התיקון הגאומטרי המוביל $\tfrac12 y_x^2$. ציינו אילו שתיים משלוש מהירויות המודול מדדתם ישירות ואיזו לא מדדתם.
+      (ב) בעזרת $\mu = M/L$ ו-$v = 10.43\,\mathrm{m\,s^{-1}}$, העריכו את מתיחות הסלינקי $T$ (ב-$\mathrm{N}$) ואת צפיפות האנרגיה הקינטית המרבית $u_{K,\max} = \tfrac12\mu v_{\perp,\max}^2$ בדגלון (ב-$\mathrm{J\,m^{-1}}$), וזהו לאילו גדלים נמדדים רגיש $u_{K,\max}$ ביותר.
+    answer: >-
+      (א) $v_{\perp,\max} = \pi A/\tau = 2.88\,\mathrm{m\,s^{-1}}$; $|y_x|_{\max} = v_{\perp,\max}/v = 0.276$; $\tfrac12 y_x^2 = 0.038$ ($3.8\%$ — גבולי לדיוק קירוב השיפועים הקטנים!). מדדנו את מהירות התבנית $v$ ואת המהירות הרוחבית $y_t$, לא את מהירות האנרגיה $P/u$ ישירות. (ב) $\mu = 0.0550\,\mathrm{kg\,m^{-1}}$, $T = \mu v^2 = 5.99\,\mathrm{N}$, $u_{K,\max} = 0.228\,\mathrm{J\,m^{-1}}$; $u_{K,\max} \propto M A^2 / (L\tau^2)$ רגיש פי שניים לשגיאות יחסיות ב-$A$ וב-$\tau$ (שניהם בריבוע!) מאשר ל-$M$ או ל-$L$.
+    solution:
+      - kind: law
+        text: >-
+          עבור $y(t) = A\sin(\pi t/\tau)$, המהירות הרוחבית המרבית היא $v_{\perp,\max} = \pi A/\tau$; עבור גל ימני $|y_x|_{\max} = v_{\perp,\max}/v$; צפיפות המסה האורכית היא $\mu = M/L$, המתיחות $T = \mu v^2$, ו-$u_{K,\max} = \tfrac12\mu v_{\perp,\max}^2$.
+      - kind: substitution
+        text: >-
+          (א) משך המעבר של $11$ פריימים: $\tau = \dfrac{11}{240\,\mathrm{s^{-1}}} = 0.04583\,\mathrm{s} = 45.8\,\mathrm{ms}$.
+          המהירות הרוחבית המרבית (ב-$t = 0$ וב-$t = \tau$):
+          $v_{\perp,\max} = \dfrac{\pi A}{\tau} = \dfrac{\pi(0.042\,\mathrm{m})}{11/240\,\mathrm{s}} = \dfrac{10.08\pi}{11} = 2.88\,\mathrm{m\,s^{-1}}$.
+          השוואה למהירות הפולס $v = 3.00/(69/240) = 10.435\,\mathrm{m\,s^{-1}}$ נותנת שיפוע תלול ביותר:
+          $|y_x|_{\max} = \dfrac{v_{\perp,\max}}{v} = \dfrac{2.879}{10.435} = 0.276$.
+          תיקון השיפועים הקטנים המוביל: $\tfrac12 y_x^2 = \tfrac12(0.276)^2 = 0.0381 \approx 3.8\%$ — גדול מספיק כדי שמודל השיפועים הקטנים יהיה מדויק רק עד כ-$4\%$ בהצלפה נמרצת זו של הסלינקי!
+          מדדנו ישירות את **מהירות התבנית** $v$ (מסימוני הסרט) ואת **המהירות הרוחבית** $y_t$ (מהדגלון); **לא** מדדנו ישירות את מהירות הסעת האנרגיה $v_E = P/u$ (שהייתה דורשת מדידת האנרגיה הנמסרת או מדידה בו-זמנית של שיפוע וכוח).
+          (ב) צפיפות המסה האורכית, המתיחות וצפיפות האנרגיה הקינטית המרבית:
+          $\mu = \dfrac{M}{L} = \dfrac{0.22\,\mathrm{kg}}{4.0\,\mathrm{m}} = 0.0550\,\mathrm{kg\,m^{-1}}$,
+          $T = \mu v^2 = (0.0550)(10.435)^2 = 5.99\,\mathrm{N}$,
+          $u_{K,\max} = \dfrac{1}{2}\mu v_{\perp,\max}^2 = \dfrac{1}{2}(0.0550)(2.879)^2 = 0.228\,\mathrm{J\,m^{-1}}$.
+      - kind: reasoning
+        text: >-
+          כתיבת $u_{K,\max} = \dfrac{\pi^2 M A^2}{2 L \tau^2}$ מראה שאי-הוודאות היחסית מתפשטת לפי $\dfrac{\delta u_K}{u_K} = \sqrt{\left(\dfrac{\delta M}{M}\right)^2 + \left(\dfrac{\delta L}{L}\right)^2 + 4\left(\dfrac{\delta A}{A}\right)^2 + 4\left(\dfrac{\delta\tau}{\tau}\right)^2}$: הן $A$ והן $\tau$ מופיעים **בריבוע** (ו-$\tau$ הוא רק $11$ פריימים, כך ששגיאת קריאה של $\pm 1$ פריים היא כבר $9\%$, וגורמת ל-$18\%$ אי-ודאות ב-$u_{K,\max}$!), מה שהופך את $\tau$ (ספירת הפריימים) ואת $A$ למקורות השגיאה הדומיננטיים.
+      - kind: units
+        text: >-
+          $[\mu v^2] = (\mathrm{kg\,m^{-1}})(\mathrm{m^2\,s^{-2}}) = \mathrm{kg\,m\,s^{-2}} = \mathrm{N}$; $[\mu v_{\perp,\max}^2] = \mathrm{N} = \mathrm{J\,m^{-1}}$.
+      - kind: result
+        text: >-
+          (א) $v_{\perp,\max} = 2.88\,\mathrm{m\,s^{-1}}$, $|y_x|_{\max} = 0.276$, $\tfrac12 y_x^2 = 3.8\%$ (נמדדו $v$ ו-$y_t$, לא $P/u$); (ב) $\mu = 0.0550\,\mathrm{kg\,m^{-1}}$, $T = 5.99\,\mathrm{N}$, $u_{K,\max} = 0.228\,\mathrm{J\,m^{-1}}$, רגיש ביותר ל-$\tau$ ול-$A$ (נכנסים בריבוע).
+
+challenge:
+  - id: W-9.1-c1
+    stars: 1
+    objectives: [OBJ-9.1-2, OBJ-9.1-3, OBJ-9.1-4]
+    prompt: >-
+      התבוננו בסופרפוזיציה שרירותית $y(x, t) = f(x - vt) + g(x + vt)$ של פולס המתקדם ימינה $f$ ופולס המתקדם שמאלה $g$ המתנגשים חזיתית על מיתר מתוח אינסופי (מתיחות $T$, צפיפות אורכית $\mu$, $v = \sqrt{T/\mu}$).
+      (א) בטאו את $u_K(x, t)$, $u_P(x, t)$, צפיפות האנרגיה הכוללת $u(x, t) = u_K + u_P$ והשטף $P(x, t) = -T y_x y_t$ במפורש באמצעות $f'(x - vt)$ ו-$g'(x + vt)$. הוכיחו את הביטול המפתיע: אף ש-$u_K$ ו-$u_P$ מקבלות כל אחת איבר הצלבה הפוך ($\mp T f' g'$) השובר חלוקה שווה של אנרגיה נקודתית ($u_P - u_K = 2 T f' g'$), הן צפיפות האנרגיה הכוללת $u = T[(f')^2 + (g')^2]$ והן השטף הכולל $P = T v[(f')^2 - (g')^2]$ הם **נטולי איבר הצלבה לחלוטין**!
+      (ב) יישמו את תוצאתכם על שני פולסים חלקים זהים המתנגשים ב-$t = 0$: (1) **שווי-סימן** ($g = +f$, שבו $y_t(x, 0) = 0$ בכל מקום) ו-(2) **הפוכי-סימן** ($g = -f$, שבו $y(x, 0) = 0$ בכל מקום). הראו במפורש כיצד איבר ההצלבה $\pm T (f')^2$ ממיר את כל האנרגיה לפוטנציאלית במקרה (1) ולקינטית במקרה (2), תוך שמירה מדויקת על $u(x, 0) = 2T(f')^2$ ועל האנרגיה הכוללת $E = 2E_f$ בכל רגע.
+      (ג) אמתו ישירות ש-$\partial u/\partial t + \partial P/\partial x = 0$ מתקיימת לאורך כל ההתנגשות, ובדקו את הגבול לאחר היפרדות הפולסים ($f'$ ו-$g'$ זרים).
+    answer: >-
+      (א) $u_P = \tfrac12 T[(f')^2 + 2f'g' + (g')^2]$, $u_K = \tfrac12 T[(f')^2 - 2f'g' + (g')^2]$, כך ש-$u_P - u_K = 2Tf'g' \ne 0$, אך ל-$u = T[(f')^2 + (g')^2]$ ול-$P = Tv[(f')^2 - (g')^2]$ אין שום איבר הצלבה! (ב) ב-$t = 0$: שווי-סימן ($g = +f$) נותנים $u_K = 0, u_P = 2T(f')^2$; הפוכי-סימן ($g = -f$) נותנים $u_P = 0, u_K = 2T(f')^2$; בשני המקרים $u = 2T(f')^2$ ו-$E = 2E_f$ נשמרים זהותית. (ג) $\partial_t u + \partial_x P = T[-2v f'f'' + 2v g'g''] + Tv[2f'f'' - 2g'g''] = 0$ בכל מקום; לאחר היפרדות $f'g' = 0$ משחזר $u_K = u_P$ בכל פולס.
+    solution:
+      - kind: law
+        text: >-
+          עבור $y(x, t) = f(\xi) + g(\eta)$ עם $\xi = x - vt$ ו-$\eta = x + vt$, כלל השרשרת נותן $y_x = f'(\xi) + g'(\eta)$ ו-$y_t = v[g'(\eta) - f'(\xi)]$, עם $\mu v^2 = T$.
+      - kind: manipulation
+        text: >-
+          (א) הצבה ב-$u_P$, $u_K$ ו-$P$:
+          $u_P = \dfrac{1}{2}T(f' + g')^2 = \dfrac{1}{2}T\left[(f')^2 + 2f'g' + (g')^2\right]$,
+          $u_K = \dfrac{1}{2}\mu v^2(g' - f')^2 = \dfrac{1}{2}T\left[(f')^2 - 2f'g' + (g')^2\right]$.
+          חיסור מראה שחלוקה שווה של אנרגיה נקודתית נשברת בכל פעם שהפולסים חופפים:
+          $u_P - u_K = 2T f'(x - vt)\,g'(x + vt) \ne 0$.
+          ואולם **חיבורן** מבטל את איבר ההצלבה זהותית:
+          $u(x, t) = u_K + u_P = T(f')^2 + T(g')^2 = u_f(x - vt) + u_g(x + vt)$!
+          והכפלה עבור השטף מנצלת את $(f' + g')(f' - g') = (f')^2 - (g')^2$:
+          $P(x, t) = -T y_x y_t = -T(f' + g')v(g' - f') = T v\left[(f')^2 - (g')^2\right] = P_f(x - vt) + P_g(x + vt)$ — איבר ההצלבה מתבטל גם ב-$P$!
+          (ב) בהצבת $t = 0$ ($\xi = \eta = x$) עבור שני פולסים זהים ($E_f = \int T(f')^2\,\mathrm{d}x$):
+          - **שווי-סימן** ($g = +f \implies g' = +f'$): $y_t(x, 0) = 0 \implies u_K = 0$, בעוד $u_P = \tfrac12 T(2f')^2 = 2T(f')^2$ (איבר ההצלבה $+T(f')^2$ מכפיל את $u_P$ בעוד $-T(f')^2$ מאפס את $u_K$). הצפיפות הכוללת $u(x, 0) = 2T(f')^2$ ו-$E = 2E_f$.
+          - **הפוכי-סימן** ($g = -f \implies g' = -f'$): $y(x, 0) = 0 \implies u_P = 0$, בעוד $u_K = \tfrac12 T(-2f')^2 = 2T(f')^2$ (איבר ההצלבה הופך סימן, מאפס את $u_P$ ומכפיל את $u_K$!). הצפיפות הכוללת היא **עדיין** $u(x, 0) = 2T(f')^2$ ו-$E = 2E_f$!
+          (ג) גזירה ישירה של $u = T[(f')^2 + (g')^2]$ ושל $P = Tv[(f')^2 - (g')^2]$:
+          $\dfrac{\partial u}{\partial t} = T\left[2f'f''(-v) + 2g'g''(+v)\right] = 2Tv(g'g'' - f'f'')$,
+          $\dfrac{\partial P}{\partial x} = Tv\left[2f'f'' - 2g'g''\right] = 2Tv(f'f'' - g'g'')$.
+          חיבור נותן $\dfrac{\partial u}{\partial t} + \dfrac{\partial P}{\partial x} = 0$ זהותית בכל נקודה ורגע!
+      - kind: reasoning
+        text: >-
+          ביטול מדויק זה של איברי ההצלבה ייחודי לגלים **הנעים בכיוונים מנוגדים** על מיתר חד-ממדי ללא נפיצה: שני פולסים הנעים באותו כיוון $f_1(x - vt) + f_2(x - vt)$ **כן** נושאים איבר הצלבה $2T f_1' f_2'$ הן ב-$u$ והן ב-$P$! עבור פולסים נגדיים, $u_f$ ו-$u_g$ פשוט חולפים זה דרך זה באופן ליניארי אף שהאנרגיה ריבועית — רק החלוקה בין קינטית לפוטנציאלית משתנה בזמן החפיפה.
+      - kind: limit
+        text: >-
+          ברגע ש-$|t|$ גדול מספיק כך שתחומי התמיכה של $f'(x - vt)$ ושל $g'(x + vt)$ זרים, מתקיים $f' g' \equiv 0$ בכל מקום, $u_P - u_K = 0$ משוחזר בכל פולס נפרד וכל אחד חוזר ל-$P_f = +v u_f$ ול-$P_g = -v u_g$.
+      - kind: result
+        text: >-
+          (א) $u_P - u_K = 2Tf'g'$, אך ל-$u = T[(f')^2 + (g')^2]$ ול-$P = Tv[(f')^2 - (g')^2]$ אין שום איבר הצלבה; (ב) ב-$t = 0$ התנגשות שוות-סימן היא $100\%$ פוטנציאלית והפוכת-סימן היא $100\%$ קינטית, ושתיהן משמרות $u = 2T(f')^2$ ו-$E = 2E_f$; (ג) $\partial_t u + \partial_x P = 0$ מתקיימת לכל אורך ההתנגשות, וההיפרדות משחזרת $u_K = u_P$.
+    source:
+      name: 'MIT 8.03SC Physics III: Vibrations and Waves (OpenCourseWare)'
+      year: 2016
+      problem: 'Unit II, Lecture 8 & Problem Set 4: Energy Conservation in Superposed Counter-Propagating Pulses'
+      url: 'https://ocw.mit.edu/courses/8-03sc-physics-iii-vibrations-and-waves-fall-2016/'
+      verified: '2026-12-04'
+      adapted: true
+
+  - id: W-9.1-c2
+    stars: 2
+    objectives: [OBJ-9.1-1, OBJ-9.1-3, OBJ-9.1-4]
+    prompt: >-
+      מיתר מתוח אחיד (מתיחות $T$, צפיפות מסה אורכית $\mu$, מהירות מיתר חופשי $c_0 = \sqrt{T/\mu}$) נח על מצע אלסטי רציף בעל קשיחות קפיצית $\kappa$ ליחידת אורך (ביחידות $\mathrm{N\,m^{-2}}$), המוסיף כוח מחזיר מקומי $-\kappa y\,\mathrm{d}x$ לכל אלמנט. משוואת התנועה שלו היא משוואת **קליין–גורדון** החד-ממדית הנפיצה:
+      $$\mu\frac{\partial^2 y}{\partial t^2} = T\frac{\partial^2 y}{\partial x^2} - \kappa y.$$
+      (א) הציבו $y(x, t) = \Real\!\left[A e^{\ii(kx - \omega t)}\right]$ כדי לגזור את יחס הנפיצה $\omega^2 = \omega_c^2 + c_0^2 k^2$ (בהגדרת תדר הקטעון $\omega_c = \sqrt{\kappa/\mu}$), וגזרו הן את מהירות הפאזה $v_{\mathrm{p}} = \omega/k$ והן את מהירות החבורה $v_{\mathrm{g}} = \mathrm{d}\omega/\mathrm{d}k = c_0^2 k/\omega$, תוך אימות $v_{\mathrm{p}} v_{\mathrm{g}} = c_0^2$ (כך ש-$v_{\mathrm{g}} < c_0 < v_{\mathrm{p}}$!).
+      (ב) כללו את צפיפות האנרגיה האגורה במצע האלסטי $u_{\mathrm{bed}} = \tfrac12\kappa y^2$ בתוך צפיפות האנרגיה הכוללת $u = \tfrac12\mu y_t^2 + \tfrac12 T y_x^2 + \tfrac12\kappa y^2$, תוך שמירה על שטף המתיחות של המיתר $P = -T y_x y_t$. הוכיחו שמשוואת הרציפות המקומית המדויקת $\dfrac{\partial u}{\partial t} + \dfrac{\partial P}{\partial x} = 0$ מתקיימת לכל פתרון של משוואת קליין–גורדון.
+      (ג) עבור גל סינוסואידלי מתקדם $y(x, t) = A\cos(kx - \omega t)$ מעל הקטעון ($\omega > \omega_c$), חשבו את צפיפות האנרגיה הממוצעת במחזור $\langle u \rangle$ ואת השטף הממוצע $\langle P \rangle$, הוכיחו ש**מהירות הסעת האנרגיה** $v_E = \langle P \rangle / \langle u \rangle$ שווה ל**מהירות החבורה** $v_{\mathrm{g}}$ (ו**לא** ל-$v_{\mathrm{p}} > c_0$!), ואמתו שני גבולות: (1) מצע נעלם $\kappa \to 0$ (או $\omega \gg \omega_c$), ו-(2) התקרבות לקטעון $\omega \to \omega_c^+$ ($k \to 0$).
+    answer: >-
+      (א) $\omega^2 = \omega_c^2 + c_0^2 k^2$ עם $\omega_c = \sqrt{\kappa/\mu}$, $v_{\mathrm{p}} = \omega/k > c_0$, $v_{\mathrm{g}} = c_0^2 k/\omega < c_0$, $v_{\mathrm{p}} v_{\mathrm{g}} = c_0^2$. (ב) $\partial_t u + \partial_x P = y_t(\mu y_{tt} - T y_{xx} + \kappa y) = 0$ זהותית. (ג) $\langle u \rangle = \tfrac12\mu\omega^2 A^2$ (שכן $\langle u_K \rangle = \langle u_{\mathrm{tens}} + u_{\mathrm{bed}} \rangle = \tfrac14\mu\omega^2 A^2$) ו-$\langle P \rangle = \tfrac12 T k\omega A^2$, כך ש-$v_E = \langle P \rangle/\langle u \rangle = (T/\mu)(k/\omega) = c_0^2 k/\omega = v_{\mathrm{g}}$; ב-$\kappa \to 0$ משוחזר $v_E = v_{\mathrm{g}} = v_{\mathrm{p}} = c_0$, ואילו ב-$\omega \to \omega_c^+$ מתקיים $v_{\mathrm{p}} \to \infty$ אך $v_E = v_{\mathrm{g}} \to 0$.
+    solution:
+      - kind: law
+        text: >-
+          המיתר הנפיץ מקיים $\mu y_{tt} = T y_{xx} - \kappa y$ עם $c_0 = \sqrt{T/\mu}$, צפיפות אנרגיה כוללת $u = \tfrac12\mu y_t^2 + \tfrac12 T y_x^2 + \tfrac12\kappa y^2$, ושטף אנרגיה של המתיחות $P = -T y_x y_t$.
+      - kind: manipulation
+        text: >-
+          (א) הצבת $y \propto e^{\ii(kx - \omega t)}$ הופכת $\partial_t \to -\ii\omega$ ו-$\partial_x \to \ii k$:
+          $-\mu\omega^2 = -T k^2 - \kappa \implies \omega^2 = \dfrac{\kappa}{\mu} + \dfrac{T}{\mu}k^2 = \omega_c^2 + c_0^2 k^2$.
+          גזירה סתומה של $\omega^2 = \omega_c^2 + c_0^2 k^2$ נותנת $2\omega\,\mathrm{d}\omega = 2c_0^2 k\,\mathrm{d}k$, ומכאן:
+          $v_{\mathrm{p}} = \dfrac{\omega}{k} = c_0\sqrt{1 + \dfrac{\omega_c^2}{c_0^2 k^2}} > c_0, \qquad v_{\mathrm{g}} = \dfrac{\mathrm{d}\omega}{\mathrm{d}k} = \dfrac{c_0^2 k}{\omega} = \dfrac{c_0^2}{v_{\mathrm{p}}} < c_0$,
+          המקיימות $v_{\mathrm{p}} v_{\mathrm{g}} = c_0^2$ זהותית!
+          (ב) גזירה ישירה של $u$ ושל $P$:
+          $\dfrac{\partial u}{\partial t} = \mu y_t y_{tt} + T y_x y_{xt} + \kappa y y_t$,
+          $\dfrac{\partial P}{\partial x} = -T y_{xx} y_t - T y_x y_{xt}$.
+          חיבורם מבטל את $\pm T y_x y_{xt}$ זהותית, ומשאיר:
+          $\dfrac{\partial u}{\partial t} + \dfrac{\partial P}{\partial x} = y_t\left(\mu y_{tt} - T y_{xx} + \kappa y\right) = 0$!
+          (המצע האלסטי מחליף אנרגיה מקומית עם האנרגיה הקינטית אך אינו מצמד אופקית לשכנים, ולכן $P = -T y_x y_t$ נשאר ללא שינוי!)
+          (ג) עבור $y = A\cos(kx - \omega t)$ ($y_x = -kA\sin(kx - \omega t)$, $y_t = +\omega A\sin(kx - \omega t)$), מיצוע $\langle \sin^2 \rangle = \langle \cos^2 \rangle = \tfrac12$ על מחזור נותן:
+          $\langle u_K \rangle = \dfrac{1}{4}\mu\omega^2 A^2, \qquad \langle u_{\mathrm{tens}} \rangle = \dfrac{1}{4}T k^2 A^2, \qquad \langle u_{\mathrm{bed}} \rangle = \dfrac{1}{4}\kappa A^2$.
+          באמצעות יחס הנפיצה $T k^2 + \kappa = \mu\omega^2$, שימו לב שחלוקה שווה של אנרגיה בממוצע מחזורי מתקיימת בין הקינטית לבין ה**פוטנציאלית הכוללת**:
+          $\langle u_{\mathrm{tens}} + u_{\mathrm{bed}} \rangle = \dfrac{1}{4}(T k^2 + \kappa)A^2 = \dfrac{1}{4}\mu\omega^2 A^2 = \langle u_K \rangle$,
+          הנותנת צפיפות אנרגיה ממוצעת כוללת $\langle u \rangle = \dfrac{1}{2}\mu\omega^2 A^2$.
+          במקביל, שטף האנרגיה הממוצע הוא
+          $\langle P \rangle = \langle -T(-kA)(\omega A)\sin^2(kx - \omega t) \rangle = \dfrac{1}{2}T k\omega A^2$.
+          חלוקת $\langle P \rangle$ ב-$\langle u \rangle$:
+          $v_E = \dfrac{\langle P \rangle}{\langle u \rangle} = \dfrac{\tfrac12 T k\omega A^2}{\tfrac12\mu\omega^2 A^2} = \dfrac{T}{\mu}\dfrac{k}{\omega} = \dfrac{c_0^2 k}{\omega} = v_{\mathrm{g}}$!
+      - kind: reasoning
+        text: >-
+          בתווך נפיץ, חלוקה שווה של אנרגיה **נקודתית** נכשלת ($u_{\mathrm{bed}} \propto \cos^2$ מגיעה לשיא בפסגות ואילו $u_K, u_{\mathrm{tens}} \propto \sin^2$ מגיעות לשיא בחציות האפס!), ו-$v_{\mathrm{p}} > c_0$ עוברת את מהירות המיתר החופשי — ובכל זאת **אנרגיית** הגל לעולם אינה מתקדמת ב-$v_{\mathrm{p}}$! היא מתקדמת בדיוק ב**מהירות החבורה** $v_E = v_{\mathrm{g}} < c_0$, הקדמה ישירה למובילי גל, לפלזמות ולשדות קוונטיים יחסותיים!
+      - kind: limit
+        text: >-
+          (1) **גבול ללא מצע / תדר גבוה** ($\kappa \to 0$ או $\omega \gg \omega_c$): $\omega_c \to 0$ נותן $\omega = c_0 k$, כך ש-$v_{\mathrm{p}} = v_{\mathrm{g}} = v_E = c_0 = \sqrt{T/\mu}$, בשחזור מדויק של המיתר חסר הנפיצה של שיעור 9.1!
+          (2) **גבול הקטעון** ($\omega \to \omega_c^+$, $k \to 0$): $v_{\mathrm{p}} = \omega/k \to \infty$ מתבדרת, בעוד $v_E = v_{\mathrm{g}} = c_0^2 k/\omega \to 0$ — כל אלמנטי המיתר מתנודדים אנכית יחד בתיאום מלא ($y_x \to 0$), כך שצפיפות האנרגיה הכוללת $u = \tfrac12\kappa A^2$ מתנודדת בזמן בין האנרגיה הפוטנציאלית של הקפיצים לבין האנרגיה הקינטית (בממוצע מחזורי $\tfrac14\kappa A^2$ בכל אחת), אך מסיעים **אפס** הספק ($P \to 0$)!
+      - kind: result
+        text: >-
+          (א) $\omega^2 = \omega_c^2 + c_0^2 k^2$ עם $v_{\mathrm{p}} v_{\mathrm{g}} = c_0^2$; (ב) $\partial_t u + \partial_x P = y_t(\mu y_{tt} - T y_{xx} + \kappa y) = 0$; (ג) $v_E = \langle P \rangle/\langle u \rangle = c_0^2 k/\omega = v_{\mathrm{g}}$, המתכנס אל $c_0$ כאשר $\kappa \to 0$ ומתאפס כאשר $\omega \to \omega_c^+$.
+    source:
+      name: 'MIT 8.03SC Physics III: Vibrations and Waves (OpenCourseWare)'
+      year: 2016
+      problem: 'Unit II, Lectures 9–10 & Problem Set 5: Dispersive Wave Energy Velocity on a Klein–Gordon String'
+      url: 'https://ocw.mit.edu/courses/8-03sc-physics-iii-vibrations-and-waves-fall-2016/'
+      verified: '2026-12-04'
+      adapted: true

@@ -1,0 +1,68 @@
+# Misconceptions lesson 9.1 is built to catch. Preserves WaveLab's MC-energy-peaks-at-crests.
+- id: MC-energy-peaks-at-crests
+  title:
+    en: Wave energy is concentrated at the crests and troughs
+    he: אנרגיית הגל מרוכזת בפסגות ובעמקים
+  belief:
+    en: Because crests and troughs have the largest displacement y, the energy density u on a travelling wave must be largest at the crests and zero at the zero crossings.
+    he: מכיוון שבפסגות ובעמקים ההעתק ⁦y⁩ הוא הגדול ביותר, צפיפות האנרגיה ⁦u⁩ בגל מתקדם חייבת להיות מרבית בפסגות ואפס בנקודות החצייה של האפס.
+  truth:
+    en: 'Displacement itself stores zero energy: u_P = (1/2) T y_x^2 needs slope and u_K = (1/2) mu y_t^2 needs transverse velocity. At a crest of a travelling sine, the string is momentarily flat and at rest (u = 0); both densities peak together at the zero crossings!'
+    he: 'ההעתק עצמו אינו אוגר אנרגיה כלל: ⁦u_P = (1/2) T y_x^2⁩ דורש שיפוע ו-⁦u_K = (1/2) mu y_t^2⁩ דורש מהירות רוחבית. בפסגת גל סינוס מתקדם המיתר שטוח ונייח רגעית (⁦u = 0⁩); שתי הצפיפויות מגיעות לשיא יחד דווקא בנקודות החצייה של האפס!'
+  remedy:
+    lesson: '9.1'
+    anchor: crest-is-empty
+    label:
+      en: Track the orange crest marker sitting in the energy trough while the green zero crossing rides the peak
+      he: עקבו אחר סמן הפסגה הכתום היושב בשקע האנרגיה בעוד סמן חציית האפס הירוק רוכב על השיא
+
+- id: MC-transverse-equals-wave-speed
+  title:
+    en: Pieces of the string move at the wave speed v
+    he: חלקיקי המיתר נעים במהירות הגל ⁦v⁩
+  belief:
+    en: Because the wave has one speed v = sqrt(T/mu), the pieces of string themselves must move up and down at speed v as the pulse goes by.
+    he: מכיוון שלגל יש מהירות אחת ⁦v = sqrt(T/mu)⁩, חלקיקי המיתר עצמם חייבים לנוע מעלה ומטה במהירות ⁦v⁩ כשהפולס חולף.
+  truth:
+    en: 'The pattern and energy both move along x at v = sqrt(T/mu) (fixed by the medium), whereas each string element moves sideways at y_t = -v y_x (chosen by the source). Since |y_x| << 1, the string crawls compared with its own wave.'
+    he: 'התבנית והאנרגיה נעות יחד לאורך ⁦x⁩ במהירות ⁦v = sqrt(T/mu)⁩ (שקובע התווך), בעוד כל אלמנט מיתר נע לרוחב במהירות ⁦y_t = −v y_x⁩ (שבוחר המקור). מכיוון ש-⁦|y_x| << 1⁩, המיתר זוחל בהשוואה לגל שלו עצמו.'
+  remedy:
+    lesson: '9.1'
+    anchor: pulse-equipartition
+    label:
+      en: Compare P/u = 20 m/s against the peak transverse speed |y_t|_max on a pulse
+      he: השוו בין ⁦P/u = 20 m/s⁩ לבין המהירות הרוחבית המרבית ⁦|y_t|_max⁩ של פולס
+
+- id: MC-standing-wave-transports-energy
+  title:
+    en: A standing wave transports energy at the same rate as a travelling wave
+    he: גל עומד מסיע אנרגיה באותו קצב כמו גל מתקדם
+  belief:
+    en: A standing wave and a travelling wave of the same amplitude and frequency have comparable stored energy on the string, so they must deliver comparable average power past a point.
+    he: לגל עומד ולגל מתקדם בעלי אותה משרעת ותדירות יש אנרגיה אגורה דומה על המיתר, ולכן הם חייבים להעביר הספק ממוצע דומה דרך נקודה.
+  truth:
+    en: 'A standing wave''s instantaneous flux P(x,t) is nonzero (up to 1/4 of a travelling wave''s peak), sloshing energy back and forth across each quarter-wavelength twice a cycle, but it reverses sign symmetrically and averages to strictly zero everywhere.'
+    he: 'השטף הרגעי ⁦P(x,t)⁩ של גל עומד אינו אפס (עד רבע משיא השטף של גל מתקדם), והוא מניע אנרגיה הלוך ושוב בין רבעי אורך גל פעמיים במחזור, אך הוא הופך סימן בסימטריה וממוצעו אפס מדויק בכל מקום.'
+  remedy:
+    lesson: '9.1'
+    anchor: standing-vs-travelling
+    label:
+      en: Compare the always-positive travelling flux against the symmetric zero-mean standing flux
+      he: השוו את השטף החיובי תמיד של גל מתקדם לשטף הסימטרי בעל הממוצע האפסי של גל עומד
+
+- id: MC-power-linear-in-amplitude
+  title:
+    en: Doubling a wave's amplitude doubles the power it carries
+    he: הכפלת משרעת הגל מכפילה פי שניים את ההספק שהוא נושא
+  belief:
+    en: Sending a wave twice as tall or at twice the frequency delivers twice the average power along the string.
+    he: שליחת גל גבוה פי שניים או בתדירות כפולה מעבירה הספק ממוצע כפול לאורך המיתר.
+  truth:
+    en: 'Mean power is <P> = (1/2) mu v omega^2 A^2 = (1/2) Z (A omega)^2, quadratic in the transverse velocity A omega. Doubling either A or omega quadruples the delivered power.'
+    he: 'ההספק הממוצע הוא ⁦<P> = (1/2) mu v omega^2 A^2 = (1/2) Z (A omega)^2⁩ — ריבועי במהירות הרוחבית ⁦A omega⁩. הכפלת ⁦A⁩ או הכפלת ⁦omega⁩ מגדילה את ההספק פי ארבעה.'
+  remedy:
+    lesson: '9.1'
+    anchor: power-scaling
+    label:
+      en: Double A from 2 mm to 4 mm and watch the mean power jump by exactly 4x
+      he: הכפילו את ⁦A⁩ מ-⁦2 mm⁩ ל-⁦4 mm⁩ וצפו בהספק הממוצע קופץ בדיוק פי 4

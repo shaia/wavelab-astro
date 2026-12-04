@@ -1,0 +1,470 @@
+---
+lang: en
+id: '10.1'
+chapter: 10
+order: 1
+title: 'Impedance: what decides how much comes back'
+subtitle: At a junction between two media, one medium property — the impedance Z = sqrt(T mu) — fixes the reflected sign, the transmitted amplitude, the energy split R + T = 1, and every matching layer from ultrasound gel to anti-reflection lens coatings
+minutes: 85
+objectives:
+  - id: OBJ-10.1-1
+    text: 'Compute the impedance Z = sqrt(T mu) = mu v = T / v and interpret it as the transverse force per unit transverse velocity the medium presents to whatever drives it.'
+  - id: OBJ-10.1-2
+    text: 'Apply the junction conditions — continuity of displacement and of transverse force — to derive r = (Z1 - Z2)/(Z1 + Z2) and t = 2 Z1/(Z1 + Z2) for displacement amplitudes, and check them against 1 + r = t.'
+  - id: OBJ-10.1-3
+    text: 'Predict pulse reflection at a fixed end (Z2 -> infinity, r = -1) and a free end (Z2 -> 0, r = +1) as limits of the junction formulas, including the sign of the reflected pulse.'
+  - id: OBJ-10.1-4
+    text: 'Verify energy conservation R + T = 1 with R = r^2 and T = (Z2/Z1) t^2, and explain why t can exceed 1 while no energy is gained.'
+  - id: OBJ-10.1-5
+    text: 'State the impedance-matching condition r = 0, give physical examples such as ultrasound gel and a terminated cable, and explain qualitatively why matching two given media needs an intermediate layer.'
+prerequisites: ['8.1', '9.1']
+figures: [fig-10-1a, fig-10-1b]
+---
+
+import JunctionPulse from '~/sims/JunctionPulse.astro';
+import ImpedanceCurves from '~/sims/ImpedanceCurves.astro';
+import Lab from '~/components/Lab.astro';
+
+<Spread
+  fig="fig-10-1a"
+  n="10.1a"
+  caption="Pulses meeting a boundary or junction under common tension $T$: compare a fixed wall ($Z_2 \to \infty$, inverted $-A$ return) and a free sliding ring ($Z_2 \to 0$, upright $+A$ return with $2A$ overshoot), fire a pulse across a heavy-to-light ($Z_2/Z_1 = 0.5$) or light-to-heavy ($Z_2/Z_1 = 2$) knot, and insert a quarter-wave matching section ($Z_2 = \sqrt{Z_1 Z_3}$) across a $3:1$ impedance step to cancel the reflected echo."
+  figure={JunctionPulse}
+  figureProps={{ mode: 'ends', zRatio: 2, tasks: ['fixed-vs-free', 'heavy-to-light', 'light-to-heavy', 'quarter-wave-match'] }}
+>
+
+<Hook title="A thick rope knotted to fishing line — and why the ultrasound gel">
+
+Knot a thick climbing rope to a light fishing line, stretch the pair taut, and flick an upward pulse down the heavy rope toward the knot. When the pulse reaches the light string, two unsettling questions appear at once: does the reflected echo flip upside down or come back *right side up*, and can the transmitted pulse entering the fishing line actually grow *taller* than the incident pulse without breaking conservation of energy?
+
+Now tie the exact same heavy rope to a concrete wall instead of the fishing line and send the same flick. This time the echo returns strictly **upside down** — nobody touched the rope. And at the far end of the apparatus scale, before an ultrasound scan, the technician squirts cold gel onto your skin and presses the transducer into it. Without the gel the image is not merely dim or noisy — it is *black*. A pocket of air a fraction of a millimetre thick between probe and skin sends $99.9\%$ of the acoustic power straight back before it ever enters your body.
+
+Hold all three puzzles side by side: at any change of medium, what single property decides how much of a wave bounces, how much crosses, and which way up the echo comes back?
+
+<Note>
+
+**One calculation, many costumes:** The two matching rules you are about to derive on a taut string — continuity of displacement and continuity of transverse force — are the exact template for sound at a tissue–air interface, electrical pulses at the end of a coaxial cable, and light hitting a coated camera lens. Learn the algebra once on a rope, and every boundary in the rest of WaveLab will look immediately familiar.
+
+</Note>
+
+</Hook>
+
+<Predict
+  id="pred-10-1"
+  title="Predict before you calculate"
+  prompt="A pulse travels along a heavy rope (impedance $Z_1$) knotted to a lighter string (impedance $Z_2 < Z_1$) under the same tension $T$. What happens when the pulse crosses the knot?"
+  choices={[
+    'The reflected pulse returns upright ($r > 0$), and the transmitted pulse is taller than the incident pulse ($t > 1$).',
+    'The reflected pulse returns inverted ($r < 0$), and the transmitted pulse is shorter than the incident pulse ($t < 1$).',
+    'The reflected pulse returns inverted ($r < 0$), while the transmitted pulse is taller than the incident pulse ($t > 1$).',
+    'No pulse is reflected ($r = 0$) because both strings share the exact same tension $T$.',
+  ]}
+  answer={0}
+>
+
+Commit to a choice before running Figure 10.1a. “Reflection always flips a pulse” is the single rule almost everyone carries out of a first course, and it is only half a rule: a rigid wall does invert an echo, whereas a lighter string does not. Even more startling, a transmitted pulse *can* stand taller than the pulse that launched it — and Figure 10.1a lets you watch both effects live before the energy ledger settles the apparent paradox.
+
+</Predict>
+
+<Explore title="Watching walls, free rings, knots, and echo-erasing slivers">
+
+Figure 10.1a runs the exact boundary and junction wave dynamics under one common tension $T$. Use the four steps below to compare the extreme boundaries against an interior knot and a quarter-wave matching layer.
+
+<Step fig="fig-10-1a" set={{ mode: 'ends', zRatio: 2 }} id="fixed-vs-free">
+
+**Fixed wall versus free sliding ring ($Z_2 \to \infty$ vs. $Z_2 \to 0$).** Against a <Term id="fixed-end">fixed end</Term>, the endpoint stays pinned at $y = 0$ and the pulse comes back completely inverted ($r = -1.000$). At a <Term id="free-end">free end</Term> — a massless ring sliding along a frictionless rod so the string meets it horizontally ($y_x = 0$) — the pulse returns completely upright ($r = +1.000$), and the ring momentarily swings up to twice the incident height ($2A$) while incoming and outgoing pulses overlap. Neither boundary absorbs any energy ($R = 1$).
+
+</Step>
+
+<Step fig="fig-10-1a" set={{ mode: 'junction', zRatio: 0.5 }} id="heavy-to-light">
+
+**Heavy string into light string ($Z_2/Z_1 = 0.5$, $\mu_2/\mu_1 = 0.25$).** Send a pulse from the heavy side into a string four times lighter. Because the far side is softer ($Z_2 < Z_1$), the echo at the <Term id="junction">junction</Term> returns **upright** at $r = +1/3 \approx +0.333$ — directly refuting “reflection always inverts.” Meanwhile the transmitted pulse crosses at $t = 4/3 \approx 1.333$ — one-third *taller* than the incident pulse, and twice as wide because it moves twice as fast ($v_2 = 2v_1$). Check the power readout: $R = 1/9 \approx 0.111$ and $T = 8/9 \approx 0.889$, summing strictly to $R + T = 1.000$.
+
+</Step>
+
+<Step fig="fig-10-1a" set={{ mode: 'junction', zRatio: 2 }} id="light-to-heavy">
+
+**Light string into heavy string ($Z_2/Z_1 = 2$, $\mu_2/\mu_1 = 4$).** Now cross the exact same knot in reverse, from the lighter string onto the heavier one ($Z_2 > Z_1$). Because the far side is harder, the echo flips **inverted** to $r = -1/3 \approx -0.333$, and the transmitted pulse shrinks to $t = 2/3 \approx 0.667$ and compresses to half the width ($v_2 = v_1/2$). Yet look at the energy fractions: $R = 1/9$ and $T = 8/9$ are *identical* to the heavy-to-light run!
+
+</Step>
+
+<Step fig="fig-10-1a" set={{ mode: 'match', zRatio: 3 }} id="quarter-wave-match">
+
+**Erasing an echo with a quarter-wave layer ($Z_3/Z_1 = 3$, $\mu_3/\mu_1 = 9$).** A bare $3:1$ impedance step sends back a quarter of the wave power ($R = 0.250$). Now insert a thin intermediate segment of impedance $Z_2 = \sqrt{Z_1 Z_3}$ and length $\lambda_2/4$ between the two strings. That <Term id="impedance-matching">impedance matching</Term> sliver creates destructive interference across a half-wavelength round trip ($\pi$ phase lag), cancelling the echo completely for a monochromatic wave ($R = 0$, $T = 100\%$) and suppressing even a broadband pulse down to $R < 0.01$ — nothing absorbed the energy; destructive interference routed it forward, just like the anti-reflection coating on a camera lens.
+
+</Step>
+
+<Note>
+
+**Model specification for the string junction:** The system consists of two semi-infinite ideal strings of linear densities $\mu_1$ and $\mu_2$ under a single common tension $T$, joined at $x = 0$. On each side the field obeys $\mu_i y_{tt} = T y_{xx}$; at the knot $y$ is continuous (unbroken string) and $-T y_x$ is continuous (massless joint with zero net transverse force). The model **ignores** knot mass, bending stiffness, damping, and oblique incidence (absent in one dimension). It is **valid when** slopes stay small ($|y_x| \ll 1$) on *both* sides — remember the transmitted wave carries its own slope — and the density jump is abrupt compared with the wavelength (a gradual taper over $\sim \lambda$ reflects far less). Its **failure modes** are reading $t > 1$ as energy creation, applying amplitude ratios directly to power without the $Z_2/Z_1$ flux factor, and placing a junction on too coarse a numerical grid, where discretisation shifts the measured $r$ at second order $O(\Delta x^2)$.
+
+</Note>
+
+<Lab notebook="10-impedance" />
+
+</Explore>
+
+<Explain title="Impedance, junction conditions, and why walls and free ends are limits" id="derive">
+
+**What the medium feels like to push.** Take hold of the end of a semi-infinite string and move it up and down. Everything you launch runs away toward $+x$ and never comes back, so the string at your hand is a pure right-moving travelling wave satisfying Module 08’s relation $y_t = -v y_x$. To hold the string at slope $y_x$, your hand must supply the transverse component of the tension, $F_\perp = -T y_x$. Eliminating $y_x$ in favour of the <Term id="transverse-velocity">transverse velocity</Term> $y_t$ gives
+
+$$
+F_\perp = -T\,\frac{\partial y}{\partial x} = \frac{T}{v}\,\frac{\partial y}{\partial t} = Z\,\frac{\partial y}{\partial t}
+$$
+
+The proportionality constant $Z$ is the string’s mechanical <Term id="impedance">impedance</Term>:
+
+<Formula tex="Z = \sqrt{T\mu} = \mu v = \frac{T}{v}" label="Wave impedance of a taut string (transverse force per unit transverse velocity)" />
+
+Measured in $\mathrm{kg\,s^{-1}} = \mathrm{N/(m\,s^{-1})}$, impedance measures how hard a medium resists being driven sideways at unit transverse speed. Notice the phase: force is strictly proportional to velocity and *in phase* with it. To your hand, a semi-infinite lossless string feels exactly like a viscous dashpot — not a spring and not a mass. You do positive work $F_\perp y_t = Z y_t^2 \ge 0$ at every instant and none of it returns, because the energy flows continuously away down the line. Attaching an infinite string to an oscillator supplies Module 02’s damping rate $\gamma$ purely by geometry rather than friction.
+
+In the Python laboratory, plotting $-T y_x$ against $y_t$ across every grid point of a simulated right-moving pulse falls onto a straight line of slope $+0.199991\,\mathrm{kg\,s^{-1}}$ against the exact $\sqrt{T\mu} = 0.2\,\mathrm{kg\,s^{-1}}$; a left-moving pulse gives $-0.199991\,\mathrm{kg\,s^{-1}}$, where the minus sign marks the direction of energy transport rather than a different medium. Notice also that $T$ and $\mu$ are two separate knobs, so wave speed $v = \sqrt{T/\mu}$ and impedance $Z = \sqrt{T\mu}$ are *independent* physical combinations. On a single continuous string they become locked together only because static equilibrium enforces one tension $T$ across the knot, making $Z_2/Z_1 = \sqrt{\mu_2/\mu_1} = v_1/v_2$.
+
+**The junction: two conditions and nothing else.** Join medium $1$ ($x < 0$, impedance $Z_1$) to medium $2$ ($x > 0$, impedance $Z_2$) at $x = 0$, and send a harmonic wave in from the left using the course phasor convention:
+
+$$
+y_{\mathrm{inc}} = \Real\!\left[A\,e^{\ii(k_1 x - \omega t)}\right], \qquad y_{\mathrm{ref}} = \Real\!\left[r A\,e^{\ii(-k_1 x - \omega t)}\right], \qquad y_{\mathrm{tr}} = \Real\!\left[t A\,e^{\ii(k_2 x - \omega t)}\right]
+$$
+
+All three waves share the exact same angular frequency $\omega$ — the knot is driven at the frequency fed to it, and nothing about the junction varies in time — so the wavenumbers adjust instead via $k_{1,2} = \omega/v_{1,2}$. Frequency stays fixed across a boundary; wavelength adjusts.
+
+Two physical statements at $x = 0$ determine the displacement <Term id="reflection-coefficient">reflection coefficient</Term> $r$ and <Term id="transmission-coefficient">transmission coefficient</Term> $t$ uniquely:
+
+1. **The string is unbroken ($y$ is continuous at $x = 0$):** matching $y_{\mathrm{inc}}(0,t) + y_{\mathrm{ref}}(0,t) = y_{\mathrm{tr}}(0,t)$ and cancelling $A e^{-\ii\omega t}$ gives $1 + r = t$.
+2. **The knot is massless (transverse force $-T y_x$ is continuous at $x = 0$):** a point with zero mass cannot sustain a net force, so $-T\partial_x(y_{\mathrm{inc}} + y_{\mathrm{ref}}) = -T\partial_x y_{\mathrm{tr}}$ at $x = 0$. Differentiating brings down $+\ii k_1$ on the incident wave, $-\ii k_1$ on the reflected wave, and $+\ii k_2$ on the transmitted wave, yielding $T k_1(1 - r) = T k_2 t$. Substituting $k_j = \omega/v_j$ and $Z_j = T/v_j$ turns this directly into $Z_1(1 - r) = Z_2 t$ — a form that survives unchanged even in acoustics, transmission lines, and optics where there is no string tension $T$.
+
+Substituting $t = 1 + r$ into $Z_1(1 - r) = Z_2(1 + r)$ yields $(Z_1 - Z_2) = (Z_1 + Z_2)r$, solving the junction completely:
+
+<Formula tex="r = \frac{Z_1 - Z_2}{Z_1 + Z_2}, \qquad t = \frac{2Z_1}{Z_1 + Z_2}, \qquad 1 + r = t" label="Displacement reflection and transmission coefficients at a junction" />
+
+Both coefficients are purely real at a lossless junction: a wave can return either exactly in phase ($r > 0$) or exactly out of phase ($r < 0$), never at an intermediate phase angle. And the identity $1 + r = t$ is the first boundary condition itself — keep it as a permanent sanity check on every pair of numbers claiming to be $r$ and $t$. Look at what the sign of $r$ says:
+
+- **$Z_2 > Z_1$ (harder far side):** $r < 0$ (inverted echo) and $0 < t < 1$ (smaller transmitted pulse).
+- **$Z_2 < Z_1$ (softer far side):** $r > 0$ (upright echo) and $1 < t < 2$ (taller transmitted pulse).
+- **$Z_2 = Z_1$ (matched):** $r = 0$ and $t = 1$ (no echo at all).
+
+Notice that $t$ is strictly positive for every finite nonzero pair of impedances: the far side always moves in the same direction the incoming wave pushed it. Only the reflected echo can change sign, and it flips sign exactly once, at $Z_2 = Z_1$.
+
+**The wall and the free end were never special.** Take the two extreme limits of the exact same formulas:
+
+$$
+Z_2 \to \infty \;\Longrightarrow\; r \to -1, \quad t \to 0; \qquad\qquad Z_2 \to 0 \;\Longrightarrow\; r \to +1, \quad t \to 2
+$$
+
+A fixed wall is simply an infinitely hard far medium ($Z_2 \to \infty$): the endpoint displacement $A(1 + r) = 0$ vanishes for all $t$, and Newton’s third law explains the inversion physically — the rising string pulls upward on the wall, the rigid wall kicks back downward with an equal opposite force, and that downward kick propagates away as the inverted echo. A free sliding ring is the opposite limit ($Z_2 \to 0$), where the far side offers zero transverse resistance: the reflected pulse returns upright ($r = +1$), the slope vanishes at the ring ($Z_1(1 - r) = 0$), and incoming plus outgoing pulses stack at the ring to produce the momentary $2A$ overshoot you saw in Figure 10.1a.
+
+</Explain>
+
+</Spread>
+
+<Spread
+  fig="fig-10-1b"
+  n="10.1b"
+  caption="Amplitude coefficients $r$, $t$ (top) and power fractions $R = r^2$, $T = (Z_2/Z_1)t^2$ (bottom) plotted against the logarithmic impedance ratio $Z_2/Z_1$. Notice that $t$ rises smoothly toward $2$ as $Z_2/Z_1 \to 0$, yet the transmitted power $T$ drops back toward $0$ and $R + T = 1$ holds identically everywhere, symmetric under $Z_2/Z_1 \leftrightarrow Z_1/Z_2$."
+  figure={ImpedanceCurves}
+  figureProps={{ zRatio: 0.1, tasks: ['energy-bookkeeping', 'matched-junction', 'direction-symmetry'] }}
+>
+
+<Explain title="Energy conservation, impedance matching, and one universal table" id="energy-and-matching">
+
+**The energy ledger — and the factor that settles the $t > 1$ paradox.** A transmitted pulse taller than the incident pulse looks like free energy until you track power instead of displacement. Module 09 established that a sinusoidal travelling wave carries time-averaged <Term id="energy-flux">energy flux</Term> $\langle P\rangle = \frac{1}{2}\mu v\omega^2|A|^2 = \frac{1}{2}Z\omega^2|A|^2$. All three waves share the same $\omega$, so dividing reflected and transmitted powers by the incident power cancels $\frac{1}{2}\omega^2|A|^2$. For the reflected wave, $Z_1$ cancels too because it travels back in medium $1$; for the transmitted wave, $Z_2$ replaces $Z_1$:
+
+<Formula tex="R = r^2 = \left(\frac{Z_1 - Z_2}{Z_1 + Z_2}\right)^2, \qquad T = \frac{Z_2}{Z_1}\,t^2 = \frac{4 Z_1 Z_2}{(Z_1 + Z_2)^2}, \qquad R + T = 1" label="Power reflection and transmission coefficients and exact energy balance" />
+
+Check the sum algebraically:
+
+$$
+R + T = \frac{(Z_1 - Z_2)^2}{(Z_1 + Z_2)^2} + \frac{Z_2}{Z_1}\cdot\frac{4 Z_1^2}{(Z_1 + Z_2)^2} = \frac{(Z_1 - Z_2)^2 + 4 Z_1 Z_2}{(Z_1 + Z_2)^2} = \frac{(Z_1 + Z_2)^2}{(Z_1 + Z_2)^2} = 1
+$$
+
+Energy conservation was never imposed on the junction! It dropped out automatically from continuity of displacement and continuity of force — the strongest possible proof that those two conditions are the exact lossless physics of the knot. Even better, the same result holds for *arbitrary non-sinusoidal pulses* without mentioning frequency: using Module 09’s instantaneous flux $P = -T y_x y_t = Z y_t^2$ for a one-way travelling wave, the total energies integrated over separated pulses are
+
+$$
+E_{\mathrm{inc}} = Z_1\!\int (y_t^{\mathrm{inc}})^2\,\mathrm{d}t, \qquad E_{\mathrm{ref}} = Z_1 r^2\!\int (y_t^{\mathrm{inc}})^2\,\mathrm{d}t, \qquad E_{\mathrm{tr}} = Z_2 t^2\!\int (y_t^{\mathrm{inc}})^2\,\mathrm{d}t
+$$
+
+Dividing by $E_{\mathrm{inc}}$ yields $R = r^2$ and $T = (Z_2/Z_1)t^2$ identically for any pulse shape, which is why the laboratory can weigh Gaussian pulses on a grid and still recover $R + T = 1$ to $10^{-6}$ (with the tiny mismatch against the exact $10^{-15}$ algebra closing at second order $O(\Delta x^2)$ as the grid refines).
+
+<Step fig="fig-10-1b" set={{ zRatio: 0.1 }} id="energy-bookkeeping">
+
+**Taller and weaker at the same time ($Z_2/Z_1 = 0.10$, $\mu_2/\mu_1 = 0.01$).** Slide to $Z_2/Z_1 = 0.10$, where medium $2$ is a hundred times lighter than medium $1$. Here $r = +9/11 \approx +0.818$ and $t = 20/11 \approx 1.818$ — the transmitted pulse stands nearly twice as tall as the incident one. Yet read the bottom panel: $R = 81/121 \approx 0.669$ bounces back and only $T = 0.10 \times (1.818)^2 = 40/121 \approx 0.331$ crosses, with $R + T = 1.000$. There is no paradox: $r$ and $t$ answer “how far does the string move?”, whereas $R$ and $T$ answer “where did the joules go?”. The light string is ten times cheaper in impedance to move, so swinging $1.82$ times higher still costs only a third of the incident power. Confusing $t^2$ with $T$ by omitting the flux factor $Z_2/Z_1$ is this module’s classic trap.
+
+</Step>
+
+<Step fig="fig-10-1b" set={{ zRatio: 1 }} id="matched-junction">
+
+**The matched junction ($Z_2/Z_1 = 1$).** Right at $Z_2/Z_1 = 1$, $r$ crosses zero, $t = 1$, $R = 0$, and $T = 1.000$: every joule crosses with no echo. Notice what the matching condition actually demands: **equal impedance** $Z_1 = Z_2$, not equal wave speed $v_1 = v_2$. Whenever a system has two independent parameters (such as fluid density $\rho$ and sound speed $c$, or transmission-line inductance $L'$ and capacitance $C'$), two media can share the exact same wave speed $v$ yet differ in $Z$ and reflect strongly — or differ in $v$ while matching $Z$ and transmit without a trace of reflection.
+
+</Step>
+
+<Step fig="fig-10-1b" set={{ zRatio: 2 }} id="direction-symmetry">
+
+**Direction symmetry of power ($Z_2/Z_1 = 2$ vs. $Z_2/Z_1 = 0.5$).** Compare $Z_2/Z_1 = 2$ on the right of the log plot ($r = -0.333$, $t = 0.667$) with its mirror point $Z_2/Z_1 = 0.5$ on the left ($r = +0.333$, $t = 1.333$). Swapping which side the wave starts from flips the sign of $r$ and changes $t$ by a factor of two, yet $R = (Z_1 - Z_2)^2/(Z_1 + Z_2)^2 = 0.111$ and $T = 4Z_1 Z_2/(Z_1 + Z_2)^2 = 0.889$ are completely symmetric under $Z_1 \leftrightarrow Z_2$. Energy transmission across a lossless boundary never cares which direction the wave is travelling.
+
+</Step>
+
+**Matching two media: direct matching and quarter-wave layers.** Achieving $r = 0$ directly requires $Z_1 = Z_2$. In medical ultrasound, a thin film of water-based gel ($Z \approx 1.5\,\mathrm{MRayl}$) displaces the microscopic air gap ($410\,\mathrm{Rayl}$) between transducer and soft tissue ($1.6\,\mathrm{MRayl}$), collapsing the reflection from $99.9\%$ to under $0.2\%$. In RF electronics, terminating a $50\,\Omega$ coaxial cable with a $50\,\Omega$ resistor makes the end look electrically indistinguishable from an infinitely long cable, absorbing pulses with zero echo.
+
+What if both media $Z_1$ and $Z_3$ are fixed by nature — air and glass, or a horn and a room — so you cannot change either one? You insert a third intermediate layer of impedance $Z_2$ and thickness $d$. Making the layer one quarter of the wavelength *inside the layer* ($d = \lambda_2/4$) gives the second reflection a round-trip path of $2d = \lambda_2/2$, putting it $\pi$ radians out of phase with the front-face reflection. Choosing $Z_2$ so the two interface reflections share the same size, $r_{12} = r_{23}$, forces $(Z_1 - Z_2)/(Z_1 + Z_2) = (Z_2 - Z_3)/(Z_2 + Z_3) \implies Z_2^2 = Z_1 Z_3$ (and summing all multiple reflections inside the layer confirms that cancellation at $d = \lambda_2/4$ is exact):
+
+<Formula tex="Z_2 = \sqrt{Z_1 Z_3}, \qquad d = \frac{\lambda_2}{4}" label="Quarter-wave impedance-matching layer (geometric mean impedance and quarter-wavelength thickness)" />
+
+At the design frequency, the two equal, opposite-sign reflections cancel completely ($R = 0$). Because the thickness condition $d = \lambda_2/4$ holds exactly at one wavelength, a broadband pulse retains a tiny residual echo — in the laboratory’s $9:1$ density step, $R$ drops from $0.2504$ to $0.0077$, thirty-two times weaker, and on a camera lens optimised for green light the small residual at red and blue creates the faint purple tint you see on coated glass.
+
+**One impedance table across four domains of physics.** Impedance is never merely a string parameter; in every linear wave system it is the ratio of the force-like field to the velocity-like field, and the junction formulas $r$, $t$, $R$, $T$ carry over intact:
+
+| Physical system | Displacement-like variable | Force-like variable | Wave impedance $Z$ |
+|---|---|---|---|
+| Taut string | Transverse displacement $y$ | Transverse force $-T y_x$ | $Z = \sqrt{T\mu} = \mu v = T/v$ |
+| Sound in a fluid | Particle displacement $\xi$ | Acoustic pressure $p$ | $Z = \rho c$ |
+| Transmission line | Charge $q$ (current $I = \dot{q}$) | Voltage $V$ | $Z = \sqrt{L'/C'}$ |
+| Light (normal incidence) | Magnetic field $H$ (velocity-like) | Electric field $E$ | $Z = \sqrt{\mu_0/\varepsilon} = Z_0/n$ |
+
+<Note>
+
+**Two subtleties worth banking for later modules:** (1) *Light’s index slot:* Electromagnetic impedance *falls* as refractive index rises, $Z = Z_0/n$, yet Module 18’s normal-incidence Fresnel amplitude reflection for the electric field reads $r = (n_1 - n_2)/(n_1 + n_2)$ — putting $n$ in the exact slot where $Z$ sits here. Both are true: $E$ is the *force-like* member of the $(E, H)$ pair, whereas a string’s $y$ is the *displacement-like* member. Switching from the displacement-like variable to the force-like variable flips the mismatch ratio $Z \to 1/Z$ (equivalently $\zeta \to 1/\zeta$), and the two inversions ($Z \propto 1/n$ and $Z \to 1/Z$) cancel into one identical formula. (2) *Measuring $r$ through noise:* In the laboratory, adding $5\%$ Gaussian detector noise to a reflected pulse at $r = -0.3333$ and estimating $r$ by linear template projection recovers $-0.3355 \pm 0.0009$ over $64$ frames, whereas simply picking the peak excursion in the window gives $-0.4311 \pm 0.0029$ — biased $29\%$ away from zero because taking a maximum is nonlinear and always hunts for the noise’s biggest spike (the same nonlinear estimator trap Module 09 exposed in a noisy wattmeter).
+
+</Note>
+
+</Explain>
+
+</Spread>
+
+<Page>
+
+<Example id="ex-10-1-1" title="Heavy-to-light string junction: amplitudes, energy balance, and direction reversal">
+
+A heavy string of linear mass density $\mu_1 = 0.040\,\mathrm{kg\,m^{-1}}$ is knotted to a lighter string of density $\mu_2 = 0.010\,\mathrm{kg\,m^{-1}}$ under a common tension $T = 16.0\,\mathrm{N}$. A travelling pulse of peak displacement $A = 12.0\,\mathrm{mm}$ arrives at the knot from the heavy side.
+
+(a) Calculate the wave speeds $v_1, v_2$, the impedances $Z_1, Z_2$, the displacement coefficients $r, t$, and the reflected and transmitted peak amplitudes, checking $1 + r = t$.
+
+(b) Compute the reflected and transmitted power fractions $R$ and $T$, verify $R + T = 1$, and determine $r', t', R', T'$ if the same pulse approaches the exact same knot from the light side instead.
+
+<Solution>
+
+**Given:** $\mu_1 = 0.040\,\mathrm{kg\,m^{-1}}$, $\mu_2 = 0.010\,\mathrm{kg\,m^{-1}}$, $T = 16.0\,\mathrm{N}$, $A = 12.0\,\mathrm{mm}$.
+
+**General law:** $v_i = \sqrt{T/\mu_i}$, $Z_i = \sqrt{T\mu_i}$; at a massless unbroken junction, $r = (Z_1 - Z_2)/(Z_1 + Z_2)$, $t = 2Z_1/(Z_1 + Z_2) = 1 + r$, $R = r^2$, and $T = (Z_2/Z_1)t^2$.
+
+**Symbolic result:**
+
+$$
+\frac{Z_2}{Z_1} = \sqrt{\frac{\mu_2}{\mu_1}}, \qquad r = \frac{1 - Z_2/Z_1}{1 + Z_2/Z_1}, \qquad t = \frac{2}{1 + Z_2/Z_1}, \qquad R = r^2, \qquad T = \frac{Z_2}{Z_1}\,t^2
+$$
+
+**Limit check:** setting $\mu_2 = \mu_1$ gives $Z_2/Z_1 = 1$, $r = 0$, $t = 1$, $R = 0$, $T = 1$ (no junction, complete transmission). Sending $\mu_2 \to 0$ gives $Z_2/Z_1 \to 0$, $r \to +1$, $t \to 2$, $R \to 1$, $T \to 0$ (free end); sending $\mu_2 \to \infty$ gives $r \to -1$, $t \to 0$, $R \to 1$, $T \to 0$ (fixed wall).
+
+**Units:** $Z_i = \sqrt{T\mu_i}$ has units $\sqrt{(\mathrm{kg\,m\,s^{-2}})(\mathrm{kg\,m^{-1}})} = \mathrm{kg\,s^{-1}}$; $r$, $t$, $R$, and $T$ are dimensionless; amplitudes are in $\mathrm{mm}$.
+
+**Substitution:**
+
+(a) The speeds and impedances are $v_1 = \sqrt{16.0/0.040} = 20.0\,\mathrm{m\,s^{-1}}$, $v_2 = \sqrt{16.0/0.010} = 40.0\,\mathrm{m\,s^{-1}}$, $Z_1 = \sqrt{16.0 \times 0.040} = 0.80\,\mathrm{kg\,s^{-1}}$, and $Z_2 = \sqrt{16.0 \times 0.010} = 0.40\,\mathrm{kg\,s^{-1}}$, so $Z_2/Z_1 = 0.50$. Thus $r = (0.80 - 0.40)/(0.80 + 0.40) = +1/3 \approx +0.333$ and $t = 2(0.80)/(0.80 + 0.40) = 4/3 \approx 1.333$. Sanity check: $1 + r = 1 + 1/3 = 4/3 = t$. The reflected pulse returns **upright** with amplitude $A_{\mathrm{ref}} = rA = (+1/3)(12.0\,\mathrm{mm}) = +4.0\,\mathrm{mm}$, and the transmitted pulse crosses **taller** with amplitude $A_{\mathrm{tr}} = tA = (4/3)(12.0\,\mathrm{mm}) = +16.0\,\mathrm{mm}$.
+
+(b) The power fractions are $R = (1/3)^2 = 1/9 \approx 0.111$ and $T = (0.40/0.80)(4/3)^2 = (1/2)(16/9) = 8/9 \approx 0.889$, confirming $R + T = 1/9 + 8/9 = 1$. Reversing the direction swaps $Z_1$ and $Z_2$ (ratio $2.0$ instead of $0.50$), giving $r' = (0.40 - 0.80)/1.20 = -1/3$ (inverted echo) and $t' = 2(0.40)/1.20 = 2/3$ (shorter transmitted pulse), while the power fractions stay strictly unchanged: $R' = (-1/3)^2 = 1/9$ and $T' = 2(2/3)^2 = 8/9$.
+
+**Result:** (a) $v_1 = 20.0\,\mathrm{m\,s^{-1}}$, $v_2 = 40.0\,\mathrm{m\,s^{-1}}$, $Z_1 = 0.80\,\mathrm{kg\,s^{-1}}$, $Z_2 = 0.40\,\mathrm{kg\,s^{-1}}$, $r = +1/3$, $t = 4/3$, $A_{\mathrm{ref}} = +4.0\,\mathrm{mm}$ (upright), $A_{\mathrm{tr}} = +16.0\,\mathrm{mm}$; (b) $R = 1/9$, $T = 8/9$ ($R + T = 1$); from the light side, $r' = -1/3$, $t' = 2/3$, with identical $R' = 1/9$ and $T' = 8/9$.
+
+</Solution>
+
+</Example>
+
+<Example id="ex-10-1-2" title="Extreme mismatch (Z2/Z1 = 0.10): reconciling a taller pulse with lower energy">
+
+A heavy cord ($\mu_1 = 0.100\,\mathrm{kg\,m^{-1}}$) is joined to a very light thread ($\mu_2 = 0.0010\,\mathrm{kg\,m^{-1}}$) under tension $T = 10.0\,\mathrm{N}$. A pulse of peak height $A = 5.0\,\mathrm{mm}$ and spatial width $w_1 = 0.20\,\mathrm{m}$ arrives from the heavy cord.
+
+(a) Compute $Z_2/Z_1$, the amplitude coefficients $r$ and $t$, the transmitted peak height $A_{\mathrm{tr}}$, and the power fractions $R$ and $T$.
+
+(b) Compute the spatial width $w_2$ and the peak energy-density ratio $u_{\mathrm{tr}}/u_{\mathrm{inc}}$ of the transmitted pulse, and show quantitatively how a pulse $1.82$ times taller still carries only $33.1\%$ of the incident energy.
+
+<Solution>
+
+**Given:** $\mu_1 = 0.100\,\mathrm{kg\,m^{-1}}$, $\mu_2 = 0.0010\,\mathrm{kg\,m^{-1}}$, $T = 10.0\,\mathrm{N}$, $A = 5.0\,\mathrm{mm}$, $w_1 = 0.20\,\mathrm{m}$.
+
+**General law:** $Z = \sqrt{T\mu}$, $v = \sqrt{T/\mu}$; a pulse crossing a junction preserves its duration $\tau = w_1/v_1 = w_2/v_2$, so $w_2/w_1 = v_2/v_1$; in a travelling wave $u = \mu y_t^2$ and total energy scales as $E \propto u\,w$.
+
+**Symbolic result:**
+
+$$
+r = \frac{1 - \zeta}{1 + \zeta}, \qquad t = \frac{2}{1 + \zeta}, \qquad \frac{w_2}{w_1} = \frac{v_2}{v_1} = \frac{1}{\zeta}, \qquad \frac{E_{\mathrm{tr}}}{E_{\mathrm{inc}}} = \frac{u_{\mathrm{tr}} w_2}{u_{\mathrm{inc}} w_1} = \left(\frac{\mu_2}{\mu_1}\,t^2\right)\!\left(\frac{v_2}{v_1}\right) = \zeta\,t^2 \qquad \left(\zeta \equiv \frac{Z_2}{Z_1}\right)
+$$
+
+**Limit check:** as $\zeta \to 0$ (free end), $t \to 2$, $w_2/w_1 \to \infty$, and $u_{\mathrm{tr}}/u_{\mathrm{inc}} = \zeta^2 t^2 \to 0$ faster than $w_2$ grows, driving $T = \zeta t^2 \to 0$ even while peak height approaches $2A$.
+
+**Units:** $\zeta = Z_2/Z_1$, $r$, $t$, $R$, $T$, and $u_{\mathrm{tr}}/u_{\mathrm{inc}}$ are dimensionless; $A_{\mathrm{tr}}$ is in $\mathrm{mm}$ and $w_2$ in $\mathrm{m}$.
+
+**Substitution:**
+
+(a) Here $v_1 = \sqrt{10.0/0.100} = 10.0\,\mathrm{m\,s^{-1}}$, $v_2 = \sqrt{10.0/0.0010} = 100\,\mathrm{m\,s^{-1}}$, $Z_1 = 1.00\,\mathrm{kg\,s^{-1}}$, and $Z_2 = 0.100\,\mathrm{kg\,s^{-1}}$, giving $\zeta = Z_2/Z_1 = 0.10$. Therefore $r = 0.90/1.10 = 9/11 \approx +0.818$ and $t = 2.00/1.10 = 20/11 \approx 1.818$, so the transmitted peak reaches $A_{\mathrm{tr}} = (20/11)(5.0\,\mathrm{mm}) = 9.09\,\mathrm{mm}$. The power fractions are $R = (9/11)^2 = 81/121 \approx 0.669$ and $T = 0.10 \times (20/11)^2 = 40/121 \approx 0.331$, summing to $(81 + 40)/121 = 1$.
+
+(b) Because the pulse takes the same transit duration $\tau = w_1/v_1 = 0.020\,\mathrm{s}$ to cross the knot on both sides, it stretches tenfold in space to $w_2 = w_1(v_2/v_1) = 0.20 \times 10 = 2.0\,\mathrm{m}$. Meanwhile its transverse velocity scales by $t$, so its energy density $u = \mu y_t^2$ scales by $(\mu_2/\mu_1) t^2 = 0.01 \times (20/11)^2 = 4/121 \approx 0.0331$ — just $3.31\%$ of the incident energy density! Multiplying this $30$-times sparser energy density by the $10$-times greater pulse length gives $E_{\mathrm{tr}}/E_{\mathrm{inc}} = 0.03306 \times 10 = 0.331 = T$. The taller pulse is cheaper to lift because the thread’s mass density is $100$ times smaller.
+
+**Result:** (a) $Z_2/Z_1 = 0.10$, $r = +0.818$, $t = 1.818$, $A_{\mathrm{tr}} = 9.09\,\mathrm{mm}$, $R = 0.669$, $T = 0.331$; (b) $w_2 = 2.0\,\mathrm{m}$ ($10\times$ wider) and $u_{\mathrm{tr}}/u_{\mathrm{inc}} = 0.0331$, multiplying to $T = 0.331$ with $R + T = 1$.
+
+</Solution>
+
+</Example>
+
+<Example id="ex-10-1-3" title="Medical ultrasound: air gap blackout versus coupling gel">
+
+In diagnostic ultrasound, soft biological tissue has acoustic impedance $Z_{\mathrm{t}} = 1.6 \times 10^6\,\mathrm{kg\,m^{-2}\,s^{-1}}$ ($1.6\,\mathrm{MRayl}$), whereas air has $Z_{\mathrm{a}} = 410\,\mathrm{kg\,m^{-2}\,s^{-1}}$ ($410\,\mathrm{Rayl}$). Water-based ultrasound gel has $Z_{\mathrm{g}} = 1.5 \times 10^6\,\mathrm{kg\,m^{-2}\,s^{-1}}$ ($1.5\,\mathrm{MRayl}$).
+
+(a) Calculate the power reflection $R$ and transmission $T$ at a direct tissue–air boundary (normal incidence), and explain why even a thin air gap turns an ultrasound screen completely black.
+
+(b) Replace the air gap with ultrasound gel and recalculate $r$, $R$, and $T$ at the gel–tissue interface.
+
+<Solution>
+
+**Given:** $Z_{\mathrm{t}} = 1.6 \times 10^6\,\mathrm{Rayl}$, $Z_{\mathrm{a}} = 410\,\mathrm{Rayl}$, $Z_{\mathrm{g}} = 1.5 \times 10^6\,\mathrm{Rayl}$.
+
+**General law:** acoustic waves at normal incidence obey the exact same junction power formulas $R = [(Z_1 - Z_2)/(Z_1 + Z_2)]^2$ and $T = 4 Z_1 Z_2/(Z_1 + Z_2)^2$ with $Z = \rho c$.
+
+**Symbolic result:**
+
+$$
+T = \frac{4 Z_1 Z_2}{(Z_1 + Z_2)^2} \approx \frac{4 Z_2}{Z_1} \qquad (Z_2 \ll Z_1), \qquad R = 1 - T = \left(\frac{Z_1 - Z_2}{Z_1 + Z_2}\right)^2
+$$
+
+**Limit check:** as $Z_2/Z_1 \to 0$ (vacuum or extreme density contrast), $T \approx 4 Z_2/Z_1 \to 0$ and $R \to 1$ (total reflection). As $Z_{\mathrm{g}} \to Z_{\mathrm{t}}$, $r \to 0$, $R \to 0$, and $T \to 1$ (perfect acoustic window).
+
+**Units:** acoustic impedance $Z = \rho c$ has units $(\mathrm{kg\,m^{-3}})(\mathrm{m\,s^{-1}}) = \mathrm{kg\,m^{-2}\,s^{-1}} \equiv 1\,\mathrm{Rayl}$; $r$, $R$, and $T$ are dimensionless.
+
+**Substitution:**
+
+(a) Because $Z_{\mathrm{a}}/Z_{\mathrm{t}} = 410 / (1.6 \times 10^6) = 2.56 \times 10^{-4} \ll 1$, the transmitted power fraction across one air–tissue boundary is $T_{\mathrm{ta}} = 4(1.6 \times 10^6)(410) / (1.60041 \times 10^6)^2 = 1.024 \times 10^{-3} \approx 0.10\%$, leaving $R_{\mathrm{ta}} = 1 - T_{\mathrm{ta}} = 0.99898 \approx 99.90\%$ reflected. Worse, a pulse must cross the air layer *twice* (entering the body and returning as an echo to the probe), transmitting only $T_{\mathrm{ta}}^2 \approx 10^{-6}$ — one millionth of the signal power — so the display is black.
+
+(b) With gel displacing the air, the displacement reflection coefficient at the gel–tissue interface is $r_{\mathrm{gt}} = (1.5 - 1.6)/(1.5 + 1.6) = -0.1/3.1 = -0.0323$. Squaring gives $R_{\mathrm{gt}} = (-0.0323)^2 = 1.04 \times 10^{-3} \approx 0.10\%$, and $T_{\mathrm{gt}} = 1 - R_{\mathrm{gt}} = 0.9990 = 99.90\%$ of the acoustic power enters the tissue cleanly.
+
+**Result:** (a) air–tissue gives $R = 99.90\%$ and $T = 0.10\%$ (two-way transmission $\sim 10^{-6}$, causing a black image); (b) gel–tissue gives $r = -0.0323$, $R = 0.10\%$, and $T = 99.90\%$.
+
+</Solution>
+
+</Example>
+
+<Example id="ex-10-1-4" title="Equal wave speed does not guarantee zero reflection">
+
+Two immiscible liquids share the exact same sound speed $c_1 = c_2 = 1500\,\mathrm{m\,s^{-1}}$, but have mass densities $\rho_1 = 1000\,\mathrm{kg\,m^{-3}}$ and $\rho_2 = 1500\,\mathrm{kg\,m^{-3}}$.
+
+(a) Compute the acoustic impedances $Z_1, Z_2$, the displacement reflection coefficient $r$, and the power fractions $R$ and $T$ for a sound wave incident normally from liquid $1$ onto liquid $2$, confirming that reflection occurs even though $c_1 = c_2$ and the wavelength does not change.
+
+(b) Contrast this with two strings of different densities $\mu_1 \neq \mu_2$ knotted together under equilibrium: explain why someone cannot make the string junction echo-free by pulling harder on one side, whereas two fluids or two coaxial cables *can* decouple impedance from wave speed.
+
+<Solution>
+
+**Given:** $c_1 = c_2 = 1500\,\mathrm{m\,s^{-1}}$, $\rho_1 = 1000\,\mathrm{kg\,m^{-3}}$, $\rho_2 = 1500\,\mathrm{kg\,m^{-3}}$.
+
+**General law:** acoustic impedance is $Z = \rho c$; zero reflection requires $Z_1 = Z_2$ (not $c_1 = c_2$), with $r = (Z_1 - Z_2)/(Z_1 + Z_2)$ and $R = r^2$.
+
+**Symbolic result:**
+
+$$
+\frac{Z_2}{Z_1} = \frac{\rho_2 c_2}{\rho_1 c_1} = \frac{\rho_2}{\rho_1} \qquad (c_1 = c_2), \qquad r = \frac{\rho_1 - \rho_2}{\rho_1 + \rho_2}, \qquad R = \left(\frac{\rho_1 - \rho_2}{\rho_1 + \rho_2}\right)^2
+$$
+
+**Limit check:** if $\rho_2 = \rho_1$ as well as $c_2 = c_1$, then $Z_2 = Z_1$ and $r = 0$, $R = 0$. Conversely, if $\rho_2 c_2 = \rho_1 c_1$ even with $c_2 \neq c_1$ (a denser, slower liquid matching a lighter, faster one), $Z_2 = Z_1$ and $R = 0$ despite a sharp change in wave speed and wavelength!
+
+**Units:** $Z = \rho c$ is in $\mathrm{kg\,m^{-2}\,s^{-1}}$ ($\mathrm{Rayl}$); $r$, $R$, and $T$ are dimensionless.
+
+**Substitution:**
+
+(a) The impedances are $Z_1 = (1000)(1500) = 1.50 \times 10^6\,\mathrm{Rayl}$ and $Z_2 = (1500)(1500) = 2.25 \times 10^6\,\mathrm{Rayl}$ ($Z_2/Z_1 = 1.50$). Thus $r = (1.50 - 2.25)/(1.50 + 2.25) = -0.75/3.75 = -0.200$, giving $R = (-0.200)^2 = 0.040 = 4.0\%$ and $T = 1 - R = 0.960 = 96.0\%$. Even though the wave speed and wavelength ($\lambda = c/f$) are strictly unchanged across the boundary, $4.0\%$ of the acoustic power reflects because the second fluid has $50\%$ higher impedance.
+
+(b) On a string at static equilibrium, horizontal force balance at the knot forces the tension $T$ to be identical on both sides — if you pull harder on one end, the entire string tightens together (or the knot accelerates). With $T_1 = T_2 = T$, matching $Z_1 = Z_2$ ($\sqrt{T\mu_1} = \sqrt{T\mu_2}$) forces $\mu_1 = \mu_2$, leaving no junction at all. By contrast, two fluids have separate bulk moduli $B_i$ and densities $\rho_i$ (so $c = \sqrt{B/\rho}$ and $Z = \sqrt{B\rho}$ vary independently), and two cables have separate $L'_i$ and $C'_i$ (so $v = 1/\sqrt{L' C'}$ and $Z = \sqrt{L'/C'}$ vary independently).
+
+**Result:** (a) $Z_1 = 1.50\,\mathrm{MRayl}$, $Z_2 = 2.25\,\mathrm{MRayl}$, $r = -0.200$, $R = 4.0\%$, $T = 96.0\%$ despite $c_1 = c_2$; (b) equal tension locks $Z$ to $\mu$ on one string, whereas fluids and transmission lines set $v$ and $Z$ independently.
+
+</Solution>
+
+</Example>
+
+<Example id="ex-10-1-5" title="Quarter-wave anti-reflection coating on a camera lens">
+
+Light of vacuum wavelength $\lambda_0 = 550\,\mathrm{nm}$ (green light near the centre of the visible spectrum) strikes a glass camera lens ($n_3 = 1.50$) normally from air ($n_1 = 1.00$).
+
+(a) Calculate the bare air–glass power reflectance $R_0$ per surface using the normal-incidence Fresnel formula $r = (n_1 - n_3)/(n_1 + n_3)$.
+
+(b) Find the ideal index $n_2$ and physical thickness $d$ of a single quarter-wave anti-reflection coating that reduces reflectance to zero at $\lambda_0 = 550\,\mathrm{nm}$. Then evaluate the actual minimum reflectance achievable with magnesium fluoride ($\mathrm{MgF_2}$, $n_2' = 1.38$), the lowest-index durable optical coating available.
+
+<Solution>
+
+**Given:** $n_1 = 1.00$, $n_3 = 1.50$, $\lambda_0 = 550\,\mathrm{nm}$; real coating $n_2' = 1.38$.
+
+**General law:** at normal incidence $R_0 = [(n_1 - n_3)/(n_1 + n_3)]^2$; a quarter-wave layer ($d = \lambda_2/4 = \lambda_0/(4n_2)$) has minimum reflectance $R_{\min} = [(n_1 n_3 - n_2^2)/(n_1 n_3 + n_2^2)]^2$, vanishing identically when $n_2 = \sqrt{n_1 n_3}$.
+
+**Symbolic result:**
+
+$$
+R_0 = \left(\frac{n_1 - n_3}{n_1 + n_3}\right)^2, \qquad n_2 = \sqrt{n_1 n_3}, \qquad d = \frac{\lambda_0}{4 n_2}, \qquad R_{\min} = \left(\frac{n_1 n_3 - n_2'^2}{n_1 n_3 + n_2'^2}\right)^2
+$$
+
+**Limit check:** setting $n_2' = n_1$ (no coating) or $n_2' = n_3$ (coating indistinguishable from glass) collapses $R_{\min}$ directly back to $R_0 = [(n_1 - n_3)/(n_1 + n_3)]^2$, while $n_2' = \sqrt{n_1 n_3}$ sets the numerator $n_1 n_3 - n_2'^2 = 0$ and gives $R_{\min} = 0$.
+
+**Units:** refractive indices $n_i$ and reflectances $R_0, R_{\min}$ are dimensionless; thickness $d$ carries the same length unit ($\mathrm{nm}$) as $\lambda_0$.
+
+**Substitution:**
+
+(a) At the bare air–glass surface, $r_0 = (1.00 - 1.50)/(1.00 + 1.50) = -0.200$, so $R_0 = (-0.200)^2 = 0.040 = 4.0\%$ of the incident power reflects at each air–glass surface (across a multi-element camera lens with ten surfaces, uncoated reflections would waste a third of the light and wash out contrast).
+
+(b) Exact cancellation requires $n_2 = \sqrt{1.00 \times 1.50} = \sqrt{1.50} \approx 1.225$, with quarter-wave thickness $d = 550\,\mathrm{nm}/(4 \times 1.225) = 112\,\mathrm{nm}$ (about one-fifth of a green wavelength). Using practical $\mathrm{MgF_2}$ ($n_2' = 1.38$, thickness $d' = 550/(4 \times 1.38) = 99.6\,\mathrm{nm}$), we have $n_2'^2 = 1.9044$ against $n_1 n_3 = 1.50$, yielding $R_{\min} = [(1.50 - 1.9044)/(1.50 + 1.9044)]^2 = (-0.4044/3.4044)^2 \approx 0.0141 = 1.4\%$ — nearly a threefold drop in glare at green light, leaving red and blue slightly less cancelled and giving the lens its characteristic faint purple sheen.
+
+**Result:** (a) bare $R_0 = 4.0\%$; (b) ideal coating $n_2 = 1.225$, $d = 112\,\mathrm{nm}$ ($R = 0$); with $\mathrm{MgF_2}$ ($n_2' = 1.38$, $d' = 99.6\,\mathrm{nm}$), $R_{\min} = 1.4\%$.
+
+</Solution>
+
+</Example>
+
+<Example id="ex-10-1-6" title="Perfect absorber: matched dashpot termination and 50-ohm coaxial cable">
+
+A taut string ($x \le 0$) with tension $T = 16.0\,\mathrm{N}$ and linear density $\mu = 0.010\,\mathrm{kg\,m^{-1}}$ terminates at $x = 0$ on a massless sliding ring attached to a viscous dashpot exerting transverse drag $F_{\mathrm{d}} = -b y_t(0,t)$.
+
+(a) Substitute an incident plus reflected arbitrary pulse $y(x,t) = f(x - vt) + r f(-x - vt)$ into the massless-ring force balance $-T y_x(0,t) - b y_t(0,t) = 0$ to derive $r = (Z - b)/(Z + b)$ with $Z = \sqrt{T\mu}$, and compute the exact damping constant $b$ that absorbs $100\%$ of any pulse shape with zero reflection.
+
+(b) Apply the exact same termination principle to a coaxial cable with inductance per unit length $L' = 250\,\mathrm{nH\,m^{-1}}$ and capacitance per unit length $C' = 100\,\mathrm{pF\,m^{-1}}$: compute its characteristic impedance $Z_0$ and wave speed $v$, and find the reflected power fraction $R$ when terminated in a mismatched $150\,\Omega$ resistor versus a matched $50\,\Omega$ load.
+
+<Solution>
+
+**Given:** string $T = 16.0\,\mathrm{N}$, $\mu = 0.010\,\mathrm{kg\,m^{-1}}$, dashpot force $-b y_t(0,t)$; cable $L' = 250\,\mathrm{nH\,m^{-1}} = 2.50 \times 10^{-7}\,\mathrm{H\,m^{-1}}$, $C' = 100\,\mathrm{pF\,m^{-1}} = 1.00 \times 10^{-10}\,\mathrm{F\,m^{-1}}$, loads $R_{\mathrm{L}} = 150\,\Omega$ and $50\,\Omega$.
+
+**General law:** string force balance on the massless end ring is $-T y_x(0,t) = b y_t(0,t)$ with $Z = T/v = \sqrt{T\mu}$; for a transmission line, $Z_0 = \sqrt{L'/C'}$, $v = 1/\sqrt{L' C'}$, and load power reflectance is $R = [(Z_0 - R_{\mathrm{L}})/(Z_0 + R_{\mathrm{L}})]^2$.
+
+**Symbolic result:**
+
+$$
+r = \frac{Z - b}{Z + b}, \qquad b_* = Z = \sqrt{T\mu}; \qquad\qquad Z_0 = \sqrt{\frac{L'}{C'}}, \qquad v = \frac{1}{\sqrt{L' C'}}, \qquad R = \left(\frac{Z_0 - R_{\mathrm{L}}}{Z_0 + R_{\mathrm{L}}}\right)^2
+$$
+
+**Limit check:** sending $b \to 0$ (no dashpot) recovers $r \to +1$ (free end); sending $b \to \infty$ (seized dashpot) recovers $r \to -1$ (fixed wall); setting $b = Z$ gives $r = 0$ identically for *every* waveform $f$. Likewise for the cable, $R_{\mathrm{L}} = Z_0$ gives $R = 0$, while an open circuit ($R_{\mathrm{L}} \to \infty$) or short circuit ($R_{\mathrm{L}} \to 0$) reflects $R = 100\%$.
+
+**Units:** $b$ and $Z = \sqrt{T\mu}$ both have units $\mathrm{kg\,s^{-1}} = \mathrm{N\,s\,m^{-1}}$; $\sqrt{L'/C'}$ has units $\sqrt{(\mathrm{H\,m^{-1}})/(\mathrm{F\,m^{-1}})} = \sqrt{\mathrm{H/F}} = \Omega$; $1/\sqrt{L' C'}$ has units $\mathrm{m\,s^{-1}}$.
+
+**Substitution:**
+
+(a) Evaluating derivatives of $y(x,t) = f(x - vt) + r f(-x - vt)$ at $x = 0$ gives $y_x(0,t) = (1 - r) f'(-vt)$ and $y_t(0,t) = -v(1 + r) f'(-vt)$. Substituting into $-T y_x(0,t) = b y_t(0,t)$ yields $-T(1 - r) f'(-vt) = -b v(1 + r) f'(-vt)$. Cancelling $-f'(-vt)$ and dividing by $v$ (with $Z = T/v$) gives $Z(1 - r) = b(1 + r)$, hence $r = (Z - b)/(Z + b)$. Setting $b = Z = \sqrt{16.0 \times 0.010} = 0.40\,\mathrm{kg\,s^{-1}}$ makes $r = 0$ for every pulse shape — the dashpot mimics an infinite continuation of the string.
+
+(b) For the coaxial cable, $Z_0 = \sqrt{(2.50 \times 10^{-7})/(1.00 \times 10^{-10})} = \sqrt{2500} = 50.0\,\Omega$ and $v = 1/\sqrt{(2.50 \times 10^{-7})(1.00 \times 10^{-10})} = 1/(5.00 \times 10^{-9}) = 2.00 \times 10^8\,\mathrm{m\,s^{-1}}$ ($\frac{2}{3} c$). Terminated in $R_{\mathrm{L}} = 150\,\Omega$, the power reflectance is $R = [(50.0 - 150)/(50.0 + 150)]^2 = (-0.50)^2 = 0.250 = 25.0\%$ (a quarter of the pulse energy echoes back down the cable); terminated in $R_{\mathrm{L}} = 50.0\,\Omega$, $R = 0$ and the signal is completely absorbed.
+
+**Result:** (a) $r = (Z - b)/(Z + b)$, completely absorbing every pulse at $b = Z = 0.40\,\mathrm{kg\,s^{-1}}$; (b) $Z_0 = 50.0\,\Omega$, $v = 2.00 \times 10^8\,\mathrm{m\,s^{-1}}$, giving $R = 25.0\%$ into $150\,\Omega$ and $R = 0$ into $50\,\Omega$.
+
+</Solution>
+
+</Example>
+
+<Check
+  title="Check your understanding"
+  ids={['Q-10.1-01', 'Q-10.1-02', 'Q-10.1-03', 'Q-10.1-04', 'Q-10.1-05']}
+/>
+
+<Summary title="What we learned">
+
+- **Impedance is what the medium feels like to push:** $Z = \sqrt{T\mu} = \mu v = T/v$ (in $\mathrm{kg\,s^{-1}}$) equals the transverse force per unit transverse velocity $-T y_x / y_t$ of a pure travelling wave — making an infinite lossless string feel like a pure dashpot absorber.
+- **Two junction rules fix $r$ and $t$:** continuity of displacement ($1 + r = t$) and continuity of transverse force ($Z_1(1 - r) = Z_2 t$) yield $r = (Z_1 - Z_2)/(Z_1 + Z_2)$ and $t = 2Z_1/(Z_1 + Z_2)$; the echo flips inverted only when the far side is harder ($Z_2 > Z_1$) and returns upright when the far side is softer ($Z_2 < Z_1$).
+- **Fixed walls and free ends are limits, not separate rules:** sending $Z_2 \to \infty$ gives a fixed end ($r = -1$, $t = 0$, inverted echo) and sending $Z_2 \to 0$ gives a free end ($r = +1$, $t = 2$, upright echo with $2A$ ring overshoot).
+- **Power conservation $R + T = 1$ settles the $t > 1$ paradox:** with $R = r^2$ and $T = (Z_2/Z_1)t^2 = 4Z_1 Z_2/(Z_1 + Z_2)^2$, energy balances identically from either side ($Z_1 \leftrightarrow Z_2$ symmetry); a lighter far string can swing nearly twice as high ($t \to 2$) while carrying less power because it is cheap in impedance to move.
+- **Impedance matching ($r = 0$) unifies waves across physics:** matching $Z_1 = Z_2$ (ultrasound gel, $50\,\Omega$ cable termination, dashpot $b = Z$) or inserting a quarter-wave layer ($Z_2 = \sqrt{Z_1 Z_3}$, $d = \lambda_2/4$, camera lens coatings) erases reflections across strings ($\sqrt{T\mu}$), fluids ($\rho c$), cables ($\sqrt{L'/C'}$), and light ($Z_0/n$).
+
+**Closing the core spine (Modules 00–10):** With impedance in place, you have completed WaveLab’s full Foundations-through-Waves core — from complex phasors and damped resonance (Modules 00–02), through Fourier analysis and causal linear response (Modules 03–05), coupled normal modes and the continuum limit (Modules 06–07), to the wave equation, wave energy, and boundary impedance (Modules 08–10). Next, putting two boundaries facing each other turns these exact reflection coefficients into standing waves and quantised cavity modes (Module 11), before wave packets, dispersion, electromagnetic waves, and physical optics (Modules 12+) carry the same toolkit all the way to lasers and photonic devices.
+
+<Revisit id="pred-10-1" />
+
+</Summary>
+
+</Page>

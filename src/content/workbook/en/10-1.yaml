@@ -1,0 +1,442 @@
+# Lesson 10.1 workbook (Impedance: what decides how much comes back).
+# Practice items adapt WaveLab's problem set (content/en/waves/10-impedance-problems.md);
+# challenge problems are adapted from MIT 8.03SC Physics III: Vibrations and Waves (OCW, Fall 2016).
+# Ids, levels, qualitative flags, objectives and solution step kinds match the Hebrew workbook identically.
+lang: en
+lesson: '10.1'
+practice:
+  - id: W-10.1-01
+    level: basic
+    qualitative: true
+    objectives: [OBJ-10.1-1]
+    prompt: >-
+      A semi-infinite taut string occupies $x \ge 0$ under tension $T$ and linear mass density $\mu$. You hold the end $x = 0$ and move your hand smoothly up and down so that only a pure right-moving wave $y(x, t) = f(x - vt)$ exists on the string.
+      (a) Starting from $y_t = -v y_x$ and the transverse tension force on the string at $x = 0$, show that the transverse force your hand must supply is $F(t) = Z\,y_t(0, t)$ with $Z = \sqrt{T\mu} = \mu v = T/v$, and express the SI unit of $Z$ in base units.
+      (b) Explain in one clear sentence each why your hand's force is in phase with its **velocity** (like a viscous dashpot) rather than its displacement (like a spring), what that implies about the cycle-averaged work your hand performs, and where that energy goes given that the ideal string has zero friction.
+    answer: >-
+      (a) $F = -T y_x(0, t) = (T/v) y_t(0, t) = Z\,y_t(0, t)$ with $Z = \sqrt{T\mu}$ and SI units $\mathrm{N/(m\,s^{-1})} = \mathrm{kg\,s^{-1}}$. (b) Because $y_t = -v y_x$ locks slope directly to velocity, $F$ is strictly in phase with $y_t$, so your hand does positive average work $\bar P = \langle F y_t \rangle = Z\langle y_t^2 \rangle > 0$ every cycle; instead of turning into heat, that energy radiates away toward $x \to +\infty$ as a travelling wave and never returns.
+    solution:
+      - kind: law
+        text: >-
+          For small slopes ($|y_x| \ll 1$), the string to the right of $x = 0$ pulls your hand vertically with $F_{\mathrm{string}} = +T y_x(0, t)$, so your hand must apply the opposite force $F(t) = -T y_x(0, t)$. On a pure right-mover $y(x, t) = f(x - vt)$, the chain rule gives $y_t = -v y_x$ with $v = \sqrt{T/\mu}$.
+      - kind: manipulation
+        text: >-
+          (a) Solving $y_t = -v y_x$ for $y_x = -y_t/v$ and substituting into $F = -T y_x$:
+          $F(t) = -T\left(-\dfrac{y_t(0, t)}{v}\right) = \dfrac{T}{v}\,y_t(0, t) = Z\,y_t(0, t)$.
+          Using $v = \sqrt{T/\mu}$ gives three equivalent forms of the impedance:
+          $Z = \dfrac{T}{v} = \dfrac{T}{\sqrt{T/\mu}} = \sqrt{T\mu} = \mu\sqrt{\dfrac{T}{\mu}} = \mu v$.
+      - kind: units
+        text: >-
+          $[Z] = [F]/[y_t] = \dfrac{\mathrm{N}}{\mathrm{m\,s^{-1}}} = \dfrac{\mathrm{kg\,m\,s^{-2}}}{\mathrm{m\,s^{-1}}} = \mathrm{kg\,s^{-1}}$ (checking $[\sqrt{T\mu}] = \sqrt{(\mathrm{kg\,m\,s^{-2}})(\mathrm{kg\,m^{-1}})} = \sqrt{\mathrm{kg^2\,s^{-2}}} = \mathrm{kg\,s^{-1}}$).
+      - kind: reasoning
+        text: >-
+          (b) Because moving your hand upward tilts the string behind the crest downward ($y_x < 0$) in exact proportion to your upward speed ($y_x = -y_t/v$), the string pulls back strictly in phase with your **velocity** rather than your displacement. Multiplying force by velocity gives instantaneous power $P(t) = F y_t = Z y_t^2 \ge 0$, whose cycle average is strictly positive ($\bar P = \tfrac12 Z \omega^2 A^2$ for a sinusoid) rather than zero as for a spring. Even though the ideal string has zero friction, this positive work does not accumulate at your hand — it leaves down the semi-infinite string at speed $v$ as travelling wave energy and never bounces back.
+      - kind: result
+        text: >-
+          (a) $F(t) = Z\,y_t(0, t)$ with $Z = \sqrt{T\mu} = \mu v = T/v$ and SI unit $\mathrm{kg\,s^{-1}}$; (b) $F \propto y_t$ is in phase with velocity, so $\bar P = Z\langle y_t^2 \rangle > 0$ is continuously exported down the string as travelling wave energy.
+
+  - id: W-10.1-02
+    level: basic
+    objectives: [OBJ-10.1-1, OBJ-10.1-2]
+    prompt: >-
+      A light string with $\mu_1 = 10\,\mathrm{g\,m^{-1}}$ is joined at $x = 0$ to a heavy string with $\mu_2 = 90\,\mathrm{g\,m^{-1}}$ under a common tension $T = 36\,\mathrm{N}$. A sinusoidal travelling wave of amplitude $A_{\mathrm{inc}} = 2.0\,\mathrm{mm}$ and cyclic frequency $f = 50\,\mathrm{Hz}$ arrives from the light side ($x < 0$).
+      (a) Compute $v_1$, $v_2$, $Z_1$, $Z_2$, and the wavelengths $\lambda_1$ and $\lambda_2$ on both sides, stating which quantity stays identical across $x = 0$ and why.
+      (b) Compute $r$, $t$, the reflected and transmitted amplitudes $A_{\mathrm{ref}}$ and $A_{\mathrm{tr}}$ (in $\mathrm{mm}$), the power fractions $R$ and $T$, and the three cycle-averaged powers $\bar P_{\mathrm{inc}}$, $\bar P_{\mathrm{ref}}$, and $\bar P_{\mathrm{tr}}$ (in $\mathrm{mW}$) directly from $\tfrac12 Z\omega^2 A^2$, verifying $\bar P_{\mathrm{inc}} = \bar P_{\mathrm{ref}} + \bar P_{\mathrm{tr}}$.
+    answer: >-
+      (a) $v_1 = 60\,\mathrm{m\,s^{-1}}$, $v_2 = 20\,\mathrm{m\,s^{-1}}$, $Z_1 = 0.60\,\mathrm{kg\,s^{-1}}$, $Z_2 = 1.80\,\mathrm{kg\,s^{-1}}$, $\lambda_1 = 1.20\,\mathrm{m}$, $\lambda_2 = 0.40\,\mathrm{m}$ (frequency $f = 50\,\mathrm{Hz}$ is continuous across the knot). (b) $r = -0.50$ (inverted), $t = 0.50$, $A_{\mathrm{ref}} = -1.0\,\mathrm{mm}$, $A_{\mathrm{tr}} = 1.0\,\mathrm{mm}$, $R = 0.25$, $T = 0.75$; $\bar P_{\mathrm{inc}} = 118.4\,\mathrm{mW}$, $\bar P_{\mathrm{ref}} = 29.6\,\mathrm{mW}$, $\bar P_{\mathrm{tr}} = 88.8\,\mathrm{mW}$ ($29.6 + 88.8 = 118.4\,\mathrm{mW}$).
+    solution:
+      - kind: law
+        text: >-
+          $v_j = \sqrt{T/\mu_j}$, $\;Z_j = \sqrt{T\mu_j} = \mu_j v_j$, $\;\lambda_j = v_j/f$, $\;r = (Z_1 - Z_2)/(Z_1 + Z_2)$, $\;t = 2Z_1/(Z_1 + Z_2)$, and $\bar P = \tfrac12 Z\omega^2 A^2$ with $\omega = 2\pi f$.
+      - kind: substitution
+        text: >-
+          (a) Converting to SI units ($\mu_1 = 0.010\,\mathrm{kg\,m^{-1}}$, $\mu_2 = 0.090\,\mathrm{kg\,m^{-1}}$):
+          $v_1 = \sqrt{36/0.010} = 60.0\,\mathrm{m\,s^{-1}}$, $\;v_2 = \sqrt{36/0.090} = 20.0\,\mathrm{m\,s^{-1}}$;
+          $Z_1 = \sqrt{36 \times 0.010} = 0.60\,\mathrm{kg\,s^{-1}}$, $\;Z_2 = \sqrt{36 \times 0.090} = 1.80\,\mathrm{kg\,s^{-1}}$.
+          Because both strings meet at the single moving knot $x = 0$, the **frequency** $f = 50\,\mathrm{Hz}$ ($\omega = 100\pi\,\mathrm{rad\,s^{-1}}$) must be identical on both sides, while the wavelength adjusts to $\lambda_1 = 60.0/50 = 1.20\,\mathrm{m}$ and $\lambda_2 = 20.0/50 = 0.40\,\mathrm{m}$.
+          (b) With $Z_2/Z_1 = 1.80/0.60 = 3$:
+          $r = \dfrac{0.60 - 1.80}{0.60 + 1.80} = -0.50$ (inverted echo), $\;t = \dfrac{2(0.60)}{2.40} = 0.50$ (check: $1 + r = 1 - 0.50 = 0.50 = t$).
+          Amplitudes: $A_{\mathrm{ref}} = -0.50(2.0\,\mathrm{mm}) = -1.0\,\mathrm{mm}$ and $A_{\mathrm{tr}} = 0.50(2.0\,\mathrm{mm}) = 1.0\,\mathrm{mm}$.
+          Power fractions: $R = (-0.50)^2 = 0.25$ and $T = 3(0.50)^2 = 0.75$ ($R + T = 1.00$).
+          Direct powers with $\omega = 100\pi\,\mathrm{rad\,s^{-1}}$ ($\omega^2 = 10^4\pi^2\,\mathrm{s^{-2}}$) and $A_{\mathrm{inc}} = 2.0 \times 10^{-3}\,\mathrm{m}$:
+          $\bar P_{\mathrm{inc}} = \tfrac12(0.60)(10^4\pi^2)(2.0 \times 10^{-3})^2 = 0.012\pi^2\,\mathrm{W} = 118.44\,\mathrm{mW}$;
+          $\bar P_{\mathrm{ref}} = \tfrac12(0.60)(10^4\pi^2)(1.0 \times 10^{-3})^2 = 0.003\pi^2\,\mathrm{W} = 29.61\,\mathrm{mW}$;
+          $\bar P_{\mathrm{tr}} = \tfrac12(1.80)(10^4\pi^2)(1.0 \times 10^{-3})^2 = 0.009\pi^2\,\mathrm{W} = 88.83\,\mathrm{mW}$.
+          Sum: $29.61 + 88.83 = 118.44\,\mathrm{mW} = \bar P_{\mathrm{inc}}$!
+      - kind: units
+        text: >-
+          $[Z\omega^2 A^2] = (\mathrm{kg\,s^{-1}})(\mathrm{s^{-2}})(\mathrm{m^2}) = \mathrm{kg\,m^2\,s^{-3}} = \mathrm{J\,s^{-1}} = \mathrm{W}$.
+      - kind: result
+        text: >-
+          (a) $v_1 = 60$, $v_2 = 20\,\mathrm{m\,s^{-1}}$, $Z_1 = 0.60$, $Z_2 = 1.80\,\mathrm{kg\,s^{-1}}$, $\lambda_1 = 1.20\,\mathrm{m}$, $\lambda_2 = 0.40\,\mathrm{m}$; (b) $r = -0.50$, $t = 0.50$, $A_{\mathrm{ref}} = -1.0\,\mathrm{mm}$, $A_{\mathrm{tr}} = 1.0\,\mathrm{mm}$, $R = 0.25$, $T = 0.75$, and $\bar P_{\mathrm{inc}} = 118.4\,\mathrm{mW} = 29.6\,\mathrm{mW} + 88.8\,\mathrm{mW}$.
+
+  - id: W-10.1-03
+    level: basic
+    qualitative: true
+    objectives: [OBJ-10.1-3]
+    prompt: >-
+      A Gaussian pulse $f(x) = A\exp\!\left[-(x - x_0)^2/w^2\right]$ ($x_0 < L$) travels rightward at speed $v$ along a string ($x \le L$) toward a boundary at $x = L$.
+      (a) Take the limits $Z_2 \to \infty$ (fixed wall) and $Z_2 \to 0$ (free sliding ring) in $r$ and $t$, write the method-of-images solution $y(x, t)$ for $x \le L$ in each case, and verify directly that the fixed end obeys $y(L, t) = 0$ while the free end obeys $y_x(L, t) = 0$ and reaches peak displacement $2A$.
+      (b) Energy is $100\%$ reflected ($R = 1$) at **both** ends, yet the fixed wall exerts a nonzero transverse force on the string while the free ring exerts zero transverse force. Resolve this apparent paradox using instantaneous power $P = F_y\,y_t$.
+    answer: >-
+      (a) Fixed wall ($Z_2 \to \infty$): $r = -1, t = 0$, $y(x, t) = f(x - vt) - f(2L - x - vt) \implies y(L, t) = 0$. Free end ($Z_2 \to 0$): $r = +1, t = 2$, $y(x, t) = f(x - vt) + f(2L - x - vt) \implies y_x(L, t) = 0$ and $y_{\max}(L) = 2A$. (b) Mechanical power is $P = F_y y_t$: at the fixed wall $y_t(L, t) = 0$ (force acts through zero velocity), whereas at the free ring $F_y(L, t) = 0$ (velocity occurs under zero force), so $P = 0$ at both ends!
+    solution:
+      - kind: law
+        text: >-
+          The junction limits are $Z_2 \to \infty$ (fixed wall) and $Z_2 \to 0$ (free ring). Placing an image pulse centred at the mirror coordinate $2L - x_0$ moving leftward gives $y(x, t) = f(x - vt) \pm f(2L - x - vt)$ for $x \le L$.
+      - kind: manipulation
+        text: >-
+          (a) **Fixed wall ($Z_2 \to \infty$):** $r = \dfrac{Z_1 - Z_2}{Z_1 + Z_2} \to -1$ and $t = \dfrac{2Z_1}{Z_1 + Z_2} \to 0$. Choosing the minus sign (inverted image):
+          $y(x, t) = A\exp\!\left[-\dfrac{(x - vt - x_0)^2}{w^2}\right] - A\exp\!\left[-\dfrac{(2L - x - vt - x_0)^2}{w^2}\right]$.
+          Evaluating at $x = L$: $2L - L = L$, so both terms are identical and cancel identically: $y(L, t) = 0$ for all $t$!
+          **Free end ($Z_2 \to 0$):** $r \to +1$ and $t \to 2$. Choosing the plus sign (upright image):
+          $y(x, t) = f(x - vt) + f(2L - x - vt)$.
+          Differentiating with respect to $x$: $y_x(x, t) = f'(x - vt) - f'(2L - x - vt)$, so at $x = L$, $y_x(L, t) = f'(L - vt) - f'(L - vt) = 0$ for all $t$! Meanwhile $y(L, t) = 2f(L - vt)$, reaching peak height **$2A$** when $L - vt = x_0$ (the pulse centre hits $x = L$).
+      - kind: reasoning
+        text: >-
+          (b) The rate at which any boundary does work on the string is $P_{\mathrm{boundary}} = F_y(L, t)\,y_t(L, t)$. At a **fixed wall**, the wall supplies a nonzero reaction force $F_y = T y_x(L^-, t) \ne 0$, **but** the endpoint never moves ($y_t(L, t) = 0$), so $P_{\mathrm{boundary}} = F_y \cdot 0 = 0$. At a **free ring**, the endpoint moves rapidly ($y_t(L, t) \ne 0$), **but** the frictionless rod supplies zero vertical force ($F_y = T y_x(L^-, t) = 0$), so $P_{\mathrm{boundary}} = 0 \cdot y_t = 0$. Neither end can absorb or inject energy, forcing $R = 1$ in both limits!
+      - kind: result
+        text: >-
+          (a) Fixed: $r = -1, t = 0$, $y = f(x - vt) - f(2L - x - vt)$, $y(L, t) = 0$; free: $r = +1, t = 2$, $y = f(x - vt) + f(2L - x - vt)$, $y_x(L, t) = 0$, $y_{\max}(L) = 2A$; (b) $P = F_y y_t = 0$ at both ends ($y_t = 0$ at fixed wall, $F_y = 0$ at free ring).
+
+  - id: W-10.1-04
+    level: basic
+    objectives: [OBJ-10.1-2, OBJ-10.1-3]
+    prompt: >-
+      Two strings under common tension $T$ meet at $x = 0$ with linear mass densities $\mu_A = 4\mu_B$ (so $Z_A = 2Z_B$). An upright pulse of peak height $A_{\mathrm{inc}} = 9.0\,\mathrm{mm}$ approaches the junction.
+      (a) Compute $r$, $t$, $A_{\mathrm{ref}}$, $A_{\mathrm{tr}}$, $R$, and $T$ when the pulse arrives from the **heavy** side ($A \to B$, $Z_2/Z_1 = 0.50$), verifying $1 + r = t$ and $R + T = 1$.
+      (b) Repeat for the same pulse arriving from the **light** side ($B \to A$, $Z_2/Z_1 = 2.0$). State which of the four coefficients $(r, t, R, T)$ changed and which stayed identical.
+    answer: >-
+      (a) Heavy-to-light ($Z_2/Z_1 = 0.50$): $r = +1/3$, $t = 4/3$, $A_{\mathrm{ref}} = +3.0\,\mathrm{mm}$ (upright), $A_{\mathrm{tr}} = 12.0\,\mathrm{mm}$, $R = 1/9 \approx 0.111$, $T = 8/9 \approx 0.889$. (b) Light-to-heavy ($Z_2/Z_1 = 2.0$): $r = -1/3$, $t = 2/3$, $A_{\mathrm{ref}} = -3.0\,\mathrm{mm}$ (inverted), $A_{\mathrm{tr}} = 6.0\,\mathrm{mm}$, $R = 1/9 \approx 0.111$, $T = 8/9 \approx 0.889$; $r$ flipped sign and $t$ halved, while $R$ and $T$ stayed strictly identical.
+    solution:
+      - kind: law
+        text: >-
+          $r = \dfrac{1 - \eta}{1 + \eta}$, $\;t = \dfrac{2}{1 + \eta}$, $\;R = r^2$, and $T = \eta t^2$ where $\eta = Z_2/Z_1 = \sqrt{\mu_2/\mu_1}$.
+      - kind: substitution
+        text: >-
+          (a) **Heavy-to-light ($\eta = Z_B/Z_A = 0.50$):**
+          $r = \dfrac{1 - 0.50}{1 + 0.50} = +\dfrac{1}{3}$, $\;t = \dfrac{2}{1 + 0.50} = \dfrac{4}{3}$ (check: $1 + 1/3 = 4/3 = t$).
+          Amplitudes: $A_{\mathrm{ref}} = (+1/3)(9.0) = +3.0\,\mathrm{mm}$ (upright), $A_{\mathrm{tr}} = (4/3)(9.0) = 12.0\,\mathrm{mm}$.
+          Power fractions: $R = (1/3)^2 = \dfrac{1}{9} \approx 0.111$, $T = 0.50\left(\dfrac{4}{3}\right)^2 = \dfrac{8}{9} \approx 0.889$ ($1/9 + 8/9 = 1$).
+          (b) **Light-to-heavy ($\eta = Z_A/Z_B = 2.0$):**
+          $r = \dfrac{1 - 2.0}{1 + 2.0} = -\dfrac{1}{3}$, $\;t = \dfrac{2}{1 + 2.0} = \dfrac{2}{3}$ (check: $1 - 1/3 = 2/3 = t$).
+          Amplitudes: $A_{\mathrm{ref}} = (-1/3)(9.0) = -3.0\,\mathrm{mm}$ (inverted), $A_{\mathrm{tr}} = (2/3)(9.0) = 6.0\,\mathrm{mm}$.
+          Power fractions: $R = (-1/3)^2 = \dfrac{1}{9} \approx 0.111$, $T = 2.0\left(\dfrac{2}{3}\right)^2 = \dfrac{8}{9} \approx 0.889$ ($1/9 + 8/9 = 1$).
+      - kind: reasoning
+        text: >-
+          Swapping the two sides flips the sign of $r$ ($+1/3 \to -1/3$) and changes $t$ ($4/3 \to 2/3$, notice $4/3 + 2/3 = 2$), yet leaves both power fractions $R = 1/9$ and $T = 8/9$ completely unchanged — a universal consequence of time-reversal symmetry on lossless junctions!
+      - kind: result
+        text: >-
+          (a) $r = +1/3$, $t = 4/3$, $A_{\mathrm{ref}} = +3.0\,\mathrm{mm}$, $A_{\mathrm{tr}} = 12.0\,\mathrm{mm}$, $R = 1/9$, $T = 8/9$; (b) $r = -1/3$, $t = 2/3$, $A_{\mathrm{ref}} = -3.0\,\mathrm{mm}$, $A_{\mathrm{tr}} = 6.0\,\mathrm{mm}$, $R = 1/9$, $T = 8/9$ ($R, T$ invariant).
+
+  - id: W-10.1-05
+    level: mid
+    objectives: [OBJ-10.1-4]
+    prompt: >-
+      (a) Prove that $1 < t < 2$ for every sharp junction with $0 < Z_2 < Z_1$, and that $t = 2$ is approached only in the free-end limit $Z_2 \to 0$.
+      (b) For a heavy-to-light junction with $Z_2/Z_1 = 0.10$ ($\mu_2/\mu_1 = 0.01$), compute exact fractions and decimals for $r$, $t$, $R$, and $T$, and prove $R + T = 1$ algebraically for general $Z_1, Z_2 > 0$.
+      (c) Suppose an unseen junction reflects $R = 1/4 = 0.25$ of incident power. Find **both** possible values of $Z_2/Z_1$ consistent with this measurement and explain what additional observation resolves the ambiguity.
+    answer: >-
+      (a) $t = 2/(1 + Z_2/Z_1)$ lies strictly in $(1, 2)$ whenever $0 < Z_2/Z_1 < 1$, reaching $2$ only as $Z_2/Z_1 \to 0$. (b) $r = 9/11 \approx 0.818$, $t = 20/11 \approx 1.818$, $R = 81/121 \approx 0.669$, $T = 40/121 \approx 0.331$; $(Z_1 - Z_2)^2 + 4Z_1 Z_2 = (Z_1 + Z_2)^2 \implies R + T = 1$. (c) $Z_2/Z_1 = 3$ or $Z_2/Z_1 = 1/3$; checking whether the reflected pulse is inverted ($r = -1/2 \implies 3$) or upright ($r = +1/2 \implies 1/3$) resolves the ambiguity.
+    solution:
+      - kind: law
+        text: >-
+          $r = \dfrac{Z_1 - Z_2}{Z_1 + Z_2}$, $\;t = \dfrac{2Z_1}{Z_1 + Z_2}$, $\;R = r^2$, and $T = \dfrac{Z_2}{Z_1}t^2 = \dfrac{4Z_1 Z_2}{(Z_1 + Z_2)^2}$.
+      - kind: manipulation
+        text: >-
+          (a) Writing $t = \dfrac{2}{1 + \eta}$ with $\eta = Z_2/Z_1$: whenever $0 < \eta < 1$, the denominator obeys $1 < 1 + \eta < 2$, so dividing $2$ by it forces $1 < t < 2$ strictly. As $\eta \to 0^+$ (free end), $t \to 2$.
+          (b) General proof of $R + T = 1$:
+          $R + T = \dfrac{(Z_1 - Z_2)^2}{(Z_1 + Z_2)^2} + \dfrac{4Z_1 Z_2}{(Z_1 + Z_2)^2} = \dfrac{Z_1^2 - 2Z_1 Z_2 + Z_2^2 + 4Z_1 Z_2}{(Z_1 + Z_2)^2} = \dfrac{(Z_1 + Z_2)^2}{(Z_1 + Z_2)^2} = 1$.
+          (c) Given $R = r^2 = 0.25$, taking the square root yields **two** roots: $r = \pm 0.50$. Solving $r = (1 - \eta)/(1 + \eta)$ for $\eta = (1 - r)/(1 + r)$:
+          - $r = -0.50$ (inverted echo): $\eta = \dfrac{1 - (-0.50)}{1 + (-0.50)} = \dfrac{1.50}{0.50} = 3$ ($Z_2 = 3Z_1$, light-to-heavy).
+          - $r = +0.50$ (upright echo): $\eta = \dfrac{1 - 0.50}{1 + 0.50} = \dfrac{0.50}{1.50} = \dfrac{1}{3}$ ($Z_2 = Z_1/3$, heavy-to-light).
+      - kind: substitution
+        text: >-
+          For $\eta = Z_2/Z_1 = 0.10 = 1/10$:
+          $r = \dfrac{1 - 1/10}{1 + 1/10} = \dfrac{9}{11} \approx 0.8182$,
+          $t = \dfrac{2}{1 + 1/10} = \dfrac{20}{11} \approx 1.8182$,
+          $R = \left(\dfrac{9}{11}\right)^2 = \dfrac{81}{121} \approx 0.6694$,
+          $T = \dfrac{1}{10}\left(\dfrac{20}{11}\right)^2 = \dfrac{40}{121} \approx 0.3306$.
+          Check: $81/121 + 40/121 = 121/121 = 1.000$ — the transmitted pulse is $1.82\times$ taller yet carries only $33.1\%$ of the power!
+      - kind: reasoning
+        text: >-
+          Measuring $R$ alone erases the sign of $r$ and therefore can only report the ratio up to inversion ($\eta$ vs $1/\eta$). Observing whether the reflected pulse returns upright ($r > 0 \implies Z_2 < Z_1$) or inverted ($r < 0 \implies Z_2 > Z_1$) uniquely selects between $Z_2/Z_1 = 1/3$ and $3$.
+      - kind: result
+        text: >-
+          (a) $1 < t < 2$ for $0 < Z_2/Z_1 < 1$, $t \to 2$ only as $Z_2 \to 0$; (b) $r = 9/11 \approx 0.818$, $t = 20/11 \approx 1.818$, $R = 81/121 \approx 0.669$, $T = 40/121 \approx 0.331$, $R + T = 1$; (c) $Z_2/Z_1 = 3$ (inverted) or $1/3$ (upright).
+
+  - id: W-10.1-06
+    level: mid
+    objectives: [OBJ-10.1-1, OBJ-10.1-5]
+    prompt: >-
+      Acoustic impedance in a fluid is $Z = \rho c$. Take $Z_{\mathrm{tissue}} = 1.5 \times 10^6$, $Z_{\mathrm{gel}} = 1.6 \times 10^6$, and $Z_{\mathrm{air}} = 430$ (all in $\mathrm{kg\,m^{-2}\,s^{-1}}$).
+      (a) Compute the reflected power fraction $R$ for a tissue–air interface (as a percentage) and for a tissue–gel interface, and explain what happens to an ultrasound scan without gel.
+      (b) A $50\,\Omega$ coaxial cable is left unterminated (open circuit, $Z_2 \to \infty$) and a positive voltage pulse is launched down it. State the sign and amplitude of the reflected voltage pulse, and explain what connecting a $50\,\Omega$ resistor across the far end changes (including where the energy goes).
+      (c) A student suggests matching two strings of different densities ($\mu_1 \ne \mu_2$) knotted together by tightening the lighter string until $T_1\mu_1 = T_2\mu_2$. Explain why this cannot work on a single knotted string in static equilibrium.
+    answer: >-
+      (a) $R_{\mathrm{ta}} = 0.9989 = 99.89\%$ (image goes black), whereas $R_{\mathrm{tg}} = 0.00104 = 0.104\%$ ($99.90\%$ transmitted). (b) Open circuit reflects an **upright** voltage pulse of equal height ($r_V = +1$); a $50\,\Omega$ resistor gives $r_V = 0$ (no echo) and dissipates $100\%$ of the pulse energy as Joule heat. (c) Horizontal force balance at a free knot forces $T_1 = T_2$ identically, so two knotted strings cannot sustain different tensions without an external horizontal clamp/post.
+    solution:
+      - kind: law
+        text: >-
+          At any two-medium boundary, $R = \left(\dfrac{Z_1 - Z_2}{Z_1 + Z_2}\right)^2$; for a transmission line of impedance $Z_0$ ending on load $R_L$, $r_V = \dfrac{R_L - Z_0}{R_L + Z_0}$.
+      - kind: substitution
+        text: >-
+          (a) **Tissue–air:**
+          $r = \dfrac{1.5\times 10^6 - 430}{1.5\times 10^6 + 430} = \dfrac{1{,}499{,}570}{1{,}500{,}430} = 0.999427 \implies R = r^2 = 0.99885 \approx 99.89\%$ reflected (only $0.115\%$ enters air!). Without gel, virtually none of the beam enters the patient and the image is black.
+          **Tissue–gel:**
+          $r = \dfrac{1.5\times 10^6 - 1.6\times 10^6}{1.5\times 10^6 + 1.6\times 10^6} = -\dfrac{0.1}{3.1} = -\dfrac{1}{31} \approx -0.0323 \implies R = \dfrac{1}{961} = 0.00104 = 0.104\%$ reflected ($99.90\%$ transmitted!).
+      - kind: reasoning
+        text: >-
+          (b) At an open end of a $50\,\Omega$ cable ($R_L \to \infty$), $r_V = (R_L - Z_0)/(R_L + Z_0) \to +1$, so the voltage pulse reflects **upright** with full amplitude ($+V_{\mathrm{inc}}$) and doubles momentarily at the open tip. Attaching a $50\,\Omega$ resistor sets $R_L = Z_0$, giving $r_V = 0$: zero echo returns down the cable, and $100\%$ of the pulse energy is converted into heat inside the resistor (matching the dashpot $b = Z$ on a string!).
+          (c) On a single knotted string under horizontal tension, Newton's law in the $x$-direction on the massless knot demands $T_2 - T_1 = 0 \implies T_1 = T_2$. You cannot hold two different tensions on opposite sides of a free knot; equal tension forces $Z_1/Z_2 = \sqrt{\mu_1/\mu_2} \ne 1$, so matching two given strings requires an intermediate quarter-wave section (or an external tension-changing mechanism).
+      - kind: result
+        text: >-
+          (a) $R_{\mathrm{ta}} = 99.89\%$ vs $R_{\mathrm{tg}} = 0.104\%$; (b) open end reflects upright ($r_V = +1$), while a $50\,\Omega$ resistor eliminates reflections ($r_V = 0$) by converting $100\%$ of the energy to heat; (c) horizontal force balance enforces $T_1 = T_2$ at a free knot.
+
+  - id: W-10.1-07
+    level: mid
+    qualitative: true
+    objectives: [OBJ-10.1-1, OBJ-10.1-5]
+    prompt: >-
+      A student claims: "Reflection at a boundary is caused by the change in wave speed $v$; if two media have the exact same wave speed, a wave crosses straight through with $r = 0$."
+      (a) Test this claim on two immiscible liquids sharing the **exact same sound speed** $c_1 = c_2 = 1500\,\mathrm{m\,s^{-1}}$ while differing in density: $\rho_1 = 1000\,\mathrm{kg\,m^{-3}}$ and $\rho_2 = 2500\,\mathrm{kg\,m^{-3}}$ (with bulk moduli $B_j = \rho_j c_j^2$). Compute $Z_1$, $Z_2$, $r$, and $R$, and state what happens to the wavelength $\lambda$ across the interface.
+      (b) Now construct the opposite counterexample: two liquids with **different** sound speeds ($c_2 = 2c_1$, so $\lambda_2 = 2\lambda_1$) that nevertheless produce **zero reflection** ($r = 0$). What density ratio $\rho_2/\rho_1$ and bulk-modulus ratio $B_2/B_1$ achieve this?
+    answer: >-
+      (a) $Z_1 = 1.50 \times 10^6$ and $Z_2 = 3.75 \times 10^6\,\mathrm{kg\,m^{-2}\,s^{-1}}$ ($Z_2/Z_1 = 2.5$), giving $r = -3/7 \approx -0.429$ and $R = 9/49 \approx 18.4\%$ reflected even though $\lambda_2 = \lambda_1$ is unchanged! (b) Set $Z_2 = Z_1 \implies \rho_2 c_2 = \rho_1 c_1$: with $c_2 = 2c_1$, choose $\rho_2/\rho_1 = 1/2$ and $B_2/B_1 = (\rho_2 c_2^2)/(\rho_1 c_1^2) = 2$, giving $r = 0$ despite a $2\times$ speed and wavelength jump!
+    solution:
+      - kind: law
+        text: >-
+          In a fluid, sound speed is $c = \sqrt{B/\rho}$ and acoustic impedance is $Z = \rho c = \sqrt{B\rho}$ — two independent combinations of $B$ and $\rho$. Reflection depends solely on $Z_2/Z_1$, while wavelength $\lambda = c/f$ depends solely on $c$.
+      - kind: substitution
+        text: >-
+          (a) **Same speed, different impedance:**
+          $Z_1 = \rho_1 c_1 = (1000)(1500) = 1.50 \times 10^6\,\mathrm{kg\,m^{-2}\,s^{-1}}$,
+          $Z_2 = \rho_2 c_2 = (2500)(1500) = 3.75 \times 10^6\,\mathrm{kg\,m^{-2}\,s^{-1}}$,
+          so $Z_2/Z_1 = 2.5$. Hence
+          $r = \dfrac{1 - 2.5}{1 + 2.5} = -\dfrac{1.5}{3.5} = -\dfrac{3}{7} \approx -0.429$,
+          $R = r^2 = \dfrac{9}{49} \approx 0.184$ ($18.4\%$ reflected!).
+          Meanwhile $\lambda_2/\lambda_1 = c_2/c_1 = 1$: the wavelength does **not** change at all!
+          (b) **Different speed, same impedance ($r = 0$):**
+          Requiring $Z_2 = Z_1$ gives $\rho_2 c_2 = \rho_1 c_1 \implies \dfrac{\rho_2}{\rho_1} = \dfrac{c_1}{c_2} = \dfrac{1}{2}$.
+          Since $B = \rho c^2$, the bulk modulus ratio is $\dfrac{B_2}{B_1} = \dfrac{\rho_2}{\rho_1}\left(\dfrac{c_2}{c_1}\right)^2 = \dfrac{1}{2}(2)^2 = 2$.
+          Here the wave doubles its speed and doubles its wavelength ($\lambda_2 = 2\lambda_1$) while crossing with **$0\%$ reflection**!
+      - kind: reasoning
+        text: >-
+          The two counterexamples completely decouple speed from reflection: equal speed ($c_1 = c_2$) is neither necessary nor sufficient for $r = 0$. The exact condition for zero reflection is always $Z_1 = Z_2$.
+      - kind: result
+        text: >-
+          (a) $c_1 = c_2$ yet $Z_2/Z_1 = 2.5 \implies r = -3/7, R = 18.4\%$ with unchanged $\lambda$; (b) $c_2 = 2c_1$, $\rho_2 = \rho_1/2$, $B_2 = 2B_1$ gives $Z_2 = Z_1$ and $r = 0$ despite $\lambda_2 = 2\lambda_1$.
+
+  - id: W-10.1-08
+    level: mid
+    objectives: [OBJ-10.1-2, OBJ-10.1-3]
+    prompt: >-
+      You knot a thick rope ($\mu_1 = 48\,\mathrm{g\,m^{-1}}$) to a thin rope ($\mu_2 = 12\,\mathrm{g\,m^{-1}}$), lay them straight on a smooth floor under uniform tension, and film pulses crossing the knot with a smartphone at $60\,\mathrm{fps}$ next to a metre stick.
+      (a) Predict $r$, $t$, and the spatial pulse-width ratio $w_{\mathrm{tr}}/w_{\mathrm{inc}}$ for both launch directions (thick-to-thin and thin-to-thick).
+      (b) When filming the thick-to-thin pulse, a student reads the reflected amplitude as the largest excursion visible on the thick rope near the knot and obtains an apparent $|r|$ far larger than $1/3$. Explain why this reading is biased high and describe how to measure $r$ without that bias.
+      (c) What independent physical test does measuring the pulse-width ratio $w_{\mathrm{tr}}/w_{\mathrm{inc}}$ provide that measuring amplitude ratios alone does not?
+    answer: >-
+      (a) Thick-to-thin: $r = +1/3$ (upright), $t = 4/3$, $w_{\mathrm{tr}}/w_{\mathrm{inc}} = 2.0$. Thin-to-thick: $r = -1/3$ (inverted), $t = 2/3$, $w_{\mathrm{tr}}/w_{\mathrm{inc}} = 0.50$. (b) Near the knot, the upright echo overlaps constructively with the incident pulse to reach $(1 + r)A_{\mathrm{inc}} = \tfrac43 A_{\mathrm{inc}}$; you must wait until the reflected pulse has cleanly separated from the incident tail (at least one full pulse width away from the knot) before reading its peak. (c) $w_{\mathrm{tr}}/w_{\mathrm{inc}} = v_{\mathrm{far}}/v_{\mathrm{near}} = \sqrt{\mu_{\mathrm{near}}/\mu_{\mathrm{far}}}$ directly tests the **wave-speed** ratio and uniform tension without relying on displacement-amplitude linearity or knot-mass corrections to $r$.
+    solution:
+      - kind: law
+        text: >-
+          Under uniform tension $T$, $Z_2/Z_1 = \sqrt{\mu_2/\mu_1}$, $v_2/v_1 = \sqrt{\mu_1/\mu_2}$, $r = (1 - Z_2/Z_1)/(1 + Z_2/Z_1)$, $t = 2/(1 + Z_2/Z_1)$, and $w_{\mathrm{tr}}/w_{\mathrm{inc}} = v_{\mathrm{far}}/v_{\mathrm{near}}$.
+      - kind: substitution
+        text: >-
+          (a) With $\mu_1/\mu_2 = 48/12 = 4$, we have $\sqrt{\mu_1/\mu_2} = 2$:
+          - **Thick-to-thin ($\mu_1 \to \mu_2$, $Z_2/Z_1 = 1/2$):** $r = \dfrac{1 - 1/2}{1 + 1/2} = +\dfrac{1}{3} \approx +0.33$ (upright), $t = \dfrac{4}{3} \approx 1.33$, and $w_{\mathrm{tr}}/w_{\mathrm{inc}} = v_2/v_1 = 2.0$ (transmitted pulse is twice as wide!).
+          - **Thin-to-thick ($\mu_2 \to \mu_1$, $Z_1/Z_2 = 2$):** $r = \dfrac{1 - 2}{1 + 2} = -\dfrac{1}{3} \approx -0.33$ (inverted), $t = \dfrac{2}{3} \approx 0.67$, and $w_{\mathrm{tr}}/w_{\mathrm{inc}} = v_1/v_2 = 0.50$ (transmitted pulse is compressed to half width!).
+      - kind: reasoning
+        text: >-
+          (b) During the thick-to-thin reflection ($r = +1/3 > 0$), the returning upright echo sits directly on top of the trailing part of the incident pulse near the knot, creating a temporary superposition hump of height $(1 + r)A_{\mathrm{inc}} = 1.33\,A_{\mathrm{inc}}$ right at the knot! Reading the largest excursion near the knot therefore mixes incident and reflected waves. To avoid this bias, launch a pulse narrower than half the thick rope's length and measure $A_{\mathrm{ref}}$ only after the reflected peak has travelled back at least one full pulse width from the knot, cleanly separated from the incident pulse.
+          (c) Amplitude ratios $r$ and $t$ are sensitive to knot inertia (a heavy knot adds a frequency-dependent reflection) and floor damping between frames, whereas the spatial width ratio $w_{\mathrm{tr}}/w_{\mathrm{inc}} = v_{\mathrm{far}}/v_{\mathrm{near}}$ directly measures the speed ratio $\sqrt{\mu_{\mathrm{near}}/\mu_{\mathrm{far}}}$ (verifying constant tension $T$ across both ropes) even if floor friction slightly shrinks both amplitudes!
+      - kind: result
+        text: >-
+          (a) Thick-to-thin: $r = +1/3, t = 4/3, w_{\mathrm{tr}}/w_{\mathrm{inc}} = 2.0$; thin-to-thick: $r = -1/3, t = 2/3, w_{\mathrm{tr}}/w_{\mathrm{inc}} = 0.50$; (b) wait for full spatial separation from the knot to avoid $(1 + r)A_{\mathrm{inc}}$ overlap; (c) width ratio directly verifies $v_2/v_1 = \sqrt{\mu_1/\mu_2}$ independently of amplitude attenuation.
+
+  - id: W-10.1-09
+    level: bagrut
+    qualitative: true
+    objectives: [OBJ-10.1-2, OBJ-10.1-5]
+    prompt: >-
+      Replace a sharp density step ($\mu_1$ to $\mu_2 = 9\mu_1$, where $R_{\mathrm{step}} = 0.25$) by a smooth linear ramp of spatial width $w$ over which $\mu(x)$ rises continuously from $\mu_1$ to $9\mu_1$. A sinusoidal wave packet of wavelength $\lambda_1$ (in medium $1$) arrives from the left.
+      (a) Explain physically why the reflected power fraction $R$ depends only on the dimensionless ratio $w/\lambda_1$, and describe its two limiting behaviours for $w \ll \lambda_1$ versus $w \gg \lambda_1$ (**adiabatic matching**).
+      (b) In the adiabatic limit ($w \gg \lambda_1$, so $R \approx 0$ and nearly $100\%$ of the power transmits smoothly), use energy-flux conservation $\bar P = \tfrac12 Z(x)\omega^2 A(x)^2 = \mathrm{const}$ to derive how the local wave amplitude $A(x)$ scales with $Z(x)$, compute the transmitted amplitude ratio $A_2/A_1$ for $\mu_2 = 9\mu_1$ (comparing it with the sharp step's $t = 0.50$), and connect this scaling to shoaling tsunamis or acoustic horns.
+    answer: >-
+      (a) A wave resolves medium variations only over one wavelength $\lambda$; for $w \ll \lambda_1$ all partial echoes add in phase ($R \to 0.25$), whereas for $w \gg \lambda_1$ partial echoes spread over many radians of phase cancel destructively ($R \to 0$). (b) $\bar P = \mathrm{const} \implies A(x) \propto Z(x)^{-1/2}$; for $\mu_2 = 9\mu_1$ ($Z_2 = 3Z_1$), $A_2/A_1 = 1/\sqrt{3} \approx 0.577$ (larger than the sharp step's $t = 0.50$, transmitting $100\%$ instead of $75\%$ of the power!). Going the opposite way toward **smaller** $Z$ (shallow coastal water for a tsunami), $A \propto Z^{-1/2}$ grows smoothly without reflecting.
+    solution:
+      - kind: law
+        text: >-
+          Because the ramp has one length scale $w$ and the wave has one length scale $\lambda_1$, any dimensionless reflectance $R$ can depend only on $w/\lambda_1$ (and the impedance ratio $Z_2/Z_1$). In a slowly varying lossless medium ($R \to 0$), cycle-averaged power flux $\bar P = \tfrac12 Z(x)\omega^2 A(x)^2$ is conserved along the ramp.
+      - kind: reasoning
+        text: >-
+          (a) Picture the smooth ramp as a cascade of many tiny impedance steps $\mathrm{d}Z$, each producing a weak partial echo $\mathrm{d}r \approx -\mathrm{d}Z/(2Z)$.
+          - When $w \ll \lambda_1$, the round-trip phase difference $2k w \ll 1$ between the front and back of the ramp is negligible, so every partial echo returns **in phase**, summing to the sharp-step value $R \to ((Z_1 - Z_2)/(Z_1 + Z_2))^2 = 0.25$.
+          - When $w \gtrsim \lambda_1$, partial echoes launched across the ramp span more than a full $2\pi$ cycle of return phase and interfere **destructively**, driving $R \to 0$ (in fact $R$ already falls below one-tenth of $0.25$ once $w/\lambda_1 \gtrsim 0.5$–$1$!). This is **adiabatic matching**: whenever $Z$ changes only slightly over one wavelength ($(\lambda/Z)|\mathrm{d}Z/\mathrm{d}x| \ll 1$), the junction ceases to behave like a reflecting boundary.
+      - kind: manipulation
+        text: >-
+          (b) With $R \approx 0$, constant frequency $\omega$ and constant power flux give:
+          $\dfrac{1}{2}Z_1\omega^2 A_1^2 = \dfrac{1}{2}Z(x)\omega^2 A(x)^2 \implies A(x) = A_1\sqrt{\dfrac{Z_1}{Z(x)}} \propto Z(x)^{-1/2}$.
+          For $\mu_2 = 9\mu_1$ ($Z_2/Z_1 = 3$):
+          $\dfrac{A_2}{A_1} = \sqrt{\dfrac{Z_1}{Z_2}} = \dfrac{1}{\sqrt{3}} \approx 0.577$!
+          Compare with the sharp step: at the sharp step $t = 0.500$ transmitted $T = 3(0.500)^2 = 0.75$ ($75\%$), whereas along the adiabatic ramp $A_2/A_1 = 0.577$ transmits $T = 3(1/\sqrt{3})^2 = 1.00$ ($100\%$)!
+          Going in reverse (decreasing $Z$, as when an ocean tsunami climbs a gently sloping continental shelf where depth $h$ drops over many wavelengths), reflection stays near zero while $A \propto Z^{-1/2} \propto h^{-1/4}$ (Green's law!) channels nearly all the wave's energy into towering coastal height — the exact same principle lets a smoothly flared acoustic horn couple a narrow speaker throat efficiently into open air!
+      - kind: limit
+        text: >-
+          Check $Z_2 \to Z_1$: $A_2/A_1 = \sqrt{Z_1/Z_2} \to 1$ and $R = 0$ for every $w$. Check $w/\lambda_1 \to 0$: recovers $R = 0.25$ and $t = 0.50$.
+      - kind: result
+        text: >-
+          (a) $R(w/\lambda_1) \to 0.25$ for $w \ll \lambda_1$ and $R \to 0$ for $w \gg \lambda_1$ via destructive interference of distributed echoes; (b) adiabatic flux conservation yields $A(x) \propto Z(x)^{-1/2}$, giving $A_2/A_1 = 1/\sqrt{3} \approx 0.577$ ($T = 100\%$) for $Z_2 = 3Z_1$ and explaining tsunami amplification and horn matching.
+
+  - id: W-10.1-10
+    level: bagrut
+    objectives: [OBJ-10.1-4, OBJ-10.1-5]
+    prompt: >-
+      For normal-incidence light in a non-magnetic transparent dielectric of refractive index $n$, the optical wave impedance is $Z = Z_0/n$ (where $Z_0 \approx 377\,\Omega$ is the impedance of free space), so the exact string impedance formulas apply verbatim! Consider a glass camera lens ($n_3 = 1.50$) in air ($n_1 = 1.00$).
+      (a) Compute the bare glass reflectance $R_{13}$ at a single air–glass surface (as a percentage).
+      (b) To eliminate reflection for green light at the centre of the visible spectrum ($\lambda_0 = 550\,\mathrm{nm}$ in air), find the ideal single-layer coating index $n_2$ and quarter-wave thickness $d = \lambda_2/4$ (in $\mathrm{nm}$). Real coatings use magnesium fluoride ($\mathrm{MgF_2}$, $n_2 = 1.38$): compute its quarter-wave thickness for $\lambda_0 = 550\,\mathrm{nm}$ and its minimum reflectance $R_{\min} = \left(\dfrac{n_2^2 - n_1 n_3}{n_2^2 + n_1 n_3}\right)^2$.
+      (c) Explain physically why a single-layer camera lens coated for green ($\lambda_0 = 550\,\mathrm{nm}$) looks **purple (magenta)** in reflected white room light, and state what a "broadband anti-reflection coating" must do instead.
+    answer: >-
+      (a) $R_{13} = 1/25 = 4.0\%$. (b) Ideal: $n_2 = \sqrt{1.50} \approx 1.225$, $d = 112\,\mathrm{nm}$; with $\mathrm{MgF_2}$ ($n_2 = 1.38$): $d = 99.6\,\mathrm{nm}$ and $R_{\min} = 1.41\%$ (nearly $3\times$ lower than bare glass). (c) Destructive interference is exact only at green ($\lambda_0 = 550\,\mathrm{nm}$), so red ($\sim 650\,\mathrm{nm}$) and blue/violet ($\sim 440\,\mathrm{nm}$) reflect residually, blending into purple/magenta; broadband coatings stack multiple layers of tuned indices and thicknesses to widen the low-reflection band.
+    solution:
+      - kind: law
+        text: >-
+          Substituting $Z_j = Z_0/n_j$ into $R_{13} = \left(\dfrac{Z_1 - Z_3}{Z_1 + Z_3}\right)^2$ and $Z_2 = \sqrt{Z_1 Z_3}$ gives $R_{13} = \left(\dfrac{n_3 - n_1}{n_3 + n_1}\right)^2$, ideal quarter-wave index $n_2 = \sqrt{n_1 n_3}$, and thickness $d = \dfrac{\lambda_2}{4} = \dfrac{\lambda_0}{4n_2}$.
+      - kind: substitution
+        text: >-
+          (a) **Bare air–glass surface ($n_1 = 1.00$, $n_3 = 1.50$):**
+          $R_{13} = \left(\dfrac{1.50 - 1.00}{1.50 + 1.00}\right)^2 = \left(\dfrac{0.50}{2.50}\right)^2 = \left(\dfrac{1}{5}\right)^2 = 0.040 = 4.0\%$ per surface! (Over a multi-element camera lens with $10$–$14$ glass surfaces, uncoated lenses lose $> 35\%$ of the light and suffer severe ghost flare!)
+          (b) **Ideal coating:** $n_2 = \sqrt{n_1 n_3} = \sqrt{1.00 \times 1.50} = 1.2247 \approx 1.225$, with quarter-wave thickness
+          $d_{\mathrm{ideal}} = \dfrac{550\,\mathrm{nm}}{4 \times 1.2247} = 112.3 \approx 112\,\mathrm{nm}$.
+          **Practical $\mathrm{MgF_2}$ coating ($n_2 = 1.38$):**
+          $d = \dfrac{550\,\mathrm{nm}}{4 \times 1.38} = \dfrac{550}{5.52} = 99.6\,\mathrm{nm}$,
+          $R_{\min} = \left(\dfrac{1.38^2 - 1.50}{1.38^2 + 1.50}\right)^2 = \left(\dfrac{1.9044 - 1.50}{1.9044 + 1.50}\right)^2 = \left(\dfrac{0.4044}{3.4044}\right)^2 = (0.1188)^2 = 0.0141 = 1.41\%$.
+      - kind: reasoning
+        text: >-
+          (c) Because the coating thickness $d$ equals $\lambda_2/4$ **only** at green ($\lambda_0 = 550\,\mathrm{nm}$), green light suffers near-complete destructive interference in reflection and transmits into the camera. At the two ends of the visible spectrum — blue/violet ($\sim 440\,\mathrm{nm}$, where $d > \lambda_2/4$) and red ($\sim 650\,\mathrm{nm}$, where $d < \lambda_2/4$) — the round-trip phase departs from $\pi$, so both blue and red reflect more strongly than green. Reflected blue + red looks **purple/magenta** to the eye! A **broadband anti-reflection coating** stacks **multiple** thin layers (typically ⁦3–7⁩ dielectric films) of graded indices and thicknesses so their interference minima overlap across the entire visible band (suppressing reflection below $0.2\%$ everywhere).
+      - kind: units
+        text: >-
+          $[d] = [\lambda_0/n_2] = \mathrm{nm}/1 = \mathrm{nm}$; $n_j$ and $R$ are dimensionless.
+      - kind: result
+        text: >-
+          (a) $R_{13} = 4.0\%$; (b) ideal $n_2 = 1.225, d = 112\,\mathrm{nm}$; $\mathrm{MgF_2}$ ($n_2 = 1.38$) gives $d = 99.6\,\mathrm{nm}, R_{\min} = 1.41\%$; (c) green cancels while residual red and blue reflect together as purple/magenta; broadband coatings use multi-layer stacks.
+
+challenge:
+  - id: W-10.1-c1
+    stars: 1
+    objectives: [OBJ-10.1-2, OBJ-10.1-4, OBJ-10.1-5]
+    prompt: >-
+      A finite uniform string section (or acoustic/optical slab) of impedance $Z_2$, wave speed $v_2$, and thickness $d$ occupies $0 \le x \le d$ between semi-infinite media $Z_1$ ($x \le 0$) and $Z_3$ ($x \ge d$). A monochromatic wave of angular frequency $\omega$ arrives from $x < 0$ ($y_1 = (e^{\ii k_1 x} + r e^{-\ii k_1 x})e^{-\ii\omega t}$, $y_2 = (B_+ e^{\ii k_2 x} + B_- e^{-\ii k_2 x})e^{-\ii\omega t}$, $y_3 = t\,e^{\ii k_3(x - d)}e^{-\ii\omega t}$).
+      (a) Impose continuity of displacement $y$ and transverse force $-T y_x$ (proportional to $Z_j(y_+ - y_-)$, where $y_+$ and $y_-$ are the right- and left-going wave components in medium $j$) at $x = 0$ and $x = d$ to derive the **exact** frequency-dependent complex reflection coefficient $r(\omega)$ and power reflectance
+      $$R(\omega) = \frac{(Z_1 - Z_3)^2\cos^2(k_2 d) + \left(\dfrac{Z_1 Z_3}{Z_2} - Z_2\right)^2\sin^2(k_2 d)}{(Z_1 + Z_3)^2\cos^2(k_2 d) + \left(\dfrac{Z_1 Z_3}{Z_2} + Z_2\right)^2\sin^2(k_2 d)}.$$
+      Verify algebraically that $R(\omega) + T(\omega) = 1$ at **every** frequency $\omega$.
+      (b) From $R(\omega)$, deduce **both** special thickness conditions: (1) the quarter-wave anti-reflection condition $d = (2m + 1)\lambda_2/4$ with $Z_2 = \sqrt{Z_1 Z_3}$, and (2) the half-wave **"absentee layer"** condition $d = m\lambda_2/2$ where $R(\omega)$ equals the bare reflectance $R_{13}$ regardless of $Z_2$.
+      (c) Expanding $R(\omega)$ around the quarter-wave design frequency $\omega_0$ ($\omega = \omega_0 + \Delta\omega$, $|\Delta\omega| \ll \omega_0$) when $Z_2 = \sqrt{Z_1 Z_3}$, prove that $R(\omega) \approx \dfrac{(Z_1 - Z_3)^2}{4 Z_1 Z_3}\left(\dfrac{\pi\Delta\omega}{2\omega_0}\right)^2$ (quadratic in detuning), and check the two limits $Z_1 = Z_3$ and $k_2 d \to 0$.
+    answer: >-
+      (a) Matching $y$ and $Z_j(y_+ - y_-)$ at $x = d$ and $x = 0$ yields $r(\omega) = \dfrac{(Z_1 - Z_3)\cos\phi - \ii(Z_1 Z_3/Z_2 - Z_2)\sin\phi}{(Z_1 + Z_3)\cos\phi - \ii(Z_1 Z_3/Z_2 + Z_2)\sin\phi}$ ($\phi = k_2 d$), whose squared modulus gives the stated $R(\omega)$ while $T(\omega) = 4Z_1 Z_3/[(Z_1 + Z_3)^2\cos^2\phi + (Z_1 Z_3/Z_2 + Z_2)^2\sin^2\phi]$ satisfies $R(\omega) + T(\omega) = 1$ identically. (b) $k_2 d = (2m + 1)\pi/2 \implies R = [(Z_1 Z_3 - Z_2^2)/(Z_1 Z_3 + Z_2^2)]^2 = 0$ iff $Z_2 = \sqrt{Z_1 Z_3}$; $k_2 d = m\pi \implies R = [(Z_1 - Z_3)/(Z_1 + Z_3)]^2 = R_{13}$ for any $Z_2$. (c) Near $\phi = \pi/2$, $\cos\phi \approx -\tfrac{\pi}{2}(\Delta\omega/\omega_0)$ gives $R(\omega) \approx \dfrac{(Z_1 - Z_3)^2}{4Z_1 Z_3}\left(\dfrac{\pi\Delta\omega}{2\omega_0}\right)^2 \propto (\Delta\omega)^2$; $Z_1 = Z_3$ gives $R = 0$ identically when $Z_2 = Z_1$, and $k_2 d \to 0$ recovers $R_{13}$.
+    solution:
+      - kind: law
+        text: >-
+          At each interface ($x = 0$ and $x = d$), continuity of displacement $y$ and transverse force $-T y_x$ (proportional to $Z_j(y_+ - y_-)$ for $\Real[\cdot\,e^{-\ii\omega t}]$) give four linear equations linking $(r, B_+, B_-, t)$. Set $\phi = k_2 d = \omega d/v_2$.
+      - kind: manipulation
+        text: >-
+          (a) **Matching at $x = d$:**
+          $B_+ e^{\ii\phi} + B_- e^{-\ii\phi} = t$ and $Z_2(B_+ e^{\ii\phi} - B_- e^{-\ii\phi}) = Z_3 t$.
+          Adding and subtracting yields:
+          $B_+ = \dfrac{t}{2}\left(1 + \dfrac{Z_3}{Z_2}\right)e^{-\ii\phi}, \qquad B_- = \dfrac{t}{2}\left(1 - \dfrac{Z_3}{Z_2}\right)e^{+\ii\phi}$.
+          **Matching at $x = 0$:** Using $e^{-\ii\phi} + e^{\ii\phi} = 2\cos\phi$ and $e^{-\ii\phi} - e^{\ii\phi} = -2\ii\sin\phi$:
+          $1 + r = B_+ + B_- = t\left(\cos\phi - \ii\dfrac{Z_3}{Z_2}\sin\phi\right)$,
+          $Z_1(1 - r) = Z_2(B_+ - B_-) = t\left(Z_3\cos\phi - \ii Z_2\sin\phi\right)$.
+          Multiplying the first equation by $Z_1$ and adding/subtracting the second:
+          $2Z_1 = t\left[(Z_1 + Z_3)\cos\phi - \ii\left(\dfrac{Z_1 Z_3}{Z_2} + Z_2\right)\sin\phi\right]$,
+          $2Z_1 r = t\left[(Z_1 - Z_3)\cos\phi - \ii\left(\dfrac{Z_1 Z_3}{Z_2} - Z_2\right)\sin\phi\right]$.
+          Dividing gives the exact complex reflection coefficient:
+          $r(\omega) = \dfrac{(Z_1 - Z_3)\cos\phi - \ii\left(\dfrac{Z_1 Z_3}{Z_2} - Z_2\right)\sin\phi}{(Z_1 + Z_3)\cos\phi - \ii\left(\dfrac{Z_1 Z_3}{Z_2} + Z_2\right)\sin\phi}$.
+          Taking $|r(\omega)|^2$ (real part squared plus imaginary part squared) produces $R(\omega)$ immediately!
+          Meanwhile $T(\omega) = \dfrac{Z_3}{Z_1}|t(\omega)|^2 = \dfrac{4Z_1 Z_3}{(Z_1 + Z_3)^2\cos^2\phi + (Z_1 Z_3/Z_2 + Z_2)^2\sin^2\phi}$.
+          Adding numerators of $R(\omega) + T(\omega)$ using $(a - b)^2 + 4ab = (a + b)^2$ on both $\cos^2\phi$ and $\sin^2\phi$ terms:
+          $\left[(Z_1 - Z_3)^2 + 4Z_1 Z_3\right]\cos^2\phi + \left[\left(\dfrac{Z_1 Z_3}{Z_2} - Z_2\right)^2 + 4Z_1 Z_3\right]\sin^2\phi = (Z_1 + Z_3)^2\cos^2\phi + \left(\dfrac{Z_1 Z_3}{Z_2} + Z_2\right)^2\sin^2\phi$,
+          matching the denominator identically so $R(\omega) + T(\omega) = 1$ at **every** $\omega$!
+          (b) **Two special thickness conditions:**
+          (1) When $d = (2m + 1)\lambda_2/4$, $\phi = (2m + 1)\pi/2 \implies \cos\phi = 0, \sin^2\phi = 1$, leaving $R = \left(\dfrac{Z_1 Z_3 - Z_2^2}{Z_1 Z_3 + Z_2^2}\right)^2$, which vanishes iff $Z_2 = \sqrt{Z_1 Z_3}$.
+          (2) When $d = m\lambda_2/2$, $\phi = m\pi \implies \sin\phi = 0, \cos^2\phi = 1$, leaving $R = \left(\dfrac{Z_1 - Z_3}{Z_1 + Z_3}\right)^2 = R_{13}$ — independent of $Z_2$ ("absentee layer")!
+          (c) **Detuning expansion:** With $Z_2 = \sqrt{Z_1 Z_3}$, set $\phi = \dfrac{\pi}{2}\left(1 + \dfrac{\Delta\omega}{\omega_0}\right)$ with $\delta = \Delta\omega/\omega_0 \ll 1$. Then $\cos\phi = -\sin(\pi\delta/2) \approx -\pi\delta/2$, $\sin\phi \approx 1$, the $\sin^2\phi$ numerator term is $0$, and the denominator is $4Z_1 Z_3 + O(\delta^2)$, yielding:
+          $R(\omega) \approx \dfrac{(Z_1 - Z_3)^2}{4Z_1 Z_3}\left(\dfrac{\pi\Delta\omega}{2\omega_0}\right)^2$.
+          Because $R \propto (\Delta\omega)^2$ (flat parabolic bottom!), a $10\%$ frequency detuning at $Z_3/Z_1 = 9$ still keeps $R \approx 4.2\%$ instead of bare $R_{13} = 64\%$!
+      - kind: limit
+        text: >-
+          Check (1) $Z_1 = Z_3$: setting $Z_2 = \sqrt{Z_1 Z_3} = Z_1$ makes both numerator terms vanish so $R(\omega) = 0$ identically at all $\omega$; even if $Z_2 \ne Z_1$, $R(\omega) = 0$ whenever $d = m\lambda_2/2$ (Fabry–Pérot transmission resonances!). Check (2) thin slab $k_2 d \to 0$: $\cos\phi \to 1, \sin\phi \to 0 \implies R(\omega) \to [(Z_1 - Z_3)/(Z_1 + Z_3)]^2 = R_{13}$, the slab disappears cleanly.
+      - kind: result
+        text: >-
+          (a) Exact $r(\omega)$, $R(\omega)$, and $R(\omega) + T(\omega) = 1$ for all $\omega$; (b) $d = (2m+1)\lambda_2/4$ with $Z_2 = \sqrt{Z_1 Z_3}$ gives $R = 0$, while $d = m\lambda_2/2$ restores $R_{13}$ for any $Z_2$; (c) $R(\omega) \approx \dfrac{(Z_1 - Z_3)^2}{4Z_1 Z_3}\left(\dfrac{\pi\Delta\omega}{2\omega_0}\right)^2$ near $\omega_0$.
+    source:
+      name: 'MIT 8.03SC Physics III: Vibrations and Waves (OpenCourseWare)'
+      year: 2016
+      problem: 'Unit II, Lecture 10 & Problem Set 5: Reflection and Transmission Through a Finite Impedance Slab (Quarter-Wave and Half-Wave Layers)'
+      url: 'https://ocw.mit.edu/courses/8-03sc-physics-iii-vibrations-and-waves-fall-2016/'
+      verified: '2026-12-04'
+      adapted: true
+
+  - id: W-10.1-c2
+    stars: 2
+    objectives: [OBJ-10.1-1, OBJ-10.1-2, OBJ-10.1-4]
+    prompt: >-
+      A point bead of mass $M$ is clamped directly at the junction $x = 0$ between two semi-infinite strings of impedances $Z_1$ ($x < 0$) and $Z_2$ ($x > 0$) under common tension $T$. A harmonic wave at angular frequency $\omega$ arrives from the left in the course convention $e^{-\ii\omega t}$: $y_1(x, t) = \Real\!\left[(e^{\ii k_1 x} + r e^{-\ii k_1 x})e^{-\ii\omega t}\right]$ and $y_2(x, t) = \Real\!\left[t\,e^{\ii k_2 x}e^{-\ii\omega t}\right]$.
+      (a) Apply displacement continuity and Newton's second law for the bead ($M y_{tt}(0, t) = T y_{2,x}(0^+, t) - T y_{1,x}(0^-, t)$) to derive the exact frequency-dependent complex reflection and transmission coefficients
+      $$r(\omega) = \frac{Z_1 - Z_2 + \ii\omega M}{Z_1 + Z_2 - \ii\omega M}, \qquad t(\omega) = \frac{2Z_1}{Z_1 + Z_2 - \ii\omega M}$$
+      (note: in the opposite $e^{+\ii\omega t}$ convention the sign of $\ii$ flips to $(Z_1 - Z_2 - \ii\omega M)/(Z_1 + Z_2 + \ii\omega M)$, with identical physical phase lag and identical $|r|^2$).
+      (b) Compute the power fractions $R(\omega) = |r(\omega)|^2$ and $T(\omega) = (Z_2/Z_1)|t(\omega)|^2$, prove $R(\omega) + T(\omega) = 1$ at every frequency, and show that the loaded junction acts as a **first-order low-pass mechanical filter** with half-power ($-3\,\mathrm{dB}$) cutoff frequency $\omega_c = \dfrac{Z_1 + Z_2}{M}$ (where $T(\omega_c) = \tfrac12 T(0)$) and transmitted phase lag $\delta(\omega) = \arctan(\omega/\omega_c)$.
+      (c) Evaluate $R(\omega)$, $T(\omega)$, and $\delta(\omega)$ in three limits: (1) $\omega \ll \omega_c$ (or $M \to 0$), (2) $\omega \gg \omega_c$ (or $M \to \infty$), and (3) a bead of mass $M = 20\,\mathrm{g}$ clamped on a **uniform** string ($Z_1 = Z_2 = 1.0\,\mathrm{kg\,s^{-1}}$) driven at $\omega = \omega_c$.
+    answer: >-
+      (a) $1 + r = t$ and $Z_1(1 - r) = (Z_2 - \ii\omega M)t$ give $r(\omega) = \dfrac{Z_1 - Z_2 + \ii\omega M}{Z_1 + Z_2 - \ii\omega M}$ and $t(\omega) = \dfrac{2Z_1}{Z_1 + Z_2 - \ii\omega M}$. (b) $R(\omega) = \dfrac{(Z_1 - Z_2)^2 + (\omega M)^2}{(Z_1 + Z_2)^2 + (\omega M)^2}$, $T(\omega) = \dfrac{4Z_1 Z_2}{(Z_1 + Z_2)^2 + (\omega M)^2} = \dfrac{T(0)}{1 + (\omega/\omega_c)^2}$ with $\omega_c = (Z_1 + Z_2)/M$, $R + T = 1$, and transmitted phase lag $\delta = \arctan(\omega/\omega_c)$. (c) $\omega \ll \omega_c$ recovers the massless junction ($T \to T(0), \delta \to 0$); $\omega \gg \omega_c$ freezes the bead into a fixed wall ($r \to -1, R \to 1, T \to 0, \delta \to \pi/2$); on a uniform string ($Z = 1.0\,\mathrm{kg\,s^{-1}}$, $M = 0.020\,\mathrm{kg}$), $\omega_c = 100\,\mathrm{rad\,s^{-1}}$ ($f_c = 15.9\,\mathrm{Hz}$) gives $R(\omega_c) = T(\omega_c) = 0.50$ and $\delta = 45^\circ$.
+    solution:
+      - kind: law
+        text: >-
+          At $x = 0$, the unbroken string enforces $y_1(0^-, t) = y_2(0^+, t)$, while Newton's second law on the bead of mass $M$ requires $M y_{tt}(0, t) = T y_{2,x}(0^+, t) - T y_{1,x}(0^-, t)$ (note that the slope $y_x$ is **no longer continuous** whenever $M y_{tt} \ne 0$!).
+      - kind: manipulation
+        text: >-
+          (a) **Deriving $r(\omega)$ and $t(\omega)$:**
+          Displacement continuity at $x = 0$ gives $1 + r = t$.
+          Evaluating derivatives at $x = 0$ (dropping $e^{-\ii\omega t}$): $y_{tt}(0) = -\omega^2 t$, $y_{2,x}(0^+) = \ii k_2 t$, and $y_{1,x}(0^-) = \ii k_1(1 - r)$.
+          Substituting into $M y_{tt} = T y_{2,x} - T y_{1,x}$:
+          $-M\omega^2 t = \ii T k_2 t - \ii T k_1(1 - r)$.
+          Dividing both sides by $\ii\omega$ (using $-1/\ii = +\ii$ and $T k_j/\omega = T/v_j = Z_j$):
+          $+\ii\omega M t = Z_2 t - Z_1(1 - r) \implies Z_1(1 - r) = (Z_2 - \ii\omega M)t$.
+          (Notice the physical beauty: under $e^{-\ii\omega t}$, the bead's inertial impedance is $-\ii\omega M$, acting in parallel with $Z_2$ to form effective load $Z_{\mathrm{eff}} = Z_2 - \ii\omega M$!)
+          Substituting $t = 1 + r$:
+          $Z_1(1 - r) = (Z_2 - \ii\omega M)(1 + r) \implies Z_1 - Z_2 + \ii\omega M = (Z_1 + Z_2 - \ii\omega M)r$,
+          so $r(\omega) = \dfrac{Z_1 - Z_2 + \ii\omega M}{Z_1 + Z_2 - \ii\omega M}$ and $t(\omega) = 1 + r(\omega) = \dfrac{2Z_1}{Z_1 + Z_2 - \ii\omega M}$.
+          (Under $e^{+\ii\omega t}$, complex conjugation replaces $\ii \to -\ii$, giving $r = (Z_1 - Z_2 - \ii\omega M)/(Z_1 + Z_2 + \ii\omega M)$ with the exact same physical time response!)
+          (b) **Power fractions and low-pass filter response:**
+          $R(\omega) = |r(\omega)|^2 = \dfrac{(Z_1 - Z_2)^2 + (\omega M)^2}{(Z_1 + Z_2)^2 + (\omega M)^2}$,
+          $T(\omega) = \dfrac{Z_2}{Z_1}|t(\omega)|^2 = \dfrac{4Z_1 Z_2}{(Z_1 + Z_2)^2 + (\omega M)^2}$.
+          Check energy conservation:
+          $R(\omega) + T(\omega) = \dfrac{(Z_1 - Z_2)^2 + 4Z_1 Z_2 + (\omega M)^2}{(Z_1 + Z_2)^2 + (\omega M)^2} = \dfrac{(Z_1 + Z_2)^2 + (\omega M)^2}{(Z_1 + Z_2)^2 + (\omega M)^2} = 1$ identically (a point mass stores kinetic energy transiently during oscillation but dissipates zero average power!).
+          Defining $\omega_c = \dfrac{Z_1 + Z_2}{M}$ and $T(0) = \dfrac{4Z_1 Z_2}{(Z_1 + Z_2)^2}$, factoring $(Z_1 + Z_2)^2$ out of the denominator gives the classic first-order low-pass filter curve:
+          $T(\omega) = \dfrac{T(0)}{1 + (\omega/\omega_c)^2}$,
+          so at $\omega = \omega_c$, $T(\omega_c) = \tfrac12 T(0)$ ($-3\,\mathrm{dB}$)!
+          Writing $t(\omega) = \dfrac{2Z_1[(Z_1 + Z_2) + \ii\omega M]}{(Z_1 + Z_2)^2 + (\omega M)^2} = |t(\omega)|e^{+\ii\delta}$ gives $\tan\delta = \dfrac{\omega M}{Z_1 + Z_2} = \dfrac{\omega}{\omega_c}$; combined with $e^{-\ii\omega t}$, $y_2(0, t) = |t|\cos(\omega t - \delta)$ **lags** behind the incident wave by phase $\delta = \arctan(\omega/\omega_c) \in (0, \pi/2)$!
+      - kind: limit
+        text: >-
+          (c) **Three limits:**
+          (1) **Low frequency $\omega \ll \omega_c$ (or $M \to 0$):** $\omega M \ll Z_1 + Z_2$, so $r \to (Z_1 - Z_2)/(Z_1 + Z_2)$, $T \to T(0)$, $\delta \to 0$: low frequencies barely accelerate the bead ($M\omega^2 \to 0$) and pass freely as if the bead were absent!
+          (2) **High frequency $\omega \gg \omega_c$ (or $M \to \infty$):** $\omega M$ dominates both numerator and denominator, giving $r(\omega) \to \dfrac{+\ii\omega M}{-\ii\omega M} = -1$, $R \to 1$, $T(\omega) \approx T(0)(\omega_c/\omega)^2 \to 0$, and $\delta \to \pi/2$: inertia prevents the bead from keeping up with rapid oscillations, pinning $x = 0$ like a rigid fixed wall!
+      - kind: substitution
+        text: >-
+          (3) **Bead on a uniform string ($Z_1 = Z_2 = 1.0\,\mathrm{kg\,s^{-1}}$, $M = 0.020\,\mathrm{kg}$):**
+          Here $T(0) = 1$, $R(\omega) = \dfrac{(\omega/\omega_c)^2}{1 + (\omega/\omega_c)^2}$, $T(\omega) = \dfrac{1}{1 + (\omega/\omega_c)^2}$, and the cutoff frequency is:
+          $\omega_c = \dfrac{2Z}{M} = \dfrac{2(1.0\,\mathrm{kg\,s^{-1}})}{0.020\,\mathrm{kg}} = 100\,\mathrm{rad\,s^{-1}}$ ($f_c = \dfrac{100}{2\pi} = 15.9\,\mathrm{Hz}$).
+          At $\omega = \omega_c$: $R(\omega_c) = 0.50$, $T(\omega_c) = 0.50$, and $\delta(\omega_c) = \arctan(1) = \pi/4 = 45^\circ$.
+      - kind: units
+        text: >-
+          $[\omega_c] = [(Z_1 + Z_2)/M] = (\mathrm{kg\,s^{-1}})/\mathrm{kg} = \mathrm{s^{-1}} = \mathrm{rad\,s^{-1}}$, and $[\omega M] = \mathrm{kg\,s^{-1}} = [Z]$.
+      - kind: result
+        text: >-
+          (a) $r(\omega) = \dfrac{Z_1 - Z_2 + \ii\omega M}{Z_1 + Z_2 - \ii\omega M}$, $t(\omega) = \dfrac{2Z_1}{Z_1 + Z_2 - \ii\omega M}$; (b) $T(\omega) = \dfrac{T(0)}{1 + (\omega/\omega_c)^2}$ with $\omega_c = (Z_1 + Z_2)/M$, $R + T = 1$, lag $\delta = \arctan(\omega/\omega_c)$; (c) massless junction as $\omega \ll \omega_c$, fixed wall ($r \to -1$) as $\omega \gg \omega_c$, and $\omega_c = 100\,\mathrm{rad\,s^{-1}}$ ($R = T = 0.50, \delta = 45^\circ$) for $M = 20\,\mathrm{g}$ on $Z = 1.0\,\mathrm{kg\,s^{-1}}$.
+    source:
+      name: 'MIT 8.03SC Physics III: Vibrations and Waves (OpenCourseWare)'
+      year: 2016
+      problem: 'Unit II, Lecture 10 & Problem Set 5: Scattering of Waves by a Point Mass Clamped at a String Junction'
+      url: 'https://ocw.mit.edu/courses/8-03sc-physics-iii-vibrations-and-waves-fall-2016/'
+      verified: '2026-12-04'
+      adapted: true

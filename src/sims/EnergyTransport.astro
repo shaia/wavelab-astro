@@ -1,0 +1,7 @@
+---
+/** Interactive travelling vs standing wave energy transport figure for lesson MDX: <Spread figure={EnergyTransport} figureProps={{ A: 2, f: 40 }}>. */
+import EnergyTransport, { type EnergyTransportProps } from './EnergyTransport';
+type Props = EnergyTransportProps;
+---
+
+<EnergyTransport client:visible {...Astro.props} />

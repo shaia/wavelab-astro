@@ -1,0 +1,556 @@
+# Module 09 review problems (Wave energy and flux).
+# Ids, points, objectives, answer keys, solution step kinds and rubric weights match the Hebrew file identically.
+lang: en
+chapter: 9
+questions:
+  - id: Q-9-bagrut-1
+    type: bagrut
+    level: bagrut
+    title: >-
+      Energy density, flux, and local continuity on a travelling sinusoidal string wave
+    prompt: >-
+      A uniform stretched string of linear mass density $\mu = 0.040\,\mathrm{kg\,m^{-1}}$ and tension $T = 36\,\mathrm{N}$ carries a pure right-moving sinusoidal wave $y(x, t) = A\sin(kx - \omega t)$ with amplitude $A = 5.0\,\mathrm{mm}$ and cyclic frequency $f = 25\,\mathrm{Hz}$ (with $\omega = vk$).
+    parts:
+      - label: a
+        type: mc
+        points: 4
+        objectives: [OBJ-9.1-2, OBJ-9.1-1]
+        prompt: >-
+          In a frozen snapshot of this travelling wave, compare a **crest** ($kx - \omega t = \pi/2$) with an adjacent **zero crossing** ($kx - \omega t = 0$). Which statement correctly describes the kinetic energy density $u_K$ and potential energy density $u_P$ at those two points?
+        choices:
+          - text: >-
+              Both $u_K$ and $u_P$ vanish simultaneously at the crest ($u = 0$), and both reach their equal maximum $\tfrac12\mu\omega^2 A^2$ simultaneously at the zero crossing ($u = \mu\omega^2 A^2$).
+            correct: true
+            feedback: >-
+              Right. Differentiating $y = A\sin(kx - \omega t)$ gives $y_x = kA\cos(kx - \omega t)$ and $y_t = -\omega A\cos(kx - \omega t)$. Both vanish at the crest ($\cos(\pi/2) = 0$) and peak together at the zero crossing ($\cos 0 = 1$).
+          - text: >-
+              Both $u_K$ and $u_P$ reach their maxima at the crest, where $|y| = A$ is largest, and vanish at the zero crossing.
+            feedback: >-
+              Displacement $y$ itself stores zero energy! Energy on a string requires slope ($u_P = \tfrac12 T y_x^2$) or transverse speed ($u_K = \tfrac12\mu y_t^2$), and at a crest of a travelling sine both are identically zero.
+            misconception: MC-energy-peaks-at-crests
+          - text: >-
+              $u_P$ is maximal at the crest while $u_K = 0$, and $u_K$ is maximal at the zero crossing while $u_P = 0$, keeping $u_K + u_P$ uniform along the string.
+            feedback: >-
+              That describes a single harmonic oscillator, **not** a travelling string wave! Because $y_t = -v y_x$ everywhere on a right-mover, $u_K = u_P$ pointwise, so $u(x, t)$ oscillates as $\cos^2(kx - \omega t)$ from $0$ at crests to $\mu\omega^2 A^2$ at zero crossings.
+          - text: >-
+              At the zero crossing the string element moves sideways at the full wave speed $v = 30\,\mathrm{m\,s^{-1}}$, giving $u_K = \tfrac12\mu v^2$.
+            feedback: >-
+              The piece of string at a zero crossing moves sideways at $|y_t|_{\max} = A\omega = 0.785\,\mathrm{m\,s^{-1}}$, nearly $40$ times slower than $v = 30\,\mathrm{m\,s^{-1}}$! Confusing $y_t$ with $v$ violates the small-slope regime.
+            misconception: MC-transverse-equals-wave-speed
+
+      - label: b
+        type: numeric
+        points: 5
+        objectives: [OBJ-9.1-4]
+        prompt: >-
+          Compute the cycle-averaged power $\langle P \rangle$ (in $\mathrm{W}$) transported along this string ($\mu = 0.040\,\mathrm{kg\,m^{-1}}$, $T = 36\,\mathrm{N}$, $f = 25\,\mathrm{Hz}$, $A = 5.0\,\mathrm{mm}$).
+        answer: 0.37
+        unit: W
+        tolerance: 0.03
+        correctFeedback: >-
+          We have $v = \sqrt{T/\mu} = \sqrt{36/0.040} = 30.0\,\mathrm{m\,s^{-1}}$, $\omega = 2\pi(25) = 50\pi = 157.1\,\mathrm{rad\,s^{-1}}$, and $A = 5.0 \times 10^{-3}\,\mathrm{m}$. Hence $\langle P \rangle = \tfrac12\mu v\omega^2 A^2 = 0.5(0.040)(30.0)(50\pi)^2(5.0 \times 10^{-3})^2 = 0.60 \times 0.61685 = 0.370\,\mathrm{W}$.
+        wrongFeedback: >-
+          Compute $v = \sqrt{T/\mu}$ and $\omega = 2\pi f$, convert $A$ to metres, and substitute into $\langle P \rangle = \tfrac12\mu v\omega^2 A^2$.
+        commonWrong:
+          - value: 0.74
+            feedback: >-
+              $0.740\,\mathrm{W}$ is the **peak** instantaneous flux $\mu v\omega^2 A^2$, omitting the factor of $\tfrac12$ from $\langle \cos^2 \rangle = \tfrac12$. Dividing by $2$ gives $\langle P \rangle = 0.370\,\mathrm{W}$.
+          - value: 0.00937
+            feedback: >-
+              $0.00937\,\mathrm{W}$ uses $f^2 = 25^2$ instead of $\omega^2 = (2\pi f)^2$, missing a factor of $4\pi^2$. Using $\omega = 50\pi\,\mathrm{rad\,s^{-1}}$ gives $0.370\,\mathrm{W}$.
+          - value: 0.0123
+            feedback: >-
+              $0.0123\,\mathrm{J\,m^{-1}}$ is the mean **energy density** $\langle u \rangle = \tfrac12\mu\omega^2 A^2$, not the power! Multiply by $v = 30.0\,\mathrm{m\,s^{-1}}$ to get $\langle P \rangle = v\langle u \rangle = 0.370\,\mathrm{W}$.
+
+      - label: c
+        type: open
+        points: 8
+        objectives: [OBJ-9.1-3, OBJ-9.1-4]
+        prompt: >-
+          (1) For $y(x, t) = A\sin(kx - \omega t)$ with $\omega = vk$ and $v = \sqrt{T/\mu}$, derive explicit expressions for $u_K(x, t)$, $u_P(x, t)$, total energy density $u(x, t)$, and energy flux $P(x, t) = -T y_x y_t$. Verify pointwise equipartition $u_K = u_P$, prove $P(x, t) = v u(x, t)$, and state the spatial period and temporal angular frequency of the energy humps.
+          (2) Verify by direct partial differentiation that the local continuity equation $\dfrac{\partial u}{\partial t} + \dfrac{\partial P}{\partial x} = 0$ holds at every $(x, t)$, and integrate it over a segment $[a, b]$ to state the physical energy balance of that segment.
+        solution:
+          - kind: law
+            text: >-
+              On an ideal taut string ($v = \sqrt{T/\mu}$, $\mu v^2 = T$), $u_K = \tfrac12\mu y_t^2$, $u_P = \tfrac12 T y_x^2$, $u = u_K + u_P$, and $P = -T y_x y_t$.
+          - kind: manipulation
+            text: >-
+              (1) Differentiating $y(x, t) = A\sin(kx - \omega t)$ gives $y_x = kA\cos(kx - \omega t)$ and $y_t = -\omega A\cos(kx - \omega t)$. Substituting into $u_K$ and $u_P$ and using $\omega = vk$ with $\mu v^2 = T$:
+              $u_K(x, t) = \dfrac{1}{2}\mu\omega^2 A^2\cos^2(kx - \omega t) = \dfrac{1}{2}T k^2 A^2\cos^2(kx - \omega t) = u_P(x, t)$.
+              Thus $u_K = u_P$ holds pointwise at every $(x, t)$, and the total energy density is
+              $u(x, t) = u_K + u_P = \mu\omega^2 A^2\cos^2(kx - \omega t) = \dfrac{1}{2}\mu\omega^2 A^2\left[1 + \cos(2kx - 2\omega t)\right]$.
+              The instantaneous energy flux is
+              $P(x, t) = -T y_x y_t = -T(kA)(-\omega A)\cos^2(kx - \omega t) = T k\omega A^2\cos^2(kx - \omega t) = v(\mu\omega^2 A^2)\cos^2(kx - \omega t) = v u(x, t)$.
+              From $\cos(2kx - 2\omega t)$, the energy humps repeat at spatial period $\lambda/2 = \pi/k$ and angular frequency $2\omega$ (twice per wavelength and twice per wave period).
+              (2) Letting $\theta = kx - \omega t$, direct differentiation yields:
+              $\dfrac{\partial u}{\partial t} = \mu\omega^2 A^2 \cdot 2\cos\theta(-\sin\theta)(-\omega) = +2\mu\omega^3 A^2\sin\theta\cos\theta$,
+              $\dfrac{\partial P}{\partial x} = v\mu\omega^2 A^2 \cdot 2\cos\theta(-\sin\theta)(k) = -2\mu\omega^2(vk)A^2\sin\theta\cos\theta = -2\mu\omega^3 A^2\sin\theta\cos\theta$.
+              Summing gives $\dfrac{\partial u}{\partial t} + \dfrac{\partial P}{\partial x} = 0$ identically! Integrating over $[a, b]$:
+              $\dfrac{\mathrm{d}}{\mathrm{d}t}\int_a^b u(x, t)\,\mathrm{d}x = -\int_a^b \dfrac{\partial P}{\partial x}\,\mathrm{d}x = P(a, t) - P(b, t)$,
+              meaning the energy inside $[a, b]$ changes strictly by inflow at $a$ minus outflow at $b$.
+          - kind: formula
+            text: >-
+              $u_K = u_P = \tfrac12\mu\omega^2 A^2\cos^2(kx - \omega t)$, $u = \mu\omega^2 A^2\cos^2(kx - \omega t)$, $P = v u$, and $\partial_t u + \partial_x P = 0$.
+          - kind: result
+            text: >-
+              Pointwise $u_K = u_P$ and $P = v u = \mu v\omega^2 A^2\cos^2(kx - \omega t)$ repeat at spatial period $\lambda/2$ and angular frequency $2\omega$; direct differentiation confirms $\partial_t u + \partial_x P = 0$, giving $\mathrm{d}E_{[a,b]}/\mathrm{d}t = P(a, t) - P(b, t)$.
+        rubric:
+          - text: >-
+              Derives $u_K = u_P = \tfrac12\mu\omega^2 A^2\cos^2(kx - \omega t)$, total $u = \mu\omega^2 A^2\cos^2(kx - \omega t)$, and $P = v u$, noting period $\lambda/2$ and frequency $2\omega$.
+            weight: 3
+          - text: >-
+              Verifies $\partial u/\partial t + \partial P/\partial x = 0$ explicitly by differentiating both terms and showing exact cancellation via $\omega = vk$.
+            weight: 3
+          - text: >-
+              Integrates over $[a, b]$ to obtain $\mathrm{d}E_{[a,b]}/\mathrm{d}t = P(a, t) - P(b, t)$ and states its local inflow–outflow meaning.
+            weight: 2
+
+      - label: d
+        type: open
+        points: 8
+        objectives: [OBJ-9.1-1, OBJ-9.1-4]
+        prompt: >-
+          For the numerical wave in the scenario ($\mu = 0.040\,\mathrm{kg\,m^{-1}}$, $T = 36\,\mathrm{N}$, $f = 25\,\mathrm{Hz}$, $A = 5.0\,\mathrm{mm}$), compute all three velocities ($v$, $v_E = P/u$, and $|y_t|_{\max}$), verify that the small-slope assumption $|y_x|_{\max} \ll 1$ holds, and evaluate both the peak energy density $u_{\max}$ and the mean energy density $\langle u \rangle$ (in $\mathrm{mJ\,m^{-1}}$). Then perform **two limit checks** on $\langle P \rangle = \tfrac12\mu v\omega^2 A^2$: (1) zero-amplitude / static limit $A \to 0$ or $f \to 0$, and (2) fixed peak transverse speed $v_\perp = A\omega$ as $f \to \infty$ (so $A = v_\perp/\omega \to 0$).
+        solution:
+          - kind: law
+            text: >-
+              Pattern speed $v = \sqrt{T/\mu}$, energy velocity $v_E = P/u = v$, peak transverse speed $|y_t|_{\max} = A\omega$, steepest slope $|y_x|_{\max} = kA = |y_t|_{\max}/v$, $u_{\max} = \mu\omega^2 A^2$, and $\langle u \rangle = \tfrac12 u_{\max}$.
+          - kind: substitution
+            text: >-
+              With $v = \sqrt{36/0.040} = 30.0\,\mathrm{m\,s^{-1}}$ and $\omega = 2\pi(25) = 50\pi = 157.1\,\mathrm{rad\,s^{-1}}$:
+              - Pattern speed: $v = 30.0\,\mathrm{m\,s^{-1}}$ (fixed by the medium).
+              - Energy transport velocity: $v_E = P/u = v = 30.0\,\mathrm{m\,s^{-1}}$ (also fixed by the medium).
+              - Peak transverse speed: $|y_t|_{\max} = A\omega = (0.0050\,\mathrm{m})(50\pi\,\mathrm{s^{-1}}) = 0.25\pi = 0.785\,\mathrm{m\,s^{-1}}$ (chosen by the source).
+              - Steepest slope: $|y_x|_{\max} = |y_t|_{\max}/v = 0.7854/30.0 = 0.0262 \ll 1$ (confirming the small-slope approximation, with $O(y_x^2) \sim 7 \times 10^{-4}$!).
+              - Peak energy density: $u_{\max} = \mu(A\omega)^2 = (0.040)(0.7854)^2 = 0.02467\,\mathrm{J\,m^{-1}} = 24.7\,\mathrm{mJ\,m^{-1}}$.
+              - Mean energy density: $\langle u \rangle = \tfrac12 u_{\max} = 12.3\,\mathrm{mJ\,m^{-1}}$ (cross-check: $v\langle u \rangle = 30.0 \times 0.01234 = 0.370\,\mathrm{W} = \langle P \rangle$!).
+          - kind: limit
+            text: >-
+              (1) Static / zero-amplitude limit ($A \to 0$ or $f \to 0$): $A\omega \to 0$, so $u_{\max} \to 0$ and $\langle P \rangle = \tfrac12\mu v\omega^2 A^2 \to 0$ — a flat or stationary string carries zero power.
+              (2) Fixed peak transverse speed $v_\perp = A\omega = \mathrm{const}$ as $f \to \infty$ (with $A = v_\perp/\omega \to 0$): rewriting $\langle P \rangle = \tfrac12\mu v v_\perp^2 = \tfrac12 Z v_\perp^2$ shows that the mean power stays **strictly finite and constant** even as $A \to 0$ and $\lambda = v/f \to 0$, because the steepest slope $|y_x|_{\max} = v_\perp/v$ stays constant!
+          - kind: units
+            text: >-
+              $[u_{\max}] = (\mathrm{kg\,m^{-1}})(\mathrm{m^2\,s^{-2}}) = \mathrm{kg\,m\,s^{-2}} = \mathrm{N} = \mathrm{J\,m^{-1}}$; $[v\langle u \rangle] = (\mathrm{m\,s^{-1}})(\mathrm{J\,m^{-1}}) = \mathrm{J\,s^{-1}} = \mathrm{W}$.
+          - kind: result
+            text: >-
+              $v = v_E = 30.0\,\mathrm{m\,s^{-1}}$, $|y_t|_{\max} = 0.785\,\mathrm{m\,s^{-1}}$, $|y_x|_{\max} = 0.0262 \ll 1$, $u_{\max} = 24.7\,\mathrm{mJ\,m^{-1}}$, $\langle u \rangle = 12.3\,\mathrm{mJ\,m^{-1}}$; $\langle P \rangle \to 0$ as $A \to 0$ or $f \to 0$, and stays constant at $\tfrac12 Z v_\perp^2$ when $f \to \infty$ at fixed $v_\perp = A\omega$.
+        rubric:
+          - text: >-
+              Computes $v = v_E = 30.0\,\mathrm{m\,s^{-1}}$, $|y_t|_{\max} = 0.785\,\mathrm{m\,s^{-1}}$, $|y_x|_{\max} = 0.0262 \ll 1$, $u_{\max} = 24.7\,\mathrm{mJ\,m^{-1}}$, and $\langle u \rangle = 12.3\,\mathrm{mJ\,m^{-1}}$.
+            weight: 3
+          - text: >-
+              Checks units cleanly and verifies consistency $v\langle u \rangle = \langle P \rangle = 0.370\,\mathrm{W}$.
+            weight: 2
+          - text: >-
+              Performs both limit checks cleanly ($A \to 0$ or $f \to 0 \implies \langle P \rangle \to 0$; $f \to \infty$ at fixed $v_\perp = A\omega \implies \langle P \rangle = \tfrac12 Z v_\perp^2$ constant) and states the final result.
+            weight: 3
+
+  - id: Q-9-bagrut-2
+    type: bagrut
+    level: bagrut
+    title: >-
+      Travelling Gaussian pulse: exact equipartition and pulse-width energy scaling
+    prompt: >-
+      A right-moving Gaussian pulse $y(x, t) = A\exp\!\left[-\dfrac{(x - vt)^2}{2\sigma^2}\right]$ travels along an infinite uniform taut string of tension $T = 50\,\mathrm{N}$ and linear mass density $\mu = 0.020\,\mathrm{kg\,m^{-1}}$ ($v = \sqrt{T/\mu} = 50\,\mathrm{m\,s^{-1}}$), with peak height $A = 8.0\,\mathrm{mm}$ and width parameter $\sigma = 0.20\,\mathrm{m}$. You may use the standard Gaussian integral $\int_{-\infty}^{\infty} \xi^2 e^{-\xi^2}\,\mathrm{d}\xi = \dfrac{\sqrt{\pi}}{2}$.
+    parts:
+      - label: a
+        type: mc
+        points: 4
+        objectives: [OBJ-9.1-2]
+        prompt: >-
+          At the frozen instant $t = 0$, what does the spatial profile of total energy density $u(x, 0) = u_K(x, 0) + u_P(x, 0)$ of this single-hump Gaussian pulse look like?
+        choices:
+          - text: >-
+              A symmetric **double-humped** profile that falls to zero right at the pulse crest ($x = 0$) and peaks on the two flanks at $x = \pm\sigma$.
+            correct: true
+            feedback: >-
+              Right. Because $y_x = -(A/\sigma)(x/\sigma)e^{-x^2/(2\sigma^2)}$, the energy density is $u(x, 0) = T y_x^2 = (TA^2/\sigma^2)(x/\sigma)^2 e^{-x^2/\sigma^2}$, which vanishes at the flat crest $x = 0$ and peaks at $x = \pm\sigma$ where the slopes are steepest.
+          - text: >-
+              A single Gaussian hump peaking directly at the pulse crest $x = 0$, where $y = A$ is largest.
+            feedback: >-
+              At $x = 0$ the Gaussian crest is completely flat ($y_x = 0$) and momentarily stationary ($y_t = -v y_x = 0$), so $u(0, 0) = 0$! All the pulse's energy sits on its two sloping flanks, never at the crest.
+            misconception: MC-energy-peaks-at-crests
+          - text: >-
+              A flat uniform plateau across $-\sigma \le x \le \sigma$, dropping abruptly to zero outside.
+            feedback: >-
+              Only a constant-slope **triangular** pulse has flat energy plateaus; a smooth Gaussian has varying slope $(x/\sigma)e^{-x^2/(2\sigma^2)}$, producing two smooth symmetric humps peaking at $x = \pm\sigma$ with a zero notch at $x = 0$.
+          - text: >-
+              Two asymmetric humps, with a much taller energy hump on the leading flank ($x = +\sigma$) than on the trailing flank ($x = -\sigma$).
+            feedback: >-
+              Because $u = T y_x^2$ squares the slope, the negative leading slope and positive trailing slope have identical squares, making $u(x, 0)$ strictly symmetric in $x$!
+
+      - label: b
+        type: numeric
+        points: 5
+        objectives: [OBJ-9.1-2, OBJ-9.1-4]
+        prompt: >-
+          Using $E = \dfrac{\sqrt{\pi}}{2}\,\dfrac{T A^2}{\sigma}$ with $T = 50\,\mathrm{N}$, $A = 8.0\,\mathrm{mm}$, and $\sigma = 0.20\,\mathrm{m}$, compute the total mechanical energy $E$ carried by the Gaussian pulse (in $\mathrm{mJ}$).
+        answer: 14.2
+        unit: mJ
+        tolerance: 0.03
+        correctFeedback: >-
+          Converting $A = 8.0 \times 10^{-3}\,\mathrm{m}$, we get $\dfrac{T A^2}{\sigma} = \dfrac{(50\,\mathrm{N})(8.0 \times 10^{-3}\,\mathrm{m})^2}{0.20\,\mathrm{m}} = \dfrac{3.20 \times 10^{-3}}{0.20} = 0.0160\,\mathrm{J} = 16.0\,\mathrm{mJ}$. Multiplying by $\dfrac{\sqrt{\pi}}{2} = 0.8862$ yields $E = 14.18 \approx 14.2\,\mathrm{mJ}$ ($7.09\,\mathrm{mJ}$ potential plus $7.09\,\mathrm{mJ}$ kinetic).
+        wrongFeedback: >-
+          Convert $A = 8.0\,\mathrm{mm}$ to metres, evaluate $\dfrac{\sqrt{\pi}}{2}\dfrac{T A^2}{\sigma}$ in joules, and multiply by $1000$ to express the answer in $\mathrm{mJ}$.
+        commonWrong:
+          - value: 7.09
+            feedback: >-
+              $7.09\,\mathrm{mJ}$ is only the **potential** energy $E_P$ (or kinetic energy $E_K$) alone! Because $u_K = u_P$, total energy is $E = E_K + E_P = 2 E_P = 14.2\,\mathrm{mJ}$.
+          - value: 16
+            feedback: >-
+              $16.0\,\mathrm{mJ} = T A^2/\sigma$ omits the Gaussian integral factor $\sqrt{\pi}/2 \approx 0.8862$. Multiplying by $\sqrt{\pi}/2$ gives $14.2\,\mathrm{mJ}$.
+          - value: 28.4
+            feedback: >-
+              $28.4\,\mathrm{mJ}$ doubles $E$ (that is the energy if you halve $\sigma$ to $0.10\,\mathrm{m}$!). For $\sigma = 0.20\,\mathrm{m}$, $E = 14.2\,\mathrm{mJ}$.
+
+      - label: c
+        type: open
+        points: 8
+        objectives: [OBJ-9.1-2, OBJ-9.1-4]
+        prompt: >-
+          (1) Starting from $y(x, t) = A\exp\!\left[-\dfrac{(x - vt)^2}{2\sigma^2}\right]$ with $\xi = (x - vt)/\sigma$, derive $u_K(x, t)$, $u_P(x, t)$, total $u(x, t)$, and flux $P(x, t)$, proving pointwise equipartition $u_K = u_P$ and $P = v u$. By differentiating $u$ with respect to $\xi$, prove that $u(x, t)$ reaches its maxima at $x - vt = \pm\sigma$.
+          (2) Integrate $u(x, t)$ over $(-\infty, \infty)$ using $\int_{-\infty}^{\infty} \xi^2 e^{-\xi^2}\,\mathrm{d}\xi = \sqrt{\pi}/2$ to derive $E = \dfrac{\sqrt{\pi}}{2}\,\dfrac{T A^2}{\sigma}$, and explain why $E$ is independent of $\mu$ (and $v$) at fixed $T, A, \sigma$.
+        solution:
+          - kind: law
+            text: >-
+              For $y(x, t) = f(x - vt)$ on a string with $\mu v^2 = T$, the chain rule gives $y_t = -v y_x$, with $u_K = \tfrac12\mu y_t^2$, $u_P = \tfrac12 T y_x^2$, and $P = -T y_x y_t$.
+          - kind: manipulation
+            text: >-
+              (1) Setting $\xi = (x - vt)/\sigma$, differentiating $y = A e^{-\xi^2/2}$ gives:
+              $y_x = -\dfrac{A}{\sigma}\xi e^{-\xi^2/2}, \qquad y_t = -v y_x = +\dfrac{vA}{\sigma}\xi e^{-\xi^2/2}$.
+              Therefore:
+              $u_P(x, t) = \dfrac{1}{2}T y_x^2 = \dfrac{T A^2}{2\sigma^2}\xi^2 e^{-\xi^2}$,
+              $u_K(x, t) = \dfrac{1}{2}\mu y_t^2 = \dfrac{1}{2}(\mu v^2)y_x^2 = \dfrac{1}{2}T y_x^2 = u_P(x, t)$.
+              Adding them yields total energy density $u(x, t) = T y_x^2 = \dfrac{T A^2}{\sigma^2}\xi^2 e^{-\xi^2}$, and flux
+              $P(x, t) = -T y_x(-v y_x) = v(T y_x^2) = v u(x, t)$.
+              To locate the peaks of $g(\xi) = \xi^2 e^{-\xi^2}$, set $g'(\xi) = (2\xi - 2\xi^3)e^{-\xi^2} = 2\xi(1 - \xi^2)e^{-\xi^2} = 0$, giving a minimum $u = 0$ at $\xi = 0$ (the crest) and two equal maxima at $\xi = \pm 1$, i.e. $x - vt = \pm\sigma$ (with $u_{\max} = \dfrac{T A^2}{e\sigma^2}$).
+              (2) Integrating over all $x$ with $\mathrm{d}x = \sigma\,\mathrm{d}\xi$:
+              $E = \int_{-\infty}^{\infty} u(x, t)\,\mathrm{d}x = \dfrac{T A^2}{\sigma^2}\int_{-\infty}^{\infty} \xi^2 e^{-\xi^2}(\sigma\,\mathrm{d}\xi) = \dfrac{T A^2}{\sigma}\cdot\dfrac{\sqrt{\pi}}{2} = \dfrac{\sqrt{\pi}}{2}\,\dfrac{T A^2}{\sigma}$.
+              Because $E_P = \tfrac12 T\int y_x^2\,\mathrm{d}x$ depends solely on the string's tension $T$ and shape $(A, \sigma)$, and pointwise equipartition forces $E_K = E_P$ automatically via $\mu v^2 = T$, changing $\mu$ adjusts $v = \sqrt{T/\mu}$ so that $\mu y_t^2 = \mu v^2 y_x^2 = T y_x^2$ stays unchanged!
+          - kind: formula
+            text: >-
+              $u_K = u_P = \dfrac{T A^2}{2\sigma^2}\xi^2 e^{-\xi^2}$, $P = v u$, maxima at $x - vt = \pm\sigma$, and $E = \dfrac{\sqrt{\pi}}{2}\,\dfrac{T A^2}{\sigma}$.
+          - kind: result
+            text: >-
+              Exact pointwise equipartition $u_K = u_P$ and $P = v u$ hold; $u$ peaks at $x - vt = \pm\sigma$; integrating gives $E = \dfrac{\sqrt{\pi}}{2}\,\dfrac{T A^2}{\sigma}$, independent of $\mu$ because $\mu v^2 = T$ keeps $E_K = E_P$.
+        rubric:
+          - text: >-
+              Derives $u_K = u_P = \tfrac{TA^2}{2\sigma^2}\xi^2 e^{-\xi^2}$ and $P = v u$, and locates the peaks at $x - vt = \pm\sigma$ by setting $\mathrm{d}(\xi^2 e^{-\xi^2})/\mathrm{d}\xi = 0$.
+            weight: 3
+          - text: >-
+              Integrates $u(x, t)$ cleanly via $\mathrm{d}x = \sigma\,\mathrm{d}\xi$ to derive $E = \dfrac{\sqrt{\pi}}{2}\dfrac{T A^2}{\sigma}$.
+            weight: 3
+          - text: >-
+              Explains why $E$ is independent of $\mu$ at fixed $T, A, \sigma$ ($\mu v^2 = T$ enforces $E_K = E_P$ regardless of $\mu$).
+            weight: 2
+
+      - label: d
+        type: open
+        points: 8
+        objectives: [OBJ-9.1-4, OBJ-9.1-2]
+        prompt: >-
+          A second Gaussian pulse is launched on the same string ($T = 50\,\mathrm{N}$, $v = 50\,\mathrm{m\,s^{-1}}$) with the **same height** $A = 8.0\,\mathrm{mm}$ but **half the width** ($\sigma' = \sigma/2 = 0.10\,\mathrm{m}$). Compute the new total energy $E'$ (in $\mathrm{mJ}$), find the exact factors by which the peak energy density $u_{\max}$ and peak power flux $P_{\max}$ change (and give their values before and after), and explain physically why squeezing the pulse narrower at fixed height costs **more** total energy. Then perform **two limit checks** on $E = \dfrac{\sqrt{\pi}}{2}\,\dfrac{T A^2}{\sigma}$: (1) broad/flat limit $\sigma \to \infty$ at fixed $A$, and (2) sharp limit $\sigma \to 0$ at fixed $A$.
+        solution:
+          - kind: law
+            text: >-
+              From part (c), $E = \dfrac{\sqrt{\pi}}{2}\,\dfrac{T A^2}{\sigma} \propto \dfrac{1}{\sigma}$, $u_{\max} = \dfrac{T A^2}{e\sigma^2} \propto \dfrac{1}{\sigma^2}$, and $P_{\max} = v u_{\max} = \dfrac{v T A^2}{e\sigma^2} \propto \dfrac{1}{\sigma^2}$.
+          - kind: substitution
+            text: >-
+              Halving the width ($\sigma' = \sigma/2 = 0.10\,\mathrm{m}$) at fixed $A = 8.0\,\mathrm{mm}$:
+              - **Total energy:** $E' = 2E = 2(14.18\,\mathrm{mJ}) = 28.4\,\mathrm{mJ}$ (doubles!).
+              - **Peak energy density:** $u_{\max}$ increases by a factor of **$4$**: initially $u_{\max} = \dfrac{50(0.0080)^2}{e(0.20)^2} = \dfrac{0.080}{e} = 29.4\,\mathrm{mJ\,m^{-1}}$, jumping to $u'_{\max} = 4 u_{\max} = 118\,\mathrm{mJ\,m^{-1}}$.
+              - **Peak power flux:** $P_{\max} = v u_{\max}$ also increases by a factor of **$4$**: initially $P_{\max} = 50(0.02943) = 1.47\,\mathrm{W}$, jumping to $P'_{\max} = 4 P_{\max} = 5.89\,\mathrm{W}$.
+              Physically, halving $\sigma$ at fixed height $A$ **doubles** the slope $|y_x| \propto A/\sigma$, which **quadruples** the energy density $u = T y_x^2$ everywhere on the flanks; even though the pulse occupies half as much length ($\propto \sigma$), $4 \times \tfrac12 = 2$ leaves **twice** as much total energy!
+          - kind: limit
+            text: >-
+              (1) Broad/flat limit $\sigma \to \infty$ at fixed $A$: $E = \dfrac{\sqrt{\pi}}{2}\dfrac{T A^2}{\sigma} \to 0$! Lifting an arbitrarily wide section of string smoothly to height $A$ makes its slope $y_x \sim A/\sigma \to 0$, confirming once again that pure displacement stores **zero** energy.
+              (2) Sharp limit $\sigma \to 0$ at fixed $A$: $E \to \infty$ and $|y_x|_{\max} = A/(\sigma\sqrt{e}) \to \infty$, signaling that the small-slope linear model ($|y_x| \ll 1$) has broken down completely well before $\sigma$ approaches $A$.
+          - kind: units
+            text: >-
+              $[T A^2/\sigma] = \mathrm{N}\cdot\mathrm{m^2}/\mathrm{m} = \mathrm{N\,m} = \mathrm{J}$ (energy); $[T A^2/\sigma^2] = \mathrm{J\,m^{-1}}$ (energy density); $[v T A^2/\sigma^2] = \mathrm{J\,s^{-1}} = \mathrm{W}$ (power).
+          - kind: result
+            text: >-
+              Halving $\sigma$ doubles $E$ to $28.4\,\mathrm{mJ}$ and quadruples both $u_{\max}$ ($29.4 \to 118\,\mathrm{mJ\,m^{-1}}$) and $P_{\max}$ ($1.47 \to 5.89\,\mathrm{W}$); $\sigma \to \infty$ gives $E \to 0$ (zero slope, zero energy), while $\sigma \to 0$ gives $E \to \infty$ (breakdown of $|y_x| \ll 1$).
+        rubric:
+          - text: >-
+              Computes $E' = 28.4\,\mathrm{mJ}$ ($2\times$) and shows both $u_{\max}$ ($29.4 \to 118\,\mathrm{mJ\,m^{-1}}$) and $P_{\max}$ ($1.47 \to 5.89\,\mathrm{W}$) quadruple ($4\times$).
+            weight: 3
+          - text: >-
+              Explains physically why $E \propto 1/\sigma$ (doubled slope quadruples $u$ over half the spatial support, yielding $4 \times \tfrac12 = 2$) and checks units.
+            weight: 2
+          - text: >-
+              Verifies both limits cleanly ($\sigma \to \infty \implies E \to 0$ as flat bodily lift; $\sigma \to 0 \implies E \to \infty$ signaling small-slope breakdown) and states the complete final result.
+            weight: 3
+
+  - id: Q-9-bagrut-3
+    type: bagrut
+    level: bagrut
+    title: >-
+      Standing wave versus travelling wave: sloshing flux and counter-propagating superposition
+    prompt: >-
+      A uniform stretched string has tension $T = 36\,\mathrm{N}$ and linear mass density $\mu = 0.010\,\mathrm{kg\,m^{-1}}$, giving wave speed $v = 60.0\,\mathrm{m\,s^{-1}}$ and impedance $Z = \sqrt{T\mu} = 0.60\,\mathrm{kg\,s^{-1}}$. We compare a pure standing wave $y_{\mathrm{st}}(x, t) = A\sin(kx)\cos(\omega t)$ and a pure travelling wave $y_{\mathrm{tr}}(x, t) = A\sin(kx - \omega t)$, both at cyclic frequency $f = 30\,\mathrm{Hz}$ ($\lambda = v/f = 2.00\,\mathrm{m}$, $k = \pi\,\mathrm{rad\,m^{-1}}$, $\omega = 60\pi\,\mathrm{rad\,s^{-1}}$) and amplitude $A = 10\,\mathrm{mm}$.
+    parts:
+      - label: a
+        type: mc
+        points: 4
+        objectives: [OBJ-9.1-5]
+        prompt: >-
+          Compare the cycle-averaged energy flux $\langle P \rangle$ and the maximum instantaneous energy flux $P_{\max}$ of the standing wave $y_{\mathrm{st}}$ against those of the travelling wave $y_{\mathrm{tr}}$ at the same $A$ and $\omega$.
+        choices:
+          - text: >-
+              The standing wave has strictly $\langle P_{\mathrm{st}} \rangle = 0$ everywhere, yet its instantaneous flux is nonzero away from nodes and antinodes, peaking at $P_{\mathrm{st,max}} = \tfrac14 P_{\mathrm{tr,max}} = \tfrac12\langle P_{\mathrm{tr}} \rangle$ at $x = \lambda/8$.
+            correct: true
+            feedback: >-
+              Right. While $P_{\mathrm{tr}} = T k\omega A^2\cos^2(kx - \omega t)$ has peak $T k\omega A^2$ and mean $\tfrac12 T k\omega A^2$, the standing wave has $P_{\mathrm{st}} = \tfrac14 T k\omega A^2\sin(2kx)\sin(2\omega t)$: zero average everywhere, yet sloshing peaks of $\tfrac14 T k\omega A^2$ at $x = (2n + 1)\lambda/8$.
+          - text: >-
+              The standing wave and travelling wave have the same cycle-averaged flux $\langle P \rangle > 0$, because both oscillate with the same amplitude $A$ and frequency $f$.
+            feedback: >-
+              Having the same amplitude and frequency does **not** mean equal energy transport! A standing wave reverses its flux symmetrically twice per cycle, giving $\langle P_{\mathrm{st}} \rangle = 0$ everywhere.
+            misconception: MC-standing-wave-transports-energy
+          - text: >-
+              The standing wave has $P_{\mathrm{st}}(x, t) = 0$ at every position $x$ and every instant $t$, so no energy ever moves anywhere along the string.
+            feedback: >-
+              Only the **time average** is zero! Instantaneously, energy sloshes back and forth between the node regions (potential at $\omega t = 0$) and antinode regions (kinetic at $\omega t = \pi/2$), producing nonzero flux peaking at $x = \lambda/8$.
+          - text: >-
+              The standing wave delivers twice as much net average power as the travelling wave because it is built from two travelling waves superposed together.
+            feedback: >-
+              Its two travelling components move in **opposite** directions with equal amplitude $A/2$, so their equal and opposite mean fluxes cancel identically to zero instead of adding!
+            misconception: MC-standing-wave-transports-energy
+
+      - label: b
+        type: numeric
+        points: 5
+        objectives: [OBJ-9.1-5, OBJ-9.1-3]
+        prompt: >-
+          Compute the peak instantaneous sloshing power $P_{\mathrm{st,max}}$ (in $\mathrm{W}$) crossing the point $x = \lambda/8 = 0.25\,\mathrm{m}$ in the standing wave $y_{\mathrm{st}}(x, t) = A\sin(kx)\cos(\omega t)$ ($T = 36\,\mathrm{N}$, $k = \pi\,\mathrm{rad\,m^{-1}}$, $\omega = 60\pi\,\mathrm{rad\,s^{-1}}$, $A = 10\,\mathrm{mm}$).
+        answer: 0.533
+        unit: W
+        tolerance: 0.03
+        correctFeedback: >-
+          Using $P_{\mathrm{st}}(x, t) = \tfrac14 T k\omega A^2\sin(2kx)\sin(2\omega t)$, at $x = \lambda/8$ ($2kx = \pi/2$, $\sin 2kx = 1$) the peak instantaneous sloshing power is $P_{\mathrm{st,max}} = \tfrac14(36)(\pi)(60\pi)(0.010)^2 = 0.054\pi^2 = 0.533\,\mathrm{W}$ — exactly half of $\langle P_{\mathrm{tr}} \rangle = 1.07\,\mathrm{W}$ and a quarter of $P_{\mathrm{tr,max}} = 2.13\,\mathrm{W}$.
+        wrongFeedback: >-
+          Evaluate $P_{\mathrm{st,max}} = \tfrac14 T k\omega A^2$ with $A = 0.010\,\mathrm{m}$, $k = \pi\,\mathrm{rad\,m^{-1}}$, and $\omega = 60\pi\,\mathrm{rad\,s^{-1}}$.
+        commonWrong:
+          - value: 0
+            feedback: >-
+              $0\,\mathrm{W}$ is the **time-averaged** flux $\langle P_{\mathrm{st}} \rangle$, not the peak **instantaneous** sloshing power! At $x = \lambda/8$, $P_{\mathrm{st,max}} = \tfrac14 T k\omega A^2 = 0.533\,\mathrm{W}$.
+          - value: 1.07
+            feedback: >-
+              $1.07\,\mathrm{W}$ is $\langle P_{\mathrm{tr}} \rangle = \tfrac12 T k\omega A^2$ of the travelling wave, missing a factor of $\tfrac12$. Because $\sin(kx)\cos(kx)\sin(\omega t)\cos(\omega t) = \tfrac14\sin(2kx)\sin(2\omega t)$, $P_{\mathrm{st,max}} = 0.533\,\mathrm{W}$.
+          - value: 2.13
+            feedback: >-
+              $2.13\,\mathrm{W} = T k\omega A^2$ omits the factor of $\tfrac14$ from the double-angle identities $\sin\alpha\cos\alpha = \tfrac12\sin(2\alpha)$. Dividing by $4$ gives $0.533\,\mathrm{W}$.
+
+      - label: c
+        type: open
+        points: 8
+        objectives: [OBJ-9.1-5, OBJ-9.1-3]
+        prompt: >-
+          (1) For the standing wave $y_{\mathrm{st}}(x, t) = A\sin(kx)\cos(\omega t)$ (with $\omega = vk$), derive explicit expressions for $u_K(x, t)$, $u_P(x, t)$, and $P_{\mathrm{st}}(x, t) = \tfrac14 T k\omega A^2\sin(2kx)\sin(2\omega t)$.
+          (2) Prove that $\langle P_{\mathrm{st}}(x, t) \rangle = 0$ at every $x$, identify **all** positions $x$ where $P_{\mathrm{st}}(x, t) = 0$ identically for all $t$, and explain physically (using $u_K$, $u_P$, and the continuity equation) how energy shuttles inside each quarter-wavelength segment $[0, \lambda/4]$ during one period.
+        solution:
+          - kind: law
+            text: >-
+              Using $u_K = \tfrac12\mu y_t^2$, $u_P = \tfrac12 T y_x^2$, and $P = -T y_x y_t$ with $T k^2 = \mu\omega^2$.
+          - kind: manipulation
+            text: >-
+              (1) Differentiating $y_{\mathrm{st}} = A\sin(kx)\cos(\omega t)$ yields:
+              $y_x = kA\cos(kx)\cos(\omega t), \qquad y_t = -\omega A\sin(kx)\sin(\omega t)$.
+              Therefore:
+              $u_P(x, t) = \dfrac{1}{2}T k^2 A^2\cos^2(kx)\cos^2(\omega t)$,
+              $u_K(x, t) = \dfrac{1}{2}\mu\omega^2 A^2\sin^2(kx)\sin^2(\omega t) = \dfrac{1}{2}T k^2 A^2\sin^2(kx)\sin^2(\omega t)$.
+              Notice that $u_K \ne u_P$ pointwise: at $\omega t = 0$, $u_K \equiv 0$ everywhere and all energy is potential (peaking at nodes where $\cos^2 kx = 1$), whereas a quarter-period later ($\omega t = \pi/2$), $u_P \equiv 0$ everywhere and all energy is kinetic (peaking at antinodes where $\sin^2 kx = 1$).
+              The instantaneous flux is:
+              $P_{\mathrm{st}}(x, t) = -T y_x y_t = T k\omega A^2 [\sin(kx)\cos(kx)][\sin(\omega t)\cos(\omega t)] = \dfrac{1}{4}T k\omega A^2\sin(2kx)\sin(2\omega t)$.
+              (2) Over one full period $T_{\mathrm{per}} = 2\pi/\omega$:
+              $\langle P_{\mathrm{st}}(x, t) \rangle = \dfrac{1}{4}T k\omega A^2\sin(2kx)\,\dfrac{1}{T_{\mathrm{per}}}\int_0^{T_{\mathrm{per}}} \sin(2\omega t)\,\mathrm{d}t = 0$ for **every** $x$.
+              Moreover, $P_{\mathrm{st}}(x, t) = 0$ identically for all $t$ wherever $\sin(2kx) = 0 \iff kx = n\pi/2 \iff x = n\lambda/4$ ($n \in \mathbb{Z}$), i.e., at **both** every node ($y_t = 0$) **and** every antinode ($y_x = 0$).
+              By the integral continuity law $\mathrm{d}E_{[0, \lambda/4]}/\mathrm{d}t = P(0, t) - P(\lambda/4, t) = 0$, each quarter-wavelength cell $[0, \lambda/4]$ is completely sealed! For $0 < \omega t < \pi/2$, $\sin(2kx)\sin(2\omega t) > 0$ on $(0, \lambda/4)$, so energy flows rightward across $x = \lambda/8$ from the node region (potential) into the antinode region (kinetic); during $\pi/2 < \omega t < \pi$, $\sin(2\omega t) < 0$ sends the exact same amount of energy back to the node.
+          - kind: formula
+            text: >-
+              $P_{\mathrm{st}}(x, t) = \tfrac14 T k\omega A^2\sin(2kx)\sin(2\omega t)$; $\langle P_{\mathrm{st}} \rangle = 0$ everywhere; zero-flux barriers at $x = n\lambda/4$.
+          - kind: result
+            text: >-
+              $u_P = \tfrac12 T k^2 A^2\cos^2(kx)\cos^2(\omega t)$, $u_K = \tfrac12 T k^2 A^2\sin^2(kx)\sin^2(\omega t)$, and $P_{\mathrm{st}} = \tfrac14 T k\omega A^2\sin(2kx)\sin(2\omega t)$; $\langle P_{\mathrm{st}} \rangle = 0$ everywhere, flux vanishes identically at all nodes and antinodes ($x = n\lambda/4$), and energy sloshes back and forth across $x = (2n + 1)\lambda/8$ within each sealed $\lambda/4$ cell.
+        rubric:
+          - text: >-
+              Derives $u_P$, $u_K$, and $P_{\mathrm{st}}(x, t) = \tfrac14 T k\omega A^2\sin(2kx)\sin(2\omega t)$ cleanly.
+            weight: 3
+          - text: >-
+              Proves $\langle P_{\mathrm{st}} \rangle = 0$ everywhere and identifies both nodes and antinodes ($x = n\lambda/4$) as identical zero-flux barriers for all $t$.
+            weight: 3
+          - text: >-
+              Explains physically how energy shuttles across $x = \lambda/8$ between node potential energy and antinode kinetic energy inside each sealed $\lambda/4$ cell.
+            weight: 2
+
+      - label: d
+        type: open
+        points: 8
+        objectives: [OBJ-9.1-5, OBJ-9.1-4]
+        prompt: >-
+          Now consider a general superposition of counter-propagating sinusoidal waves with unequal amplitudes: $y(x, t) = A_+\sin(kx - \omega t) + A_-\sin(kx + \omega t)$ (with $\omega = vk$). Compute the instantaneous flux $P(x, t) = -T y_x y_t$ explicitly, prove that the cycle-averaged cross term vanishes, and derive $\langle P \rangle = \tfrac12 Z\omega^2(A_+^2 - A_-^2)$ (independent of $x$!). Then perform **two limit checks** on your result: (1) equal amplitudes $A_- = A_+ = A/2$ (pure standing wave), and (2) no reflected wave $A_- = 0$ (pure right-moving travelling wave).
+        solution:
+          - kind: law
+            text: >-
+              Compute $P(x, t) = -T y_x y_t$ for $y = A_+\sin(kx - \omega t) + A_-\sin(kx + \omega t)$ and average over one period $T_{\mathrm{per}} = 2\pi/\omega$, using $T k\omega = (\mu v^2)(\omega/v)\omega = \mu v\omega^2 = Z\omega^2$.
+          - kind: manipulation
+            text: >-
+              Differentiating:
+              $y_x = k\left[A_+\cos(kx - \omega t) + A_-\cos(kx + \omega t)\right]$,
+              $y_t = \omega\left[-A_+\cos(kx - \omega t) + A_-\cos(kx + \omega t)\right]$.
+              Multiplying for $P = -T y_x y_t$ (notice the difference of squares — even the instantaneous cross term cancels identically!):
+              $P(x, t) = T k\omega\left[A_+^2\cos^2(kx - \omega t) - A_-^2\cos^2(kx + \omega t)\right] = Z\omega^2\left[A_+^2\cos^2(kx - \omega t) - A_-^2\cos^2(kx + \omega t)\right]$.
+              Wait: rewriting $\cos^2(kx \mp \omega t) = \tfrac12[1 + \cos(2kx \mp 2\omega t)]$ separates the steady DC flux from the oscillating sloshing term! Averaging over one full period ($t \in [0, 2\pi/\omega]$), both $\langle \cos^2(kx - \omega t) \rangle = \tfrac12$ and $\langle \cos^2(kx + \omega t) \rangle = \tfrac12$ are independent of $x$ (and the cross term $A_+ A_-[\cos(kx - \omega t)\cos(kx + \omega t) - \cos(kx + \omega t)\cos(kx - \omega t)] = 0$ vanishes identically even before averaging!), yielding:
+              $\langle P \rangle = \dfrac{1}{2}Z\omega^2\left(A_+^2 - A_-^2\right) = \langle P_+ \rangle - \langle P_- \rangle$.
+              The net cycle-averaged power is strictly independent of $x$ and equals the rightward wave's mean power minus the leftward wave's mean power!
+          - kind: limit
+            text: >-
+              (1) Pure standing wave limit $A_- = A_+ = A/2$: $y = \tfrac{A}{2}[\sin(kx - \omega t) + \sin(kx + \omega t)] = A\sin(kx)\cos(\omega t)$, and $\langle P \rangle = \tfrac12 Z\omega^2[(A/2)^2 - (A/2)^2] = 0$ identically — recovering part (c)'s zero net transport! (Meanwhile $P(x, t) = \tfrac14 Z\omega^2 A^2[\cos^2(kx - \omega t) - \cos^2(kx + \omega t)] = \tfrac14 T k\omega A^2\sin(2kx)\sin(2\omega t)$ reproduces the exact instantaneous sloshing flux!)
+              (2) Pure travelling wave limit $A_- = 0$: $\langle P \rangle = \tfrac12 Z\omega^2 A_+^2 = \tfrac12\mu v\omega^2 A_+^2$, recovering the standard one-way sinusoidal power formula (and giving $\langle P \rangle = -\tfrac12 Z\omega^2 A_-^2 < 0$ if $A_+ = 0$).
+          - kind: result
+            text: >-
+              $P(x, t) = Z\omega^2[A_+^2\cos^2(kx - \omega t) - A_-^2\cos^2(kx + \omega t)]$ (cross term cancels identically) and $\langle P \rangle = \tfrac12 Z\omega^2(A_+^2 - A_-^2)$ everywhere; $A_- = A_+ = A/2$ recovers $\langle P \rangle = 0$ (and the exact standing-wave sloshing flux), while $A_- = 0$ recovers $\langle P \rangle = \tfrac12\mu v\omega^2 A_+^2$.
+        rubric:
+          - text: >-
+              Computes $y_x$, $y_t$, and $P(x, t) = Z\omega^2[A_+^2\cos^2(kx - \omega t) - A_-^2\cos^2(kx + \omega t)]$, showing the cross term cancels identically.
+            weight: 3
+          - text: >-
+              Averages over a period to obtain $\langle P \rangle = \tfrac12 Z\omega^2(A_+^2 - A_-^2) = \langle P_+ \rangle - \langle P_- \rangle$, independent of $x$.
+            weight: 2
+          - text: >-
+              Verifies both limits cleanly ($A_- = A_+ = A/2 \implies \langle P \rangle = 0$ and exact standing sloshing flux; $A_- = 0 \implies \langle P \rangle = \tfrac12\mu v\omega^2 A_+^2$) and states the final result.
+            weight: 3
+
+  - id: Q-9-bagrut-4
+    type: bagrut
+    level: bagrut
+    title: >-
+      Comparing power and mechanical impedance across strings and tension scaling
+    prompt: >-
+      Two long uniform strings are held at the **same tension** $T = 90\,\mathrm{N}$: a light steel guitar string (String 1) with linear mass density $\mu_1 = 0.0010\,\mathrm{kg\,m^{-1}}$ and a heavier bass string (String 2) with $\mu_2 = 0.0090\,\mathrm{kg\,m^{-1}}$ (nine times denser). Identical harmonic shakers drive one end of each string at the **same frequency** $f = 100\,\mathrm{Hz}$ and **same amplitude** $A = 2.0\,\mathrm{mm}$, launching pure right-moving sinusoidal waves.
+    parts:
+      - label: a
+        type: mc
+        points: 4
+        objectives: [OBJ-9.1-4, OBJ-9.1-1]
+        prompt: >-
+          At the same tension $T$, frequency $f$, and amplitude $A$, which string demands more average power from its shaker, and by what exact factor?
+        choices:
+          - text: >-
+              The heavier String 2 requires **$3$ times** more average power, because $\langle P \rangle = \tfrac12\sqrt{T\mu}\,\omega^2 A^2 \propto \sqrt{\mu}$ — its $9\times$ larger energy density moves at $1/3$ the speed, giving $3\times$ the flux.
+            correct: true
+            feedback: >-
+              Right. Although waves travel $3\times$ slower on String 2 ($v_2 = 100\,\mathrm{m\,s^{-1}}$ vs $v_1 = 300\,\mathrm{m\,s^{-1}}$), its linear density is $9\times$ larger, so its mechanical impedance $Z = \mu v = \sqrt{T\mu}$ is **$3\times$ larger** ($0.90$ vs $0.30\,\mathrm{kg\,s^{-1}}$), requiring $3\times$ more average power!
+          - text: >-
+              The lighter String 1 requires **$3$ times** more average power, because its wave speed $v_1 = 3v_2$ carries energy away $3$ times faster.
+            feedback: >-
+              Wave speed $v = \sqrt{T/\mu}$ is indeed $3\times$ larger on String 1, **but** its energy density $\langle u \rangle = \tfrac12\mu\omega^2 A^2$ is $9\times$ **smaller**! Multiplying $\langle u \rangle$ by $v$ gives $\langle P \rangle = \tfrac12\sqrt{T\mu}\,\omega^2 A^2 \propto \sqrt{\mu}$, so the heavier string takes $3\times$ more power.
+          - text: >-
+              Both strings require the **same** average power, because both shakers move at the same $A$ and $f$ against the same tension $T$.
+            feedback: >-
+              Although $T$ is the same, the **slope** $y_x = -y_t/v$ at the shaker is $3\times$ steeper on the slower, heavier String 2! Therefore the transverse restoring force $-T y_x = Z y_t$ resisting the shaker is $3\times$ larger on String 2, tripling the power.
+          - text: >-
+              The heavier String 2 requires **$9$ times** more average power, because average power scales linearly with $\mu$.
+            feedback: >-
+              Average power is $\tfrac12\mu v\omega^2 A^2$ where $v = \sqrt{T/\mu} \propto \mu^{-1/2}$ also depends on $\mu$! Combining $\mu \cdot \mu^{-1/2} = \sqrt{\mu}$ gives a factor of $\sqrt{9} = 3$, not $9$.
+
+      - label: b
+        type: numeric
+        points: 5
+        objectives: [OBJ-9.1-4]
+        prompt: >-
+          Compute the average power $\langle P_2 \rangle$ (in $\mathrm{W}$) supplied by the shaker to the heavier String 2 ($\mu_2 = 0.0090\,\mathrm{kg\,m^{-1}}$, $T = 90\,\mathrm{N}$, $f = 100\,\mathrm{Hz}$, $A = 2.0\,\mathrm{mm}$).
+        answer: 0.711
+        unit: W
+        tolerance: 0.03
+        correctFeedback: >-
+          The impedance of String 2 is $Z_2 = \sqrt{T\mu_2} = \sqrt{90 \times 0.0090} = \sqrt{0.810} = 0.900\,\mathrm{kg\,s^{-1}}$ (equivalently $v_2 = \sqrt{90/0.0090} = 100\,\mathrm{m\,s^{-1}}$ and $\mu_2 v_2 = 0.900\,\mathrm{kg\,s^{-1}}$). With $\omega = 2\pi(100) = 200\pi = 628.3\,\mathrm{rad\,s^{-1}}$ and $A = 2.0 \times 10^{-3}\,\mathrm{m}$, we have $A\omega = 0.40\pi = 1.257\,\mathrm{m\,s^{-1}}$ and $\langle P_2 \rangle = \tfrac12 Z_2(A\omega)^2 = 0.5(0.900)(1.257)^2 = 0.711\,\mathrm{W}$ (three times String 1's $0.237\,\mathrm{W}$!).
+        wrongFeedback: >-
+          Compute $Z_2 = \sqrt{T\mu_2}$ (or $v_2 = \sqrt{T/\mu_2}$), find $\omega = 2\pi f$, convert $A$ to metres, and evaluate $\langle P_2 \rangle = \tfrac12 Z_2\omega^2 A^2$.
+        commonWrong:
+          - value: 0.237
+            feedback: >-
+              $0.237\,\mathrm{W}$ is the power $\langle P_1 \rangle$ for the **lighter** String 1 ($\mu_1 = 0.0010\,\mathrm{kg\,m^{-1}}$)! For String 2 ($\mu_2 = 9\mu_1$), $\langle P_2 \rangle = 3\langle P_1 \rangle = 0.711\,\mathrm{W}$.
+          - value: 1.42
+            feedback: >-
+              $1.42\,\mathrm{W}$ is the **peak** instantaneous power $Z_2\omega^2 A^2$, omitting the cycle-average factor of $\tfrac12$. Dividing by $2$ gives $0.711\,\mathrm{W}$.
+          - value: 0.018
+            feedback: >-
+              $0.018\,\mathrm{W}$ uses $f^2 = 100^2$ instead of $\omega^2 = (2\pi f)^2$, missing a factor of $4\pi^2$. Using $\omega = 200\pi\,\mathrm{rad\,s^{-1}}$ gives $0.711\,\mathrm{W}$.
+
+      - label: c
+        type: open
+        points: 8
+        objectives: [OBJ-9.1-3, OBJ-9.1-4]
+        prompt: >-
+          (1) Show that for any right-moving wave $y(x, t) = f(x - vt)$ on a semi-infinite string ($x \ge 0$), the transverse driving force exerted by the shaker at $x = 0$ is $F_y(t) = -T y_x(0, t) = Z\,y_t(0, t)$, where the string's **mechanical impedance** is $Z = T/v = \mu v = \sqrt{T\mu}$, and verify the SI units of $Z$.
+          (2) Use $F_y = Z y_t$ to show that the instantaneous power supplied is $P(t) = Z y_t^2$ and hence $\langle P \rangle = \tfrac12 Z(\omega A)^2$ for a harmonic drive. Explain physically why a **lossless** semi-infinite string feels to the shaker exactly like a viscous damper ($F = b v_{\mathrm{drag}}$, $P = b v_{\mathrm{drag}}^2$) — where does the continuously supplied energy go?
+        solution:
+          - kind: law
+            text: >-
+              For a right-moving wave $y(x, t) = f(x - vt)$, $y_t = -v y_x \implies y_x = -y_t/v$, and the transverse force applied by the shaker on the left onto the string on the right is $F_y = -T y_x$.
+          - kind: manipulation
+            text: >-
+              (1) Substituting $y_x = -y_t/v$ into $F_y = -T y_x$:
+              $F_y(t) = -T\left(-\dfrac{y_t}{v}\right) = \left(\dfrac{T}{v}\right)y_t(t) = Z\,y_t(t)$.
+              Using $v = \sqrt{T/\mu}$ gives the three equivalent forms of mechanical impedance:
+              $Z = \dfrac{T}{v} = \mu v = \sqrt{T\mu}$.
+              (2) The instantaneous rate of work done by the shaker on the string is
+              $P(t) = F_y(t)\,y_t(t) = Z\,y_t(t)^2 \ge 0$.
+              For a harmonic drive $y(0, t) = A\sin(-\omega t)$ (so $y_t(0, t) = -\omega A\cos(\omega t)$), averaging over a cycle using $\langle \cos^2(\omega t) \rangle = \tfrac12$ gives:
+              $\langle P \rangle = Z\omega^2 A^2\langle \cos^2(\omega t) \rangle = \dfrac{1}{2}Z(\omega A)^2 = \dfrac{1}{2}\sqrt{T\mu}\,\omega^2 A^2$.
+              Physically, $F_y = Z y_t$ is **in phase** with velocity $y_t$ — mathematically identical to a linear viscous dashpot of damping coefficient $b = Z$ (or an electrical resistor $R$ with $P = I^2 R$)! Even though the string has zero friction or heat loss, the semi-infinite string radiates energy continuously away to $+\infty$ without reflection, so the energy never returns to the shaker — radiation to infinity acts as an irreversible energy sink from the shaker's point of view!
+          - kind: units
+            text: >-
+              $[Z] = [\mu v] = (\mathrm{kg\,m^{-1}})(\mathrm{m\,s^{-1}}) = \mathrm{kg\,s^{-1}} = \mathrm{N\,s\,m^{-1}}$, matching $[F_y/y_t] = \mathrm{N}/(\mathrm{m\,s^{-1}})$; $[Z y_t^2] = (\mathrm{N\,s\,m^{-1}})(\mathrm{m^2\,s^{-2}}) = \mathrm{N\,m\,s^{-1}} = \mathrm{W}$.
+          - kind: result
+            text: >-
+              $F_y = Z y_t$ with $Z = T/v = \mu v = \sqrt{T\mu}$ (units $\mathrm{kg\,s^{-1}} = \mathrm{N\,s\,m^{-1}}$), giving $P = Z y_t^2$ and $\langle P \rangle = \tfrac12 Z(\omega A)^2$; the lossless semi-infinite string feels purely resistive because it continuously radiates energy away to infinity without returning it.
+        rubric:
+          - text: >-
+              Derives $F_y = -T y_x = Z y_t$ with $Z = T/v = \mu v = \sqrt{T\mu}$ and verifies SI units $\mathrm{kg\,s^{-1}} = \mathrm{N\,s\,m^{-1}}$.
+            weight: 3
+          - text: >-
+              Derives $P = Z y_t^2$ and averages over a cycle to obtain $\langle P \rangle = \tfrac12 Z(\omega A)^2 = \tfrac12\sqrt{T\mu}\,\omega^2 A^2$.
+            weight: 3
+          - text: >-
+              Explains physically why a lossless semi-infinite string feels like a damper/resistor to the shaker (continuous irreversible radiation of energy to $+\infty$).
+            weight: 2
+
+      - label: d
+        type: open
+        points: 8
+        objectives: [OBJ-9.1-4, OBJ-9.1-1]
+        prompt: >-
+          Contrast how $\langle P \rangle$ scales with tension $T$ on a fixed string ($\mu$ fixed) under **two different experimental protocols**: (1) fixed frequency $f$ and amplitude $A$, versus (2) fixed **wavelength** $\lambda$ and amplitude $A$. By what exact factor does $\langle P \rangle$ change when $T$ is quadrupled ($T \to 4T$) under each protocol? Then perform **two limit checks** on $\langle P \rangle = \tfrac12\sqrt{T\mu}\,\omega^2 A^2$ (at fixed $f$ and $A$): (1) the massless-string limit $\mu \to 0$ (at fixed $T$), and (2) the high-tension limit $T \to \infty$ (at fixed $\mu$).
+        solution:
+          - kind: law
+            text: >-
+              Write $\langle P \rangle$ in terms of the controlled variables of each protocol using $v = \sqrt{T/\mu}$ and $\omega = vk = 2\pi v/\lambda$.
+          - kind: manipulation
+            text: >-
+              **Protocol (1) — fixed $f$ ($\omega$) and $A$:**
+              $\langle P \rangle = \dfrac{1}{2}\sqrt{T\mu}\,\omega^2 A^2 \propto T^{1/2}$.
+              Quadrupling tension ($T \to 4T$) doubles wave speed ($v \to 2v$) and doubles impedance ($Z \to 2Z$), so $\langle P \rangle$ increases by a factor of $\sqrt{4} = \mathbf{2}$! (Note: wavelength $\lambda = v/f$ also doubles, halving the slope $|y_x| = kA$, so $T y_x^2 \propto 4 \times \tfrac14 = 1$ stays constant while $v$ doubles!)
+              **Protocol (2) — fixed $\lambda$ ($k = 2\pi/\lambda$) and $A$:**
+              Substituting $\omega = vk = \sqrt{T/\mu}\,k$ into $\langle P \rangle = \tfrac12\mu v\omega^2 A^2$ gives
+              $\langle P \rangle = \dfrac{1}{2}T v k^2 A^2 = \dfrac{1}{2}\dfrac{T^{3/2}}{\mu^{1/2}}k^2 A^2 \propto T^{3/2}$.
+              Quadrupling tension ($T \to 4T$) at fixed $\lambda$ forces $f = v/\lambda$ to double, multiplying $u_P \propto T$ by $4$ **and** $v \propto \sqrt{T}$ by $2$, so $\langle P \rangle$ increases by a factor of $4^{3/2} = \mathbf{8}$!
+          - kind: limit
+            text: >-
+              At fixed $f$ and $A$ ($\langle P \rangle = \tfrac12\sqrt{T\mu}\,\omega^2 A^2$):
+              (1) **Massless-string limit $\mu \to 0$** (at fixed $T$): $v = \sqrt{T/\mu} \to \infty$ and $\lambda = v/f \to \infty$ ($k \to 0$), so the string moves almost rigidly flat with slope $|y_x| = \omega A/v \to 0$; hence $Z = \sqrt{T\mu} \to 0$ and $\langle P \rangle \to 0$ (zero driving force needed against zero slope and zero inertia!).
+              (2) **High-tension limit $T \to \infty$** (at fixed $\mu$): $v \to \infty$ and $Z = \sqrt{T\mu} \to \infty$, so $\langle P \rangle \to \infty$ — even though slope $y_x \propto T^{-1/2} \to 0$, tension grows faster ($T$), making the driving force $F_y = -T y_x \propto \sqrt{T} \to \infty$ and demanding infinite power to force finite transverse velocity $A\omega$!
+          - kind: result
+            text: >-
+              Quadrupling $T$ multiplies $\langle P \rangle$ by $2$ at fixed $(f, A)$ ($\langle P \rangle \propto T^{1/2}$) and by $8$ at fixed $(\lambda, A)$ ($\langle P \rangle \propto T^{3/2}$); at fixed $(f, A)$, $\mu \to 0 \implies Z \to 0, \langle P \rangle \to 0$, while $T \to \infty \implies Z \to \infty, \langle P \rangle \to \infty$.
+        rubric:
+          - text: >-
+              Derives both scaling laws ($\langle P \rangle \propto T^{1/2}$ at fixed $f, A$; $\langle P \rangle \propto T^{3/2}$ at fixed $\lambda, A$) and computes exact factors $2\times$ and $8\times$ when $T \to 4T$.
+            weight: 3
+          - text: >-
+              Explains physically why the two protocols differ (fixed $f$ lets $\lambda$ stretch and slope drop, whereas fixed $\lambda$ forces $f$ to double).
+            weight: 2
+          - text: >-
+              Performs both limit checks cleanly ($\mu \to 0 \implies \langle P \rangle \to 0$ via $Z \to 0$ and $y_x \to 0$; $T \to \infty \implies \langle P \rangle \to \infty$ via $Z \to \infty$ and $F_y \propto \sqrt{T}$) and states the final result.
+            weight: 3

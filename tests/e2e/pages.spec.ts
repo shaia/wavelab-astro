@@ -18,6 +18,8 @@ const PAGES: string[] = [
   'practice/ch6/', 'test/ch6/', 'summary/ch6/', 'workbook/6-1/',
   'practice/ch7/', 'test/ch7/', 'summary/ch7/', 'workbook/7-1/',
   'practice/ch8/', 'test/ch8/', 'summary/ch8/', 'workbook/8-1/',
+  'practice/ch9/', 'test/ch9/', 'summary/ch9/', 'workbook/9-1/',
+  'practice/ch10/', 'test/ch10/', 'summary/ch10/', 'workbook/10-1/',
   'me/', 'formulas/', 'glossary/', 'search/',
 ];
 

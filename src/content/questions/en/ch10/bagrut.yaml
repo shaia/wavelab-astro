@@ -1,0 +1,557 @@
+# Module 10 review problems, adapted from WaveLab's problem set
+# (content/en/waves/10-impedance-problems.md, Problems 1, 2, 3, 4, 5, 7, 8).
+# Ids, points, objectives, answer keys, solution step kinds and rubric weights match the Hebrew file identically.
+lang: en
+chapter: 10
+questions:
+  - id: Q-10-bagrut-1
+    type: bagrut
+    level: bagrut
+    title: >-
+      String junction derivation from boundary conditions, pulse width scaling, and end limits
+    prompt: >-
+      Two semi-infinite ideal strings of linear mass densities $\mu_1$ ($x < 0$) and $\mu_2$ ($x > 0$) are knotted together at $x = 0$ under a common uniform tension $T$, so each side has wave speed $v_j = \sqrt{T/\mu_j}$ and impedance $Z_j = \sqrt{T\mu_j} = T/v_j$. For numerical checks, take a heavy-to-light junction with $\mu_1 = 40\,\mathrm{g\,m^{-1}}$, $\mu_2 = 10\,\mathrm{g\,m^{-1}}$, and $T = 36\,\mathrm{N}$, illuminated from $x < 0$ by a smooth upright pulse of peak height $A_{\mathrm{inc}} = 6.0\,\mathrm{mm}$ and spatial width $w_1 = 15\,\mathrm{cm}$.
+    parts:
+      - label: a
+        type: mc
+        points: 4
+        objectives: [OBJ-10.1-3]
+        prompt: >-
+          Compare the reflected echo when the upright pulse approaches the knot from the heavy side ($\mu_1 = 40\,\mathrm{g\,m^{-1}} \to \mu_2 = 10\,\mathrm{g\,m^{-1}}$) versus when an identical pulse approaches the exact same knot from the light side ($\mu_2 \to \mu_1$).
+        choices:
+          - text: >-
+              Upright ($r = +1/3$) from the heavy side onto the light string; inverted ($r = -1/3$) from the light side onto the heavy string.
+            correct: true
+            feedback: >-
+              Right. Since $Z_2/Z_1 = \sqrt{10/40} = 1/2$, heavy-to-light gives $r = (1 - 1/2)/(1 + 1/2) = +1/3$ (upright echo), while reversing the direction swaps $Z_1 \leftrightarrow Z_2$ and flips the sign to $r = (1/2 - 1)/(1/2 + 1) = -1/3$ (inverted echo).
+          - text: >-
+              Inverted in both directions, because every reflection at a density discontinuity flips a pulse upside down.
+            feedback: >-
+              Reflection inverts a pulse **only** when the wave meets a harder medium ($Z_2 > Z_1$). Going from heavy to light ($Z_2 < Z_1$) gives $r = (Z_1 - Z_2)/(Z_1 + Z_2) > 0$, an **upright** echo!
+            misconception: MC-reflection-always-inverts
+          - text: >-
+              Upright in both directions, because the knot is continuous and cannot force the string below equilibrium.
+            feedback: >-
+              Continuity ($1 + r = t$) does not keep $r$ positive! When arriving from the light side ($Z_2 > Z_1$), the heavier far string resists motion strongly, pulling the knot back and launching an inverted echo ($r = -1/3$).
+          - text: >-
+              Inverted ($r = -1/3$) from the heavy side and upright ($r = +1/3$) from the light side.
+            feedback: >-
+              The two signs are reversed! A softer far side ($Z_2 < Z_1$) lets the knot swing higher than $A_{\mathrm{inc}}$ ($r > 0$, upright), whereas a stiffer far side ($Z_2 > Z_1$) holds the knot down ($r < 0$, inverted).
+
+      - label: b
+        type: numeric
+        points: 5
+        objectives: [OBJ-10.1-2]
+        prompt: >-
+          When the pulse of spatial width $w_1 = 15\,\mathrm{cm}$ crosses from the heavy string ($\mu_1 = 40\,\mathrm{g\,m^{-1}}$) onto the light string ($\mu_2 = 10\,\mathrm{g\,m^{-1}}$) under tension $T = 36\,\mathrm{N}$, what is the spatial width $w_2$ of the transmitted pulse (in $\mathrm{cm}$)?
+        answer: 30
+        unit: cm
+        tolerance: 0.03
+        correctFeedback: >-
+          Both the incident and transmitted pulses take the exact same passage duration $\Delta\tau$ to cross the knot $x = 0$: $\Delta\tau = w_1/v_1 = w_2/v_2$. Hence $w_2/w_1 = v_2/v_1 = \sqrt{\mu_1/\mu_2} = Z_1/Z_2 = \sqrt{40/10} = 2.0$, giving $w_2 = 2.0 \times 15\,\mathrm{cm} = 30\,\mathrm{cm}$. (Check: $v_1 = 30\,\mathrm{m\,s^{-1}}$, $v_2 = 60\,\mathrm{m\,s^{-1}}$, $\Delta\tau = 5.0\,\mathrm{ms}$.)
+        wrongFeedback: >-
+          Equate the pulse duration at the knot, $w_1/v_1 = w_2/v_2$, and use $v_2/v_1 = \sqrt{\mu_1/\mu_2} = Z_1/Z_2$.
+        commonWrong:
+          - value: 7.5
+            feedback: >-
+              $7.5\,\mathrm{cm} = w_1/2$ uses the inverted ratio $v_1/v_2$ instead of $v_2/v_1$. On the lighter string the wave moves **twice as fast** ($60$ vs $30\,\mathrm{m\,s^{-1}}$), stretching the pulse to **twice** the width: $w_2 = 30\,\mathrm{cm}$.
+          - value: 60
+            feedback: >-
+              $60\,\mathrm{cm} = 4w_1$ uses $\mu_1/\mu_2 = 4$ directly instead of the speed ratio $v_2/v_1 = \sqrt{\mu_1/\mu_2} = 2$. Taking the square root gives $w_2 = 30\,\mathrm{cm}$.
+          - value: 15
+            feedback: >-
+              $15\,\mathrm{cm}$ assumes spatial width stays constant across a junction. What stays constant is the passage **time** $\Delta\tau = w/v$ (and frequency $\omega$), so faster speed $v_2 = 2v_1$ doubles the spatial width to $w_2 = 30\,\mathrm{cm}$.
+
+      - label: c
+        type: open
+        points: 8
+        objectives: [OBJ-10.1-2]
+        prompt: >-
+          (1) State the two boundary conditions at the massless knot $x = 0$ and the physical assumption behind each.
+          (2) Writing a monochromatic wave at angular frequency $\omega$ in the course convention $y_1(x, t) = \Real\!\left[A(e^{\ii k_1 x} + r e^{-\ii k_1 x})e^{-\ii\omega t}\right]$ ($x \le 0$) and $y_2(x, t) = \Real\!\left[t A e^{\ii k_2 x}e^{-\ii\omega t}\right]$ ($x \ge 0$), derive $r = \dfrac{Z_1 - Z_2}{Z_1 + Z_2}$ and $t = \dfrac{2Z_1}{Z_1 + Z_2}$, and show that the transmitted pulse width obeys $\dfrac{w_2}{w_1} = \dfrac{v_2}{v_1} = \dfrac{Z_1}{Z_2}$.
+          (3) For $\mu_1 = 40\,\mathrm{g\,m^{-1}}$, $\mu_2 = 10\,\mathrm{g\,m^{-1}}$, $T = 36\,\mathrm{N}$, and $A_{\mathrm{inc}} = 6.0\,\mathrm{mm}$, compute $v_1, v_2, Z_1, Z_2, r, t, A_{\mathrm{ref}}, A_{\mathrm{tr}}$.
+        solution:
+          - kind: law
+            text: >-
+              The two boundary conditions at $x = 0$ are: (1) **continuity of displacement** $y_1(0^-, t) = y_2(0^+, t)$ (the string does not break at the knot), and (2) **continuity of transverse force** $T y_{1,x}(0^-, t) = T y_{2,x}(0^+, t)$ (Newton's second law on a massless knot requires zero net vertical force). Because the knot moves at one frequency $\omega$ on both sides, $\omega$ is identical across the boundary while $k_j = \omega/v_j$ adjusts.
+          - kind: manipulation
+            text: >-
+              Substituting the harmonic ansatz into $y_1(0^-, t) = y_2(0^+, t)$ cancels $A e^{-\ii\omega t}$ to give:
+              $1 + r = t$.
+              Evaluating the transverse force $T y_x$ at $x = 0$ gives $T(\ii k_1)(1 - r) = T(\ii k_2)t$. Dividing by $\ii\omega$ and using $T k_j/\omega = T/v_j = Z_j$ yields:
+              $Z_1(1 - r) = Z_2 t$.
+              Substituting $t = 1 + r$ into the force equation:
+              $Z_1(1 - r) = Z_2(1 + r) \implies Z_1 - Z_2 = (Z_1 + Z_2)r \implies r = \dfrac{Z_1 - Z_2}{Z_1 + Z_2}$,
+              and $t = 1 + r = \dfrac{(Z_1 + Z_2) + (Z_1 - Z_2)}{Z_1 + Z_2} = \dfrac{2Z_1}{Z_1 + Z_2}$.
+              For a pulse passing through $x = 0$ over duration $\Delta\tau$, its leading and trailing edges enter medium $2$ separated by the same $\Delta\tau$: $w_1 = v_1\Delta\tau$ and $w_2 = v_2\Delta\tau$ (equivalently $\lambda_2/\lambda_1 = v_2/v_1$ at fixed $\omega$). Since $Z_j = T/v_j$ under uniform tension $T$, $\dfrac{w_2}{w_1} = \dfrac{v_2}{v_1} = \dfrac{Z_1}{Z_2}$.
+          - kind: substitution
+            text: >-
+              With $\mu_1 = 0.040\,\mathrm{kg\,m^{-1}}$, $\mu_2 = 0.010\,\mathrm{kg\,m^{-1}}$, and $T = 36\,\mathrm{N}$:
+              $v_1 = \sqrt{36/0.040} = 30.0\,\mathrm{m\,s^{-1}}$, $\;v_2 = \sqrt{36/0.010} = 60.0\,\mathrm{m\,s^{-1}}$;
+              $Z_1 = \sqrt{36 \times 0.040} = 1.20\,\mathrm{kg\,s^{-1}}$, $\;Z_2 = \sqrt{36 \times 0.010} = 0.60\,\mathrm{kg\,s^{-1}}$.
+              Thus $r = \dfrac{1.20 - 0.60}{1.20 + 0.60} = +\dfrac{1}{3} \approx +0.333$ and $t = \dfrac{2(1.20)}{1.80} = \dfrac{4}{3} \approx 1.333$ (checking $1 + r = 4/3 = t$).
+              For $A_{\mathrm{inc}} = 6.0\,\mathrm{mm}$: $A_{\mathrm{ref}} = (+1/3)(6.0) = +2.0\,\mathrm{mm}$ (upright) and $A_{\mathrm{tr}} = (4/3)(6.0) = 8.0\,\mathrm{mm}$.
+          - kind: result
+            text: >-
+              $r = \dfrac{Z_1 - Z_2}{Z_1 + Z_2}$, $t = \dfrac{2Z_1}{Z_1 + Z_2}$, $\dfrac{w_2}{w_1} = \dfrac{v_2}{v_1} = \dfrac{Z_1}{Z_2}$; numerically $v_1 = 30\,\mathrm{m\,s^{-1}}$, $v_2 = 60\,\mathrm{m\,s^{-1}}$, $Z_1 = 1.20\,\mathrm{kg\,s^{-1}}$, $Z_2 = 0.60\,\mathrm{kg\,s^{-1}}$, $r = +1/3$, $t = 4/3$, $A_{\mathrm{ref}} = +2.0\,\mathrm{mm}$, $A_{\mathrm{tr}} = 8.0\,\mathrm{mm}$.
+        rubric:
+          - text: >-
+              States both boundary conditions ($y$ continuous = unbroken string; $T y_x$ continuous = zero net force on massless knot) and identifies $\omega$ as continuous across $x = 0$.
+            weight: 2
+          - text: >-
+              Derives $1 + r = t$ and $Z_1(1 - r) = Z_2 t$, solves cleanly for $r = (Z_1 - Z_2)/(Z_1 + Z_2)$ and $t = 2Z_1/(Z_1 + Z_2)$, and proves $w_2/w_1 = v_2/v_1 = Z_1/Z_2$.
+            weight: 3
+          - text: >-
+              Computes exact numerical values ($v_1 = 30$, $v_2 = 60\,\mathrm{m\,s^{-1}}$, $Z_1 = 1.20$, $Z_2 = 0.60\,\mathrm{kg\,s^{-1}}$, $r = +1/3$, $t = 4/3$, $A_{\mathrm{ref}} = +2.0\,\mathrm{mm}$, $A_{\mathrm{tr}} = 8.0\,\mathrm{mm}$).
+            weight: 3
+
+      - label: d
+        type: open
+        points: 8
+        objectives: [OBJ-10.1-3, OBJ-10.1-2]
+        prompt: >-
+          Reverse the direction so the same pulse ($A_{\mathrm{inc}} = 6.0\,\mathrm{mm}$, width $w_{\mathrm{inc}} = 15\,\mathrm{cm}$) arrives from the **light** string ($\mu_2 = 10\,\mathrm{g\,m^{-1}}$) onto the **heavy** string ($\mu_1 = 40\,\mathrm{g\,m^{-1}}$): compute the new $r'$, $t'$, $A_{\mathrm{ref}}'$, $A_{\mathrm{tr}}'$, and transmitted width $w_{\mathrm{tr}}'$. Then perform **two limit checks** on the general junction formulas $r = (Z_1 - Z_2)/(Z_1 + Z_2)$ and $t = 2Z_1/(Z_1 + Z_2)$: (1) the free-end limit $Z_2 \to 0$ and (2) the fixed-end limit $Z_2 \to \infty$, stating in each limit the values of $r$, $t$, the boundary condition on $y$ or $y_x$ at $x = 0$, and verifying $1 + r = t$.
+        solution:
+          - kind: law
+            text: >-
+              Reversing the incidence direction swaps $Z_1 \leftrightarrow Z_2$ (and $v_1 \leftrightarrow v_2$) in $r = (Z_1 - Z_2)/(Z_1 + Z_2)$, $t = 2Z_1/(Z_1 + Z_2)$, and $w_{\mathrm{tr}}/w_{\mathrm{inc}} = v_{\mathrm{far}}/v_{\mathrm{near}}$.
+          - kind: substitution
+            text: >-
+              Arriving from the light side ($Z_{\mathrm{near}} = 0.60\,\mathrm{kg\,s^{-1}}$, $Z_{\mathrm{far}} = 1.20\,\mathrm{kg\,s^{-1}}$):
+              $r' = \dfrac{0.60 - 1.20}{0.60 + 1.20} = -\dfrac{1}{3}$ (inverted echo, opposite sign to $r = +1/3$),
+              $t' = \dfrac{2(0.60)}{1.80} = \dfrac{2}{3}$ (checking $1 + r' = 1 - 1/3 = 2/3 = t'$).
+              Amplitudes: $A_{\mathrm{ref}}' = -2.0\,\mathrm{mm}$ (inverted) and $A_{\mathrm{tr}}' = 4.0\,\mathrm{mm}$ (shorter than $A_{\mathrm{inc}}$).
+              Transmitted width: $w_{\mathrm{tr}}' = w_{\mathrm{inc}}\dfrac{v_{\mathrm{far}}}{v_{\mathrm{near}}} = 15\,\mathrm{cm} \times \dfrac{30}{60} = 7.5\,\mathrm{cm}$ (compressed to half width because the pulse slows down by $2$!).
+          - kind: limit
+            text: >-
+              (1) **Free-end limit $Z_2 \to 0$:** Dividing numerator and denominator by $Z_1$, $r = \dfrac{1 - Z_2/Z_1}{1 + Z_2/Z_1} \to +1$ and $t = \dfrac{2}{1 + Z_2/Z_1} \to 2$, satisfying $1 + r = 1 + 1 = 2 = t$. At $x = 0$, the displacement reaches $y(0, t) = (1 + r)y_{\mathrm{inc}} = 2y_{\mathrm{inc}}$ while the slope vanishes ($y_x(0^-, t) \propto 1 - r \to 0$), matching a massless ring sliding freely on a frictionless vertical rod (upright total reflection).
+              (2) **Fixed-end limit $Z_2 \to \infty$:** Dividing numerator and denominator by $Z_2$, $r = \dfrac{Z_1/Z_2 - 1}{Z_1/Z_2 + 1} \to -1$ and $t = \dfrac{2 Z_1/Z_2}{Z_1/Z_2 + 1} \to 0$, satisfying $1 + r = 1 - 1 = 0 = t$. At $x = 0$, the displacement is pinned to zero ($y(0, t) = t\,y_{\mathrm{inc}} \to 0$) while the slope doubles ($y_x(0^-, t) \propto 1 - r \to 2$), matching a rigid fixed wall (inverted total reflection).
+          - kind: result
+            text: >-
+              Light-to-heavy gives $r' = -1/3$, $t' = 2/3$, $A_{\mathrm{ref}}' = -2.0\,\mathrm{mm}$, $A_{\mathrm{tr}}' = 4.0\,\mathrm{mm}$, $w_{\mathrm{tr}}' = 7.5\,\mathrm{cm}$; $Z_2 \to 0$ yields $r = +1, t = 2$ ($y_x = 0$, free end) and $Z_2 \to \infty$ yields $r = -1, t = 0$ ($y = 0$, fixed wall), with $1 + r = t$ exact throughout.
+        rubric:
+          - text: >-
+              Computes light-to-heavy reversal values accurately ($r' = -1/3$, $t' = 2/3$, $A_{\mathrm{ref}}' = -2.0\,\mathrm{mm}$, $A_{\mathrm{tr}}' = 4.0\,\mathrm{mm}$, $w_{\mathrm{tr}}' = 7.5\,\mathrm{cm}$).
+            weight: 3
+          - text: >-
+              Evaluates the free-end limit $Z_2 \to 0$ ($r = +1, t = 2$, $y_x = 0$, upright echo, $2A$ peak at end) and verifies $1 + r = t$.
+            weight: 2
+          - text: >-
+              Evaluates the fixed-end limit $Z_2 \to \infty$ ($r = -1, t = 0$, $y = 0$, inverted echo, doubled slope at wall) and verifies $1 + r = t$.
+            weight: 3
+
+  - id: Q-10-bagrut-2
+    type: bagrut
+    level: bagrut
+    title: >-
+      Energy bookkeeping, the $t > 1$ paradox, finite-pulse energy, and direction symmetry
+    prompt: >-
+      A heavy string ($\mu_1 = 160\,\mathrm{g\,m^{-1}}$) is joined at $x = 0$ to a light string ($\mu_2 = 10\,\mathrm{g\,m^{-1}}$) under common tension $T = 16\,\mathrm{N}$, so $v_1 = 10\,\mathrm{m\,s^{-1}}$, $v_2 = 40\,\mathrm{m\,s^{-1}}$, $Z_1 = 1.60\,\mathrm{kg\,s^{-1}}$, $Z_2 = 0.40\,\mathrm{kg\,s^{-1}}$, and $Z_2/Z_1 = 0.25$. A wave arrives from the heavy side ($x < 0$), producing amplitude coefficients $r = +0.60$ and $t = 1.60$.
+    parts:
+      - label: a
+        type: mc
+        points: 4
+        objectives: [OBJ-10.1-4]
+        prompt: >-
+          Because $t = 1.60 > 1$, the transmitted wave on the light string is $60\%$ taller than the incident wave on the heavy string. Which statement correctly resolves this apparent energy paradox?
+        choices:
+          - text: >-
+              Transmitted power is proportional to $Z_2 A_{\mathrm{tr}}^2$, so $T = (Z_2/Z_1)t^2 = 0.25 \times (1.60)^2 = 0.64 < 1$, which adds to $R = r^2 = 0.36$ to give $R + T = 1.00$ with zero energy gained.
+            correct: true
+            feedback: >-
+              Right! Moving the light string costs only a quarter as much force per velocity ($Z_2/Z_1 = 0.25$), so a $60\%$ taller wave carries only $0.25 \times 2.56 = 64\%$ of the incident power, while $36\%$ reflects ($R + T = 1$).
+          - text: >-
+              The transmitted wave carries $t^2 = 2.56$ times the incident power because wave energy scales solely with amplitude squared.
+            feedback: >-
+              Power is $\tfrac12 Z(\omega A)^2$ — it scales with $Z A^2$, **not** $A^2$ alone! Forgetting the impedance ratio $Z_2/Z_1 = 0.25$ gives an impossible $256\%$ transmission instead of $T = (Z_2/Z_1)t^2 = 0.64$.
+            misconception: MC-amplitude-squared-is-transmitted-power
+          - text: >-
+              Because $t = 1.60 > 1$, the lighter string adds kinetic energy at the junction as the wave speeds up from $10$ to $40\,\mathrm{m\,s^{-1}}$.
+            feedback: >-
+              A massless, passive knot cannot add energy! The wave speeds up because $\mu_2$ is $16\times$ smaller, **not** because energy was injected; total power is strictly conserved ($R + T = 0.36 + 0.64 = 1$).
+            misconception: MC-tall-transmitted-gains-energy
+          - text: >-
+              Only $40\%$ of the energy is transmitted ($1 - r = 0.40$), while $60\%$ is reflected ($r = 0.60$).
+            feedback: >-
+              $r = 0.60$ is an **amplitude** ratio, never a power fraction! Squaring gives $R = r^2 = 0.36$, leaving $T = 1 - R = 0.64$ transmitted.
+
+      - label: b
+        type: numeric
+        points: 5
+        objectives: [OBJ-10.1-4]
+        prompt: >-
+          Compute the transmitted power fraction $T$ across this $Z_2/Z_1 = 0.25$ junction (give your answer as a decimal).
+        answer: 0.64
+        unit: ''
+        tolerance: 0.03
+        correctFeedback: >-
+          With $Z_2/Z_1 = 0.25$, $t = \dfrac{2}{1 + 0.25} = 1.60$ and $r = \dfrac{1 - 0.25}{1 + 0.25} = 0.60$. Hence $T = \dfrac{Z_2}{Z_1}t^2 = 0.25 \times (1.60)^2 = 0.25 \times 2.56 = 0.64$ (matching $1 - R = 1 - 0.60^2 = 0.64$ and $\dfrac{4Z_1 Z_2}{(Z_1 + Z_2)^2} = \dfrac{4(0.25)}{1.25^2} = \dfrac{1.00}{1.5625} = 0.64$).
+        wrongFeedback: >-
+          Use $T = (Z_2/Z_1)t^2$ (or $1 - r^2$) with $Z_2/Z_1 = 0.25$ and $t = 1.60$.
+        commonWrong:
+          - value: 2.56
+            feedback: >-
+              $2.56 = t^2$ omits the flux factor $Z_2/Z_1 = 0.25$! Multiplying by $0.25$ yields $T = 0.64$.
+            misconception: MC-amplitude-squared-is-transmitted-power
+          - value: 0.36
+            feedback: >-
+              $0.36 = r^2$ is the **reflected** power fraction $R$, not the transmitted fraction! Subtract from $1$ to obtain $T = 0.64$.
+          - value: 1.6
+            feedback: >-
+              $1.60$ is the displacement amplitude ratio $t$, not the transmitted power fraction $T = (Z_2/Z_1)t^2 = 0.64$.
+
+      - label: c
+        type: open
+        points: 8
+        objectives: [OBJ-10.1-4]
+        prompt: >-
+          (1) Starting from the cycle-averaged power of a sinusoidal travelling wave $\bar P = \tfrac12 Z\omega^2 A^2$, derive $R = r^2$ and $T = (Z_2/Z_1)t^2$, and prove algebraically that $R + T = 1$ for all $Z_1, Z_2 > 0$.
+          (2) Now drop the sinusoidal assumption and consider an arbitrary finite pulse $y_{\mathrm{inc}}(x, t) = f(x - v_1 t)$ of width $w_1$ arriving from $x < 0$. Write the reflected pulse $y_{\mathrm{ref}}(x, t)$ and transmitted pulse $y_{\mathrm{tr}}(x, t)$, and integrate the energy density $u = \tfrac12\mu y_t^2 + \tfrac12 T y_x^2$ over space (after the pulses separate from $x = 0$) to prove **directly** that $E_{\mathrm{ref}} = R\,E_{\mathrm{inc}}$, $E_{\mathrm{tr}} = T\,E_{\mathrm{inc}}$, and $E_{\mathrm{inc}} = E_{\mathrm{ref}} + E_{\mathrm{tr}}$.
+        solution:
+          - kind: law
+            text: >-
+              For a sinusoidal travelling wave, mean power is $\bar P = \tfrac12 Z\omega^2 |A|^2$. For any pure one-way travelling pulse, pointwise equipartition $u_K = u_P$ gives total energy density $u = u_K + u_P = 2u_P = T y_x^2$, and total pulse energy $E = \int_{-\infty}^{\infty} T y_x^2\,\mathrm{d}x$.
+          - kind: manipulation
+            text: >-
+              (1) **Sinusoidal proof:** Because $\omega$ is identical on both sides,
+              $R = \dfrac{\bar P_{\mathrm{ref}}}{\bar P_{\mathrm{inc}}} = \dfrac{\tfrac12 Z_1\omega^2 |r A|^2}{\tfrac12 Z_1\omega^2 |A|^2} = r^2 = \dfrac{(Z_1 - Z_2)^2}{(Z_1 + Z_2)^2}$,
+              $T = \dfrac{\bar P_{\mathrm{tr}}}{\bar P_{\mathrm{inc}}} = \dfrac{\tfrac12 Z_2\omega^2 |t A|^2}{\tfrac12 Z_1\omega^2 |A|^2} = \dfrac{Z_2}{Z_1}t^2 = \dfrac{Z_2}{Z_1}\dfrac{4Z_1^2}{(Z_1 + Z_2)^2} = \dfrac{4Z_1 Z_2}{(Z_1 + Z_2)^2}$.
+              Summing numerator over the common denominator $(Z_1 + Z_2)^2$:
+              $R + T = \dfrac{(Z_1 - Z_2)^2 + 4Z_1 Z_2}{(Z_1 + Z_2)^2} = \dfrac{Z_1^2 - 2Z_1 Z_2 + Z_2^2 + 4Z_1 Z_2}{(Z_1 + Z_2)^2} = \dfrac{(Z_1 + Z_2)^2}{(Z_1 + Z_2)^2} = 1$.
+              (2) **Direct finite-pulse proof:** Matching $y$ and $T y_x$ at $x = 0$ for any $f$ gives
+              $y_{\mathrm{ref}}(x, t) = r\,f(-x - v_1 t)$ (for $x < 0$) and $y_{\mathrm{tr}}(x, t) = t\,f\!\left(\dfrac{v_1}{v_2}(x - v_2 t)\right)$ (for $x > 0$).
+              Let $E_{\mathrm{inc}} = \int_{-\infty}^{\infty} T [f'(s)]^2\,\mathrm{d}s$.
+              For the reflected pulse, $\partial_x y_{\mathrm{ref}} = -r f'(-x - v_1 t)$; substituting $s = -x - v_1 t$ ($\mathrm{d}x = -\mathrm{d}s$) yields $E_{\mathrm{ref}} = r^2 \int_{-\infty}^{\infty} T [f'(s)]^2\,\mathrm{d}s = r^2 E_{\mathrm{inc}} = R\,E_{\mathrm{inc}}$.
+              For the transmitted pulse, $\partial_x y_{\mathrm{tr}} = t\,\dfrac{v_1}{v_2}\,f'\!\left(\dfrac{v_1}{v_2}(x - v_2 t)\right)$. Integrating $T(\partial_x y_{\mathrm{tr}})^2$ with $s = \dfrac{v_1}{v_2}(x - v_2 t)$ ($\mathrm{d}x = \dfrac{v_2}{v_1}\,\mathrm{d}s$):
+              $E_{\mathrm{tr}} = \int_{-\infty}^{\infty} T t^2\left(\dfrac{v_1}{v_2}\right)^2 [f'(s)]^2 \left(\dfrac{v_2}{v_1}\,\mathrm{d}s\right) = \dfrac{v_1}{v_2}\,t^2\,E_{\mathrm{inc}}$.
+              Because $Z_j = T/v_j$, $\dfrac{v_1}{v_2} = \dfrac{Z_2}{Z_1}$, giving $E_{\mathrm{tr}} = \dfrac{Z_2}{Z_1}t^2 E_{\mathrm{inc}} = T\,E_{\mathrm{inc}}$, and therefore $E_{\mathrm{ref}} + E_{\mathrm{tr}} = (R + T)E_{\mathrm{inc}} = E_{\mathrm{inc}}$ identically!
+          - kind: formula
+            text: >-
+              $R = \dfrac{(Z_1 - Z_2)^2}{(Z_1 + Z_2)^2}$, $\;T = \dfrac{4Z_1 Z_2}{(Z_1 + Z_2)^2}$, $\;R + T = 1$; finite pulse: $E_{\mathrm{tr}}/E_{\mathrm{inc}} = (v_1/v_2)t^2 = (Z_2/Z_1)t^2 = T$.
+          - kind: result
+            text: >-
+              Both the sinusoidal power ratio and the direct spatial energy integral of an arbitrary finite pulse yield $R = r^2$, $T = (Z_2/Z_1)t^2$, and exact energy conservation $R + T = 1$ ($E_{\mathrm{inc}} = E_{\mathrm{ref}} + E_{\mathrm{tr}}$).
+        rubric:
+          - text: >-
+              Derives $R = r^2$ and $T = (Z_2/Z_1)t^2$ from $\bar P = \tfrac12 Z\omega^2 A^2$ and completes the algebraic collapse $(Z_1 - Z_2)^2 + 4Z_1 Z_2 = (Z_1 + Z_2)^2$ to prove $R + T = 1$.
+            weight: 3
+          - text: >-
+              Writes the exact transmitted pulse $y_{\mathrm{tr}}(x, t) = t f\!\left(\tfrac{v_1}{v_2}(x - v_2 t)\right)$ and uses $u = T y_x^2$ (pointwise equipartition) to set up $E_{\mathrm{ref}}$ and $E_{\mathrm{tr}}$.
+            weight: 2
+          - text: >-
+              Performs the change of variable $s = (v_1/v_2)(x - v_2 t)$ cleanly to obtain $E_{\mathrm{tr}} = (v_1/v_2)t^2 E_{\mathrm{inc}} = (Z_2/Z_1)t^2 E_{\mathrm{inc}}$ and confirms $E_{\mathrm{inc}} = E_{\mathrm{ref}} + E_{\mathrm{tr}}$.
+            weight: 3
+
+      - label: d
+        type: open
+        points: 8
+        objectives: [OBJ-10.1-4, OBJ-10.1-3]
+        prompt: >-
+          (1) Prove **direction symmetry**: swapping $Z_1 \leftrightarrow Z_2$ leaves $R$ and $T$ completely invariant even though $r$ changes sign and $t$ changes value; verify this numerically for the reverse direction ($Z_{\mathrm{far}}/Z_{\mathrm{near}} = 4$) and state what measuring $R$ alone can and cannot tell you about an unseen junction.
+          (2) Perform **two limit checks** on $R$ and $T$: (i) the matched limit $Z_2 \to Z_1$, and (ii) both extreme-mismatch limits $Z_2/Z_1 \to 0$ and $Z_2/Z_1 \to \infty$, finding the leading asymptotic formula for $T$ in each extreme and showing why $T \to 0$ as $Z_2/Z_1 \to 0$ despite $t \to 2$.
+        solution:
+          - kind: law
+            text: >-
+              $r(Z_1, Z_2) = \dfrac{Z_1 - Z_2}{Z_1 + Z_2}$, $\;t(Z_1, Z_2) = \dfrac{2Z_1}{Z_1 + Z_2}$, $\;R = \dfrac{(Z_1 - Z_2)^2}{(Z_1 + Z_2)^2}$, $\;T = \dfrac{4Z_1 Z_2}{(Z_1 + Z_2)^2}$.
+          - kind: manipulation
+            text: >-
+              (1) Swapping $Z_1 \leftrightarrow Z_2$ yields $r(Z_2, Z_1) = \dfrac{Z_2 - Z_1}{Z_2 + Z_1} = -r(Z_1, Z_2)$, whereas $t(Z_2, Z_1) = \dfrac{2Z_2}{Z_1 + Z_2} \ne t(Z_1, Z_2)$ (in fact $t(Z_1, Z_2) + t(Z_2, Z_1) = 2$). Squaring $r$ erases the minus sign, and $4Z_1 Z_2/(Z_1 + Z_2)^2$ is manifestly symmetric in $(Z_1, Z_2)$, so $R(Z_2, Z_1) = R(Z_1, Z_2)$ and $T(Z_2, Z_1) = T(Z_1, Z_2)$!
+              Numerically, reversing $Z_2/Z_1 = 0.25$ to $Z_2/Z_1 = 4$:
+              $r' = (1 - 4)/(1 + 4) = -0.60$, $\;t' = 2/(1 + 4) = 0.40$ (jumped from $1.60$ to $0.40$!),
+              yet $R' = (-0.60)^2 = 0.36$ and $T' = 4(0.40)^2 = 0.64$ — identical energy split!
+              Consequently, measuring $R$ alone determines the impedance mismatch factor $\eta = Z_2/Z_1$ only up to inversion ($\eta$ vs $1/\eta$, i.e. $\eta = \dfrac{1 \pm \sqrt{R}}{1 \mp \sqrt{R}}$): it **cannot** tell you whether the far medium is harder or softer without measuring the **sign** (phase) of $r$.
+          - kind: limit
+            text: >-
+              (2) **Limit checks:**
+              - **Matched limit $Z_2 \to Z_1$:** Let $Z_2/Z_1 = 1 + \varepsilon$ ($|\varepsilon| \ll 1$). Then $r \approx -\varepsilon/2$, $R \approx \varepsilon^2/4 \to 0$ (second-order small — mild mismatches still transmit almost $100\%$!), and $T \approx 1 - \varepsilon^2/4 \to 1$.
+              - **Extreme-mismatch limits:** For $Z_2/Z_1 = \eta \ll 1$, $t \to 2$ yet $T = \dfrac{4\eta}{(1 + \eta)^2} \approx 4\eta = \dfrac{4Z_2}{Z_1} \to 0$ (and $R \to 1$): even though the amplitude nearly doubles ($t^2 \to 4$), the vanishing impedance factor $Z_2/Z_1 \to 0$ drives transmitted power to zero! Symmetrically, for $Z_2/Z_1 = \eta \gg 1$, $t \approx 2/\eta \to 0$ and $T = \dfrac{4\eta}{(1 + \eta)^2} \approx \dfrac{4}{\eta} = \dfrac{4Z_1}{Z_2} \to 0$ (and $R \to 1$).
+          - kind: result
+            text: >-
+              Swapping $Z_1 \leftrightarrow Z_2$ flips $r \to -r$ ($+0.60 \to -0.60$) and changes $t$ ($1.60 \to 0.40$) while keeping $R = 0.36, T = 0.64$ invariant (so $R$ alone cannot distinguish $\eta$ from $1/\eta$); $Z_2 \to Z_1$ gives $R \to 0, T \to 1$, while $\eta \to 0$ and $\eta \to \infty$ give $T \approx 4\eta \to 0$ and $T \approx 4/\eta \to 0$ respectively.
+        rubric:
+          - text: >-
+              Proves $R$ and $T$ invariance under $Z_1 \leftrightarrow Z_2$, verifies reverse numbers ($r' = -0.60$, $t' = 0.40$, $R' = 0.36$, $T' = 0.64$), and states that $R$ alone leaves $\eta$ vs $1/\eta$ ambiguous.
+            weight: 3
+          - text: >-
+              Evaluates the matched limit $Z_2 \to Z_1$ ($R \to 0, T \to 1$, noting quadratic smallness of $R$ in detuning).
+            weight: 2
+          - text: >-
+              Evaluates both extreme limits $Z_2/Z_1 \to 0$ ($T \approx 4Z_2/Z_1 \to 0$ despite $t \to 2$) and $Z_2/Z_1 \to \infty$ ($T \approx 4Z_1/Z_2 \to 0$, $R \to 1$).
+            weight: 3
+
+  - id: Q-10-bagrut-3
+    type: bagrut
+    level: bagrut
+    title: >-
+      Resistive dashpot termination: absorbing every waveform without reflection
+    prompt: >-
+      A semi-infinite taut string ($x \le 0$) with tension $T = 25\,\mathrm{N}$ and linear mass density $\mu = 0.040\,\mathrm{kg\,m^{-1}}$ terminates at $x = 0$ on a massless ring sliding along a vertical rod. A viscous dashpot connected to the ring exerts a transverse drag force $F_{\mathrm{drag}} = -b\,y_t(0, t)$, where $b > 0$ is the damping constant (in $\mathrm{kg\,s^{-1}}$).
+    parts:
+      - label: a
+        type: mc
+        points: 4
+        objectives: [OBJ-10.1-1, OBJ-10.1-5]
+        prompt: >-
+          The dashpot is tuned to $b = Z = \sqrt{T\mu} = 1.00\,\mathrm{kg\,s^{-1}}$, and an arbitrary asymmetric (non-sinusoidal) pulse is sent down the string toward $x = 0$. What happens when the pulse reaches the dashpot?
+        choices:
+          - text: >-
+              The pulse is $100\%$ absorbed as heat in the dashpot with identically zero reflection ($r = 0$) for **every** pulse shape and frequency, because the dashpot exerts the exact same force $F = Z y_t$ as an infinite continuation of the string.
+            correct: true
+            feedback: >-
+              Right! For any right-mover $f(x - vt)$, the string to the right of $x = 0$ would pull with $F = -T y_x = Z y_t$. A dashpot with $b = Z$ exerts the exact same instantaneous force $-b y_t = -Z y_t$ at every moment, so the incoming wave cannot tell the string ended — $100\%$ of its energy turns into heat with zero echo!
+          - text: >-
+              Only one resonant frequency $\omega$ is absorbed; an asymmetric pulse contains many frequencies and therefore reflects strongly.
+            feedback: >-
+              Unlike a quarter-wave layer, a resistive dashpot has $r = (Z - b)/(Z + b)$ with **no** frequency $\omega$ anywhere! When $b = Z$, $r = 0$ holds broadband across every frequency and every arbitrary pulse shape.
+          - text: >-
+              The pulse reflects inverted ($r = -1$) because the string ends at $x = 0$, and the dashpot only slows the reflected pulse down.
+            feedback: >-
+              A termination does **not** always invert a pulse! Here the ring moves freely with viscous drag $-b y_t$: for $b < Z$ the echo is upright ($r > 0$), for $b = Z$ there is zero echo ($r = 0$), and for $b > Z$ the echo is inverted ($r < 0$).
+            misconception: MC-reflection-always-inverts
+          - text: >-
+              Half of the pulse energy is absorbed and half reflects upright, because a passive damper can dissipate at most $50\%$ of an incoming wave.
+            feedback: >-
+              A matched termination ($b = Z$) absorbs **$100\%$** ($D = 4Zb/(Z + b)^2 = 1$), not $50\%$! That is exactly how a $50\,\Omega$ terminating resistor eliminates all echoes on a $50\,\Omega$ coaxial cable.
+
+      - label: b
+        type: numeric
+        points: 5
+        objectives: [OBJ-10.1-1, OBJ-10.1-2]
+        prompt: >-
+          For the string above ($T = 25\,\mathrm{N}$, $\mu = 0.040\,\mathrm{kg\,m^{-1}}$), the dashpot damping constant is set to $b = 4.00\,\mathrm{kg\,s^{-1}}$. What fraction $D = 1 - r^2$ of an incident wave's power is dissipated as heat in the dashpot?
+        answer: 0.64
+        unit: ''
+        tolerance: 0.03
+        correctFeedback: >-
+          The string impedance is $Z = \sqrt{T\mu} = \sqrt{25 \times 0.040} = 1.00\,\mathrm{kg\,s^{-1}}$. With $b = 4.00\,\mathrm{kg\,s^{-1}}$, $r = \dfrac{Z - b}{Z + b} = \dfrac{1.00 - 4.00}{1.00 + 4.00} = -0.60$, so $R = r^2 = 0.36$ and the dissipated power fraction is $D = 1 - R = 1 - 0.36 = 0.64$ (matching $\dfrac{4Zb}{(Z + b)^2} = \dfrac{4(1)(4)}{25} = 0.64$).
+        wrongFeedback: >-
+          Compute $Z = \sqrt{T\mu}$, evaluate $r = (Z - b)/(Z + b)$, and find the absorbed fraction $D = 1 - r^2 = \dfrac{4Zb}{(Z + b)^2}$.
+        commonWrong:
+          - value: 0.36
+            feedback: >-
+              $0.36 = r^2$ is the **reflected** power fraction $R$, not the dissipated fraction! Subtract from $1$: $D = 1 - 0.36 = 0.64$.
+          - value: 0.6
+            feedback: >-
+              $0.60 = |r|$ is the reflected **amplitude** ratio, not the dissipated power fraction! Square $r$ first to get $R = 0.36$, then $D = 1 - R = 0.64$.
+          - value: 0.4
+            feedback: >-
+              $0.40 = 1 - |r|$ subtracts the amplitude ratio $|r|$ instead of the power fraction $r^2$. Use $D = 1 - r^2 = 0.64$.
+
+      - label: c
+        type: open
+        points: 8
+        objectives: [OBJ-10.1-1, OBJ-10.1-2]
+        prompt: >-
+          (1) Write Newton's second law for the massless ring at $x = 0$ under the transverse tension pull from the string ($x \le 0$) and the dashpot drag force $F_{\mathrm{drag}} = -b\,y_t(0, t)$.
+          (2) Without assuming sinusoidal waves, substitute the general d'Alembert form $y(x, t) = f(x - vt) + r\,f(-x - vt)$ (valid for **any** smooth pulse shape $f$) into the boundary condition to derive $r = \dfrac{Z - b}{Z + b}$, and explain why $b = Z$ eliminates reflections for every waveform.
+          (3) Compute the instantaneous power $P_{\mathrm{diss}}(t) = b\,[y_t(0, t)]^2$ dissipated by the dashpot, divide by the incident power $P_{\mathrm{inc}}(t) = Z\,v^2 [f'(-vt)]^2$, and prove directly that $D = \dfrac{P_{\mathrm{diss}}}{P_{\mathrm{inc}}} = \dfrac{4Zb}{(Z + b)^2} = 1 - r^2$.
+        solution:
+          - kind: law
+            text: >-
+              The string on $x \le 0$ pulls the ring at $x = 0$ with transverse force $F_{\mathrm{string}} = -T y_x(0^-, t)$, and the dashpot pulls with $F_{\mathrm{drag}} = -b y_t(0, t)$. For a massless ring ($m = 0$), Newton's second law gives $0 = -T y_x(0^-, t) - b y_t(0, t)$, i.e. $-T y_x(0^-, t) = b y_t(0, t)$.
+          - kind: manipulation
+            text: >-
+              Substituting $y(x, t) = f(x - vt) + r\,f(-x - vt)$ and differentiating by the chain rule:
+              $y_x(0^-, t) = f'(-vt) - r\,f'(-vt) = (1 - r)f'(-vt)$,
+              $y_t(0, t) = -v f'(-vt) - r v f'(-vt) = -v(1 + r)f'(-vt)$.
+              Plugging both into $-T y_x(0^-, t) = b y_t(0, t)$:
+              $-T(1 - r)f'(-vt) = -b v(1 + r)f'(-vt)$.
+              Dividing both sides by $-v f'(-vt)$ and using $T/v = Z$:
+              $Z(1 - r) = b(1 + r) \implies Z - b = (Z + b)r \implies r = \dfrac{Z - b}{Z + b}$.
+              Because $f'(-vt)$ cancelled identically without assuming any frequency $\omega$, setting $b = Z$ gives $r = 0$ for **every** waveform $f$!
+              Now evaluate the dissipated power in the dashpot using $1 + r = \dfrac{2Z}{Z + b}$:
+              $P_{\mathrm{diss}}(t) = b\,[y_t(0, t)]^2 = b\,v^2(1 + r)^2 [f'(-vt)]^2 = b\,v^2 \dfrac{4Z^2}{(Z + b)^2}[f'(-vt)]^2$.
+              Meanwhile, the incident right-mover $f(x - vt)$ carries instantaneous power $P_{\mathrm{inc}}(t) = -T y_{i,x} y_{i,t} = T v [f'(-vt)]^2 = Z v^2 [f'(-vt)]^2$.
+              Taking the ratio:
+              $D = \dfrac{P_{\mathrm{diss}}(t)}{P_{\mathrm{inc}}(t)} = \dfrac{b}{Z}(1 + r)^2 = \dfrac{4Zb}{(Z + b)^2} = \dfrac{(Z + b)^2 - (Z - b)^2}{(Z + b)^2} = 1 - r^2$.
+          - kind: formula
+            text: >-
+              $r = \dfrac{Z - b}{Z + b}$, $\;R = r^2 = \left(\dfrac{Z - b}{Z + b}\right)^2$, $\;D = 1 - r^2 = \dfrac{4Zb}{(Z + b)^2}$.
+          - kind: result
+            text: >-
+              Newton's law $-T y_x(0^-, t) = b y_t(0, t)$ yields $r = (Z - b)/(Z + b)$ for any pulse shape $f$ ($r = 0$ broadband when $b = Z$), and direct power evaluation confirms $D = P_{\mathrm{diss}}/P_{\mathrm{inc}} = 4Zb/(Z + b)^2 = 1 - r^2$.
+        rubric:
+          - text: >-
+              Writes the exact massless-ring force balance $-T y_x(0^-, t) = b y_t(0, t)$ with correct signs for both forces.
+            weight: 2
+          - text: >-
+              Substitutes $f(x - vt) + r f(-x - vt)$ cleanly to derive $r = (Z - b)/(Z + b)$ without assuming sinusoids, and explains why $b = Z$ absorbs every waveform.
+            weight: 3
+          - text: >-
+              Computes $P_{\mathrm{diss}}/P_{\mathrm{inc}} = (b/Z)(1 + r)^2 = 4Zb/(Z + b)^2$ and proves it equals $1 - r^2$.
+            weight: 3
+
+      - label: d
+        type: open
+        points: 8
+        objectives: [OBJ-10.1-3, OBJ-10.1-5]
+        prompt: >-
+          (1) State the exact electrical analogue of this dashpot-terminated string for a $50\,\Omega$ coaxial transmission line, contrasting what happens to a voltage pulse when the cable end is left open, shorted, or terminated with a $50\,\Omega$ resistor (including where the energy goes).
+          (2) Perform **three limit checks** on $r = (Z - b)/(Z + b)$ and $D = 4Zb/(Z + b)^2$: $b \to 0$, $b \to \infty$, and $b = Z$ — explicitly resolving the apparent paradox that an **infinitely strong damper** ($b \to \infty$) dissipates **zero** energy ($D \to 0$)!
+        solution:
+          - kind: law
+            text: >-
+              On a coaxial cable of characteristic impedance $Z_0 = 50\,\Omega$ terminated by load resistor $R_L$, voltage reflection obeys the exact same formula $r_V = (R_L - Z_0)/(R_L + Z_0)$ (or current reflection $r_I = (Z_0 - R_L)/(Z_0 + R_L)$), and power absorbed by $R_L$ is $D = 4 Z_0 R_L/(Z_0 + R_L)^2$.
+          - kind: manipulation
+            text: >-
+              (1) **Coaxial-cable analogy:**
+              - **Open circuit ($R_L \to \infty$, analogous to $b \to 0$ for voltage, since $V$ is force-like while $y$ is displacement-like):** $r_V = +1$, the voltage pulse reflects upright with full amplitude ($2V_{\mathrm{inc}}$ at the open end), and $D = 0$.
+              - **Short circuit ($R_L \to 0$, analogous to $b \to \infty$ for voltage):** $r_V = -1$, the voltage pulse reflects inverted ($V = 0$ at the short), and $D = 0$.
+              - **Matched termination ($R_L = Z_0 = 50\,\Omega$, analogous to $b = Z$):** $r_V = 0$, $D = 1$: zero echo returns down the cable, and $100\%$ of the electromagnetic pulse energy is converted into Joule heat inside the $50\,\Omega$ resistor (unlike a matched second cable, which transmits the energy onward instead of turning it to heat!).
+          - kind: limit
+            text: >-
+              (2) **Three limit checks on $r = (Z - b)/(Z + b)$ and $D = 4Zb/(Z + b)^2$:**
+              - **$b \to 0$ (free end):** $r \to +1$ (upright total reflection, $y(0, t) = 2y_{\mathrm{inc}}$) and $D \approx 4b/Z \to 0$ because the drag force $-b y_t \to 0$ does zero work even though the ring moves rapidly.
+              - **$b \to \infty$ (fixed end):** $r \to -1$ (inverted total reflection) and $D \approx 4Z/b \to 0$! Why does an infinitely strong damper dissipate zero energy? Because $y_t(0, t) \propto (1 + r) = \dfrac{2Z}{Z + b} \propto 1/b$ drops like $1/b$, so the dissipated power $P_{\mathrm{diss}} = b y_t^2 \propto b(1/b)^2 = 1/b \to 0$: an infinitely stiff dashpot freezes the ring solid ($y(0, t) = 0$) like a rigid wall, so zero displacement means zero work done!
+              - **$b = Z$ (matched absorber):** $r = 0$, $R = 0$, and $D = 4Z^2/(2Z)^2 = 1$ — the unique global maximum of $D(b)$ (confirmed by $\mathrm{d}D/\mathrm{d}b = 4Z(Z - b)/(Z + b)^3 = 0 \iff b = Z$).
+          - kind: result
+            text: >-
+              A $50\,\Omega$ resistor absorbs $100\%$ of a cable pulse as Joule heat ($r = 0$), matching $b = Z$; $b \to 0$ gives the free end ($r \to +1, D \to 0$), $b \to \infty$ freezes the ring into a fixed wall ($r \to -1, D \propto 1/b \to 0$ because $b y_t^2 \propto b/b^2$), and $b = Z$ uniquely maximizes absorption at $D = 1$.
+        rubric:
+          - text: >-
+              Explains the $50\,\Omega$ coaxial-cable analogy cleanly (open, shorted, and matched $50\,\Omega$ termination, noting heat dissipation vs onward transmission).
+            weight: 3
+          - text: >-
+              Checks $b \to 0$ ($r \to +1, D \to 0$) and $b = Z$ ($r = 0, D = 1$ unique maximum).
+            weight: 2
+          - text: >-
+              Checks $b \to \infty$ ($r \to -1, D \to 0$) and resolves the paradox explicitly via $y_t \propto 1/b \implies P_{\mathrm{diss}} = b y_t^2 \propto 1/b \to 0$ (frozen rigid wall).
+            weight: 3
+
+  - id: Q-10-bagrut-4
+    type: bagrut
+    level: bagrut
+    title: >-
+      Medical ultrasound imaging, air-gap failure, and the quarter-wave matching layer
+    prompt: >-
+      A medical ultrasound probe uses a piezoelectric transducer ($Z_1 = 2.4 \times 10^7\,\mathrm{kg\,m^{-2}\,s^{-1}}$) operating at $f = 5.0\,\mathrm{MHz}$ to image soft human tissue ($Z_3 = 1.5 \times 10^6\,\mathrm{kg\,m^{-2}\,s^{-1}}$). Outside the probe face, ultrasound gel ($Z_{\mathrm{gel}} = 1.6 \times 10^6\,\mathrm{kg\,m^{-2}\,s^{-1}}$) replaces any trapped air gap ($Z_{\mathrm{air}} = 410\,\mathrm{kg\,m^{-2}\,s^{-1}}$). Built into the probe face is a quarter-wave matching layer of impedance $Z_2$, sound speed $c_2 = 2400\,\mathrm{m\,s^{-1}}$, and thickness $L_2 = \lambda_2/4$ bridging $Z_1$ to $Z_3$.
+    parts:
+      - label: a
+        type: mc
+        points: 4
+        objectives: [OBJ-10.1-5]
+        prompt: >-
+          Why does a dry ultrasound probe pressed directly against skin produce an almost completely black image unless ultrasound gel is applied?
+        choices:
+          - text: >-
+              Even a microscopic trapped air film creates an extreme tissue–air impedance mismatch ($Z_3/Z_{\mathrm{air}} \approx 3700$) that reflects $\approx 99.9\%$ of the ultrasound power; gel has $Z_{\mathrm{gel}} \approx Z_3$, dropping reflection to $\approx 0.1\%$.
+            correct: true
+            feedback: >-
+              Right! Replacing air ($410$) with gel ($1.6 \times 10^6$) changes the interface reflectance from $99.89\%$ down to $0.104\%$, allowing nearly $100\%$ of the ultrasound beam to enter the tissue cleanly.
+          - text: >-
+              Air absorbs $99.9\%$ of $5.0\,\mathrm{MHz}$ ultrasound as heat across a $0.1\,\mathrm{mm}$ gap, whereas gel is transparent.
+            feedback: >-
+              The beam never even gets **into** the air gap to be absorbed! Over $99.89\%$ reflects straight back at the very first interface because of the huge impedance mismatch $Z_{\mathrm{air}} \ll Z_{\mathrm{tissue}}$.
+          - text: >-
+              Air has a slower sound speed than tissue, and zero reflection requires matching the wave speeds $c_{\mathrm{gel}} = c_{\mathrm{tissue}}$.
+            feedback: >-
+              Zero reflection requires equal **impedances** $Z = \rho c$, not equal wave speeds $c$! Two materials can have identical sound speeds and still reflect strongly if their densities differ.
+            misconception: MC-equal-speed-means-no-reflection
+          - text: >-
+              Without gel, friction between the plastic probe and dry skin dampens the transducer vibrations so it cannot emit sound.
+            feedback: >-
+              The piezoelectric crystal still vibrates normally; the failure is pure wave reflection at the dry air layer ($R \approx 99.9\%$), not mechanical friction.
+
+      - label: b
+        type: numeric
+        points: 5
+        objectives: [OBJ-10.1-5]
+        prompt: >-
+          For the matching layer with sound speed $c_2 = 2400\,\mathrm{m\,s^{-1}}$ at operating frequency $f = 5.0\,\mathrm{MHz}$, compute the required quarter-wave thickness $L_2 = \lambda_2/4$ (in $\mu\mathrm{m}$).
+        answer: 120
+        unit: μm
+        tolerance: 0.03
+        correctFeedback: >-
+          Inside the matching layer, the wavelength is $\lambda_2 = \dfrac{c_2}{f} = \dfrac{2400\,\mathrm{m\,s^{-1}}}{5.0 \times 10^6\,\mathrm{Hz}} = 4.80 \times 10^{-4}\,\mathrm{m} = 480\,\mu\mathrm{m}$. One quarter of this wavelength is $L_2 = \dfrac{\lambda_2}{4} = \dfrac{480\,\mu\mathrm{m}}{4} = 120\,\mu\mathrm{m}$ ($0.120\,\mathrm{mm}$).
+        wrongFeedback: >-
+          Compute the wavelength inside the layer $\lambda_2 = c_2/f$, divide by $4$, and convert metres to micrometres ($1\,\mathrm{m} = 10^6\,\mu\mathrm{m}$).
+        commonWrong:
+          - value: 480
+            feedback: >-
+              $480\,\mu\mathrm{m}$ is the **full** wavelength $\lambda_2 = c_2/f$. Divide by $4$ for a quarter-wave layer: $L_2 = 120\,\mu\mathrm{m}$.
+          - value: 240
+            feedback: >-
+              $240\,\mu\mathrm{m} = \lambda_2/2$ is a **half-wave** layer (which actually makes the layer invisible and gives back the full bare reflection!). Divide $\lambda_2$ by $4$ to get $L_2 = 120\,\mu\mathrm{m}$.
+          - value: 60
+            feedback: >-
+              $60\,\mu\mathrm{m} = \lambda_2/8$ divides by $8$ instead of $4$. Because the round trip through $L_2$ is $2L_2 = \lambda_2/2$ (a $\pi$ phase flip), you need $L_2 = \lambda_2/4 = 120\,\mu\mathrm{m}$.
+
+      - label: c
+        type: open
+        points: 8
+        objectives: [OBJ-10.1-5, OBJ-10.1-2]
+        prompt: >-
+          (1) Compute the single-interface reflected power fraction $R$ for three boundaries: tissue–air ($Z_3$ to $Z_{\mathrm{air}}$), gel–tissue ($Z_{\mathrm{gel}}$ to $Z_3$), and bare transducer–tissue ($Z_1$ to $Z_3$).
+          (2) Now place a lossless layer of impedance $Z_2$ and exact quarter-wave thickness $k_2 L_2 = \pi/2$ between medium $1$ ($x \le 0$) and medium $3$ ($x \ge L_2$). Imposing continuity of particle displacement $y$ and acoustic pressure $p$ (normal force per unit area, proportional to $Z_j(y_+ - y_-)$ where $y_+, y_-$ are the right- and left-going wave components in medium $j$) at both faces ($x = 0$ and $x = L_2$) with **zero reflected wave** in medium $1$, prove **exactly** (including all multiple reflections) that zero reflection occurs if and only if $Z_2 = \sqrt{Z_1 Z_3}$, and compute the required $Z_2$ for this probe.
+        solution:
+          - kind: law
+            text: >-
+              Single-interface reflectance is $R = \left(\dfrac{Z_a - Z_b}{Z_a + Z_b}\right)^2$. At a three-medium acoustic stack ($1 \mid 2 \mid 3$), a harmonic longitudinal wave satisfies continuity of particle displacement $y$ and of acoustic pressure $p$ (normal force per unit area, proportional to $Z_j(y_+ - y_-)$ with $Z_j = \rho_j c_j$) at $x = 0$ and $x = L_2$.
+          - kind: substitution
+            text: >-
+              (1) **Single-interface reflectances:**
+              - **Tissue–air:** $R_{\mathrm{ta}} = \left(\dfrac{1.5\times 10^6 - 410}{1.5\times 10^6 + 410}\right)^2 = (0.999453)^2 = 0.99891$ ($99.89\%$ reflected; only $0.11\%$ enters air!).
+              - **Gel–tissue:** $R_{\mathrm{gt}} = \left(\dfrac{1.6\times 10^6 - 1.5\times 10^6}{1.6\times 10^6 + 1.5\times 10^6}\right)^2 = \left(\dfrac{1}{31}\right)^2 = 0.00104$ ($0.104\%$ reflected; $99.90\%$ transmitted!).
+              - **Bare transducer–tissue:** $Z_1/Z_3 = 24/1.5 = 16$, so $R_{13} = \left(\dfrac{16 - 1}{16 + 1}\right)^2 = \left(\dfrac{15}{17}\right)^2 = \dfrac{225}{289} = 0.7785$ ($77.9\%$ reflected; only $22.1\%$ enters tissue without a matching layer!).
+          - kind: manipulation
+            text: >-
+              (2) **Exact quarter-wave proof ($k_2 L_2 = \pi/2$):** Test for zero reflection in region $1$:
+              $y_1(x) = A_1 e^{\ii k_1 x}$ ($x \le 0$), $\;y_2(x) = B_+ e^{\ii k_2 x} + B_- e^{-\ii k_2 x}$ ($0 \le x \le L_2$), $\;y_3(x) = A_3 e^{\ii k_3(x - L_2)}$ ($x \ge L_2$) (dropping $e^{-\ii\omega t}$).
+              At $x = 0$:
+              $A_1 = B_+ + B_-$ and $Z_1 A_1 = Z_2(B_+ - B_-) \implies \dfrac{B_+ - B_-}{B_+ + B_-} = \dfrac{Z_1}{Z_2}$.
+              At $x = L_2$, since $e^{\pm\ii k_2 L_2} = e^{\pm\ii\pi/2} = \pm\ii$:
+              $A_3 = \ii B_+ - \ii B_- = \ii(B_+ - B_-)$ and $Z_3 A_3 = Z_2(\ii B_+ + \ii B_-) = \ii Z_2(B_+ + B_-) \implies \dfrac{B_+ + B_-}{B_+ - B_-} = \dfrac{Z_3}{Z_2}$.
+              Multiplying the two ratio equations eliminates $B_\pm$ identically:
+              $1 = \dfrac{Z_1}{Z_2}\cdot\dfrac{Z_3}{Z_2} = \dfrac{Z_1 Z_3}{Z_2^2} \implies Z_2 = \sqrt{Z_1 Z_3}$!
+              (Check energy: $A_3 = \ii(Z_1/Z_2)A_1 = \ii\sqrt{Z_1/Z_3}\,A_1 \implies Z_3 |A_3|^2 = Z_1 |A_1|^2 \implies T = 1$!)
+              For $Z_1 = 2.4 \times 10^7$ and $Z_3 = 1.5 \times 10^6$:
+              $Z_2 = \sqrt{(2.4 \times 10^7)(1.5 \times 10^6)} = \sqrt{3.6 \times 10^{13}} = 6.0 \times 10^6\,\mathrm{kg\,m^{-2}\,s^{-1}}$ (checking $r_{12} = (24 - 6)/(24 + 6) = +0.60$ and $r_{23} = (6 - 1.5)/(6 + 1.5) = +0.60$).
+          - kind: result
+            text: >-
+              $R_{\mathrm{ta}} = 99.89\%$, $R_{\mathrm{gt}} = 0.104\%$, $R_{13} = 77.9\%$; exact boundary matching at $k_2 L_2 = \pi/2$ proves $Z_2 = \sqrt{Z_1 Z_3} = 6.0 \times 10^6\,\mathrm{kg\,m^{-2}\,s^{-1}}$ for $R = 0$.
+        rubric:
+          - text: >-
+              Computes all three reflectances accurately ($R_{\mathrm{ta}} = 99.89\%$, $R_{\mathrm{gt}} = 0.104\%$, $R_{13} = 77.9\%$).
+            weight: 3
+          - text: >-
+              Applies continuity of $y$ and $Z_j(y_+ - y_-)$ at both $x = 0$ and $x = L_2$ with $e^{\pm\ii\pi/2} = \pm\ii$ to derive $Z_2 = \sqrt{Z_1 Z_3}$ exactly (without weak-reflection approximation).
+            weight: 3
+          - text: >-
+              Evaluates $Z_2 = \sqrt{(2.4\times 10^7)(1.5\times 10^6)} = 6.0 \times 10^6\,\mathrm{kg\,m^{-2}\,s^{-1}}$ and verifies $r_{12} = r_{23} = +0.60$.
+            weight: 2
+
+      - label: d
+        type: open
+        points: 8
+        objectives: [OBJ-10.1-5, OBJ-10.1-4]
+        prompt: >-
+          (1) Using the boundary conditions at $x = 0$ and $x = L_2$, explain why this quarter-wave layer achieves $R = 0$ at odd harmonics $f = (2m + 1)f_0$ ($m = 0, 1, 2, \dots$), and compute the exact reflectance $R$ if the probe is instead driven at **twice** the design frequency ($f = 2f_0 = 10\,\mathrm{MHz}$, where $L_2 = \lambda_2/2$).
+          (2) Perform **two limit checks** on the three-medium layer with $Z_2 = \sqrt{Z_1 Z_3}$: (i) the already-matched limit $Z_1 = Z_3$, and (ii) the ultra-thin layer limit $L_2/\lambda_2 \to 0$ (low frequency $f \ll f_0$).
+        solution:
+          - kind: law
+            text: >-
+              Inside the layer, the one-way phase is $\phi = k_2 L_2 = \dfrac{2\pi f L_2}{c_2} = \dfrac{\pi}{2}\,\dfrac{f}{f_0}$. The exact three-medium reflectance is $R(\phi) = \dfrac{(Z_1 - Z_3)^2\cos^2\phi + (Z_1 Z_3/Z_2 - Z_2)^2\sin^2\phi}{(Z_1 + Z_3)^2\cos^2\phi + (Z_1 Z_3/Z_2 + Z_2)^2\sin^2\phi}$.
+          - kind: manipulation
+            text: >-
+              (1) At $Z_2 = \sqrt{Z_1 Z_3}$, the $\sin^2\phi$ term in the numerator vanishes identically, leaving
+              $R(f) = \dfrac{(Z_1 - Z_3)^2\cos^2\phi}{(Z_1 + Z_3)^2\cos^2\phi + 4Z_1 Z_3\sin^2\phi}$.
+              - At **odd harmonics** $f = (2m + 1)f_0$, $\phi = (2m + 1)\pi/2$, so $\cos\phi = 0$ ($e^{\pm\ii\phi} = \pm\ii$, round-trip phase $(2m + 1)\pi$) and $R = 0$ identically!
+              - At **twice the design frequency** $f = 2f_0 = 10\,\mathrm{MHz}$, $L_2 = \lambda_2/2$ and $\phi = \pi$ ($e^{\pm\ii\pi} = -1$). At $x = L_2$, $y_2(L_2) = -(B_+ + B_-) = -y_2(0)$ and $F_2(L_2) = -F_2(0)$, so the ratio $F/y$ transfers unchanged across the half-wave slab ("absentee layer")! Thus $\sin\pi = 0, \cos^2\pi = 1$, and $R(2f_0) = \left(\dfrac{Z_1 - Z_3}{Z_1 + Z_3}\right)^2 = R_{13} = \dfrac{225}{289} = 77.9\%$ — completely undoing the matching!
+          - kind: limit
+            text: >-
+              (2) **Limit checks:**
+              - **Already-matched limit $Z_1 = Z_3$:** $Z_2 = \sqrt{Z_1^2} = Z_1$, so $(Z_1 - Z_3)^2 = 0$ and $(Z_1 Z_3/Z_2 - Z_2)^2 = 0$, giving $R(f) = 0$ identically for **every** frequency $f$ and **every** thickness $L_2$ — which is why gel ($Z_{\mathrm{gel}} \approx Z_3$) needs no special quarter-wave thickness!
+              - **Thin-layer / low-frequency limit $L_2/\lambda_2 \to 0$ ($\phi \to 0$):** $\cos\phi \to 1$ and $\sin\phi \to 0$, so $R(\phi) \to \dfrac{(Z_1 - Z_3)^2}{(Z_1 + Z_3)^2} = R_{13} = 77.9\%$: a layer much thinner than a wavelength is invisible to the long wave, which sees only the direct jump from $Z_1$ to $Z_3$.
+          - kind: result
+            text: >-
+              With $Z_2 = \sqrt{Z_1 Z_3}$, $R = 0$ at $f = (2m + 1)f_0$ while $f = 2f_0$ ($L_2 = \lambda_2/2$) restores bare $R_{13} = 77.9\%$; for $Z_1 = Z_3$, $Z_2 = Z_1$ gives $R = 0$ at all $f, L_2$; for $L_2/\lambda_2 \to 0$, the thin layer vanishes and $R \to R_{13}$.
+        rubric:
+          - text: >-
+              Explains why $R = 0$ at odd harmonics $f = (2m + 1)f_0$ ($\phi = (2m+1)\pi/2$) and shows that $f = 2f_0$ ($L_2 = \lambda_2/2$, absentee layer) restores bare $R_{13} = 77.9\%$.
+            weight: 3
+          - text: >-
+              Checks the already-matched limit $Z_1 = Z_3 \implies Z_2 = Z_1$, yielding $R = 0$ at all frequencies and thicknesses (explaining why gel thickness is non-critical).
+            weight: 2
+          - text: >-
+              Checks the thin-layer limit $L_2/\lambda_2 \to 0$ ($\phi \to 0$), recovering the bare two-medium reflectance $R_{13} = ((Z_1 - Z_3)/(Z_1 + Z_3))^2$.
+            weight: 3

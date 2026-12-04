@@ -1,0 +1,49 @@
+---
+lang: en
+chapter: 10
+title: 'Module 10 in one page: impedance and boundaries'
+---
+
+## The big idea
+
+At any junction between two media, one medium property — the wave impedance $Z = \sqrt{T\mu} = \mu v = T/v$, the transverse force per unit transverse velocity presented by a pure travelling wave — determines everything that happens. Continuity of displacement ($1 + r = t$) and continuity of transverse force ($Z_1(1 - r) = Z_2 t$) yield the exact displacement ratios $r = (Z_1 - Z_2)/(Z_1 + Z_2)$ and $t = 2Z_1/(Z_1 + Z_2)$, turning fixed walls ($Z_2 \to \infty$, $r = -1$) and free ends ($Z_2 \to 0$, $r = +1$, $t = 2$) into ordinary limits of one formula. Tracking energy flux via $R = r^2$ and $T = (Z_2/Z_1)t^2 = 4Z_1 Z_2/(Z_1 + Z_2)^2$ proves $R + T = 1$ automatically and explains why a lighter far string can swing taller ($t > 1$) while carrying less power; setting $r = 0$ unifies ultrasound gel, $50\,\Omega$ cable terminators, matched dashpots, and quarter-wave anti-reflection lens coatings across mechanics, acoustics, electronics, and optics.
+
+## What to remember
+
+<Formula tex="Z = \sqrt{T\mu} = \mu v = \frac{T}{v}, \qquad F_\perp = Z\,y_t" label="Wave impedance of a taut string and force–velocity relation of a pure right-mover" />
+
+<Formula tex="r = \frac{Z_1 - Z_2}{Z_1 + Z_2}, \qquad t = \frac{2Z_1}{Z_1 + Z_2}, \qquad 1 + r = t" label="Displacement reflection and transmission coefficients at a massless unbroken junction" />
+
+<Formula tex="R = r^2 = \left(\frac{Z_1 - Z_2}{Z_1 + Z_2}\right)^2, \qquad T = \frac{Z_2}{Z_1}\,t^2 = \frac{4 Z_1 Z_2}{(Z_1 + Z_2)^2}, \qquad R + T = 1" label="Power reflection and transmission fractions and exact energy balance" />
+
+<Formula tex="Z_2 \to \infty \;\Longrightarrow\; r = -1,\; t = 0; \qquad Z_2 \to 0 \;\Longrightarrow\; r = +1,\; t = 2" label="Fixed wall and free sliding ring as extreme impedance limits" />
+
+<Formula tex="Z_2 = \sqrt{Z_1 Z_3}, \qquad d = \frac{\lambda_2}{4}" label="Quarter-wave impedance-matching layer between two fixed media" />
+
+- **Frequency stays fixed; wavelength adjusts:** A time-invariant junction oscillates at the incident angular frequency $\omega$ on both sides, while $k_{1,2} = \omega/v_{1,2}$ and pulse width $w_2/w_1 = v_2/v_1$ adjust to each medium. See <LessonLink id="10.1" anchor="derive">impedance and junction boundary conditions</LessonLink>.
+- **One formula replaces two memorised boundary rules:** Hard far sides ($Z_2 > Z_1$, up to a fixed wall $Z_2 \to \infty$) return an inverted echo ($r < 0$); soft far sides ($Z_2 < Z_1$, down to a free ring $Z_2 \to 0$ with $2A$ overshoot) return an upright echo ($r > 0$). See <LessonLink id="10.1" anchor="fixed-vs-free">fixed wall versus free ring</LessonLink>.
+- **One universal table across physics:** Strings ($Z = \sqrt{T\mu}$), acoustic fluids ($Z = \rho c$), transmission lines ($Z = \sqrt{L'/C'}$), and light at normal incidence ($Z = Z_0/n$, with $r = (n_1 - n_2)/(n_1 + n_2)$ for the force-like $E$ field) all obey the same reflection, energy, and quarter-wave matching algebra. See <LessonLink id="10.1" anchor="quarter-wave-match">quarter-wave matching layer</LessonLink>.
+
+## Common mistakes
+
+- **"Reflection at a boundary always inverts a pulse."** Reflection flips the pulse ($r < 0$) *only* when the far side has higher impedance ($Z_2 > Z_1$, such as a fixed wall). Crossing onto a softer medium ($Z_2 < Z_1$) or hitting a free end ($Z_2 \to 0$) returns an upright echo ($r > 0$). See <LessonLink id="10.1" anchor="heavy-to-light">heavy-to-light upright reflection</LessonLink>.
+- **"A transmitted pulse with $t > 1$ creates energy out of nothing."** Because mean power is $\frac{1}{2}Z\omega^2|A|^2$, a lighter string with much smaller $Z_2$ is cheap to move: at $Z_2/Z_1 = 0.10$, the transmitted pulse stands $1.818$ times taller yet carries only $T = 0.331$ of the power while $R = 0.669$ bounces back. See <LessonLink id="10.1" anchor="energy-bookkeeping">resolving the $t > 1$ paradox</LessonLink>.
+- **"Since $R = r^2$, the transmitted power fraction must be $t^2$."** The reflected and incident waves share medium $1$, so $Z_1$ cancels in $R = r^2$; the transmitted wave travels in medium $2$, so transmitted power carries the flux factor $Z_2/Z_1$, giving $T = (Z_2/Z_1)t^2$ and guaranteeing $R + T = 1$. Review <LessonLink id="10.1" anchor="energy-bookkeeping">power coefficients and flux factor</LessonLink>.
+- **"Two media with the same wave speed produce zero reflection."** Zero reflection requires equal *impedances* $Z_1 = Z_2$, not equal speeds $v_1 = v_2$. Two liquids with equal sound speed $c$ but different densities $\rho_1 \neq \rho_2$ still reflect strongly via $Z = \rho c$. Check <LessonLink id="10.1" anchor="matched-junction">the exact matching condition</LessonLink>.
+- **Thinking power reflection changes when you reverse direction, or picking noisy peaks to estimate $r$.** Reversing $Z_1 \leftrightarrow Z_2$ flips the sign of $r$ and changes $t$, yet $R$ and $T$ are strictly symmetric under $Z_1 \leftrightarrow Z_2$. In noisy data, picking the peak amplitude biases $|r|$ upward because taking a maximum is nonlinear; linear template projection stays unbiased. See <LessonLink id="10.1" anchor="direction-symmetry">direction symmetry of power</LessonLink>.
+
+## How to solve
+
+1. **Compute $Z$ first for each medium in SI units:** On a string use $Z = \sqrt{T\mu} = \mu v = T/v$ ($\mathrm{kg\,s^{-1}}$); in a fluid use $Z = \rho c$ ($\mathrm{Rayl}$); on a cable use $Z_0 = \sqrt{L'/C'}$ ($\Omega$); for normal-incidence light use $n$ in the Fresnel formula $r = (n_1 - n_2)/(n_1 + n_2)$.
+2. **Find amplitude ratios and immediately check $1 + r = t$:** Form $\zeta = Z_2/Z_1$, compute $r = (1 - \zeta)/(1 + \zeta)$ and $t = 2/(1 + \zeta)$, verify $1 + r = t$, and check the echo sign ($r < 0$ for $\zeta > 1$, $r > 0$ for $\zeta < 1$).
+3. **Compute power fractions with the $Z_2/Z_1$ factor and verify $R + T = 1$:** Evaluate $R = r^2$ and $T = (Z_2/Z_1)t^2 = 4\zeta/(1 + \zeta)^2$; if your numbers do not sum to $1$, you dropped the flux ratio.
+4. **Match boundaries directly or with a quarter-wave layer:** For a termination (ultrasound gel, resistor load $R_{\mathrm{L}}$, dashpot $b$), set $Z_{\mathrm{L}} = Z_1$ to get $r = 0$; between two fixed media $Z_1$ and $Z_3$, choose $Z_2 = \sqrt{Z_1 Z_3}$ and thickness $d = \lambda_2/4 = \lambda_0/(4n_2)$ (<LessonLink id="10.1" anchor="energy-and-matching">energy conservation and impedance matching</LessonLink>).
+5. **Run limit checks and unit checks on every answer:** Test $Z_2 \to Z_1$ ($r = 0, t = 1, T = 1$), $Z_2 \to \infty$ ($r = -1, t = 0, R = 1$), and $Z_2 \to 0$ ($r = +1, t = 2, R = 1$); verify that $r, t, R, T$ are dimensionless and $Z$ carries $\mathrm{kg\,s^{-1}}$, $\mathrm{Rayl}$, or $\Omega$.
+
+## Checklist before an exam
+
+- I can compute $Z = \sqrt{T\mu} = \mu v = T/v$ in $\mathrm{kg\,s^{-1}}$ and explain why a semi-infinite lossless string feels to a driver like a pure viscous dashpot ($F_\perp = Z y_t$).
+- I can derive $r = (Z_1 - Z_2)/(Z_1 + Z_2)$ and $t = 2Z_1/(Z_1 + Z_2)$ directly from continuity of displacement ($1 + r = t$) and continuity of transverse force ($Z_1(1 - r) = Z_2 t$).
+- I can obtain both the fixed end ($Z_2 \to \infty$, $r = -1$, $t = 0$) and the free end ($Z_2 \to 0$, $r = +1$, $t = 2$) as limits of one formula and predict the sign and height of any reflected or transmitted pulse.
+- I can compute $R = r^2$ and $T = (Z_2/Z_1)t^2$, prove $R + T = 1$ algebraically and from instantaneous pulse flux $P = Z y_t^2$, explain direction symmetry under $Z_1 \leftrightarrow Z_2$, and reconcile $t > 1$ with energy conservation.
+- I can distinguish equal impedance from equal wave speed, apply direct matching ($Z_1 = Z_2$, ultrasound gel, $50\,\Omega$ cable, dashpot $b = Z$) and quarter-wave matching ($Z_2 = \sqrt{Z_1 Z_3}$, $d = \lambda_2/4$), and translate $Z$ across strings, fluids, cables, and light.

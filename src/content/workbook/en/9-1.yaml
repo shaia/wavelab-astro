@@ -1,0 +1,433 @@
+# Lesson 9.1 workbook (Wave energy: what actually travels).
+# Practice items W-9.1-01 … W-9.1-10 adapt WaveLab's content/en/waves/09-wave-energy-problems.md;
+# Challenge problems are adapted from MIT 8.03SC Physics III: Vibrations and Waves (OCW, Fall 2016).
+# Ids, levels, qualitative flags, objectives and solution step kinds match the Hebrew workbook identically.
+lang: en
+lesson: '9.1'
+practice:
+  - id: W-9.1-01
+    level: basic
+    qualitative: true
+    objectives: [OBJ-9.1-2]
+    prompt: >-
+      (a) A short element of taut string of rest length $\mathrm{d}x$ under constant tension $T$ is tilted to a small slope $y_x = \partial y/\partial x$. Write its true stretched arc length $\mathrm{d}s$, expand $\mathrm{d}s - \mathrm{d}x$ for $|y_x| \ll 1$, and prove that the elastic potential energy stored in the element is $\mathrm{d}U = \tfrac12 T y_x^2\,\mathrm{d}x$ to leading order. State the fractional size of the first term you dropped relative to the leading term you kept.
+      (b) The same string is now lifted bodily, straight and horizontal, $3.0\,\mathrm{mm}$ sideways and held at rest. How much elastic energy is stored? Reconcile your answer with the intuition that the string "has been displaced".
+    answer: >-
+      (a) $\mathrm{d}s = \sqrt{1 + y_x^2}\,\mathrm{d}x \approx (1 + \tfrac12 y_x^2 - \tfrac18 y_x^4)\,\mathrm{d}x$, so $\mathrm{d}U = T(\mathrm{d}s - \mathrm{d}x) \approx \tfrac12 T y_x^2\,\mathrm{d}x$; the first dropped term ($-\tfrac18 T y_x^4\,\mathrm{d}x$) is smaller than the kept term by the fractional ratio $-\tfrac14 y_x^2$. (b) Strictly **zero** energy — lifting a straight string bodily creates zero slope ($y_x = 0$) and zero stretch ($\mathrm{d}s = \mathrm{d}x$); displacement $y$ itself stores nothing.
+    solution:
+      - kind: law
+        text: >-
+          The work done against constant tension $T$ in stretching an element from rest length $\mathrm{d}x$ to tilted arc length $\mathrm{d}s = \sqrt{\mathrm{d}x^2 + \mathrm{d}y^2} = \sqrt{1 + y_x^2}\,\mathrm{d}x$ is $\mathrm{d}U = T(\mathrm{d}s - \mathrm{d}x)$.
+      - kind: manipulation
+        text: >-
+          (a) Expanding $\sqrt{1 + y_x^2}$ by the binomial series $(1 + \varepsilon)^{1/2} = 1 + \tfrac12\varepsilon - \tfrac18\varepsilon^2 + O(\varepsilon^3)$ with $\varepsilon = y_x^2 \ll 1$:
+          $\mathrm{d}s - \mathrm{d}x = \left(\sqrt{1 + y_x^2} - 1\right)\mathrm{d}x = \left(\dfrac{1}{2}y_x^2 - \dfrac{1}{8}y_x^4 + O(y_x^6)\right)\mathrm{d}x$.
+          Multiplying by tension $T$ gives $\mathrm{d}U = \tfrac12 T y_x^2\,\mathrm{d}x - \tfrac18 T y_x^4\,\mathrm{d}x + \dots$, hence elastic potential energy density $u_P = \dfrac{\mathrm{d}U}{\mathrm{d}x} = \tfrac12 T y_x^2$ to leading order.
+          The ratio of the first dropped term to the leading kept term is $\dfrac{-\tfrac18 T y_x^4}{\tfrac12 T y_x^2} = -\dfrac{1}{4}y_x^2$ (for $|y_x| = 0.02$, a tiny correction of $10^{-4}$!).
+      - kind: reasoning
+        text: >-
+          (b) If the entire string is translated rigidly to $y(x) = 3.0\,\mathrm{mm} = \mathrm{const}$ and held still, every segment has slope $y_x = 0$ and speed $y_t = 0$: $\mathrm{d}s = \mathrm{d}x$ everywhere, nothing was stretched against $T$, and the stored energy is identically $0\,\mathrm{J}$. Unlike a mass on a spring anchored to a wall, a free string element feels no restoring force toward $y = 0$ — only relative tilt ($y_x \ne 0$) stretches it and stores energy!
+      - kind: result
+        text: >-
+          (a) $u_P = \tfrac12 T y_x^2$ with first dropped fractional correction $-\tfrac14 y_x^2$; (b) bodily displacement stores $0\,\mathrm{J}$ because $y_x = 0$ entails zero stretch.
+
+  - id: W-9.1-02
+    level: basic
+    objectives: [OBJ-9.1-2, OBJ-9.1-3]
+    prompt: >-
+      (a) A guitar string of length $L = 650\,\mathrm{mm}$ and linear mass density $\mu = 1.1\,\mathrm{g\,m^{-1}}$ under tension $T = 75\,\mathrm{N}$ is pulled sideways by $h = 3.0\,\mathrm{mm}$ at its exact midpoint ($x = L/2$) into a symmetric triangle and held at rest. Prove symbolically that the total stored energy is $E = \dfrac{2Th^2}{L}$, evaluate $E$ in $\mathrm{mJ}$, and explain why $E$ does not depend on $\mu$ — stating what $\mu$ **does** decide once the string is released.
+      (b) On a second string with $T = 20\,\mathrm{N}$, a snapshot at one point shows slope $y_x = +0.012$ and transverse velocity $y_t = -0.30\,\mathrm{m\,s^{-1}}$. Compute the energy flux $P$ (in $\mathrm{mW}$), state the direction of energy flow, verify the dimensions of $P = -T y_x y_t$ from $[T]$ alone, and state what single extra number would tell you whether this point belongs to a pure right-moving wave.
+    answer: >-
+      (a) $E = 2Th^2/L = 2.08\,\mathrm{mJ}$; $E$ is purely static stretch energy ($u_K = 0$), so $\mu$ does not enter $E$, whereas $\mu$ sets the wave speed $v = \sqrt{T/\mu} = 261\,\mathrm{m\,s^{-1}}$ and fundamental pitch $f_1 = v/(2L) = 201\,\mathrm{Hz}$ after release. (b) $P = +0.072\,\mathrm{W} = +72\,\mathrm{mW}$ flowing toward $+x$; $[P] = \mathrm{N}\cdot 1 \cdot (\mathrm{m\,s^{-1}}) = \mathrm{W}$; knowing whether the string's wave speed $v = \sqrt{T/\mu}$ equals $-y_t/y_x = 25\,\mathrm{m\,s^{-1}}$ settles whether it is a pure right-mover.
+    solution:
+      - kind: law
+        text: >-
+          Static elastic energy is $E = \int_0^L \tfrac12 T y_x^2\,\mathrm{d}x$, and instantaneous energy flux is $P = -T y_x y_t$.
+      - kind: manipulation
+        text: >-
+          (a) On $0 < x < L/2$, the slope is constant $y_x = +\dfrac{h}{L/2} = +\dfrac{2h}{L}$; on $L/2 < x < L$, $y_x = -\dfrac{2h}{L}$. Since $y_x^2 = \dfrac{4h^2}{L^2}$ is uniform everywhere across $[0, L]$:
+          $E = \int_0^L \dfrac{1}{2}T\left(\dfrac{2h}{L}\right)^2\mathrm{d}x = \dfrac{1}{2}T\cdot\dfrac{4h^2}{L^2}\cdot L = \dfrac{2Th^2}{L}$.
+          Because the string is held at rest ($y_t = 0$), all energy is potential ($u_P$) and $\mu$ never appears in the static work done to pluck it. Once released, $\mu$ controls inertia — setting the wave speed $v = \sqrt{T/\mu}$ and the oscillation frequency $f_1 = v/(2L)$!
+      - kind: substitution
+        text: >-
+          (a) Converting to SI ($h = 3.0 \times 10^{-3}\,\mathrm{m}$, $L = 0.650\,\mathrm{m}$, $\mu = 1.1 \times 10^{-3}\,\mathrm{kg\,m^{-1}}$):
+          $E = \dfrac{2(75\,\mathrm{N})(3.0 \times 10^{-3}\,\mathrm{m})^2}{0.650\,\mathrm{m}} = \dfrac{1.35 \times 10^{-3}}{0.650} = 2.08 \times 10^{-3}\,\mathrm{J} = 2.08\,\mathrm{mJ}$.
+          After release, $v = \sqrt{75 / (1.1 \times 10^{-3})} = 261\,\mathrm{m\,s^{-1}}$ and $f_1 = 261/(1.30) = 201\,\mathrm{Hz}$.
+          (b) At the snapshot point:
+          $P = -T y_x y_t = -(20\,\mathrm{N})(+0.012)(-0.30\,\mathrm{m\,s^{-1}}) = +0.072\,\mathrm{W} = +72\,\mathrm{mW}$.
+          Because $P > 0$, energy flows toward **$+x$** (rightward). A pure right-mover obeys $y_t = -v y_x$, which requires $v = -y_t/y_x = 0.30/0.012 = 25.0\,\mathrm{m\,s^{-1}}$ — so knowing the medium's wave speed $v = \sqrt{T/\mu}$ (or $\mu$) settles whether this point is a pure right-mover ($v = 25\,\mathrm{m\,s^{-1}}$) or a two-way superposition ($v \ne 25\,\mathrm{m\,s^{-1}}$).
+      - kind: units
+        text: >-
+          Since $y_x = \partial y/\partial x$ is dimensionless and $[y_t] = \mathrm{m\,s^{-1}}$, $[P] = [T][y_x][y_t] = \mathrm{N}\cdot 1\cdot \mathrm{m\,s^{-1}} = \mathrm{J\,s^{-1}} = \mathrm{W}$ directly from $[T] = \mathrm{N}$.
+      - kind: result
+        text: >-
+          (a) $E = 2Th^2/L = 2.08\,\mathrm{mJ}$ (independent of $\mu$, which instead fixes $v = 261\,\mathrm{m\,s^{-1}}$ and $f_1 = 201\,\mathrm{Hz}$); (b) $P = +72\,\mathrm{mW}$ toward $+x$, $[P] = \mathrm{W}$, and comparing $v = \sqrt{T/\mu}$ to $25\,\mathrm{m\,s^{-1}}$ settles pure right-moving travel.
+
+  - id: W-9.1-03
+    level: basic
+    objectives: [OBJ-9.1-4]
+    prompt: >-
+      (a) Starting from $\langle P \rangle = \tfrac12\mu v\omega^2 A^2$ for a right-moving sinusoidal wave $y = \Real\!\left[A e^{\ii(kx - \omega t)}\right]$, rewrite $\langle P \rangle$ in two other useful forms: (1) using impedance $Z = \sqrt{T\mu}$ and peak transverse speed $v_{\perp,\max} = \omega A$, and (2) using tension $T$, wave speed $v$, wavenumber $k$, and $A$. Verify that all three forms share the SI units of watts.
+      (b) A rope with $\mu = 0.080\,\mathrm{kg\,m^{-1}}$ under tension $T = 120\,\mathrm{N}$ is driven at $f = 8.0\,\mathrm{Hz}$ with amplitude $A = 25\,\mathrm{mm}$. Compute $v$, wavelength $\lambda$, and average power $\langle P \rangle$ (in $\mathrm{W}$). Then find the new amplitude $A'$ that would halve $\langle P \rangle$ at fixed $f$, and the new frequency $f'$ that would halve $\langle P \rangle$ at fixed $A$.
+    answer: >-
+      (a) $\langle P \rangle = \tfrac12 Z v_{\perp,\max}^2 = \tfrac12 T v k^2 A^2$, all in $\mathrm{W}$. (b) $v = 38.7\,\mathrm{m\,s^{-1}}$, $\lambda = 4.84\,\mathrm{m}$, $\langle P \rangle = 2.45\,\mathrm{W}$; halving power requires $A' = A/\sqrt{2} = 17.7\,\mathrm{mm}$ (at fixed $f$) or $f' = f/\sqrt{2} = 5.66\,\mathrm{Hz}$ (at fixed $A$).
+    solution:
+      - kind: law
+        text: >-
+          For a travelling sinusoid on an ideal string, $\langle P \rangle = \tfrac12\mu v\omega^2 A^2$, $v = \sqrt{T/\mu}$, $\omega = vk$, and mechanical impedance $Z = \mu v = \sqrt{T\mu} = T/v$.
+      - kind: manipulation
+        text: >-
+          (a) Substituting $Z = \mu v$ and $v_{\perp,\max} = \omega A$:
+          $\langle P \rangle = \dfrac{1}{2}(\mu v)(\omega A)^2 = \dfrac{1}{2}Z\,v_{\perp,\max}^2$.
+          Alternatively, substituting $\mu = T/v^2$ and $\omega = vk$:
+          $\langle P \rangle = \dfrac{1}{2}\left(\dfrac{T}{v^2}\right)v(vk)^2 A^2 = \dfrac{1}{2}T v k^2 A^2$.
+      - kind: substitution
+        text: >-
+          (b) With $\mu = 0.080\,\mathrm{kg\,m^{-1}}$, $T = 120\,\mathrm{N}$, $f = 8.0\,\mathrm{Hz}$, and $A = 0.025\,\mathrm{m}$:
+          $v = \sqrt{\dfrac{120}{0.080}} = \sqrt{1500} = 38.73\,\mathrm{m\,s^{-1}}$, $\qquad \lambda = \dfrac{v}{f} = \dfrac{38.73}{8.0} = 4.84\,\mathrm{m}$,
+          $\omega = 2\pi(8.0) = 16\pi = 50.27\,\mathrm{rad\,s^{-1}}$.
+          Average power:
+          $\langle P \rangle = \dfrac{1}{2}(0.080)(38.73)(50.27)^2(0.025)^2 = 1.549 \times 1.579 = 2.45\,\mathrm{W}$.
+          Since $\langle P \rangle \propto f^2 A^2$, cutting $\langle P \rangle$ in half requires reducing either $A$ or $f$ by a factor of $\sqrt{2}$:
+          $A' = \dfrac{25\,\mathrm{mm}}{\sqrt{2}} = 17.7\,\mathrm{mm}$ (at fixed $f$), $\qquad f' = \dfrac{8.0\,\mathrm{Hz}}{\sqrt{2}} = 5.66\,\mathrm{Hz}$ (at fixed $A$).
+      - kind: units
+        text: >-
+          $[\mu v\omega^2 A^2] = (\mathrm{kg\,m^{-1}})(\mathrm{m\,s^{-1}})(\mathrm{s^{-2}})(\mathrm{m^2}) = \mathrm{kg\,m^2\,s^{-3}} = \mathrm{W}$;
+          $[Z v_{\perp,\max}^2] = (\mathrm{kg\,s^{-1}})(\mathrm{m^2\,s^{-2}}) = \mathrm{W}$;
+          $[T v k^2 A^2] = \mathrm{N}(\mathrm{m\,s^{-1}})(\mathrm{m^{-2}})(\mathrm{m^2}) = \mathrm{N\,m\,s^{-1}} = \mathrm{W}$.
+      - kind: result
+        text: >-
+          (a) $\langle P \rangle = \tfrac12 Z v_{\perp,\max}^2 = \tfrac12 T v k^2 A^2$ (all in $\mathrm{W}$); (b) $v = 38.7\,\mathrm{m\,s^{-1}}$, $\lambda = 4.84\,\mathrm{m}$, $\langle P \rangle = 2.45\,\mathrm{W}$, $A' = 17.7\,\mathrm{mm}$, and $f' = 5.66\,\mathrm{Hz}$.
+
+  - id: W-9.1-04
+    level: mid
+    qualitative: true
+    objectives: [OBJ-9.1-3, OBJ-9.1-4]
+    prompt: >-
+      (a) Imagine cutting a taut string at coordinate $x$ and resolving the tension force with which the left piece pulls on the right piece. Show that for small slopes ($|y_x| \ll 1$) the transverse force is $F_y = -T y_x$, hence the rate of work done by the left piece on the right piece is $P = -T y_x y_t$. Verify that $P \ge 0$ for any right-moving wave.
+      (b) Let $y(x, t) = f(x - vt)$ for an **arbitrary** twice-differentiable pulse shape $f$. Express $u_K$, $u_P$, and $P$ in terms of $f'$ alone, verify $u_K = u_P$ and $P = vu$ without assuming a sinusoid, and prove $\dfrac{\partial u}{\partial t} + \dfrac{\partial P}{\partial x} = 0$ by direct differentiation.
+    answer: >-
+      (a) The left string pulls back-and-down along the tangent, giving $F_y = -T\sin\theta \approx -T y_x$ and $P = F_y y_t = -T y_x y_t$; for a right-mover $y_t = -v y_x$, so $P = T v y_x^2 \ge 0$. (b) $u_K = u_P = \tfrac12 T (f')^2$, $u = T(f')^2$, $P = v T (f')^2 = vu$, and $\partial_t u + \partial_x P = -2Tv f' f'' + 2Tv f' f'' = 0$ identically for any twice-differentiable $f$.
+    solution:
+      - kind: law
+        text: >-
+          Mechanical power transferred across a cut at $x$ is $P = \mathbf{F}_{\mathrm{L}\to\mathrm{R}} \cdot \mathbf{v}_{\mathrm{cut}} = F_y y_t$ (since longitudinal velocity is zero in the small-slope transverse model), with $\mu v^2 = T$.
+      - kind: manipulation
+        text: >-
+          (a) Where the string tilts upward to the right at angle $\theta$ ($\tan\theta = y_x > 0$), the left piece pulls the right piece downward and leftward with tension $T$, so its vertical component is $F_y = -T\sin\theta \approx -T\tan\theta = -T y_x$ for $|y_x| \ll 1$. Multiplying by the vertical velocity $y_t$ of the point at $x$ gives the power flowing from left to right:
+          $P(x, t) = F_y y_t = -T y_x y_t$.
+          (b) For $y(x, t) = f(\xi)$ with $\xi = x - vt$, the chain rule gives $y_x = f'(\xi)$ and $y_t = -v f'(\xi)$. Substituting directly:
+          $u_P = \dfrac{1}{2}T(f')^2, \qquad u_K = \dfrac{1}{2}\mu(-v f')^2 = \dfrac{1}{2}(\mu v^2)(f')^2 = \dfrac{1}{2}T(f')^2 = u_P$.
+          Summing gives $u = u_K + u_P = T(f')^2$, and the flux is
+          $P = -T(f')(-v f') = T v(f')^2 = v u \ge 0$.
+          Differentiating $u = T[f'(x - vt)]^2$ and $P = T v[f'(x - vt)]^2$ directly:
+          $\dfrac{\partial u}{\partial t} = 2T f'(\xi) f''(\xi)(-v) = -2Tv f' f''$,
+          $\dfrac{\partial P}{\partial x} = 2Tv f'(\xi) f''(\xi)(+1) = +2Tv f' f''$.
+          Adding them yields $\dfrac{\partial u}{\partial t} + \dfrac{\partial P}{\partial x} = 0$ identically!
+      - kind: reasoning
+        text: >-
+          Notice that nothing in the proof assumed $f$ is sinusoidal or symmetric: **every** one-way pulse obeys exact pointwise equipartition $u_K = u_P$, carries energy strictly at $P/u = v$, and satisfies local energy conservation.
+      - kind: result
+        text: >-
+          (a) $F_y = -T y_x \implies P = -T y_x y_t \ge 0$ for right-movers; (b) $u_K = u_P = \tfrac12 T(f')^2$, $P = vu$, and $\partial_t u + \partial_x P = 0$ hold for any twice-differentiable $f(x - vt)$.
+
+  - id: W-9.1-05
+    level: mid
+    objectives: [OBJ-9.1-1]
+    prompt: >-
+      (a) A sinusoidal travelling wave on a taut string has wave speed $v = 20\,\mathrm{m\,s^{-1}}$, amplitude $A = 2.0\,\mathrm{mm}$, and frequency $f = 50\,\mathrm{Hz}$. Compute the peak transverse speed $|y_t|_{\max}$, the steepest slope $|y_x|_{\max}$, and the energy transport velocity $v_E = P/u$. State which velocities are fixed by the medium and which is chosen by the source.
+      (b) At the same frequency $f = 50\,\mathrm{Hz}$, find the amplitude $A_*$ at which the linear formula would predict $|y_t|_{\max} = v$, state the steepest slope that amplitude implies, and explain what goes wrong physically. Then explain why tightening a real string arbitrarily hard cannot send wave energy faster than the speed of light $c$.
+    answer: >-
+      (a) $|y_t|_{\max} = 0.628\,\mathrm{m\,s^{-1}}$ (source), $|y_x|_{\max} = 0.0314$, $v = v_E = 20\,\mathrm{m\,s^{-1}}$ (medium). (b) $A_* = v/\omega = 63.7\,\mathrm{mm}$, which implies $|y_x|_{\max} = 1$ ($45^\circ$ tilt!) — completely violating $|y_x| \ll 1$ (real string stretches nonlinearly and yields); tightening a string cannot exceed $c$ because real materials snap at their yield stress $\sigma_y$ ($v_{\max} = \sqrt{\sigma_y/\rho} \ll c$), and even theoretically relativity caps elastic stress below $\rho c^2$.
+    solution:
+      - kind: law
+        text: >-
+          For a right-moving sinusoid, $y_t = -v y_x$, so $|y_t|_{\max} = A\omega$, $|y_x|_{\max} = |y_t|_{\max}/v = kA$, and $v_E = P/u = v$.
+      - kind: substitution
+        text: >-
+          (a) With $f = 50\,\mathrm{Hz}$, $\omega = 2\pi(50) = 100\pi = 314.2\,\mathrm{rad\,s^{-1}}$:
+          $|y_t|_{\max} = A\omega = (2.0 \times 10^{-3}\,\mathrm{m})(100\pi\,\mathrm{s^{-1}}) = 0.20\pi = 0.628\,\mathrm{m\,s^{-1}}$,
+          $|y_x|_{\max} = \dfrac{|y_t|_{\max}}{v} = \dfrac{0.6283}{20} = 0.0314 \ll 1$,
+          $v_E = \dfrac{P}{u} = v = 20\,\mathrm{m\,s^{-1}}$.
+          Both $v$ and $v_E$ are fixed by the medium ($T$ and $\mu$); $|y_t|_{\max} = A\omega$ is freely chosen by the source.
+          (b) Setting $|y_t|_{\max} = A_*\omega = v$:
+          $A_* = \dfrac{v}{\omega} = \dfrac{20\,\mathrm{m\,s^{-1}}}{100\pi\,\mathrm{s^{-1}}} = \dfrac{1}{5\pi}\,\mathrm{m} = 0.0637\,\mathrm{m} = 63.7\,\mathrm{mm}$.
+          At $A = A_*$, $|y_x|_{\max} = |y_t|_{\max}/v = 1.00$ — a $45^\circ$ tilt!
+      - kind: reasoning
+        text: >-
+          By the time $|y_x|_{\max} = 1$, the small-slope assumption $|y_x| \ll 1$ has completely collapsed: $\sin\theta \approx y_x$ fails by $30\%$, geometric stretching elongates the string by $\sqrt{2} - 1 \approx 41\%$, tension rises nonlinearly, and real strings either snap or launch violent nonlinear/longitudinal waves.
+      - kind: limit
+        text: >-
+          Trying to push $v = \sqrt{T/\mu} = \sqrt{\sigma_{\mathrm{stress}}/\rho}$ past $c$ fails at two levels: first, every real solid snaps at its tensile strength $\sigma_y$ long before $v$ even reaches the longitudinal sound speed ($\sim 5\,\mathrm{km\,s^{-1}} \sim 10^{-5}c$ in steel!); second, in special relativity, mass–energy equivalence requires the tension energy density to stay below $\rho c^2$, bounding $v \le c$ fundamentally.
+      - kind: result
+        text: >-
+          (a) $|y_t|_{\max} = 0.628\,\mathrm{m\,s^{-1}}$, $|y_x|_{\max} = 0.0314$, $v_E = v = 20\,\mathrm{m\,s^{-1}}$; (b) $A_* = 63.7\,\mathrm{mm}$ gives $|y_x|_{\max} = 1$ (linear model fails), and material tensile strength (and ultimately relativity) keeps $v \ll c$.
+
+  - id: W-9.1-06
+    level: mid
+    qualitative: true
+    objectives: [OBJ-9.1-2, OBJ-9.1-4]
+    prompt: >-
+      An infinite taut string (tension $T$, speed $v$) is plucked from rest ($w_0 \equiv 0$) into a symmetric localized hump $y_0(x)$ of characteristic width $\sigma$ and initial energy $E_0 = \int_{-\infty}^{\infty} \tfrac12 T (y_0')^2\,\mathrm{d}x$, then released at $t = 0$.
+      (a) Using d'Alembert's solution $y(x, t) = \tfrac12[y_0(x - vt) + y_0(x + vt)]$, prove that once the two half-height copies have separated completely ($t \gg \sigma/v$), each copy carries $\tfrac14 E_0$ as potential energy and $\tfrac14 E_0$ as kinetic energy, and verify that the four quarters sum to $E_0$.
+      (b) State the physical time scale $\tau$ over which the total kinetic energy rises from $0$ to $\tfrac12 E_0$ (and potential energy drops from $E_0$ to $\tfrac12 E_0$), and explain why the naive puzzle "two half-height copies have only $2 \times \tfrac14 E_0 = \tfrac12 E_0$, so half the energy vanished" is wrong.
+    answer: >-
+      (a) Each separated half-copy has slope $\tfrac12 y_0'$, so its potential energy is $\tfrac12 T\int(\tfrac12 y_0')^2\,\mathrm{d}x = \tfrac14 E_0$; because it is a pure travelling wave ($u_K = u_P$), its kinetic energy is also $\tfrac14 E_0$, giving $2(\tfrac14 E_0 + \tfrac14 E_0) = E_0$. (b) The changeover takes $\tau \sim \sigma/v$ (the time for the two halves to slide off each other); the naive paradox counts only $E_P$ and forgets the kinetic energy $E_K = \tfrac12 E_0$ acquired as the pulses start moving.
+    solution:
+      - kind: law
+        text: >-
+          For a release from rest, d'Alembert's solution is $y(x, t) = \tfrac12 y_0(x - vt) + \tfrac12 y_0(x + vt)$, with initial energy $E_0 = E_P(0) = \tfrac12 T\int_{-\infty}^{\infty} [y_0'(s)]^2\,\mathrm{d}s$ and $E_K(0) = 0$.
+      - kind: manipulation
+        text: >-
+          (a) Once $vt \gg \sigma$, the right-moving piece $y_R = \tfrac12 y_0(x - vt)$ and left-moving piece $y_L = \tfrac12 y_0(x + vt)$ no longer overlap, so we integrate their energies separately:
+          - For $y_R$: $(y_R)_x = \tfrac12 y_0'(x - vt)$ and $(y_R)_t = -\tfrac12 v y_0'(x - vt)$. Thus
+            $E_{P,R} = \int \dfrac{1}{2}T\left(\dfrac{1}{2}y_0'\right)^2\mathrm{d}x = \dfrac{1}{4}\left(\dfrac{1}{2}T\int (y_0')^2\,\mathrm{d}x\right) = \dfrac{1}{4}E_0$,
+            $E_{K,R} = \int \dfrac{1}{2}\mu\left(-\dfrac{1}{2}v y_0'\right)^2\mathrm{d}x = \dfrac{1}{4}\left(\dfrac{1}{2}\mu v^2\int (y_0')^2\,\mathrm{d}x\right) = \dfrac{1}{4}E_0$.
+          - By identical algebra for $y_L$: $E_{P,L} = \tfrac14 E_0$ and $E_{K,L} = \tfrac14 E_0$.
+          Summing all four quarters:
+          $E_{\mathrm{tot}} = E_{P,R} + E_{K,R} + E_{P,L} + E_{K,L} = \dfrac{1}{4}E_0 + \dfrac{1}{4}E_0 + \dfrac{1}{4}E_0 + \dfrac{1}{4}E_0 = E_0$!
+      - kind: reasoning
+        text: >-
+          (b) At $t = 0$, the two overlapping halves have equal slopes (adding to $y_0'$) and opposite velocities (cancelling to $0$), so $100\%$ of $E_0$ is potential. As the two copies separate over distance $\sim \sigma$, the overlap cross-term $+2(\tfrac12 y_0')(\tfrac12 y_0')$ in $u_P$ and $-2(\tfrac12 y_0')(\tfrac12 y_0')$ in $u_K$ both vanish on the time scale $\tau \sim \sigma/v$, smoothly shifting half of $E_0$ from potential into kinetic! The naive paradox ("each half-copy has $\tfrac14$ of the energy, total $\tfrac12 E_0$") counts **only** potential energy $E_P$ and forgets that each travelling copy also carries an equal $\tfrac14 E_0$ in kinetic energy!
+      - kind: result
+        text: >-
+          (a) Each separated pulse holds $\tfrac14 E_0$ potential plus $\tfrac14 E_0$ kinetic ($\tfrac12 E_0$ each, total $E_0$); (b) the potential-to-kinetic changeover occurs on time scale $\tau \sim \sigma/v$, resolving the half-height paradox completely.
+
+  - id: W-9.1-07
+    level: mid
+    objectives: [OBJ-9.1-5, OBJ-9.1-3]
+    prompt: >-
+      A guitar string of length $L = 0.60\,\mathrm{m}$, tension $T = 60\,\mathrm{N}$, and wave speed $v = 120\,\mathrm{m\,s^{-1}}$ oscillates in its second normal mode $y(x, t) = A\sin(kx)\cos(\omega t)$ with wavelength $\lambda = L = 0.60\,\mathrm{m}$ ($k = 2\pi/L$) and amplitude $A = 3.0\,\mathrm{mm}$.
+      (a) Compute the cyclic frequency $f$, angular frequency $\omega$, wavenumber $k$, and total mechanical energy $E_{\mathrm{tot}}$ stored on the string (in $\mathrm{mJ}$).
+      (b) Compute the peak instantaneous sloshing power $P_{\max} = \tfrac14 T k\omega A^2$ crossing $x = \lambda/8 = 7.5\,\mathrm{cm}$ (in $\mathrm{W}$), and integrate $P(\lambda/8, t) = P_{\max}\sin(2\omega t)$ over one quarter-period ($0 \le t \le \pi/(2\omega)$) to find how much energy $\Delta E$ (in $\mathrm{mJ}$) sloshes from $[0, \lambda/8]$ into $[\lambda/8, \lambda/4]$ each quarter-cycle — confirming that $\langle P \rangle = 0$ over a full period.
+    answer: >-
+      (a) $f = 200\,\mathrm{Hz}$, $\omega = 400\pi \approx 1257\,\mathrm{rad\,s^{-1}}$, $k = 10\pi/3 \approx 10.47\,\mathrm{rad\,m^{-1}}$, $E_{\mathrm{tot}} = \tfrac14 T k^2 A^2 L = 8.88\,\mathrm{mJ}$. (b) $P_{\max} = 1.78\,\mathrm{W}$; $\Delta E = P_{\max}/\omega = \tfrac14 T k A^2 = 1.41\,\mathrm{mJ}$ flows rightward in the first quarter-cycle and $-1.41\,\mathrm{mJ}$ flows back in the next, leaving net $\langle P \rangle = 0$.
+    solution:
+      - kind: law
+        text: >-
+          For a standing wave $y(x, t) = A\sin(kx)\cos(\omega t)$ on $[0, L]$ with $kL = 2\pi$, total energy equals $E_P(0) = \int_0^L \tfrac12 T k^2 A^2\cos^2(kx)\,\mathrm{d}x = \tfrac14 T k^2 A^2 L$, and instantaneous flux is $P(x, t) = \tfrac14 T k\omega A^2\sin(2kx)\sin(2\omega t)$.
+      - kind: manipulation
+        text: >-
+          At $x = \lambda/8$ ($2kx = \pi/2$), $P(\lambda/8, t) = P_{\max}\sin(2\omega t)$ with $P_{\max} = \tfrac14 T k\omega A^2$. Integrating over the first quarter-period $0 \le t \le \pi/(2\omega)$:
+          $\Delta E = \int_0^{\pi/(2\omega)} P_{\max}\sin(2\omega t)\,\mathrm{d}t = P_{\max}\left[-\dfrac{\cos(2\omega t)}{2\omega}\right]_0^{\pi/(2\omega)} = P_{\max}\dfrac{1 - (-1)}{2\omega} = \dfrac{P_{\max}}{\omega} = \dfrac{1}{4}T k A^2$.
+          During the second quarter-period $\pi/(2\omega) \le t \le \pi/\omega$, $\sin(2\omega t) \le 0$ returns the exact same $-\Delta E$ back across $x = \lambda/8$, so the full-period integral and $\langle P \rangle$ vanish identically.
+      - kind: substitution
+        text: >-
+          (a) $f = \dfrac{v}{\lambda} = \dfrac{120}{0.60} = 200\,\mathrm{Hz}$, $\omega = 2\pi(200) = 400\pi = 1257\,\mathrm{rad\,s^{-1}}$, $k = \dfrac{2\pi}{0.60} = \dfrac{10\pi}{3} = 10.47\,\mathrm{rad\,m^{-1}}$ ($k^2 = 109.7\,\mathrm{m^{-2}}$).
+          With $A = 3.0 \times 10^{-3}\,\mathrm{m}$ ($A^2 = 9.0 \times 10^{-6}\,\mathrm{m^2}$):
+          $E_{\mathrm{tot}} = \dfrac{1}{4}(60)(109.66)(9.0 \times 10^{-6})(0.60) = 8.88 \times 10^{-3}\,\mathrm{J} = 8.88\,\mathrm{mJ}$.
+          (b) Peak sloshing power at $x = \lambda/8 = 7.5\,\mathrm{cm}$:
+          $P_{\max} = \dfrac{1}{4}(60)\left(\dfrac{10\pi}{3}\right)(400\pi)(9.0 \times 10^{-6}) = 0.180\pi^2 = 1.78\,\mathrm{W}$.
+          Energy transferred across $x = \lambda/8$ per quarter-cycle:
+          $\Delta E = \dfrac{P_{\max}}{\omega} = \dfrac{0.180\pi^2}{400\pi} = 4.50 \times 10^{-4}\pi = 1.41 \times 10^{-3}\,\mathrm{J} = 1.41\,\mathrm{mJ}$ (out of $E_{\mathrm{tot}}/4 = 2.22\,\mathrm{mJ}$ inside the quarter-wavelength cell $[0, \lambda/4]$!).
+      - kind: units
+        text: >-
+          $[T k^2 A^2 L] = \mathrm{N}(\mathrm{m^{-2}})(\mathrm{m^2})(\mathrm{m}) = \mathrm{N\,m} = \mathrm{J}$; $[P_{\max}/\omega] = \mathrm{W}/(\mathrm{s^{-1}}) = \mathrm{J}$.
+      - kind: result
+        text: >-
+          (a) $f = 200\,\mathrm{Hz}$, $\omega = 1257\,\mathrm{rad\,s^{-1}}$, $k = 10.47\,\mathrm{rad\,m^{-1}}$, $E_{\mathrm{tot}} = 8.88\,\mathrm{mJ}$; (b) $P_{\max} = 1.78\,\mathrm{W}$ and $\Delta E = 1.41\,\mathrm{mJ}$ sloshes back and forth each quarter-cycle with $\langle P \rangle = 0$.
+
+  - id: W-9.1-08
+    level: bagrut
+    qualitative: true
+    objectives: [OBJ-9.1-1, OBJ-9.1-2, OBJ-9.1-3]
+    prompt: >-
+      (a) Evaluate the total **transverse** momentum $P_y = \int_{-\infty}^{\infty} \mu y_t\,\mathrm{d}x$ of an arbitrary localized right-moving pulse $y(x, t) = f(x - vt)$ that starts and ends flat ($f(\pm\infty) = 0$), and interpret why $P_y = 0$ even though the pulse carries nonzero energy $E > 0$.
+      (b) Now ask about **longitudinal** motion: show that if a string element of rest length $\mathrm{d}x$ is inextensible, tilting it to slope $y_x$ pulls its horizontal projection shorter by $\approx \tfrac12 y_x^2\,\mathrm{d}x$, so any longitudinal displacement is second order ($O(y_x^2)$) in the slope. Identify where terms of order $O(y_x^2)$ were already dropped in deriving the ideal transverse wave equation, and explain the difference between "physics does not know the longitudinal momentum" and "the ideal-string model cannot represent that question".
+    answer: >-
+      (a) $P_y = -\mu v\int_{-\infty}^{\infty} f'(\xi)\,\mathrm{d}\xi = -\mu v[f(+\infty) - f(-\infty)] = 0$: upward momentum on the rising leading flank cancels downward momentum on the falling trailing flank identically, whereas energy squares $y_t^2 \ge 0$ so both flanks add positively. (b) Horizontal projection is $\mathrm{d}x_{\mathrm{proj}} = \mathrm{d}s/\sqrt{1 + y_x^2} \approx (1 - \tfrac12 y_x^2)\,\mathrm{d}x$, an $O(y_x^2)$ longitudinal pull — the exact order discarded in setting $\cos\theta \approx 1$, $T \approx T_0$, and $\mathrm{d}s \approx \mathrm{d}x$; thus the ideal transverse model cannot represent longitudinal momentum (a real elastic string with longitudinal compliance can!).
+    solution:
+      - kind: law
+        text: >-
+          For $y(x, t) = f(x - vt)$, $y_t = -v f'(x - vt)$, and for an inextensible segment of length $\mathrm{d}s = \mathrm{d}x$ tilted at $\tan\theta = y_x$, its horizontal span is $\mathrm{d}x_{\mathrm{proj}} = \mathrm{d}x\cos\theta = \mathrm{d}x/\sqrt{1 + y_x^2}$.
+      - kind: manipulation
+        text: >-
+          (a) Integrating $\mu y_t$ over the entire string (with $\xi = x - vt$):
+          $P_y = \int_{-\infty}^{\infty} \mu y_t\,\mathrm{d}x = -\mu v\int_{-\infty}^{\infty} f'(\xi)\,\mathrm{d}\xi = -\mu v\left[f(+\infty) - f(-\infty)\right] = 0$.
+          Every piece of string rises on the leading flank ($y_t > 0$) and falls by the exact same amount on the trailing flank ($y_t < 0$), so signed momentum cancels to zero while squared quantities ($u_K \propto y_t^2 \ge 0$) add up strictly positive!
+          (b) Expanding the horizontal projection of an inextensible element of length $\mathrm{d}x$:
+          $\mathrm{d}x - \mathrm{d}x_{\mathrm{proj}} = \mathrm{d}x\left(1 - \dfrac{1}{\sqrt{1 + y_x^2}}\right) = \mathrm{d}x\left(\dfrac{1}{2}y_x^2 + O(y_x^4)\right)$.
+          Thus longitudinal contraction and longitudinal displacement $u_{\mathrm{long}}(x, t)$ are inherently **second order** ($O(y_x^2)$) in the slope.
+      - kind: reasoning
+        text: >-
+          In deriving $\mu y_{tt} = T y_{xx}$, we dropped $O(y_x^2)$ corrections in three places ($\cos\theta \approx 1 \implies T \approx T_0$, $\sin\theta \approx y_x$, and $\mathrm{d}s \approx \mathrm{d}x$) and set longitudinal motion strictly to zero. Computing energy to leading order $O(y_x^2)$ works cleanly because transverse displacement is $O(y_x)$ so $y_t^2, y_x^2 \sim O(y_x^2)$; asking for longitudinal momentum probes $O(y_x^2)$ longitudinal dynamics that the ideal model deliberately threw away! Physics **does** have an exact answer once you include the string's longitudinal elasticity (Young's modulus) and longitudinal wave equation — it is simply **this simplified model** that cannot represent the question.
+      - kind: result
+        text: >-
+          (a) $P_y = -\mu v[f(+\infty) - f(-\infty)] = 0$ (leading and trailing momenta cancel, unlike $u \propto y_t^2 > 0$); (b) horizontal shortening is $\tfrac12 y_x^2\,\mathrm{d}x = O(y_x^2)$, outside the ideal transverse model's approximation order — a model limitation, not an unknown of physics.
+
+  - id: W-9.1-09
+    level: bagrut
+    objectives: [OBJ-9.1-3, OBJ-9.1-5]
+    prompt: >-
+      A sinusoidal wave train ($A = 2.0\,\mathrm{mm}$, $f = 50\,\mathrm{Hz}$) travels rightward along a string with $T = 4.0\,\mathrm{N}$ and $v = 20\,\mathrm{m\,s^{-1}}$ ($\mu = T/v^2 = 0.010\,\mathrm{kg\,m^{-1}}$). Sensors record string displacements on a grid of spacing $\Delta x = 6.25\,\mathrm{mm}$ every $\Delta t$, each measurement carrying independent zero-mean Gaussian noise $\varepsilon$ of standard deviation $\sigma$.
+      (a) Estimator 1 uses centered finite differences $\hat{y}_x = \dfrac{\tilde{y}_{i+1}^n - \tilde{y}_{i-1}^n}{2\Delta x}$ and $\hat{y}_t = \dfrac{\tilde{y}_i^{n+1} - \tilde{y}_i^{n-1}}{2\Delta t}$ in $\hat{P}_1 = -T\hat{y}_x\hat{y}_t$, whereas Estimator 2 uses the right-mover identity $\hat{P}_2 = T v\hat{y}_x^2$. Prove that $\langle \hat{P}_1 \rangle = P_{\mathrm{true}}$ (unbiased!), while $\langle \hat{P}_2 \rangle = P_{\mathrm{true}} + \dfrac{T v\sigma^2}{2\Delta x^2}$ carries a positive bias that never shrinks when averaging more samples.
+      (b) For noise $\sigma = 0.05\,A = 0.10\,\mathrm{mm}$, compute the bias $\Delta P = \dfrac{T v\sigma^2}{2\Delta x^2}$ (in $\mathrm{mW}$), compare it with the true mean power $\langle P \rangle = \tfrac12\mu v\omega^2 A^2$ (in $\mathrm{mW}$), and state the general lesson for measuring squared wave quantities (like optical intensity) with noisy detectors.
+    answer: >-
+      (a) Spatial and temporal noise samples are distinct and independent ($\langle \delta y_x\,\delta y_t \rangle = 0$), leaving $\hat{P}_1$ unbiased; squaring noisy $\hat{y}_x$ adds $\langle (\varepsilon_{i+1} - \varepsilon_{i-1})^2 \rangle/(4\Delta x^2) = \sigma^2/(2\Delta x^2)$, creating constant positive bias $\Delta P = T v\sigma^2/(2\Delta x^2)$. (b) $\Delta P = 10.2\,\mathrm{mW}$ versus true $\langle P \rangle = 39.5\,\mathrm{mW}$ — a huge $+26\%$ systematic overestimate from just $5\%$ displacement noise! Squaring a noisy signal rectifies zero-mean noise into a positive DC offset that time-averaging cannot remove.
+    solution:
+      - kind: law
+        text: >-
+          For independent zero-mean noise samples $\varepsilon_k$ with $\langle \varepsilon_k \rangle = 0$ and $\langle \varepsilon_j \varepsilon_k \rangle = \sigma^2\delta_{jk}$, write $\hat{y}_x = y_x + \delta_x$ and $\hat{y}_t = y_t + \delta_t$.
+      - kind: manipulation
+        text: >-
+          (a) The noise terms in the two centered differences are $\delta_x = \dfrac{\varepsilon_{i+1}^n - \varepsilon_{i-1}^n}{2\Delta x}$ and $\delta_t = \dfrac{\varepsilon_i^{n+1} - \varepsilon_i^{n-1}}{2\Delta t}$. They draw from **four distinct** space–time samples, so $\langle \delta_x \rangle = \langle \delta_t \rangle = 0$ and $\langle \delta_x \delta_t \rangle = 0$! Hence for Estimator 1:
+          $\langle \hat{P}_1 \rangle = -T\langle (y_x + \delta_x)(y_t + \delta_t) \rangle = -T(y_x y_t + y_x\langle \delta_t \rangle + y_t\langle \delta_x \rangle + \langle \delta_x\delta_t \rangle) = -T y_x y_t = P_{\mathrm{true}}$ (zero bias!).
+          For Estimator 2, squaring $\hat{y}_x = y_x + \delta_x$ produces a **squared noise** term that cannot average to zero:
+          $\langle \delta_x^2 \rangle = \dfrac{\langle (\varepsilon_{i+1}^n)^2 \rangle - 2\langle \varepsilon_{i+1}^n\varepsilon_{i-1}^n \rangle + \langle (\varepsilon_{i-1}^n)^2 \rangle}{4\Delta x^2} = \dfrac{\sigma^2 - 0 + \sigma^2}{4\Delta x^2} = \dfrac{\sigma^2}{2\Delta x^2}$.
+          Therefore:
+          $\langle \hat{P}_2 \rangle = T v\left(y_x^2 + \langle \delta_x^2 \rangle\right) = P_{\mathrm{true}} + \dfrac{T v\sigma^2}{2\Delta x^2}$.
+          Because $\Delta P > 0$ is identical in every sample, averaging $N$ samples reduces random scatter by $1/\sqrt{N}$ without touching the offset $\Delta P$ at all!
+      - kind: substitution
+        text: >-
+          (b) With $T = 4.0\,\mathrm{N}$, $v = 20\,\mathrm{m\,s^{-1}}$, $\Delta x = 6.25 \times 10^{-3}\,\mathrm{m}$, and $\sigma = 0.10\,\mathrm{mm} = 1.0 \times 10^{-4}\,\mathrm{m}$:
+          $\Delta P = \dfrac{(4.0)(20)(1.0 \times 10^{-4})^2}{2(6.25 \times 10^{-3})^2} = \dfrac{8.0 \times 10^{-7}}{7.8125 \times 10^{-5}} = 0.01024\,\mathrm{W} = 10.2\,\mathrm{mW}$.
+          True mean power ($\mu = T/v^2 = 0.010\,\mathrm{kg\,m^{-1}}$, $\omega = 2\pi(50) = 100\pi\,\mathrm{rad\,s^{-1}}$, $A = 2.0 \times 10^{-3}\,\mathrm{m}$):
+          $\langle P \rangle = \dfrac{1}{2}(0.010)(20)(100\pi)^2(2.0 \times 10^{-3})^2 = 0.03948\,\mathrm{W} = 39.5\,\mathrm{mW}$.
+          The relative systematic error is $\dfrac{\Delta P}{\langle P \rangle} = \dfrac{10.24}{39.48} = 0.259 \approx +26\%$ — a serious bias, not a small correction!
+      - kind: reasoning
+        text: >-
+          General rule: **never square a single noisy measurement when you can cross-correlate two independent ones** (or measure and subtract the noise variance $\sigma^2$ from a zero-signal dark frame). The exact same noise-rectification bias arises when squaring noisy electric-field or photodetector voltage signals to estimate optical intensity!
+      - kind: result
+        text: >-
+          (a) $\langle \hat{P}_1 \rangle = P_{\mathrm{true}}$ (unbiased via independent noise), while $\langle \hat{P}_2 \rangle = P_{\mathrm{true}} + T v\sigma^2/(2\Delta x^2)$; (b) $\Delta P = 10.2\,\mathrm{mW}$ is $+26\%$ of $\langle P \rangle = 39.5\,\mathrm{mW}$ — squaring noisy data creates a permanent positive bias.
+
+  - id: W-9.1-10
+    level: bagrut
+    objectives: [OBJ-9.1-1, OBJ-9.1-2]
+    prompt: >-
+      A slinky of total mass $M = 0.22\,\mathrm{kg}$ stretched to length $L = 4.0\,\mathrm{m}$ on a smooth floor is filmed at $240\,\mathrm{frames\,s^{-1}}$ while a transverse pulse passes. From the tape marks, the pulse travels $3.00\,\mathrm{m}$ in $69$ frames ($v = 10.43\,\mathrm{m\,s^{-1}}$). A small flag taped to one coil rises from $0$ to peak displacement $A = 42\,\mathrm{mm}$ and returns to $0$ over $11$ frames ($\tau = 11/240\,\mathrm{s}$), well fitted by the half-sine pulse $y(t) = A\sin(\pi t/\tau)$ for $0 \le t \le \tau$.
+      (a) Compute the flag's peak transverse speed $v_{\perp,\max}$ (in $\mathrm{m\,s^{-1}}$), use $y_t = -v y_x$ to find the pulse's steepest slope $|y_x|_{\max}$, and evaluate the size of the leading small-slope geometric correction $\tfrac12 y_x^2$. State which two of the module's three velocities you have measured directly and which one you have not.
+      (b) Using $\mu = M/L$ and $v = 10.43\,\mathrm{m\,s^{-1}}$, estimate the slinky's tension $T$ (in $\mathrm{N}$) and the peak kinetic energy density $u_{K,\max} = \tfrac12\mu v_{\perp,\max}^2$ at the flag (in $\mathrm{J\,m^{-1}}$), and identify which measured quantities $u_{K,\max}$ is most sensitive to.
+    answer: >-
+      (a) $v_{\perp,\max} = \pi A/\tau = 2.88\,\mathrm{m\,s^{-1}}$; $|y_x|_{\max} = v_{\perp,\max}/v = 0.276$; $\tfrac12 y_x^2 = 0.038$ ($3.8\%$ — borderline for small-slope precision!). We measured pattern speed $v$ and transverse speed $y_t$, not energy velocity $P/u$ directly. (b) $\mu = 0.0550\,\mathrm{kg\,m^{-1}}$, $T = \mu v^2 = 5.99\,\mathrm{N}$, $u_{K,\max} = 0.228\,\mathrm{J\,m^{-1}}$; $u_{K,\max} \propto M A^2 / (L\tau^2)$ is twice as sensitive to fractional errors in $A$ and $\tau$ (both squared!) as to $M$ or $L$.
+    solution:
+      - kind: law
+        text: >-
+          For $y(t) = A\sin(\pi t/\tau)$, peak transverse speed is $v_{\perp,\max} = \pi A/\tau$; for a right-mover $|y_x|_{\max} = v_{\perp,\max}/v$; linear density is $\mu = M/L$, tension is $T = \mu v^2$, and $u_{K,\max} = \tfrac12\mu v_{\perp,\max}^2$.
+      - kind: substitution
+        text: >-
+          (a) Duration of the $11$-frame passage: $\tau = \dfrac{11}{240\,\mathrm{s^{-1}}} = 0.04583\,\mathrm{s} = 45.8\,\mathrm{ms}$.
+          Peak transverse speed (at $t = 0$ and $t = \tau$):
+          $v_{\perp,\max} = \dfrac{\pi A}{\tau} = \dfrac{\pi(0.042\,\mathrm{m})}{11/240\,\mathrm{s}} = \dfrac{10.08\pi}{11} = 2.88\,\mathrm{m\,s^{-1}}$.
+          Comparing against pulse speed $v = 3.00/(69/240) = 10.435\,\mathrm{m\,s^{-1}}$ gives steepest slope:
+          $|y_x|_{\max} = \dfrac{v_{\perp,\max}}{v} = \dfrac{2.879}{10.435} = 0.276$.
+          Leading small-slope correction: $\tfrac12 y_x^2 = \tfrac12(0.276)^2 = 0.0381 \approx 3.8\%$ — large enough that the small-slope model is only accurate to $\sim 4\%$ on this vigorous slinky flick!
+          We have directly measured the **pattern speed** $v$ (from tape marks) and the **transverse speed** $y_t$ (from the flag); we have **not** directly measured the energy transport velocity $v_E = P/u$ (which would require measuring delivered energy or simultaneous slope and force).
+          (b) Linear mass density, tension, and peak kinetic energy density:
+          $\mu = \dfrac{M}{L} = \dfrac{0.22\,\mathrm{kg}}{4.0\,\mathrm{m}} = 0.0550\,\mathrm{kg\,m^{-1}}$,
+          $T = \mu v^2 = (0.0550)(10.435)^2 = 5.99\,\mathrm{N}$,
+          $u_{K,\max} = \dfrac{1}{2}\mu v_{\perp,\max}^2 = \dfrac{1}{2}(0.0550)(2.879)^2 = 0.228\,\mathrm{J\,m^{-1}}$.
+      - kind: reasoning
+        text: >-
+          Writing $u_{K,\max} = \dfrac{\pi^2 M A^2}{2 L \tau^2}$ shows that fractional uncertainty propagates as $\dfrac{\delta u_K}{u_K} = \sqrt{\left(\dfrac{\delta M}{M}\right)^2 + \left(\dfrac{\delta L}{L}\right)^2 + 4\left(\dfrac{\delta A}{A}\right)^2 + 4\left(\dfrac{\delta\tau}{\tau}\right)^2}$: both $A$ and $\tau$ enter **squared** (and $\tau$ is only $11$ frames, so a $\pm 1$ frame reading error is already $9\%$, causing an $18\%$ uncertainty in $u_{K,\max}$!), making $\tau$ (frame count) and $A$ the dominant error sources.
+      - kind: units
+        text: >-
+          $[\mu v^2] = (\mathrm{kg\,m^{-1}})(\mathrm{m^2\,s^{-2}}) = \mathrm{kg\,m\,s^{-2}} = \mathrm{N}$; $[\mu v_{\perp,\max}^2] = \mathrm{N} = \mathrm{J\,m^{-1}}$.
+      - kind: result
+        text: >-
+          (a) $v_{\perp,\max} = 2.88\,\mathrm{m\,s^{-1}}$, $|y_x|_{\max} = 0.276$, $\tfrac12 y_x^2 = 3.8\%$ (measured $v$ and $y_t$, not $P/u$); (b) $\mu = 0.0550\,\mathrm{kg\,m^{-1}}$, $T = 5.99\,\mathrm{N}$, $u_{K,\max} = 0.228\,\mathrm{J\,m^{-1}}$, most sensitive to $\tau$ and $A$ (entering squared).
+
+challenge:
+  - id: W-9.1-c1
+    stars: 1
+    objectives: [OBJ-9.1-2, OBJ-9.1-3, OBJ-9.1-4]
+    prompt: >-
+      Consider an arbitrary superposition $y(x, t) = f(x - vt) + g(x + vt)$ of a right-moving pulse $f$ and a left-moving pulse $g$ colliding head-on on an infinite taut string (tension $T$, linear density $\mu$, $v = \sqrt{T/\mu}$).
+      (a) Express $u_K(x, t)$, $u_P(x, t)$, total energy density $u(x, t) = u_K + u_P$, and flux $P(x, t) = -T y_x y_t$ explicitly in terms of $f'(x - vt)$ and $g'(x + vt)$. Prove the remarkable cancellation: although $u_K$ and $u_P$ each acquire opposite cross terms ($\mp T f' g'$) that break pointwise equipartition ($u_P - u_K = 2 T f' g'$), both the total energy density $u = T[(f')^2 + (g')^2]$ and total flux $P = T v[(f')^2 - (g')^2]$ have **zero cross term**!
+      (b) Apply your result to two identical smooth pulses colliding at $t = 0$: (1) **same-sign** ($g = +f$, where $y_t(x, 0) = 0$ everywhere) and (2) **opposite-sign** ($g = -f$, where $y(x, 0) = 0$ everywhere). Show explicitly how the cross term $\pm T (f')^2$ converts all energy into potential in case (1) and into kinetic in case (2), while keeping $u(x, 0) = 2T(f')^2$ and total integrated energy $E = 2E_f$ strictly conserved at every instant.
+      (c) Verify directly that $\partial u/\partial t + \partial P/\partial x = 0$ holds throughout the entire collision, and check the limit after the pulses separate ($f'$ and $g'$ disjoint).
+    answer: >-
+      (a) $u_P = \tfrac12 T[(f')^2 + 2f'g' + (g')^2]$, $u_K = \tfrac12 T[(f')^2 - 2f'g' + (g')^2]$, so $u_P - u_K = 2Tf'g' \ne 0$, yet $u = T[(f')^2 + (g')^2]$ and $P = Tv[(f')^2 - (g')^2]$ have zero cross term! (b) At $t = 0$: same-sign ($g = +f$) gives $u_K = 0, u_P = 2T(f')^2$; opposite-sign ($g = -f$) gives $u_P = 0, u_K = 2T(f')^2$; in both cases $u = 2T(f')^2$ and $E = 2E_f$ are conserved identically. (c) $\partial_t u + \partial_x P = T[-2v f'f'' + 2v g'g''] + Tv[2f'f'' - 2g'g''] = 0$ everywhere; once separated, $f'g' = 0$ restores $u_K = u_P$ on each pulse.
+    solution:
+      - kind: law
+        text: >-
+          For $y(x, t) = f(\xi) + g(\eta)$ with $\xi = x - vt$ and $\eta = x + vt$, the chain rule gives $y_x = f'(\xi) + g'(\eta)$ and $y_t = v[g'(\eta) - f'(\xi)]$, with $\mu v^2 = T$.
+      - kind: manipulation
+        text: >-
+          (a) Substituting into $u_P$, $u_K$, and $P$:
+          $u_P = \dfrac{1}{2}T(f' + g')^2 = \dfrac{1}{2}T\left[(f')^2 + 2f'g' + (g')^2\right]$,
+          $u_K = \dfrac{1}{2}\mu v^2(g' - f')^2 = \dfrac{1}{2}T\left[(f')^2 - 2f'g' + (g')^2\right]$.
+          Subtracting shows that pointwise equipartition breaks whenever the pulses overlap:
+          $u_P - u_K = 2T f'(x - vt)\,g'(x + vt) \ne 0$.
+          Yet **adding** them cancels the cross term identically:
+          $u(x, t) = u_K + u_P = T(f')^2 + T(g')^2 = u_f(x - vt) + u_g(x + vt)$!
+          And multiplying for the flux uses $(f' + g')(f' - g') = (f')^2 - (g')^2$:
+          $P(x, t) = -T y_x y_t = -T(f' + g')v(g' - f') = T v\left[(f')^2 - (g')^2\right] = P_f(x - vt) + P_g(x + vt)$ — the cross term cancels in $P$ too!
+          (b) Setting $t = 0$ ($\xi = \eta = x$) for two identical pulses ($E_f = \int T(f')^2\,\mathrm{d}x$):
+          - **Same sign** ($g = +f \implies g' = +f'$): $y_t(x, 0) = 0 \implies u_K = 0$, while $u_P = \tfrac12 T(2f')^2 = 2T(f')^2$ (the cross term $+T(f')^2$ doubles $u_P$ while $-T(f')^2$ kills $u_K$). Total density $u(x, 0) = 2T(f')^2$ and $E = 2E_f$.
+          - **Opposite sign** ($g = -f \implies g' = -f'$): $y(x, 0) = 0 \implies u_P = 0$, while $u_K = \tfrac12 T(-2f')^2 = 2T(f')^2$ (the cross term flips sign, killing $u_P$ and doubling $u_K$!). Total density is **still** $u(x, 0) = 2T(f')^2$ and $E = 2E_f$!
+          (c) Direct differentiation of $u = T[(f')^2 + (g')^2]$ and $P = Tv[(f')^2 - (g')^2]$:
+          $\dfrac{\partial u}{\partial t} = T\left[2f'f''(-v) + 2g'g''(+v)\right] = 2Tv(g'g'' - f'f'')$,
+          $\dfrac{\partial P}{\partial x} = Tv\left[2f'f'' - 2g'g''\right] = 2Tv(f'f'' - g'g'')$.
+          Summing yields $\dfrac{\partial u}{\partial t} + \dfrac{\partial P}{\partial x} = 0$ identically at every point and instant!
+      - kind: reasoning
+        text: >-
+          This exact zero-cross-term cancellation is unique to **counter-propagating** waves on a non-dispersive 1D string: two co-propagating pulses $f_1(x - vt) + f_2(x - vt)$ **do** carry a cross term $2T f_1' f_2'$ in both $u$ and $P$! For opposite-going pulses, $u_f$ and $u_g$ simply pass through each other linearly even though energy is quadratic — only the split between kinetic and potential forms shifts during overlap.
+      - kind: limit
+        text: >-
+          Once $|t|$ is large enough that $f'(x - vt)$ and $g'(x + vt)$ have disjoint supports, $f' g' \equiv 0$ everywhere, so $u_P - u_K = 0$ is restored on each separated pulse and each recovers $P_f = +v u_f$, $P_g = -v u_g$.
+      - kind: result
+        text: >-
+          (a) $u_P - u_K = 2Tf'g'$, yet $u = T[(f')^2 + (g')^2]$ and $P = Tv[(f')^2 - (g')^2]$ have zero cross term; (b) at $t = 0$, same-sign is $100\%$ potential and opposite-sign is $100\%$ kinetic, both conserving $u = 2T(f')^2$ and $E = 2E_f$; (c) $\partial_t u + \partial_x P = 0$ holds throughout, and separation restores $u_K = u_P$.
+    source:
+      name: 'MIT 8.03SC Physics III: Vibrations and Waves (OpenCourseWare)'
+      year: 2016
+      problem: 'Unit II, Lecture 8 & Problem Set 4: Energy Conservation in Superposed Counter-Propagating Pulses'
+      url: 'https://ocw.mit.edu/courses/8-03sc-physics-iii-vibrations-and-waves-fall-2016/'
+      verified: '2026-12-04'
+      adapted: true
+
+  - id: W-9.1-c2
+    stars: 2
+    objectives: [OBJ-9.1-1, OBJ-9.1-3, OBJ-9.1-4]
+    prompt: >-
+      A uniform taut string (tension $T$, linear mass density $\mu$, bare string speed $c_0 = \sqrt{T/\mu}$) rests on a continuous elastic foundation of spring stiffness $\kappa$ per unit length (units $\mathrm{N\,m^{-2}}$), adding a local restoring force $-\kappa y\,\mathrm{d}x$ to every element. Its equation of motion is the 1D dispersive **Klein–Gordon** wave equation:
+      $$\mu\frac{\partial^2 y}{\partial t^2} = T\frac{\partial^2 y}{\partial x^2} - \kappa y.$$
+      (a) Substitute $y(x, t) = \Real\!\left[A e^{\ii(kx - \omega t)}\right]$ to derive the dispersion relation $\omega^2 = \omega_c^2 + c_0^2 k^2$ (defining the cutoff frequency $\omega_c = \sqrt{\kappa/\mu}$), and derive both the phase velocity $v_{\mathrm{p}} = \omega/k$ and the group velocity $v_{\mathrm{g}} = \mathrm{d}\omega/\mathrm{d}k = c_0^2 k/\omega$, verifying $v_{\mathrm{p}} v_{\mathrm{g}} = c_0^2$ (so $v_{\mathrm{g}} < c_0 < v_{\mathrm{p}}$!).
+      (b) Include the elastic foundation's stored energy density $u_{\mathrm{bed}} = \tfrac12\kappa y^2$ in the total energy density $u = \tfrac12\mu y_t^2 + \tfrac12 T y_x^2 + \tfrac12\kappa y^2$, while keeping the string-tension flux $P = -T y_x y_t$. Prove that the exact local continuity equation $\dfrac{\partial u}{\partial t} + \dfrac{\partial P}{\partial x} = 0$ holds for every solution of the Klein–Gordon equation.
+      (c) For a travelling sinusoidal wave $y(x, t) = A\cos(kx - \omega t)$ above cutoff ($\omega > \omega_c$), compute the cycle-averaged energy density $\langle u \rangle$ and flux $\langle P \rangle$, prove that the **energy transport velocity** $v_E = \langle P \rangle / \langle u \rangle$ equals the **group velocity** $v_{\mathrm{g}}$ (and **not** the superluminal-looking $v_{\mathrm{p}} > c_0$!), and verify two limits: (1) vanishing bed $\kappa \to 0$ (or $\omega \gg \omega_c$), and (2) approaching cutoff $\omega \to \omega_c^+$ ($k \to 0$).
+    answer: >-
+      (a) $\omega^2 = \omega_c^2 + c_0^2 k^2$ with $\omega_c = \sqrt{\kappa/\mu}$, $v_{\mathrm{p}} = \omega/k > c_0$, $v_{\mathrm{g}} = c_0^2 k/\omega < c_0$, $v_{\mathrm{p}} v_{\mathrm{g}} = c_0^2$. (b) $\partial_t u + \partial_x P = y_t(\mu y_{tt} - T y_{xx} + \kappa y) = 0$ identically. (c) $\langle u \rangle = \tfrac12\mu\omega^2 A^2$ (since $\langle u_K \rangle = \langle u_{\mathrm{tens}} + u_{\mathrm{bed}} \rangle = \tfrac14\mu\omega^2 A^2$) and $\langle P \rangle = \tfrac12 T k\omega A^2$, so $v_E = \langle P \rangle/\langle u \rangle = (T/\mu)(k/\omega) = c_0^2 k/\omega = v_{\mathrm{g}}$; $\kappa \to 0$ recovers $v_E = v_{\mathrm{g}} = v_{\mathrm{p}} = c_0$, while $\omega \to \omega_c^+$ gives $v_{\mathrm{p}} \to \infty$ yet $v_E = v_{\mathrm{g}} \to 0$.
+    solution:
+      - kind: law
+        text: >-
+          The dispersive string obeys $\mu y_{tt} = T y_{xx} - \kappa y$ with $c_0 = \sqrt{T/\mu}$, total energy density $u = \tfrac12\mu y_t^2 + \tfrac12 T y_x^2 + \tfrac12\kappa y^2$, and tension energy flux $P = -T y_x y_t$.
+      - kind: manipulation
+        text: >-
+          (a) Substituting $y \propto e^{\ii(kx - \omega t)}$ converts $\partial_t \to -\ii\omega$ and $\partial_x \to \ii k$:
+          $-\mu\omega^2 = -T k^2 - \kappa \implies \omega^2 = \dfrac{\kappa}{\mu} + \dfrac{T}{\mu}k^2 = \omega_c^2 + c_0^2 k^2$.
+          Differentiating $\omega^2 = \omega_c^2 + c_0^2 k^2$ implicitly gives $2\omega\,\mathrm{d}\omega = 2c_0^2 k\,\mathrm{d}k$, hence:
+          $v_{\mathrm{p}} = \dfrac{\omega}{k} = c_0\sqrt{1 + \dfrac{\omega_c^2}{c_0^2 k^2}} > c_0, \qquad v_{\mathrm{g}} = \dfrac{\mathrm{d}\omega}{\mathrm{d}k} = \dfrac{c_0^2 k}{\omega} = \dfrac{c_0^2}{v_{\mathrm{p}}} < c_0$,
+          satisfying $v_{\mathrm{p}} v_{\mathrm{g}} = c_0^2$ identically!
+          (b) Differentiating $u$ and $P$ directly:
+          $\dfrac{\partial u}{\partial t} = \mu y_t y_{tt} + T y_x y_{xt} + \kappa y y_t$,
+          $\dfrac{\partial P}{\partial x} = -T y_{xx} y_t - T y_x y_{xt}$.
+          Adding them cancels $\pm T y_x y_{xt}$ identically, leaving:
+          $\dfrac{\partial u}{\partial t} + \dfrac{\partial P}{\partial x} = y_t\left(\mu y_{tt} - T y_{xx} + \kappa y\right) = 0$!
+          (The elastic bed exchanges energy locally with kinetic energy but never couples horizontally to neighbouring sites, so $P = -T y_x y_t$ remains unchanged!)
+          (c) For $y = A\cos(kx - \omega t)$ ($y_x = -kA\sin(kx - \omega t)$, $y_t = +\omega A\sin(kx - \omega t)$), averaging $\langle \sin^2 \rangle = \langle \cos^2 \rangle = \tfrac12$ over a period:
+          $\langle u_K \rangle = \dfrac{1}{4}\mu\omega^2 A^2, \qquad \langle u_{\mathrm{tens}} \rangle = \dfrac{1}{4}T k^2 A^2, \qquad \langle u_{\mathrm{bed}} \rangle = \dfrac{1}{4}\kappa A^2$.
+          Using the dispersion relation $T k^2 + \kappa = \mu\omega^2$, notice that cycle-averaged equipartition holds between kinetic and **total** potential energy:
+          $\langle u_{\mathrm{tens}} + u_{\mathrm{bed}} \rangle = \dfrac{1}{4}(T k^2 + \kappa)A^2 = \dfrac{1}{4}\mu\omega^2 A^2 = \langle u_K \rangle$,
+          giving total mean energy density $\langle u \rangle = \dfrac{1}{2}\mu\omega^2 A^2$.
+          Meanwhile, the mean energy flux is
+          $\langle P \rangle = \langle -T(-kA)(\omega A)\sin^2(kx - \omega t) \rangle = \dfrac{1}{2}T k\omega A^2$.
+          Dividing $\langle P \rangle$ by $\langle u \rangle$:
+          $v_E = \dfrac{\langle P \rangle}{\langle u \rangle} = \dfrac{\tfrac12 T k\omega A^2}{\tfrac12\mu\omega^2 A^2} = \dfrac{T}{\mu}\dfrac{k}{\omega} = \dfrac{c_0^2 k}{\omega} = v_{\mathrm{g}}$!
+      - kind: reasoning
+        text: >-
+          On a dispersive medium, **pointwise** equipartition fails ($u_{\mathrm{bed}} \propto \cos^2$ peaks at the crests while $u_K, u_{\mathrm{tens}} \propto \sin^2$ peak at zero crossings!), and $v_{\mathrm{p}} > c_0$ exceeds the bare string speed — yet wave **energy** never travels at $v_{\mathrm{p}}$! It travels strictly at the **group velocity** $v_E = v_{\mathrm{g}} < c_0$, previewing waveguides, plasmas, and relativistic quantum fields!
+      - kind: limit
+        text: >-
+          (1) **Zero-bed / high-frequency limit** ($\kappa \to 0$ or $\omega \gg \omega_c$): $\omega_c \to 0$ gives $\omega = c_0 k$, so $v_{\mathrm{p}} = v_{\mathrm{g}} = v_E = c_0 = \sqrt{T/\mu}$, recovering Lesson 9.1's non-dispersive string exactly!
+          (2) **Cutoff limit** ($\omega \to \omega_c^+$, $k \to 0$): $v_{\mathrm{p}} = \omega/k \to \infty$ diverges, while $v_E = v_{\mathrm{g}} = c_0^2 k/\omega \to 0$ — every element of the string oscillates vertically in unison ($y_x \to 0$), oscillating in place with constant total energy density $\tfrac12\kappa A^2$ swapped between spring potential and kinetic energy (cycle-averaged $\tfrac14\kappa A^2$ each) while transporting **zero** power ($P \to 0$)!
+      - kind: result
+        text: >-
+          (a) $\omega^2 = \omega_c^2 + c_0^2 k^2$ with $v_{\mathrm{p}} v_{\mathrm{g}} = c_0^2$; (b) $\partial_t u + \partial_x P = y_t(\mu y_{tt} - T y_{xx} + \kappa y) = 0$; (c) $v_E = \langle P \rangle/\langle u \rangle = c_0^2 k/\omega = v_{\mathrm{g}}$, reducing to $c_0$ as $\kappa \to 0$ and vanishing as $\omega \to \omega_c^+$.
+    source:
+      name: 'MIT 8.03SC Physics III: Vibrations and Waves (OpenCourseWare)'
+      year: 2016
+      problem: 'Unit II, Lectures 9–10 & Problem Set 5: Dispersive Wave Energy Velocity on a Klein–Gordon String'
+      url: 'https://ocw.mit.edu/courses/8-03sc-physics-iii-vibrations-and-waves-fall-2016/'
+      verified: '2026-12-04'
+      adapted: true

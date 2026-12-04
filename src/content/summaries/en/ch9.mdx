@@ -1,0 +1,49 @@
+---
+lang: en
+chapter: 9
+title: 'Module 09 in one page: wave energy'
+---
+
+## The big idea
+
+A wave transports energy across a medium whose pieces stay put: each element of a taut string stores kinetic energy through transverse motion ($u_K = \frac{1}{2}\mu y_t^2$) and potential energy through local slope ($u_P = \frac{1}{2}T y_x^2$), while doing work on its neighbour at the rate $P = -T y_x y_t$. Because displacement alone stores zero energy, the crests and troughs of a travelling sine wave are completely empty ($u = 0$) and both energy densities peak together at the zero crossings. The linear wave equation closes the course’s first local continuity equation, $\partial_t u + \partial_x P = 0$; on any one-way travelling wave, $u_K = u_P$ holds pointwise without averaging, energy glides at $v_E = P/u = v$, and a sinusoidal train delivers mean power $\langle P \rangle = \frac{1}{2}\mu v\omega^2|A|^2 = \frac{1}{2}Z(|A|\omega)^2$ — whereas a standing wave sloshes comparable instantaneous flux inside quarter-wavelength cells with strictly zero net time-averaged transport.
+
+## What to remember
+
+<Formula tex="u_K = \frac{1}{2}\mu\left(\frac{\partial y}{\partial t}\right)^2, \qquad u_P = \frac{1}{2}T\left(\frac{\partial y}{\partial x}\right)^2, \qquad u = u_K + u_P" label="Kinetic, potential, and total mechanical energy densities on a string" />
+
+<Formula tex="P(x,t) = -T\,\frac{\partial y}{\partial x}\,\frac{\partial y}{\partial t}, \qquad \frac{\partial u}{\partial t} + \frac{\partial P}{\partial x} = 0" label="Instantaneous energy flux and local conservation (continuity) law" />
+
+<Formula tex="u_K(x,t) = u_P(x,t), \qquad P(x,t) = v\,u(x,t), \qquad v_E = \frac{P}{u} = v \qquad \left(y = f(x - vt)\right)" label="Pointwise equipartition and energy velocity of a right-travelling wave" />
+
+<Formula tex="\langle P \rangle = \frac{1}{2}\mu v\omega^2 |A|^2 = \frac{1}{2}Z\left(|A|\omega\right)^2, \qquad Z = \sqrt{T\mu} = \mu v = \frac{T}{v}" label="Mean sinusoidal power and mechanical string impedance Z" />
+
+<Formula tex="P_{\mathrm{st}}(x,t) = \frac{1}{4}\mu v\omega^2 A^2 \sin(2kx)\sin(2\omega t), \qquad \langle P_{\mathrm{st}}(x,t) \rangle = 0" label="Standing-wave sloshing flux and zero cycle-averaged power" />
+
+- **Three distinct velocities:** Keep $y_t = -v y_x$ (sideways medium speed, chosen by the source and far below $v$ when $|y_x| \ll 1$), $v = \sqrt{T/\mu}$ (pattern speed, fixed by the medium), and $v_E = P/u = v$ (energy velocity, fixed by the medium on a non-dispersive string) strictly separate. See <LessonLink id="9.1" anchor="derive">densities, flux, and the three velocities</LessonLink>.
+- **One conservation template across physics:** The density–flux continuity pattern $\partial_t u + \partial_x P = 0$ generalizes directly to electromagnetic energy and the Poynting vector $\mathbf{S} = \mathbf{E}\times\mathbf{H}$ (Module 15), acoustic intensity $\langle p\,u_x \rangle$, transmission-line power $\frac{1}{2}Z_0|I|^2$, and quantum probability current $\partial_t|\psi|^2 + \partial_x j = 0$; in dispersive media (Module 13), the cycle-averaged energy velocity $v_E = \langle P \rangle/\langle u \rangle$ follows group velocity $v_{\mathrm{g}} = \mathrm{d}\omega/\mathrm{d}k$ rather than phase velocity $v_{\mathrm{p}} = \omega/k$.
+- **Bridge to Module 10 (Impedance and boundaries):** Mechanical impedance $Z = \sqrt{T\mu} = -T y_x/y_t$ measures the transverse force per unit transverse velocity of a string; joining two strings of impedances $Z_1$ and $Z_2$ enforces energy-flux conservation across the junction and fixes reflection and transmission. See <LessonLink id="9.1" anchor="transport-and-transfer">impedance and standing versus travelling transport</LessonLink>.
+
+## Common mistakes
+
+- **"Wave energy is concentrated at the crests and troughs where displacement is largest."** Displacement itself stores zero energy: at a crest of a travelling sine wave both $y_x = 0$ and $y_t = 0$, so $u_K = u_P = 0$. Both densities peak together at the zero crossings. See <LessonLink id="9.1" anchor="crest-is-empty">tracking the crest versus the zero crossing</LessonLink>.
+- **"Pieces of the string move up and down at the wave speed $v$."** Each piece moves sideways at $|y_t| = v|y_x| \ll v$, chosen by the source ($A\omega$); reaching $|y_t| = v$ means $|y_x| = 1$, where the linear small-slope model breaks down. See <LessonLink id="9.1" anchor="pulse-equipartition">equipartition and velocities on a pulse</LessonLink>.
+- **"Doubling the amplitude or frequency doubles the power carried by a wave."** Mean power is $\langle P \rangle = \frac{1}{2}Z(A\omega)^2$, quadratic in both $A$ and $\omega$: doubling either $A$ or $f$ quadruples $\langle P \rangle$, while halving $A$ and doubling $f$ leaves $\langle P \rangle$ unchanged. See <LessonLink id="9.1" anchor="power-scaling">quadrupling power by doubling amplitude</LessonLink>.
+- **"A standing wave has zero instantaneous flux, or delivers power like a travelling wave."** Both extremes are wrong: $P_{\mathrm{st}}(x,t)$ swings up to $\frac{1}{4}$ of the travelling wave’s peak flux inside each $\lambda/4$ cell, yet reverses symmetrically every quarter-cycle so $\langle P_{\mathrm{st}} \rangle = 0$ everywhere. Review <LessonLink id="9.1" anchor="standing-vs-travelling">comparing travelling and standing power meters</LessonLink>.
+- **Assuming pointwise equipartition $u_K = u_P$ holds for every wave, or estimating power from noisy $y_x^2$.** Pointwise equipartition holds only for a pure one-way wave; in a standing wave or overlapping collision ($f + g$), $u_K - u_P = -2T f' g' \neq 0$. Experimentally, $P = Tv y_x^2$ squares detector noise into a permanent positive bias, whereas $P = -T y_x y_t$ stays unbiased. Review <LessonLink id="9.1" anchor="double-frequency-power">frequency scaling and transport diagnostics</LessonLink>.
+
+## How to solve
+
+1. **Compute $y_x$ and $y_t$ first, then build $u_K$, $u_P$, and $P$:** Differentiate $y(x,t)$ cleanly, evaluate $u_K = \frac{1}{2}\mu y_t^2$, $u_P = \frac{1}{2}T y_x^2$, and $P = -T y_x y_t$, and check the sign of $P$ ($+$ rightward, $-$ leftward) before citing any shortcut.
+2. **Audit the small-slope regime and separate the three velocities:** Compute $v = \sqrt{T/\mu}$, $|y_t|_{\max}$, and $|y_x|_{\max} = |y_t|_{\max}/v$, confirming $|y_x|_{\max} \ll 1$; verify whether the wave is pure one-way (so $v_E = P/u = \pm v$) or a superposition.
+3. **Use impedance and quadratic scaling for sinusoidal power problems:** Convert $A$ to $\mathrm{m}$, $\mu$ to $\mathrm{kg\,m^{-1}}$, and $f$ to $\omega = 2\pi f$; compute $Z = \sqrt{T\mu}$ and $\langle P \rangle = \frac{1}{2}Z(A\omega)^2$, and apply $\langle P' \rangle/\langle P \rangle = (Z'/Z)(f'/f)^2(A'/A)^2$ for scaling comparisons.
+4. **Check continuity and cross terms on pulses and superpositions:** For a pulse $f(x - vt)$, integrate $u = T(f')^2$ over $(-\infty, \infty)$ (for a Gaussian $A e^{-(x-vt)^2/(2\sigma^2)}$, $E = \frac{\sqrt{\pi}}{2}T A^2/\sigma$); for $f + g$, verify $u = T[(f')^2 + (g')^2]$, $P = Tv[(f')^2 - (g')^2]$, and $\partial_t u + \partial_x P = 0$ (<LessonLink id="9.1" anchor="ex-9-1-4">continuity on a two-way superposition</LessonLink>).
+5. **Run limit checks and SI unit checks on every result:** Test $A \to 0$ or $\omega \to 0$ ($u, P \to 0$ while $v$ is fixed), $\sigma \to \infty$ ($E \to 0$), nodes/antinodes of a standing wave ($P_{\mathrm{st}} = 0$), and $\mu \to 0$ ($Z \to 0$); check units ($u$ in $\mathrm{J\,m^{-1}}$, $P$ in $\mathrm{W}$, $Z$ in $\mathrm{kg\,s^{-1}}$).
+
+## Checklist before an exam
+
+- I can distinguish, compute, and assign ownership to the three velocities $y_t = -v y_x$ (source), $v = \sqrt{T/\mu}$ (medium), and $v_E = P/u$ (medium), and state when $|y_t| \ge v$ breaks the linear model.
+- I can derive $u_K = \frac{1}{2}\mu y_t^2$ and $u_P = \frac{1}{2}T y_x^2$ (expanding $\sqrt{1 + y_x^2} - 1$) and explain why energy vanishes at the crests and peaks at the zero crossings of a travelling sine wave.
+- I can derive $P = -T y_x y_t$ from transverse force times velocity at a cut, prove the local continuity equation $\partial_t u + \partial_x P = 0$ from $\mu y_{tt} = T y_{xx}$, and interpret its integral balance on $[a, b]$.
+- I can prove pointwise equipartition $u_K = u_P$ and $P = vu$ for any one-way wave $f(x - vt)$, integrate the total energy of a Gaussian pulse, and derive $\langle P \rangle = \frac{1}{2}\mu v\omega^2|A|^2 = \frac{1}{2}Z(|A|\omega)^2$ with $Z = \sqrt{T\mu}$.
+- I can derive the standing-wave flux $P_{\mathrm{st}} = \frac{1}{4}\mu v\omega^2 A^2\sin(2kx)\sin(2\omega t)$, explain why its cycle average is zero despite nonzero sloshing inside $\lambda/4$ cells, and connect the string’s flux to the electromagnetic Poynting vector and Module 10’s impedance junctions.

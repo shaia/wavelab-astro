@@ -1,0 +1,7 @@
+---
+/** Interactive string junction reflection/transmission, fixed vs. free ends, and quarter-wave matching lab for lesson MDX: <Spread figure={JunctionPulse} figureProps={{ mode: 'junction', zRatio: 0.5 }}>. */
+import JunctionPulse, { type JunctionPulseProps } from './JunctionPulse';
+type Props = JunctionPulseProps;
+---
+
+<JunctionPulse client:visible {...Astro.props} />

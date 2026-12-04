@@ -25,8 +25,8 @@ The guiding idea, everywhere:
 | 06 Coupled oscillators | 6.1 | done |
 | 07 Normal modes and chains | 7.1 | done |
 | 08 The wave equation | 8.1 | done |
-| 09 Wave energy and flux | 9.1 | pending |
-| 10 Impedance and boundaries | 10.1 | pending |
+| 09 Wave energy and flux | 9.1 | done |
+| 10 Impedance and boundaries | 10.1 | done |
 
 Modules are ported in course order following [docs/porting-a-module.md](docs/porting-a-module.md).
 Any errors found in WaveLab while verifying numbers are logged in

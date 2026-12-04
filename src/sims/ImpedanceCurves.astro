@@ -1,0 +1,7 @@
+---
+/** Interactive impedance amplitude (r, t) and power (R, T, R+T=1) curves on a log Z₂/Z₁ axis for lesson MDX: <Spread figure={ImpedanceCurves} figureProps={{ zRatio: 0.10 }}>. */
+import ImpedanceCurves, { type ImpedanceCurvesProps } from './ImpedanceCurves';
+type Props = ImpedanceCurvesProps;
+---
+
+<ImpedanceCurves client:visible {...Astro.props} />

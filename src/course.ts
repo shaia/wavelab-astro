@@ -535,8 +535,102 @@ export const chapters: Chapter[] = [
       },
     ],
   },
-  planned(9, 'waves', 'Wave energy and flux', 'אנרגיית גל ושטף אנרגיה'),
-  planned(10, 'waves', 'Impedance and boundaries', 'עכבה וגבולות'),
+  {
+    n: 9,
+    part: 'waves',
+    title: { en: 'Wave energy: what actually travels', he: 'אנרגיית גל: מה באמת מתקדם' },
+    lessons: [
+      {
+        id: '9.1',
+        title: { en: 'Wave energy: what actually travels', he: 'אנרגיית גל: מה באמת מתקדם' },
+        objectives: [
+          {
+            id: 'OBJ-9.1-1',
+            text: {
+              en: 'Distinguish and compute three velocities — the transverse medium velocity dy/dt, the pattern velocity v, and the energy transport velocity P/u — and say which of them the medium fixes and which the source chooses.',
+              he: `להבחין בין שלוש מהירויות ולחשב אותן — המהירות הרוחבית של התווך ${f('dy/dt')}, מהירות התבנית ${f('v')} ומהירות הסעת האנרגיה ${f('P/u')} — ולומר אילו מהן קובע התווך ואילו בוחר המקור.`,
+            },
+          },
+          {
+            id: 'OBJ-9.1-2',
+            text: {
+              en: 'Compute u_K = (1/2) mu (dy/dt)^2 and u_P = (1/2) T (dy/dx)^2 and locate where along a wave the energy sits.',
+              he: `לחשב את ${f('u_K = (1/2) mu (dy/dt)^2')} ואת ${f('u_P = (1/2) T (dy/dx)^2')} ולאתר היכן לאורך הגל שוכנת האנרגיה.`,
+            },
+          },
+          {
+            id: 'OBJ-9.1-3',
+            text: {
+              en: 'Derive the energy flux P = -T (dy/dx)(dy/dt) and verify the local conservation law du/dt + dP/dx = 0.',
+              he: `לגזור את שטף האנרגיה ${f('P = −T (dy/dx)(dy/dt)')} ולאמת את חוק השימור המקומי ${f('du/dt + dP/dx = 0')}.`,
+            },
+          },
+          {
+            id: 'OBJ-9.1-4',
+            text: {
+              en: 'Show that a travelling wave has u_K = u_P at every point and instant, that its energy travels at exactly v, and that a sinusoidal wave carries mean power (1/2) mu v omega^2 A^2.',
+              he: `להראות שבגל מתקדם מתקיים ${f('u_K = u_P')} בכל נקודה ורגע, שהאנרגיה שלו מתקדמת בדיוק במהירות ${f('v')}, ושגל סינוסואידלי נושא הספק ממוצע ${f('(1/2) mu v omega^2 A^2')}.`,
+            },
+          },
+          {
+            id: 'OBJ-9.1-5',
+            text: {
+              en: "Contrast travelling and standing waves as energy transporters — the standing wave's time-averaged flux is zero everywhere.",
+              he: 'להשוות בין גל מתקדם לגל עומד כמסיעי אנרגיה — השטף הממוצע בזמן של גל עומד הוא אפס בכל מקום.',
+            },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    n: 10,
+    part: 'waves',
+    title: { en: 'Impedance: what decides how much comes back', he: 'עכבה: מה קובע כמה חוזר' },
+    lessons: [
+      {
+        id: '10.1',
+        title: { en: 'Impedance: what decides how much comes back', he: 'עכבה: מה קובע כמה חוזר' },
+        objectives: [
+          {
+            id: 'OBJ-10.1-1',
+            text: {
+              en: 'Compute the impedance Z = sqrt(T mu) = mu v = T / v and interpret it as the transverse force per unit transverse velocity the medium presents to whatever drives it.',
+              he: `לחשב את העכבה ${f('Z = sqrt(T mu) = mu v = T / v')} ולפרש אותה ככוח הרוחבי ליחידת מהירות רוחבית שהתווך מציב בפני כל מה שמניע אותו.`,
+            },
+          },
+          {
+            id: 'OBJ-10.1-2',
+            text: {
+              en: 'Apply the junction conditions — continuity of displacement and of transverse force — to derive r = (Z1 - Z2)/(Z1 + Z2) and t = 2 Z1/(Z1 + Z2) for displacement amplitudes, and check them against 1 + r = t.',
+              he: `ליישם את תנאי הצומת — רציפות ההעתק ורציפות הכוח הרוחבי — כדי לגזור את ${f('r = (Z1 − Z2)/(Z1 + Z2)')} ואת ${f('t = 2 Z1/(Z1 + Z2)')} עבור משרעות העתק, ולבדוק אותם מול ${f('1 + r = t')}.`,
+            },
+          },
+          {
+            id: 'OBJ-10.1-3',
+            text: {
+              en: 'Predict pulse reflection at a fixed end (Z2 -> infinity, r = -1) and a free end (Z2 -> 0, r = +1) as limits of the junction formulas, including the sign of the reflected pulse.',
+              he: `לחזות החזרת פולס מקצה קבוע (${f('Z2 → ∞, r = −1')}) ומקצה חופשי (${f('Z2 → 0, r = +1')}) כגבולות של נוסחאות הצומת, כולל סימן הפולס המוחזר.`,
+            },
+          },
+          {
+            id: 'OBJ-10.1-4',
+            text: {
+              en: 'Verify energy conservation R + T = 1 with R = r^2 and T = (Z2/Z1) t^2, and explain why t can exceed 1 while no energy is gained.',
+              he: `לאמת שימור אנרגיה ${f('R + T = 1')} עם ${f('R = r^2')} ו-${f('T = (Z2/Z1) t^2')}, ולהסביר מדוע ${f('t')} יכול לעלות על ${f('1')} מבלי שמתווספת אנרגיה.`,
+            },
+          },
+          {
+            id: 'OBJ-10.1-5',
+            text: {
+              en: 'State the impedance-matching condition r = 0, give physical examples such as ultrasound gel and a terminated cable, and explain qualitatively why matching two given media needs an intermediate layer.',
+              he: `לנסח את תנאי תיאום העכבות ${f('r = 0')}, לתת דוגמאות פיזיקליות כגון ג׳ל אולטרסאונד וכבל מותאם, ולהסביר איכותית מדוע תיאום בין שני תווכים נתונים מצריך שכבת ביניים.`,
+            },
+          },
+        ],
+      },
+    ],
+  },
   // Planned modules from WaveLab's plans/README.md
   planned(11, 'dispersion', 'Standing waves and cavities', 'גלים עומדים ומהודים'),
   planned(12, 'dispersion', 'Wave packets and group velocity', 'חבילות גלים ומהירות חבורה'),

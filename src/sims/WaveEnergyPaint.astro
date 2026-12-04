@@ -1,0 +1,7 @@
+---
+/** Interactive travelling wave energy density & point-by-point equipartition figure for lesson MDX: <Spread figure={WaveEnergyPaint} figureProps={{ mode: 'sine', A: 2, f: 40 }}>. */
+import WaveEnergyPaint, { type WaveEnergyPaintProps } from './WaveEnergyPaint';
+type Props = WaveEnergyPaintProps;
+---
+
+<WaveEnergyPaint client:visible {...Astro.props} />

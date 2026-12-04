@@ -1,0 +1,40 @@
+# Terms introduced in lesson 10.1 (impedance and boundaries).
+# Hebrew spellings follow WaveLab's canonical glossary (glossary/terms.yml).
+- id: reflection-coefficient
+  term: { en: reflection coefficient, he: מקדם החזרה }
+  symbol: 'r'
+  definition:
+    en: 'The ratio of reflected to incident displacement amplitude at a junction, $r = (Z_1 - Z_2)/(Z_1 + Z_2)$, negative (inverted echo) when $Z_2 > Z_1$ and positive (upright echo) when $Z_2 < Z_1$.'
+    he: 'היחס בין משרעת ההעתק המוחזרת למשרעת הפוגעת בצומת, $r = (Z_1 - Z_2)/(Z_1 + Z_2)$, שלילי (הד הפוך) כאשר $Z_2 > Z_1$ וחיובי (הד זקוף) כאשר $Z_2 < Z_1$.'
+  lesson: '10.1'
+- id: transmission-coefficient
+  term: { en: transmission coefficient, he: מקדם העברה }
+  symbol: 't'
+  definition:
+    en: 'The ratio of transmitted to incident displacement amplitude at a junction, $t = 2Z_1/(Z_1 + Z_2) = 1 + r \in (0, 2)$, always positive and exceeding $1$ whenever $Z_2 < Z_1$.'
+    he: 'היחס בין משרעת ההעתק המועברת למשרעת הפוגעת בצומת, $t = 2Z_1/(Z_1 + Z_2) = 1 + r \in (0, 2)$, תמיד חיובי וגדול מ-$1$ בכל פעם ש-$Z_2 < Z_1$.'
+  lesson: '10.1'
+- id: junction
+  term: { en: junction, he: צומת }
+  definition:
+    en: 'A point where two media of impedances $Z_1$ and $Z_2$ meet, governed by continuity of displacement ($1 + r = t$) and continuity of transverse force ($Z_1(1 - r) = Z_2 t$).'
+    he: 'נקודת המפגש בין שני תווכים בעלי עכבות $Z_1$ ו-$Z_2$, שבה מתקיימות רציפות ההעתק ($1 + r = t$) ורציפות הכוח הרוחבי ($Z_1(1 - r) = Z_2 t$).'
+  lesson: '10.1'
+- id: impedance-matching
+  term: { en: impedance matching, he: תיאום עכבות }
+  definition:
+    en: 'Eliminating reflections ($r = 0$, $R = 0$) by equating impedances $Z_1 = Z_2$ or inserting a quarter-wave intermediate layer of impedance $Z_2 = \sqrt{Z_1 Z_3}$ between two mismatched media.'
+    he: 'ביטול החזרות ($r = 0$, $R = 0$) באמצעות השוואת עכבות $Z_1 = Z_2$ או הכנסת שכבת ביניים בעובי רבע אורך גל בעלת עכבה $Z_2 = \sqrt{Z_1 Z_3}$ בין שני תווכים לא-מתואמים.'
+  lesson: '10.1'
+- id: fixed-end
+  term: { en: fixed end, he: קצה קבוע }
+  definition:
+    en: 'A rigid wall holding $y = 0$ at all times, corresponding to the $Z_2 \to \infty$ limit with $r = -1$, $t = 0$, $R = 1$: complete inverted reflection with zero energy absorbed.'
+    he: 'קיר קשיח המקבע $y = 0$ בכל עת, המתאים לגבול $Z_2 \to \infty$ שבו $r = -1$, $t = 0$, $R = 1$: החזרה מלאה והפוכה ללא בליעת אנרגיה.'
+  lesson: '10.1'
+- id: free-end
+  term: { en: free end, he: קצה חופשי }
+  definition:
+    en: 'A massless sliding ring enforcing zero slope $y_x = 0$, corresponding to the $Z_2 \to 0$ limit with $r = +1$, $t = 2$, $R = 1$: complete upright reflection with the end momentarily reaching $2A$.'
+    he: 'טבעת חסרת מסה המחליקה בחופשיות ומכתיבה שיפוע אפס $y_x = 0$, המתאימה לגבול $Z_2 \to 0$ שבו $r = +1$, $t = 2$, $R = 1$: החזרה מלאה וזקופה שבה הקצה מגיע רגעית ל-$2A$.'
+  lesson: '10.1'

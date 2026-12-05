@@ -1,0 +1,554 @@
+# מאגר השאלות של שיעור 14.1 (משוואות מקסוול והגל האלקטרומגנטי).
+# שאלות הליבה Q-14.1-01 … Q-14.1-05 הן שאלות הבדיקה <Check> בשיעור;
+# המזהים, מפתחות התשובה ומיקומי המסיחים של תפיסות שגויות זהים במדויק למאגר באנגלית.
+lang: he
+chapter: 14
+questions:
+  - id: Q-14.1-01
+    type: mc
+    level: basic
+    qualitative: true
+    objectives: [OBJ-14.1-1]
+    prompt: >-
+      החל מארבע משוואות מקסוול בריק חופשי ממטענים ומזרמים, אילו שלבי גזירה מניבים את משוואת הגלים התלת-ממדית $\nabla^2\mathbf{E} = \mu_0\varepsilon_0\,\partial_t^2\mathbf{E}$ ומזהים את מהירות ההתפשטות $c = 1/\sqrt{\mu_0\varepsilon_0}$?
+    choices:
+      - text: >-
+          לוקחים רוטור של חוק פאראדיי ($\nabla\times\mathbf{E} = -\partial_t\mathbf{B}$), מפשטים $\nabla\times(\nabla\times\mathbf{E}) = \nabla(\nabla\cdot\mathbf{E}) - \nabla^2\mathbf{E}$ בעזרת חוק גאוס $\nabla\cdot\mathbf{E} = 0$, ומציבים את איבר זרם ההעתקה בחוק אמפר–מקסוול $\nabla\times\mathbf{B} = \mu_0\varepsilon_0\,\partial_t\mathbf{E}$.
+        correct: true
+        feedback: >-
+          נכון! שילוב $\nabla\times(\nabla\times\mathbf{E}) = -\nabla^2\mathbf{E}$ (כי $\nabla\cdot\mathbf{E} = 0$) עם $-\partial_t(\nabla\times\mathbf{B}) = -\mu_0\varepsilon_0\,\partial_t^2\mathbf{E}$ נותן ישירות $\nabla^2\mathbf{E} = \mu_0\varepsilon_0\,\partial_t^2\mathbf{E}$, עם $1/c^2 = \mu_0\varepsilon_0 \implies c = 1/\sqrt{\mu_0\varepsilon_0}$!
+      - text: >-
+          לוקחים רוטור של חוק פאראדיי ומציבים את חוק אמפר במצב יציב $\nabla\times\mathbf{B} = \mathbf{0}$ (בהשמטת איבר זרם ההעתקה של מקסוול $\mu_0\varepsilon_0\,\partial_t\mathbf{E}$).
+        feedback: >-
+          ללא זרם ההעתקה של מקסוול $\mu_0\varepsilon_0\,\partial_t\mathbf{E}$, מתקבלת $\nabla^2\mathbf{E} = \mathbf{0}$ (משוואת לפלס הסטטית) — אפס נגזרת בזמן ואפס גלים אלקטרומגנטיים! זרם ההעתקה הוא בדיוק האיבר הסוגר את הלולאה המזינה את עצמה בין $\mathbf{E}$ ל-$\mathbf{B}$.
+      - text: >-
+          משמיטים את חוק גאוס $\nabla\cdot\mathbf{E} = 0$ כדי שהאיבר $\nabla(\nabla\cdot\mathbf{E})$ יניע גלי דחיסה חשמליים אורכיים לאורך $\mathbf{k}$, ממש כמו גלי קול באוויר.
+        feedback: >-
+          בריק חופשי ממטענים מתקיים $\nabla\cdot\mathbf{E} = 0$ זהותית והוא מאפס את $\nabla(\nabla\cdot\mathbf{E})$, אוסר על גלי דחיסה אורכיים ומותיר גלים רוחביים טהורים בלבד!
+        misconception: MC-em-waves-are-longitudinal
+      - text: >-
+          משלבים רק את שני חוקי הדיברגנץ $\nabla\cdot\mathbf{E} = 0$ ו-$\nabla\cdot\mathbf{B} = 0$ לקבלת משוואת גלים במהירות $c = \sqrt{\mu_0\varepsilon_0}$.
+        feedback: >-
+          שני חוקי גאוס אינם כוללים נגזרות בזמן כלל (ולכן אינם יכולים לייצר התפשטות גל), וליחידות של $\sqrt{\mu_0\varepsilon_0}$ יש ממדים של $\mathrm{s\,m^{-1}} = 1/c$, ההופכי של מהירות!
+
+  - id: Q-14.1-02
+    type: numeric
+    level: basic
+    objectives: [OBJ-14.1-2, OBJ-14.1-1]
+    prompt: >-
+      מתוך ניסויים חשמליים שולחניים במעבדה חשוכה (קבל לוחות מקבילים וסלילים נושאי זרם), סטודנט מודד את מקדם החדירות החשמלית של הריק $\varepsilon_0 = 8.854 \times 10^{-12}\,\mathrm{F\,m^{-1}}$ ואת מקדם החדירות המגנטית של הריק $\mu_0 = 1.257 \times 10^{-6}\,\mathrm{N\,A^{-2}}$. חשבו את מהירות הגל האלקטרומגנטי החזויה $c = 1/\sqrt{\mu_0\varepsilon_0}$ (ביחידות של $10^8\,\mathrm{m\,s^{-1}}$).
+    answer: 2.998
+    unit: 10^8 m/s
+    tolerance: 0.03
+    correctFeedback: >-
+      כפל $\mu_0\varepsilon_0 = (1.257 \times 10^{-6})(8.854 \times 10^{-12}) = 1.1129 \times 10^{-17}\,\mathrm{s^2\,m^{-2}}$ וחישוב $1/\sqrt{\mu_0\varepsilon_0}$ נותנים $c = 2.998 \times 10^8\,\mathrm{m\,s^{-1}}$ — התאמה מדויקת למהירות האור האופטית של פיזו מתוך חשמל ומגנטיות סטטיים בלבד!
+    wrongFeedback: >-
+      כפלו תחילה את $\mu_0$ ב-$\varepsilon_0$, הוציאו שורש ריבועי והפכו ($c = 1/\sqrt{\mu_0\varepsilon_0}$), ולאחר מכן בטאו את התוצאה ביחידות של $10^8\,\mathrm{m\,s^{-1}}$.
+    commonWrong:
+      - value: 8.99
+        feedback: >-
+          $8.99$ מתקבל מ-$1/(\mu_0\varepsilon_0) = 8.99 \times 10^{16}\,\mathrm{m^2\,s^{-2}} = c^2$, ללא הוצאת השורש! הוצאת $\sqrt{8.99 \times 10^{16}}$ נותנת $2.998 \times 10^8\,\mathrm{m\,s^{-1}}$.
+      - value: 3.34
+        feedback: >-
+          $3.34 \times 10^{-9}\,\mathrm{s\,m^{-1}} = \sqrt{\mu_0\varepsilon_0}$ הוא ההופכי $1/c$! היפוך נותן $c = 2.998 \times 10^8\,\mathrm{m\,s^{-1}}$.
+      - value: 377
+        feedback: >-
+          $377\,\Omega = \sqrt{\mu_0/\varepsilon_0}$ היא עכבת הגל של הריק (חלוקת $\mu_0$ ב-$\varepsilon_0$ במקום כפל ביניהם)! חישוב $1/\sqrt{\mu_0\varepsilon_0}$ נותן $2.998 \times 10^8\,\mathrm{m\,s^{-1}}$.
+
+  - id: Q-14.1-03
+    type: mc
+    level: basic
+    qualitative: true
+    objectives: [OBJ-14.1-3]
+    prompt: >-
+      גל אלקטרומגנטי מישורי בריק מתקדם בכיוון $+\hat{\mathbf{z}}$ ($\hat{\mathbf{k}} = +\hat{\mathbf{z}}$). בנקודה וברגע מסוימים, השדה החשמלי שלו מצביע בכיוון $+\hat{\mathbf{y}}$ ($\mathbf{E} = E\,\hat{\mathbf{y}}$, $E > 0$). לאיזה כיוון מצביע $\mathbf{B}$, ואיזו משוואת מקסוול אוסרת על קיום רכיב $E_z$?
+    choices:
+      - text: >-
+          $\mathbf{B}$ מצביע לאורך $-\hat{\mathbf{x}}$ (מתוך $\mathbf{B} = (\hat{\mathbf{k}}\times\mathbf{E})/c$ עם $\hat{\mathbf{z}}\times\hat{\mathbf{y}} = -\hat{\mathbf{x}}$), וחוק גאוס $\nabla\cdot\mathbf{E} = 0$ אוסר על כל רכיב אורכי $E_z$.
+        correct: true
+        feedback: >-
+          נכון! לפי חוק פאראדיי, $\mathbf{B} = (\hat{\mathbf{k}}\times\mathbf{E})/c = (\hat{\mathbf{z}}\times\hat{\mathbf{y}})(E/c) = -(E/c)\,\hat{\mathbf{x}}$, ובדיקת ימניות מאשרת $\hat{\mathbf{y}}\times(-\hat{\mathbf{x}}) = +\hat{\mathbf{z}} = \hat{\mathbf{k}}$. וחוק גאוס $\nabla\cdot\mathbf{E} = 0 \implies \ii\mathbf{k}\cdot\mathbf{E}_0 = 0$ מאלץ $E_z = 0$ זהותית!
+      - text: >-
+          $\mathbf{B}$ מצביע לאורך $+\hat{\mathbf{x}}$ (מתוך $\mathbf{E}\times\hat{\mathbf{k}}$), וחוק גאוס $\nabla\cdot\mathbf{E} = 0$ אוסר על כל רכיב אורכי $E_z$.
+        feedback: >-
+          שימו לב לסדר המכפלה הווקטורית! חוק פאראדיי נותן $\mathbf{B} = (\hat{\mathbf{k}}\times\mathbf{E})/c$, **לא** $(\mathbf{E}\times\hat{\mathbf{k}})/c$. עם $\hat{\mathbf{k}} = +\hat{\mathbf{z}}$ ו-$\mathbf{E} \parallel +\hat{\mathbf{y}}$, מתקיים $\hat{\mathbf{z}}\times\hat{\mathbf{y}} = -\hat{\mathbf{x}}$ (כך ש-$\mathbf{E}\times\mathbf{B} \parallel +\hat{\mathbf{z}}$).
+      - text: >-
+          $\mathbf{B}$ מצביע לאורך $+\hat{\mathbf{z}}$ (מקביל ל-$\hat{\mathbf{k}}$), וגל מישורי בריק יכול לשאת גם רכיב אורכי $E_z$ כמו גל קול.
+        feedback: >-
+          לא ל-$\mathbf{E}$ ולא ל-$\mathbf{B}$ יכול להיות רכיב כלשהו לאורך $\hat{\mathbf{k}}$! הן $\nabla\cdot\mathbf{E} = 0$ והן $\nabla\cdot\mathbf{B} = 0$ מאלצות $\mathbf{k}\cdot\mathbf{E}_0 = \mathbf{k}\cdot\mathbf{B}_0 = 0$, ונועלות את $(\mathbf{E}, \mathbf{B}, \mathbf{k})$ לשלשה רוחבית ימנית ($\mathbf{B} \parallel -\hat{\mathbf{x}}$).
+        misconception: MC-em-waves-are-longitudinal
+      - text: >-
+          $\mathbf{B}$ מצביע לאורך $-\hat{\mathbf{y}}$ (בכיוון הפוך ל-$\mathbf{E}$), וחוק פאראדיי לבדו אוסר על $E_z$.
+        feedback: >-
+          $\mathbf{B} = (\hat{\mathbf{k}}\times\mathbf{E})/c$ **מאונך** במדויק ל-$\mathbf{E}$ (כאן לאורך $-\hat{\mathbf{x}}$, לא $-\hat{\mathbf{y}}$), וחוק גאוס $\nabla\cdot\mathbf{E} = 0$ הוא שאוסר על כל רכיב אורכי $E_z$!
+
+  - id: Q-14.1-04
+    type: mc
+    level: basic
+    qualitative: true
+    objectives: [OBJ-14.1-4]
+    prompt: >-
+      תרשים בספר לימוד מדגים את הגל המישורי בריק $\mathbf{E}(\mathbf{r}, t) = E_0\cos(kz - \omega t)\,\hat{\mathbf{x}}$ באמצעות ציור חיצי שדה חשמלי לאורך ציר $z$ ($x = y = 0$). גשוש ⁦A⁩ מוצב על הציר ב-$(0, 0, z_0)$, ואילו גשוש ⁦B⁩ מוצב $1.0\,\mathrm{m}$ מחוץ לציר באותו מישור רוחבי ב-$(1.0\,\mathrm{m}, 0, z_0)$. כיצד משתווה הקריאה של גשוש ⁦B⁩, $E_{\mathrm{B}}(t)$, לקריאה של גשוש ⁦A⁩, $E_{\mathrm{A}}(t)$?
+    choices:
+      - text: >-
+          $E_{\mathrm{B}}(t) = E_{\mathrm{A}}(t)$ זהותית בכל רגע ($E_{\mathrm{B}}/E_{\mathrm{A}} = 1.000$), משום שהפאזה $kz_0 - \omega t$ אינה תלויה ב-$x$ וב-$y$ על פני כל חזית הגל האינסופית $z = z_0$.
+        correct: true
+        feedback: >-
+          נכון! החצים המצוירים מייצגים **ערכי שדה** ($\mathrm{V\,m^{-1}}$), לא העתקים מרחביים הצדה לאורך תיל דק. כל נקודה בחזית הגל האינסופית $z = z_0$ חווה בדיוק את אותם $\mathbf{E}(t)$ ו-$\mathbf{B}(t)$ בו בזמן!
+      - text: >-
+          $E_{\mathrm{B}}(t) = 0$ בכל זמן, משום שהגל האלקטרומגנטי קיים רק לאורך קו החצים המצויר על ציר $z$.
+        feedback: >-
+          גל מישורי ממלא את **כל המרחב**, לא קו חד-ממדי! תרשימי ספרי לימוד דוגמים ציר אחד בלבד לשם בהירות חזותית; הזזת גשוש ב-$1.0\,\mathrm{m}$ מחוץ לציר באותו מישור $z = z_0$ משאירה את קריאתו ללא שינוי כלל ($E_{\mathrm{B}}/E_{\mathrm{A}} = 1.000$).
+        misconception: MC-em-wave-on-a-line
+      - text: >-
+          ל-$E_{\mathrm{B}}(t)$ יש אותה משרעת $E_0$ כמו לגשוש ⁦A⁩, אך היא מפגרת אחר גשוש ⁦A⁩ בזמן ב-$\Delta t = 1.0\,\mathrm{m}/c \approx 3.3\,\mathrm{ns}$.
+        feedback: >-
+          מכיוון של-$\mathbf{k} = k\,\hat{\mathbf{z}}$ יש רכיב $x$ שווה לאפס, מתקיים $\mathbf{k}\cdot\mathbf{r}_{\mathrm{B}} = kz_0 = \mathbf{k}\cdot\mathbf{r}_{\mathrm{A}}$ — שני הגשושים שוכנים בדיוק על אותה חזית גל ומתנודדים ב**אפס** פיגור זמן!
+      - text: >-
+          $E_{\mathrm{B}}(t)$ חלשה בהרבה מ-$E_{\mathrm{A}}(t)$ משום שהשדה דועך כ-$1/r^2$ עם המרחק הניצב $r$ מציר $z$ המצויר.
+        feedback: >-
+          לגל מישורי אידיאלי יש משרעת אחידה $E_0$ בכל מקום על פני כל מישור רוחבי $z = \mathrm{const}$ — הוא אינו דועך בהתרחקות מציר קואורדינטות שרירותי!
+
+  - id: Q-14.1-05
+    type: mc
+    level: basic
+    qualitative: true
+    objectives: [OBJ-14.1-5]
+    prompt: >-
+      השוו בין גל רדיו ⁦FM⁩ ($f = 100\,\mathrm{MHz}$, $\lambda = 3.0\,\mathrm{m}$) לבין קרינת ⁦X⁩ רפואית ($f = 3.0 \times 10^{18}\,\mathrm{Hz}$, $\lambda = 0.10\,\mathrm{nm}$), ששניהם מתקדמים בריק. מה משתנה על פני עשרה סדרי גודל אלה של הספקטרום האלקטרומגנטי, ומה נשאר זהה במדויק?
+    choices:
+      - text: >-
+          רק התדירות $f$, אורך הגל $\lambda = c/f$ ומספר הגל $k = 2\pi/\lambda$ משתנים; שני הגלים מצייתים ליחס הלא-נפיץ היחיד $\omega = c|\mathbf{k}|$, נעים בדיוק באותה מהירות בריק $c = 2.998 \times 10^8\,\mathrm{m\,s^{-1}}$ וחולקים את נעילת השלשה הרוחבית $B_0 = E_0/c$.
+        correct: true
+        feedback: >-
+          נכון! גלי רדיו, מיקרוגל, אור נראה וקרינת ⁦X⁩ הם ממש אותו גל מקסוול בערכים שונים של $k$ לאורך הקו הישר היחיד $\omega = c|\mathbf{k}|$ — המהירות בריק $c$ והנעילה הרוחבית $B_0 = E_0/c$ אינן משתנות לעולם!
+      - text: >-
+          קרינת ⁦X⁩ נעה בריק מהר הרבה יותר מגלי רדיו ⁦FM⁩ משום שתדירותה והאנרגיה שלה גדולות פי $3 \times 10^{10}$.
+        feedback: >-
+          תדירות גבוהה יותר אינה מגדילה לעולם את מהירות האור בריק! כל תחום בספקטרום האלקטרומגנטי מתקדם בדיוק באותה מהירות $c = 1/\sqrt{\mu_0\varepsilon_0} = 2.998 \times 10^8\,\mathrm{m\,s^{-1}}$ בחלל הריק.
+        misconception: MC-spectrum-changes-speed
+      - text: >-
+          גלי רדיו ⁦FM⁩ הם תנודות אורכיות לאורך $\mathbf{k}$, ואילו קרינת ⁦X⁩ היא תנודה רוחבית המאונכת ל-$\mathbf{k}$.
+        feedback: >-
+          חוק גאוס $\nabla\cdot\mathbf{E} = 0$ חל במידה שווה בכל תדירות, מרדיו ארוך ועד קרינת גמא — כל גל אלקטרומגנטי מישורי בריק הוא רוחבי במדויק!
+        misconception: MC-em-waves-are-longitudinal
+      - text: >-
+          שניהם נעים במהירות $c$, אך יחס משרעות השדות $B_0/E_0$ קטן פי $3 \times 10^{10}$ בקרינת ⁦X⁩ מאשר בגלי רדיו ⁦FM⁩.
+        feedback: >-
+          מחוק פאראדיי, $B_0/E_0 = |\mathbf{k}|/\omega = 1/c$ — היחס $B_0/E_0$ אינו תלוי כלל בתדירות לרוחב כל הספקטרום!
+
+  - id: Q-14.1-06
+    type: numeric
+    level: basic
+    objectives: [OBJ-14.1-3]
+    prompt: >-
+      לאור שמש ישיר בצוהריים המגיע לפני כדור הארץ יש משרעת שדה חשמלי $E_0 = 870\,\mathrm{V\,m^{-1}}$ (במודל מקומי של גל מישורי בריק עם $c = 3.00 \times 10^8\,\mathrm{m\,s^{-1}}$). מהי משרעת השדה המגנטי שלו $B_0 = E_0/c$ (ב-$\mu\mathrm{T}$)?
+    answer: 2.9
+    unit: μT
+    tolerance: 0.03
+    correctFeedback: >-
+      מנעילת המשרעת של פאראדיי, $B_0 = \dfrac{E_0}{c} = \dfrac{870\,\mathrm{V\,m^{-1}}}{3.00 \times 10^8\,\mathrm{m\,s^{-1}}} = 2.90 \times 10^{-6}\,\mathrm{T} = 2.90\,\mu\mathrm{T}$ — כ-$6\%$ מן השדה המגנטי הסטטי של כדור הארץ ($\sim 50\,\mu\mathrm{T}$)!
+    wrongFeedback: >-
+      הפעילו את נעילת המשרעת לגל מישורי בריק $B_0 = E_0/c$ עם $E_0 = 870\,\mathrm{V\,m^{-1}}$ ו-$c = 3.00 \times 10^8\,\mathrm{m\,s^{-1}}$, ואז המירו מטסלה למיקרו-טסלה ($1\,\mathrm{T} = 10^6\,\mu\mathrm{T}$).
+    commonWrong:
+      - value: 2900
+        feedback: >-
+          $2900$ הוא ב**ננו-טסלה** ($2900\,\mathrm{nT}$), לא במיקרו-טסלה! מכיוון ש-$1\,\mu\mathrm{T} = 10^{-6}\,\mathrm{T}$, מתקיים $2.90 \times 10^{-6}\,\mathrm{T} = 2.90\,\mu\mathrm{T}$.
+      - value: 0.0029
+        feedback: >-
+          $0.0029$ הוא ב**מילי-טסלה** ($0.0029\,\mathrm{mT}$), לא במיקרו-טסלה! כפל $2.90 \times 10^{-6}\,\mathrm{T}$ ב-$10^6$ נותן $2.90\,\mu\mathrm{T}$.
+      - value: 2610
+        feedback: >-
+          $2610$ כפל $870 \times 3.00$ במקום לחלק את $E_0$ ב-$c$! חלוקת $870\,\mathrm{V\,m^{-1}}$ ב-$3.00 \times 10^8\,\mathrm{m\,s^{-1}}$ מניבה $2.90\,\mu\mathrm{T}$.
+
+  - id: Q-14.1-07
+    type: mc
+    level: basic
+    qualitative: true
+    objectives: [OBJ-14.1-2]
+    prompt: >-
+      בשנת 1856 מדדו ובר וקולראוש את צירוף הקבועים החשמליים $1/\sqrt{\mu_0\varepsilon_0} \approx 3.1 \times 10^8\,\mathrm{m\,s^{-1}}$ בעזרת קבלים וסלילים, וב-1865 שם לב מקסוול שהמספר תואם למהירות האור האופטית של פיזו. מדוע הקביעה ״האור הוא גל אלקטרומגנטי״ מסווגת כ**זיהוי ניסויי** ולא כמתמטיקה טהורה, וכיצד הפכה ההגדרה המחודשת של מערכת ⁦SI⁩ ב-2019 את התפקידים ב-$c = 1/\sqrt{\mu_0\varepsilon_0}$?
+    choices:
+      - text: >-
+          משוואות מקסוול הוכיחו מתמטית רק שגלים אלקטרומגנטיים נעים ב-$1/\sqrt{\mu_0\varepsilon_0}$; הזיהוי ש**האור** הוא אותו גל נשען על התאמה ניסויית לפיזו (ולאחר מכן לגלי הרדיו העומדים של הרץ ב-1887). מאז 2019, $c = 299\,792\,458\,\mathrm{m\,s^{-1}}$ מדויקת בהגדרה בעוד $\mu_0$ ו-$\varepsilon_0$ נושאים את אי-הוודאות הניסויית.
+        correct: true
+        feedback: >-
+          נכון! המתמטיקה חוזה $v_{\mathrm{EM}} = 1/\sqrt{\mu_0\varepsilon_0}$; הניסוי (ובר–קולראוש, פיזו, הרץ) סוגר את הזיהוי שהאור **הוא** גל אלקטרומגנטי. כיום אותה משוואה בדיוק פועלת בכיוון ההפוך: $c$ מגדירה את המטר במדויק, ו-$\mu_0$ (יחד עם $\varepsilon_0 = 1/(\mu_0 c^2)$) נמדד!
+      - text: >-
+          המתמטיקה הטהורה לבדה הוכיחה שהאור הוא גל אלקטרומגנטי ללא צורך בשום מדידה אופטית של מהירותו, ובמערכת ⁦SI⁩ של 2019 הקבוע $\mu_0$ נשאר מדויק בעוד $c$ נמדדת בניסוי.
+        feedback: >-
+          ללא מדידת מהירות האור (פיזו) או יצירת גלים אלקטרומגנטיים ישירות (הרץ), המתמטיקה של מקסוול לא יכלה לדעת שהאור הנראה שייך לאותה תופעה! ובמערכת ⁦SI⁩ של 2019 דווקא $c$ מדויקת ו-$\mu_0$ נמדד (לא להיפך).
+      - text: >-
+          ההתאמה עבדה רק עבור אור נראה צהוב משום ש-$\mu_0$ ו-$\varepsilon_0$ משתנים עם התדירות ומעניקים לגלי רדיו ולקרינת ⁦X⁩ מהירויות שונות בריק.
+        feedback: >-
+          $\mu_0$ ו-$\varepsilon_0$ הם קבועי יסוד של החלל הריק, בלתי תלויים לחלוטין בתדירות — כל תחום מרדיו ועד קרינת גמא מתקדם בדיוק באותה מהירות $c = 1/\sqrt{\mu_0\varepsilon_0}$!
+        misconception: MC-spectrum-changes-speed
+      - text: >-
+          הסלילים של ובר וקולראוש שיגרו קו דק של אור נראה לאורך ציר התיל, כך שרק גלאים ישירות על אותו ציר יכלו לאמת את מהירות מקסוול.
+        feedback: >-
+          ובר וקולראוש כלל לא יצרו אור — הם מדדו יחסי מטען וזרם סטטיים/כמעט-סטטיים — וגלים אלקטרומגנטיים ממלאים מרחב תלת-ממדי ולא חיים על קו יחיד!
+        misconception: MC-em-wave-on-a-line
+
+  - id: Q-14.1-08
+    type: numeric
+    level: basic
+    objectives: [OBJ-14.1-5]
+    prompt: >-
+      תנור מיקרוגל ביתי ונתב ⁦Wi-Fi⁩ פולטים שניהם גלים אלקטרומגנטיים באוויר ($v \approx c = 3.00 \times 10^8\,\mathrm{m\,s^{-1}}$) בתדירות $f = 2.45\,\mathrm{GHz}$. מהו אורך הגל $\lambda = c/f$ של קרינה זו (ב-$\mathrm{cm}$)?
+    answer: 12.2
+    unit: cm
+    tolerance: 0.03
+    correctFeedback: >-
+      מתוך $\lambda = \dfrac{c}{f} = \dfrac{3.00 \times 10^8\,\mathrm{m\,s^{-1}}}{2.45 \times 10^9\,\mathrm{s^{-1}}} = 0.1224\,\mathrm{m} = 12.2\,\mathrm{cm}$ (ולכן הנקודות החמות הנמסות בתנור מיקרוגל מרוחקות חצי אורך גל זו מזו, ב-$\lambda/2 \approx 6.1\,\mathrm{cm}$!).
+    wrongFeedback: >-
+      השתמשו ב-$\lambda = c/f$ עם $c = 3.00 \times 10^8\,\mathrm{m\,s^{-1}}$ ו-$f = 2.45 \times 10^9\,\mathrm{Hz}$, ואז המירו מטרים לסנטימטרים.
+    commonWrong:
+      - value: 0.122
+        feedback: >-
+          $0.122$ הוא אורך הגל ב**מטרים** ($0.122\,\mathrm{m}$), לא בסנטימטרים! כפל ב-$100$ נותן $12.2\,\mathrm{cm}$.
+      - value: 6.12
+        feedback: >-
+          $6.12\,\mathrm{cm}$ הוא **חצי** אורך גל ($\lambda/2$, המרחק בין נקודות חמות בגל עומד), לא אורך הגל המלא $\lambda = 12.2\,\mathrm{cm}$!
+      - value: 8.17
+        feedback: >-
+          $8.17\,\mathrm{m^{-1}} = f/c$ הפך את הנוסחה (חישוב $1/\lambda$ במקום $\lambda$)! חלוקת $c$ ב-$f$ נותנת $0.122\,\mathrm{m} = 12.2\,\mathrm{cm}$.
+
+  - id: Q-14.1-09
+    type: twotier
+    level: mid
+    qualitative: true
+    objectives: [OBJ-14.1-3, OBJ-14.1-1]
+    prompt: >-
+      האם לגל אלקטרומגנטי מישורי חד-צבעי $\mathbf{E}(\mathbf{r}, t) = \mathbf{E}_0\cos(\mathbf{k}\cdot\mathbf{r} - \omega t)$ המתקדם בריק חופשי ממטענים יכול להיות רכיב שדה חשמלי שונה מאפס המקביל ל-$\mathbf{k}$ (רכיב אורכי, כמו בגלי לחץ אקוסטיים באוויר)?
+    choices:
+      - text: >-
+          לא — גל אלקטרומגנטי מישורי בריק הוא **רוחבי** במדויק ($\mathbf{k}\cdot\mathbf{E}_0 = 0$ ו-$\mathbf{k}\cdot\mathbf{B}_0 = 0$); לא ל-$\mathbf{E}$ ולא ל-$\mathbf{B}$ יכול להיות רכיב כלשהו לאורך $\mathbf{k}$.
+        correct: true
+        feedback: >-
+          נכון! הן $\mathbf{E}_0$ והן $\mathbf{B}_0$ שוכנים אך ורק במישור הדו-ממדי המאונך ל-$\mathbf{k}$ (מה שמותיר בדיוק שני כיווני קיטוב בלתי תלויים, שייחקרו בחלק ⁦VII⁩!).
+      - text: >-
+          כן — ממש כמו גלי קול באוויר, $\mathbf{E}$ יכול להתנודד קדימה ואחורה לאורך $\mathbf{k}$ בעוד $\mathbf{B}$ מתנודד במאונך.
+        feedback: >-
+          לגלי קול באוויר אין אילוץ של דיברגנץ אפס על מהירות הזורם, ואילו גלים אלקטרומגנטיים בריק מצייתים ל-$\nabla\cdot\mathbf{E} = 0$, האוסר לחלוטין על כל רכיב אורכי!
+        misconception: MC-em-waves-are-longitudinal
+      - text: >-
+          רק בתדירויות רדיו נמוכות; אור נראה וקרינת ⁦X⁩ בתדירויות גבוהות נעשים רוחביים במדויק.
+        feedback: >-
+          רוחביות ($\mathbf{k}\cdot\mathbf{E}_0 = 0$) מתקיימת זהותית לכל מספר גל שונה מאפס $|\mathbf{k}| > 0$, מגלי רדיו ארוכים ועד קרינת גמא!
+        misconception: MC-em-waves-are-longitudinal
+    reasonPrompt: >-
+      איזו ממשוואות מקסוול בריק אוסרת ישירות על קיום רכיב שדה חשמלי אורכי, וכיצד?
+    reasons:
+      - text: >-
+          חוק גאוס בריק חופשי ממטענים, $\nabla\cdot\mathbf{E} = 0$: החלפת $\nabla \to \ii\mathbf{k}$ בניחוש הגל המישורי מניבה $\ii(\mathbf{k}\cdot\mathbf{E}_0) = 0$, המאלצת מיד $\mathbf{E}_0 \perp \mathbf{k}$ (ובאופן זהה $\nabla\cdot\mathbf{B} = 0$ מאלץ $\mathbf{B}_0 \perp \mathbf{k}$).
+        correct: true
+        feedback: >-
+          בדיוק! בשורה אחת, $\nabla\cdot\mathbf{E} = 0$ מחסל את הרכיב האורכי $\hat{\mathbf{k}}\cdot\mathbf{E}_0$, בעוד חוק פאראדיי נועל את $\mathbf{B}_0 = (\hat{\mathbf{k}}\times\mathbf{E}_0)/c$ במאונך הן ל-$\mathbf{k}$ והן ל-$\mathbf{E}_0$.
+      - text: >-
+          רק חוק אמפר במצב יציב ללא זרם העתקה אוסר זאת, משום שזרמים סטטיים אינם יכולים לזרום לאורך $\mathbf{k}$.
+        feedback: >-
+          ללא זרם ההעתקה אין גלים אלקטרומגנטיים בריק כלל! חוק גאוס $\nabla\cdot\mathbf{E} = 0$ הוא שכופה $\mathbf{k}\cdot\mathbf{E}_0 = 0$.
+      - text: >-
+          משום שחיצי השדה החשמלי הם קפיצים מכניים היוצאים הצדה מקו קרן יחיד, ולכן אינם יכולים להימתח קדימה לאורך הקרן.
+        feedback: >-
+          חיצי השדה החשמלי אינם קפיצים מכניים ואינם חיים על קו יחיד — רוחביות היא מסקנה מתמטית מדויקת מ-$\nabla\cdot\mathbf{E} = 0$ בחלל חופשי ממטענים!
+
+  - id: Q-14.1-10
+    type: numeric
+    level: mid
+    objectives: [OBJ-14.1-4]
+    prompt: >-
+      לגל אלקטרומגנטי מישורי בריק יש שדה חשמלי
+      $$\mathbf{E}(\mathbf{r}, t) = E_0\,\hat{\mathbf{y}}\,\cos\!\left(3.0\,x + 4.0\,z - \omega t\right),$$
+      כאשר $x$ ו-$z$ נמדדים במטרים (כך ש-$k_x = 3.0\,\mathrm{rad\,m^{-1}}$ ו-$k_z = 4.0\,\mathrm{rad\,m^{-1}}$). בקירוב $c = 3.00 \times 10^8\,\mathrm{m\,s^{-1}}$, מהי התדירות הזוויתית $\omega$ (ביחידות של $10^9\,\mathrm{rad\,s^{-1}}$) הנדרשת לפי משוואות מקסוול?
+    answer: 1.5
+    unit: 10^9 rad/s
+    tolerance: 0.03
+    correctFeedback: >-
+      לווקטור הגל התלת-ממדי $\mathbf{k} = (3.0\,\hat{\mathbf{x}} + 4.0\,\hat{\mathbf{z}})\,\mathrm{rad\,m^{-1}}$ יש גודל $|\mathbf{k}| = \sqrt{3.0^2 + 4.0^2} = 5.0\,\mathrm{rad\,m^{-1}}$. מיחס הנפיצה בריק $\omega = c|\mathbf{k}|$ מקבלים $\omega = (3.00 \times 10^8\,\mathrm{m\,s^{-1}})(5.0\,\mathrm{rad\,m^{-1}}) = 1.50 \times 10^9\,\mathrm{rad\,s^{-1}}$!
+    wrongFeedback: >-
+      מצאו תחילה את גודל וקטור הגל התלת-ממדי $|\mathbf{k}| = \sqrt{k_x^2 + k_y^2 + k_z^2}$, ואז כפלו ב-$c = 3.00 \times 10^8\,\mathrm{m\,s^{-1}}$ לקבלת $\omega = c|\mathbf{k}|$ ביחידות של $10^9\,\mathrm{rad\,s^{-1}}$.
+    commonWrong:
+      - value: 2.1
+        feedback: >-
+          $2.1 \times 10^9\,\mathrm{rad\,s^{-1}}$ חיבר $k_x + k_z = 7.0\,\mathrm{rad\,m^{-1}}$ ליניארית במקום לחשב את אורך הווקטור $|\mathbf{k}| = \sqrt{3.0^2 + 4.0^2} = 5.0\,\mathrm{rad\,m^{-1}}$! כפל $5.0$ ב-$c$ נותן $1.50 \times 10^9\,\mathrm{rad\,s^{-1}}$.
+      - value: 1.2
+        feedback: >-
+          $1.2 \times 10^9\,\mathrm{rad\,s^{-1}}$ השתמש רק ב-$k_z = 4.0\,\mathrm{rad\,m^{-1}}$ והתעלם מ-$k_x = 3.0\,\mathrm{rad\,m^{-1}}$! עם $|\mathbf{k}| = 5.0\,\mathrm{rad\,m^{-1}}$, מתקיים $\omega = 1.50 \times 10^9\,\mathrm{rad\,s^{-1}}$.
+      - value: 0.239
+        feedback: >-
+          $0.239 \times 10^9\,\mathrm{Hz}$ ($239\,\mathrm{MHz}$) היא התדירות המחזורית $f = \omega/(2\pi)$, לא התדירות הזוויתית $\omega = c|\mathbf{k}| = 1.50 \times 10^9\,\mathrm{rad\,s^{-1}}$!
+
+  - id: Q-14.1-11
+    type: multi
+    level: mid
+    qualitative: true
+    objectives: [OBJ-14.1-3, OBJ-14.1-4]
+    prompt: >-
+      נתבונן בגל אלקטרומגנטי מישורי חד-צבעי בריק, $\mathbf{E}(\mathbf{r}, t) = \mathbf{E}_0\cos(\mathbf{k}\cdot\mathbf{r} - \omega t)$ ו-$\mathbf{B}(\mathbf{r}, t) = \mathbf{B}_0\cos(\mathbf{k}\cdot\mathbf{r} - \omega t)$, כאשר $\mathbf{E}_0$ ו-$\mathbf{B}_0$ ממשיים ושונים מאפס. אילו מן ההיגדים הבאים **נכונים**?
+    choices:
+      - text: >-
+          $\mathbf{E}$ ו-$\mathbf{B}$ מתנודדים **במופע זהה** בכל מקום (מגיעים לשיאיהם ולאפסיהם בו בזמן) עם משרעות נעולות $|\mathbf{B}_0| = |\mathbf{E}_0|/c$.
+        correct: true
+        feedback: >-
+          נכון! מכיוון של-$\mathbf{B}_0 = (\hat{\mathbf{k}}\times\mathbf{E}_0)/c$ יש מקדם פרופורציה ממשי וחיובי $1/c$, השדות $\mathbf{E}$ ו-$\mathbf{B}$ מתנודדים יחד באותו מופע עם $|\mathbf{B}_0| = |\mathbf{E}_0|/c$.
+      - text: >-
+          השלשה $(\mathbf{E}, \mathbf{B}, \mathbf{k})$ מאונכת הדדית וימנית במדויק: $\mathbf{k}\cdot\mathbf{E}_0 = \mathbf{k}\cdot\mathbf{B}_0 = \mathbf{E}_0\cdot\mathbf{B}_0 = 0$ ו-$\mathbf{E}_0\times\mathbf{B}_0 \parallel +\hat{\mathbf{k}}$.
+        correct: true
+        feedback: >-
+          נכון! חוקי גאוס כופים רוחביות וחוק פאראדיי כופה $\mathbf{B}_0 = (\hat{\mathbf{k}}\times\mathbf{E}_0)/c$, מה שנועל את שלושת הווקטורים לשלשה ימנית קשיחה.
+      - text: >-
+          כל נקודה השוכנת על חזית גל $\mathbf{k}\cdot\mathbf{r} = \mathrm{const}$ חווה בדיוק את אותם $\mathbf{E}(t)$ ו-$\mathbf{B}(t)$, ומישורים אינסופיים אלה מתקדמים לאורך $\hat{\mathbf{k}}$ במהירות $c = \omega/|\mathbf{k}|$.
+        correct: true
+        feedback: >-
+          נכון! דרישת $\mathrm{d}(\mathbf{k}\cdot\mathbf{r} - \omega t) = 0$ לאורך $\hat{\mathbf{k}}$ נותנת $\mathrm{d}r_\parallel/\mathrm{d}t = \omega/|\mathbf{k}| = c$, בעוד תנועה במאונך ל-$\mathbf{k}$ משאירה את $\mathbf{k}\cdot\mathbf{r}$ ללא שינוי.
+      - text: >-
+          החצים המצוירים עבור $\mathbf{E}$ מייצגים העתקים פיזיים הצדה של חלקיקי אתר לאורך קו קרן יחיד, ולכן הגל מתאפס מחוץ לאותו קו.
+        correct: false
+        feedback: >-
+          לא נכון! שום דבר חומרי אינו נע הצדה, אין אתר, והחצים מייצגים ערכי שדה ($\mathrm{V\,m^{-1}}$) הממלאים כל נקודה במרחב התלת-ממדי באופן אחיד על פני כל חזית גל!
+        misconception: MC-em-wave-on-a-line
+
+  - id: Q-14.1-12
+    type: rank
+    level: mid
+    qualitative: true
+    objectives: [OBJ-14.1-5]
+    prompt: >-
+      ארבעה גלים אלקטרומגנטיים חד-צבעיים מתקדמים בריק ($c = 3.00 \times 10^8\,\mathrm{m\,s^{-1}}$), וכל אחד מהם מוגדר בפרמטר שונה לאורך $\omega = c|\mathbf{k}|$. דרגו את ארבעת הגלים לפי **אורך הגל $\lambda$** מן ה**ארוך** ביותר אל ה**קצר** ביותר, וצמדו בשוויון גלים בעלי אורך גל זהה בדיוק.
+    items:
+      - id: w1
+        label: >-
+          גל רדיו ⁦FM⁩ בתדירות מחזורית $f = 100\,\mathrm{MHz}$
+      - id: w2
+        label: >-
+          אלומת לייזר ירוקה בעלת מספר גל $k = 4\pi \times 10^6\,\mathrm{rad\,m^{-1}}$
+      - id: w3
+        label: >-
+          גל בתחום הנראה בעל תדירות זוויתית $\omega = 1.2\pi \times 10^{15}\,\mathrm{rad\,s^{-1}}$
+      - id: w4
+        label: >-
+          קרינת ⁦X⁩ רפואית בתדירות מחזורית $f = 3.0 \times 10^{18}\,\mathrm{Hz}$
+    order:
+      - w1
+      - [w2, w3]
+      - w4
+    correctFeedback: >-
+      מדויק! המרת כל הארבעה לאורך גל באמצעות $\omega = ck$ ו-$\lambda = 2\pi/k = c/f$: ⁦w1⁩ נותן $\lambda = 3.00\,\mathrm{m}$; ⁦w2⁩ נותן $\lambda = 2\pi/(4\pi\times 10^6) = 500\,\mathrm{nm}$ ו-⁦w3⁩ נותן $k = \omega/c = 4\pi\times 10^6\,\mathrm{rad\,m^{-1}} \implies \lambda = 500\,\mathrm{nm}$ (שוויון מדויק!); ו-⁦w4⁩ נותן $\lambda = 0.10\,\mathrm{nm}$ — על פני יותר מ-10 סדרי גודל בעוד כל הארבעה חולקים בדיוק את אותה מהירות בריק $c$!
+    wrongFeedback: >-
+      המירו כל גל לאורך הגל שלו $\lambda$ בעזרת $\lambda = c/f = 2\pi/k = 2\pi c/\omega$ (עם $c = 3.00 \times 10^8\,\mathrm{m\,s^{-1}}$), ובדקו בזהירות אם יש שוויון בתחום האור הנראה!
+
+  - id: Q-14.1-13
+    type: twotier
+    level: mid
+    qualitative: true
+    objectives: [OBJ-14.1-5, OBJ-14.1-4]
+    prompt: >-
+      פיצוץ קוסמי רחוק במרחק $10{,}000$ שנות אור פולט בו בזמן הבזק של קרינת ⁦X⁩ קשה ($\lambda = 0.05\,\mathrm{nm}$), אור נראה ירוק ($\lambda = 500\,\mathrm{nm}$) וגלי רדיו ($\lambda = 21\,\mathrm{cm}$) דרך הריק הבין-גלקטי לעבר כדור הארץ. בהזנחת חומר דליל בדרך, איזה אות מגיע לכדור הארץ ראשון?
+    choices:
+      - text: >-
+          כל שלושת התחומים מגיעים **בו בזמן**, משום שכל גל אלקטרומגנטי מתקדם בריק בדיוק באותה מהירות $c = 1/\sqrt{\mu_0\varepsilon_0}$.
+        correct: true
+        feedback: >-
+          נכון! על פני יותר מ-20 סדרי גודל בתדירות, החלל הריק חסר נפיצה לחלוטין: קרינת ⁦X⁩, אור נראה וגלי רדיו חוצים $10{,}000$ שנות אור בצעד אחד במהירות $c$!
+      - text: >-
+          קרינת ⁦X⁩ קשה מגיעה ראשונה, אור נראה שני וגלי רדיו אחרונים, משום שגלים בתדירות גבוהה נעים בריק מהר יותר.
+        feedback: >-
+          תדירות גבוהה יותר משנה את אנרגיית הפוטון ואת אורך הגל, **לעולם לא** את המהירות בריק! כל שלושת התחומים מצייתים ל-$\omega = c|\mathbf{k}|$ באותה מהירות קבועה $c$.
+        misconception: MC-spectrum-changes-speed
+      - text: >-
+          גלי רדיו מגיעים ראשונים וקרינת ⁦X⁩ קשה אחרונה, משום שאורכי גל ארוכים מחליקים בריק מהר יותר מאורכי גל קצרים.
+        feedback: >-
+          אורכי גל ארוכים עוקפים קצרים במים עמוקים ($\omega = \sqrt{gk}$), **לא** בריק! החלל הריק מציית ל-$\omega = c|\mathbf{k}|$, המעניק מהירות זהה $c$ לכל אורך גל.
+        misconception: MC-spectrum-changes-speed
+    reasonPrompt: >-
+      מדוע משוואת הגלים בריק מבטיחה בדיוק את אותה מהירות התפשטות לגלי רדיו, לאור נראה ולקרינת ⁦X⁩?
+    reasons:
+      - text: >-
+          הצבת גלים מישוריים ב-$\nabla^2\mathbf{E} = \mu_0\varepsilon_0\,\partial_t^2\mathbf{E}$ כופה את היחס הליניארי הלא-נפיץ $\omega = c|\mathbf{k}|$, כך ש-$v_{\mathrm{p}} = \omega/|\mathbf{k}| = v_{\mathrm{g}} = \mathrm{d}\omega/\mathrm{d}|\mathbf{k}| = c = 1/\sqrt{\mu_0\varepsilon_0}$ זהה בכל תדירות.
+        correct: true
+        feedback: >-
+          בדיוק! מכיוון ש-$\omega(k) = ck$ הוא קו ישר דרך הראשית ($\omega''(k) = 0$), הן מהירות הפאזה והן מהירות החבורה שוות ל-$c$ לאורך כל הספקטרום האלקטרומגנטי.
+      - text: >-
+          משום שכוח הכבידה מושך את קרינת ⁦X⁩ לאחור כדי שתתאים למהירות גלי הרדיו בחלל הבין-גלקטי.
+        feedback: >-
+          אין צורך בכבידה כלל — משוואות מקסוול בריק לבדן מקבעות $\omega = c|\mathbf{k}|$ זהותית בכל תדירות!
+      - text: >-
+          משום שמרגע שגל אלקטרומגנטי עוזב את המקור שלו, אורך הגל שלו נמתח לאורך גל ריק אוניברסלי יחיד.
+        feedback: >-
+          גלי רדיו ($\sim 21\,\mathrm{cm}$), אור נראה ($\sim 500\,\mathrm{nm}$) וקרינת ⁦X⁩ ($\sim 0.05\,\mathrm{nm}$) שומרים על אורכי הגל השונים לחלוטין שלהם לכל אורך המעוף — מה שמשותף להם הוא המהירות $c$!
+
+  - id: Q-14.1-14
+    type: numeric
+    level: mid
+    objectives: [OBJ-14.1-2]
+    prompt: >-
+      במעבדת ובר–קולראוש שולחנית מודרנית, סטודנטים מודדים באופן בלתי תלוי את $\varepsilon_0$ באי-ודאות יחסית $\sigma_{\varepsilon}/\varepsilon_0 = 2.4\%$ (מקבל לוחות מקבילים) ואת $\mu_0$ ב-$\sigma_{\mu}/\mu_0 = 1.8\%$ (מסלילים מקבילים נושאי זרם). בעזרת $c = (\mu_0\varepsilon_0)^{-1/2}$ וחיבור ריבועי של אי-ודאויות בלתי תלויות, מהי אי-הוודאות היחסית המתקבלת $\sigma_c/c$ במהירות האור המוסקת (ב-$\%$)?
+    answer: 1.5
+    unit: '%'
+    tolerance: 0.03
+    correctFeedback: >-
+      מתוך $c = \mu_0^{-1/2}\varepsilon_0^{-1/2}$, אי-ודאויות יחסיות בלתי תלויות נגררות לפי $\dfrac{\sigma_c}{c} = \dfrac{1}{2}\sqrt{\left(\dfrac{\sigma_{\mu}}{\mu_0}\right)^2 + \left(\dfrac{\sigma_{\varepsilon}}{\varepsilon_0}\right)^2} = \dfrac{1}{2}\sqrt{(1.8\%)^2 + (2.4\%)^2} = \dfrac{3.0\%}{2} = 1.5\%$ — השורש הריבועי חוצה את השגיאה היחסית המשולבת!
+    wrongFeedback: >-
+      עבור $c = (\mu_0\varepsilon_0)^{-1/2}$, הפעילו $\dfrac{\sigma_c}{c} = \dfrac{1}{2}\sqrt{(\sigma_\mu/\mu_0)^2 + (\sigma_\varepsilon/\varepsilon_0)^2}$ (זכרו הן את החיבור הריבועי והן את הגורם $1/2$ מן המעריך $-1/2$).
+    commonWrong:
+      - value: 3
+        feedback: >-
+          $3.0\% = \sqrt{(1.8\%)^2 + (2.4\%)^2}$ השמיט את הגורם $1/2$ מן המעריך $-1/2$ ב-$c = (\mu_0\varepsilon_0)^{-1/2}$! חלוקה ב-$2$ נותנת $1.5\%$.
+      - value: 2.1
+        feedback: >-
+          $2.1\% = \tfrac12(2.4\% + 1.8\%)$ חיבר את שתי אי-הוודאויות הבלתי תלויות ליניארית במקום בחיבור ריבועי! חישוב $\sqrt{1.8^2 + 2.4^2} = 3.0\%$ וחלוקה ב-$2$ נותנים $1.5\%$.
+      - value: 4.2
+        feedback: >-
+          $4.2\% = 2.4\% + 1.8\%$ חיבר את אי-הוודאויות ליניארית **וגם** שכח את הגורם $1/2$! חיבור ריבועי עם הגורם $1/2$ נותן $1.5\%$.
+
+  - id: Q-14.1-15
+    type: numeric
+    level: mid
+    objectives: [OBJ-14.1-3]
+    prompt: >-
+      גל אלקטרומגנטי מישורי חד-צבעי בריק מתקדם לאורך וקטור היחידה הנטוי $\hat{\mathbf{k}} = \tfrac{3}{5}\hat{\mathbf{x}} + \tfrac{4}{5}\hat{\mathbf{z}}$ עם משרעת שדה חשמלי ממשית $\mathbf{E}_0 = (600\,\mathrm{V\,m^{-1}})\,\hat{\mathbf{y}}$ (קחו $c = 3.00 \times 10^8\,\mathrm{m\,s^{-1}}$). בעזרת $\mathbf{B}_0 = (\hat{\mathbf{k}}\times\mathbf{E}_0)/c$, חשבו את רכיב ה-$x$, $B_{0x}$, של משרעת השדה המגנטי (ב-$\mu\mathrm{T}$, כולל סימן).
+    answer: -1.6
+    unit: μT
+    tolerance: 0.03
+    correctFeedback: >-
+      חישוב המכפלה הווקטורית: $\hat{\mathbf{k}}\times\hat{\mathbf{y}} = \tfrac{3}{5}(\hat{\mathbf{x}}\times\hat{\mathbf{y}}) + \tfrac{4}{5}(\hat{\mathbf{z}}\times\hat{\mathbf{y}}) = -\tfrac{4}{5}\hat{\mathbf{x}} + \tfrac{3}{5}\hat{\mathbf{z}}$. עם $E_0/c = 600/(3.00 \times 10^8) = 2.00\,\mu\mathrm{T}$, מקבלים $\mathbf{B}_0 = (-1.60\,\hat{\mathbf{x}} + 1.20\,\hat{\mathbf{z}})\,\mu\mathrm{T}$, ולכן $B_{0x} = -1.60\,\mu\mathrm{T}$!
+    wrongFeedback: >-
+      חשבו $\hat{\mathbf{k}}\times\mathbf{E}_0$ בעזרת $\hat{\mathbf{x}}\times\hat{\mathbf{y}} = +\hat{\mathbf{z}}$ ו-$\hat{\mathbf{z}}\times\hat{\mathbf{y}} = -\hat{\mathbf{x}}$, חלקו ב-$c = 3.00 \times 10^8\,\mathrm{m\,s^{-1}}$, וקראו את רכיב ה-$x$ ב-$\mu\mathrm{T}$ (כולל סימן המינוס!).
+    commonWrong:
+      - value: 1.6
+        feedback: >-
+          $+1.60\,\mu\mathrm{T}$ הוא בסימן הפוך (מחישוב $\mathbf{E}_0\times\hat{\mathbf{k}}$ במקום $\hat{\mathbf{k}}\times\mathbf{E}_0$)! מכיוון ש-$\hat{\mathbf{z}}\times\hat{\mathbf{y}} = -\hat{\mathbf{x}}$, מתקיים $B_{0x} = -1.60\,\mu\mathrm{T}$.
+      - value: 1.2
+        feedback: >-
+          $+1.20\,\mu\mathrm{T}$ הוא **רכיב ה-$z$**, $B_{0z} = \tfrac{3}{5}(2.00\,\mu\mathrm{T})$, לא רכיב ה-$x$, $B_{0x} = -\tfrac{4}{5}(2.00\,\mu\mathrm{T}) = -1.60\,\mu\mathrm{T}$!
+      - value: 2
+        feedback: >-
+          $2.00\,\mu\mathrm{T}$ הוא הגודל הכולל $|\mathbf{B}_0| = E_0/c$! הטלה על ציר $x$ מתוך $\hat{\mathbf{k}}\times\hat{\mathbf{y}} = -\tfrac{4}{5}\hat{\mathbf{x}} + \tfrac{3}{5}\hat{\mathbf{z}}$ נותנת $B_{0x} = -1.60\,\mu\mathrm{T}$.
+
+  - id: Q-14.1-16
+    type: numeric
+    level: bagrut
+    objectives: [OBJ-14.1-4, OBJ-14.1-5]
+    prompt: >-
+      בשחזור ביתי של ניסוי הגלים העומדים של הרץ מ-1887, תלמידה מוציאה את הצלחת המסתובבת מתנור מיקרוגל הפועל ב-$f = 2.45\,\mathrm{GHz}$ ומחממת חפיסת שוקולד עד שמופיעות נקודות התכה חמות בבטנים סמוכות של השדה החשמלי, במרחק מדוד $d = 6.10\,\mathrm{cm}$ זו מזו. איזו מהירות אור $c_{\mathrm{exp}}$ (ביחידות של $10^8\,\mathrm{m\,s^{-1}}$) מודד ניסוי זה?
+    answer: 2.99
+    unit: 10^8 m/s
+    tolerance: 0.03
+    correctFeedback: >-
+      בטנים סמוכות בגל עומד מופרדות בחצי אורך גל ($d = \lambda/2$), כך ש-$\lambda = 2d = 2(0.0610\,\mathrm{m}) = 0.1220\,\mathrm{m}$. כפל ב-$f = 2.45 \times 10^9\,\mathrm{Hz}$ נותן $c_{\mathrm{exp}} = f\lambda = 2fd = 2.989 \times 10^8 \approx 2.99 \times 10^8\,\mathrm{m\,s^{-1}}$ — בסטייה של פחות מ-$0.3\%$ מ-$c$!
+    wrongFeedback: >-
+      זכרו שבטנים סמוכות בגל עומד מרוחקות $d = \lambda/2$ (לא $\lambda$), ולכן $c_{\mathrm{exp}} = 2fd$ עם $d$ מומר למטרים.
+    commonWrong:
+      - value: 1.49
+        feedback: >-
+          $1.49 \times 10^8\,\mathrm{m\,s^{-1}} = f d$ החליף את המרווח בין הנקודות החמות $d = \lambda/2$ באורך גל מלא $\lambda$! הכפלה ב-$2$ נותנת $c_{\mathrm{exp}} = 2fd = 2.99 \times 10^8\,\mathrm{m\,s^{-1}}$.
+      - value: 5.98
+        feedback: >-
+          $5.98 \times 10^8\,\mathrm{m\,s^{-1}} = 4fd$ כפל את $d$ ב-$4$ במקום ב-$2$! מכיוון שבטנים סמוכות מרוחקות $\lambda/2$, מתקיים $\lambda = 2d$ ו-$c_{\mathrm{exp}} = 2.99 \times 10^8\,\mathrm{m\,s^{-1}}$.
+      - value: 299
+        feedback: >-
+          $299$ שכח להמיר $d = 6.10\,\mathrm{cm}$ למטרים ($0.0610\,\mathrm{m}$)! המרה למטרים נותנת $2.99 \times 10^8\,\mathrm{m\,s^{-1}}$.
+
+  - id: Q-14.1-17
+    type: numeric
+    level: bagrut
+    objectives: [OBJ-14.1-4]
+    prompt: >-
+      לגל אלקטרומגנטי מישורי בריק יש וקטור גל תלת-ממדי $\mathbf{k} = (3.0\,\hat{\mathbf{x}} + 4.0\,\hat{\mathbf{z}})\,\mathrm{rad\,m^{-1}}$. גשוש 1 ממוקם בראשית $\mathbf{r}_1 = (0, 0, 0)$, וגשוש 2 ממוקם ב-$\mathbf{r}_2 = (0.80\,\mathrm{m}, 2.00\,\mathrm{m}, 0.15\,\mathrm{m})$. מהו גודל הפרש הפאזה המרחבי $|\Delta\phi| = |\mathbf{k}\cdot(\mathbf{r}_2 - \mathbf{r}_1)|$ בין שני הגשושים (ב-$\mathrm{rad}$)?
+    answer: 3
+    unit: rad
+    tolerance: 0.03
+    correctFeedback: >-
+      חישוב ישיר של המכפלה הסקלרית: $\Delta\phi = \mathbf{k}\cdot\mathbf{r}_2 = (3.0)(0.80) + (0)(2.00) + (4.0)(0.15) = 2.40 + 0 + 0.60 = 3.00\,\mathrm{rad}$! שימו לב שההזזה של $2.00\,\mathrm{m}$ לאורך $y$ שוכנת כולה בתוך חזית גל ($k_y = 0$) ותורמת אפס להפרש הפאזה.
+    wrongFeedback: >-
+      חשבו את המכפלה הסקלרית התלת-ממדית $\Delta\phi = \mathbf{k}\cdot(\mathbf{r}_2 - \mathbf{r}_1) = k_x x_2 + k_y y_2 + k_z z_2$ — זכרו שהזזה במאונך ל-$\mathbf{k}$ אינה מוסיפה פאזה כלל!
+    commonWrong:
+      - value: 10.8
+        feedback: >-
+          $10.8\,\mathrm{rad} = |\mathbf{k}|\,|\mathbf{r}_2|$ כפל את אורכי הווקטורים המלאים במקום לחשב את המכפלה הסקלרית $\mathbf{k}\cdot\mathbf{r}_2$! הזזה לאורך $y$ (במאונך ל-$\mathbf{k}$) תורמת אפס פאזה, ומותירה $\Delta\phi = 3.00\,\mathrm{rad}$.
+      - value: 4.07
+        feedback: >-
+          $4.07\,\mathrm{rad} = |\mathbf{k}|\sqrt{x_2^2 + z_2^2}$ התעלם מן הזווית שבין $(x_2, z_2)$ ל-$(k_x, k_z)$! המכפלה הסקלרית המדויקת $k_x x_2 + k_z z_2$ נותנת $2.40 + 0.60 = 3.00\,\mathrm{rad}$.
+      - value: 2.4
+        feedback: >-
+          $2.40\,\mathrm{rad} = k_x x_2$ השמיט את תרומת ה-$z$, $k_z z_2 = (4.0)(0.15) = 0.60\,\mathrm{rad}$! חיבור שתי התרומות נותן $3.00\,\mathrm{rad}$.
+
+  - id: Q-14.1-18
+    type: mc
+    level: bagrut
+    qualitative: true
+    objectives: [OBJ-14.1-1, OBJ-14.1-3]
+    prompt: >-
+      החל מגל מישורי חד-צבעי רוחבי ($\mathbf{k}\cdot\mathbf{E}_0 = 0$) שמשרעתו המגנטית נקבעה מחוק פאראדיי כ-$\mathbf{B}_0 = (\mathbf{k}\times\mathbf{E}_0)/\omega$, מציבים את $\mathbf{B}_0$ בחוק אמפר–מקסוול בריק $\nabla\times\mathbf{B} = \mu_0\varepsilon_0\,\partial_t\mathbf{E}$ ($\ii\mathbf{k}\times\mathbf{B}_0 = -\ii\omega\mu_0\varepsilon_0\mathbf{E}_0$). איזה פישוט וקטורי סוגר את הלולאה, ואיזה יחס הוא כופה?
+    choices:
+      - text: >-
+          בעזרת $\mathbf{k}\times(\mathbf{k}\times\mathbf{E}_0) = \mathbf{k}(\mathbf{k}\cdot\mathbf{E}_0) - |\mathbf{k}|^2\mathbf{E}_0 = -|\mathbf{k}|^2\mathbf{E}_0$ (כי $\mathbf{k}\cdot\mathbf{E}_0 = 0$), שני האגפים נעשים יחסיים ל-$\mathbf{E}_0$ וכופים $|\mathbf{k}|^2 = \omega^2\mu_0\varepsilon_0 \iff \omega = c|\mathbf{k}|$ (מה שנועל $|\mathbf{B}_0| = |\mathbf{E}_0|/c$).
+        correct: true
+        feedback: >-
+          נכון! חוק אמפר–מקסוול סוגר את הלולאה האלגברית העקבית-עצמית: הצבת $\mathbf{B}_0 = (\mathbf{k}\times\mathbf{E}_0)/\omega$ נותנת $-|\mathbf{k}|^2\mathbf{E}_0/\omega = -\omega\mu_0\varepsilon_0\mathbf{E}_0$, שלכל $\mathbf{E}_0 \ne \mathbf{0}$ כופה באופן יחיד $\omega = c|\mathbf{k}|$!
+      - text: >-
+          המכפלה הווקטורית הכפולה מתפשטת אל $\omega = c|\mathbf{k}|^2$, מה שהופך את הריק לבעל נפיצה ריבועית שבה תדירויות גבוהות נעות מהר יותר.
+        feedback: >-
+          בדקו את החזקות של $\mathbf{k}$ ושל $\omega$: באגף שמאל יש $|\mathbf{k}|^2/\omega$ ובאגף ימין $\omega\mu_0\varepsilon_0$, מה שנותן $\omega^2 = c^2|\mathbf{k}|^2 \implies \omega = c|\mathbf{k}|$ (ליניארי וחסר נפיצה במדויק!).
+        misconception: MC-spectrum-changes-speed
+      - text: >-
+          חוק אמפר–מקסוול כופה $\mathbf{k}\cdot\mathbf{E}_0 \ne 0$, ומחייב רכיב שדה חשמלי אורכי כדי לקיים את הגל.
+        feedback: >-
+          בדיוק להיפך: $\mathbf{k}\cdot\mathbf{E}_0 = 0$ (מחוק גאוס) הוא שגורם ל-$\mathbf{k}\times(\mathbf{k}\times\mathbf{E}_0) = -|\mathbf{k}|^2\mathbf{E}_0$ להצביע באופן נקי לאורך $\mathbf{E}_0$!
+        misconception: MC-em-waves-are-longitudinal
+      - text: >-
+          שני האגפים מתאפסים זהותית לכל $(\omega, \mathbf{k})$, ומשאירים את $\omega$ ואת $|\mathbf{k}|$ בלתי תלויים לחלוטין בריק.
+        feedback: >-
+          אף אגף אינו מתאפס עבור $\mathbf{E}_0 \ne \mathbf{0}$! השוואת המקדמים השונים מאפס נועלת את $\omega$ אל $c|\mathbf{k}|$ ללא כל חופש לבחור מהירות גל אחרת.
+
+  - id: Q-14.1-19
+    type: numeric
+    level: bagrut
+    objectives: [OBJ-14.1-1, OBJ-14.1-2]
+    prompt: >-
+      נניח שגל אלקטרומגנטי מישורי מתקדם בתווך שקוף חסר הפסדים ולא-מגנטי ($\mu = \mu_0$) שמקדם החדירות החשמלית האפקטיבי שלו הוא $\varepsilon = 2.25\,\varepsilon_0$, כך שמהירות הגל בתווך יורדת ל-$v = 1/\sqrt{\mu_0\varepsilon}$ וחוק פאראדיי נועל $B_0 = E_0/v$ (קחו $c = 3.00 \times 10^8\,\mathrm{m\,s^{-1}}$). אם משרעת השדה החשמלי של הגל היא $E_0 = 600\,\mathrm{V\,m^{-1}}$, מהי משרעת השדה המגנטי שלו $B_0$ (ב-$\mu\mathrm{T}$)?
+    answer: 3
+    unit: μT
+    tolerance: 0.03
+    correctFeedback: >-
+      מהירות הגל יורדת ל-$v = \dfrac{1}{\sqrt{\mu_0(2.25\varepsilon_0)}} = \dfrac{c}{\sqrt{2.25}} = \dfrac{c}{1.50} = 2.00 \times 10^8\,\mathrm{m\,s^{-1}}$ (מקדם שבירה $n = 1.50$, קדימון לפרק 16!). לכן $B_0 = \dfrac{E_0}{v} = \dfrac{600\,\mathrm{V\,m^{-1}}}{2.00 \times 10^8\,\mathrm{m\,s^{-1}}} = 3.00 \times 10^{-6}\,\mathrm{T} = 3.00\,\mu\mathrm{T}$!
+    wrongFeedback: >-
+      חשבו תחילה $v = c/\sqrt{2.25}$, ואז הציבו ב-$B_0 = E_0/v$ והמירו מטסלה למיקרו-טסלה.
+    commonWrong:
+      - value: 2
+        feedback: >-
+          $2.00\,\mu\mathrm{T} = E_0/c$ השתמש במהירות הריק $c$ במקום במהירות המואטת $v = c/\sqrt{2.25} = 2.00 \times 10^8\,\mathrm{m\,s^{-1}}$! חלוקת $600$ ב-$v$ נותנת $3.00\,\mu\mathrm{T}$.
+      - value: 4.5
+        feedback: >-
+          $4.50\,\mu\mathrm{T}$ שכח את השורש הריבועי ב-$v = 1/\sqrt{\mu_0\varepsilon}$, וחילק את $c$ ב-$2.25$ במקום ב-$\sqrt{2.25} = 1.50$! שימוש ב-$v = c/1.50$ נותן $B_0 = 3.00\,\mu\mathrm{T}$.
+      - value: 1.33
+        feedback: >-
+          $1.33\,\mu\mathrm{T}$ חילק $2.00\,\mu\mathrm{T}$ ב-$1.50$ במקום לכפול ב-$1.50$! מכיוון ש-$v$ **קטנה** מ-$c$, מתקיים ש-$B_0 = E_0/v = n E_0/c$ **גדולה** יותר, ונותנת $3.00\,\mu\mathrm{T}$.
+
+  - id: Q-14.1-20
+    type: mc
+    level: bagrut
+    qualitative: true
+    objectives: [OBJ-14.1-1, OBJ-14.1-4]
+    prompt: >-
+      לייזר פולט פולס יחיד אולטרה-קצר ולא-סינוסואידלי המתקדם בכיוון $+\hat{\mathbf{z}}$ בריק עם שדה חשמלי $\mathbf{E}(\mathbf{r}, t) = \hat{\mathbf{x}}\,f(z - ct)$, כאשר $f(u)$ היא כל צורת פולס חלקה ומקומית. איזה שדה מגנטי $\mathbf{B}(\mathbf{r}, t)$ מקיים את **כל ארבע** משוואות מקסוול בריק בכל מקום?
+    choices:
+      - text: >-
+          $\mathbf{B}(\mathbf{r}, t) = \dfrac{1}{c}\,\hat{\mathbf{y}}\,f(z - ct)$ — בדיוק אותו פרופיל פולס $f(z - ct)$, רוחבי במדויק, ימני ($\hat{\mathbf{z}}\times\hat{\mathbf{x}} = +\hat{\mathbf{y}}$) ונעול ל-$|\mathbf{B}| = |\mathbf{E}|/c$ בכל רגע משום שכל רכיב פורייה מתקדם ב-$c$.
+        correct: true
+        feedback: >-
+          נכון! הצבה ישירה מאשרת $\nabla\cdot\mathbf{E} = \nabla\cdot\mathbf{B} = 0$, $\partial_z E_x = f' = -\partial_t B_y$ ו-$-\partial_z B_y = -f'/c = \mu_0\varepsilon_0(-c f') = \mu_0\varepsilon_0\partial_t E_x$ זהותית לכל פרופיל חלק $f(z - ct)$!
+      - text: >-
+          אף פולס לא-סינוסואידלי אינו יכול לפתור את משוואות מקסוול בריק; רק גלי קוסינוס חד-צבעיים אינסופיים הם פתרונות מדויקים.
+        feedback: >-
+          מכיוון שמשוואות מקסוול בריק הן ליניאריות וחסרות נפיצה במדויק ($\omega = c|\mathbf{k}|$), כל סופרפוזיציית פורייה של גלים חד-צבעיים הנעים לאורך $+\hat{\mathbf{z}}$ יוצרת פולס מדויק חסר עיוות $f(z - ct)$!
+      - text: >-
+          $\mathbf{B}(\mathbf{r}, t) = -\dfrac{1}{c}\,\hat{\mathbf{y}}\,f(z - ct)$ — בסימן הפוך כך ש-$\mathbf{E}\times\mathbf{B}$ יצביע בחזרה אל הלייזר.
+        feedback: >-
+          בדקו את חוק פאראדיי: $\partial_z E_x = f'(z - ct)$ חייב להשתוות ל-$-\partial_t B_y$. עם $B_y = +f(z - ct)/c$, מתקיים $-\partial_t B_y = -(-c f'/c) = +f'$ בהתאמה מדויקת! סימן המינוס היה מתאים לגל הנע בכיוון $-\hat{\mathbf{z}}$ ($f(z + ct)$).
+      - text: >-
+          לא קיימת בריק צורת גל קשיחה $f(z - ct)$, משום שרכיבי הפורייה בתדירות גבוהה של הפולס עוקפים את הרכיבים בתדירות נמוכה וקורעים אותו לצ׳ירפ.
+        feedback: >-
+          לריק יש **אפס נפיצה** ($\omega = c|\mathbf{k}|$, $\omega'' = 0$): כל רכיב תדירות מתקדם בדיוק באותה מהירות $c$, כך שפולס $f(z - ct)$ נע בקשיחות ללא צ׳ירפ וללא התרחבות!
+        misconception: MC-spectrum-changes-speed

@@ -1,0 +1,554 @@
+# Lesson 14.1 question bank (Maxwell's equations and the electromagnetic wave).
+# Core items Q-14.1-01 … Q-14.1-05 are the in-lesson <Check> questions;
+# ids, answer keys and misconception indices are shared identically with the Hebrew bank.
+lang: en
+chapter: 14
+questions:
+  - id: Q-14.1-01
+    type: mc
+    level: basic
+    qualitative: true
+    objectives: [OBJ-14.1-1]
+    prompt: >-
+      Starting from Maxwell's four equations in charge-free, current-free vacuum, which derivation steps produce the 3-D wave equation $\nabla^2\mathbf{E} = \mu_0\varepsilon_0\,\partial_t^2\mathbf{E}$ and identify the propagation speed $c = 1/\sqrt{\mu_0\varepsilon_0}$?
+    choices:
+      - text: >-
+          Take the curl of Faraday's law ($\nabla\times\mathbf{E} = -\partial_t\mathbf{B}$), simplify $\nabla\times(\nabla\times\mathbf{E}) = \nabla(\nabla\cdot\mathbf{E}) - \nabla^2\mathbf{E}$ using Gauss's law $\nabla\cdot\mathbf{E} = 0$, and substitute Ampère–Maxwell's displacement-current law $\nabla\times\mathbf{B} = \mu_0\varepsilon_0\,\partial_t\mathbf{E}$.
+        correct: true
+        feedback: >-
+          Right! Combining $\nabla\times(\nabla\times\mathbf{E}) = -\nabla^2\mathbf{E}$ (since $\nabla\cdot\mathbf{E} = 0$) with $-\partial_t(\nabla\times\mathbf{B}) = -\mu_0\varepsilon_0\,\partial_t^2\mathbf{E}$ gives $\nabla^2\mathbf{E} = \mu_0\varepsilon_0\,\partial_t^2\mathbf{E}$ directly, with $1/c^2 = \mu_0\varepsilon_0 \implies c = 1/\sqrt{\mu_0\varepsilon_0}$!
+      - text: >-
+          Take the curl of Faraday's law and substitute the steady-state Ampère law $\nabla\times\mathbf{B} = \mathbf{0}$ (omitting Maxwell's displacement-current term $\mu_0\varepsilon_0\,\partial_t\mathbf{E}$).
+        feedback: >-
+          Without Maxwell's displacement current $\mu_0\varepsilon_0\,\partial_t\mathbf{E}$, you get $\nabla^2\mathbf{E} = \mathbf{0}$ (Laplace's static equation) — zero time derivative and zero electromagnetic waves! The displacement current is the exact term that closes the self-sustaining loop between $\mathbf{E}$ and $\mathbf{B}$.
+      - text: >-
+          Drop Gauss's law $\nabla\cdot\mathbf{E} = 0$ so that the $\nabla(\nabla\cdot\mathbf{E})$ term drives longitudinal electric compression waves along $\mathbf{k}$, just like sound in air.
+        feedback: >-
+          In charge-free vacuum, $\nabla\cdot\mathbf{E} = 0$ holds identically and kills $\nabla(\nabla\cdot\mathbf{E})$, forbidding longitudinal compression waves and leaving purely transverse waves!
+        misconception: MC-em-waves-are-longitudinal
+      - text: >-
+          Combine only the two divergence laws $\nabla\cdot\mathbf{E} = 0$ and $\nabla\cdot\mathbf{B} = 0$ to obtain a wave equation with speed $c = \sqrt{\mu_0\varepsilon_0}$.
+        feedback: >-
+          The two Gauss laws contain no time derivatives at all (so they cannot produce wave propagation), and $\sqrt{\mu_0\varepsilon_0}$ has units of $\mathrm{s\,m^{-1}} = 1/c$, the reciprocal of speed!
+
+  - id: Q-14.1-02
+    type: numeric
+    level: basic
+    objectives: [OBJ-14.1-2, OBJ-14.1-1]
+    prompt: >-
+      From benchtop electrical experiments in a dark laboratory (a parallel-plate capacitor and current-carrying coils), a student obtains $\varepsilon_0 = 8.854 \times 10^{-12}\,\mathrm{F\,m^{-1}}$ and $\mu_0 = 1.257 \times 10^{-6}\,\mathrm{N\,A^{-2}}$. Compute the predicted electromagnetic wave speed $c = 1/\sqrt{\mu_0\varepsilon_0}$ (in units of $10^8\,\mathrm{m\,s^{-1}}$).
+    answer: 2.998
+    unit: 10^8 m/s
+    tolerance: 0.03
+    correctFeedback: >-
+      Multiplying $\mu_0\varepsilon_0 = (1.257 \times 10^{-6})(8.854 \times 10^{-12}) = 1.1129 \times 10^{-17}\,\mathrm{s^2\,m^{-2}}$ and taking $1/\sqrt{\mu_0\varepsilon_0}$ yields $c = 2.998 \times 10^8\,\mathrm{m\,s^{-1}}$ — matching Fizeau's optical speed of light straight from static electricity and magnetism!
+    wrongFeedback: >-
+      Multiply $\mu_0$ and $\varepsilon_0$ first, take the square root, and invert ($c = 1/\sqrt{\mu_0\varepsilon_0}$), then express the result in units of $10^8\,\mathrm{m\,s^{-1}}$.
+    commonWrong:
+      - value: 8.99
+        feedback: >-
+          $8.99$ comes from $1/(\mu_0\varepsilon_0) = 8.99 \times 10^{16}\,\mathrm{m^2\,s^{-2}} = c^2$, forgetting the square root! Taking $\sqrt{8.99 \times 10^{16}}$ gives $2.998 \times 10^8\,\mathrm{m\,s^{-1}}$.
+      - value: 3.34
+        feedback: >-
+          $3.34 \times 10^{-9}\,\mathrm{s\,m^{-1}} = \sqrt{\mu_0\varepsilon_0}$ is the reciprocal $1/c$! Inverting gives $c = 2.998 \times 10^8\,\mathrm{m\,s^{-1}}$.
+      - value: 377
+        feedback: >-
+          $377\,\Omega = \sqrt{\mu_0/\varepsilon_0}$ is the vacuum wave impedance (dividing $\mu_0$ by $\varepsilon_0$ instead of multiplying them)! Computing $1/\sqrt{\mu_0\varepsilon_0}$ gives $2.998 \times 10^8\,\mathrm{m\,s^{-1}}$.
+
+  - id: Q-14.1-03
+    type: mc
+    level: basic
+    qualitative: true
+    objectives: [OBJ-14.1-3]
+    prompt: >-
+      A vacuum plane electromagnetic wave travels in the $+\hat{\mathbf{z}}$ direction ($\hat{\mathbf{k}} = +\hat{\mathbf{z}}$). At a given point and instant, its electric field points in the $+\hat{\mathbf{y}}$ direction ($\mathbf{E} = E\,\hat{\mathbf{y}}$, $E > 0$). Which direction does $\mathbf{B}$ point, and which Maxwell equation forbids any $E_z$ component?
+    choices:
+      - text: >-
+          $\mathbf{B}$ points along $-\hat{\mathbf{x}}$ (from $\mathbf{B} = (\hat{\mathbf{k}}\times\mathbf{E})/c$ with $\hat{\mathbf{z}}\times\hat{\mathbf{y}} = -\hat{\mathbf{x}}$), and Gauss's law $\nabla\cdot\mathbf{E} = 0$ forbids any longitudinal $E_z$ component.
+        correct: true
+        feedback: >-
+          Right! By Faraday's law, $\mathbf{B} = (\hat{\mathbf{k}}\times\mathbf{E})/c = (\hat{\mathbf{z}}\times\hat{\mathbf{y}})(E/c) = -(E/c)\,\hat{\mathbf{x}}$, checking right-handedness via $\hat{\mathbf{y}}\times(-\hat{\mathbf{x}}) = +\hat{\mathbf{z}} = \hat{\mathbf{k}}$. And $\nabla\cdot\mathbf{E} = 0 \implies \ii\mathbf{k}\cdot\mathbf{E}_0 = 0$ forces $E_z = 0$ identically!
+      - text: >-
+          $\mathbf{B}$ points along $+\hat{\mathbf{x}}$ (from $\mathbf{E}\times\hat{\mathbf{k}}$), and Gauss's law $\nabla\cdot\mathbf{E} = 0$ forbids any longitudinal $E_z$ component.
+        feedback: >-
+          Watch the cross-product order! Faraday's law gives $\mathbf{B} = (\hat{\mathbf{k}}\times\mathbf{E})/c$, **not** $(\mathbf{E}\times\hat{\mathbf{k}})/c$. With $\hat{\mathbf{k}} = +\hat{\mathbf{z}}$ and $\mathbf{E} \parallel +\hat{\mathbf{y}}$, $\hat{\mathbf{z}}\times\hat{\mathbf{y}} = -\hat{\mathbf{x}}$ (so $\mathbf{E}\times\mathbf{B} \parallel +\hat{\mathbf{z}}$).
+      - text: >-
+          $\mathbf{B}$ points along $+\hat{\mathbf{z}}$ (parallel to $\hat{\mathbf{k}}$), and a vacuum plane wave can also carry a longitudinal $E_z$ component like sound.
+        feedback: >-
+          Neither $\mathbf{E}$ nor $\mathbf{B}$ can have any component along $\hat{\mathbf{k}}$! Both $\nabla\cdot\mathbf{E} = 0$ and $\nabla\cdot\mathbf{B} = 0$ force $\mathbf{k}\cdot\mathbf{E}_0 = \mathbf{k}\cdot\mathbf{B}_0 = 0$, locking $(\mathbf{E}, \mathbf{B}, \mathbf{k})$ into a strictly transverse right-handed triad ($\mathbf{B} \parallel -\hat{\mathbf{x}}$).
+        misconception: MC-em-waves-are-longitudinal
+      - text: >-
+          $\mathbf{B}$ points along $-\hat{\mathbf{y}}$ (antiparallel to $\mathbf{E}$), and Faraday's law alone forbids $E_z$.
+        feedback: >-
+          $\mathbf{B} = (\hat{\mathbf{k}}\times\mathbf{E})/c$ is strictly **perpendicular** to $\mathbf{E}$ (here along $-\hat{\mathbf{x}}$, not $-\hat{\mathbf{y}}$), and it is Gauss's law $\nabla\cdot\mathbf{E} = 0$ that forbids any longitudinal $E_z$!
+
+  - id: Q-14.1-04
+    type: mc
+    level: basic
+    qualitative: true
+    objectives: [OBJ-14.1-4]
+    prompt: >-
+      A textbook diagram illustrates the vacuum plane wave $\mathbf{E}(\mathbf{r}, t) = E_0\cos(kz - \omega t)\,\hat{\mathbf{x}}$ by drawing electric-field arrows along the $z$-axis ($x = y = 0$). Probe A sits on-axis at $(0, 0, z_0)$, while Probe B sits $1.0\,\mathrm{m}$ off-axis on the same transverse plane at $(1.0\,\mathrm{m}, 0, z_0)$. How does Probe B's reading $E_{\mathrm{B}}(t)$ compare with Probe A's reading $E_{\mathrm{A}}(t)$?
+    choices:
+      - text: >-
+          $E_{\mathrm{B}}(t) = E_{\mathrm{A}}(t)$ identically at every instant ($E_{\mathrm{B}}/E_{\mathrm{A}} = 1.000$), because the phase $kz_0 - \omega t$ is independent of $x$ and $y$ across the entire infinite phase plane $z = z_0$.
+        correct: true
+        feedback: >-
+          Right! The drawn arrows represent **field values** ($\mathrm{V\,m^{-1}}$), not sideways spatial displacements along a thin wire. Every point on the infinite phase plane $z = z_0$ experiences the exact same $\mathbf{E}(t)$ and $\mathbf{B}(t)$ simultaneously!
+      - text: >-
+          $E_{\mathrm{B}}(t) = 0$ at all times, because the electromagnetic wave exists only along the line of arrows drawn on the $z$-axis.
+        feedback: >-
+          A plane wave fills **all of space**, not a 1-D line! Textbook diagrams sample only one axis for visual clarity; moving a probe $1.0\,\mathrm{m}$ off-axis on the same plane $z = z_0$ leaves its reading completely unchanged ($E_{\mathrm{B}}/E_{\mathrm{A}} = 1.000$).
+        misconception: MC-em-wave-on-a-line
+      - text: >-
+          $E_{\mathrm{B}}(t)$ has the same amplitude $E_0$ as Probe A, but lags Probe A in time by $\Delta t = 1.0\,\mathrm{m}/c \approx 3.3\,\mathrm{ns}$.
+        feedback: >-
+          Because $\mathbf{k} = k\,\hat{\mathbf{z}}$ has zero $x$-component, $\mathbf{k}\cdot\mathbf{r}_{\mathrm{B}} = kz_0 = \mathbf{k}\cdot\mathbf{r}_{\mathrm{A}}$ — both probes lie on the exact same wavefront and oscillate with **zero** time lag!
+      - text: >-
+          $E_{\mathrm{B}}(t)$ is much weaker than $E_{\mathrm{A}}(t)$ because the field drops off as $1/r^2$ with perpendicular distance $r$ from the drawn $z$-axis.
+        feedback: >-
+          An ideal plane wave has uniform amplitude $E_0$ everywhere across every transverse plane $z = \mathrm{const}$ — it does not decay away from an arbitrary coordinate axis!
+
+  - id: Q-14.1-05
+    type: mc
+    level: basic
+    qualitative: true
+    objectives: [OBJ-14.1-5]
+    prompt: >-
+      Compare an FM radio wave ($f = 100\,\mathrm{MHz}$, $\lambda = 3.0\,\mathrm{m}$) and a medical X-ray ($f = 3.0 \times 10^{18}\,\mathrm{Hz}$, $\lambda = 0.10\,\mathrm{nm}$), both travelling through vacuum. What varies across these ten decades of the electromagnetic spectrum, and what stays strictly identical?
+    choices:
+      - text: >-
+          Only frequency $f$, wavelength $\lambda = c/f$, and wavenumber $k = 2\pi/\lambda$ vary; both waves obey the single nondispersive relation $\omega = c|\mathbf{k}|$, travel at the exact same vacuum speed $c = 2.998 \times 10^8\,\mathrm{m\,s^{-1}}$, and share the transverse triad lock $B_0 = E_0/c$.
+        correct: true
+        feedback: >-
+          Right! Radio, microwave, visible light, and X-rays are literally the exact same Maxwell wave evaluated at different values of $k$ along the single straight line $\omega = c|\mathbf{k}|$ — vacuum speed $c$ and the transverse lock $B_0 = E_0/c$ never change!
+      - text: >-
+          X-rays travel far faster through vacuum than FM radio waves because their frequency and energy are $3 \times 10^{10}$ times higher.
+        feedback: >-
+          Higher frequency never makes light faster in vacuum! Every electromagnetic band travels at the exact same speed $c = 1/\sqrt{\mu_0\varepsilon_0} = 2.998 \times 10^8\,\mathrm{m\,s^{-1}}$ in empty space.
+        misconception: MC-spectrum-changes-speed
+      - text: >-
+          FM radio waves are longitudinal oscillations along $\mathbf{k}$, whereas X-rays are transverse oscillations perpendicular to $\mathbf{k}$.
+        feedback: >-
+          Gauss's law $\nabla\cdot\mathbf{E} = 0$ applies equally at **every** frequency from DC radio to gamma rays — every vacuum plane electromagnetic wave is strictly transverse!
+        misconception: MC-em-waves-are-longitudinal
+      - text: >-
+          Both travel at $c$, but the field amplitude ratio $B_0/E_0$ is $3 \times 10^{10}$ times smaller for X-rays than for FM radio waves.
+        feedback: >-
+          From Faraday's law, $B_0/E_0 = |\mathbf{k}|/\omega = 1/c$ — the ratio $B_0/E_0$ is completely independent of frequency across the entire spectrum!
+
+  - id: Q-14.1-06
+    type: numeric
+    level: basic
+    objectives: [OBJ-14.1-3]
+    prompt: >-
+      Direct midday sunlight reaching Earth's surface has an electric-field amplitude of $E_0 = 870\,\mathrm{V\,m^{-1}}$ (modelled locally as a vacuum plane wave with $c = 3.00 \times 10^8\,\mathrm{m\,s^{-1}}$). What is its magnetic-field amplitude $B_0 = E_0/c$ (in $\mu\mathrm{T}$)?
+    answer: 2.9
+    unit: μT
+    tolerance: 0.03
+    correctFeedback: >-
+      From the Faraday amplitude lock $B_0 = \dfrac{E_0}{c} = \dfrac{870\,\mathrm{V\,m^{-1}}}{3.00 \times 10^8\,\mathrm{m\,s^{-1}}} = 2.90 \times 10^{-6}\,\mathrm{T} = 2.90\,\mu\mathrm{T}$ — roughly $6\%$ of Earth's static magnetic field ($\sim 50\,\mu\mathrm{T}$)!
+    wrongFeedback: >-
+      Apply the vacuum plane-wave amplitude lock $B_0 = E_0/c$ with $E_0 = 870\,\mathrm{V\,m^{-1}}$ and $c = 3.00 \times 10^8\,\mathrm{m\,s^{-1}}$, then convert tesla to microtesla ($1\,\mathrm{T} = 10^6\,\mu\mathrm{T}$).
+    commonWrong:
+      - value: 2900
+        feedback: >-
+          $2900$ is in **nanotesla** ($2900\,\mathrm{nT}$), not microtesla! Since $1\,\mu\mathrm{T} = 10^{-6}\,\mathrm{T}$, $2.90 \times 10^{-6}\,\mathrm{T} = 2.90\,\mu\mathrm{T}$.
+      - value: 0.0029
+        feedback: >-
+          $0.0029$ is in **millitesla** ($0.0029\,\mathrm{mT}$), not microtesla! Multiplying $2.90 \times 10^{-6}\,\mathrm{T}$ by $10^6$ gives $2.90\,\mu\mathrm{T}$.
+      - value: 2610
+        feedback: >-
+          $2610$ multiplied $870 \times 3.00$ instead of dividing $E_0$ by $c$! Dividing $870\,\mathrm{V\,m^{-1}}$ by $3.00 \times 10^8\,\mathrm{m\,s^{-1}}$ yields $2.90\,\mu\mathrm{T}$.
+
+  - id: Q-14.1-07
+    type: mc
+    level: basic
+    qualitative: true
+    objectives: [OBJ-14.1-2]
+    prompt: >-
+      In 1856 Weber and Kohlrausch measured the electrical constant combination $1/\sqrt{\mu_0\varepsilon_0} \approx 3.1 \times 10^8\,\mathrm{m\,s^{-1}}$ using capacitors and coils, and in 1865 Maxwell noticed it matched Fizeau's optical speed of light. Why is "light is an electromagnetic wave" classified as an **empirical identification** rather than pure mathematics, and how did the 2019 SI redefinition invert the roles in $c = 1/\sqrt{\mu_0\varepsilon_0}$?
+    choices:
+      - text: >-
+          Maxwell's equations proved mathematically only that electromagnetic waves travel at $1/\sqrt{\mu_0\varepsilon_0}$; identifying **light** as that wave rested on experimental agreement with Fizeau (and later Hertz's 1887 radio standing waves). Since 2019, $c = 299\,792\,458\,\mathrm{m\,s^{-1}}$ is exact by definition while $\mu_0$ and $\varepsilon_0$ carry experimental uncertainty.
+        correct: true
+        feedback: >-
+          Right! Mathematics predicts $v_{\mathrm{EM}} = 1/\sqrt{\mu_0\varepsilon_0}$; experiment (Weber–Kohlrausch, Fizeau, Hertz) closes the identification that light **is** an EM wave. Today the exact same equation runs in reverse: $c$ defines the metre exactly, and $\mu_0$ (with $\varepsilon_0 = 1/(\mu_0 c^2)$) is measured!
+      - text: >-
+          Pure mathematics alone proved light is an electromagnetic wave without needing any optical speed measurement, and in the 2019 SI system $\mu_0$ remains exact while $c$ is experimentally measured.
+        feedback: >-
+          Without measuring light's speed (Fizeau) or generating EM waves directly (Hertz), Maxwell's math could never know that visible light belonged to the same phenomenon! And in the 2019 SI, $c$ is exact while $\mu_0$ is measured (not the other way around).
+      - text: >-
+          The match worked only for yellow visible light because $\mu_0$ and $\varepsilon_0$ vary with frequency, giving radio waves and X-rays different speeds in vacuum.
+        feedback: >-
+          $\mu_0$ and $\varepsilon_0$ are fundamental constants of empty space, completely independent of frequency — every band from radio to gamma rays travels at the exact same $c = 1/\sqrt{\mu_0\varepsilon_0}$!
+        misconception: MC-spectrum-changes-speed
+      - text: >-
+          Weber and Kohlrausch's coils launched a thin line of visible light along the wire axis, so only detectors directly on that axis could confirm Maxwell's speed.
+        feedback: >-
+          Weber and Kohlrausch never generated light at all — they measured static/quasistatic charge and current ratios — and electromagnetic waves fill 3-D space rather than living on a single line!
+        misconception: MC-em-wave-on-a-line
+
+  - id: Q-14.1-08
+    type: numeric
+    level: basic
+    objectives: [OBJ-14.1-5]
+    prompt: >-
+      A kitchen microwave oven and a Wi-Fi router both radiate electromagnetic waves in air ($v \approx c = 3.00 \times 10^8\,\mathrm{m\,s^{-1}}$) at frequency $f = 2.45\,\mathrm{GHz}$. What is the wavelength $\lambda = c/f$ of this radiation (in $\mathrm{cm}$)?
+    answer: 12.2
+    unit: cm
+    tolerance: 0.03
+    correctFeedback: >-
+      From $\lambda = \dfrac{c}{f} = \dfrac{3.00 \times 10^8\,\mathrm{m\,s^{-1}}}{2.45 \times 10^9\,\mathrm{s^{-1}}} = 0.1224\,\mathrm{m} = 12.2\,\mathrm{cm}$ (which is why melted hot spots inside a microwave oven sit half a wavelength apart, at $\lambda/2 \approx 6.1\,\mathrm{cm}$!).
+    wrongFeedback: >-
+      Use $\lambda = c/f$ with $c = 3.00 \times 10^8\,\mathrm{m\,s^{-1}}$ and $f = 2.45 \times 10^9\,\mathrm{Hz}$, then convert metres to centimetres.
+    commonWrong:
+      - value: 0.122
+        feedback: >-
+          $0.122$ is the wavelength in **metres** ($0.122\,\mathrm{m}$), not centimetres! Multiplying by $100$ gives $12.2\,\mathrm{cm}$.
+      - value: 6.12
+        feedback: >-
+          $6.12\,\mathrm{cm}$ is **half** a wavelength ($\lambda/2$, the hot-spot spacing in a standing wave), not the full wavelength $\lambda = 12.2\,\mathrm{cm}$!
+      - value: 8.17
+        feedback: >-
+          $8.17\,\mathrm{m^{-1}} = f/c$ inverted the formula (computing $1/\lambda$ instead of $\lambda$)! Dividing $c$ by $f$ gives $0.122\,\mathrm{m} = 12.2\,\mathrm{cm}$.
+
+  - id: Q-14.1-09
+    type: twotier
+    level: mid
+    qualitative: true
+    objectives: [OBJ-14.1-3, OBJ-14.1-1]
+    prompt: >-
+      Can a monochromatic plane electromagnetic wave $\mathbf{E}(\mathbf{r}, t) = \mathbf{E}_0\cos(\mathbf{k}\cdot\mathbf{r} - \omega t)$ propagating through charge-free vacuum possess a nonzero electric-field component parallel to $\mathbf{k}$ (a longitudinal component, like acoustic pressure waves in air)?
+    choices:
+      - text: >-
+          No — a vacuum plane electromagnetic wave is strictly **transverse** ($\mathbf{k}\cdot\mathbf{E}_0 = 0$ and $\mathbf{k}\cdot\mathbf{B}_0 = 0$); neither $\mathbf{E}$ nor $\mathbf{B}$ can have any component along $\mathbf{k}$.
+        correct: true
+        feedback: >-
+          Right! Both $\mathbf{E}_0$ and $\mathbf{B}_0$ lie strictly in the 2-D plane perpendicular to $\mathbf{k}$ (leaving exactly two independent polarization directions, explored in Part VII!).
+      - text: >-
+          Yes — just like sound waves in air, $\mathbf{E}$ can oscillate forward and backward along $\mathbf{k}$ while $\mathbf{B}$ oscillates perpendicularly.
+        feedback: >-
+          Acoustic waves in air have no divergence-free constraint on fluid velocity, whereas vacuum electromagnetic waves obey $\nabla\cdot\mathbf{E} = 0$, which strictly forbids any longitudinal component!
+        misconception: MC-em-waves-are-longitudinal
+      - text: >-
+          Only at low radio frequencies; high-frequency visible light and X-rays become strictly transverse.
+        feedback: >-
+          Transversality ($\mathbf{k}\cdot\mathbf{E}_0 = 0$) holds identically at **every** nonzero wavenumber $|\mathbf{k}| > 0$, from long radio waves to gamma rays!
+        misconception: MC-em-waves-are-longitudinal
+    reasonPrompt: >-
+      Which vacuum Maxwell equation directly forbids any longitudinal electric-field component, and how?
+    reasons:
+      - text: >-
+          Gauss's law in charge-free vacuum, $\nabla\cdot\mathbf{E} = 0$: replacing $\nabla \to \ii\mathbf{k}$ on the plane-wave ansatz yields $\ii(\mathbf{k}\cdot\mathbf{E}_0) = 0$, immediately forcing $\mathbf{E}_0 \perp \mathbf{k}$ (and $\nabla\cdot\mathbf{B} = 0$ identically forces $\mathbf{B}_0 \perp \mathbf{k}$).
+        correct: true
+        feedback: >-
+          Exactly! In one line, $\nabla\cdot\mathbf{E} = 0$ kills the longitudinal component $\hat{\mathbf{k}}\cdot\mathbf{E}_0$, while Faraday's law locks $\mathbf{B}_0 = (\hat{\mathbf{k}}\times\mathbf{E}_0)/c$ perpendicular to both $\mathbf{k}$ and $\mathbf{E}_0$.
+      - text: >-
+          Only steady-state Ampère's law without displacement current forbids it, because static currents cannot flow along $\mathbf{k}$.
+        feedback: >-
+          Without displacement current there are no vacuum EM waves at all! It is Gauss's law $\nabla\cdot\mathbf{E} = 0$ that enforces $\mathbf{k}\cdot\mathbf{E}_0 = 0$.
+      - text: >-
+          Because electric-field arrows are mechanical springs sticking sideways off a single ray line, so they cannot stretch forward along the ray.
+        feedback: >-
+          Electric-field arrows are not mechanical springs and do not live on a single line — transversality is a rigorous mathematical consequence of $\nabla\cdot\mathbf{E} = 0$ in charge-free space!
+
+  - id: Q-14.1-10
+    type: numeric
+    level: mid
+    objectives: [OBJ-14.1-4]
+    prompt: >-
+      A vacuum plane electromagnetic wave has electric field
+      $$\mathbf{E}(\mathbf{r}, t) = E_0\,\hat{\mathbf{y}}\,\cos\!\left(3.0\,x + 4.0\,z - \omega t\right),$$
+      where $x$ and $z$ are in metres (so $k_x = 3.0\,\mathrm{rad\,m^{-1}}$ and $k_z = 4.0\,\mathrm{rad\,m^{-1}}$). Taking $c = 3.00 \times 10^8\,\mathrm{m\,s^{-1}}$, what angular frequency $\omega$ (in units of $10^9\,\mathrm{rad\,s^{-1}}$) is required by Maxwell's equations?
+    answer: 1.5
+    unit: 10^9 rad/s
+    tolerance: 0.03
+    correctFeedback: >-
+      The 3-D wavevector $\mathbf{k} = (3.0\,\hat{\mathbf{x}} + 4.0\,\hat{\mathbf{z}})\,\mathrm{rad\,m^{-1}}$ has magnitude $|\mathbf{k}| = \sqrt{3.0^2 + 4.0^2} = 5.0\,\mathrm{rad\,m^{-1}}$. By the vacuum dispersion relation $\omega = c|\mathbf{k}|$, we get $\omega = (3.00 \times 10^8\,\mathrm{m\,s^{-1}})(5.0\,\mathrm{rad\,m^{-1}}) = 1.50 \times 10^9\,\mathrm{rad\,s^{-1}}$!
+    wrongFeedback: >-
+      First find the magnitude of the 3-D wavevector $|\mathbf{k}| = \sqrt{k_x^2 + k_y^2 + k_z^2}$, then multiply by $c = 3.00 \times 10^8\,\mathrm{m\,s^{-1}}$ to get $\omega = c|\mathbf{k}|$ in units of $10^9\,\mathrm{rad\,s^{-1}}$.
+    commonWrong:
+      - value: 2.1
+        feedback: >-
+          $2.1 \times 10^9\,\mathrm{rad\,s^{-1}}$ added $k_x + k_z = 7.0\,\mathrm{rad\,m^{-1}}$ linearly instead of computing the vector norm $|\mathbf{k}| = \sqrt{3.0^2 + 4.0^2} = 5.0\,\mathrm{rad\,m^{-1}}$! Multiplying $5.0$ by $c$ gives $1.50 \times 10^9\,\mathrm{rad\,s^{-1}}$.
+      - value: 1.2
+        feedback: >-
+          $1.2 \times 10^9\,\mathrm{rad\,s^{-1}}$ used only $k_z = 4.0\,\mathrm{rad\,m^{-1}}$ and ignored $k_x = 3.0\,\mathrm{rad\,m^{-1}}$! With $|\mathbf{k}| = 5.0\,\mathrm{rad\,m^{-1}}$, $\omega = 1.50 \times 10^9\,\mathrm{rad\,s^{-1}}$.
+      - value: 0.239
+        feedback: >-
+          $0.239 \times 10^9\,\mathrm{Hz}$ ($239\,\mathrm{MHz}$) is the cyclic frequency $f = \omega/(2\pi)$, not the angular frequency $\omega = c|\mathbf{k}| = 1.50 \times 10^9\,\mathrm{rad\,s^{-1}}$!
+
+  - id: Q-14.1-11
+    type: multi
+    level: mid
+    qualitative: true
+    objectives: [OBJ-14.1-3, OBJ-14.1-4]
+    prompt: >-
+      Consider a monochromatic vacuum plane electromagnetic wave $\mathbf{E}(\mathbf{r}, t) = \mathbf{E}_0\cos(\mathbf{k}\cdot\mathbf{r} - \omega t)$ and $\mathbf{B}(\mathbf{r}, t) = \mathbf{B}_0\cos(\mathbf{k}\cdot\mathbf{r} - \omega t)$ with real, nonzero $\mathbf{E}_0$ and $\mathbf{B}_0$. Which of the following statements are **true**?
+    choices:
+      - text: >-
+          $\mathbf{E}$ and $\mathbf{B}$ oscillate **in phase** everywhere (reaching their maxima and zeros simultaneously) with locked amplitudes $|\mathbf{B}_0| = |\mathbf{E}_0|/c$.
+        correct: true
+        feedback: >-
+          True! Because $\mathbf{B}_0 = (\hat{\mathbf{k}}\times\mathbf{E}_0)/c$ has a strictly real, positive proportionality constant $1/c$, $\mathbf{E}$ and $\mathbf{B}$ oscillate together in phase with $|\mathbf{B}_0| = |\mathbf{E}_0|/c$.
+      - text: >-
+          The triad $(\mathbf{E}, \mathbf{B}, \mathbf{k})$ is mutually orthogonal and strictly right-handed: $\mathbf{k}\cdot\mathbf{E}_0 = \mathbf{k}\cdot\mathbf{B}_0 = \mathbf{E}_0\cdot\mathbf{B}_0 = 0$ and $\mathbf{E}_0\times\mathbf{B}_0 \parallel +\hat{\mathbf{k}}$.
+        correct: true
+        feedback: >-
+          True! Gauss's laws enforce transversality and Faraday's law enforces $\mathbf{B}_0 = (\hat{\mathbf{k}}\times\mathbf{E}_0)/c$, locking all three vectors into a rigid right-handed triad.
+      - text: >-
+          Every point lying on a phase front $\mathbf{k}\cdot\mathbf{r} = \mathrm{const}$ experiences the exact same $\mathbf{E}(t)$ and $\mathbf{B}(t)$, and these infinite planes advance along $\hat{\mathbf{k}}$ at speed $c = \omega/|\mathbf{k}|$.
+        correct: true
+        feedback: >-
+          True! Setting $\mathrm{d}(\mathbf{k}\cdot\mathbf{r} - \omega t) = 0$ along $\hat{\mathbf{k}}$ gives $\mathrm{d}r_\parallel/\mathrm{d}t = \omega/|\mathbf{k}| = c$, while moving perpendicular to $\mathbf{k}$ leaves $\mathbf{k}\cdot\mathbf{r}$ unchanged.
+      - text: >-
+          The arrows drawn for $\mathbf{E}$ represent physical sideways displacements of ether particles along a single ray line, so the wave vanishes off that line.
+        correct: false
+        feedback: >-
+          False! Nothing material displaces sideways, there is no ether, and the arrows represent field values ($\mathrm{V\,m^{-1}}$) occupying every point of 3-D space uniformly across each phase plane!
+        misconception: MC-em-wave-on-a-line
+
+  - id: Q-14.1-12
+    type: rank
+    level: mid
+    qualitative: true
+    objectives: [OBJ-14.1-5]
+    prompt: >-
+      Four monochromatic electromagnetic waves propagate through vacuum ($c = 3.00 \times 10^8\,\mathrm{m\,s^{-1}}$), each specified by a different parameter along $\omega = c|\mathbf{k}|$. Rank the four waves by their **wavelength $\lambda$** from **longest** to **shortest**, tying any waves with the exact same wavelength.
+    items:
+      - id: w1
+        label: >-
+          FM radio wave with cyclic frequency $f = 100\,\mathrm{MHz}$
+      - id: w2
+        label: >-
+          Green laser beam with wavenumber $k = 4\pi \times 10^6\,\mathrm{rad\,m^{-1}}$
+      - id: w3
+        label: >-
+          Visible wave with angular frequency $\omega = 1.2\pi \times 10^{15}\,\mathrm{rad\,s^{-1}}$
+      - id: w4
+        label: >-
+          Medical X-ray with cyclic frequency $f = 3.0 \times 10^{18}\,\mathrm{Hz}$
+    order:
+      - w1
+      - [w2, w3]
+      - w4
+    correctFeedback: >-
+      Exact! Converting all four to wavelength via $\omega = ck$ and $\lambda = 2\pi/k = c/f$: `w1` gives $\lambda = 3.00\,\mathrm{m}$; `w2` gives $\lambda = 2\pi/(4\pi\times 10^6) = 500\,\mathrm{nm}$ and `w3` gives $k = \omega/c = 4\pi\times 10^6\,\mathrm{rad\,m^{-1}} \implies \lambda = 500\,\mathrm{nm}$ (exact tie!); and `w4` gives $\lambda = 0.10\,\mathrm{nm}$ — spanning over 10 decades while all four share the exact same vacuum speed $c$!
+    wrongFeedback: >-
+      Convert every wave to its wavelength $\lambda$ using $\lambda = c/f = 2\pi/k = 2\pi c/\omega$ (with $c = 3.00 \times 10^8\,\mathrm{m\,s^{-1}}$), and check carefully for a tie in the visible band!
+
+  - id: Q-14.1-13
+    type: twotier
+    level: mid
+    qualitative: true
+    objectives: [OBJ-14.1-5, OBJ-14.1-4]
+    prompt: >-
+      A distant cosmic explosion $10{,}000$ light-years away simultaneously emits a flash of hard X-rays ($\lambda = 0.05\,\mathrm{nm}$), green visible light ($\lambda = 500\,\mathrm{nm}$), and radio waves ($\lambda = 21\,\mathrm{cm}$) across intergalactic vacuum toward Earth. Ignoring any sparse intervening matter, which signal reaches Earth first?
+    choices:
+      - text: >-
+          All three bands arrive **simultaneously**, because every electromagnetic wave travels through vacuum at the exact same speed $c = 1/\sqrt{\mu_0\varepsilon_0}$.
+        correct: true
+        feedback: >-
+          Right! Across 20+ decades of frequency, empty space is strictly nondispersive: X-rays, visible light, and radio waves cross $10{,}000$ light-years in lockstep at speed $c$!
+      - text: >-
+          Hard X-rays arrive first, visible light second, and radio waves last, because higher-frequency waves travel faster through vacuum.
+        feedback: >-
+          Higher frequency changes photon energy and wavelength, **never** vacuum speed! All three bands obey $\omega = c|\mathbf{k}|$ with the exact same constant speed $c$.
+        misconception: MC-spectrum-changes-speed
+      - text: >-
+          Radio waves arrive first and hard X-rays arrive last, because longer wavelengths glide through empty space faster than short wavelengths.
+        feedback: >-
+          Longer wavelengths outrun shorter ones on deep water ($\omega = \sqrt{gk}$), **not** in vacuum! Empty space obeys $\omega = c|\mathbf{k}|$, giving identical speed $c$ for every wavelength.
+        misconception: MC-spectrum-changes-speed
+    reasonPrompt: >-
+      Why does the vacuum wave equation guarantee the exact same propagation speed for radio, visible, and X-ray radiation?
+    reasons:
+      - text: >-
+          Substituting plane waves into $\nabla^2\mathbf{E} = \mu_0\varepsilon_0\,\partial_t^2\mathbf{E}$ forces the strictly linear, nondispersive relation $\omega = c|\mathbf{k}|$, so $v_{\mathrm{p}} = \omega/|\mathbf{k}| = v_{\mathrm{g}} = \mathrm{d}\omega/\mathrm{d}|\mathbf{k}| = c = 1/\sqrt{\mu_0\varepsilon_0}$ is identical at every frequency.
+        correct: true
+        feedback: >-
+          Exactly! Because $\omega(k) = ck$ is a straight line through the origin ($\omega''(k) = 0$), phase velocity and group velocity both equal $c$ across the entire electromagnetic spectrum.
+      - text: >-
+          Because gravity pulls X-rays back to match the speed of radio waves across intergalactic space.
+        feedback: >-
+          No gravity is needed — vacuum Maxwell's equations alone fix $\omega = c|\mathbf{k}|$ identically for every frequency!
+      - text: >-
+          Because once any electromagnetic wave leaves its source, its wavelength stretches to one universal vacuum wavelength.
+        feedback: >-
+          Radio ($\sim 21\,\mathrm{cm}$), visible ($\sim 500\,\mathrm{nm}$), and X-ray ($\sim 0.05\,\mathrm{nm}$) keep their vastly different wavelengths throughout flight — what they share is speed $c$!
+
+  - id: Q-14.1-14
+    type: numeric
+    level: mid
+    objectives: [OBJ-14.1-2]
+    prompt: >-
+      In a modern tabletop Weber–Kohlrausch laboratory, students independently measure $\varepsilon_0$ to a fractional uncertainty of $\sigma_{\varepsilon}/\varepsilon_0 = 2.4\%$ (from a parallel-plate capacitor) and $\mu_0$ to $\sigma_{\mu}/\mu_0 = 1.8\%$ (from parallel current-carrying coils). Using $c = (\mu_0\varepsilon_0)^{-1/2}$ and quadrature propagation of independent uncertainties, what is the resulting fractional uncertainty $\sigma_c/c$ in the inferred speed of light (in $\%$)?
+    answer: 1.5
+    unit: '%'
+    tolerance: 0.03
+    correctFeedback: >-
+      From $c = \mu_0^{-1/2}\varepsilon_0^{-1/2}$, independent fractional uncertainties propagate as $\dfrac{\sigma_c}{c} = \dfrac{1}{2}\sqrt{\left(\dfrac{\sigma_{\mu}}{\mu_0}\right)^2 + \left(\dfrac{\sigma_{\varepsilon}}{\varepsilon_0}\right)^2} = \dfrac{1}{2}\sqrt{(1.8\%)^2 + (2.4\%)^2} = \dfrac{3.0\%}{2} = 1.5\%$ — the square root cuts the combined fractional error in half!
+    wrongFeedback: >-
+      For $c = (\mu_0\varepsilon_0)^{-1/2}$, apply $\dfrac{\sigma_c}{c} = \dfrac{1}{2}\sqrt{(\sigma_\mu/\mu_0)^2 + (\sigma_\varepsilon/\varepsilon_0)^2}$ (remembering both quadrature addition and the factor of $1/2$ from the exponent $-1/2$).
+    commonWrong:
+      - value: 3
+        feedback: >-
+          $3.0\% = \sqrt{(1.8\%)^2 + (2.4\%)^2}$ omitted the factor of $1/2$ from the exponent $-1/2$ in $c = (\mu_0\varepsilon_0)^{-1/2}$! Dividing by $2$ gives $1.5\%$.
+      - value: 2.1
+        feedback: >-
+          $2.1\% = \tfrac12(2.4\% + 1.8\%)$ added the two independent uncertainties linearly instead of in quadrature! Combining $\sqrt{1.8^2 + 2.4^2} = 3.0\%$ and dividing by $2$ gives $1.5\%$.
+      - value: 4.2
+        feedback: >-
+          $4.2\% = 2.4\% + 1.8\%$ added the uncertainties linearly **and** forgot the factor of $1/2$! Quadrature propagation with the $1/2$ factor gives $1.5\%$.
+
+  - id: Q-14.1-15
+    type: numeric
+    level: mid
+    objectives: [OBJ-14.1-3]
+    prompt: >-
+      A monochromatic vacuum plane electromagnetic wave propagates along the oblique unit vector $\hat{\mathbf{k}} = \tfrac{3}{5}\hat{\mathbf{x}} + \tfrac{4}{5}\hat{\mathbf{z}}$ with real electric-field amplitude $\mathbf{E}_0 = (600\,\mathrm{V\,m^{-1}})\,\hat{\mathbf{y}}$ (take $c = 3.00 \times 10^8\,\mathrm{m\,s^{-1}}$). Using $\mathbf{B}_0 = (\hat{\mathbf{k}}\times\mathbf{E}_0)/c$, compute the $x$-component $B_{0x}$ of the magnetic-field amplitude (in $\mu\mathrm{T}$, including its sign).
+    answer: -1.6
+    unit: μT
+    tolerance: 0.03
+    correctFeedback: >-
+      Evaluating the cross product: $\hat{\mathbf{k}}\times\hat{\mathbf{y}} = \tfrac{3}{5}(\hat{\mathbf{x}}\times\hat{\mathbf{y}}) + \tfrac{4}{5}(\hat{\mathbf{z}}\times\hat{\mathbf{y}}) = -\tfrac{4}{5}\hat{\mathbf{x}} + \tfrac{3}{5}\hat{\mathbf{z}}$. With $E_0/c = 600/(3.00 \times 10^8) = 2.00\,\mu\mathrm{T}$, we get $\mathbf{B}_0 = (-1.60\,\hat{\mathbf{x}} + 1.20\,\hat{\mathbf{z}})\,\mu\mathrm{T}$, so $B_{0x} = -1.60\,\mu\mathrm{T}$!
+    wrongFeedback: >-
+      Compute $\hat{\mathbf{k}}\times\mathbf{E}_0$ using $\hat{\mathbf{x}}\times\hat{\mathbf{y}} = +\hat{\mathbf{z}}$ and $\hat{\mathbf{z}}\times\hat{\mathbf{y}} = -\hat{\mathbf{x}}$, divide by $c = 3.00 \times 10^8\,\mathrm{m\,s^{-1}}$, and read off the $x$-component in $\mu\mathrm{T}$ (including its minus sign!).
+    commonWrong:
+      - value: 1.6
+        feedback: >-
+          $+1.60\,\mu\mathrm{T}$ has the opposite sign (from computing $\mathbf{E}_0\times\hat{\mathbf{k}}$ instead of $\hat{\mathbf{k}}\times\mathbf{E}_0$)! Since $\hat{\mathbf{z}}\times\hat{\mathbf{y}} = -\hat{\mathbf{x}}$, $B_{0x} = -1.60\,\mu\mathrm{T}$.
+      - value: 1.2
+        feedback: >-
+          $+1.20\,\mu\mathrm{T}$ is the **$z$-component** $B_{0z} = \tfrac{3}{5}(2.00\,\mu\mathrm{T})$, not the $x$-component $B_{0x} = -\tfrac{4}{5}(2.00\,\mu\mathrm{T}) = -1.60\,\mu\mathrm{T}$!
+      - value: 2
+        feedback: >-
+          $2.00\,\mu\mathrm{T}$ is the total magnitude $|\mathbf{B}_0| = E_0/c$! Projecting onto the $x$-axis via $\hat{\mathbf{k}}\times\hat{\mathbf{y}} = -\tfrac{4}{5}\hat{\mathbf{x}} + \tfrac{3}{5}\hat{\mathbf{z}}$ gives $B_{0x} = -1.60\,\mu\mathrm{T}$.
+
+  - id: Q-14.1-16
+    type: numeric
+    level: bagrut
+    objectives: [OBJ-14.1-4, OBJ-14.1-5]
+    prompt: >-
+      In a kitchen replication of Hertz's 1887 standing-wave experiment, a student removes the turntable from a $f = 2.45\,\mathrm{GHz}$ microwave oven and heats a chocolate bar until melted hot spots appear at adjacent electric-field antinodes, measured to be $d = 6.10\,\mathrm{cm}$ apart. What speed of light $c_{\mathrm{exp}}$ (in units of $10^8\,\mathrm{m\,s^{-1}}$) does this experiment measure?
+    answer: 2.99
+    unit: 10^8 m/s
+    tolerance: 0.03
+    correctFeedback: >-
+      Adjacent standing-wave antinodes sit half a wavelength apart ($d = \lambda/2$), so $\lambda = 2d = 2(0.0610\,\mathrm{m}) = 0.1220\,\mathrm{m}$. Multiplying by $f = 2.45 \times 10^9\,\mathrm{Hz}$ yields $c_{\mathrm{exp}} = f\lambda = 2fd = 2.989 \times 10^8 \approx 2.99 \times 10^8\,\mathrm{m\,s^{-1}}$ — within $0.3\%$ of $c$!
+    wrongFeedback: >-
+      Remember that adjacent standing-wave antinodes are separated by $d = \lambda/2$ (not $\lambda$), so $c_{\mathrm{exp}} = 2fd$ with $d$ converted to metres.
+    commonWrong:
+      - value: 1.49
+        feedback: >-
+          $1.49 \times 10^8\,\mathrm{m\,s^{-1}} = f d$ mistook the hot-spot spacing $d = \lambda/2$ for a full wavelength $\lambda$! Doubling gives $c_{\mathrm{exp}} = 2fd = 2.99 \times 10^8\,\mathrm{m\,s^{-1}}$.
+      - value: 5.98
+        feedback: >-
+          $5.98 \times 10^8\,\mathrm{m\,s^{-1}} = 4fd$ multiplied $d$ by $4$ instead of $2$! Since adjacent antinodes are $\lambda/2$ apart, $\lambda = 2d$ and $c_{\mathrm{exp}} = 2.99 \times 10^8\,\mathrm{m\,s^{-1}}$.
+      - value: 299
+        feedback: >-
+          $299$ forgot to convert $d = 6.10\,\mathrm{cm}$ to metres ($0.0610\,\mathrm{m}$)! Converting to metres gives $2.99 \times 10^8\,\mathrm{m\,s^{-1}}$.
+
+  - id: Q-14.1-17
+    type: numeric
+    level: bagrut
+    objectives: [OBJ-14.1-4]
+    prompt: >-
+      A vacuum plane electromagnetic wave has 3-D wavevector $\mathbf{k} = (3.0\,\hat{\mathbf{x}} + 4.0\,\hat{\mathbf{z}})\,\mathrm{rad\,m^{-1}}$. Probe 1 sits at the origin $\mathbf{r}_1 = (0, 0, 0)$, and Probe 2 sits at $\mathbf{r}_2 = (0.80\,\mathrm{m}, 2.00\,\mathrm{m}, 0.15\,\mathrm{m})$. What is the magnitude of the spatial phase difference $|\Delta\phi| = |\mathbf{k}\cdot(\mathbf{r}_2 - \mathbf{r}_1)|$ between the two probes (in $\mathrm{rad}$)?
+    answer: 3
+    unit: rad
+    tolerance: 0.03
+    correctFeedback: >-
+      Evaluating the dot product directly: $\Delta\phi = \mathbf{k}\cdot\mathbf{r}_2 = (3.0)(0.80) + (0)(2.00) + (4.0)(0.15) = 2.40 + 0 + 0.60 = 3.00\,\mathrm{rad}$! Notice that the $2.00\,\mathrm{m}$ shift along $y$ lies completely within a phase front ($k_y = 0$) and contributes zero phase difference.
+    wrongFeedback: >-
+      Take the 3-D dot product $\Delta\phi = \mathbf{k}\cdot(\mathbf{r}_2 - \mathbf{r}_1) = k_x x_2 + k_y y_2 + k_z z_2$ — remember that displacement perpendicular to $\mathbf{k}$ adds zero phase!
+    commonWrong:
+      - value: 10.8
+        feedback: >-
+          $10.8\,\mathrm{rad} = |\mathbf{k}|\,|\mathbf{r}_2|$ multiplied the full lengths instead of taking the dot product $\mathbf{k}\cdot\mathbf{r}_2$! Displacement along $y$ (perpendicular to $\mathbf{k}$) contributes zero phase, leaving $\Delta\phi = 3.00\,\mathrm{rad}$.
+      - value: 4.07
+        feedback: >-
+          $4.07\,\mathrm{rad} = |\mathbf{k}|\sqrt{x_2^2 + z_2^2}$ ignored the angle between $(x_2, z_2)$ and $(k_x, k_z)$! Taking the exact dot product $k_x x_2 + k_z z_2$ gives $2.40 + 0.60 = 3.00\,\mathrm{rad}$.
+      - value: 2.4
+        feedback: >-
+          $2.40\,\mathrm{rad} = k_x x_2$ omitted the $z$-contribution $k_z z_2 = (4.0)(0.15) = 0.60\,\mathrm{rad}$! Adding both gives $3.00\,\mathrm{rad}$.
+
+  - id: Q-14.1-18
+    type: mc
+    level: bagrut
+    qualitative: true
+    objectives: [OBJ-14.1-1, OBJ-14.1-3]
+    prompt: >-
+      Starting from a transverse monochromatic plane wave ($\mathbf{k}\cdot\mathbf{E}_0 = 0$) whose magnetic amplitude is fixed by Faraday's law as $\mathbf{B}_0 = (\mathbf{k}\times\mathbf{E}_0)/\omega$, you substitute $\mathbf{B}_0$ into the vacuum Ampère–Maxwell law $\nabla\times\mathbf{B} = \mu_0\varepsilon_0\,\partial_t\mathbf{E}$ ($\ii\mathbf{k}\times\mathbf{B}_0 = -\ii\omega\mu_0\varepsilon_0\mathbf{E}_0$). What vector simplification closes the loop, and what relation does it force?
+    choices:
+      - text: >-
+          Using $\mathbf{k}\times(\mathbf{k}\times\mathbf{E}_0) = \mathbf{k}(\mathbf{k}\cdot\mathbf{E}_0) - |\mathbf{k}|^2\mathbf{E}_0 = -|\mathbf{k}|^2\mathbf{E}_0$ (since $\mathbf{k}\cdot\mathbf{E}_0 = 0$), both sides become proportional to $\mathbf{E}_0$ and force $|\mathbf{k}|^2 = \omega^2\mu_0\varepsilon_0 \iff \omega = c|\mathbf{k}|$ (locking $|\mathbf{B}_0| = |\mathbf{E}_0|/c$).
+        correct: true
+        feedback: >-
+          Right! Ampère–Maxwell closes the self-consistent algebraic loop: substituting $\mathbf{B}_0 = (\mathbf{k}\times\mathbf{E}_0)/\omega$ yields $-|\mathbf{k}|^2\mathbf{E}_0/\omega = -\omega\mu_0\varepsilon_0\mathbf{E}_0$, which for any nonzero $\mathbf{E}_0$ uniquely forces $\omega = c|\mathbf{k}|$!
+      - text: >-
+          The double cross product simplifies to $\omega = c|\mathbf{k}|^2$, making vacuum quadratically dispersive so that higher frequencies travel faster.
+        feedback: >-
+          Check the powers of $\mathbf{k}$ and $\omega$: LHS has $|\mathbf{k}|^2/\omega$ and RHS has $\omega\mu_0\varepsilon_0$, giving $\omega^2 = c^2|\mathbf{k}|^2 \implies \omega = c|\mathbf{k}|$ (strictly linear and nondispersive!).
+        misconception: MC-spectrum-changes-speed
+      - text: >-
+          Ampère–Maxwell forces $\mathbf{k}\cdot\mathbf{E}_0 \ne 0$, requiring a longitudinal electric-field component to sustain the wave.
+        feedback: >-
+          Just the opposite: $\mathbf{k}\cdot\mathbf{E}_0 = 0$ (from Gauss's law) is what makes $\mathbf{k}\times(\mathbf{k}\times\mathbf{E}_0) = -|\mathbf{k}|^2\mathbf{E}_0$ point cleanly along $\mathbf{E}_0$!
+        misconception: MC-em-waves-are-longitudinal
+      - text: >-
+          Both sides vanish identically for all $(\omega, \mathbf{k})$, leaving $\omega$ and $|\mathbf{k}|$ completely independent in vacuum.
+        feedback: >-
+          Neither side vanishes for $\mathbf{E}_0 \ne \mathbf{0}$! Equating their nonzero coefficients locks $\omega$ to $c|\mathbf{k}|$ with zero freedom to choose a different wave speed.
+
+  - id: Q-14.1-19
+    type: numeric
+    level: bagrut
+    objectives: [OBJ-14.1-1, OBJ-14.1-2]
+    prompt: >-
+      Suppose a plane electromagnetic wave propagates through a lossless, non-magnetic ($\mu = \mu_0$) transparent medium whose effective electric permittivity is $\varepsilon = 2.25\,\varepsilon_0$, so the wave speed in the medium drops to $v = 1/\sqrt{\mu_0\varepsilon}$ and Faraday's law locks $B_0 = E_0/v$ (take $c = 3.00 \times 10^8\,\mathrm{m\,s^{-1}}$). If the wave's electric-field amplitude is $E_0 = 600\,\mathrm{V\,m^{-1}}$, what is its magnetic-field amplitude $B_0$ (in $\mu\mathrm{T}$)?
+    answer: 3
+    unit: μT
+    tolerance: 0.03
+    correctFeedback: >-
+      The wave speed drops to $v = \dfrac{1}{\sqrt{\mu_0(2.25\varepsilon_0)}} = \dfrac{c}{\sqrt{2.25}} = \dfrac{c}{1.50} = 2.00 \times 10^8\,\mathrm{m\,s^{-1}}$ (a refractive index $n = 1.50$, previewing Chapter 16!). Therefore $B_0 = \dfrac{E_0}{v} = \dfrac{600\,\mathrm{V\,m^{-1}}}{2.00 \times 10^8\,\mathrm{m\,s^{-1}}} = 3.00 \times 10^{-6}\,\mathrm{T} = 3.00\,\mu\mathrm{T}$!
+    wrongFeedback: >-
+      Compute $v = c/\sqrt{2.25}$ first, then apply $B_0 = E_0/v$ and convert tesla to microtesla.
+    commonWrong:
+      - value: 2
+        feedback: >-
+          $2.00\,\mu\mathrm{T} = E_0/c$ used the vacuum speed $c$ instead of the slowed speed $v = c/\sqrt{2.25} = 2.00 \times 10^8\,\mathrm{m\,s^{-1}}$! Dividing $600$ by $v$ gives $3.00\,\mu\mathrm{T}$.
+      - value: 4.5
+        feedback: >-
+          $4.50\,\mu\mathrm{T}$ forgot the square root in $v = 1/\sqrt{\mu_0\varepsilon}$, dividing $c$ by $2.25$ instead of $\sqrt{2.25} = 1.50$! Using $v = c/1.50$ gives $B_0 = 3.00\,\mu\mathrm{T}$.
+      - value: 1.33
+        feedback: >-
+          $1.33\,\mu\mathrm{T}$ divided $2.00\,\mu\mathrm{T}$ by $1.50$ instead of multiplying by $1.50$! Because $v$ is **smaller** than $c$, $B_0 = E_0/v = n E_0/c$ is **larger**, giving $3.00\,\mu\mathrm{T}$.
+
+  - id: Q-14.1-20
+    type: mc
+    level: bagrut
+    qualitative: true
+    objectives: [OBJ-14.1-1, OBJ-14.1-4]
+    prompt: >-
+      A laser emits a single non-sinusoidal, ultra-short localized pulse travelling in the $+\hat{\mathbf{z}}$ direction in vacuum with electric field $\mathbf{E}(\mathbf{r}, t) = \hat{\mathbf{x}}\,f(z - ct)$, where $f(u)$ is any smooth localized pulse shape. What magnetic field $\mathbf{B}(\mathbf{r}, t)$ satisfies **all four** vacuum Maxwell equations everywhere?
+    choices:
+      - text: >-
+          $\mathbf{B}(\mathbf{r}, t) = \dfrac{1}{c}\,\hat{\mathbf{y}}\,f(z - ct)$ — the exact same pulse profile $f(z - ct)$, strictly transverse, right-handed ($\hat{\mathbf{z}}\times\hat{\mathbf{x}} = +\hat{\mathbf{y}}$), and locked to $|\mathbf{B}| = |\mathbf{E}|/c$ at every instant because every Fourier component travels at $c$.
+        correct: true
+        feedback: >-
+          Right! Direct substitution confirms $\nabla\cdot\mathbf{E} = \nabla\cdot\mathbf{B} = 0$, $\partial_z E_x = f' = -\partial_t B_y$, and $-\partial_z B_y = -f'/c = \mu_0\varepsilon_0(-c f') = \mu_0\varepsilon_0\partial_t E_x$ identically for **any** smooth profile $f(z - ct)$!
+      - text: >-
+          No non-sinusoidal pulse can solve Maxwell's equations in vacuum; only infinite monochromatic cosine waves are exact solutions.
+        feedback: >-
+          Because Maxwell's vacuum equations are linear and strictly nondispersive ($\omega = c|\mathbf{k}|$), any Fourier superposition of monochromatic waves travelling along $+\hat{\mathbf{z}}$ forms an exact distortion-free pulse $f(z - ct)$!
+      - text: >-
+          $\mathbf{B}(\mathbf{r}, t) = -\dfrac{1}{c}\,\hat{\mathbf{y}}\,f(z - ct)$ — opposite in sign so that $\mathbf{E}\times\mathbf{B}$ points back toward the laser.
+        feedback: >-
+          Check Faraday's law: $\partial_z E_x = f'(z - ct)$ must equal $-\partial_t B_y$. With $B_y = +f(z - ct)/c$, $-\partial_t B_y = -(-c f'/c) = +f'$ matches! The minus sign would correspond to a wave travelling in the $-\hat{\mathbf{z}}$ direction ($f(z + ct)$).
+      - text: >-
+          No rigid waveform $f(z - ct)$ exists in vacuum, because the pulse's high-frequency Fourier components outrun its low-frequency components and shred it into a chirp.
+        feedback: >-
+          Vacuum has **zero dispersion** ($\omega = c|\mathbf{k}|$, $\omega'' = 0$): every frequency component travels at the exact same speed $c$, so a pulse $f(z - ct)$ translates rigidly without chirping or spreading!
+        misconception: MC-spectrum-changes-speed

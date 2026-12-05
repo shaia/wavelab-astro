@@ -1,0 +1,7 @@
+---
+/** Interactive electromagnetic Poynting flux, energy equipartition, and I ∝ E_0^2 scaling figure for lesson MDX: <Spread figure={PoyntingFlux} figureProps={{ e0: 868, nIndex: 1.0 }}>. */
+import PoyntingFlux, { type PoyntingFluxProps } from './PoyntingFlux';
+type Props = PoyntingFluxProps;
+---
+
+<PoyntingFlux client:visible {...Astro.props} />

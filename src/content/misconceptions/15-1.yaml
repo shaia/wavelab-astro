@@ -1,0 +1,51 @@
+# Misconceptions lesson 15.1 is built to catch (from WaveLab part-05-em-waves.md).
+- id: MC-amplitude-doubles-intensity
+  title:
+    en: Doubling the electric field amplitude E0 doubles the light's irradiance
+    he: הכפלת משרעת השדה החשמלי ⁦E0⁩ מכפילה פי שניים את עוצמת הקרינה
+  belief:
+    en: Making the electric field amplitude E0 of a laser beam twice as large delivers twice as many watts per square metre onto a detector.
+    he: הגדלת משרעת השדה החשמלי ⁦E0⁩ של אלומת לייזר פי שניים מספקת פי שניים ואט למטר רבוע על הגלאי.
+  truth:
+    en: 'Irradiance is I = (1/2) c eps0 n E0^2, quadratic in E0 (log-log slope 2.00). Doubling E0 doubles BOTH E and B = E/c simultaneously, quadrupling S = E x B / mu0 and delivering 4x the irradiance!'
+    he: 'עוצמת הקרינה היא ⁦I = (1/2) c eps0 n E0^2⁩ — ריבועית ב-⁦E0⁩ (שיפוע ⁦2.00⁩ בגרף לוג-לוג). הכפלת ⁦E0⁩ מכפילה בו-זמנית הן את ⁦E⁩ והן את ⁦B = E/c⁩, ולכן מגדילה את ⁦S = E x B / mu0⁩ ואת עוצמת הקרינה פי ⁦4⁩!'
+  remedy:
+    lesson: '15.1'
+    anchor: double-e0-quadruple-i
+    label:
+      en: Double E0 from 868 V/m to 1736 V/m and watch irradiance jump from 1000 to 4000 W/m^2
+      he: הכפילו את ⁦E0⁩ מ-⁦868 V/m⁩ ל-⁦1736 V/m⁩ וצפו בעוצמת הקרינה קופצת מ-⁦1000⁩ ל-⁦4000 W/m^2⁩
+
+- id: MC-magnetic-energy-negligible
+  title:
+    en: Because B0 = E0 / c is numerically tiny, the magnetic field carries almost no energy
+    he: מכיוון ש-⁦B0 = E0 / c⁩ קטן מאוד מספרית, השדה המגנטי נושא כמעט אפס אנרגיה
+  belief:
+    en: In sunlight E0 is ~870 V/m while B0 is only ~3 microtesla, so nearly 100% of a light wave's energy lives in the electric field.
+    he: באור שמש ⁦E0⁩ הוא כ-⁦870 V/m⁩ בעוד ⁦B0⁩ הוא רק כ-⁦3 μT⁩, ולכן כמעט ⁦100%⁩ מאנרגיית גל האור נמצאים בשדה החשמלי.
+  truth:
+    en: 'Comparing V/m with T compares apples with oranges! In energy density units, for a travelling plane wave u_B = B^2/(2 mu0) = E^2/(2 mu0 c^2) = (1/2) eps0 E^2 = u_E identically at every point and instant: electric and magnetic fields split the wave energy 50–50.'
+    he: 'השוואת ⁦V/m⁩ ל-⁦T⁩ היא השוואת יחידות שונות! ביחידות צפיפות אנרגיה, בגל מישורי מתקדם ⁦u_B = B^2/(2 mu0) = E^2/(2 mu0 c^2) = (1/2) eps0 E^2 = u_E⁩ זהותית בכל נקודה ורגע: השדה החשמלי והמגנטי חולקים את האנרגיה בדיוק ⁦50–50⁩.'
+  remedy:
+    lesson: '15.1'
+    anchor: sunlight-baseline
+    label:
+      en: Check the live u_B / u_E = 1.000 readout on sunlight even though B0 is only 2.90 μT
+      he: בדקו את קריאת ⁦u_B / u_E = 1.000⁩ באור שמש אף ש-⁦B0⁩ הוא רק ⁦2.90 μT⁩
+
+- id: MC-mirror-same-pressure-as-absorber
+  title:
+    en: A mirror feels less radiation pressure than a black absorber because it reflects the light away
+    he: מראה חשה לחץ קרינה קטן יותר ממשטח שחור בולע כי היא מחזירה את האור
+  belief:
+    en: A black surface absorbs the wave's momentum and gets pushed, whereas a mirror reflects the light without absorbing it and therefore feels little or no push.
+    he: משטח שחור בולע את תנע הגל ונדחף, בעוד מראה מחזירה את האור מבלי לבלוע אותו ולכן חשה דחיפה קטנה או אפסית.
+  truth:
+    en: 'Stopping a wave transfers momentum p = E/c (pressure I/c); reversing its direction transfers 2p = 2E/c (pressure 2I/c), just like bouncing a ball off a wall! A perfect mirror (R = 1) feels TWICE the radiation pressure of a perfect absorber (R = 0).'
+    he: 'עצירת גל מעבירה תנע ⁦p = E/c⁩ (לחץ ⁦I/c⁩); היפוך כיוונו מעביר ⁦2p = 2E/c⁩ (לחץ ⁦2I/c⁩), בדיוק כמו כדור הקופץ מקיר! מראה מושלמת (⁦R = 1⁩) חשה לחץ קרינה כפול מזה של משטח בולע מושלם (⁦R = 0⁩).'
+  remedy:
+    lesson: '15.1'
+    anchor: absorber-half-push
+    label:
+      en: Flip sail reflectivity from R = 1.0 (mirror) to R = 0.0 (absorber) and watch the pressure drop in half
+      he: החליפו את מקדם ההחזרה של המפרש מ-⁦R = 1.0⁩ (מראה) ל-⁦R = 0.0⁩ (בולע) וצפו בלחץ קטן בחצי

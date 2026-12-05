@@ -1,0 +1,7 @@
+---
+/** Interactive Lorentz-oscillator complex refractive index n(omega) and extinction kappa(omega) figure for lesson MDX: <Spread figure={LorentzIndex} figureProps={{ omegaRatio: 0.6, gammaRatio: 0.15, strength: 0.5 }}>. */
+import LorentzIndex, { type LorentzIndexProps } from './LorentzIndex';
+type Props = LorentzIndexProps;
+---
+
+<LorentzIndex client:visible {...Astro.props} />

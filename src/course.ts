@@ -775,10 +775,158 @@ export const chapters: Chapter[] = [
       },
     ],
   },
-  // Planned modules from WaveLab's plans/README.md (Part V onward)
-  planned(14, 'dispersion', 'Electromagnetic waves', 'גלים אלקטרומגנטיים'),
-  planned(15, 'dispersion', 'Electromagnetic energy and momentum', 'אנרגיה ותנע אלקטרומגנטיים'),
-  planned(16, 'dispersion', 'Light in matter', 'אור בחומר'),
+  {
+    n: 14,
+    part: 'dispersion',
+    title: { en: "Maxwell's equations and the electromagnetic wave", he: 'משוואות מקסוול והגל האלקטרומגנטי' },
+    lessons: [
+      {
+        id: '14.1',
+        title: { en: "Maxwell's equations and the electromagnetic wave", he: 'משוואות מקסוול והגל האלקטרומגנטי' },
+        objectives: [
+          {
+            id: 'OBJ-14.1-1',
+            text: {
+              en: "Derive the vacuum wave equation for E and B from Maxwell's equations via the curl-of-curl identity, and identify the wave speed as c = 1/sqrt(mu0 eps0).",
+              he: `לגזור את משוואת הגלים בריק עבור ${f('E')} ו-${f('B')} ממשוואות מקסוול באמצעות זהות רוטור-של-רוטור, ולזהות את מהירות הגל כ-${f('c = 1/sqrt(mu0 eps0)')}.`,
+            },
+          },
+          {
+            id: 'OBJ-14.1-2',
+            text: {
+              en: 'Compute c from tabletop values of mu0 and eps0, and explain why agreement with the measured speed of light identifies light as an electromagnetic wave.',
+              he: `לחשב את ${f('c')} מערכי מעבדה של ${f('mu0')} ו-${f('eps0')}, ולהסביר מדוע ההתאמה למהירות האור המדודה מזהה את האור כגל אלקטרומגנטי.`,
+            },
+          },
+          {
+            id: 'OBJ-14.1-3',
+            text: {
+              en: "Show from div E = 0 that plane electromagnetic waves are transverse, and from Faraday's law that B = (k_hat x E)/c — a right-handed E, B, k triad with B0 = E0/c.",
+              he: `להראות מתוך ${f('div E = 0')} שגלים אלקטרומגנטיים מישוריים הם רוחביים, ומחוק פאראדיי כי ${f('B = (k_hat x E)/c')} — שלשה ימנית ${f('(E, B, k)')} עם ${f('B0 = E0/c')}.`,
+            },
+          },
+          {
+            id: 'OBJ-14.1-4',
+            text: {
+              en: 'Describe a plane wave by its phase fronts: planes of constant k . r - omega t, filling all space, advancing at c along k_hat, with omega = c |k|.',
+              he: `לתאר גל מישורי באמצעות חזיתות הגל שלו: מישורים שבהם ${f('k . r − omega t')} קבועה, הממלאים את כל המרחב ומתקדמים במהירות ${f('c')} לאורך ${f('k_hat')}, עם ${f('omega = c |k|')}.`,
+            },
+          },
+          {
+            id: 'OBJ-14.1-5',
+            text: {
+              en: 'Place radio, microwave, visible, and X-ray radiation on the one dispersion relation omega = c |k|, stating what varies across the spectrum and what never does.',
+              he: `למקם גלי רדיו, מיקרוגל, אור נראה וקרינת ${f('X')} על יחס הנפיצה היחיד ${f('omega = c |k|')}, ולקבוע מה משתנה לאורך הספקטרום ומה אינו משתנה לעולם.`,
+            },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    n: 15,
+    part: 'dispersion',
+    title: { en: 'Energy, irradiance, and the Poynting vector', he: 'אנרגיה, עוצמת קרינה ווקטור פוינטינג' },
+    lessons: [
+      {
+        id: '15.1',
+        title: { en: 'Energy, irradiance, and the Poynting vector', he: 'אנרגיה, עוצמת קרינה ווקטור פוינטינג' },
+        objectives: [
+          {
+            id: 'OBJ-15.1-1',
+            text: {
+              en: "Derive Poynting's theorem from Maxwell's equations and interpret u = eps0 E^2/2 + B^2/(2 mu0) and S = E x B / mu0 as energy density and energy flux.",
+              he: `לגזור את משפט פוינטינג ממשוואות מקסוול ולפרש את ${f('u = eps0 E^2/2 + B^2/(2 mu0)')} ואת ${f('S = E x B / mu0')} כצפיפות אנרגיה וכשטף אנרגיה.`,
+            },
+          },
+          {
+            id: 'OBJ-15.1-2',
+            text: {
+              en: 'Show that u_E = u_B for a plane wave and that S = c u k_hat instantaneously.',
+              he: `להראות שמתקיים ${f('u_E = u_B')} בגל מישורי וכי ${f('S = c u k_hat')} בכל רגע ונקודה.`,
+            },
+          },
+          {
+            id: 'OBJ-15.1-3',
+            text: {
+              en: 'Time-average with <cos^2> = 1/2 to obtain I = (1/2) c eps0 E0^2, and recognize this identity as the origin of the 1/2 in every later intensity formula.',
+              he: `למצע בזמן באמצעות ${f('<cos^2> = 1/2')} כדי לקבל ${f('I = (1/2) c eps0 E0^2')}, ולזהות זהות זו כמקור הגורם ${f('1/2')} בכל נוסחת עוצמה בהמשך הקורס.`,
+            },
+          },
+          {
+            id: 'OBJ-15.1-4',
+            text: {
+              en: 'Convert both ways between irradiance and field amplitude, in vacuum and in a transparent medium (I = (1/2) c eps0 n E0^2), attaching realistic magnitudes such as sunlight (~1 kW/m^2 -> E0 ~ 870 V/m, B0 ~ 3 uT).',
+              he: `להמיר לשני הכיוונים בין עוצמת קרינה למשרעת השדה בריק ובתווך שקוף (${f('I = (1/2) c eps0 n E0^2')}), תוך התאמת סדרי גודל פיזיקליים כגון אור שמש (${f('~1 kW/m^2 -> E0 ~ 870 V/m, B0 ~ 3 uT')}).`,
+            },
+          },
+          {
+            id: 'OBJ-15.1-5',
+            text: {
+              en: 'Compute radiation pressure P = (1 + R) I / c on absorbing and reflecting surfaces and evaluate solar-sail-scale forces.',
+              he: `לחשב לחץ קרינה ${f('P = (1 + R) I / c')} על משטחים בולעים ומחזירים ולהעריך כוחות בקנה מידה של מפרש שמש.`,
+            },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    n: 16,
+    part: 'dispersion',
+    title: { en: 'Light in matter: the refractive index', he: 'אור בחומר: מקדם השבירה' },
+    lessons: [
+      {
+        id: '16.1',
+        title: { en: 'Light in matter: the refractive index', he: 'אור בחומר: מקדם השבירה' },
+        objectives: [
+          {
+            id: 'OBJ-16.1-1',
+            text: {
+              en: "Model a bound electron as a damped driven oscillator forced by the wave's E field and derive chi(omega) = omega_p^2 / (omega0^2 - omega^2 - i gamma omega) with omega_p^2 = N e^2 / (eps0 m_e).",
+              he: `למדל אלקטרון קשור כמתנד מרוסן ומאולץ על ידי השדה החשמלי ${f('E')} של הגל ולגזור ${f('chi(omega) = omega_p^2 / (omega0^2 − omega^2 − i gamma omega)')} עם ${f('omega_p^2 = N e^2 / (eps0 m_e)')}.`,
+            },
+          },
+          {
+            id: 'OBJ-16.1-2',
+            text: {
+              en: 'Obtain the complex index n + i kappa from n^2 = 1 + chi, read off the phase velocity c/n and Beer-Lambert attenuation alpha = 4 pi kappa / lambda0, and explain why the plus sign is forced by the e^(-i omega t) convention.',
+              he: `לקבל את מקדם השבירה המרוכב ${f('n + i kappa')} מתוך ${f('n^2 = 1 + chi')}, לקרוא ממנו את מהירות הפאזה ${f('c/n')} ואת דעיכת בר–למברט ${f('alpha = 4 pi kappa / lambda0')}, ולהסביר מדוע סימן הפלוס מוכתב על ידי מוסכמת ${f('e^(−i omega t)')}.`,
+            },
+          },
+          {
+            id: 'OBJ-16.1-3',
+            text: {
+              en: 'Identify normal and anomalous dispersion on an n(omega) curve and locate the absorption band of width gamma where kappa peaks.',
+              he: `לזהות נפיצה רגילה ונפיצה אנומלית על עקומת ${f('n(omega)')} ולאתר את פס הבליעה ברוחב ${f('gamma')} שבו ${f('kappa')} מגיע לשיא.`,
+            },
+          },
+          {
+            id: 'OBJ-16.1-4',
+            text: {
+              en: 'Show that frequency is continuous across a boundary while the wavelength shortens to lambda0/n, and refute "light changes frequency in glass" by crest-arrival-rate reasoning.',
+              he: `להראות שהתדירות רציפה במעבר גבול בעוד אורך הגל מתקצר ל-${f('lambda0/n')}, ולהפריך את הטענה ״האור משנה את תדירותו בזכוכית״ באמצעות ספירת קצב הגעת הפסגות.`,
+            },
+          },
+          {
+            id: 'OBJ-16.1-5',
+            text: {
+              en: 'Use the Sellmeier equation as the transparent-region limit of the Lorentz model to evaluate n(lambda) across the visible spectrum.',
+              he: `להשתמש במשוואת זלמאייר כגבול תחום השקיפות של מודל לורנץ כדי לחשב את ${f('n(lambda)')} לאורך הספקטרום הנראה.`,
+            },
+          },
+          {
+            id: 'OBJ-16.1-6',
+            text: {
+              en: 'Compute the group index n_g = n + omega dn/domega = n - lambda dn/dlambda, and connect material dispersion to pulse spreading and optical fibers.',
+              he: `לחשב את מקדם השבירה הקבוצתי ${f('n_g = n + omega dn/domega = n − lambda dn/dlambda')}, ולקשר בין נפיצת חומר לבין התרחבות פולסים וסיבים אופטיים.`,
+            },
+          },
+        ],
+      },
+    ],
+  },
+  // Planned modules from WaveLab's plans/README.md (Part VI onward)
   planned(17, 'dispersion', 'Reflection and refraction', 'החזרה ושבירה'),
   planned(18, 'dispersion', 'Fresnel equations', 'משוואות פרנל'),
   planned(19, 'dispersion', 'Total internal reflection and evanescent waves', 'החזרה גמורה וגלים דועכים'),

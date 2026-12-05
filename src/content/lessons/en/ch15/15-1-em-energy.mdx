@@ -1,0 +1,490 @@
+---
+lang: en
+id: '15.1'
+chapter: 15
+order: 1
+title: 'Energy, irradiance, and the Poynting vector'
+subtitle: Electromagnetic energy lives half in E and half in B, streams along S = (E x B)/mu0 at c, time-averages via the workhorse identity <cos^2> = 1/2 to I = (1/2) c eps0 n E0^2, and delivers radiation pressure P = (1 + R) I / c
+minutes: 80
+objectives:
+  - id: OBJ-15.1-1
+    text: "Derive Poynting's theorem from Maxwell's equations and interpret u = eps0 E^2/2 + B^2/(2 mu0) and S = E x B / mu0 as energy density and energy flux."
+  - id: OBJ-15.1-2
+    text: 'Show that u_E = u_B for a plane wave and that S = c u k_hat instantaneously.'
+  - id: OBJ-15.1-3
+    text: 'Time-average with <cos^2> = 1/2 to obtain I = (1/2) c eps0 E0^2, and recognize this identity as the origin of the 1/2 in every later intensity formula.'
+  - id: OBJ-15.1-4
+    text: 'Convert both ways between irradiance and field amplitude, in vacuum and in a transparent medium (I = (1/2) c eps0 n E0^2), attaching realistic magnitudes such as sunlight (~1 kW/m^2 -> E0 ~ 870 V/m, B0 ~ 3 uT).'
+  - id: OBJ-15.1-5
+    text: 'Compute radiation pressure P = (1 + R) I / c on absorbing and reflecting surfaces and evaluate solar-sail-scale forces.'
+prerequisites: ['0.1', '9.1', '14.1']
+figures: [fig-15-1a, fig-15-1b]
+---
+
+import PoyntingFlux from '~/sims/PoyntingFlux.astro';
+import RadiationPressureSail from '~/sims/RadiationPressureSail.astro';
+
+<Spread
+  fig="fig-15-1a"
+  n="15.1a"
+  caption="Electromagnetic energy and flux dashboard — instantaneous electric and magnetic energy densities $u_E(z,t)$ and $u_B(z,t)$ locked in exact 50–50 equipartition, the instantaneous Poynting flux $\lvert\mathbf{S}(z,t)\rvert$ pulsing at $2\omega$ around its time-averaged irradiance $I = \frac{1}{2} c\varepsilon_0 n E_0^2$, and live amplitude-to-irradiance scaling as you dial $E_0$ and the medium’s refractive index $n$."
+  figure={PoyntingFlux}
+  figureProps={{ e0: 868, nIndex: 1, tasks: ['sunlight-baseline', 'double-e0-quadruple-i', 'index-boost'] }}
+>
+
+<Hook title="A kilowatt from empty space — and a keychain that out-brightens the Sun">
+
+Step into midday sunlight and hold your palm up to the sky. Every square metre of your skin intercepts roughly a kilowatt of power — the full output of a kitchen toaster spread across a bath towel — after an eight-minute crossing through $150$ million kilometres of near-perfect vacuum. Yet no matter arrives, no vibrating string bridges Earth and Sun, and no electric current flows through the gap. Even wilder: pull a humble $5\,\mathrm{mW}$ red laser pointer from your pocket and shine its $1\,\mathrm{mm}$ beam onto a card. Per unit area, that tiny battery-powered dot is more than **six times brighter** than the noon Sun!
+
+Module 14 proved from Maxwell’s equations that light is a self-sustaining <Term id="electromagnetic-wave">electromagnetic wave</Term> whose orthogonal fields lock rigidly by $B = E/c$. Now we do the accounting — upgrading Module 09’s mechanical energy bookkeeping on a taut string into three-dimensional empty space. That accounting opens with one direct question:
+
+**Where does that kilowatt of sunlight live between the Sun and your skin, how loud are the electric and magnetic fields carrying it, and what does brightness actually measure in the fields’ own units?**
+
+<Note>
+
+**Attaching numbers to field symbols:** Starting in this lesson, electric and magnetic field amplitudes are no longer abstract letters. By the end of the page you will carry benchmark magnitudes in your head — midday sunlight at $I \approx 1\,\mathrm{kW\,m^{-2}}$ means $E_0 \approx 870\,\mathrm{V\,m^{-1}}$ and $B_0 \approx 2.9\,\mu\mathrm{T}$ — and verify for yourself why a $5\,\mathrm{mW}$ keychain pointer blasts past $2\,\mathrm{kV\,m^{-1}}$.
+
+</Note>
+
+</Hook>
+
+<Predict
+  id="pred-15-1"
+  title="Predict before you dial"
+  prompt="You double the electric field amplitude E0 of a monochromatic plane electromagnetic wave in vacuum (while keeping its frequency unchanged). What happens to the wave's time-averaged irradiance I?"
+  choices={[
+    'Irradiance quadruples (4x), because B0 = E0/c doubles along with E0 so the flux S = (E x B)/mu0 scales as E0^2.',
+    'Irradiance doubles (2x), because doubling the electric field delivers twice as much energy per second to a detector.',
+    'Irradiance stays unchanged, because the speed of light c is fixed by vacuum constants.',
+    'Irradiance increases by a factor of sqrt(2), because only the electric half of the wave doubles.',
+  ]}
+  answer={0}
+>
+
+Commit to a choice before touching Figure 15.1a. Remember Module 00’s golden rule that <Term id="intensity">intensity</Term> scales with amplitude squared — and remember Module 14’s amplitude lock $B_0 = E_0/c$, which forbids changing $E_0$ without changing $B_0$ in lockstep. Watch both the instantaneous flux pulse and the steady irradiance readout as you step through the presets below.
+
+</Predict>
+
+<Explore title="Live electromagnetic energy bookkeeping: equipartition, quadratic scaling, and media">
+
+Figure 15.1a displays a monochromatic <Term id="plane-wave">plane wave</Term> in real time: watch the electric energy density $u_E$, the magnetic energy density $u_B$, and the magnitude of the <Term id="poynting-vector">Poynting vector</Term> $|\mathbf{S}(z,t)|$ pulsing at $2\omega$ alongside the steady time-averaged <Term id="irradiance">irradiance</Term> $I$. Step through all three presets below before we derive every factor from Maxwell’s equations.
+
+<Step fig="fig-15-1a" set={{ e0: 868, nIndex: 1 }} id="sunlight-baseline">
+
+**Preset 1 — Midday sunlight baseline ($E_0 = 868\,\mathrm{V\,m^{-1}}$, $n = 1.00$).** Dial $E_0 = 868\,\mathrm{V\,m^{-1}}$ in vacuum. The steady irradiance settles right on $I = 1000\,\mathrm{W\,m^{-2}}$ while the peak magnetic field reads only $B_0 = 2.90\,\mu\mathrm{T}$ — roughly $6\%$ of Earth’s static magnetic field. Now inspect the $u_B / u_E$ ratio meter: despite $B_0$ looking tiny in tesla, the two energy-density curves sit directly on top of each other with $u_B / u_E = 1.000$ at every point and every instant!
+
+</Step>
+
+<Step fig="fig-15-1a" set={{ e0: 1736, nIndex: 1 }} id="double-e0-quadruple-i">
+
+**Preset 2 — Double the electric field ($E_0 = 1736\,\mathrm{V\,m^{-1}}$, $n = 1.00$).** Double $E_0$ from $868$ to $1736\,\mathrm{V\,m^{-1}}$. Because Faraday’s law locks $B_0 = E_0/c$, the magnetic amplitude doubles simultaneously to $5.79\,\mu\mathrm{T}$. Watch the irradiance jump not to $2000$, but straight to **$4000\,\mathrm{W\,m^{-2}}$** ($4\times$)! On a log–log plot of $I$ versus $E_0$, the slope is locked at $2.00$.
+
+</Step>
+
+<Step fig="fig-15-1a" set={{ e0: 868, nIndex: 1.5 }} id="index-boost">
+
+**Preset 3 — Same electric field inside glass ($E_0 = 868\,\mathrm{V\,m^{-1}}$, $n = 1.50$).** Keep $E_0$ fixed at $868\,\mathrm{V\,m^{-1}}$ and raise the transparent medium’s refractive index to $n = 1.50$. Inside glass, the wave slows to $v = c/n$, Faraday’s lock stiffens to $B_0 = n E_0 / c = 4.34\,\mu\mathrm{T}$ ($1.5\times$ larger!), and the irradiance jumps by $n$ from $1000$ to $1500\,\mathrm{W\,m^{-2}}$. Conversely, holding irradiance fixed when a beam enters glass *lowers* $E_0$ by $1/\sqrt{n}$ while *raising* $B_0$ by $\sqrt{n}$.
+
+</Step>
+
+<Note>
+
+**Model specification for electromagnetic energy bookkeeping:** The system is a classical monochromatic plane electromagnetic wave propagating through unbounded, source-free vacuum (or a linear, isotropic, nonmagnetic, lossless transparent medium of real refractive index $n$). Dynamics obey Maxwell’s equations and Poynting’s theorem; observables are the local energy densities $u_E, u_B$, instantaneous energy flux $\mathbf{S}$, time-averaged irradiance $I$, momentum density $\mathbf{g}$, and radiation pressure $P_{\mathrm{rad}}$ on idealized flat test surfaces of reflectivity $R$. Detectors are modelled as time-averagers whose integration window $T$ spans many optical periods ($T \gg 2\pi/\omega$) while remaining fast compared to any slow beam modulation. The model **ignores** charges and currents ($\mathbf{J} = \mathbf{0}$), absorption (complex $n + \ii\kappa$, Module 16), finite beam diffraction (Module 43), and photon discreteness (noted only in passing). **Failure modes** are mistaking instantaneous $|\mathbf{S}|$ for measured brightness, applying the vacuum formula without $n$ inside glass, or adding irradiances directly when two coherent beams interfere (Module 23).
+
+</Note>
+
+</Explore>
+
+<Explain title="Poynting's theorem, equipartition, and the workhorse identity" id="derive">
+
+**Deriving Poynting’s theorem directly from Maxwell’s equations.** In Module 09, multiplying the 1-D string wave equation by $\partial_t y$ produced the local <Term id="continuity-equation">continuity equation</Term> $\partial_t u + \partial_x P = 0$, identifying kinetic plus potential <Term id="energy-density">energy density</Term> $u$ and power <Term id="energy-flux">energy flux</Term> $P = -T y_x y_t$. We now perform the exact three-dimensional electromagnetic upgrade using Maxwell’s two curl equations in source-free vacuum ($\rho = 0$, $\mathbf{J} = \mathbf{0}$):
+
+$$
+\nabla\times\mathbf{E} = -\frac{\partial\mathbf{B}}{\partial t}, \qquad \nabla\times\mathbf{B} = \mu_0\varepsilon_0\frac{\partial\mathbf{E}}{\partial t}
+$$
+
+Take the dot product of Faraday’s law with $\mathbf{B}$ and the dot product of Ampère–Maxwell’s law with $\mathbf{E}$, then subtract the second from the first. On the left-hand side, apply the standard vector-calculus product rule $\nabla\cdot(\mathbf{E}\times\mathbf{B}) = \mathbf{B}\cdot(\nabla\times\mathbf{E}) - \mathbf{E}\cdot(\nabla\times\mathbf{B})$:
+
+$$
+\nabla\cdot(\mathbf{E}\times\mathbf{B}) = \mathbf{B}\cdot(\nabla\times\mathbf{E}) - \mathbf{E}\cdot(\nabla\times\mathbf{B}) = -\mathbf{B}\cdot\frac{\partial\mathbf{B}}{\partial t} - \mu_0\varepsilon_0\,\mathbf{E}\cdot\frac{\partial\mathbf{E}}{\partial t}
+$$
+
+Recognize that $\mathbf{E}\cdot\partial_t\mathbf{E} = \frac{1}{2}\partial_t(E^2)$ and $\mathbf{B}\cdot\partial_t\mathbf{B} = \frac{1}{2}\partial_t(B^2)$. Divide the entire equation by the <Term id="vacuum-permeability">vacuum permeability</Term> $\mu_0$ and move every term to the left-hand side:
+
+$$
+\frac{\partial}{\partial t}\!\left(\frac{1}{2}\varepsilon_0 E^2 + \frac{1}{2\mu_0}B^2\right) + \nabla\cdot\!\left(\frac{1}{\mu_0}\mathbf{E}\times\mathbf{B}\right) = 0
+$$
+
+Read what just assembled itself out of pure algebra — **Poynting’s theorem** (a **theorem** of Maxwell’s equations in source-free space):
+
+<Formula tex="\frac{\partial u}{\partial t} + \nabla\cdot\mathbf{S} = 0, \qquad u = \frac{1}{2}\varepsilon_0 E^2 + \frac{1}{2\mu_0}B^2, \qquad \mathbf{S} = \frac{1}{\mu_0}\mathbf{E}\times\mathbf{B}" label="Poynting's theorem: local conservation of electromagnetic energy density u and Poynting energy flux S" />
+
+Compare this line for line with Module 09’s string continuity equation $\partial_t u + \partial_x P = 0$:
+
+- The scalar $u = u_E + u_B = \frac{1}{2}\varepsilon_0 E^2 + \frac{1}{2\mu_0}B^2$ (units $\mathrm{J\,m^{-3}}$) is the electromagnetic <Term id="energy-density">energy density</Term> stored in empty space by the fields themselves, built from the <Term id="vacuum-permittivity">vacuum permittivity</Term> $\varepsilon_0$ and permeability $\mu_0$.
+- The vector $\mathbf{S} = (\mathbf{E}\times\mathbf{B})/\mu_0$ (units $\mathrm{W\,m^{-2}}$) is the <Term id="poynting-vector">Poynting vector</Term> — the electromagnetic <Term id="energy-flux">energy flux</Term>, giving both the direction and the rate per unit area at which field energy flows. (When currents $\mathbf{J}$ are present, the right-hand side becomes $-\mathbf{J}\cdot\mathbf{E}$, the rate per unit volume at which fields do work on charges.)
+- By the divergence theorem, integrating $\partial_t u + \nabla\cdot\mathbf{S} = 0$ over any volume $V$ shows that the rate at which field energy inside $V$ drops equals the net Poynting flux $\oint_{\partial V}\mathbf{S}\cdot\mathrm{d}\mathbf{A}$ streaming out through its boundary: energy flows continuously and never teleports. (As an honest **model assumption**, Maxwell’s equations fix only the combined divergence $\partial_t u + \nabla\cdot\mathbf{S} = 0$; identifying $u$ and $\mathbf{S}$ as the local density and flux is the standard, Lorentz-covariant physical choice verified by every energy and momentum measurement.)
+
+**Exact pointwise equipartition ($u_E = u_B$) and $\mathbf{S} = c u \hat{\mathbf{k}}$.** A common trap is looking at sunlight’s field amplitudes ($E_0 \approx 870\,\mathrm{V\,m^{-1}}$ versus $B_0 \approx 2.9\,\mu\mathrm{T}$) and concluding that the magnetic field carries almost zero energy. That comparison pits volts per metre against tesla — two completely different SI units! Evaluate the two energy densities in joules per cubic metre using Module 14’s plane-wave lock $B(\mathbf{r},t) = E(\mathbf{r},t)/c$ and $c^2 = 1/(\mu_0\varepsilon_0)$:
+
+$$
+u_B = \frac{B^2}{2\mu_0} = \frac{E^2}{2\mu_0 c^2} = \frac{1}{2}\varepsilon_0 E^2 = u_E, \qquad u = u_E + u_B = \varepsilon_0 E^2
+$$
+
+They are not merely close — they are **identically equal at every point and every instant**, mirroring Module 09’s travelling-string <Term id="equipartition">equipartition</Term> $u_K(x,t) = u_P(x,t)$! Furthermore, because $(\mathbf{E}, \mathbf{B}, \hat{\mathbf{k}})$ form a right-handed orthogonal triad ($\mathbf{E}\times\mathbf{B} = E B\,\hat{\mathbf{k}}$) with $B = E/c$ and $1/(\mu_0 c) = c\varepsilon_0$, the instantaneous Poynting vector points straight along $\hat{\mathbf{k}}$ with magnitude $c$ times the total energy density:
+
+<Formula tex="u_E(\mathbf{r},t) = u_B(\mathbf{r},t), \qquad \mathbf{S}(\mathbf{r},t) = \frac{EB}{\mu_0}\hat{\mathbf{k}} = c\varepsilon_0 E^2\,\hat{\mathbf{k}} = c\,u(\mathbf{r},t)\,\hat{\mathbf{k}}" label="Exact pointwise equipartition and energy transport at c in a vacuum plane wave" />
+
+Read $\mathbf{S} = c u \hat{\mathbf{k}}$ physically: electromagnetic energy density $u$ is literally transported rigid-body-style along $\hat{\mathbf{k}}$ at exact speed $c$ — the exact 3-D counterpart of $P = v u$ on a travelling string.
+
+**Time averaging and the workhorse identity $\langle\cos^2\rangle = \frac{1}{2}$.** Take a linearly polarized monochromatic plane wave $\mathbf{E}(z,t) = E_0\cos(kz - \omega t)\,\hat{\mathbf{x}}$ propagating along $+\hat{\mathbf{z}}$. Its instantaneous Poynting magnitude is:
+
+$$
+|\mathbf{S}(z,t)| = c\varepsilon_0 E_0^2\cos^2(kz - \omega t) = \frac{1}{2}c\varepsilon_0 E_0^2\big[1 + \cos(2kz - 2\omega t)\big]
+$$
+
+Notice that $|\mathbf{S}|$ is never negative, pulses from $0$ to $c\varepsilon_0 E_0^2$ at **twice** the optical frequency ($2\omega$), and oscillates at roughly $10^{15}\,\mathrm{Hz}$ for visible light. No eye, photodiode, or solar panel can follow a $10^{15}\,\mathrm{Hz}$ flicker — every optical detector records the time average over many optical cycles, called the <Term id="irradiance">irradiance</Term> $I = \langle|\mathbf{S}|\rangle$ (often called <Term id="intensity">intensity</Term> informally across optics). Over any complete cycle, $\langle\cos(2kz - 2\omega t)\rangle = 0$, leaving **the workhorse identity** of wave optics:
+
+<Formula tex="\big\langle\cos^2(kz - \omega t)\big\rangle = \frac{1}{2} \;\Longrightarrow\; I = \langle|\mathbf{S}|\rangle = \frac{1}{2}c\varepsilon_0 E_0^2 = \frac{E_0^2}{2 Z_0}" label="The workhorse identity and vacuum irradiance (with vacuum impedance Z_0 = 1/(c eps_0) = 376.7 ohms)" />
+
+Here $Z_0 = \sqrt{\mu_0/\varepsilon_0} = \mu_0 c = 1/(c\varepsilon_0) \approx 376.7\,\Omega$ is the **impedance of free space** — the exact electromagnetic twin of Module 10’s string impedance $Z = \sqrt{T\mu}$, setting the ratio $E_0 / H_0 = \mu_0 E_0 / B_0 = Z_0$! **Mark this box well:** this single factor of $\frac{1}{2}$ from $\langle\cos^2\rangle = \frac{1}{2}$ will follow you through every interference fringe, thin-film reflectance, and diffraction pattern in Parts VIII–XI (Modules 23–32). Whenever you see an optical intensity formula proportional to $\frac{1}{2} c\varepsilon_0 |E_{\mathrm{tot}}|^2$, you are looking straight at this identity.
+
+**Inside a transparent medium of real refractive index $n$.** When a plane wave travels through a linear, nonmagnetic ($\mu = \mu_0$), lossless dielectric of real refractive index $n$ (derived microscopically in Module 16), its permittivity becomes $\varepsilon = n^2\varepsilon_0$ and its phase speed drops to $v = c/n$. Faraday’s lock becomes $B_0 = E_0/v = n E_0/c$, so $|\mathbf{S}| = E B / \mu_0 = c\varepsilon_0 n E^2$ — picking up one explicit factor of $n$ (used heavily in Module 18’s Fresnel power coefficients):
+
+<Formula tex="I = \frac{1}{2}c\varepsilon_0 n E_0^2 = \frac{n E_0^2}{2 Z_0}, \qquad E_0 = \sqrt{\frac{2 I}{c\varepsilon_0 n}} = \sqrt{\frac{2 Z_0 I}{n}}, \qquad B_0 = \frac{n E_0}{c}" label="Irradiance and inverse amplitude conversion in a lossless transparent medium of refractive index n" />
+
+**Calibrating your intuition: real-world sources on one scale.** Plug real irradiances into $E_0 = \sqrt{2 Z_0 I}$ and $B_0 = E_0/c$ (in air, $n \approx 1$) to anchor the numbers:
+
+| Source (in air, $n \approx 1$) | Irradiance $I = \langle\lvert\mathbf{S}\rvert\rangle$ | Peak electric field $E_0$ | Peak magnetic field $B_0$ | Physical takeaway |
+|---|---|---|---|---|
+| $5\,\mathrm{mW}$ laser pointer ($1\,\mathrm{mm}$ spot) | $6.37\,\mathrm{kW\,m^{-2}}$ | $2.19\,\mathrm{kV\,m^{-1}}$ | $7.31\,\mu\mathrm{T}$ | $6.4\times$ midday sunlight — concentrated beam, retinal hazard |
+| Midday sunlight (Earth’s surface) | $1.00\,\mathrm{kW\,m^{-2}}$ | $868\,\mathrm{V\,m^{-1}}$ | $2.90\,\mu\mathrm{T}$ | Roughly one kitchen toaster per square metre |
+| Bright phone screen (close reading) | $1.00\,\mathrm{W\,m^{-2}}$ | $27.4\,\mathrm{V\,m^{-1}}$ | $91.6\,\mathrm{nT}$ | $1000\times$ dimmer than sun, yet $E_0$ is still $\sim 1/32$ as large |
+| Wi-Fi router ($100\,\mathrm{mW}$ isotropic at $1\,\mathrm{m}$) | $7.96\,\mathrm{mW\,m^{-2}}$ | $2.45\,\mathrm{V\,m^{-1}}$ | $8.17\,\mathrm{nT}$ | Spread over $4\pi r^2$, gentle radio field |
+
+Look at the first two rows: the hook’s paradox is completely solved! A $5\,\mathrm{mW}$ pointer emits $200{,}000\times$ less total power than a $1\,\mathrm{kW}$ patch of sunlight, yet cramming those $5\,\mathrm{mW}$ into a $0.785\,\mathrm{mm^2}$ circle drives its irradiance to $6.37\,\mathrm{kW\,m^{-2}}$ — more than six times brighter than noon sunlight per unit area. And notice the square-root compression between rows 2 and 3: dropping irradiance by $1000\times$ lowers $E_0$ by only $\sqrt{1000} \approx 31.6\times$.
+
+</Explain>
+
+</Spread>
+
+<Spread
+  fig="fig-15-1b"
+  n="15.1b"
+  caption="Radiation pressure and solar-sail simulator — compare the momentum kick delivered to a perfectly reflecting mirror sail ($R = 1$, $P_{\mathrm{rad}} = 2I/c$) versus a black absorbing surface ($R = 0$, $P_{\mathrm{rad}} = I/c$), and track the continuous propellantless velocity gain $\Delta v(t)$ of a $32\,\mathrm{m^2}$, $5\,\mathrm{kg}$ solar sail at $1\,\mathrm{AU}$ and closer to the Sun."
+  figure={RadiationPressureSail}
+  figureProps={{ irradiance: 1361, reflectivity: 1, tasks: ['mirror-sail-1au', 'absorber-half-push', 'close-to-sun'] }}
+>
+
+<Explain title="Electromagnetic momentum, radiation pressure, and solar sails" id="momentum-and-pressure">
+
+Light does not carry energy alone — it also carries linear momentum and physically **pushes** on everything it hits. Explore the three solar-sail regimes in Figure 15.1b first, then we connect momentum density straight back to the Poynting vector.
+
+<Step fig="fig-15-1b" set={{ irradiance: 1361, reflectivity: 1 }} id="mirror-sail-1au">
+
+**State 1 — Perfect mirror sail at $1\,\mathrm{AU}$ ($I = 1361\,\mathrm{W\,m^{-2}}$, $R = 1.00$).** Outside Earth’s atmosphere, the solar constant is $I = 1361\,\mathrm{W\,m^{-2}}$. On a perfectly reflecting sail ($R = 1$), the <Term id="radiation-pressure">radiation pressure</Term> is $P_{\mathrm{rad}} = 2I/c = 9.08\,\mu\mathrm{Pa}$ — tiny compared to atmospheric pressure ($10^5\,\mathrm{Pa}$), yet in the frictionless vacuum of space a $32\,\mathrm{m^2}$, $5\,\mathrm{kg}$ spacecraft feels $0.291\,\mathrm{mN}$ and builds $+5.02\,\mathrm{m\,s^{-1}}$ of speed every single day without burning a drop of fuel.
+
+</Step>
+
+<Step fig="fig-15-1b" set={{ irradiance: 1361, reflectivity: 0 }} id="absorber-half-push">
+
+**State 2 — Black absorbing sail at $1\,\mathrm{AU}$ ($I = 1361\,\mathrm{W\,m^{-2}}$, $R = 0.00$).** Flip the sail from silver mirror ($R = 1$) to matte black absorber ($R = 0$). Watch the radiation pressure and acceleration drop by **exact factor of two** to $4.54\,\mu\mathrm{Pa}$ ($0.145\,\mathrm{mN}$)! Reflecting light does *not* escape the push — reversing the wave’s momentum doubles the impulse transferred to the surface.
+
+</Step>
+
+<Step fig="fig-15-1b" set={{ irradiance: 2500, reflectivity: 1 }} id="close-to-sun">
+
+**State 3 — Sailing closer to the Sun ($I = 2500\,\mathrm{W\,m^{-2}}$, $R = 1.00$).** Because solar flux obeys the inverse-square law $I \propto 1/r^2$, diving inward to $r \approx 0.74\,\mathrm{AU}$ (just outside Venus’s orbit) lifts $I$ to $2500\,\mathrm{W\,m^{-2}}$, pushing $P_{\mathrm{rad}}$ to $16.7\,\mu\mathrm{Pa}$ and nearly doubling the sail’s daily $\Delta v$ to $9.22\,\mathrm{m\,s^{-1}}\,\mathrm{day^{-1}}$.
+
+</Step>
+
+**Momentum density from energy flux: $\mathbf{g} = \mathbf{S}/c^2$.** Why does an electromagnetic wave push? Microscopically, the wave’s electric field drives charges sideways in a target ($\mathbf{v} \parallel \mathbf{E}$), and the wave’s orthogonal magnetic field then exerts a Lorentz force $q\mathbf{v}\times\mathbf{B}$ pointing straight along $\mathbf{E}\times\mathbf{B} \parallel \hat{\mathbf{k}}$! Formally, Maxwell’s stress tensor (whose proof we defer to advanced electromagnetism) establishes as a **theorem** that electromagnetic fields carry a linear <Term id="momentum-density">momentum density</Term> $\mathbf{g}$ (momentum per unit volume, in $\mathrm{N\,s\,m^{-3}} = \mathrm{kg\,m^{-2}\,s^{-1}}$) locked directly to the Poynting vector:
+
+<Formula tex="\mathbf{g} = \frac{\mathbf{S}}{c^2} = \varepsilon_0(\mathbf{E}\times\mathbf{B}), \qquad |\mathbf{g}| = \frac{u}{c}" label="Electromagnetic momentum density carried by a wave in vacuum" />
+
+Notice how immediately plausible $|\mathbf{g}| = u/c$ is: in special relativity (and for a single photon in quantum optics, without needing a quantum detour), any massless bundle of energy $E$ travelling at $c$ carries momentum $p = E/c$; dividing both sides by volume gives $|\mathbf{g}| = u/c$, and substituting $u = |\mathbf{S}|/c$ yields $\mathbf{g} = \mathbf{S}/c^2$.
+
+**Radiation pressure on absorbing versus reflecting surfaces.** Consider a plane wave of irradiance $I$ hitting a flat surface of area $A$ head-on (normal incidence). In time $\Delta t$, the column of wave sweeping into the surface has volume $c\,\Delta t\,A$ and carries total electromagnetic momentum $\Delta p_{\mathrm{inc}} = \langle|\mathbf{g}|\rangle(c\,\Delta t\,A) = (I/c^2)(c\,\Delta t\,A) = (I A/c)\,\Delta t$.
+
+- **Perfect absorber ($R = 0$):** The wave’s momentum drops from $+\Delta p_{\mathrm{inc}}$ to $0$, so the surface absorbs momentum $\Delta p_{\mathrm{inc}}$ and feels force $F_{\mathrm{abs}} = \Delta p_{\mathrm{inc}}/\Delta t = I A / c$.
+- **Perfect mirror ($R = 1$):** The wave’s momentum reverses from $+\Delta p_{\mathrm{inc}}$ to $-\Delta p_{\mathrm{inc}}$, transferring **twice** the impulse $2\Delta p_{\mathrm{inc}}$ — exactly like a rubber ball bouncing elastically off a wall instead of sticking like clay!
+
+$$
+P_{\mathrm{abs}} = c\,\langle|\mathbf{g}|\rangle = \frac{I}{c}, \qquad P_{\mathrm{mir}} = 2c\,\langle|\mathbf{g}|\rangle = \frac{2I}{c}
+$$
+
+For a general flat surface that reflects a fraction $R \in [0, 1]$ of incident power and absorbs the remaining fraction $(1 - R)$, weighting the two processes gives $(1 - R)(I/c) + R(2I/c) = (1 + R)I/c$:
+
+<Formula tex="P_{\mathrm{rad}} = (1 + R)\,\frac{I}{c}, \qquad F_{\mathrm{rad}} = P_{\mathrm{rad}}\,A = (1 + R)\,\frac{I A}{c}" label="Radiation pressure and force on a surface of reflectivity R at normal incidence" />
+
+At Earth’s orbital distance ($1\,\mathrm{AU}$, $I = 1361\,\mathrm{W\,m^{-2}}$), the factor of $1/c \approx 3.34 \times 10^{-9}\,\mathrm{s\,m^{-1}}$ makes radiation pressure extraordinarily gentle on everyday scales — only $4.54\,\mu\mathrm{Pa}$ on an absorber and $9.08\,\mu\mathrm{Pa}$ on a mirror. On your open palm ($100\,\mathrm{cm^2}$), midday sunlight exerts tens of nanonewtons — you will never feel it against gravity. Yet in interplanetary space, where there is no air drag and sunlight never turns off, missions such as Japan’s IKAROS and The Planetary Society’s LightSail 2 have already ridden radiation pressure across orbit!
+
+<Note>
+
+**Cautionary note — the Crookes radiometer spins the *wrong* way!** You have probably seen a glass desk toy containing four delicate vanes — shiny silver on one side, matte black on the other — spinning briskly in sunlight. Many popular explanations wrongly call it a demonstration of radiation pressure. Look closely at which way it turns: the **black** sides retreat and the **silver** sides advance — the exact **opposite** of $P_{\mathrm{mir}} = 2 P_{\mathrm{abs}}$! If radiation pressure drove the vanes, the shiny mirror faces would be pushed twice as hard and would retreat instead. The bulb actually contains low-pressure air ($\sim 1\,\mathrm{Pa}$); sunlight warms the black faces more than the silver ones, and thermal creep (thermal transpiration) of gas molecules sliding along the temperature gradient at the vane edges kicks the warmer black faces backward. True radiation pressure was only measured in 1901 by Nichols and Hull (and Lebedev) by evacuating the chamber to ultra-high vacuum — where the mirrored side indeed feels twice the push!
+
+</Note>
+
+<Note>
+
+**Transfer — where this lesson’s equations power the rest of WaveLab:**
+
+- **Module 16 (Light in matter):** We derive the refractive index $n(\omega)$ and extinction $\kappa(\omega)$ microscopically from driven bound electrons, turning our transparent-medium formula $I = \frac{1}{2} c\varepsilon_0 n E_0^2$ into Beer–Lambert attenuation $I(z) = I(0)e^{-\alpha z}$ inside absorbing media.
+- **Module 18 (Fresnel equations):** Computing the power reflectance $R$ and transmittance $T$ across an air–glass boundary requires the $n$-weighted irradiance $I = \frac{1}{2} c\varepsilon_0 n E_0^2$, ensuring $R + T = 1$ identically (just as $Z_2/Z_1$ ensured $R + T = 1$ on Module 10’s string!).
+- **Parts VIII–XI (Modules 23–32, Interference & Diffraction):** Every single fringe pattern — double-slit $4I_0\cos^2(\delta/2)$, thin films, Fabry–Pérot, Fraunhofer $\mathrm{sinc}^2$ — is simply the squared resultant field amplitude $|E_{\mathrm{tot}}|^2$ pushed through our workhorse identity $\langle\cos^2\rangle = \frac{1}{2}$!
+- **Coherent versus incoherent sources (Module 00 in energy units):** Because $I \propto E_0^2$, doubling one laser’s amplitude quadruples $I$, and $N$ phase-locked coherent sources yield $N^2 I_1$; by contrast, $N$ independent random-phase bulbs average out their cross terms and deliver only $N I_1$.
+- **Inverse-square law & Earth’s energy budget:** Integrating $\nabla\cdot\langle\mathbf{S}\rangle = 0$ over concentric spheres around an isotropic source of power $P$ yields $I(r) = P/(4\pi r^2)$ and $E_0(r) \propto 1/r$ — the exact law linking the Sun’s $3.83 \times 10^{26}\,\mathrm{W}$ luminosity to Earth’s $1361\,\mathrm{W\,m^{-2}}$ solar constant.
+
+</Note>
+
+</Explain>
+
+</Spread>
+
+<Page>
+
+<Example id="ex-15-1-1" title="Sunlight field calibration and pointwise equipartition">
+
+At midday under a clear sky, sunlight reaches Earth’s surface with irradiance $I = 1000\,\mathrm{W\,m^{-2}}$ (treating air as vacuum with $n = 1$, $c = 2.998 \times 10^8\,\mathrm{m\,s^{-1}}$, $\varepsilon_0 = 8.854 \times 10^{-12}\,\mathrm{F\,m^{-1}}$, $\mu_0 = 4\pi \times 10^{-7}\,\mathrm{N\,A^{-2}}$, and $Z_0 = 376.7\,\Omega$). Model the wave locally as a monochromatic plane wave.
+
+(a) Compute the peak electric field amplitude $E_0$ and peak magnetic field amplitude $B_0$.
+
+(b) Compute the time-averaged electric energy density $\langle u_E \rangle$, magnetic energy density $\langle u_B \rangle$, and total energy density $\langle u \rangle$, and verify both equipartition ($\langle u_E \rangle = \langle u_B \rangle$) and energy-flux consistency ($\langle u \rangle = I/c$).
+
+<Solution>
+
+**Given:** $I = 1000\,\mathrm{W\,m^{-2}}$, $n = 1$, $c = 2.998 \times 10^8\,\mathrm{m\,s^{-1}}$, $\varepsilon_0 = 8.854 \times 10^{-12}\,\mathrm{F\,m^{-1}}$, $\mu_0 = 4\pi \times 10^{-7}\,\mathrm{N\,A^{-2}}$, $Z_0 = \sqrt{\mu_0/\varepsilon_0} = 376.7\,\Omega$.
+
+**General law:** For a vacuum plane wave, $I = \frac{1}{2} c\varepsilon_0 E_0^2 = E_0^2/(2 Z_0)$, $B_0 = E_0/c$, $\langle u_E \rangle = \frac{1}{4}\varepsilon_0 E_0^2$, $\langle u_B \rangle = B_0^2/(4\mu_0)$, and $I = c\langle u \rangle$.
+
+**Symbolic result:**
+
+$$
+E_0 = \sqrt{2 Z_0 I}, \qquad B_0 = \frac{E_0}{c}, \qquad \langle u_E \rangle = \langle u_B \rangle = \frac{1}{4}\varepsilon_0 E_0^2 = \frac{I}{2c}, \qquad \langle u \rangle = \frac{I}{c}
+$$
+
+**Limit check:** as $I \to 0$ (complete darkness), $E_0 \to 0$, $B_0 \to 0$, and $\langle u \rangle \to 0$ smoothly; scaling $I$ by $4\times$ scales both $E_0$ and $B_0$ by $\sqrt{4} = 2\times$ while scaling $\langle u_E \rangle$, $\langle u_B \rangle$, and $\langle u \rangle$ by $4\times$, preserving $\langle u_B \rangle/\langle u_E \rangle = 1$ identically.
+
+**Units:** $[Z_0 I] = (\mathrm{V\,A^{-1}})(\mathrm{W\,m^{-2}}) = (\mathrm{V\,A^{-1}})(\mathrm{V\,A\,m^{-2}}) = \mathrm{V^2\,m^{-2}}$, so $[\sqrt{2 Z_0 I}] = \mathrm{V\,m^{-1}}$; $[E_0/c] = (\mathrm{V\,m^{-1}})/(\mathrm{m\,s^{-1}}) = \mathrm{V\,s\,m^{-2}} = \mathrm{T}$; $[I/c] = (\mathrm{J\,s^{-1}\,m^{-2}})/(\mathrm{m\,s^{-1}}) = \mathrm{J\,m^{-3}}$.
+
+**Substitution:**
+
+(a) Solving for the electric field amplitude gives $E_0 = \sqrt{2(376.73\,\Omega)(1000\,\mathrm{W\,m^{-2}})} = \sqrt{7.5346 \times 10^5} = 868\,\mathrm{V\,m^{-1}}$. Faraday’s lock yields $B_0 = 868.0 / (2.9979 \times 10^8) = 2.90 \times 10^{-6}\,\mathrm{T} = 2.90\,\mu\mathrm{T}$ (about $6\%$ of Earth’s static geomagnetic field of $\sim 50\,\mu\mathrm{T}$).
+
+(b) Evaluating the two cycle-averaged energy densities independently (recalling $\langle\cos^2\rangle = \frac{1}{2}$, so $\langle u_E \rangle = \frac{1}{2}\varepsilon_0 E_0^2 \cdot \frac{1}{2} = \frac{1}{4}\varepsilon_0 E_0^2$):
+- Electric: $\langle u_E \rangle = \frac{1}{4}(8.854 \times 10^{-12}\,\mathrm{F\,m^{-1}})(868.0\,\mathrm{V\,m^{-1}})^2 = 1.67 \times 10^{-6}\,\mathrm{J\,m^{-3}} = 1.67\,\mu\mathrm{J\,m^{-3}}$.
+- Magnetic: $\langle u_B \rangle = \frac{(2.895 \times 10^{-6}\,\mathrm{T})^2}{4(4\pi \times 10^{-7}\,\mathrm{N\,A^{-2}})} = \frac{8.383 \times 10^{-12}}{5.027 \times 10^{-6}} = 1.67 \times 10^{-6}\,\mathrm{J\,m^{-3}} = 1.67\,\mu\mathrm{J\,m^{-3}}$.
+
+The two halves agree to every significant digit ($\langle u_E \rangle = \langle u_B \rangle = 1.67\,\mu\mathrm{J\,m^{-3}}$), and their sum $\langle u \rangle = 3.34\,\mu\mathrm{J\,m^{-3}}$ matches $I/c = (1000\,\mathrm{W\,m^{-2}})/(2.998 \times 10^8\,\mathrm{m\,s^{-1}}) = 3.34\,\mu\mathrm{J\,m^{-3}}$ identically. (Notice how thin the energy density is — only $3.34\,\mu\mathrm{J}$ per cubic metre — yet racing past at $3 \times 10^8\,\mathrm{m\,s^{-1}}$ delivers a full kilowatt per square metre!)
+
+**Result:** (a) $E_0 = 868\,\mathrm{V\,m^{-1}}$, $B_0 = 2.90\,\mu\mathrm{T}$; (b) $\langle u_E \rangle = \langle u_B \rangle = 1.67\,\mu\mathrm{J\,m^{-3}}$ and $\langle u \rangle = 3.34\,\mu\mathrm{J\,m^{-3}} = I/c$.
+
+</Solution>
+
+</Example>
+
+<Example id="ex-15-1-2" title="Keychain laser pointer versus the midday Sun">
+
+A standard Class 3R red laser pointer emits continuous optical power $P_{\mathrm{laser}} = 5.0\,\mathrm{mW}$ uniformly across a collimated circular beam of diameter $d = 1.0\,\mathrm{mm}$ in air ($n = 1$).
+
+(a) Compute the beam’s irradiance $I$ and express it as a multiple of midday sunlight ($I_{\mathrm{sun}} = 1.00\,\mathrm{kW\,m^{-2}}$).
+
+(b) Compute the peak electric field amplitude $E_0$ and peak magnetic field amplitude $B_0$ inside the laser beam.
+
+<Solution>
+
+**Given:** $P_{\mathrm{laser}} = 5.0 \times 10^{-3}\,\mathrm{W}$, circular spot diameter $d = 1.0\,\mathrm{mm} = 1.0 \times 10^{-3}\,\mathrm{m}$, $I_{\mathrm{sun}} = 1.00 \times 10^3\,\mathrm{W\,m^{-2}}$, $Z_0 = 376.7\,\Omega$.
+
+**General law:** Uniform beam irradiance is power divided by cross-sectional area, $I = P/A$, and in vacuum $E_0 = \sqrt{2 Z_0 I}$, $B_0 = E_0/c$.
+
+**Symbolic result:**
+
+$$
+I = \frac{P_{\mathrm{laser}}}{\pi(d/2)^2} = \frac{4 P_{\mathrm{laser}}}{\pi d^2}, \qquad E_0 = \sqrt{2 Z_0 I}, \qquad B_0 = \frac{E_0}{c}
+$$
+
+**Limit check:** as the beam diameter $d \to \infty$ (unfocused light), $I \propto 1/d^2 \to 0$ and $E_0 \propto 1/d \to 0$; tightening the beam diameter by $2\times$ quadruples $I$ and doubles $E_0$ even though $P_{\mathrm{laser}}$ never changes.
+
+**Units:** $[P/d^2] = \mathrm{W\,m^{-2}}$; $[\sqrt{2 Z_0 I}] = \mathrm{V\,m^{-1}}$; $[E_0/c] = \mathrm{T}$.
+
+**Substitution:**
+
+(a) The beam radius is $r = d/2 = 0.50\,\mathrm{mm} = 5.0 \times 10^{-4}\,\mathrm{m}$, giving cross-sectional area $A = \pi r^2 = \pi(5.0 \times 10^{-4}\,\mathrm{m})^2 = 7.854 \times 10^{-7}\,\mathrm{m^2}$. Dividing power by area yields $I = (5.0 \times 10^{-3}\,\mathrm{W}) / (7.854 \times 10^{-7}\,\mathrm{m^2}) = 6.37 \times 10^3\,\mathrm{W\,m^{-2}} = 6.37\,\mathrm{kW\,m^{-2}}$. Comparing with midday sunlight gives $I / I_{\mathrm{sun}} = 6.37 / 1.00 = 6.4\times$: the tiny keychain pointer out-brightens the noon Sun per unit area by more than sixfold!
+
+(b) Converting irradiance to field amplitude yields $E_0 = \sqrt{2(376.73\,\Omega)(6366\,\mathrm{W\,m^{-2}})} = \sqrt{4.797 \times 10^6} = 2.19 \times 10^3\,\mathrm{V\,m^{-1}} = 2.19\,\mathrm{kV\,m^{-1}}$, and $B_0 = (2190\,\mathrm{V\,m^{-1}}) / (2.998 \times 10^8\,\mathrm{m\,s^{-1}}) = 7.31\,\mu\mathrm{T}$. That explains laser-safety classes in one calculation: your eye’s lens focuses this already-intense collimated beam onto a microscopic retinal spot, driving local irradiance thousands of times higher still.
+
+**Result:** (a) $I = 6.37\,\mathrm{kW\,m^{-2}}$ ($6.4\times$ midday sunlight); (b) $E_0 = 2.19\,\mathrm{kV\,m^{-1}}$, $B_0 = 7.31\,\mu\mathrm{T}$.
+
+</Solution>
+
+</Example>
+
+<Example id="ex-15-1-3" title="Flux conservation, the inverse-square law, and quadratic field scaling">
+
+An idealized isotropic point lamp radiates $P = 100\,\mathrm{W}$ of electromagnetic power uniformly in all directions into vacuum.
+
+(a) Use steady-state energy conservation ($\oint \langle\mathbf{S}\rangle\cdot\mathrm{d}\mathbf{A} = P$) to show that $I(r) \propto 1/r^2$ while the electric field amplitude obeys $E_0(r) \propto 1/r$.
+
+(b) Compute $I$, $E_0$, and $B_0$ at $r_1 = 2.00\,\mathrm{m}$ and again at $r_2 = 4.00\,\mathrm{m}$, verifying that doubling the distance cuts $E_0$ in half while dropping $I$ to one quarter.
+
+<Solution>
+
+**Given:** Isotropic radiated power $P = 100\,\mathrm{W}$, distances $r_1 = 2.00\,\mathrm{m}$ and $r_2 = 4.00\,\mathrm{m}$, $Z_0 = 376.7\,\Omega$.
+
+**General law:** In steady state ($\partial_t \langle u \rangle = 0$), Poynting’s theorem gives $\nabla\cdot\langle\mathbf{S}\rangle = 0$ outside the source, so the total power crossing every concentric sphere of area $4\pi r^2$ equals $P$; locally $I = E_0^2/(2 Z_0)$.
+
+**Symbolic result:**
+
+$$
+I(r) = \frac{P}{4\pi r^2}, \qquad E_0(r) = \frac{1}{r}\sqrt{\frac{Z_0 P}{2\pi}}, \qquad \frac{I(2r)}{I(r)} = \frac{1}{4}, \qquad \frac{E_0(2r)}{E_0(r)} = \frac{1}{2}
+$$
+
+**Limit check:** as $r \to \infty$, $I(r) \to 0$ and $E_0(r) \to 0$ while the integrated power $4\pi r^2 I(r) = P$ remains strictly invariant at every radius — no energy disappears into empty space; the same $100\,\mathrm{W}$ simply spreads over a $4\times$ larger sphere when $r$ doubles.
+
+**Units:** $[P/(4\pi r^2)] = \mathrm{W\,m^{-2}}$; $[\sqrt{Z_0 P}/r] = \sqrt{(\mathrm{V\,A^{-1}})(\mathrm{V\,A})}\,\mathrm{m^{-1}} = \mathrm{V\,m^{-1}}$.
+
+**Substitution:**
+
+(a) By spherical symmetry, $\langle\mathbf{S}\rangle = I(r)\hat{\mathbf{r}}$, so $\oint \langle\mathbf{S}\rangle\cdot\mathrm{d}\mathbf{A} = 4\pi r^2 I(r) = P$, yielding $I(r) = P/(4\pi r^2) \propto 1/r^2$. Substituting into $E_0 = \sqrt{2 Z_0 I}$ immediately gives $E_0(r) = \sqrt{Z_0 P/(2\pi)} / r \propto 1/r$ (the exact far-field radiation decay of every antenna and star).
+
+(b) At $r_1 = 2.00\,\mathrm{m}$, the sphere area is $4\pi(2.00\,\mathrm{m})^2 = 50.27\,\mathrm{m^2}$, so $I_1 = 100 / 50.265 = 1.99\,\mathrm{W\,m^{-2}}$, $E_{0,1} = \sqrt{2(376.73)(1.989)} = 38.7\,\mathrm{V\,m^{-1}}$, and $B_{0,1} = 38.72 / (2.998 \times 10^8) = 129\,\mathrm{nT}$. At $r_2 = 4.00\,\mathrm{m}$, the sphere area quadruples to $4\pi(4.00\,\mathrm{m})^2 = 201.1\,\mathrm{m^2}$, giving $I_2 = 100 / 201.06 = 0.497\,\mathrm{W\,m^{-2}} = I_1/4$, $E_{0,2} = \sqrt{2(376.73)(0.4974)} = 19.4\,\mathrm{V\,m^{-1}} = E_{0,1}/2$, and $B_{0,2} = 64.6\,\mathrm{nT} = B_{0,1}/2$. Halving $E_0$ cuts $I$ to one quarter — the exact quadratic scaling of Figure 15.1a in reverse.
+
+**Result:** (a) $I(r) = P/(4\pi r^2) \propto 1/r^2$ and $E_0(r) \propto 1/r$; (b) at $2.00\,\mathrm{m}$, $I_1 = 1.99\,\mathrm{W\,m^{-2}}$, $E_{0,1} = 38.7\,\mathrm{V\,m^{-1}}$, $B_{0,1} = 129\,\mathrm{nT}$; at $4.00\,\mathrm{m}$, $I_2 = 0.497\,\mathrm{W\,m^{-2}}$ ($\frac{1}{4}\times$), $E_{0,2} = 19.4\,\mathrm{V\,m^{-1}}$ ($\frac{1}{2}\times$), $B_{0,2} = 64.6\,\mathrm{nT}$.
+
+</Solution>
+
+</Example>
+
+<Example id="ex-15-1-4" title="Entering glass at fixed irradiance: why E0 drops while B0 rises">
+
+A beam of sunlight with irradiance $I = 1000\,\mathrm{W\,m^{-2}}$ enters a lossless, nonmagnetic block of optical glass of refractive index $n = 1.50$ through an anti-reflection coating (so $100\%$ of the irradiance transmits into the glass).
+
+(a) Holding $I$ fixed, derive the ratios $E_{0,\mathrm{med}}/E_{0,\mathrm{vac}}$, $B_{0,\mathrm{med}}/B_{0,\mathrm{vac}}$, and $\langle u_{\mathrm{med}} \rangle / \langle u_{\mathrm{vac}} \rangle$ in terms of $n$.
+
+(b) Compute $E_{0,\mathrm{med}}$, $B_{0,\mathrm{med}}$, and $\langle u_{\mathrm{med}} \rangle$ inside the glass, and verify that $I = \frac{1}{2} c\varepsilon_0 n E_{0,\mathrm{med}}^2 = v\langle u_{\mathrm{med}} \rangle$ still equals $1000\,\mathrm{W\,m^{-2}}$.
+
+<Solution>
+
+**Given:** Fixed irradiance $I = 1000\,\mathrm{W\,m^{-2}}$ (vacuum values from Example 15.1-1: $E_{0,\mathrm{vac}} = 868.0\,\mathrm{V\,m^{-1}}$, $B_{0,\mathrm{vac}} = 2.895\,\mu\mathrm{T}$, $\langle u_{\mathrm{vac}} \rangle = 3.336\,\mu\mathrm{J\,m^{-3}}$), refractive index $n = 1.50$, $\mu = \mu_0$, $\varepsilon = n^2\varepsilon_0$, wave speed $v = c/n$.
+
+**General law:** Inside a lossless nonmagnetic medium of real index $n$, $I = \frac{1}{2} c\varepsilon_0 n E_0^2$, $B_0 = n E_0/c$, and $I = v\langle u \rangle = (c/n)\langle u \rangle$.
+
+**Symbolic result:**
+
+$$
+E_{0,\mathrm{med}} = \frac{E_{0,\mathrm{vac}}}{\sqrt{n}}, \qquad B_{0,\mathrm{med}} = \sqrt{n}\,B_{0,\mathrm{vac}}, \qquad \langle u_{\mathrm{med}} \rangle = n\,\langle u_{\mathrm{vac}} \rangle
+$$
+
+**Limit check:** as $n \to 1$ (returning to vacuum), $\sqrt{n} \to 1$, so $E_{0,\mathrm{med}} \to E_{0,\mathrm{vac}}$, $B_{0,\mathrm{med}} \to B_{0,\mathrm{vac}}$, and $\langle u_{\mathrm{med}} \rangle \to \langle u_{\mathrm{vac}} \rangle$; for larger $n$ (slower light), the wave compresses spatially so energy density packs $n\times$ tighter to sustain the same flux at reduced speed $c/n$.
+
+**Units:** $n$ and $\sqrt{n}$ are dimensionless, so $E_0$ stays in $\mathrm{V\,m^{-1}}$, $B_0$ stays in $\mathrm{T}$, and $\langle u \rangle$ stays in $\mathrm{J\,m^{-3}}$.
+
+**Substitution:**
+
+(a) Equating $\frac{1}{2} c\varepsilon_0 n E_{0,\mathrm{med}}^2 = \frac{1}{2} c\varepsilon_0 E_{0,\mathrm{vac}}^2$ gives $E_{0,\mathrm{med}} = E_{0,\mathrm{vac}}/\sqrt{n}$. Faraday’s lock in the medium gives $B_{0,\mathrm{med}} = n E_{0,\mathrm{med}}/c = n(E_{0,\mathrm{vac}}/\sqrt{n})/c = \sqrt{n}\,B_{0,\mathrm{vac}}$. Meanwhile, the time-averaged electric energy density is $\langle u_E \rangle = \frac{1}{4}\varepsilon E_{0,\mathrm{med}}^2 = \frac{1}{4}(n^2\varepsilon_0)(E_{0,\mathrm{vac}}^2/n) = n\langle u_{E,\mathrm{vac}} \rangle$, and $\langle u_B \rangle = B_{0,\mathrm{med}}^2/(4\mu_0) = n\langle u_{B,\mathrm{vac}} \rangle$: equipartition holds inside the glass too, and total energy density rises by $n$ ($\langle u_{\mathrm{med}} \rangle = n\langle u_{\mathrm{vac}} \rangle$).
+
+(b) With $\sqrt{1.50} = 1.2247$:
+- $E_{0,\mathrm{med}} = 868.0 / 1.2247 = 709\,\mathrm{V\,m^{-1}}$ (drops by $18\%$).
+- $B_{0,\mathrm{med}} = (1.2247)(2.895\,\mu\mathrm{T}) = 3.55\,\mu\mathrm{T}$ (rises by $22\%$).
+- $\langle u_{\mathrm{med}} \rangle = (1.50)(3.336\,\mu\mathrm{J\,m^{-3}}) = 5.00\,\mu\mathrm{J\,m^{-3}}$ ($\langle u_E \rangle = \langle u_B \rangle = 2.50\,\mu\mathrm{J\,m^{-3}}$).
+
+Checking irradiance directly: $I = \frac{1}{2}(2.998 \times 10^8)(8.854 \times 10^{-12})(1.50)(708.7)^2 = 1000\,\mathrm{W\,m^{-2}}$, and $v\langle u_{\mathrm{med}} \rangle = \frac{2.998 \times 10^8}{1.50}(5.003 \times 10^{-6}) = 1000\,\mathrm{W\,m^{-2}}$. Because the wave’s impedance drops in glass to $Z_0/n$, carrying the same power requires a slightly smaller electric field and a slightly larger magnetic field!
+
+**Result:** (a) $E_{0,\mathrm{med}} = E_{0,\mathrm{vac}}/\sqrt{n}$, $B_{0,\mathrm{med}} = \sqrt{n}\,B_{0,\mathrm{vac}}$, $\langle u_{\mathrm{med}} \rangle = n\,\langle u_{\mathrm{vac}} \rangle$; (b) $E_{0,\mathrm{med}} = 709\,\mathrm{V\,m^{-1}}$, $B_{0,\mathrm{med}} = 3.55\,\mu\mathrm{T}$, $\langle u_{\mathrm{med}} \rangle = 5.00\,\mu\mathrm{J\,m^{-3}}$, preserving $I = 1000\,\mathrm{W\,m^{-2}}$.
+
+</Solution>
+
+</Example>
+
+<Example id="ex-15-1-5" title="Radiation pressure on your palm versus a 32 m^2 solar sail at 1 AU">
+
+Just outside Earth’s atmosphere ($1\,\mathrm{AU}$ from the Sun), sunlight arrives normally with the solar constant $I = 1361\,\mathrm{W\,m^{-2}}$.
+
+(a) Estimate the radiation pressure $P_{\mathrm{abs}}$ and total force $F_{\mathrm{palm}}$ that this sunlight would exert on a flat, completely absorbing ($R = 0$) palm of area $A_{\mathrm{palm}} = 100\,\mathrm{cm^2}$.
+
+(b) Now compute the radiation pressure $P_{\mathrm{mir}}$, total force $F_{\mathrm{sail}}$, acceleration $a$, and daily speed gain $\Delta v$ ($\Delta t = 86\,400\,\mathrm{s}$) for a LightSail-scale spacecraft of mass $m = 5.00\,\mathrm{kg}$ unfurling a perfectly reflecting ($R = 1$) mirror sail of area $A_{\mathrm{sail}} = 32.0\,\mathrm{m^2}$ facing the Sun.
+
+<Solution>
+
+**Given:** $I = 1361\,\mathrm{W\,m^{-2}}$, $c = 2.998 \times 10^8\,\mathrm{m\,s^{-1}}$; (a) $R = 0$, $A_{\mathrm{palm}} = 100\,\mathrm{cm^2} = 1.00 \times 10^{-2}\,\mathrm{m^2}$; (b) $R = 1$, $A_{\mathrm{sail}} = 32.0\,\mathrm{m^2}$, $m = 5.00\,\mathrm{kg}$, $\Delta t = 86\,400\,\mathrm{s}$.
+
+**General law:** Normal-incidence radiation pressure is $P_{\mathrm{rad}} = (1 + R)I/c$, yielding force $F_{\mathrm{rad}} = P_{\mathrm{rad}} A$ and constant-irradiance acceleration $a = F_{\mathrm{rad}}/m$.
+
+**Symbolic result:**
+
+$$
+F_{\mathrm{rad}} = (1 + R)\,\frac{I A}{c}, \qquad a = \frac{F_{\mathrm{rad}}}{m}, \qquad \Delta v = a\,\Delta t = (1 + R)\,\frac{I A\,\Delta t}{m c}
+$$
+
+**Limit check:** as $R$ drops from $1$ (mirror) to $0$ (black absorber), $1 + R$ drops from $2$ to $1$, cutting force and $\Delta v$ exactly in half; as $m/A \to 0$ (ultra-thin gossamer sail loading), acceleration grows inversely with mass per unit area; as $c \to \infty$, radiation pressure vanishes.
+
+**Units:** $[I/c] = (\mathrm{J\,s^{-1}\,m^{-2}})/(\mathrm{m\,s^{-1}}) = \mathrm{N\,m^{-2}} = \mathrm{Pa}$; $[P_{\mathrm{rad}} A] = \mathrm{N}$; $[F/m] = \mathrm{m\,s^{-2}}$; $[a\,\Delta t] = \mathrm{m\,s^{-1}}$.
+
+**Substitution:**
+
+(a) For the absorbing palm ($R = 0$), the radiation pressure is $P_{\mathrm{abs}} = (1361\,\mathrm{W\,m^{-2}}) / (2.998 \times 10^8\,\mathrm{m\,s^{-1}}) = 4.54 \times 10^{-6}\,\mathrm{Pa} = 4.54\,\mu\mathrm{Pa}$. Multiplying by $A_{\mathrm{palm}} = 1.00 \times 10^{-2}\,\mathrm{m^2}$ gives $F_{\mathrm{palm}} = 4.54 \times 10^{-8}\,\mathrm{N} = 45.4\,\mathrm{nN}$ — roughly the weight of a single grain of fine dust.
+
+(b) For the perfectly reflecting mirror sail ($R = 1$), the pressure doubles to $P_{\mathrm{mir}} = 2(4.540\,\mu\mathrm{Pa}) = 9.08\,\mu\mathrm{Pa}$. Across $A_{\mathrm{sail}} = 32.0\,\mathrm{m^2}$, the total force is $F_{\mathrm{sail}} = (9.080 \times 10^{-6}\,\mathrm{Pa})(32.0\,\mathrm{m^2}) = 2.91 \times 10^{-4}\,\mathrm{N} = 0.291\,\mathrm{mN}$ — less than the weight of a mosquito on Earth, yet acting unopposed in vacuum! The spacecraft accelerates at $a = (2.906 \times 10^{-4}\,\mathrm{N}) / (5.00\,\mathrm{kg}) = 5.81 \times 10^{-5}\,\mathrm{m\,s^{-2}}$, gaining $\Delta v = (5.811 \times 10^{-5}\,\mathrm{m\,s^{-2}})(86\,400\,\mathrm{s}) = 5.02\,\mathrm{m\,s^{-1}}$ every single day — over $150\,\mathrm{m\,s^{-1}}$ in a month, with zero fuel!
+
+**Result:** (a) $P_{\mathrm{abs}} = 4.54\,\mu\mathrm{Pa}$, $F_{\mathrm{palm}} = 45.4\,\mathrm{nN}$; (b) $P_{\mathrm{mir}} = 9.08\,\mu\mathrm{Pa}$, $F_{\mathrm{sail}} = 0.291\,\mathrm{mN}$, $a = 5.81 \times 10^{-5}\,\mathrm{m\,s^{-2}}$, and $\Delta v = 5.02\,\mathrm{m\,s^{-1}}$ per day.
+
+</Solution>
+
+</Example>
+
+<Example id="ex-15-1-6" title="Finite averaging windows: why optical detectors read a rock-steady 1/2">
+
+Real detectors integrate $|\mathbf{S}(t)| \propto \cos^2(\omega t)$ over a finite response time $T$, not an infinite interval.
+
+(a) Evaluate the finite-window time average $\langle\cos^2(\omega t)\rangle_T = \frac{1}{T}\int_0^T \cos^2(\omega t)\,\mathrm{d}t$ explicitly, express the result in terms of the number of optical cycles $N = f T = \omega T / (2\pi)$, state when the average equals $\frac{1}{2}$ **exactly**, and show that the maximum error envelope decays as $O(1/N)$.
+
+(b) A fast gigahertz photodiode with integration window $T = 1.00\,\mathrm{ns}$ measures green light of wavelength $\lambda = 500\,\mathrm{nm}$ ($f = c/\lambda = 6.00 \times 10^{14}\,\mathrm{Hz}$). Compute $N$ and the worst-case fractional ripple on the measured irradiance.
+
+<Solution>
+
+**Given:** Signal $\cos^2(\omega t)$ integrated over $[0, T]$, $N = f T = \omega T / (2\pi)$; (b) $T = 1.00 \times 10^{-9}\,\mathrm{s}$, $\lambda = 500\,\mathrm{nm}$, $f = 6.00 \times 10^{14}\,\mathrm{Hz}$.
+
+**General law:** Double-angle identity $\cos^2(\omega t) = \frac{1}{2}[1 + \cos(2\omega t)]$ integrated over $[0, T]$.
+
+**Symbolic result:**
+
+$$
+\langle\cos^2(\omega t)\rangle_T = \frac{1}{2} + \frac{\sin(2\omega T)}{4\omega T} = \frac{1}{2} + \frac{\sin(4\pi N)}{8\pi N}, \qquad \left|\langle\cos^2(\omega t)\rangle_T - \frac{1}{2}\right| \le \frac{1}{8\pi N}
+$$
+
+**Limit check:** as $T \to 0$ ($N \to 0$), $\frac{\sin(2\omega T)}{4\omega T} \to \frac{1}{2}$, so $\langle\cos^2\rangle_T \to \frac{1}{2} + \frac{1}{2} = 1 = \cos^2(0)$ (a zero-duration snapshot reads the instantaneous value, not the cycle average); as $N \to \infty$, the oscillating error vanishes as $1/(8\pi N) \to 0$, locking onto the exact workhorse value $\frac{1}{2}$.
+
+**Units:** $\omega T = 2\pi N$ is dimensionless (radians), so $\langle\cos^2(\omega t)\rangle_T$ and the fractional error $1/(4\pi N)$ are strictly dimensionless.
+
+**Substitution:**
+
+(a) Integrating directly gives: $\langle\cos^2(\omega t)\rangle_T = \frac{1}{T}\int_0^T \frac{1 + \cos(2\omega t)}{2}\,\mathrm{d}t = \frac{1}{2} + \frac{1}{2T}\left[\frac{\sin(2\omega t)}{2\omega}\right]_0^T = \frac{1}{2} + \frac{\sin(2\omega T)}{4\omega T}$. Substituting $\omega T = 2\pi N$ yields $\frac{1}{2} + \frac{\sin(4\pi N)}{8\pi N}$. Whenever $4\pi N$ is an integer multiple of $\pi$ — that is, whenever $N = m/4$ is a quarter-integer ($m = 1, 2, 3, \dots$) for $\cos^2(\omega t)$ starting at $t = 0$ (and universally for every half-integer $N = m/2$, i.e. every integer multiple of one $\cos^2$ period $T_{\mathrm{opt}}/2$, regardless of starting phase) — $\sin(4\pi N) = 0$ and the average equals $\frac{1}{2}$ **identically**. For arbitrary $N$, since $|\sin(4\pi N)| \le 1$, the absolute error is bounded by $1/(8\pi N) = O(1/N)$, and the fractional ripple relative to $\frac{1}{2}$ is bounded by $\frac{1/(8\pi N)}{1/2} = \frac{1}{4\pi N}$.
+
+(b) In $T = 1.00\,\mathrm{ns}$, green light at $f = 6.00 \times 10^{14}\,\mathrm{Hz}$ completes $N = f T = (6.00 \times 10^{14}\,\mathrm{Hz})(1.00 \times 10^{-9}\,\mathrm{s}) = 6.00 \times 10^5$ full optical cycles! The worst-case fractional ripple on irradiance is at most $\frac{1}{4\pi(6.00 \times 10^5)} = 1.33 \times 10^{-7}$ (an absolute deviation of at most $6.6 \times 10^{-8}$ from $\frac{1}{2}$). Even one of the fastest laboratory photodetectors averages over six hundred thousand cycles and measures a rock-steady DC irradiance $I = \frac{1}{2} c\varepsilon_0 E_0^2$ to better than one part in seven million!
+
+**Result:** (a) $\langle\cos^2(\omega t)\rangle_T = \frac{1}{2} + \frac{\sin(4\pi N)}{8\pi N}$, exact for every quarter-integer $N = m/4$ (and every half-integer $N = m/2$ for arbitrary starting phase), with $O(1/N)$ error envelope $\le 1/(8\pi N)$; (b) $N = 6.00 \times 10^5$ cycles, worst-case fractional ripple $\le 1.33 \times 10^{-7}$.
+
+</Solution>
+
+</Example>
+
+<Check
+  title="Check your understanding"
+  ids={['Q-15.1-01', 'Q-15.1-02', 'Q-15.1-03', 'Q-15.1-04', 'Q-15.1-05']}
+/>
+
+<Summary title="What we learned">
+
+- **Poynting’s theorem upgrades Module 09 to 3-D space:** Dotting Maxwell’s curl equations with $\mathbf{B}/\mu_0$ and $\mathbf{E}/\mu_0$ (equivalently, dotting with $\mathbf{B}$ and $\mathbf{E}$ and dividing by $\mu_0$) yields the local conservation law $\partial_t u + \nabla\cdot\mathbf{S} = 0$, with field energy density $u = \frac{1}{2}\varepsilon_0 E^2 + \frac{1}{2\mu_0}B^2$ and Poynting energy flux $\mathbf{S} = (\mathbf{E}\times\mathbf{B})/\mu_0$.
+- **Exact pointwise equipartition:** In a travelling plane wave, $B = E/c$ makes the electric and magnetic halves strictly equal everywhere and at every instant ($u_E = u_B$), despite $B_0$ looking small in tesla, and energy streams along $\hat{\mathbf{k}}$ at exact speed $c$ ($\mathbf{S} = c u \hat{\mathbf{k}}$).
+- **The workhorse identity $\langle\cos^2\rangle = \frac{1}{2}$:** Instantaneous $|\mathbf{S}|$ pulses at $2\omega$; optical detectors average over $\sim 10^5$–$10^{14}$ cycles (error $O(1/N)$) to record irradiance $I = \frac{1}{2} c\varepsilon_0 E_0^2 = E_0^2/(2 Z_0)$ in vacuum and $I = \frac{1}{2} c\varepsilon_0 n E_0^2$ in a transparent medium. Doubling $E_0$ quadruples $I$, and this $\frac{1}{2}$ powers every interference and diffraction formula in Parts VIII–XI.
+- **Physical magnitudes:** Midday sunlight ($1\,\mathrm{kW\,m^{-2}}$) corresponds to $E_0 \approx 868\,\mathrm{V\,m^{-1}}$ and $B_0 \approx 2.90\,\mu\mathrm{T}$; a $5\,\mathrm{mW}$ keychain laser pointer in a $1\,\mathrm{mm}$ spot reaches $6.37\,\mathrm{kW\,m^{-2}}$ ($2.19\,\mathrm{kV\,m^{-1}}$), out-brightening the noon Sun per unit area.
+- **Momentum and radiation pressure:** Light carries momentum density $\mathbf{g} = \mathbf{S}/c^2$ ($|\mathbf{g}| = u/c$) and exerts normal-incidence pressure $P_{\mathrm{rad}} = (1 + R)I/c$ — twice as strong on a mirror ($R = 1$) as on an absorber ($R = 0$). Gentle on a palm ($\sim 45\,\mathrm{nN}$), it steadily accelerates propellantless solar sails ($+5\,\mathrm{m\,s^{-1}}\,\mathrm{day^{-1}}$ at $1\,\mathrm{AU}$), while the Crookes radiometer spins backward due to thermal gas creep.
+
+**Looking ahead to Chapter 16 — Light in matter:** We just saw how a transparent medium’s refractive index $n$ modifies a wave’s speed ($c/n$), magnetic lock ($B_0 = n E_0/c$), and irradiance ($\frac{1}{2} c\varepsilon_0 n E_0^2$) — taking $n$ as a given real number. In **Chapter 16 (Light in matter: the refractive index)**, we open the hood and ask what happens microscopically when our electromagnetic wave enters glass or water and drives bound atomic electrons: Module 02’s damped driven oscillator returns in electromagnetic clothes to manufacture the complex refractive index $\tilde{n}(\omega) = n(\omega) + \ii\kappa(\omega)$, explaining refraction, dispersion, rainbows, and absorption all at once.
+
+<Revisit id="pred-15-1" />
+
+</Summary>
+
+</Page>

@@ -1,0 +1,7 @@
+---
+/** Interactive 3-D electromagnetic plane-wave triad (E, B, k) with off-axis probe oscilloscope for lesson MDX: <Spread figure={EmWaveTriad} figureProps={{ e0: 870, probeOffset: 0.6, showVolume: true }}>. */
+import EmWaveTriad, { type EmWaveTriadProps } from './EmWaveTriad';
+type Props = EmWaveTriadProps;
+---
+
+<EmWaveTriad client:visible {...Astro.props} />

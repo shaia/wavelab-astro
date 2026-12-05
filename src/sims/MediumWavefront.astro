@@ -1,0 +1,7 @@
+---
+/** Interactive vacuum-to-glass wavefront boundary, synchronized crest counters, and Sellmeier n(lambda) / n_g(lambda) dispersion figure for lesson MDX: <Spread figure={MediumWavefront} figureProps={{ material: 'bk7', lambdaNm: 550, kappa: 0 }}>. */
+import MediumWavefront, { type MediumWavefrontProps } from './MediumWavefront';
+type Props = MediumWavefrontProps;
+---
+
+<MediumWavefront client:visible {...Astro.props} />

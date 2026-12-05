@@ -1,0 +1,7 @@
+---
+/** Interactive Maxwell wave-speed comparison from lab constants and 20-decade log-log EM spectrum for lesson MDX: <Spread figure={MaxwellSpeedSpectrum} figureProps={{ band: 'microwave', epsRel: 1.0, muRel: 1.0 }}>. */
+import MaxwellSpeedSpectrum, { type MaxwellSpeedSpectrumProps } from './MaxwellSpeedSpectrum';
+type Props = MaxwellSpeedSpectrumProps;
+---
+
+<MaxwellSpeedSpectrum client:visible {...Astro.props} />

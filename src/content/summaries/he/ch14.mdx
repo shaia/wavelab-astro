@@ -1,0 +1,49 @@
+---
+lang: he
+chapter: 14
+title: 'מודול 14 בעמוד אחד: משוואות מקסוול והגל האלקטרומגנטי'
+---
+
+## הרעיון הגדול
+
+ארבע משוואות מקסוול בריק הופכות את החשמל והמגנטיות של שולחן המעבדה לאופטיקה: לקיחת הרוטור של חוק פאראדיי והצבת חוק גאוס ($\nabla\cdot\mathbf{E} = 0$) וזרם ההעתקה של מקסוול ($\nabla\times\mathbf{B} = \mu_0\varepsilon_0\,\partial_t\mathbf{E}$) מפיקות את משוואת הגלים התלת-ממדית עבור $\mathbf{E}$ ועבור $\mathbf{B}$ במהירות $c = 1/\sqrt{\mu_0\varepsilon_0} = 2.998 \times 10^8\,\mathrm{m\,s^{-1}}$. מאחר שאותו מספר חשמלי טהור מתאים למהירות האור המדודה — כפי שאושר על ידי ובר–קולראוש (1856) ובמדידת הגל העומד של היינריך הרץ (1887) — האור מזוהה כגל אלקטרומגנטי שאינו זקוק לשום תווך חומרי. כל גל מישורי מונוכרומטי ממלא את כל המרחב התלת-ממדי בחזיתות גל אינסופיות נעות $\mathbf{k}\cdot\mathbf{r} - \omega t = \mathrm{const}$, הוא רוחבי במדויק ($\mathbf{k}\cdot\mathbf{E}_0 = \mathbf{k}\cdot\mathbf{B}_0 = 0$), מציית לשלשה הימנית הקשיחה ולנעילת המשרעות $\mathbf{B}_0 = (\hat{\mathbf{k}}\times\mathbf{E}_0)/c$, ונמצא על קו נפיצה ליניארי יחיד בריק $\omega = c\lvert\mathbf{k}\rvert$ הנפרש על פני יותר מ-20 סדרי גודל מרדיו ועד קרינת גמא.
+
+## מה חייבים לזכור
+
+<Formula tex="\nabla\cdot\mathbf{E} = 0, \quad \nabla\cdot\mathbf{B} = 0, \quad \nabla\times\mathbf{E} = -\frac{\partial\mathbf{B}}{\partial t}, \quad \nabla\times\mathbf{B} = \mu_0\varepsilon_0\,\frac{\partial\mathbf{E}}{\partial t}" label="ארבע משוואות מקסוול בריק חופשי ממקורות (חוק אמפירי)" />
+
+<Formula tex="\nabla^2\mathbf{E} = \mu_0\varepsilon_0\,\frac{\partial^2\mathbf{E}}{\partial t^2}, \qquad \nabla^2\mathbf{B} = \mu_0\varepsilon_0\,\frac{\partial^2\mathbf{B}}{\partial t^2}, \qquad c = \frac{1}{\sqrt{\mu_0\varepsilon_0}}" label="משוואות הגלים האלקטרומגנטיות בריק ומהירות הגל מקבועים חשמליים" />
+
+<Formula tex="\mathbf{k}\cdot\mathbf{E}_0 = 0, \qquad \mathbf{k}\cdot\mathbf{B}_0 = 0, \qquad \mathbf{B}_0 = \frac{\hat{\mathbf{k}}\times\mathbf{E}_0}{c} \;\Longrightarrow\; B_0 = \frac{E_0}{c}" label="רוחביות, שלשה ימנית ⁦(E, B, k)⁩ ונעילת משרעות מדויקת" />
+
+<Formula tex="\mathbf{E}(\mathbf{r}, t) = \Real\!\left[\mathbf{E}_0\,e^{\ii(\mathbf{k}\cdot\mathbf{r} - \omega t)}\right], \qquad \mathbf{k}\cdot\mathbf{r} - \omega t = \mathrm{const}" label="גל מישורי תלת-ממדי מונוכרומטי (מוסכמת הקורס) ומישורי חזיתות גל נעים" />
+
+<Formula tex="\omega = c\lvert\mathbf{k}\rvert, \qquad \lambda f = c, \qquad v_{\mathrm{p}} = v_{\mathrm{g}} = c" label="יחס הנפיצה הליניארי בריק לאורך כל 20 סדרי הגודל של הספקטרום" />
+
+- **זהות רוטור-של-רוטור בונה את אופרטור הגלים:** שימוש ב-$\nabla\times(\nabla\times\mathbf{E}) = \nabla(\nabla\cdot\mathbf{E}) - \nabla^2\mathbf{E}$ עם $\nabla\cdot\mathbf{E} = 0$ נותן מיד $\nabla^2\mathbf{E} = \mu_0\varepsilon_0\,\partial_t^2\mathbf{E}$ (ובאופן זהה עבור $\mathbf{B}$). ראו <LessonLink id="14.1" anchor="derive">גזירת משוואת הגלים והשלשה</LessonLink>.
+- **אותה משוואה, היפוך תפקידים ב-⁦SI⁩ של 2019:** ב-1865 ניבאו ערכי מעבדה של $\mu_0$ ו-$\varepsilon_0$ את מהירות האור המדודה; מערכת ⁦SI⁩ כיום מגדירה את $c = 299{,}792{,}458\,\mathrm{m\,s^{-1}}$ במדויק ומודדת את $\mu_0$ ואת $\varepsilon_0$ דרך $\alpha$. ראו <LessonLink id="14.1" anchor="codata-vacuum">קבועי הריק של ⁦CODATA⁩</LessonLink>.
+- **הרץ וגלים עומדים במטבח:** בטנים סמוכות (מוקדי התכה בתנור מיקרוגל ב-$2.45\,\mathrm{GHz}$) מרוחקות זו מזו ב-$d = \lambda/2 \approx 6.12\,\mathrm{cm}$, ומניבות $c = 2fd \approx 3.00 \times 10^8\,\mathrm{m\,s^{-1}}$. ראו <LessonLink id="14.1" anchor="constants-and-spectrum">קבועי המעבדה, הרץ והספקטרום</LessonLink>.
+
+## טעויות נפוצות
+
+- **״גל אלקטרומגנטי קיים רק לאורך הציר היחיד שעליו מצוירים החצים בספר הלימוד, ולכן גלאי במרחק מטר אחד מחוץ לציר מודד אפס.״** החצים המצוירים מציגים *ערכי* שדה ($\mathrm{V\,m^{-1}}$ ו-$\mathrm{T}$), לא העתקים מרחביים הצדה. בכל נקודה על חזית גל $\mathbf{k}\cdot\mathbf{r} = \mathrm{const}$ השדה זהה ($E_{\mathrm{off}}/E_{\mathrm{on}} = 1.000$). ראו <LessonLink id="14.1" anchor="off-axis-probe">בדיקת הגשוש שמחוץ לציר</LessonLink>.
+- **״לאור ולגלי רדיו יכול להיות רכיב שדה חשמלי אורכי כמו לגלי קול.״** חוק גאוס בריק חופשי ממטענים ($\nabla\cdot\mathbf{E} = 0$) מאלץ מיידית $\mathbf{k}\cdot\mathbf{E}_0 = 0$, ואוסר על כל גל אלקטרומגנטי מישורי אורכי. ראו <LessonLink id="14.1" anchor="sunlight-triad">השלשה הימנית בקנה מידה של אור שמש</LessonLink>.
+- **״קרינת ⁦X⁩ בתדירות גבוהה מתקדמת בריק מהר יותר מגלי רדיו בתדירות נמוכה.״** כל תחום אלקטרומגנטי מציית ליחס חסר הנפיצה היחיד $\omega = c\lvert\mathbf{k}\rvert$: רק $f$ ו-$\lambda = c/f$ משתנים על פני 20 סדרי גודל, בעוד $v_{\mathrm{p}} = v_{\mathrm{g}} = c$ אינה משתנה לעולם בריק. ראו <LessonLink id="14.1" anchor="visible-band">בדיקת המהירות בתחום האור הנראה</LessonLink>.
+- **השמטת הסימן של $\hat{\mathbf{k}}\times\mathbf{E}_0$ או הצבת $\mathbf{E}$ ו-$\mathbf{B}$ בהפרש מופע.** בדקו תמיד כיווניות ימנית לפי $\mathbf{E}\times\mathbf{B} \parallel +\hat{\mathbf{k}}$ (לדוגמה, $\hat{\mathbf{k}} = +\hat{\mathbf{z}}$ ו-$\mathbf{E} \parallel +\hat{\mathbf{y}}$ מאלצים $\mathbf{B} \parallel -\hat{\mathbf{x}}$), וזכרו כי $\mathbf{E}$ ו-$\mathbf{B}$ מתנודדים בדיוק *באותו מופע* עם $B_0 = E_0/c$.
+- **חלוקת מהירות הגל ב-$\varepsilon_r$ במקום ב-$\sqrt{\varepsilon_r}$ בעת שינוי הקבועים החשמליים.** מאחר ש-$v = 1/\sqrt{\mu\varepsilon} = c/\sqrt{\mu_r\varepsilon_r}$, הגדלת מקדם החדירות החשמלית פי ארבעה חוצה את מהירות הגל ($v/c = 0.500$) ולא מחלקת אותה בארבע. ראו <LessonLink id="14.1" anchor="quadruple-permittivity">הגדלת מקדם החדירות החשמלית פי ארבעה</LessonLink>.
+
+## איך פותרים
+
+1. **בדקו רוחביות תחילה ($\mathbf{k}\cdot\mathbf{E}_0 = 0$):** לפני כל חישוב עבור גל מישורי תלת-ממדי, נרמלו את $\hat{\mathbf{k}} = \mathbf{k}/\lvert\mathbf{k}\rvert$ וודאו שמתקיים $\mathbf{k}\cdot\mathbf{E}_0 = 0$.
+2. **השתמשו בנוסחה וקטורית אחת עבור $\mathbf{B}$:** חשבו ישירות $\mathbf{B}(\mathbf{r},t) = (\hat{\mathbf{k}}\times\mathbf{E}(\mathbf{r},t))/c$, ואז אמתו כי $\mathbf{E}\cdot\mathbf{B} = 0$, כי $\mathbf{E}\times\mathbf{B} \parallel +\hat{\mathbf{k}}$, וכי $B_0 = E_0/c$.
+3. **קראו הפרשי מופע מתוך $\mathbf{k}\cdot\Delta\mathbf{r}$:** בין שני גלאים המופרדים ב-$\Delta\mathbf{r}$, הסטות מאונכות ($\Delta\mathbf{r}\perp\mathbf{k}$) תורמות אפס שינוי מופע, ואילו הסטות ציריות נותנות $\Delta\phi = \mathbf{k}\cdot\Delta\mathbf{r}$ והשהיית הגעה $\Delta t = (\hat{\mathbf{k}}\cdot\Delta\mathbf{r})/c$.
+4. **חלצו אורך גל מבטני גל עומד בזהירות:** בטנים סמוכות או נקודות צומת סמוכות מרוחקות ב-$d = \lambda/2$ (ולא $\lambda$), ולכן $\lambda = 2d$ ו-$c = 2fd$.
+5. **המירו לאורך הספקטרום ובדקו גבולות ויחידות:** השתמשו ב-$\lambda = c/f$, ב-$k = 2\pi/\lambda$ וב-$\omega = 2\pi f = ck$; בדקו בניתוח ממדי כי $[\mu_0\varepsilon_0]^{-1/2} = \mathrm{m\,s^{-1}}$ ו-$[E_0/c] = \mathrm{T}$, ואמתו גרירת שגיאות בחוק חזקה $\sigma_c/c = \frac{1}{2}\sqrt{(\sigma_{\mu_0}/\mu_0)^2 + (\sigma_{\varepsilon_0}/\varepsilon_0)^2}$.
+
+## רשימת בדיקה לפני מבחן
+
+- לגזור את $\nabla^2\mathbf{E} = \mu_0\varepsilon_0\,\partial_t^2\mathbf{E}$ ואת $\nabla^2\mathbf{B} = \mu_0\varepsilon_0\,\partial_t^2\mathbf{B}$ ממשוואות מקסוול בריק באמצעות זהות רוטור-של-רוטור ולזהות את $c = 1/\sqrt{\mu_0\varepsilon_0}$.
+- לחשב את $c$ ואת יחידותיה מתוך $\mu_0$ ו-$\varepsilon_0$, לגרור אי-ודאויות מעבדה אל $\sigma_c$, ולהסביר הן את הטיעון האמפירי של ובר–קולראוש והרץ והן את היפוך התפקידים ב-⁦SI⁩ של 2019.
+- להציב את ניחוש הגל המישורי בכל ארבע משוואות מקסוול כדי להוכיח $\mathbf{k}\cdot\mathbf{E}_0 = \mathbf{k}\cdot\mathbf{B}_0 = 0$, $\mathbf{B}_0 = (\hat{\mathbf{k}}\times\mathbf{E}_0)/c$ ו-$\omega = c\lvert\mathbf{k}\rvert$.
+- לתאר חזיתות גל תלת-ממדיות $\mathbf{k}\cdot\mathbf{r} - \omega t = \mathrm{const}$ עבור $\mathbf{k}$ צירי או נטוי, להוכיח שקילות מחוץ לציר על חזית גל, ולחשב הסטות מופע והשהיות ציריות.
+- לחשב $\lambda$, $f$, $\omega$ ו-$k$ מרדיו ⁦FM⁩ ועד קרינת ⁦X⁩ קשה על $\omega = c\lvert\mathbf{k}\rvert$, לחלץ $c = 2fd$ מבטני גל עומד, ולקבוע מה משתנה לאורך הספקטרום ומה אינו משתנה לעולם.

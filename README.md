@@ -30,6 +30,9 @@ The guiding idea, everywhere:
 | 11 Standing waves: boundaries quantize | 11.1 | done |
 | 12 Wave packets: phase and group velocity | 12.1 | done |
 | 13 Dispersion: how media sort waves | 13.1 | done |
+| 14 Maxwell's equations and the electromagnetic wave | 14.1 | done |
+| 15 Energy, irradiance, and the Poynting vector | 15.1 | done |
+| 16 Light in matter: the refractive index | 16.1 | done |
 
 Modules are ported in course order following [docs/porting-a-module.md](docs/porting-a-module.md).
 Any errors found in WaveLab while verifying numbers are logged in

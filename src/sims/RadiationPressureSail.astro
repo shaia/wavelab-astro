@@ -1,0 +1,7 @@
+---
+/** Interactive solar sail radiation pressure, momentum transfer, and 30-day velocity-gain figure for lesson MDX: <Spread figure={RadiationPressureSail} figureProps={{ irradiance: 1361, reflectivity: 1.0 }}>. */
+import RadiationPressureSail, { type RadiationPressureSailProps } from './RadiationPressureSail';
+type Props = RadiationPressureSailProps;
+---
+
+<RadiationPressureSail client:visible {...Astro.props} />

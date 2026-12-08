@@ -1,0 +1,50 @@
+---
+lang: en
+chapter: 18
+title: 'Module 18 in one page: Fresnel equations and the Brewster angle'
+---
+
+## The big idea
+
+Snell’s law fixes where reflected and refracted rays point, but Maxwell’s tangential boundary conditions ($\mathbf{E}_\parallel$ and $\mathbf{H}_\parallel$ continuous across $z = 0$) decide how much energy takes each path. Mirror symmetry splits any plane wave into decoupled $s$-polarization ($\mathbf{E} \perp$ plane of incidence) and $p$-polarization ($\mathbf{E} \parallel$ plane of incidence), giving the four Fresnel amplitude coefficients ($r_s, t_s, r_p, t_p$). At normal incidence, $r_s(0) = (n_1 - n_2)/(n_1 + n_2)$ maps letter-for-letter onto Module 10’s string junction with refractive index $n$ in the impedance slot (via a double inversion: $Z_{\mathrm{EM}} = Z_0/n$ and tracking voltage-like $E$), yielding the $4.0\%$ reflectance rule for air–glass ($n = 1.50$). Power balances identically ($R + T = 1$) only when transmittance carries the flux factor $T = [(n_2\cos\theta_2)/(n_1\cos\theta_1)]|t|^2$. At Brewster’s angle $\theta_B = \arctan(n_2/n_1)$, the reflected and transmitted rays meet at $90^\circ$ ($\theta_B + \theta_2 = 90^\circ$), aiming the medium-2 dipoles’ radiation null straight down the reflected ray so $R_p = 0$, $T_p = 100\%$, and reflected glare becomes $100\%$ $s$-polarized.
+
+## What to remember
+
+<Formula tex="r_s = \frac{n_1\cos\theta_1 - n_2\cos\theta_2}{n_1\cos\theta_1 + n_2\cos\theta_2}, \qquad t_s = \frac{2 n_1\cos\theta_1}{n_1\cos\theta_1 + n_2\cos\theta_2} = 1 + r_s" label="Fresnel amplitude reflection and transmission coefficients for s-polarization (TE)" />
+
+<Formula tex="r_p = \frac{n_2\cos\theta_1 - n_1\cos\theta_2}{n_2\cos\theta_1 + n_1\cos\theta_2}, \qquad t_p = \frac{2 n_1\cos\theta_1}{n_2\cos\theta_1 + n_1\cos\theta_2}" label="Fresnel amplitude reflection and transmission coefficients for p-polarization (TM, Hecht convention)" />
+
+<Formula tex="R = |r|^2, \qquad T = \frac{n_2\cos\theta_2}{n_1\cos\theta_1}\,|t|^2, \qquad R_s + T_s = 1, \quad R_p + T_p = 1" label="Power reflectance R, power transmittance T with flux factor, and lossless energy conservation" />
+
+<Formula tex="r_s(0) = \frac{n_1 - n_2}{n_1 + n_2} = -r_p(0), \qquad R(0) = \left(\frac{n_1 - n_2}{n_1 + n_2}\right)^2, \qquad R_{\mathrm{metal}}(0) = \frac{(n - 1)^2 + \kappa^2}{(n + 1)^2 + \kappa^2}" label="Normal-incidence string-junction unification, lossless reflectance, and absorbing-metal reflectance" />
+
+<Formula tex="\tan\theta_B = \frac{n_2}{n_1}, \qquad \theta_B + \theta_2 = 90^\circ, \qquad R_p(\theta_B) = 0, \quad T_p(\theta_B) = 1, \quad R_s(\theta_B) = \left(\frac{n_1^2 - n_2^2}{n_1^2 + n_2^2}\right)^2" label="Brewster's angle, perpendicular ray geometry, 100% p-transmission, and s-reflectance at Brewster" />
+
+- **Course sign convention (Hecht) fixed once:** WaveLab sets $r_p(0) = -r_s(0) = (n_2 - n_1)/(n_1 + n_2)$; Griffiths chooses the opposite reflected $p$-arrow ($r_p^{\mathrm{Griffiths}} = -r_p^{\mathrm{Hecht}}$), while all physical observables ($R_p, T_p, \theta_B, \mathbf{E}_r$) agree identically. See <LessonLink id="18.1" anchor="derive">Fresnel derivation and sign-convention box</LessonLink>.
+- **Numbers to carry for life:** Air $\to$ glass ($n = 1.50$) reflects **$4.0\%$** head-on ($R(0) = 4.0\%$, two-sided pane transmits $\approx 92.2\%$) and has $\theta_B = 56.3^\circ$ ($R_s = 14.8\%, R_p = 0\%, T_p = 100\%$); air $\to$ water ($n = 1.333$) reflects $2.04\%$ head-on and has $\theta_B = 53.1^\circ$ ($R_s = 7.8\%$). See <LessonLink id="18.1" anchor="normal-glass-4pct">head-on 4% glass preset</LessonLink>.
+- **External vs internal phase ledger (below $\theta_c$):** External reflection ($n_1 < n_2$) flips $s$-fields by $\pi$ ($r_s < 0$ at all angles), whereas internal reflection ($n_1 > n_2$, below $\theta_c$) adds $0$ shift ($r_s > 0$); crossing $\theta_B$ flips $r_p$’s sign by $\pi$ in both modes. See <LessonLink id="18.1" anchor="brewster-and-phase">Brewster’s angle and reflected phase ledger</LessonLink>.
+
+## Common mistakes
+
+- **"At Brewster’s angle no $p$-polarized light is transmitted through the interface."** Confusing $r_p = 0$ (zero *reflection*) with zero transmission! On a lossless interface $R_p + T_p = 1$ forces **$T_p(\theta_B) = 100\%$** — every joule of $p$-light passes straight through (why gas-laser Brewster windows have zero $p$-loss!). See <LessonLink id="18.1" anchor="external-brewster-glass">external Brewster angle in glass</LessonLink>.
+- **"Optical power transmittance is simply $T = |t|^2$."** Leaving out the flux factor $(n_2\cos\theta_2)/(n_1\cos\theta_1)$ breaks $R + T = 1$ everywhere and predicts $> 100\%$ transmitted power on internal incidence where $|t| > 1$! Always multiply $|t|^2$ by both the index ratio $n_2/n_1$ and the beam-width ratio $\cos\theta_2/\cos\theta_1$. See <LessonLink id="18.1" anchor="internal-below-critical">internal incidence below critical</LessonLink>.
+- **"Every reflection off glass flips the wave phase by $\pi$."** Only rare $\to$ dense (external, $n_1 < n_2$) reflection flips the electric field by $\pi$; dense $\to$ rare (internal, $n_1 > n_2$, below $\theta_c$) reflection has $r_s > 0$ and **zero** phase flip — the exact asymmetry that makes ultrathin soap films dark in Chapter 24!
+- **Forgetting polarizing-sunglasses orientation on water glare.** A calm lake is horizontal, so the plane of incidence is vertical; the surviving glare at $\theta_B = 53.1^\circ$ is $100\%$ **$s$-polarized (horizontal)**, requiring a **vertical** polarizer to kill it. See <LessonLink id="18.1" anchor="dipole-water-glare">water glare dipole preset</LessonLink>.
+- **Expecting an exact Brewster zero off a metal mirror.** For absorbing metals ($\tilde{n}_2 = n + \ii\kappa, \kappa > 0$), real and imaginary parts of $r_p$ never vanish together, yielding a nonzero **pseudo-Brewster minimum** and high normal reflectance $R(0) = [(n - 1)^2 + \kappa^2]/[(n + 1)^2 + \kappa^2]$.
+
+## How to solve
+
+1. **Find $\theta_2$ first:** Check whether $n_1\sin\theta_1 < n_2$ (if $n_1 > n_2$ and $n_1\sin\theta_1 > n_2$, you are in Chapter 19’s TIR!); otherwise compute $\theta_2 = \arcsin((n_1/n_2)\sin\theta_1)$ and both cosines $\cos\theta_1, \cos\theta_2$.
+2. **Evaluate the four Fresnel amplitudes cleanly:** Compute the four products $n_1\cos\theta_1$, $n_2\cos\theta_2$, $n_2\cos\theta_1$, $n_1\cos\theta_2$, plug into $r_s, t_s, r_p, t_p$ (Hecht convention), and immediately cross-check $t_s = 1 + r_s$ and $n_2 t_p = n_1(1 + r_p)$.
+3. **Compute power and verify conservation:** Form $R = |r|^2$, the flux factor $F = (n_2\cos\theta_2)/(n_1\cos\theta_1)$, and $T = F|t|^2$; verify $R_s + T_s = 1.000$ and $R_p + T_p = 1.000$ (for unpolarized light, $R_{\mathrm{unpol}} = \tfrac{1}{2}(R_s + R_p)$ and $P = |R_s - R_p|/(R_s + R_p)$).
+4. **Brewster and glare problems:** Use $\theta_B = \arctan(n_2/n_1)$, $\theta_2 = 90^\circ - \theta_B$ (which automatically equals $\theta_{B,\mathrm{int}}$ on a parallel plate’s exit face!), $R_p(\theta_B) = 0$, $T_p(\theta_B) = 1$, and $R_s(\theta_B) = [(n_1^2 - n_2^2)/(n_1^2 + n_2^2)]^2$ (<LessonLink id="18.1" anchor="dipole-at-brewster">Brewster dipole null</LessonLink>).
+5. **Run limit checks:** Verify $\theta_1 \to 0^\circ \implies R_s = R_p = [(n_1 - n_2)/(n_1 + n_2)]^2$, $\theta_1 \to 90^\circ \implies R_s, R_p \to 100\%$, $n_2 \to n_1 \implies R \to 0$, and internal $\theta_1 \to \theta_c^- \implies r_s, r_p \to +1, t_s \to 2, T \to 0$.
+
+## Checklist before an exam
+
+- I can derive $r_s = (n_1\cos\theta_1 - n_2\cos\theta_2)/(n_1\cos\theta_1 + n_2\cos\theta_2)$ and $t_s = 1 + r_s$ from continuity of tangential $E_y$ and $H_x$ across a planar boundary.
+- I can apply all four Fresnel amplitude formulas ($r_s, t_s, r_p, t_p$) in WaveLab’s Hecht convention ($r_p(0) = -r_s(0)$) and explain how Hecht’s and Griffiths’s signs relate.
+- I can compute $R = |r|^2$ and $T = [(n_2\cos\theta_2)/(n_1\cos\theta_1)]|t|^2$, verify $R + T = 1$, and explain why $|t| > 1$ on internal incidence never violates energy conservation.
+- I can show how normal incidence $r_s(0) = (n_1 - n_2)/(n_1 + n_2)$ maps letter-for-letter onto Module 10’s string junction via the double inversion ($Z_{\mathrm{EM}} = Z_0/n$ and tracking $E$), and recall the $4\%$ glass rule.
+- I can derive $\tan\theta_B = n_2/n_1$ and $\theta_B + \theta_2 = 90^\circ$ from $r_p = 0$, explain Brewster’s angle via the oscillating-dipole radiation null, prove $T_p(\theta_B) = 100\%$, and design sunglasses and double-face laser Brewster windows.
+- I can predict the reflected phase shift ($0$ or $\pi$) for external and internal reflection in both $s$ and $p$ polarizations below $\theta_c$, and compute normal-incidence reflectance for an absorbing metal $\tilde{n}_2 = n + \ii\kappa$.

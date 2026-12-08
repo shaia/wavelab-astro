@@ -1,0 +1,7 @@
+---
+/** Interactive frustrated total internal reflection (optical tunneling) figure for lesson MDX: <Spread figure={FtirTunneling} figureProps={{ gapLam: 0.25, theta1Deg: 45, pol: 's' }}>. */
+import FtirTunneling, { type FtirTunnelingProps } from './FtirTunneling';
+type Props = FtirTunnelingProps;
+---
+
+<FtirTunneling client:visible {...Astro.props} />

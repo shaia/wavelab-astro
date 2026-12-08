@@ -1,0 +1,492 @@
+---
+lang: en
+id: '17.1'
+chapter: 17
+order: 1
+title: "Reflection and refraction: three routes to Snell's law"
+subtitle: "One planar interface, three independent derivations of Snell's law — Huygens wavefront hinging, boundary phase matching (yielding reflection, Snell, and frequency invariance together), and Fermat's stationary time without teleology — plus apparent depth, parallel-slab shifts, and continuous-index mirages"
+minutes: 80
+objectives:
+  - id: OBJ-17.1-1
+    text: 'Apply n1 sin(theta1) = n2 sin(theta2) to compute refraction angles, lateral slab shifts, and apparent depth, stating when a ray bends toward or away from the normal.'
+  - id: OBJ-17.1-2
+    text: "Derive Snell's law from the Huygens wavefront construction using wavelength compression lambda = lambda0 / n across a planar boundary."
+  - id: OBJ-17.1-3
+    text: "Derive both the law of reflection and Snell's law from phase matching at every interface point and instant, showing that omega and k_parallel are conserved across the boundary."
+  - id: OBJ-17.1-4
+    text: "State Fermat's principle of stationary time without teleology, verify numerically that dT/dx = 0 reproduces Snell's law, and explain stationary phase qualitatively."
+  - id: OBJ-17.1-5
+    text: 'Explain from boundary phase matching why frequency cannot change across a stationary interface while wavelength compresses as lambda2 = lambda1 (n1 / n2).'
+prerequisites: ['8.1', '14.1', '16.1']
+figures: [fig-17-1a, fig-17-1b]
+---
+
+import SnellWavefront from '~/sims/SnellWavefront.astro';
+import FermatPath from '~/sims/FermatPath.astro';
+
+<Spread
+  fig="fig-17-1a"
+  n="17.1a"
+  caption="Planar optical interface — animated Huygens wavefronts spaced by $\lambda_0/n_1$ and $\lambda_0/n_2$ hinging cleanly at $z = 0$ with incident, reflected, and refracted rays measured from the dashed surface normal, stacked above a synchronized phase-matching strip proving $k_\parallel / k_0 = n_1\sin\theta_1 = n_2\sin\theta_2$ along the entire boundary."
+  figure={SnellWavefront}
+  figureProps={{ n1: 1.0, n2: 1.5, theta1Deg: 45, tasks: ['air-to-glass-45', 'air-to-water-spearfish', 'glass-to-air-reversibility'] }}
+>
+
+<Hook title="The spearfisher's puzzle — why aiming straight at the fish misses high every time">
+
+Stand on a riverbank looking obliquely into clear, still water at a trout hovering below the surface. Every experienced spearfisher learns the same counterintuitive lesson on day one: **aim straight at the fish you see and your spear sails cleanly over its back!** To hit the fish, you must aim *below* its apparent position.
+
+In Module 16 we opened the microscopic hood of optical materials and showed that a transparent medium of <Term id="refractive-index">refractive index</Term> $n$ slows an electromagnetic wave to <Term id="phase-velocity">phase velocity</Term> $v_{\mathrm{p}} = c/n$ and compresses its <Term id="wavelength">wavelength</Term> to $\lambda = \lambda_0 / n$ while leaving its frequency strictly untouched. Now we send that wave obliquely across a flat boundary between two media $n_1$ and $n_2$ and ask the founding kinematic question of optics:
+
+**When a wave crosses into a slower medium, what rule decides its new direction — why does <Term id="refraction">refraction</Term> happen at all, and what stays strictly invariant across the boundary?**
+
+In Part VI, one single boundary principle — **the fields must match at every point of the interface at every instant** — unlocks all of elementary optics. Here in Module 17 we extract the **kinematics** (directions only, deliberately holding reflection and transmission amplitudes until Module 18 and beyond-critical evanescent fields until Module 19) by building <Term id="snells-law">Snell’s law</Term> via **three complementary routes** ranked by physical depth: Huygens wavefront geometry, universal boundary phase matching, and Fermat’s principle of stationary time.
+
+<Note>
+
+**Epistemology note — empirical law first, wave theorem second:** Historically, Ibn Sahl (984), Willebrord Snellius (1621), and René Descartes (1637) established $n_1\sin\theta_1 = n_2\sin\theta_2$ as an **empirical law** of measured ray angles centuries before Maxwell’s equations existed. Once light is modelled as a <Term id="plane-wave">plane wave</Term> meeting a flat boundary, Snell’s law graduates into an exact **theorem** — forced simultaneously by wavefront geometry, boundary phase matching, and stationary phase!
+
+</Note>
+
+</Hook>
+
+<Predict
+  id="pred-17-1"
+  title="Predict before you dial"
+  prompt="A laser beam travelling in air (n1 = 1.00) strikes a flat glass surface (n2 = 1.50) obliquely at angle of incidence theta1 = 45 deg measured from the surface normal. As the beam enters the glass, which way does it bend — and what happens to its frequency and wavelength?"
+  choices={[
+    'It bends TOWARD the normal (theta2 < 45 deg); frequency stays unchanged while wavelength shrinks to lambda1 / 1.50.',
+    'It bends AWAY from the normal (theta2 > 45 deg) because n2 > n1; frequency stays unchanged while wavelength shrinks.',
+    'It bends TOWARD the normal (theta2 < 45 deg); wavelength stays unchanged while frequency drops to f / 1.50.',
+    'It continues straight without bending because angles measured from the normal are unaffected by a flat surface.',
+  ]}
+  answer={0}
+>
+
+Commit to an answer before running the refraction sandbox. Picture a marching band stepping obliquely from firm pavement onto soft sand: the front corner that enters the sand first slows down while the rest of the row is still marching fast on pavement — which way does the row wheel?
+
+</Predict>
+
+<Explore title="Exploring wavefront hinging, phase matching, and ray reversibility">
+
+Figure 17.1a sends an animated plane wave across a horizontal boundary $z = 0$ between medium 1 ($n_1$) and medium 2 ($n_2$), displaying incident, reflected, and refracted rays measured from the dashed <Term id="surface-normal">surface normal</Term> alongside a bottom strip tracking the wave phase along $z = 0$. Step through all three configurations before we derive the laws.
+
+<Step fig="fig-17-1a" set={{ n1: 1.0, n2: 1.5, theta1Deg: 45 }} id="air-to-glass-45">
+
+**Case 1 — Air into glass ($n_1 = 1.00$, $n_2 = 1.50$, $\theta_1 = 45^\circ$).** Watch the blue incident wavefronts strike $z = 0$ and compress to $\lambda_2 / \lambda_1 = n_1 / n_2 = 0.667$ inside the denser glass. Because the slower wavefronts pack closer together while staying locked to the exact same boundary points along $z = 0$, the transmitted beam **hinges toward the normal** to $\theta_2 = 28.13^\circ < 45^\circ$! Check the bottom strip: the blue and dashed teal waveforms overlap identically along $z = 0$ with shared tangential projection $k_\parallel / k_0 = n_1\sin\theta_1 = n_2\sin\theta_2 = 0.707$.
+
+</Step>
+
+<Step fig="fig-17-1a" set={{ n1: 1.0, n2: 1.33, theta1Deg: 60 }} id="air-to-water-spearfish">
+
+**Case 2 — The spearfisher’s ray ($n_1 = 1.00$, $n_2 = 1.33$, $\theta_1 = 60^\circ$).** Lower $n_2$ to water ($1.33$) and tilt the ray steeply to $\theta_1 = 60^\circ$ (only $30^\circ$ above the water surface — notice that $\theta_1$ is always measured from the **normal**, never from the surface!). Inside water, the wavelength compresses by $\lambda_2 / \lambda_1 = 0.752$ and the ray bends toward the normal to $\theta_2 = 40.63^\circ$ with $k_\parallel / k_0 = 0.866$. Run that ray backwards from fish to eye: light leaves the fish steeply at $40.63^\circ$, bends *away* from the normal into air at $60^\circ$, and tricks the spearfisher’s brain into projecting the fish much higher than it truly swims!
+
+</Step>
+
+<Step fig="fig-17-1a" set={{ n1: 1.5, n2: 1.0, theta1Deg: 28 }} id="glass-to-air-reversibility">
+
+**Case 3 — Reversing the journey: glass into air ($n_1 = 1.50$, $n_2 = 1.00$, $\theta_1 = 28^\circ$).** Swap the two indices so the wave exits dense glass into air near Case 1’s refracted angle ($\theta_1 = 28^\circ$, right next to $28.13^\circ$). Now the wavelength **expands** by $\lambda_2 / \lambda_1 = 1.500$, the beam swings **away from the normal** to $\theta_2 = 44.77^\circ$ (and an exact $28.13^\circ$ input returns to $45.00^\circ$ to machine precision — **optical reversibility**!). Try dragging $\theta_1$ past $42^\circ$ in this glass-to-air setting: $n_1\sin\theta_1$ exceeds $n_2 = 1.00$, no real refracted angle $\theta_2$ exists, and the lower medium switches to **total internal reflection** (whose evanescent tail we unlock in Module 19!).
+
+</Step>
+
+<Note>
+
+**Model specification for planar refraction kinematics:** The system is a monochromatic electromagnetic plane wave meeting one infinite, flat, stationary planar interface ($z = 0$) separating two homogeneous, isotropic, linear, transparent, nonmagnetic media of real refractive indices $n_1, n_2 > 0$. Observables are propagation directions ($\theta_1, \theta_r, \theta_2$), wavelengths ($\lambda_1, \lambda_2$), tangential wavenumber $k_\parallel$, and optical travel time $T(x)$. This module deliberately **ignores** reflection/transmission amplitudes and polarization (Module 18), beyond-critical evanescent fields (Module 19), absorption ($\kappa = 0$), surface roughness, and finite beam width (diffraction, Part IX). **Valid when** the interface is flat over many wavelengths and $n_1\sin\theta_1 \le n_2$. **Failure modes** are measuring angles from the surface instead of the normal (swapping $\sin$ and $\cos$), assuming denser media bend rays away from the normal, applying real-angle $\arcsin$ past the critical angle, or treating Fermat’s stationary time as conscious foresight by a photon.
+
+</Note>
+
+</Explore>
+
+<Explain title="Routes 1 and 2: Huygens wavefronts, boundary phase matching, and optical consequences" id="derive">
+
+Notice how every angle in Figure 17.1a — the <Term id="angle-of-incidence">angle of incidence</Term> $\theta_1$, the reflection angle $\theta_r$, and the refracted angle $\theta_2$ — is measured from the **surface normal** $\hat{\mathbf{n}}$, never from the interface plane itself. Measuring from the normal guarantees $\theta_1 = 0$ at head-on normal incidence and makes $\sin\theta$ the exact tangential projection along the boundary. Now we derive the law governing these angles by our first two routes.
+
+**Route 1 — Huygens wavefront geometry (visual kinematics).** Picture two consecutive <Term id="wavefront">wavefront</Term> crests of a monochromatic plane wave striking the flat interface $z = 0$ at angle $\theta_1$. In medium 1 the crest-to-crest spacing is $\lambda_1 = \lambda_0 / n_1$; in medium 2 it compresses (or stretches) to $\lambda_2 = \lambda_0 / n_2$ while every crest must stay unbroken across the boundary. Let $AB = L$ be the segment along the interface $z = 0$ between the point $A$ where crest $m$ meets the boundary and the point $B$ where crest $m + 1$ meets the boundary simultaneously:
+- In the right triangle above the boundary (medium 1), the perpendicular distance between crests $m$ and $m+1$ is $\lambda_1$, opposite angle $\theta_1$, so $\sin\theta_1 = \lambda_1 / L$.
+- In the right triangle below the boundary (medium 2), the perpendicular distance between the very same hinged crests is $\lambda_2$, opposite angle $\theta_2$, so $\sin\theta_2 = \lambda_2 / L$.
+
+Eliminating the shared interface hypotenuse $L = \lambda_1/\sin\theta_1 = \lambda_2/\sin\theta_2$ and substituting $\lambda_j = \lambda_0 / n_j = v_j / f$ immediately yields **Snell’s law**:
+
+$$
+\frac{\sin\theta_1}{\lambda_1} = \frac{\sin\theta_2}{\lambda_2} \;\Longleftrightarrow\; \frac{\sin\theta_1}{v_1} = \frac{\sin\theta_2}{v_2} \;\Longleftrightarrow\; n_1\sin\theta_1 = n_2\sin\theta_2
+$$
+
+Look at the physical transparency of Route 1: refraction is pure **wavefront traffic**. Entering a denser medium ($n_2 > n_1$) shrinks $\lambda_2 < \lambda_1$, so to share the same footprint $L$ along the interface, the refracted wavefronts must swing closer to horizontal — bending the perpendicular ray **toward the normal** ($\theta_2 < \theta_1$)!
+
+**Route 2 — Boundary phase matching (the deep, universal route).** Why did those crests *have* to hinge continuously along $z = 0$ in the first place — and where does the law of reflection $\theta_r = \theta_1$ come from? Write the incident, reflected, and transmitted plane waves in the plane of incidence ($xz$-plane, interface at $z = 0$, normal along $\hat{\mathbf{z}}$) using Module 14’s <Term id="wave-vector">wave vector</Term> notation under $e^{-\ii\omega t}$:
+
+$$
+\mathbf{E}_{\mathrm{i}} = \mathbf{E}_{0\mathrm{i}}\,e^{\ii(\mathbf{k}_{\mathrm{i}}\cdot\mathbf{r} - \omega_{\mathrm{i}} t)}, \qquad
+\mathbf{E}_{\mathrm{r}} = \mathbf{E}_{0\mathrm{r}}\,e^{\ii(\mathbf{k}_{\mathrm{r}}\cdot\mathbf{r} - \omega_{\mathrm{r}} t)}, \qquad
+\mathbf{E}_{\mathrm{t}} = \mathbf{E}_{0\mathrm{t}}\,e^{\ii(\mathbf{k}_{\mathrm{t}}\cdot\mathbf{r} - \omega_{\mathrm{t}} t)}
+$$
+
+At the flat stationary interface $z = 0$, Maxwell’s linear boundary conditions (continuity of tangential $\mathbf{E}$ and $\mathbf{H}$, Module 14) impose a linear relation of the form $c_{\mathrm{i}} E_{\mathrm{i}} + c_{\mathrm{r}} E_{\mathrm{r}} = c_{\mathrm{t}} E_{\mathrm{t}}$ that must hold **at every point $(x, y, 0)$ along the interface and at every instant $t$**! Three sinusoidal exponentials can balance identically for all $(x, y, t)$ if and only if their phases on $z = 0$ are **identically equal** — the principle of **<Term id="phase-matching">phase matching</Term>**:
+
+$$
+k_{\mathrm{i},x} x + k_{\mathrm{i},y} y - \omega_{\mathrm{i}} t = k_{\mathrm{r},x} x + k_{\mathrm{r},y} y - \omega_{\mathrm{r}} t = k_{\mathrm{t},x} x + k_{\mathrm{t},y} y - \omega_{\mathrm{t}} t \qquad \forall\, x, y, t
+$$
+
+Read off every coefficient of $t$, $y$, and $x$ — **four cornerstone theorems drop out in one stroke**, before we solve a single amplitude equation:
+1. **Coefficient of $t$ (frequency invariance):** $\omega_{\mathrm{i}} = \omega_{\mathrm{r}} = \omega_{\mathrm{t}} \equiv \omega$. A stationary linear boundary **cannot change frequency**! Because $k_j = n_j \omega / c = n_j k_0$, wavelength must absorb the entire index change: $\lambda_2 = \lambda_1 (n_1 / n_2)$.
+2. **Coefficient of $y$ (coplanarity):** Choosing axes so $k_{\mathrm{i},y} = 0$ forces $k_{\mathrm{r},y} = k_{\mathrm{t},y} = 0$ — incident, reflected, and refracted wavevectors all lie in **one plane of incidence**.
+3. **Coefficient of $x$ for reflected vs incident (law of reflection):** Both waves live in medium 1 ($|\mathbf{k}_{\mathrm{i}}| = |\mathbf{k}_{\mathrm{r}}| = n_1 k_0$), so $k_{\mathrm{r},x} = k_{\mathrm{i},x} \implies n_1 k_0 \sin\theta_r = n_1 k_0 \sin\theta_1 \implies \theta_r = \theta_1$!
+4. **Coefficient of $x$ for transmitted vs incident (Snell’s law):** With $|\mathbf{k}_{\mathrm{t}}| = n_2 k_0$, matching $k_\parallel \equiv k_x$ gives $n_1 k_0 \sin\theta_1 = n_2 k_0 \sin\theta_2 \implies n_1\sin\theta_1 = n_2\sin\theta_2$!
+
+<Formula tex="\omega_{\mathrm{i}} = \omega_{\mathrm{r}} = \omega_{\mathrm{t}}, \qquad \lambda_2 = \lambda_1\frac{n_1}{n_2}, \qquad k_\parallel = n_1 k_0\sin\theta_1 = n_1 k_0\sin\theta_r = n_2 k_0\sin\theta_2" label="Boundary phase matching: invariant frequency, wavelength compression, law of reflection, and Snell's law" />
+
+<Formula tex="\theta_r = \theta_1, \qquad n_1\sin\theta_1 = n_2\sin\theta_2" label="The law of reflection and Snell's law of refraction (angles measured from the surface normal)" />
+
+<Note>
+
+**Why phase matching is the organizing principle of Part VI (and beyond):** Because $k_\parallel$ conservation relies solely on translational symmetry along a uniform flat interface, three major future discoveries follow straight from it:
+- **Total internal reflection (Module 19):** When $n_1 > n_2$ and $\theta_1$ is large enough that $k_\parallel = n_1 k_0\sin\theta_1 > n_2 k_0$, medium 2 cannot support a real $k_z = \sqrt{n_2^2 k_0^2 - k_\parallel^2}$ — so $k_z$ turns purely imaginary and creates an exponentially decaying **evanescent wave**!
+- **Diffraction gratings (Module 31):** Break continuous translational symmetry by ruling periodic grooves of spacing $d$ onto the surface! Now phase matching need only hold up to an integer multiple of $2\pi/d$, adding a discrete momentum kick: $k_{\parallel,\mathrm{t}} = k_{\parallel,\mathrm{i}} + 2\pi m / d \implies n_2\sin\theta_m = n_1\sin\theta_1 + m\lambda_0/d$ (which collapses right back to Snell’s law for $m = 0$ or $d \to \infty$!).
+- **Normal-component dispersion check:** Inside medium 2, $k_z = \sqrt{n_2^2 k_0^2 - k_\parallel^2} = n_2 k_0 \cos\theta_2$, which is the exact factor entering Fresnel’s equations in Module 18.
+
+</Note>
+
+**Two everyday geometric payoffs of Snell’s law — parallel slabs and apparent depth.**
+1. **Parallel-sided glass slab (lateral shift without net deflection):** Send a ray from medium $n_1$ into a flat slab of thickness $t$ and index $n_2$, then back out into $n_1$ across the parallel exit face. By phase matching, $k_\parallel$ is conserved across *both* parallel faces: $n_1\sin\theta_1 = n_2\sin\theta_2 = n_1\sin\theta_3$, so the emerging ray is strictly **parallel** to the incident ray ($\theta_3 = \theta_1$), shifted sideways by a perpendicular lateral displacement $\Delta x$:
+
+<Formula tex="\Delta x = t\,\frac{\sin(\theta_1 - \theta_2)}{\cos\theta_2}, \qquad \sin\theta_2 = \frac{n_1}{n_2}\sin\theta_1" label="Lateral displacement of a ray passing through a parallel-sided slab of thickness t" />
+
+2. **Solving the spearfisher’s puzzle (<Term id="apparent-depth">apparent depth</Term>):** Consider a fish sitting at true depth $d$ beneath flat water ($n_2$) viewed from air ($n_1$) along rays near the vertical (the **paraxial** small-angle regime, where $\sin\theta \approx \tan\theta \approx \theta$). A ray leaving the fish at angle $\theta_2$ hits the surface at horizontal offset $x = d\tan\theta_2$ and bends away from the normal into air at $\theta_1$. Projecting that exiting ray straight back into the water locates the virtual image at apparent depth $d_{\mathrm{app}}$ satisfying $x = d_{\mathrm{app}}\tan\theta_1$:
+
+<Formula tex="d_{\mathrm{app}} = d\,\frac{\tan\theta_2}{\tan\theta_1} \;\xrightarrow{\;\theta_1,\theta_2 \ll 1\;}\; d\,\frac{n_1}{n_2}" label="Paraxial apparent depth of an object submerged in medium n2 viewed from medium n1" />
+
+For water ($n_2 = 1.333$) viewed from air ($n_1 = 1.000$), a fish looked at from nearly overhead appears at only **$d_{\mathrm{app}} = d / 1.333 = 0.75\,d$** — one quarter closer to the surface! And when the spearfisher looks **obliquely** (like Case 2 at $\theta_1 = 60^\circ$), the bending away from the normal is even more dramatic, lifting the fish’s apparent position even closer to the surface — so aiming straight along your line of sight always sends the spear high over the fish!
+
+</Explain>
+
+</Spread>
+
+<Spread
+  fig="fig-17-1b"
+  n="17.1b"
+  caption="Fermat's stationary-time explorer — a trial broken ray from $A(0, 1\,\mathrm{m})$ through crossing point $(x, 0)$ to $B(2\,\mathrm{m}, -1\,\mathrm{m})$ compared with the exact Snell path $x^*$, stacked above the optical path length curve $cT(x) = n_1 L_1 + n_2 L_2$ showing the flat stationary bottom $\mathrm{d}(cT)/\mathrm{d}x = n_1\sin\theta_1 - n_2\sin\theta_2 = 0$."
+  figure={FermatPath}
+  figureProps={{ n1: 1.0, n2: 1.33, xCross: 1.27, tasks: ['fermat-air-water', 'fermat-off-snell', 'fermat-equal-indices'] }}
+>
+
+<Explain title="Route 3: Fermat's stationary time without teleology — and continuous-index mirages" id="fermat-and-mirages">
+
+Now explore our third route to Snell’s law in Figure 17.1b. A point source sits at $A = (0, h_1)$ in medium $n_1$ ($h_1 = 1.0\,\mathrm{m}$) and a receiver sits at $B = (d, -h_2)$ in medium $n_2$ ($h_2 = 1.0\,\mathrm{m}$, horizontal span $d = 2.0\,\mathrm{m}$). We test every conceivable broken path crossing the interface $z = 0$ at coordinate $x \in (0, d)$ and plot its **optical path length** $c T(x) = n_1 L_1 + n_2 L_2$ (proportional to travel time $T(x)$).
+
+<Step fig="fig-17-1b" set={{ n1: 1.0, n2: 1.33, xCross: 1.27 }} id="fermat-air-water">
+
+**Experiment 1 — Stationary bottom for air into water ($n_1 = 1.00$, $n_2 = 1.33$, $x = 1.27\,\mathrm{m}$).** Notice that the exact minimum of $c T(x)$ does *not* sit at the straight-line midpoint $x = 1.00\,\mathrm{m}$! To spend more distance in fast air and less distance in slow water (just like a lifeguard sprinting further along sand before diving into the sea), the stationary point shifts rightward to $x^* = 1.268\,\mathrm{m}$ where $c T_{\min} = 3.263\,\mathrm{m}$. Right at $x^*$, the tangent to $c T(x)$ is perfectly **horizontal** ($\mathrm{d}(c T)/\mathrm{d}x = n_1\sin\theta_1 - n_2\sin\theta_2 = 0$), matching Snell’s law to machine precision!
+
+</Step>
+
+<Step fig="fig-17-1b" set={{ n1: 1.0, n2: 1.33, xCross: 0.6 }} id="fermat-off-snell">
+
+**Experiment 2 — Dragging off the Snell path ($x = 0.60\,\mathrm{m}$).** Move the crossing point far left to $x = 0.60\,\mathrm{m}$. The optical path climbs to $c T = 3.454\,\mathrm{m}$ and the tangent tilts steeply downward ($n_1\sin\theta_1 - n_2\sin\theta_2 = -0.568 \ne 0$). Because $T(x)$ changes rapidly with $x$ here, neighbouring trial waves crossing around $x = 0.60\,\mathrm{m}$ arrive at $B$ with wildly different phases $\Delta\phi = \omega\Delta T$ and **destructively cancel**!
+
+</Step>
+
+<Step fig="fig-17-1b" set={{ n1: 1.0, n2: 1.0, xCross: 1.0 }} id="fermat-equal-indices">
+
+**Experiment 3 — Equal indices ($n_1 = n_2 = 1.00$, $x = 1.00\,\mathrm{m}$).** Set both media to the same index $1.00$. Instantly the stationary point snaps back to the midpoint $x^* = 1.000\,\mathrm{m}$ with $c T_{\min} = \sqrt{2^2 + 2^2} = 2.828\,\mathrm{m}$ and $n_1\sin\theta_1 - n_2\sin\theta_2 = 0.000$: in a homogeneous medium, stationary optical time is simply a straight line!
+
+</Step>
+
+**Deriving Snell’s law from <Term id="fermats-principle">Fermat’s principle</Term>.** Along any trial path from $A = (0, h_1)$ through $(x, 0)$ to $B = (d, -h_2)$, the geometric leg lengths are $L_1 = \sqrt{h_1^2 + x^2}$ and $L_2 = \sqrt{h_2^2 + (d - x)^2}$, giving optical travel time $T(x) = (n_1 L_1 + n_2 L_2) / c$:
+
+$$
+c\,T(x) = n_1\sqrt{h_1^2 + x^2} + n_2\sqrt{h_2^2 + (d - x)^2}
+$$
+
+Differentiate with respect to the crossing coordinate $x$ and set the first derivative to zero (the **stationarity** condition $\mathrm{d}T/\mathrm{d}x = 0$):
+
+$$
+\frac{\mathrm{d}(c\,T)}{\mathrm{d}x} = \frac{n_1 x}{\sqrt{h_1^2 + x^2}} - \frac{n_2(d - x)}{\sqrt{h_2^2 + (d - x)^2}} = n_1\sin\theta_1(x) - n_2\sin\theta_2(x) = 0
+$$
+
+Because $x/\sqrt{h_1^2 + x^2} = \sin\theta_1$ and $(d - x)/\sqrt{h_2^2 + (d - x)^2} = \sin\theta_2$, requiring $\mathrm{d}T/\mathrm{d}x = 0$ reproduces **Snell’s law** $n_1\sin\theta_1 = n_2\sin\theta_2$ identically! (Checking the second derivative $\mathrm{d}^2(c T)/\mathrm{d}x^2 = n_1 h_1^2 / L_1^3 + n_2 h_2^2 / L_2^3 > 0$ proves this stationary point is a unique strict minimum for a planar interface; on curved mirrors in Module 33, stationary time can also be a maximum or saddle point, which is why the precise statement is **stationary** optical path length $\delta\!\int n\,\mathrm{d}s = 0$, not always "shortest"!)
+
+<Formula tex="T(x) = \frac{1}{c}\left(n_1\sqrt{h_1^2 + x^2} + n_2\sqrt{h_2^2 + (d - x)^2}\right), \qquad \frac{\mathrm{d}T}{\mathrm{d}x} = 0 \;\Longleftrightarrow\; n_1\sin\theta_1 = n_2\sin\theta_2" label="Fermat's stationary-time principle at a planar interface reproduces Snell's law" />
+
+**Defusing the teleology trap — how does light "know" which route is stationary?** You will often hear the casual slogan *"light chooses the fastest path because it wants to get from $A$ to $B$ in minimum time."* That wording is **teleology** (attributing foresight or intention to a lifeless wave) — and it is completely unnecessary! Look directly at the flat green-shaded bottom of Figure 17.1b:
+- A light wave does **not** preview routes and pick a winner; it spreads out across **all** neighbouring paths simultaneously (Huygens secondary wavelets, explored in full in Module 28 and Module 33).
+- Each path contributes a phasor with phase $\phi(x) = \omega T(x) = k_0 [c T(x)]$. Because optical frequencies are huge ($k_0 \sim 10^7\,\mathrm{rad\,m^{-1}}$), anywhere the slope $\mathrm{d}T/\mathrm{d}x \ne 0$ (like Experiment 2 at $x = 0.60\,\mathrm{m}$), tiny shifts $\delta x$ rotate the phasor arrows rapidly around the clock so neighbouring waves **cancel destructively** to zero!
+- Only right in the **flat valley** around $x^*$ where $\mathrm{d}T/\mathrm{d}x = 0$ (**stationary phase**) do neighbouring paths share nearly the exact same travel time $T(x) \approx T(x^*) + \frac{1}{2}T''(x^*)(x - x^*)^2$, arriving **in phase** and reinforcing constructively! Fermat’s principle is therefore a compact wave-interference summary, never a conscious decision by a photon.
+
+| Route to Snell’s law | Core physical mechanism | What it yields directly | Where WaveLab extends it |
+|---|---|---|---|
+| **1. Huygens wavefronts** | Wavelength compression $\lambda = \lambda_0 / n$ with unbroken fronts | Visual hinge toward normal when $n_2 > n_1$ | Huygens–Fresnel diffraction (Module 28) |
+| **2. Phase matching** | Identical $(x, t)$ phase along stationary boundary $z = 0$ | $\omega$ invariant, $\theta_r = \theta_1$, $n_1\sin\theta_1 = n_2\sin\theta_2$, coplanarity | Fresnel (18), TIR/evanescence (19), Gratings (31) |
+| **3. Fermat’s principle** | Stationary phase ($\mathrm{d}T/\mathrm{d}x = 0$) selects constructive bundle | Snell’s law + curved mirrors/lenses + continuous $n(\mathbf{r})$ | Full variational optics & mirrors/lenses (Modules 33–34) |
+
+**Transfer — continuous $n(y)$ and the desert road mirage (plus acoustics and seismology).** What happens if the refractive index does not jump in one step, but varies smoothly with height $y$, like hot air near sunlit asphalt (where lower air is hotter, less dense, and has slightly *smaller* $n(y)$ than cooler air overhead)? Slice the atmosphere into a stack of razor-thin horizontal slabs $n(y_1), n(y_2), \dots$! By phase matching across every horizontal slice, the product **$n(y)\sin\theta(y)$ stays strictly invariant** along the entire curving ray:
+
+<Formula tex="n(y)\sin\theta(y) = n_0\sin\theta_0 = \mathrm{const}" label="Snell's ray invariant in a continuously stratified medium n(y) (mirages, atmosphere, acoustics)" />
+
+Follow a ray of blue skylight descending toward a hot highway at grazing angle $\theta_0$ (close to $90^\circ$ from the vertical normal). As the ray descends into hotter air with smaller $n(y)$, conserving $n(y)\sin\theta(y)$ forces $\sin\theta(y)$ to **increase** toward $1$! At the height $y_{\mathrm{t}}$ where $n(y_{\mathrm{t}}) = n_0\sin\theta_0$, $\sin\theta$ hits $1$ ($\theta = 90^\circ$, perfectly horizontal) and the ray curves smoothly **back upward** into a driver’s eye — making a shimmer of blue sky appear like a puddle of water on dry asphalt! The exact same invariant $\sin\theta(y)/v(y) = \mathrm{const}$ bends sound waves in ocean thermoclines (creating long-range SOFAR acoustic channels) and curves earthquake seismic waves back to the surface, letting geophysicists image Earth’s interior.
+
+</Explain>
+
+</Spread>
+
+<Page>
+
+<Example id="ex-17-1-1" title="Air into glass at 45 degrees: refraction angle, compressed wavelength, and reversibility">
+
+A monochromatic orange laser beam of vacuum wavelength $\lambda_0 = 600\,\mathrm{nm}$ travels in air ($n_1 = 1.00$) and strikes a flat block of glass ($n_2 = 1.50$) at angle of incidence $\theta_1 = 45.0^\circ$ measured from the surface normal.
+
+(a) Compute the reflected angle $\theta_r$, the refracted angle $\theta_2$, the conserved normalized tangential wavenumber $k_\parallel / k_0$, the optical frequency $f$ on both sides, and the wavelength $\lambda_2$ inside the glass.
+
+(b) Now reverse the beam so it travels from the glass ($n_1' = 1.50$) back into air ($n_2' = 1.00$) at $\theta_1' = 28.13^\circ$. Verify that it exits at the original $45.0^\circ$.
+
+<Solution>
+
+**Given:** $\lambda_0 = 600\,\mathrm{nm} = 6.00 \times 10^{-7}\,\mathrm{m}$, $n_1 = 1.00$, $n_2 = 1.50$, $\theta_1 = 45.0^\circ$, $c = 2.998 \times 10^8\,\mathrm{m\,s^{-1}}$.
+
+**General law:** Boundary phase matching gives $\theta_r = \theta_1$, $n_1\sin\theta_1 = n_2\sin\theta_2$, invariant frequency $f = c/\lambda_0$, and compressed wavelength $\lambda_2 = \lambda_1 (n_1/n_2) = \lambda_0 / n_2$.
+
+**Symbolic result:**
+
+$$
+\theta_r = \theta_1, \qquad \theta_2 = \arcsin\!\left(\frac{n_1}{n_2}\sin\theta_1\right), \qquad \frac{k_\parallel}{k_0} = n_1\sin\theta_1, \qquad \lambda_2 = \frac{\lambda_0}{n_2}
+$$
+
+**Limit check:** as $n_2 \to n_1$ (no optical contrast), $\sin\theta_2 \to \sin\theta_1 \implies \theta_2 = \theta_1$ (no bending) and $\lambda_2 \to \lambda_1$; at normal incidence $\theta_1 = 0$, $\theta_2 = 0$ and $k_\parallel = 0$ regardless of $n_2$; for $n_2 > n_1$, $\sin\theta_2 < \sin\theta_1 \implies \theta_2 < \theta_1$ (bends toward the normal).
+
+**Units:** $n_1, n_2, k_\parallel/k_0$ are dimensionless; angles $\theta_1, \theta_r, \theta_2$ are in degrees (or radians); $[c/\lambda_0] = (\mathrm{m\,s^{-1}})/\mathrm{m} = \mathrm{Hz}$; $[\lambda_2] = \mathrm{nm}$.
+
+**Substitution:**
+
+(a) Directly from reflection and Snell’s law:
+- Reflected angle: $\theta_r = \theta_1 = 45.0^\circ$.
+- Tangential projection: $k_\parallel / k_0 = n_1\sin\theta_1 = (1.00)\sin 45.0^\circ = 0.7071$.
+- Refracted angle: $\sin\theta_2 = \frac{1.00}{1.50}\sin 45.0^\circ = \frac{0.7071}{1.50} = 0.4714 \implies \theta_2 = \arcsin(0.4714) = 28.13^\circ$ (bending $16.87^\circ$ **toward** the normal, matching Figure 17.1a Case 1!).
+- Frequency: $f = c/\lambda_0 = (2.998 \times 10^8\,\mathrm{m\,s^{-1}})/(6.00 \times 10^{-7}\,\mathrm{m}) = 5.00 \times 10^{14}\,\mathrm{Hz}$ ($500\,\mathrm{THz}$) in **both** air and glass.
+- Wavelength in glass: $\lambda_2 = 600\,\mathrm{nm} / 1.50 = 400\,\mathrm{nm}$ ($\lambda_2/\lambda_1 = 0.667$).
+
+(b) Reversing the path with $n_1' = 1.50$, $n_2' = 1.00$, $\theta_1' = 28.1255^\circ$:
+$\sin\theta_2' = \frac{1.50}{1.00}\sin 28.1255^\circ = (1.50)(0.4714) = 0.7071 \implies \theta_2' = 45.0^\circ$! Because Snell’s law is symmetric in $(1 \leftrightarrow 2)$, every ray path is strictly reversible.
+
+**Result:** (a) $\theta_r = 45.0^\circ$, $\theta_2 = 28.13^\circ$, $k_\parallel/k_0 = 0.707$, $f = 5.00 \times 10^{14}\,\mathrm{Hz}$ (unchanged), $\lambda_2 = 400\,\mathrm{nm}$; (b) reversed exit angle $\theta_2' = 45.0^\circ$.
+
+</Solution>
+
+</Example>
+
+<Example id="ex-17-1-2" title="Lateral displacement through a parallel-sided glass window">
+
+A narrow laser beam in air ($n_1 = 1.00$) strikes a flat, parallel-sided glass window of thickness $t = 2.00\,\mathrm{cm}$ ($20.0\,\mathrm{mm}$) and refractive index $n_2 = 1.52$ at angle of incidence $\theta_1 = 50.0^\circ$.
+
+(a) Show that the beam emerges into air on the far side parallel to its original direction ($\theta_3 = \theta_1$) and derive the perpendicular lateral shift $\Delta x = t\sin(\theta_1 - \theta_2)/\cos\theta_2$.
+
+(b) Compute the internal refracted angle $\theta_2$ and the numerical lateral displacement $\Delta x$ in millimetres.
+
+<Solution>
+
+**Given:** $t = 20.0\,\mathrm{mm}$, $n_1 = 1.00$, $n_2 = 1.52$, $\theta_1 = 50.0^\circ$.
+
+**General law:** Phase matching across two parallel interfaces conserves $k_\parallel = n_1 k_0\sin\theta_1 = n_2 k_0\sin\theta_2 = n_1 k_0\sin\theta_3$.
+
+**Symbolic result:**
+
+$$
+\theta_3 = \theta_1, \qquad L = \frac{t}{\cos\theta_2}, \qquad \Delta x = L\sin(\theta_1 - \theta_2) = t\,\frac{\sin(\theta_1 - \theta_2)}{\cos\theta_2}
+$$
+
+**Limit check:** as $\theta_1 \to 0$ (normal incidence), $\theta_2 \to 0$ and $\Delta x \to 0$; as $n_2 \to n_1$, $\theta_2 \to \theta_1$ and $\Delta x \to 0$; as $t \to 0$ (razor-thin window), $\Delta x \to 0$; as $\theta_1 \to 90^\circ$ (grazing incidence), $\sin(\theta_1 - \theta_2) = \cos\theta_2$ so $\Delta x \to t$ (the beam shifts by the full thickness of the glass!).
+
+**Units:** $\sin(\theta_1 - \theta_2)/\cos\theta_2$ is dimensionless, so $[\Delta x] = [t] = \mathrm{mm}$.
+
+**Substitution:**
+
+(a) At the front face, $n_1\sin\theta_1 = n_2\sin\theta_2$. Because the exit face is parallel to the entry face, the internal ray meets the exit face at the exact same angle $\theta_2$ to the normal, so $n_2\sin\theta_2 = n_1\sin\theta_3 \implies \theta_3 = \theta_1$ identically! Inside the slab, the ray travels geometric path length $L = t/\cos\theta_2$ at angle $\theta_1 - \theta_2$ relative to the original line of sight, giving perpendicular lateral offset $\Delta x = L\sin(\theta_1 - \theta_2) = t\sin(\theta_1 - \theta_2)/\cos\theta_2$.
+
+(b) Computing $\theta_2$:
+$\sin\theta_2 = \frac{1.00}{1.52}\sin 50.0^\circ = \frac{0.7660}{1.52} = 0.5040 \implies \theta_2 = 30.26^\circ$.
+Then $\theta_1 - \theta_2 = 50.0^\circ - 30.26^\circ = 19.74^\circ$, $\sin(19.74^\circ) = 0.3377$, and $\cos(30.26^\circ) = 0.8637$, giving:
+$\Delta x = (20.0\,\mathrm{mm})\frac{0.3377}{0.8637} = 7.82\,\mathrm{mm}$.
+
+**Result:** (a) $\theta_3 = \theta_1$ and $\Delta x = t\sin(\theta_1 - \theta_2)/\cos\theta_2$; (b) $\theta_2 = 30.26^\circ$ and lateral shift $\Delta x = 7.82\,\mathrm{mm}$.
+
+</Solution>
+
+</Example>
+
+<Example id="ex-17-1-3" title="Quantifying the spearfisher's puzzle: paraxial apparent depth versus oblique aiming">
+
+A trout hovers at true depth $d = 1.20\,\mathrm{m}$ beneath the calm surface of a stream ($n_2 = 1.33$, air $n_1 = 1.00$).
+
+(a) Compute the paraxial apparent depth $d_{\mathrm{app}}$ seen by an observer looking almost straight down from above, and how much shallower the fish appears than its true depth.
+
+(b) Now suppose a ray from the fish exits into air toward a spearfisher at angle $\theta_1 = 60.0^\circ$ from the normal (only $30.0^\circ$ above the water surface, as in Figure 17.1a Case 2). Find the ray’s underwater angle $\theta_2$, the horizontal distance $x_{\mathrm{s}}$ from the fish to where the ray breaks the surface, and how far above the fish’s true depth the spearfisher’s straight line of sight crosses the vertical line through the fish!
+
+<Solution>
+
+**Given:** True depth $d = 1.20\,\mathrm{m}$, $n_1 = 1.00$, $n_2 = 1.33$, oblique viewing angle $\theta_1 = 60.0^\circ$.
+
+**General law:** Snell’s law $n_1\sin\theta_1 = n_2\sin\theta_2$; paraxial apparent depth $d_{\mathrm{app}} = d\,(n_1/n_2)$; exact exit geometry $x_{\mathrm{s}} = d\tan\theta_2$ and line-of-sight vertical crossing depth $y_{\mathrm{app}} = x_{\mathrm{s}} / \tan\theta_1 = d\tan\theta_2/\tan\theta_1$.
+
+**Symbolic result:**
+
+$$
+d_{\mathrm{app}} = d\,\frac{n_1}{n_2}, \qquad \theta_2 = \arcsin\!\left(\frac{n_1}{n_2}\sin\theta_1\right), \qquad y_{\mathrm{app}} = d\,\frac{\tan\theta_2}{\tan\theta_1}
+$$
+
+**Limit check:** as $n_2 \to n_1$ (no water), $\theta_2 \to \theta_1$, $d_{\mathrm{app}} \to d$, and $y_{\mathrm{app}} \to d$ (zero optical illusion!); in the small-angle limit $\theta_1, \theta_2 \ll 1$, $\tan\theta_2/\tan\theta_1 \to \sin\theta_2/\sin\theta_1 = n_1/n_2$, smoothly recovering the paraxial formula!
+
+**Units:** $n_1/n_2$ and $\tan\theta_2/\tan\theta_1$ are dimensionless, so $[d_{\mathrm{app}}] = [y_{\mathrm{app}}] = [d] = \mathrm{m}$.
+
+**Substitution:**
+
+(a) Looking nearly straight down:
+$d_{\mathrm{app}} = (1.20\,\mathrm{m})\frac{1.00}{1.33} = 0.902\,\mathrm{m}$ (using $n_2 = 1.333$ gives $0.900\,\mathrm{m}$). The fish appears $\Delta d = 1.20 - 0.902 = 0.298\,\mathrm{m}$ ($\approx 30\,\mathrm{cm}$) shallower than it truly swims!
+
+(b) Looking obliquely at $\theta_1 = 60.0^\circ$ from the normal:
+- Underwater angle: $\sin\theta_2 = \frac{1.00}{1.33}\sin 60.0^\circ = \frac{0.8660}{1.33} = 0.6511 \implies \theta_2 = 40.63^\circ$.
+- Surface crossing offset: $x_{\mathrm{s}} = (1.20\,\mathrm{m})\tan 40.63^\circ = (1.20)(0.8580) = 1.030\,\mathrm{m}$.
+- Straight line-of-sight projection back to the fish’s vertical line:
+  $y_{\mathrm{app}} = \frac{x_{\mathrm{s}}}{\tan 60.0^\circ} = \frac{1.030\,\mathrm{m}}{1.7321} = 0.594\,\mathrm{m}$!
+  Because $\tan\theta_1$ grows much faster than $\tan\theta_2$ at steep angles, aiming straight along the $60^\circ$ line of sight aims at depth $0.594\,\mathrm{m}$ — missing a whopping **$1.20 - 0.594 = 0.606\,\mathrm{m}$ (over half a metre!) above the trout**!
+
+**Result:** (a) Paraxial $d_{\mathrm{app}} = 0.902\,\mathrm{m}$ ($0.30\,\mathrm{m}$ shallower); (b) $\theta_2 = 40.63^\circ$, $x_{\mathrm{s}} = 1.030\,\mathrm{m}$, line-of-sight depth $y_{\mathrm{app}} = 0.594\,\mathrm{m}$ (missing $0.606\,\mathrm{m}$ high!).
+
+</Solution>
+
+</Example>
+
+<Example id="ex-17-1-4" title="Phase matching across a multilayer stack: why intermediate parallel layers cancel out">
+
+A plane wave in air ($n_1 = 1.00$) strikes a horizontal layer of water ($n_2 = 1.33$) floating atop a flat glass tank floor ($n_3 = 1.52$) at $\theta_1 = 55.0^\circ$ from the vertical normal. Beneath the glass floor is air again ($n_4 = 1.00$).
+
+(a) Compute the conserved normalized tangential wavenumber $k_\parallel / k_0$ and the ray angles $\theta_2$ (in water) and $\theta_3$ (in glass).
+
+(b) Prove in one line of phase matching that the glass angle $\theta_3$ is completely independent of the water layer $n_2$ — and find the exit angle $\theta_4$ into the air beneath the tank!
+
+<Solution>
+
+**Given:** $n_1 = 1.00$, $n_2 = 1.33$, $n_3 = 1.52$, $n_4 = 1.00$, $\theta_1 = 55.0^\circ$.
+
+**General law:** Because every interface in the stack is flat and parallel ($z = z_1, z_2, z_3$), phase matching conserves $k_\parallel / k_0 = n_j \sin\theta_j$ identically across the entire stack.
+
+**Symbolic result:**
+
+$$
+\frac{k_\parallel}{k_0} = n_1\sin\theta_1 = n_2\sin\theta_2 = n_3\sin\theta_3 = n_4\sin\theta_4
+$$
+
+**Limit check:** if the water layer disappears ($n_2 \to n_1$), $n_3\sin\theta_3 = n_1\sin\theta_1$ is utterly unchanged; if $n_4 = n_1$, then $\sin\theta_4 = \sin\theta_1 \implies \theta_4 = \theta_1$ regardless of how many parallel layers sit in between (provided no layer causes TIR, i.e., $n_j \ge n_1\sin\theta_1$ for every layer $j$!).
+
+**Units:** $n_j$ and $k_\parallel/k_0$ are dimensionless; angles are in degrees.
+
+**Substitution:**
+
+(a) Evaluating the conserved tangential invariant:
+$k_\parallel / k_0 = (1.00)\sin 55.0^\circ = 0.8192$.
+- In water ($n_2 = 1.33$): $\sin\theta_2 = 0.8192 / 1.33 = 0.6159 \implies \theta_2 = 38.02^\circ$.
+- In glass ($n_3 = 1.52$): $\sin\theta_3 = 0.8192 / 1.52 = 0.5389 \implies \theta_3 = 32.61^\circ$.
+
+(b) Eliminating the intermediate link $n_2\sin\theta_2$ immediately gives $n_3\sin\theta_3 = n_1\sin\theta_1$: the water layer shifts the beam laterally, yet **cannot change $\theta_3$ by even a thousandth of a degree**! Exiting into air ($n_4 = 1.00 = n_1$) restores $\sin\theta_4 = 0.8192 / 1.00 \implies \theta_4 = 55.0^\circ$.
+
+**Result:** (a) $k_\parallel/k_0 = 0.819$, $\theta_2 = 38.02^\circ$, $\theta_3 = 32.61^\circ$; (b) $\theta_3$ depends only on $n_1, \theta_1, n_3$, and the beam exits into air at $\theta_4 = 55.0^\circ$.
+
+</Solution>
+
+</Example>
+
+<Example id="ex-17-1-5" title="Testing Fermat's stationary time numerically against Snell's law">
+
+In the geometry of Figure 17.1b, source $A = (0, 1.00\,\mathrm{m})$ in air ($n_1 = 1.00$) sends light across $z = 0$ to receiver $B = (2.00\,\mathrm{m}, -1.00\,\mathrm{m})$ in water ($n_2 = 1.33$).
+
+(a) Evaluate the optical path length $c T(x) = n_1\sqrt{1 + x^2} + n_2\sqrt{1 + (2 - x)^2}$, the travel time $T(x)$, and the Snell gradient $\mathrm{d}(c T)/\mathrm{d}x = n_1\sin\theta_1 - n_2\sin\theta_2$ at three trial crossings: $x = 0.60\,\mathrm{m}$, the straight-line crossing $x = 1.00\,\mathrm{m}$, and the stationary point $x^* = 1.2684\,\mathrm{m}$.
+
+(b) Verify numerically that the angles at $x^*$ satisfy Snell’s law and explain why the straight line $x = 1.00\,\mathrm{m}$ is *not* the physical ray.
+
+<Solution>
+
+**Given:** $h_1 = 1.00\,\mathrm{m}$, $h_2 = 1.00\,\mathrm{m}$, $d = 2.00\,\mathrm{m}$, $n_1 = 1.00$, $n_2 = 1.33$, $c = 2.998 \times 10^8\,\mathrm{m\,s^{-1}}$.
+
+**General law:** Fermat’s optical path length $c T(x) = n_1 L_1 + n_2 L_2$ with gradient $\mathrm{d}(c T)/\mathrm{d}x = n_1 x / L_1 - n_2(d - x)/L_2 = n_1\sin\theta_1 - n_2\sin\theta_2$.
+
+**Symbolic result:**
+
+$$
+c\,T(x) = n_1\sqrt{h_1^2 + x^2} + n_2\sqrt{h_2^2 + (d - x)^2}, \qquad \frac{\mathrm{d}(c\,T)}{\mathrm{d}x} = n_1\sin\theta_1 - n_2\sin\theta_2
+$$
+
+**Limit check:** when $n_1 = n_2 = 1.00$ and $h_1 = h_2$, symmetry forces $x^* = d/2 = 1.000\,\mathrm{m}$ with $c T_{\min} = \sqrt{2^2 + 2^2} = 2.828\,\mathrm{m}$ (straight line); as $n_2/n_1 \to \infty$ (extremely slow second medium), the ray stays in fast medium 1 almost all the way across and plunges nearly vertically into medium 2 ($x^* \to d = 2.00\,\mathrm{m}$, $\theta_2 \to 0$!).
+
+**Units:** $[c T(x)] = \mathrm{m}$, $[T(x)] = \mathrm{m}/(\mathrm{m\,s^{-1}}) = \mathrm{s}$ (conveniently in $\mathrm{ns}$), and $\mathrm{d}(c T)/\mathrm{d}x$ is dimensionless.
+
+**Substitution:**
+
+(a) Evaluating $L_1 = \sqrt{1 + x^2}$ and $L_2 = \sqrt{1 + (2 - x)^2}$:
+- **$x = 0.60\,\mathrm{m}$:** $L_1 = 1.1662\,\mathrm{m}$, $L_2 = 1.7205\,\mathrm{m} \implies c T = 1.1662 + 1.33(1.7205) = 3.454\,\mathrm{m}$, $T = 11.52\,\mathrm{ns}$, gradient $= 0.5145 - 1.0823 = -0.568$ (negative slope: $c T$ drops as $x$ increases!).
+- **$x = 1.00\,\mathrm{m}$ (straight line):** $L_1 = L_2 = \sqrt{2} = 1.4142\,\mathrm{m} \implies c T = (1 + 1.33)\sqrt{2} = 3.295\,\mathrm{m}$, $T = 10.99\,\mathrm{ns}$, gradient $= (1.00 - 1.33)/\sqrt{2} = -0.233$ (still sloping down!).
+- **$x^* = 1.2684\,\mathrm{m}$:** $L_1 = \sqrt{1 + 1.2684^2} = 1.6152\,\mathrm{m}$, $L_2 = \sqrt{1 + 0.7316^2} = 1.2390\,\mathrm{m} \implies c T = 1.6152 + 1.33(1.2390) = 3.263\,\mathrm{m}$, $T = 10.88\,\mathrm{ns}$, gradient $= 0.7853 - 0.7853 = 0.000$!
+
+(b) At $x^* = 1.2684\,\mathrm{m}$, $\theta_1 = \arctan(1.2684/1.00) = 51.75^\circ$ and $\theta_2 = \arctan(0.7316/1.00) = 36.19^\circ$. Checking Snell’s law: $n_1\sin\theta_1 = 1.00\sin 51.75^\circ = 0.7853$ and $n_2\sin\theta_2 = 1.33\sin 36.19^\circ = 0.7853$ — exact agreement! Although $x = 1.00\,\mathrm{m}$ has the shortest *geometric* length ($2.828\,\mathrm{m}$ vs $2.854\,\mathrm{m}$), its optical travel time is $0.11\,\mathrm{ns}$ longer and sits on a sloped shoulder ($\mathrm{d}T/\mathrm{d}x \ne 0$) where neighbouring wavelets arrive out of phase and cancel; only at the flat bottom $x^* = 1.2684\,\mathrm{m}$ do neighbouring wavelets reinforce constructively!
+
+**Result:** (a) $c T(0.60) = 3.454\,\mathrm{m}$ ($11.52\,\mathrm{ns}$, slope $-0.568$); $c T(1.00) = 3.295\,\mathrm{m}$ ($10.99\,\mathrm{ns}$, slope $-0.233$); $c T(1.2684) = 3.263\,\mathrm{m}$ ($10.88\,\mathrm{ns}$, slope $0.000$); (b) $\theta_1 = 51.75^\circ$, $\theta_2 = 36.19^\circ$ satisfy $n_1\sin\theta_1 = n_2\sin\theta_2 = 0.7853$ identically.
+
+</Solution>
+
+</Example>
+
+<Example id="ex-17-1-6" title="Continuous refraction: the inferior mirage over sun-baked asphalt">
+
+Above a sun-baked desert highway, cool air at eye level ($y = 1.60\,\mathrm{m}$) has refractive index $n_0 = 1.00029$, while a thin layer of superheated air right at the asphalt ($y = 0$) has a slightly smaller index $n_{\mathrm{g}} = 1.00020$.
+
+(a) Using the continuous Snell invariant $n(y)\sin\theta(y) = \mathrm{const}$ (where $\theta$ is measured from the vertical), find the steepest grazing angle $\theta_{0,\mathrm{min}}$ (and maximum depression angle $\alpha_{\max} = 90^\circ - \theta_{0,\mathrm{min}}$ below horizontal) at which a descending ray of skylight can still turn smoothly back upward before hitting the asphalt.
+
+(b) Explain in two sentences why drivers only see "water on the road" far ahead near the horizon, and why the shimmering puddle vanishes as you drive closer!
+
+<Solution>
+
+**Given:** Eye-level index $n_0 = 1.00029$, road-surface index $n_{\mathrm{g}} = 1.00020$.
+
+**General law:** Continuous stratification conserves $n(y)\sin\theta(y) = n_0\sin\theta_0$; a descending ray turns horizontal at the exact height where $\sin\theta = 1$.
+
+**Symbolic result:**
+
+$$
+n_0\sin\theta_{0,\mathrm{min}} = n_{\mathrm{g}}\sin 90^\circ = n_{\mathrm{g}} \;\Longrightarrow\; \sin\theta_{0,\mathrm{min}} = \frac{n_{\mathrm{g}}}{n_0}, \qquad \alpha_{\max} = 90^\circ - \theta_{0,\mathrm{min}} = \arccos\!\left(\frac{n_{\mathrm{g}}}{n_0}\right)
+$$
+
+**Limit check:** as the temperature gradient vanishes ($n_{\mathrm{g}} \to n_0$), $n_{\mathrm{g}}/n_0 \to 1 \implies \theta_{0,\mathrm{min}} \to 90^\circ$ and $\alpha_{\max} \to 0^\circ$ (no rays bend back up, so the mirage disappears completely!); for tiny index contrast $\Delta n = n_0 - n_{\mathrm{g}} \ll 1$, expanding $\cos\alpha_{\max} \approx 1 - \alpha_{\max}^2/2 \approx 1 - \Delta n/n_0$ yields the handy scaling $\alpha_{\max} \approx \sqrt{2\Delta n / n_0}$ (in radians).
+
+**Units:** $n_{\mathrm{g}}/n_0$ is dimensionless, so $\theta_{0,\mathrm{min}}$ and $\alpha_{\max}$ are in degrees (or radians).
+
+**Substitution:**
+
+(a) Computing the critical ratio:
+$\frac{n_{\mathrm{g}}}{n_0} = \frac{1.00020}{1.00029} = 0.99991003$.
+Therefore $\theta_{0,\mathrm{min}} = \arcsin(0.99991003) = 89.23^\circ$, and the maximum depression angle below the horizontal is:
+$\alpha_{\max} = 90^\circ - 89.23^\circ = 0.77^\circ$ ($0.0134\,\mathrm{rad}$ — check the small-angle scaling: $\sqrt{2(9.0 \times 10^{-5})/1.00029} = 0.0134\,\mathrm{rad} = 0.77^\circ$ identically!).
+
+(b) Because $\Delta n$ in hot air is less than $10^{-4}$, only skylight descending at ultra-shallow angles within $0.77^\circ$ of horizontal can curve back upward into your eyes (from eye height $1.6\,\mathrm{m}$, $1.6\,\mathrm{m}/\tan 0.77^\circ \approx 120\,\mathrm{m}$ ahead!). As you drive closer to that patch of asphalt, your downward viewing angle exceeds $0.77^\circ$, so rays from the sky now strike the hot tarmac instead of turning — and the "puddle" retreats ahead of you!
+
+**Result:** (a) $\theta_{0,\mathrm{min}} = 89.23^\circ$ (maximum depression angle $\alpha_{\max} = 0.77^\circ$); (b) only grazing rays within $0.77^\circ$ of horizontal turn upward, so the sky mirage appears far ahead and vanishes at steeper viewing angles.
+
+</Solution>
+
+</Example>
+
+<Check
+  title="Check your understanding"
+  ids={['Q-17.1-01', 'Q-17.1-02', 'Q-17.1-03', 'Q-17.1-04', 'Q-17.1-05']}
+/>
+
+<Summary title="What we learned">
+
+- **Snell’s law and normal-referenced angles:** All angles ($\theta_1, \theta_r, \theta_2$) are measured from the **surface normal**, obeying $\theta_r = \theta_1$ and $n_1\sin\theta_1 = n_2\sin\theta_2$. Entering a denser medium ($n_2 > n_1$) always bends the ray **toward** the normal ($\theta_2 < \theta_1$); reversing any ray retraces its path exactly.
+- **Route 1 (Huygens wavefronts):** Slower media compress wavefront spacing to $\lambda = \lambda_0 / n$; keeping wavefronts unbroken across a shared interface segment forces $\sin\theta_1 / \lambda_1 = \sin\theta_2 / \lambda_2$, immediately giving Snell’s law.
+- **Route 2 (Boundary phase matching — the deep route):** Requiring incident, reflected, and transmitted waves to agree at every $(x, y, t)$ on the stationary plane $z = 0$ forces $\omega_{\mathrm{i}} = \omega_{\mathrm{r}} = \omega_{\mathrm{t}}$ (frequency cannot change, so $\lambda_2 = \lambda_1 n_1 / n_2$), coplanarity, the law of reflection ($\theta_r = \theta_1$), and Snell’s law ($k_\parallel = n_1 k_0\sin\theta_1 = n_2 k_0\sin\theta_2$) in one stroke — and generalizes directly to evanescent waves (Module 19) and diffraction gratings (Module 31).
+- **Route 3 (Fermat’s principle without teleology):** Setting $\mathrm{d}T/\mathrm{d}x = 0$ on optical travel time reproduces Snell’s law identically. Light has zero foresight: wavelets explore all nearby paths, cancelling where $\mathrm{d}T/\mathrm{d}x \ne 0$ and reinforcing constructively only in the flat **stationary-phase** valley around $\mathrm{d}T/\mathrm{d}x = 0$.
+- **Geometric & continuous payoffs:** Parallel slabs preserve exit direction ($\theta_3 = \theta_1$) with lateral shift $\Delta x = t\sin(\theta_1 - \theta_2)/\cos\theta_2$; submerged objects appear shallower at paraxial depth $d_{\mathrm{app}} = d\,(n_1/n_2)$ (solving the spearfisher’s puzzle); and continuously stratified media conserve $n(y)\sin\theta(y) = \mathrm{const}$ (driving road mirages and ocean acoustic channels).
+
+**Looking ahead to Module 18 (Fresnel equations and the Brewster angle):** Module 17 pinned down *where* the reflected and transmitted waves go — deliberately leaving *how bright* each beam is unanswered. In **Chapter 18**, we apply Maxwell’s tangential $E$ and $H$ continuity to that exact same planar interface and compute the Fresnel amplitudes $r_s, t_s, r_p, t_p$, discover why glass reflects $4\%$ head-on, and uncover the polarizing **Brewster angle** that makes polarized sunglasses kill lake glare!
+
+<Revisit id="pred-17-1" />
+
+</Summary>
+
+</Page>

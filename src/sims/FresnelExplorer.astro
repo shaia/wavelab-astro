@@ -1,0 +1,7 @@
+---
+/** Interactive Fresnel reflection/transmission amplitude and power explorer for lesson MDX: <Spread figure={FresnelExplorer} figureProps={{ mode: 'external', nGlass: 1.5, theta1Deg: 0 }}>. */
+import FresnelExplorer, { type FresnelExplorerProps } from './FresnelExplorer';
+type Props = FresnelExplorerProps;
+---
+
+<FresnelExplorer client:visible {...Astro.props} />

@@ -1,0 +1,7 @@
+---
+/** Interactive Fermat stationary-time ray path and optical path length cT(x) explorer for lesson MDX: <Spread figure={FermatPath} figureProps={{ n1: 1.0, n2: 1.33, xCross: 1.27 }}>. */
+import FermatPath, { type FermatPathProps } from './FermatPath';
+type Props = FermatPathProps;
+---
+
+<FermatPath client:visible {...Astro.props} />

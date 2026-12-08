@@ -1,0 +1,505 @@
+# Module 17 review problems (Reflection and refraction: three routes to Snell's law).
+# Ids, points, objectives, answer keys, solution step kinds and rubric weights match the Hebrew file identically.
+lang: en
+chapter: 17
+questions:
+  - id: Q-17-bagrut-1
+    type: bagrut
+    level: bagrut
+    title: >-
+      Multilayer optical tank: normal-referenced angles, phase matching, and lateral slab shift
+    prompt: >-
+      A monochromatic orange laser beam (vacuum wavelength $\lambda_0 = 600\,\mathrm{nm}$) propagates in air ($n_1 = 1.000$) and strikes the flat horizontal surface of a water layer ($n_2 = 1.333$) at an angle of **$30.0^\circ$ above the water surface** (measured from the water plane). Beneath the water sits a flat, parallel-sided glass tank floor of refractive index $n_3 = 1.500$ and thickness $t = 4.00\,\mathrm{cm}$ ($40.0\,\mathrm{mm}$), resting over open air ($n_4 = 1.000$) underneath.
+    parts:
+      - label: a
+        type: mc
+        points: 4
+        objectives: [OBJ-17.1-1, OBJ-17.1-5]
+        prompt: >-
+          Identify the correct angle of incidence $\theta_1$ in Snell's law and compare the beam's propagation angle, frequency $f$, and wavelength $\lambda$ as it passes from air ($n_1 = 1.000$) through water ($n_2 = 1.333$) into glass ($n_3 = 1.500$).
+        choices:
+          - text: >-
+              $\theta_1 = 90^\circ - 30^\circ = 60^\circ$ (measured from the normal); the beam bends progressively toward the normal ($\theta_1 > \theta_2 > \theta_3$), frequency $f$ stays strictly invariant across every interface, and wavelength compresses as $\lambda_j = \lambda_0 / n_j$.
+            correct: true
+            feedback: >-
+              Right! Angles in Snell's law are always measured from the surface normal ($\theta_1 = 60^\circ$), larger $n$ bends the ray toward the normal, and boundary phase matching locks $f$ invariant while $\lambda_j = \lambda_0/n_j$!
+          - text: >-
+              $\theta_1 = 30^\circ$ (measured from the water surface); the beam bends toward the normal while frequency stays unchanged.
+            feedback: >-
+              Always measure $\theta_1$ from the **surface normal**, never from the interface plane! A ray $30^\circ$ above the water has $\theta_1 = 90^\circ - 30^\circ = 60^\circ$.
+            misconception: MC-angle-from-surface-not-normal
+          - text: >-
+              $\theta_1 = 60^\circ$; entering denser water and glass bends the ray progressively **away** from the normal ($\theta_1 < \theta_2 < \theta_3$).
+            feedback: >-
+              Conserving $n\sin\theta$ means larger $n$ forces **smaller** $\sin\theta$: entering denser media always bends rays **toward** the normal ($\theta_1 > \theta_2 > \theta_3$)!
+            misconception: MC-snell-denser-bends-away
+          - text: >-
+              $\theta_1 = 60^\circ$; wavelength stays fixed at $600\,\mathrm{nm}$ in all layers while frequency drops to $f/n_2$ in water and $f/n_3$ in glass.
+            feedback: >-
+              Boundary phase matching at every stationary interface forbids any change in frequency ($f_1 = f_2 = f_3$); the **wavelength** compresses to $\lambda_0/n_j$!
+            misconception: MC-frequency-changes-in-medium
+
+      - label: b
+        type: numeric
+        points: 5
+        objectives: [OBJ-17.1-1]
+        prompt: >-
+          Compute the refracted angle $\theta_2$ inside the water ($n_2 = 1.333$), measured from the surface normal (in degrees).
+        answer: 40.5
+        unit: deg
+        tolerance: 0.03
+        correctFeedback: >-
+          Converting to the normal gives $\theta_1 = 90.0^\circ - 30.0^\circ = 60.0^\circ$. Snell's law yields $\sin\theta_2 = \dfrac{1.000}{1.333}\sin 60.0^\circ = \dfrac{0.8660}{1.333} = 0.6497 \implies \theta_2 = 40.52^\circ \approx 40.5^\circ$!
+        wrongFeedback: >-
+          First convert the surface angle $30.0^\circ$ to $\theta_1 = 90.0^\circ - 30.0^\circ = 60.0^\circ$, then solve $n_1\sin\theta_1 = n_2\sin\theta_2$ for $\theta_2$ in degrees.
+        commonWrong:
+          - value: 22
+            feedback: >-
+              $22.0^\circ = \arcsin(\sin 30^\circ / 1.333)$ plugged the surface angle $30^\circ$ straight into Snell's law! Measuring from the normal gives $\theta_1 = 60^\circ$ and $\theta_2 = 40.5^\circ$.
+            misconception: MC-angle-from-surface-not-normal
+
+      - label: c
+        type: open
+        points: 8
+        objectives: [OBJ-17.1-3, OBJ-17.1-5]
+        prompt: >-
+          (1) Using boundary phase matching across the parallel horizontal interfaces, write the conserved tangential invariant $k_\parallel / k_0$ through all four media ($n_1 \to n_2 \to n_3 \to n_4$), prove that the angle $\theta_3$ inside the glass floor does **not** depend on the water layer $n_2$, and compute $\theta_3$ and the exit angle $\theta_4$ into the air below.
+          (2) Compute the invariant optical frequency $f$ ($c = 2.998 \times 10^8\,\mathrm{m\,s^{-1}}$) and the compressed wavelengths $\lambda_2$ (in water) and $\lambda_3$ (in glass), stating in one sentence why frequency cannot change at any interface.
+        solution:
+          - kind: law
+            text: >-
+              Boundary phase matching on parallel stationary planes conserves $\omega$ and $k_\parallel = n_j k_0\sin\theta_j$ across every layer: $n_1\sin\theta_1 = n_2\sin\theta_2 = n_3\sin\theta_3 = n_4\sin\theta_4$, with $f = c/\lambda_0$ and $\lambda_j = \lambda_0 / n_j$.
+          - kind: manipulation
+            text: >-
+              (1) Equating the first and third terms directly eliminates the intermediate water index $n_2$:
+              $n_3\sin\theta_3 = n_1\sin\theta_1 \implies \sin\theta_3 = \dfrac{n_1}{n_3}\sin\theta_1$.
+              Because $n_2$ drops out identically, $\theta_3$ is completely independent of the water layer (provided $n_2 \ge n_1\sin\theta_1$ so no TIR occurs). Similarly, $n_4\sin\theta_4 = n_1\sin\theta_1$ with $n_4 = n_1 = 1.000$ forces $\theta_4 = \theta_1 = 60.0^\circ$.
+              (2) Matching $e^{-\ii\omega_j t}$ for all $t$ on each stationary linear interface locks $\omega_1 = \omega_2 = \omega_3 = \omega_4$ (no crests can pile up or vanish at a fixed boundary).
+          - kind: substitution
+            text: >-
+              - $k_\parallel / k_0 = (1.000)\sin 60.0^\circ = 0.8660$.
+              - Glass angle: $\sin\theta_3 = 0.8660 / 1.500 = 0.5774 \implies \theta_3 = 35.26^\circ \approx 35.3^\circ$.
+              - Exit angle into air: $\theta_4 = \theta_1 = 60.0^\circ$.
+              - Invariant frequency: $f = \dfrac{2.998 \times 10^8\,\mathrm{m\,s^{-1}}}{6.00 \times 10^{-7}\,\mathrm{m}} = 5.00 \times 10^{14}\,\mathrm{Hz}$ ($500\,\mathrm{THz}$) in all four regions.
+              - Wavelengths: $\lambda_2 = \dfrac{600\,\mathrm{nm}}{1.333} = 450\,\mathrm{nm}$ (water) and $\lambda_3 = \dfrac{600\,\mathrm{nm}}{1.500} = 400\,\mathrm{nm}$ (glass).
+          - kind: result
+            text: >-
+              (1) $k_\parallel/k_0 = 0.866$, $\theta_3 = 35.3^\circ$ (independent of $n_2$), $\theta_4 = 60.0^\circ$; (2) $f = 5.00 \times 10^{14}\,\mathrm{Hz}$ invariant everywhere, $\lambda_2 = 450\,\mathrm{nm}$, $\lambda_3 = 400\,\mathrm{nm}$.
+        rubric:
+          - text: >-
+              Writes $k_\parallel/k_0 = n_1\sin\theta_1 = n_2\sin\theta_2 = n_3\sin\theta_3 = n_4\sin\theta_4$, proves $n_2$ cancels out, and computes $\theta_3 = 35.3^\circ$ and $\theta_4 = 60.0^\circ$.
+            weight: 4
+          - text: >-
+              Computes invariant $f = 5.00 \times 10^{14}\,\mathrm{Hz}$, $\lambda_2 = 450\,\mathrm{nm}$, and $\lambda_3 = 400\,\mathrm{nm}$, explaining frequency invariance from boundary time-matching.
+            weight: 4
+
+      - label: d
+        type: open
+        points: 8
+        objectives: [OBJ-17.1-1]
+        prompt: >-
+          Suppose the water is drained away so the beam ($\theta_1 = 60.0^\circ$ in air) passes solely through the $t = 4.00\,\mathrm{cm}$ ($40.0\,\mathrm{mm}$) parallel-sided glass floor ($n_3 = 1.500$) and back into air.
+          (1) Derive the perpendicular lateral shift $\Delta x = t\sin(\theta_1 - \theta_3)/\cos\theta_3$ from ray geometry and evaluate $\Delta x$ in $\mathrm{mm}$.
+          (2) **Three limit checks:** Verify the behaviour of your symbolic formula $\Delta x$ as (i) $\theta_1 \to 0$, (ii) $n_3 \to n_1$, and (iii) $\theta_1 \to 90^\circ$.
+        solution:
+          - kind: law
+            text: >-
+              Parallel-slab exit ray runs parallel to entry ($\theta_4 = \theta_1$), with internal path length $L = t / \cos\theta_3$ inclined by $\theta_1 - \theta_3$ to the incident line.
+          - kind: manipulation
+            text: >-
+              Inside the glass slab of thickness $t$, the refracted ray travels slant length $L = t / \cos\theta_3$. Dropping a perpendicular from the exit point onto the extrapolated incident line forms a right triangle of hypotenuse $L$ and opposite angle $\theta_1 - \theta_3$, yielding:
+              $\Delta x = L\sin(\theta_1 - \theta_3) = t\,\dfrac{\sin(\theta_1 - \theta_3)}{\cos\theta_3}$.
+          - kind: substitution
+            text: >-
+              With $t = 40.0\,\mathrm{mm}$, $\theta_1 = 60.0^\circ$, and $\theta_3 = 35.26^\circ$:
+              $\theta_1 - \theta_3 = 24.74^\circ$, $\sin(24.74^\circ) = 0.4184$, $\cos(35.26^\circ) = 0.8165$,
+              $\Delta x = (40.0\,\mathrm{mm})\dfrac{0.4184}{0.8165} = 20.5\,\mathrm{mm}$ ($2.05\,\mathrm{cm}$).
+          - kind: limit
+            text: >-
+              **Three limit checks:**
+              - (i) **Normal incidence ($\theta_1 \to 0$):** $\theta_3 \to 0 \implies \sin(\theta_1 - \theta_3) \to 0 \implies \Delta x \to 0$ (head-on ray passes straight through unshifted).
+              - (ii) **Index-matched slab ($n_3 \to n_1$):** $\theta_3 \to \theta_1 \implies \sin(\theta_1 - \theta_3) \to 0 \implies \Delta x \to 0$ (no optical boundary, zero shift).
+              - (iii) **Grazing incidence ($\theta_1 \to 90^\circ$):** $\sin(90^\circ - \theta_3) = \cos\theta_3$, so $\cos\theta_3$ cancels identically and $\Delta x \to t = 40.0\,\mathrm{mm}$ (the beam shifts sideways by the full slab thickness!).
+          - kind: result
+            text: >-
+              (1) $\Delta x = t\sin(\theta_1 - \theta_3)/\cos\theta_3 = 20.5\,\mathrm{mm}$; (2) $\theta_1 \to 0 \implies \Delta x \to 0$, $n_3 \to n_1 \implies \Delta x \to 0$, $\theta_1 \to 90^\circ \implies \Delta x \to t$.
+        rubric:
+          - text: >-
+              Derives $\Delta x = t\sin(\theta_1 - \theta_3)/\cos\theta_3$ cleanly from $L = t/\cos\theta_3$ and evaluates $\Delta x = 20.5\,\mathrm{mm}$.
+            weight: 4
+          - text: >-
+              Verifies all three physical limits ($\theta_1 \to 0 \Rightarrow 0$, $n_3 \to n_1 \Rightarrow 0$, $\theta_1 \to 90^\circ \Rightarrow t$).
+            weight: 4
+
+  - id: Q-17-bagrut-2
+    type: bagrut
+    level: bagrut
+    title: >-
+      Fermat's stationary-time principle: variational proof of Snell's law without teleology
+    prompt: >-
+      A point light source sits at $A = (0, h_1)$ in air ($n_1 = 1.00$) at height $h_1 = 3.00\,\mathrm{m}$ above a flat glass interface $z = 0$, and a detector sits inside glass ($n_2 = 1.50$) at $B = (d, -h_2)$ with horizontal separation $d = 5.00\,\mathrm{m}$ and depth $h_2 = 2.00\,\mathrm{m}$. Consider all broken trial paths from $A$ through a crossing point $(x, 0)$ on the interface to $B$.
+    parts:
+      - label: a
+        type: mc
+        points: 4
+        objectives: [OBJ-17.1-4]
+        prompt: >-
+          Why does observable light travel along the bent path through $x^* \ne 3.00\,\mathrm{m}$ rather than the straight geometric line connecting $A$ to $B$?
+        choices:
+          - text: >-
+              Wavelets explore all neighbouring crossings simultaneously; away from $x^*$ where $\mathrm{d}T/\mathrm{d}x \ne 0$, adjacent paths arrive out of phase and cancel destructively, whereas near $\mathrm{d}T/\mathrm{d}x = 0$ (stationary phase) they arrive in phase and reinforce constructively.
+            correct: true
+            feedback: >-
+              Right! Stationary-phase constructive interference selects $x^*$ cleanly with zero teleology or foresight!
+          - text: >-
+              Photons measure the index of glass before leaving $A$ and deliberately choose the crossing point that minimizes their travel time.
+            feedback: >-
+              Light has no foresight or intention! The bent ray emerges from constructive interference around the stationary point $\mathrm{d}T/\mathrm{d}x = 0$, never from a photon's decision.
+            misconception: MC-fermat-teleology
+          - text: >-
+              The straight geometric line has a shorter optical travel time $T$, so light bends only because glass pushes photons horizontally.
+            feedback: >-
+              The straight line has shorter *geometric* length, but a **longer** optical travel time ($c T = 8.485\,\mathrm{m}$ vs $8.340\,\mathrm{m}$) and sits where $\mathrm{d}T/\mathrm{d}x \ne 0$!
+          - text: >-
+              Because $n_2 > n_1$, the stationary crossing shifts to the *left* ($x^* < 3.00\,\mathrm{m}$) so the beam spends more distance in glass.
+            feedback: >-
+              Spending *more* distance in slow glass increases travel time! To reduce optical time, the stationary point shifts **rightward** ($x^* = 3.776\,\mathrm{m} > 3.00\,\mathrm{m}$) — more air, less glass!
+
+      - label: b
+        type: numeric
+        points: 5
+        objectives: [OBJ-17.1-4]
+        prompt: >-
+          The straight geometric line from $A(0, 3.00\,\mathrm{m})$ to $B(5.00\,\mathrm{m}, -2.00\,\mathrm{m})$ crosses $z = 0$ at $x = 3.00\,\mathrm{m}$. Compute its **optical path length** $c T(3.00\,\mathrm{m}) = n_1 L_1 + n_2 L_2$ (in $\mathrm{m}$).
+        answer: 8.49
+        unit: m
+        tolerance: 0.02
+        correctFeedback: >-
+          At $x = 3.00\,\mathrm{m}$: $L_1 = \sqrt{3.00^2 + 3.00^2} = 3\sqrt{2} = 4.243\,\mathrm{m}$ and $L_2 = \sqrt{2.00^2 + 2.00^2} = 2\sqrt{2} = 2.828\,\mathrm{m}$. Weighting by $n_1 = 1.00$ and $n_2 = 1.50$ gives $c T(3.00) = 1.00(4.243) + 1.50(2.828) = 8.485 \approx 8.49\,\mathrm{m}$!
+        wrongFeedback: >-
+          Evaluate $c T(x) = n_1\sqrt{h_1^2 + x^2} + n_2\sqrt{h_2^2 + (d - x)^2}$ at $x = 3.00\,\mathrm{m}$ with $h_1 = 3.00\,\mathrm{m}$, $h_2 = 2.00\,\mathrm{m}$, $d = 5.00\,\mathrm{m}$, $n_1 = 1.00$, $n_2 = 1.50$.
+        commonWrong:
+          - value: 7.07
+            feedback: >-
+              $7.07\,\mathrm{m} = 5\sqrt{2}$ is the **geometric** distance $L_1 + L_2$, omitting $n_2 = 1.50$! Multiplying $L_2$ by $1.50$ gives optical path length $8.49\,\mathrm{m}$.
+
+      - label: c
+        type: open
+        points: 8
+        objectives: [OBJ-17.1-4, OBJ-17.1-1]
+        prompt: >-
+          (1) Write $c T(x)$ in terms of $h_1, h_2, d, n_1, n_2, x$, differentiate with respect to $x$, and prove that $\mathrm{d}(c T)/\mathrm{d}x = 0$ reproduces Snell's law $n_1\sin\theta_1 = n_2\sin\theta_2$ identically.
+          (2) Verify numerically at $x^* = 3.776\,\mathrm{m}$ that $\theta_1$, $\theta_2$ satisfy Snell's law, and compare $c T(x^*)$ with the straight-line optical path length $c T(3.00\,\mathrm{m}) = 8.485\,\mathrm{m}$.
+        solution:
+          - kind: law
+            text: >-
+              Optical path length $c T(x) = n_1 L_1(x) + n_2 L_2(x)$ with $L_1 = \sqrt{h_1^2 + x^2}$, $L_2 = \sqrt{h_2^2 + (d - x)^2}$, and stationarity condition $\mathrm{d}T/\mathrm{d}x = 0$.
+          - kind: manipulation
+            text: >-
+              Differentiating $c T(x) = n_1\sqrt{h_1^2 + x^2} + n_2\sqrt{h_2^2 + (d - x)^2}$ with respect to $x$:
+              $\dfrac{\mathrm{d}(c T)}{\mathrm{d}x} = \dfrac{n_1 x}{\sqrt{h_1^2 + x^2}} - \dfrac{n_2(d - x)}{\sqrt{h_2^2 + (d - x)^2}}$.
+              From the right triangles above and below $z = 0$ (measuring $\theta_1, \theta_2$ from the vertical normal at $(x, 0)$), $\sin\theta_1 = x / L_1$ and $\sin\theta_2 = (d - x) / L_2$. Thus:
+              $\dfrac{\mathrm{d}(c T)}{\mathrm{d}x} = n_1\sin\theta_1 - n_2\sin\theta_2 = 0 \;\Longleftrightarrow\; n_1\sin\theta_1 = n_2\sin\theta_2$!
+          - kind: substitution
+            text: >-
+              At $x^* = 3.776\,\mathrm{m}$ ($d - x^* = 1.224\,\mathrm{m}$):
+              - $L_1 = \sqrt{3.00^2 + 3.776^2} = \sqrt{23.258} = 4.823\,\mathrm{m}$, $\;\sin\theta_1 = 3.776 / 4.823 = 0.7830 \implies \theta_1 = 51.53^\circ$;
+              - $L_2 = \sqrt{2.00^2 + 1.224^2} = \sqrt{5.498} = 2.345\,\mathrm{m}$, $\;\sin\theta_2 = 1.224 / 2.345 = 0.5220 \implies \theta_2 = 31.47^\circ$;
+              - Snell check: $n_1\sin\theta_1 = (1.00)(0.7830) = 0.7830$ and $n_2\sin\theta_2 = (1.50)(0.5220) = 0.7830$ — exact match!
+              - Stationary OPL: $c T(x^*) = 1.00(4.823) + 1.50(2.345) = 8.340\,\mathrm{m}$, beating the straight line ($8.485\,\mathrm{m}$) by $0.145\,\mathrm{m}$ ($0.48\,\mathrm{ns}$)!
+          - kind: result
+            text: >-
+              (1) $\mathrm{d}(c T)/\mathrm{d}x = n_1\sin\theta_1 - n_2\sin\theta_2 = 0$; (2) at $x^* = 3.776\,\mathrm{m}$, $\theta_1 = 51.53^\circ$, $\theta_2 = 31.47^\circ$, $n_1\sin\theta_1 = n_2\sin\theta_2 = 0.7830$, and $c T(x^*) = 8.340\,\mathrm{m} < 8.485\,\mathrm{m}$.
+        rubric:
+          - text: >-
+              Differentiates $c T(x)$ accurately and identifies $\sin\theta_1 = x/L_1$ and $\sin\theta_2 = (d - x)/L_2$ to prove Snell's law.
+            weight: 4
+          - text: >-
+              Verifies numerically at $x^* = 3.776\,\mathrm{m}$ that $n_1\sin\theta_1 = n_2\sin\theta_2 = 0.7830$ and computes $c T(x^*) = 8.340\,\mathrm{m} < 8.485\,\mathrm{m}$.
+            weight: 4
+
+      - label: d
+        type: open
+        points: 8
+        objectives: [OBJ-17.1-4]
+        prompt: >-
+          (1) Differentiate $\mathrm{d}(c T)/\mathrm{d}x$ a second time to prove $\dfrac{\mathrm{d}^2(c T)}{\mathrm{d}x^2} = \dfrac{n_1 h_1^2}{L_1^3} + \dfrac{n_2 h_2^2}{L_2^3} > 0$, establishing that a planar interface always has a unique strict minimum — and explain in two sentences why the general principle still says **stationary** time ($\delta T = 0$) rather than "minimum" time.
+          (2) **Three limit checks:** Predict the stationary crossing $x^*$ and ray geometry in the limits (i) $n_2 \to n_1$, (ii) $n_2 / n_1 \to \infty$, and (iii) $d \to 0$.
+        solution:
+          - kind: law
+            text: >-
+              Second derivative test for strict convexity of $c T(x)$ and general stationary-phase formulation $\delta\!\int n\,\mathrm{d}s = 0$.
+          - kind: manipulation
+            text: >-
+              (1) Differentiating $\dfrac{n_1 x}{(h_1^2 + x^2)^{1/2}}$ gives:
+              $\dfrac{\mathrm{d}}{\mathrm{d}x}\left(\dfrac{n_1 x}{L_1}\right) = n_1\,\dfrac{L_1 - x(x/L_1)}{L_1^2} = n_1\,\dfrac{L_1^2 - x^2}{L_1^3} = \dfrac{n_1 h_1^2}{L_1^3}$.
+              By the same rule on the second term (note two minus signs cancel), $\dfrac{\mathrm{d}}{\mathrm{d}x}\left(-\dfrac{n_2(d - x)}{L_2}\right) = +\dfrac{n_2 h_2^2}{L_2^3}$.
+              Therefore $\dfrac{\mathrm{d}^2(c T)}{\mathrm{d}x^2} = \dfrac{n_1 h_1^2}{L_1^3} + \dfrac{n_2 h_2^2}{L_2^3} > 0$ everywhere on $[0, d]$ — $c T(x)$ is strictly convex with a unique global minimum! On **curved** mirrors (Module 33), however, the surface curvature can make $\mathrm{d}^2 T/\mathrm{d}x^2 < 0$ (a local maximum), yet neighbouring wavelets still arrive in phase wherever $\mathrm{d}T/\mathrm{d}x = 0$, which is why Fermat's general law specifies **stationary** time.
+          - kind: limit
+            text: >-
+              (2) **Three physical limits:**
+              - (i) **Equal indices ($n_2 \to n_1$):** $\sin\theta_1 = \sin\theta_2 \implies \theta_1 = \theta_2$, so $x^* = d\,\dfrac{h_1}{h_1 + h_2} = 5.00\,\dfrac{3}{5} = 3.00\,\mathrm{m}$ (the straight line!).
+              - (ii) **Infinitely slow medium 2 ($n_2 / n_1 \to \infty$):** $\sin\theta_2 = (n_1/n_2)\sin\theta_1 \to 0 \implies \theta_2 \to 0$ and $x^* \to d = 5.00\,\mathrm{m}$ (the ray runs all the way across fast air and drops vertically into medium 2 to minimize slow-medium distance!).
+              - (iii) **Zero horizontal offset ($d \to 0$):** $B$ sits directly beneath $A$, forcing $x^* = 0$ and $\theta_1 = \theta_2 = 0$ (straight vertical normal-incidence path).
+          - kind: result
+            text: >-
+              (1) $\mathrm{d}^2(c T)/\mathrm{d}x^2 = n_1 h_1^2/L_1^3 + n_2 h_2^2/L_2^3 > 0$ (unique strict minimum for flat interfaces; curved mirrors can yield stationary maxima); (2) $n_2 \to n_1 \implies x^* = 3.00\,\mathrm{m}$, $n_2/n_1 \to \infty \implies x^* \to 5.00\,\mathrm{m}$, $d \to 0 \implies x^* = 0$.
+        rubric:
+          - text: >-
+              Derives $\mathrm{d}^2(c T)/\mathrm{d}x^2 = n_1 h_1^2/L_1^3 + n_2 h_2^2/L_2^3 > 0$ cleanly and explains why general Fermat optics uses stationary rather than minimum time.
+            weight: 4
+          - text: >-
+              Evaluates all three physical limits ($n_2 \to n_1$, $n_2/n_1 \to \infty$, $d \to 0$) with clear physical interpretation.
+            weight: 4
+
+  - id: Q-17-bagrut-3
+    type: bagrut
+    level: bagrut
+    title: >-
+      Huygens wavefronts, boundary phase matching, and the periodic-grating generalization
+    prompt: >-
+      A monochromatic green plane wave of vacuum wavelength $\lambda_0 = 500\,\mathrm{nm}$ propagates in air ($n_1 = 1.00$) in the $xz$-plane and strikes a flat glass surface ($n_2 = 1.50$, interface at $z = 0$) at angle of incidence $\theta_1 = 30.0^\circ$. In Part (d), periodic parallel grooves of spacing $d = 2.00\,\mu\mathrm{m}$ (running along $y$) are etched onto $z = 0$ to turn the boundary into a transmission diffraction grating.
+    parts:
+      - label: a
+        type: mc
+        points: 4
+        objectives: [OBJ-17.1-3, OBJ-17.1-5]
+        prompt: >-
+          At the ungrooved flat interface $z = 0$, incident, reflected, and transmitted plane waves satisfy a linear boundary condition for all $(x, y, t)$. Which statement correctly identifies the conserved quantities and the consequence if $\omega_{\mathrm{t}} \ne \omega_{\mathrm{i}}$?
+        choices:
+          - text: >-
+              $\omega$, $k_x$, and $k_y$ are strictly identical for all three waves; if $\omega_{\mathrm{t}} \ne \omega_{\mathrm{i}}$, the fields on $z = 0$ would drift out of phase in time and violate Maxwell's boundary conditions immediately.
+            correct: true
+            feedback: >-
+              Right! Functional identity across all $(x, y, t)$ on $z = 0$ locks $\omega$, $k_x$, and $k_y$ across incident, reflected, and transmitted waves simultaneously!
+          - text: >-
+              Only $k_z$ is conserved across $z = 0$, while $\omega_{\mathrm{t}} = \omega_{\mathrm{i}} / n_2$ slows down to match the glass phase speed.
+            feedback: >-
+              On $z = 0$, $k_z z = 0$ does not enter the boundary phase at all — instead $\omega$ and $k_\parallel = (k_x, k_y)$ are conserved while $k_z$ changes!
+            misconception: MC-frequency-changes-in-medium
+          - text: >-
+              $k_x$ is conserved only for the reflected wave; for the transmitted wave, $k_{\mathrm{t},x} = n_2 k_{\mathrm{i},x}$.
+            feedback: >-
+              If $k_{\mathrm{t},x} \ne k_{\mathrm{i},x}$, the air and glass wavefronts would fail to meet along $z = 0$! Setting $k_{\mathrm{t},x} = k_{\mathrm{i},x}$ is literally what produces Snell's law $n_1\sin\theta_1 = n_2\sin\theta_2$!
+          - text: >-
+              Phase matching determines the reflected and transmitted amplitudes $r, t$ directly without needing Maxwell's field continuity equations.
+            feedback: >-
+              Phase matching fixes the **kinematics** ($\omega$, $\theta_r$, $\theta_2$); computing the **amplitudes** $r, t$ requires the dynamic tangential $E, H$ ratios of Module 18!
+
+      - label: b
+        type: numeric
+        points: 5
+        objectives: [OBJ-17.1-2, OBJ-17.1-3]
+        prompt: >-
+          Compute the shared horizontal spacing $L$ along the interface $z = 0$ between consecutive wavefront crest intersections (in $\mathrm{nm}$) for $\lambda_0 = 500\,\mathrm{nm}$, $n_1 = 1.00$, and $\theta_1 = 30.0^\circ$.
+        answer: 1000
+        unit: nm
+        tolerance: 0.02
+        correctFeedback: >-
+          Along $z = 0$, $L = \dfrac{\lambda_1}{\sin\theta_1} = \dfrac{2\pi}{k_\parallel} = \dfrac{500\,\mathrm{nm}}{(1.00)\sin 30.0^\circ} = \dfrac{500\,\mathrm{nm}}{0.500} = 1000\,\mathrm{nm}$ ($1.00\,\mu\mathrm{m}$) — identical on both the air side and the glass side!
+        wrongFeedback: >-
+          From the Huygens right triangle on $z = 0$, $\sin\theta_1 = \lambda_1 / L \implies L = \lambda_1 / \sin\theta_1$ (equivalently $L = 2\pi / k_\parallel$).
+        commonWrong:
+          - value: 500
+            feedback: >-
+              $500\,\mathrm{nm}$ is the perpendicular wavelength $\lambda_1$ in air, not the oblique trace spacing $L = \lambda_1/\sin\theta_1 = 1000\,\mathrm{nm}$ along $z = 0$!
+          - value: 667
+            feedback: >-
+              $667\,\mathrm{nm} = \lambda_2/\sin 30^\circ$ divided $\lambda_2$ by $\sin\theta_1$ instead of $\sin\theta_2$! Using $\sin\theta_2 = \sin 30^\circ/1.50 = 1/3$ gives $L_2 = (333.3\,\mathrm{nm})/(1/3) = 1000\,\mathrm{nm} = L_1$!
+
+      - label: c
+        type: open
+        points: 8
+        objectives: [OBJ-17.1-2, OBJ-17.1-3, OBJ-17.1-5]
+        prompt: >-
+          (1) **Route 1 (Huygens):** Using the shared crest footprint $L$ along $z = 0$ and wavelength compression $\lambda_j = \lambda_0 / n_j$, derive Snell's law and compute $\lambda_2$ and $\theta_2$ inside the glass ($n_2 = 1.50$).
+          (2) **Route 2 (Phase matching):** Starting from $\mathbf{E}_j \propto e^{\ii(k_{j,x} x + k_{j,y} y + k_{j,z} z - \omega_j t)}$ evaluated on $z = 0$, derive $\omega_{\mathrm{i}} = \omega_{\mathrm{r}} = \omega_{\mathrm{t}}$, coplanarity ($k_{j,y} = 0$), the law of reflection ($\theta_r = \theta_1$), and Snell's law ($n_1\sin\theta_1 = n_2\sin\theta_2$) in one unified argument.
+        solution:
+          - kind: law
+            text: >-
+              Huygens unbroken wavefronts ($\lambda_j = \lambda_0/n_j$) and boundary phase matching of $e^{\ii(\mathbf{k}\cdot\mathbf{r} - \omega t)}$ for all $(x, y, t)$ on $z = 0$.
+          - kind: manipulation
+            text: >-
+              (1) **Huygens route:** Above $z = 0$, consecutive crests spaced by $\lambda_1$ meet the boundary at spacing $L$ with $\sin\theta_1 = \lambda_1 / L$. Below $z = 0$, the hinged crests spaced by $\lambda_2$ share the exact same $L$, so $\sin\theta_2 = \lambda_2 / L$. Eliminating $L$ gives $\sin\theta_1 / \lambda_1 = \sin\theta_2 / \lambda_2$; substituting $\lambda_j = \lambda_0 / n_j$ yields $n_1\sin\theta_1 = n_2\sin\theta_2$.
+              (2) **Phase-matching route:** A linear boundary condition $c_{\mathrm{i}} E_{\mathrm{i}} + c_{\mathrm{r}} E_{\mathrm{r}} = c_{\mathrm{t}} E_{\mathrm{t}}$ holds for all $(x, y, t)$ on $z = 0$ if and only if all three boundary phases match identically:
+              $k_{\mathrm{i},x} x + k_{\mathrm{i},y} y - \omega_{\mathrm{i}} t = k_{\mathrm{r},x} x + k_{\mathrm{r},y} y - \omega_{\mathrm{r}} t = k_{\mathrm{t},x} x + k_{\mathrm{t},y} y - \omega_{\mathrm{t}} t$.
+              Equating coefficients of $t$, $y$, and $x$:
+              - $\omega_{\mathrm{i}} = \omega_{\mathrm{r}} = \omega_{\mathrm{t}} \equiv \omega$ (frequency invariant, so $\lambda_2 = \lambda_1 n_1/n_2$);
+              - $k_{\mathrm{i},y} = 0 \implies k_{\mathrm{r},y} = k_{\mathrm{t},y} = 0$ (all three wavevectors are coplanar);
+              - $k_{\mathrm{r},x} = k_{\mathrm{i},x} \implies n_1 k_0\sin\theta_r = n_1 k_0\sin\theta_1 \implies \theta_r = \theta_1$ (law of reflection);
+              - $k_{\mathrm{t},x} = k_{\mathrm{i},x} \implies n_2 k_0\sin\theta_2 = n_1 k_0\sin\theta_1 \implies n_1\sin\theta_1 = n_2\sin\theta_2$ (Snell's law)!
+          - kind: substitution
+            text: >-
+              With $\lambda_0 = 500\,\mathrm{nm}$, $n_1 = 1.00$, $n_2 = 1.50$, $\theta_1 = 30.0^\circ$:
+              $\lambda_2 = 500\,\mathrm{nm} / 1.50 = 333.3\,\mathrm{nm}$;
+              $\sin\theta_2 = (1.00/1.50)\sin 30.0^\circ = 1/3 \implies \theta_2 = 19.47^\circ \approx 19.5^\circ$ (and $\theta_r = 30.0^\circ$).
+          - kind: result
+            text: >-
+              Both routes yield $n_1\sin\theta_1 = n_2\sin\theta_2$ (with phase matching also giving $\omega$ invariance, coplanarity, and $\theta_r = \theta_1$); $\lambda_2 = 333.3\,\mathrm{nm}$, $\theta_2 = 19.5^\circ$.
+        rubric:
+          - text: >-
+              Derives Snell's law via Huygens right triangles on shared footprint $L$ and computes $\lambda_2 = 333.3\,\mathrm{nm}$ and $\theta_2 = 19.5^\circ$.
+            weight: 4
+          - text: >-
+              Derives frequency invariance, coplanarity, reflection law, and Snell's law together from $(x, y, t)$ phase matching on $z = 0$.
+            weight: 4
+
+      - label: d
+        type: open
+        points: 8
+        objectives: [OBJ-17.1-3]
+        prompt: >-
+          Now periodic grooves of spacing $d = 2.00\,\mu\mathrm{m}$ are etched along $y$ on $z = 0$. Because the interface repeats every distance $d$ along $x$, boundary phase matching generalizes to $k_{\mathrm{t},x} = k_{\mathrm{i},x} + m\,(2\pi / d)$ for integer diffraction orders $m = 0, \pm 1, \pm 2, \dots$.
+          (1) Derive the grating-refraction law $n_2\sin\theta_{2,m} = n_1\sin\theta_1 + m\lambda_0 / d$ and compute the transmitted angles $\theta_{2,m}$ inside the glass ($n_2 = 1.50$) for orders $m = -1, 0, +1$ (with $\lambda_0 = 500\,\mathrm{nm}$, $\theta_1 = 30.0^\circ$).
+          (2) **Limit checks:** Show how this law reduces to ordinary Snell's law when $m = 0$ or $d \to \infty$, and explain what happens when an integer $m$ pushes $|n_1\sin\theta_1 + m\lambda_0/d| > n_2$ (previewing Module 19 and Module 31!).
+        solution:
+          - kind: law
+            text: >-
+              Periodic phase matching $k_{\mathrm{t},x} = k_{\mathrm{i},x} + 2\pi m / d$ with $k_{\mathrm{i},x} = n_1 k_0\sin\theta_1$, $k_{\mathrm{t},x} = n_2 k_0\sin\theta_{2,m}$, and $k_0 = 2\pi/\lambda_0$.
+          - kind: manipulation
+            text: >-
+              Dividing $n_2 (2\pi/\lambda_0)\sin\theta_{2,m} = n_1 (2\pi/\lambda_0)\sin\theta_1 + 2\pi m / d$ through by $k_0 = 2\pi/\lambda_0$ gives:
+              $n_2\sin\theta_{2,m} = n_1\sin\theta_1 + \dfrac{m\lambda_0}{d}$.
+          - kind: substitution
+            text: >-
+              With $n_1\sin\theta_1 = (1.00)(0.500) = 0.500$, $\lambda_0 / d = 0.500\,\mu\mathrm{m} / 2.00\,\mu\mathrm{m} = 0.250$, and $n_2 = 1.50$:
+              - **$m = -1$:** $\sin\theta_{2,-1} = (0.500 - 0.250)/1.50 = 0.1667 \implies \theta_{2,-1} = 9.59^\circ$;
+              - **$m = 0$:** $\sin\theta_{2,0} = 0.500/1.50 = 0.3333 \implies \theta_{2,0} = 19.47^\circ$ (ordinary Snell's law!);
+              - **$m = +1$:** $\sin\theta_{2,+1} = (0.500 + 0.250)/1.50 = 0.5000 \implies \theta_{2,+1} = 30.00^\circ$.
+          - kind: limit
+            text: >-
+              **Limit checks:**
+              - **$m = 0$ or $d \to \infty$ (flat ungrooved boundary):** The grating term $m\lambda_0/d \to 0$, collapsing identically to ordinary Snell's law $n_2\sin\theta_2 = n_1\sin\theta_1$!
+              - **Cutoff ($|n_1\sin\theta_1 + m\lambda_0/d| > n_2$):** Then $|\sin\theta_{2,m}| > 1$, so $k_z = \sqrt{n_2^2 k_0^2 - k_{\mathrm{t},x}^2}$ turns purely imaginary — that higher diffraction order cannot propagate into the glass and becomes a surface-clinging **evanescent wave** (Module 19 & Module 31)!
+          - kind: result
+            text: >-
+              (1) $n_2\sin\theta_{2,m} = n_1\sin\theta_1 + m\lambda_0/d$, giving $\theta_{2,-1} = 9.59^\circ$, $\theta_{2,0} = 19.47^\circ$, $\theta_{2,+1} = 30.00^\circ$; (2) $m = 0$ or $d \to \infty$ recovers Snell's law, and $|\sin\theta_{2,m}| > 1$ turns higher orders evanescent.
+        rubric:
+          - text: >-
+              Derives $n_2\sin\theta_{2,m} = n_1\sin\theta_1 + m\lambda_0/d$ and computes all three angles ($9.59^\circ$, $19.47^\circ$, $30.00^\circ$).
+            weight: 4
+          - text: >-
+              Demonstrates the $m = 0$ and $d \to \infty$ Snell limits and identifies $|\sin\theta_{2,m}| > 1$ as cutoff into evanescent orders.
+            weight: 4
+
+  - id: Q-17-bagrut-4
+    type: bagrut
+    level: bagrut
+    title: >-
+      Prism minimum deviation, apparent depth, and continuous-index atmospheric mirages
+    prompt: >-
+      Three classic optical instruments and natural phenomena all obey Snell's law: (I) an equilateral glass prism (apex angle $A = 60.0^\circ$, refractive index $n = 1.50$ in air $n_1 = 1.00$), (II) a calm water tank ($n_{\mathrm{w}} = 1.333$) with a coin resting at true depth $d = 1.20\,\mathrm{m}$, and (III) hot desert air above sunlit asphalt where $n(y)$ varies smoothly from $n_0 = 1.00029$ at eye level down to $n_{\mathrm{g}} = 1.00020$ at the road surface.
+    parts:
+      - label: a
+        type: mc
+        points: 4
+        objectives: [OBJ-17.1-1]
+        prompt: >-
+          Looking down from air ($n_1 = 1.000$) at the submerged coin in water ($n_{\mathrm{w}} = 1.333$), which way do rays leaving the coin bend as they exit into air — and does the coin appear shallower or deeper than $1.20\,\mathrm{m}$?
+        choices:
+          - text: >-
+              Rays exiting denser water into air bend **away** from the normal ($\theta_1 > \theta_2$), causing the virtual image to appear **shallower** than $1.20\,\mathrm{m}$.
+            correct: true
+            feedback: >-
+              Right! Exiting into rarer air swings rays away from the normal so they diverge more steeply, making the brain back-project the coin closer to the surface ($d_{\mathrm{app}} = 0.90\,\mathrm{m}$ paraxially)!
+          - text: >-
+              Rays exiting water into air bend **toward** the normal, making the coin appear **deeper** than $1.20\,\mathrm{m}$.
+            feedback: >-
+              Exiting from denser water ($n = 1.333$) into rarer air ($n = 1.000$) bends rays **away** from the normal ($\sin\theta_1 = 1.333\sin\theta_2 > \sin\theta_2$), making the coin appear **shallower**!
+            misconception: MC-snell-denser-bends-away
+          - text: >-
+              Rays exiting water bend away from the normal, which makes the coin appear **deeper** than $1.20\,\mathrm{m}$.
+            feedback: >-
+              Trace the backward extensions! Steeper rays emerging into air intersect the vertical normal **closer** to the surface, so $d_{\mathrm{app}} = d/n_{\mathrm{w}} < d$ (shallower, not deeper)!
+          - text: >-
+              Apparent depth equals $1.20\,\mathrm{m}$ whenever you look straight down, because Snell's law gives zero deflection at $\theta = 0$.
+            feedback: >-
+              A human eye (or camera lens) collects a narrow **cone** of rays around $\theta = 0$ ($\theta_1, \theta_2 \ll 1$), and those small-angle rays all diverge from $d_{\mathrm{app}} = d/n_{\mathrm{w}} = 0.90\,\mathrm{m}$!
+
+      - label: b
+        type: numeric
+        points: 5
+        objectives: [OBJ-17.1-1]
+        prompt: >-
+          For the equilateral glass prism ($A = 60.0^\circ$, $n = 1.50$ in air $n_1 = 1.00$), at symmetric **minimum deviation** the ray travels parallel to the prism base inside the glass (internal refraction angles both equal $A/2 = 30.0^\circ$). Compute the minimum deviation angle $D_{\min} = 2\theta_1 - A$ (in degrees).
+        answer: 37.2
+        unit: deg
+        tolerance: 0.03
+        correctFeedback: >-
+          At symmetric minimum deviation, $\sin\theta_1 = n\sin(A/2) = (1.50)\sin 30.0^\circ = 0.750 \implies \theta_1 = 48.59^\circ$. Therefore $D_{\min} = 2(48.59^\circ) - 60.0^\circ = 37.18^\circ \approx 37.2^\circ$!
+        wrongFeedback: >-
+          Use $\sin\theta_1 = n\sin(A/2)$ with $n = 1.50$ and $A/2 = 30.0^\circ$ to find entry angle $\theta_1$, then compute total deviation $D_{\min} = 2\theta_1 - A$.
+        commonWrong:
+          - value: 48.6
+            feedback: >-
+              $48.6^\circ$ is the entry angle $\theta_1$, not the total deviation angle $D_{\min} = 2\theta_1 - A = 2(48.59^\circ) - 60.0^\circ = 37.2^\circ$!
+          - value: 18.6
+            feedback: >-
+              $18.6^\circ = \theta_1 - A/2$ is the deflection at **one** prism face only! Symmetric passage deflects the ray twice: $D_{\min} = 2(\theta_1 - A/2) = 37.2^\circ$.
+
+      - label: c
+        type: open
+        points: 8
+        objectives: [OBJ-17.1-1]
+        prompt: >-
+          (1) Derive the exact prism refractometer equation $n = \dfrac{\sin\!\big((A + D_{\min})/2\big)}{\sin(A/2)}$ from Snell's law and symmetric ray geometry inside a prism of apex angle $A$. Compute how much $D_{\min}$ increases if a blue wavelength sees $n = 1.52$ instead of $n = 1.50$ (connecting back to Chapter 16 dispersion!).
+          (2) Derive the paraxial apparent depth formula $d_{\mathrm{app}} = d\,(n_1 / n_{\mathrm{w}})$ for the coin at $d = 1.20\,\mathrm{m}$ in water ($n_{\mathrm{w}} = 1.333$) and evaluate $d_{\mathrm{app}}$.
+        solution:
+          - kind: law
+            text: >-
+              Snell's law at two prism faces ($\theta_{2a} + \theta_{2b} = A$, total deviation $D = \theta_{1a} + \theta_{1b} - A$) and paraxial ray projection ($x = d\tan\theta_2 = d_{\mathrm{app}}\tan\theta_1$).
+          - kind: manipulation
+            text: >-
+              (1) **Prism minimum deviation:** By ray reversibility, minimum deviation occurs symmetrically when $\theta_{1a} = \theta_{1b} \equiv \theta_1$ and $\theta_{2a} = \theta_{2b} = A/2$. Then total deflection is $D_{\min} = 2\theta_1 - A \implies \theta_1 = (A + D_{\min})/2$. Applying Snell's law $1\cdot\sin\theta_1 = n\sin(A/2)$ directly yields:
+              $n = \dfrac{\sin\!\big((A + D_{\min})/2\big)}{\sin(A/2)}$.
+              (2) **Paraxial apparent depth:** A ray leaving the coin at depth $d$ and angle $\theta_2$ hits the surface at $x = d\tan\theta_2$ and exits into air at $\theta_1$. Back-projecting meets the vertical at $d_{\mathrm{app}} = x/\tan\theta_1 = d\tan\theta_2/\tan\theta_1$. For small angles ($\tan\theta \approx \sin\theta$), Snell's law $\sin\theta_2/\sin\theta_1 = n_1/n_{\mathrm{w}}$ yields $d_{\mathrm{app}} = d\,(n_1/n_{\mathrm{w}})$.
+          - kind: substitution
+            text: >-
+              - At $n = 1.50$, $A = 60.0^\circ$: $\theta_1 = \arcsin(0.750) = 48.59^\circ \implies D_{\min} = 37.18^\circ$.
+              - At $n = 1.52$, $A = 60.0^\circ$: $\sin\theta_1 = (1.52)(0.500) = 0.760 \implies \theta_1 = 49.46^\circ \implies D_{\min} = 2(49.46^\circ) - 60.0^\circ = 38.93^\circ$ — blue light fans out by $\Delta D_{\min} = 1.75^\circ$ more than red!
+              - Coin apparent depth: $d_{\mathrm{app}} = (1.20\,\mathrm{m})(1.000 / 1.333) = 0.900\,\mathrm{m}$.
+          - kind: result
+            text: >-
+              (1) $n = \sin((A + D_{\min})/2)/\sin(A/2)$; $D_{\min}$ increases from $37.18^\circ$ ($n = 1.50$) to $38.93^\circ$ ($n = 1.52$), $\Delta D_{\min} = 1.75^\circ$; (2) $d_{\mathrm{app}} = d(n_1/n_{\mathrm{w}}) = 0.900\,\mathrm{m}$.
+        rubric:
+          - text: >-
+              Derives $n = \sin((A + D_{\min})/2)/\sin(A/2)$ cleanly and computes $D_{\min}(1.52) = 38.93^\circ$ ($\Delta D_{\min} = 1.75^\circ$).
+            weight: 4
+          - text: >-
+              Derives $d_{\mathrm{app}} = d(n_1/n_{\mathrm{w}})$ from small-angle ray geometry and computes $0.900\,\mathrm{m}$.
+            weight: 4
+
+      - label: d
+        type: open
+        points: 8
+        objectives: [OBJ-17.1-1, OBJ-17.1-3]
+        prompt: >-
+          (1) By slicing the desert atmosphere into thin horizontal layers $n(y_1), n(y_2), \dots$, prove that continuous refraction conserves $n(y)\sin\theta(y) = n_0\sin\theta_0$ along a curving ray, and compute the maximum downward depression angle $\alpha_{\max} = 90^\circ - \theta_{0,\mathrm{min}}$ below horizontal for skylight to turn smoothly back upward above the asphalt ($n_0 = 1.00029$, $n_{\mathrm{g}} = 1.00020$).
+          (2) **Three limit checks:** Verify the zero-contrast limits of all three systems: (i) $n \to 1$ for prism $D_{\min}$, (ii) $n_{\mathrm{w}} \to 1$ for $d_{\mathrm{app}}$, and (iii) $n_{\mathrm{g}} \to n_0$ for the mirage angle $\alpha_{\max}$.
+        solution:
+          - kind: law
+            text: >-
+              Multilayer phase matching $n(y_1)\sin\theta_1 = n(y_2)\sin\theta_2 = \dots \implies n(y)\sin\theta(y) = \mathrm{const}$ in the continuum limit $\Delta y \to 0$.
+          - kind: manipulation
+            text: >-
+              (1) Between any two adjacent horizontal slices of thickness $\Delta y$, phase matching enforces $n(y_k)\sin\theta_k = n(y_{k+1})\sin\theta_{k+1}$. Taking $\Delta y \to 0$ makes $n(y)\sin\theta(y) = n_0\sin\theta_0$ an exact invariant along the entire curved trajectory. The steepest descending ray that avoids hitting the asphalt turns horizontal ($\theta = 90^\circ$, $\sin\theta = 1$) right at $y = 0$, giving:
+              $n_0\sin\theta_{0,\mathrm{min}} = n_{\mathrm{g}} \implies \sin\theta_{0,\mathrm{min}} = \dfrac{n_{\mathrm{g}}}{n_0}, \qquad \alpha_{\max} = \arccos\!\left(\dfrac{n_{\mathrm{g}}}{n_0}\right)$.
+          - kind: substitution
+            text: >-
+              $\dfrac{n_{\mathrm{g}}}{n_0} = \dfrac{1.00020}{1.00029} = 0.99991003 \implies \theta_{0,\mathrm{min}} = 89.23^\circ$ and $\alpha_{\max} = 90^\circ - 89.23^\circ = 0.77^\circ$ ($0.0134\,\mathrm{rad}$).
+          - kind: limit
+            text: >-
+              (2) **Three zero-contrast limit checks:**
+              - (i) **Prism ($n \to 1$):** $\sin((A + D_{\min})/2) \to \sin(A/2) \implies D_{\min} \to 0^\circ$ (no glass contrast, zero deflection!).
+              - (ii) **Apparent depth ($n_{\mathrm{w}} \to 1$):** $d_{\mathrm{app}} = d(1/n_{\mathrm{w}}) \to d = 1.20\,\mathrm{m}$ (coin appears at its exact true depth!).
+              - (iii) **Mirage ($n_{\mathrm{g}} \to n_0$):** $n_{\mathrm{g}}/n_0 \to 1 \implies \alpha_{\max} = \arccos(1) = 0^\circ$ (uniform cool air produces straight rays and zero mirage!).
+          - kind: result
+            text: >-
+              (1) $n(y)\sin\theta(y) = \mathrm{const}$, yielding $\theta_{0,\mathrm{min}} = 89.23^\circ$ and $\alpha_{\max} = 0.77^\circ$; (2) $n \to 1 \implies D_{\min} \to 0$, $n_{\mathrm{w}} \to 1 \implies d_{\mathrm{app}} \to d$, $n_{\mathrm{g}} \to n_0 \implies \alpha_{\max} \to 0$.
+        rubric:
+          - text: >-
+              Derives the continuous invariant $n(y)\sin\theta(y) = \mathrm{const}$ from thin parallel slabs and computes $\alpha_{\max} = 0.77^\circ$.
+            weight: 4
+          - text: >-
+              Verifies all three zero-contrast physical limits ($D_{\min} \to 0$, $d_{\mathrm{app}} \to d$, $\alpha_{\max} \to 0$).
+            weight: 4

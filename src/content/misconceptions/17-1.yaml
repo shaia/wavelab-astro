@@ -1,0 +1,51 @@
+# Misconceptions lesson 17.1 is built to catch (alongside reinforcing MC-frequency-changes-in-medium from 16.1).
+- id: MC-snell-denser-bends-away
+  title:
+    en: A ray entering a denser medium bends away from the normal
+    he: קרן הנכנסת לתווך צפוף יותר נשברת הרחק מהאנך
+  belief:
+    en: Because the refractive index n2 is larger than n1, the refracted angle theta2 must also be larger than theta1.
+    he: מכיוון שמקדם השבירה ⁦n2⁩ גדול מ-⁦n1⁩, גם זווית השבירה ⁦theta2⁩ חייבת להיות גדולה מ-⁦theta1⁩.
+  truth:
+    en: 'Snell''s law keeps the product n sin(theta) constant across the boundary. When n2 > n1, sin(theta2) = (n1 / n2) sin(theta1) < sin(theta1), so the slower wavefronts hinge TOWARD the normal (theta2 < theta1) — which is why a fish in water appears shallower than it really is.'
+    he: 'חוק סנל שומר את המכפלה ⁦n sin(theta)⁩ קבועה במעבר הגבול. כאשר ⁦n2 > n1⁩, מתקיים ⁦sin(theta2) = (n1 / n2) sin(theta1) < sin(theta1)⁩, ולכן חזיתות הגל האיטיות יותר נטויות אל האנך (⁦theta2 < theta1⁩) — וזו הסיבה שדג במים נראה רדוד יותר מכפי שהוא באמת.'
+  remedy:
+    lesson: '17.1'
+    anchor: air-to-glass-45
+    label:
+      en: Watch the wavefronts compress and hinge toward the normal at the air–glass interface
+      he: צפו בחזיתות הגל מתכווצות ונוטות אל האנך בגבול אוויר–זכוכית
+
+- id: MC-angle-from-surface-not-normal
+  title:
+    en: Angles in Snell's law are measured from the interface surface
+    he: הזוויות בחוק סנל נמדדות ממישור הגבול עצמו
+  belief:
+    en: A ray grazing at 30 deg above the water surface has angle of incidence theta1 = 30 deg in n1 sin(theta1) = n2 sin(theta2).
+    he: לקרן הפוגעת בזווית ⁦30°⁩ מעל פני המים יש זווית פגיעה ⁦theta1 = 30°⁩ בחוק סנל ⁦n1 sin(theta1) = n2 sin(theta2)⁩.
+  truth:
+    en: 'All angles in reflection and Snell''s law are measured from the surface normal, so a ray 30 deg above the surface has theta1 = 90 deg - 30 deg = 60 deg! Measuring from the surface swaps sine and cosine and breaks both normal incidence (theta = 0) and phase matching k_parallel = n k0 sin(theta).'
+    he: 'כל הזוויות בחוק ההחזרה ובחוק סנל נמדדות מהאנך למשטח, ולכן לקרן בזווית ⁦30°⁩ מעל המשטח יש ⁦theta1 = 90° − 30° = 60°⁩! מדידה מהמשטח מחליפה בין סינוס לקוסינוס ושוברת הן את הפגיעה הניצבת (⁦theta = 0⁩) והן את התאמת הפאזה ⁦k_parallel = n k0 sin(theta)⁩.'
+  remedy:
+    lesson: '17.1'
+    anchor: air-to-glass-45
+    label:
+      en: Inspect the dashed surface normal and k_parallel projection in the refraction sandbox
+      he: בחנו את האנך המקווקו ואת היטל ⁦k_parallel⁩ במעבדת השבירה
+
+- id: MC-fermat-teleology
+  title:
+    en: Light chooses its bent path because it knows in advance which route is fastest
+    he: האור בוחר במסלול השבור מפני שהוא יודע מראש איזו דרך מהירה ביותר
+  belief:
+    en: Fermat's principle means a photon inspects all possible routes before leaving the source and intentionally aims for the shortest travel time.
+    he: עקרון פרמה אומר שפוטון בודק מראש את כל המסלולים האפשריים ומכוון במודע למסלול בעל זמן ההגעה הקצר ביותר.
+  truth:
+    en: 'Light has no foresight or intention. Waves explore neighbouring paths together; away from the stationary-time crossing, neighbouring paths arrive out of phase and cancel, while near dT/dx = 0 their phases agree and reinforce constructively. Fermat''s principle is a summary of stationary-phase wave interference, not a decision by a particle.'
+    he: 'לאור אין כוונה או ראיית הנולד. גלים נעים בכל המסלולים הסמוכים יחד; רחוק מנקודת הזמן הסטציונרי מסלולים סמוכים מגיעים בפאזות שונות ומתבטלים, ואילו סביב ⁦dT/dx = 0⁩ הפאזות שלהם מתאמות ומתאבכות בבנייה. עקרון פרמה הוא סיכום של פאזה סטציונרית, לא בחירה מודעת של חלקיק.'
+  remedy:
+    lesson: '17.1'
+    anchor: fermat-air-water
+    label:
+      en: Drag the crossing point along the flat bottom of the Fermat travel-time curve T(x)
+      he: גררו את נקודת החצייה לאורך התחתית השטוחה של עקומת זמן המעבר ⁦T(x)⁩ של פרמה

@@ -33,6 +33,9 @@ The guiding idea, everywhere:
 | 14 Maxwell's equations and the electromagnetic wave | 14.1 | done |
 | 15 Energy, irradiance, and the Poynting vector | 15.1 | done |
 | 16 Light in matter: the refractive index | 16.1 | done |
+| 17 Reflection and refraction: three routes to Snell's law | 17.1 | done |
+| 18 Fresnel equations and the Brewster angle | 18.1 | done |
+| 19 Total internal reflection and evanescent waves | 19.1 | done |
 
 Modules are ported in course order following [docs/porting-a-module.md](docs/porting-a-module.md).
 Any errors found in WaveLab while verifying numbers are logged in

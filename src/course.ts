@@ -926,10 +926,158 @@ export const chapters: Chapter[] = [
       },
     ],
   },
-  // Planned modules from WaveLab's plans/README.md (Part VI onward)
-  planned(17, 'dispersion', 'Reflection and refraction', 'החזרה ושבירה'),
-  planned(18, 'dispersion', 'Fresnel equations', 'משוואות פרנל'),
-  planned(19, 'dispersion', 'Total internal reflection and evanescent waves', 'החזרה גמורה וגלים דועכים'),
+  {
+    n: 17,
+    part: 'dispersion',
+    title: { en: "Reflection and refraction: three routes to Snell's law", he: 'החזרה ושבירה: שלוש דרכים לחוק סנל' },
+    lessons: [
+      {
+        id: '17.1',
+        title: { en: "Reflection and refraction: three routes to Snell's law", he: 'החזרה ושבירה: שלוש דרכים לחוק סנל' },
+        objectives: [
+          {
+            id: 'OBJ-17.1-1',
+            text: {
+              en: 'Apply n1 sin(theta1) = n2 sin(theta2) to compute refraction angles, lateral slab shifts, and apparent depth, stating when a ray bends toward or away from the normal.',
+              he: `להפעיל את ${f('n1 sin(theta1) = n2 sin(theta2)')} לחישוב זוויות שבירה, הזזה רוחבית בלוח מקביל ועומק מדומה, ולקבוע מתי הקרן נשברת אל האנך או ממנו.`,
+            },
+          },
+          {
+            id: 'OBJ-17.1-2',
+            text: {
+              en: "Derive Snell's law from the Huygens wavefront construction using wavelength compression lambda = lambda0 / n across a planar boundary.",
+              he: `לגזור את חוק סנל מבניית חזיתות הגל של הויגנס תוך שימוש בהתכווצות אורך הגל ${f('lambda = lambda0 / n')} במעבר גבול מישורי.`,
+            },
+          },
+          {
+            id: 'OBJ-17.1-3',
+            text: {
+              en: "Derive both the law of reflection and Snell's law from phase matching at every interface point and instant, showing that omega and k_parallel are conserved across the boundary.",
+              he: `לגזור הן את חוק ההחזרה והן את חוק סנל מהתאמת פאזה בכל נקודה ורגע על הגבול, ולהראות כי ${f('omega')} ו-${f('k_parallel')} נשמרים במעבר הגבול.`,
+            },
+          },
+          {
+            id: 'OBJ-17.1-4',
+            text: {
+              en: "State Fermat's principle of stationary time without teleology, verify numerically that dT/dx = 0 reproduces Snell's law, and explain stationary phase qualitatively.",
+              he: `לנסח את עקרון פרמה של זמן סטציונרי ללא טלאולוגיה, לאמת נומרית כי ${f('dT/dx = 0')} משחזר את חוק סנל, ולהסביר איכותית פאזה סטציונרית.`,
+            },
+          },
+          {
+            id: 'OBJ-17.1-5',
+            text: {
+              en: 'Explain from boundary phase matching why frequency cannot change across a stationary interface while wavelength compresses as lambda2 = lambda1 (n1 / n2).',
+              he: `להסביר מהתאמת פאזה בגבול מדוע התדירות אינה יכולה להשתנות במעבר גבול נייח בעוד אורך הגל מתקצר לפי ${f('lambda2 = lambda1 (n1 / n2)')}.`,
+            },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    n: 18,
+    part: 'dispersion',
+    title: { en: 'Fresnel equations and the Brewster angle', he: 'משוואות פרנל וזווית ברוסטר' },
+    lessons: [
+      {
+        id: '18.1',
+        title: { en: 'Fresnel equations and the Brewster angle', he: 'משוואות פרנל וזווית ברוסטר' },
+        objectives: [
+          {
+            id: 'OBJ-18.1-1',
+            text: {
+              en: 'Derive r_s = (n1 cos theta1 - n2 cos theta2)/(n1 cos theta1 + n2 cos theta2) and t_s = 1 + r_s from continuity of tangential E and H across a planar boundary.',
+              he: `לגזור את ${f('r_s = (n1 cos theta1 − n2 cos theta2)/(n1 cos theta1 + n2 cos theta2)')} ואת ${f('t_s = 1 + r_s')} מרציפות הרכיבים המשיקיים של ${f('E')} ו-${f('H')} בגבול מישורי.`,
+            },
+          },
+          {
+            id: 'OBJ-18.1-2',
+            text: {
+              en: 'Apply the p-polarization Fresnel coefficients in the course (Hecht) sign convention (r_p(0) = -r_s(0)) and evaluate all four complex amplitude coefficients below critical.',
+              he: `להפעיל את מקדמי פרנל לקיטוב ${f('p')} במוסכמת הסימן של הקורס (הכט, ${f('r_p(0) = −r_s(0)')}) ולחשב את ארבעת מקדמי המשרעת מתחת לזווית הקריטית.`,
+            },
+          },
+          {
+            id: 'OBJ-18.1-3',
+            text: {
+              en: 'Compute power reflectance R = |r|^2 and transmittance T = (n2 cos theta2 / (n1 cos theta1)) |t|^2, verify R + T = 1, and explain why |t|^2 alone is not transmitted power.',
+              he: `לחשב החזרות הספק ${f('R = |r|^2')} ומעבירות ${f('T = (n2 cos theta2 / (n1 cos theta1)) |t|^2')}, לאמת ${f('R + T = 1')}, ולהסביר מדוע ${f('|t|^2')} לבדו אינו הספק מועבר.`,
+            },
+          },
+          {
+            id: 'OBJ-18.1-4',
+            text: {
+              en: "Show that at normal incidence r_s = (n1 - n2)/(n1 + n2) maps letter-for-letter onto Module 10's string-junction coefficients with refractive index in the impedance slot.",
+              he: `להראות כי בפגיעה ניצבת ${f('r_s = (n1 − n2)/(n1 + n2)')} זהה אות באות למקדמי הצומת במיתר ממודול 10 כשמקדם השבירה ממלא את תפקיד העכבה.`,
+            },
+          },
+          {
+            id: 'OBJ-18.1-5',
+            text: {
+              en: "Derive tan(theta_B) = n2 / n1 from r_p = 0, show that theta_B + theta_2 = 90 deg with T_p = 1, and explain Brewster's angle via the oscillating dipole radiation pattern.",
+              he: `לגזור את ${f('tan(theta_B) = n2 / n1')} מתוך ${f('r_p = 0')}, להראות כי ${f('theta_B + theta_2 = 90°')} עם ${f('T_p = 1')}, ולהסביר את זווית ברוסטר באמצעות תבנית הקרינה של דיפול מתנודד.`,
+            },
+          },
+          {
+            id: 'OBJ-18.1-6',
+            text: {
+              en: 'Predict the reflected phase shift (0 or pi) for external and internal reflection in both s and p polarizations below the critical angle.',
+              he: `לחזות את היסט הפאזה בהחזרה (${f('0')} או ${f('pi')}) בהחזרה חיצונית ופנימית עבור קיטוב ${f('s')} וקיטוב ${f('p')} מתחת לזווית הקריטית.`,
+            },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    n: 19,
+    part: 'dispersion',
+    title: { en: 'Total internal reflection and evanescent waves', he: 'החזרה פנימית מלאה וגלים דועכים' },
+    lessons: [
+      {
+        id: '19.1',
+        title: { en: 'Total internal reflection and evanescent waves', he: 'החזרה פנימית מלאה וגלים דועכים' },
+        objectives: [
+          {
+            id: 'OBJ-19.1-1',
+            text: {
+              en: "Compute the critical angle sin(theta_c) = n2 / n1, state why n1 > n2 is required for total internal reflection, and calculate Snell's window radius.",
+              he: `לחשב את הזווית הקריטית ${f('sin(theta_c) = n2 / n1')}, להסביר מדוע נדרש ${f('n1 > n2')} להחזרה פנימית מלאה, ולחשב את רדיוס חלון סנל.`,
+            },
+          },
+          {
+            id: 'OBJ-19.1-2',
+            text: {
+              en: 'Show by analytic continuation past theta_c that k_z = i / delta is purely imaginary and the transmitted field decays as exp(-z / delta) with delta = lambda0 / (2 pi sqrt(n1^2 sin^2(theta1) - n2^2)).',
+              he: `להראות באמצעות המשכה אנליטית מעבר ל-${f('theta_c')} כי ${f('k_z = i / delta')} מדומה טהור והשדה המועבר דועך כ-${f('exp(−z / delta)')} עם ${f('delta = lambda0 / (2 pi sqrt(n1^2 sin^2(theta1) − n2^2))')}.`,
+            },
+          },
+          {
+            id: 'OBJ-19.1-3',
+            text: {
+              en: 'Demonstrate that beyond theta_c, |r_s| = |r_p| = 1 identically and time-averaged normal Poynting flux <S_z> = 0 while tangential flux <S_x> is nonzero and no energy is absorbed.',
+              he: `להדגים כי מעבר ל-${f('theta_c')} מתקיים ${f('|r_s| = |r_p| = 1')} זהותית ושטף פוינטינג הניצב הממוצע ${f('<S_z> = 0')} בעוד השטף המשיקי ${f('<S_x>')} אינו אפס וללא בליעת אנרגיה.`,
+            },
+          },
+          {
+            id: 'OBJ-19.1-4',
+            text: {
+              en: 'Explain frustrated total internal reflection (optical tunneling) qualitatively and compute its exact three-layer transmittance and large-gap scaling T ~ exp(-2 d / delta).',
+              he: `להסביר איכותית החזרה פנימית מלאה מסוכלת (מנהור אופטי) ולחשב את המעבירות התלת-שכבתית המדויקת ואת הדעיכה במרווח גדול ${f('T ~ exp(−2 d / delta)')}.`,
+            },
+          },
+          {
+            id: 'OBJ-19.1-5',
+            text: {
+              en: 'Compute the TIR phase shifts arg(r_s), arg(r_p) and explain real applications including fingerprint sensors, beam-splitter cubes, ATR spectroscopy, and the Fresnel rhomb.',
+              he: `לחשב את היסטי הפאזה בהחזרה פנימית מלאה ${f('arg(r_s)')} ו-${f('arg(r_p)')}, ולהסביר יישומים כגון חיישן טביעת אצבע, קוביית מפצל אלומה, ספקטרוסקופיית ${f('ATR')} ורומב פרנל.`,
+            },
+          },
+        ],
+      },
+    ],
+  },
+  // Planned modules from WaveLab's plans/README.md (Part VII onward)
   planned(20, 'optics', 'Polarization', 'קיטוב'),
   planned(21, 'optics', 'Jones calculus', 'חשבון ג׳ונס'),
   planned(22, 'optics', 'Stokes parameters and the Poincaré sphere', 'פרמטרי סטוקס וספרת פואנקרה'),

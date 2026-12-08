@@ -1,0 +1,7 @@
+---
+/** Interactive Snell's law, Huygens wavefront hinging, and boundary phase-matching figure for lesson MDX: <Spread figure={SnellWavefront} figureProps={{ n1: 1.0, n2: 1.5, theta1Deg: 45 }}>. */
+import SnellWavefront, { type SnellWavefrontProps } from './SnellWavefront';
+type Props = SnellWavefrontProps;
+---
+
+<SnellWavefront client:visible {...Astro.props} />

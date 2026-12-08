@@ -1,0 +1,7 @@
+---
+/** Interactive total internal reflection and evanescent wave explorer for lesson MDX: <Spread figure={TirEvanescent} figureProps={{ medium: 'glass', theta1Deg: 45 }}>. */
+import TirEvanescent, { type TirEvanescentProps } from './TirEvanescent';
+type Props = TirEvanescentProps;
+---
+
+<TirEvanescent client:visible {...Astro.props} />

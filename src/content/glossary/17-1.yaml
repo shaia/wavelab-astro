@@ -1,0 +1,49 @@
+# Terms introduced in lesson 17.1 (Reflection and refraction: three routes to Snell's law).
+- id: refraction
+  term: { en: refraction, he: שבירה }
+  definition:
+    en: 'The bending of a wave''s propagation direction across an interface where phase speed $v = c/n$ changes, governed by Snell''s law $n_1\sin\theta_1 = n_2\sin\theta_2$.'
+    he: 'שינוי כיוון ההתקדמות של גל במעבר גבול שבו מהירות הפאזה $v = c/n$ משתנה, לפי חוק סנל $n_1\sin\theta_1 = n_2\sin\theta_2$.'
+  lesson: '17.1'
+- id: snells-law
+  term: { en: "Snell's law", he: חוק סנל }
+  symbol: 'n_1\sin\theta_1 = n_2\sin\theta_2'
+  definition:
+    en: 'The kinematic refraction law $n_1\sin\theta_1 = n_2\sin\theta_2$ linking angles measured from the surface normal across an interface of indices $n_1, n_2$; follows identically from Huygens wavefronts, phase matching, and Fermat''s principle.'
+    he: 'חוק השבירה הקינמטי $n_1\sin\theta_1 = n_2\sin\theta_2$ הקושר את הזוויות הנמדדות ביחס לאנך במעבר גבול בין מקדמי שבירה $n_1, n_2$; נובע באופן זהה מחזיתות הויגנס, מהתאמת פאזה ומעקרון פרמה.'
+  lesson: '17.1'
+- id: angle-of-incidence
+  term: { en: angle of incidence, he: זווית פגיעה }
+  symbol: '\theta_1'
+  definition:
+    en: 'The angle $\theta_1 \in [0, \pi/2]$ between the incoming wavevector $\mathbf{k}_i$ and the surface normal (never the angle to the interface plane itself).'
+    he: 'הזווית $\theta_1 \in [0, \pi/2]$ בין וקטור הגל הפוגע $\mathbf{k}_i$ לבין האנך למשטח (ולעולם לא הזווית ביחס למישור הגבול עצמו).'
+  lesson: '17.1'
+- id: surface-normal
+  term: { en: surface normal, he: אנך למשטח }
+  symbol: '\hat{\mathbf{n}}'
+  definition:
+    en: 'The unit vector $\hat{\mathbf{n}}$ perpendicular to the interface plane at the point of incidence, from which $\theta_1$, $\theta_r$, and $\theta_2$ are all measured.'
+    he: 'וקטור היחידה $\hat{\mathbf{n}}$ המאונך למישור הגבול בנקודת הפגיעה, שממנו נמדדות הזוויות $\theta_1$, $\theta_r$ ו-$\theta_2$.'
+  lesson: '17.1'
+- id: phase-matching
+  term: { en: phase matching, he: התאמת פאזה }
+  symbol: 'k_\parallel = \mathrm{const}'
+  definition:
+    en: 'The requirement that incident, reflected, and transmitted waves share the same phase dependence on every point $(x, t)$ of a flat stationary interface, forcing identical $\omega$ and conserved tangential wavenumber $k_\parallel = n k_0\sin\theta$.'
+    he: 'הדרישה שפאזות הגל הפוגע, המוחזר והמועבר יתאמו בכל נקודה ורגע $(x, t)$ על גבול מישורי נייח, מה שמכתיב שימור תדירות $\omega$ ושימור מספר הגל המשיקי $k_\parallel = n k_0\sin\theta$.'
+  lesson: '17.1'
+- id: fermats-principle
+  term: { en: "Fermat's principle", he: עקרון פרמה }
+  symbol: '\delta\!\int n\,\mathrm{d}s = 0'
+  definition:
+    en: 'The variational statement that a physical ray between two points follows a path of stationary optical travel time ($\mathrm{d}T/\mathrm{d}x = 0$), reflecting constructive interference of neighbouring waves with stationary phase rather than foresight.'
+    he: 'הניסוח הווריאציוני שלפיו קרן פיזיקלית בין שתי נקודות עוברת במסלול של זמן מעבר אופטי סטציונרי ($\mathrm{d}T/\mathrm{d}x = 0$), המשקף התאבכות בונה של מסלולים סמוכים בעלי פאזה סטציונרית ולא תכנון מוקדם.'
+  lesson: '17.1'
+- id: apparent-depth
+  term: { en: apparent depth, he: עומק מדומה }
+  symbol: 'd_{\mathrm{app}}'
+  definition:
+    en: 'The shallower depth $d_{\mathrm{app}} = d\,(n_{\mathrm{obs}}/n_{\mathrm{med}})$ (in the paraxial limit) at which a submerged object appears when viewed across a planar interface due to rays bending away from the normal upon exiting a denser medium.'
+    he: 'העומק הרדוד יותר $d_{\mathrm{app}} = d\,(n_{\mathrm{obs}}/n_{\mathrm{med}})$ (בגבול הפרקסיאלי) שבו נראה עצם שקוע כשצופים בו מבעד לגבול מישורי, עקב שבירת הקרניים הרחק מהאנך ביציאה מתווך צפוף יותר.'
+  lesson: '17.1'

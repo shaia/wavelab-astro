@@ -1,0 +1,51 @@
+# Misconceptions lesson 18.1 is built to catch (including WaveLab registry brewster-no-transmission).
+- id: MC-brewster-no-transmission
+  title:
+    en: At Brewster's angle no p-polarized light is transmitted through the interface
+    he: בזווית ברוסטר אין מעבר של אור בקיטוב ⁦p⁩ דרך הגבול
+  belief:
+    en: Since r_p = 0 at Brewster's angle, the interface blocks p-polarized light and neither reflects nor transmits it.
+    he: מכיוון ש-⁦r_p = 0⁩ בזווית ברוסטר, הגבול חוסם אור בקיטוב ⁦p⁩ ואינו מחזיר ואינו מעביר אותו.
+  truth:
+    en: 'Zero reflection means ALL of the p-polarized energy goes through! Because R_p + T_p = 1 on a lossless boundary, R_p(theta_B) = 0 forces T_p(theta_B) = 1 (100% transmission), which is why gas-laser Brewster windows let the p-polarized cavity beam pass with zero reflection loss.'
+    he: 'אפס החזרה פירושו שכל האנרגיה של קיטוב ⁦p⁩ עוברת! מכיוון ש-⁦R_p + T_p = 1⁩ בגבול חסר הפסדים, ⁦R_p(theta_B) = 0⁩ מכתיב ⁦T_p(theta_B) = 1⁩ (100% העברה), וזו הסיבה שחלונות ברוסטר בלייזר מאפשרים לקיטוב ⁦p⁩ לעבור ללא הפסדי החזרה.'
+  remedy:
+    lesson: '18.1'
+    anchor: external-brewster-glass
+    label:
+      en: Set theta1 to Brewster's angle (56.3 deg for glass) and verify R_p = 0% while T_p = 100%
+      he: כוונו את ⁦theta1⁩ לזווית ברוסטר (⁦56.3°⁩ בזכוכית) וודאו כי ⁦R_p = 0%⁩ בעוד ⁦T_p = 100%⁩
+
+- id: MC-fresnel-t-squared-is-transmittance
+  title:
+    en: Optical power transmittance is simply T = |t|^2
+    he: מעבירות ההספק האופטית היא פשוט ⁦T = |t|^2⁩
+  belief:
+    en: Just as R = |r|^2 gives the reflected power fraction, squaring the transmitted amplitude |t|^2 gives the transmitted power fraction T.
+    he: כשם ש-⁦R = |r|^2⁩ נותן את חלק ההספק המוחזר, העלאת משרעת ההעברה בריבוע ⁦|t|^2⁩ נותנת את חלק ההספק המועבר ⁦T⁩.
+  truth:
+    en: 'Transmitted irradiance scales with refractive index n2 (I = (1/2) c eps0 n E0^2) and the refracted beam changes cross-sectional area by cos(theta2) / cos(theta1). Thus T = (n2 cos theta2 / (n1 cos theta1)) |t|^2! Without that flux factor, R + |t|^2 fails to equal 1 and can even exceed 1 when t > 1 on internal incidence.'
+    he: 'עוצמת הקרינה המועברת פרופורציונית ל-⁦n2⁩ (⁦I = (1/2) c eps0 n E0^2⁩) ושטח החתך של האלומה השבורה משתנה ביחס ⁦cos(theta2) / cos(theta1)⁩. לכן ⁦T = (n2 cos theta2 / (n1 cos theta1)) |t|^2⁩! ללא גורם השטף הזה, ⁦R + |t|^2⁩ אינו שווה ל-1 ואף עלול לעבור את 1 כאשר ⁦t > 1⁩ בפגיעה פנימית.'
+  remedy:
+    lesson: '18.1'
+    anchor: internal-below-critical
+    label:
+      en: Inspect internal incidence where |t_s| > 1 while R_s + T_s = 1.000 identically
+      he: בחנו פגיעה פנימית שבה ⁦|t_s| > 1⁩ בעוד ⁦R_s + T_s = 1.000⁩ זהותית
+
+- id: MC-external-internal-same-phase
+  title:
+    en: Every dielectric reflection flips the wave phase by pi
+    he: כל החזרה מגבול דיאלקטרי הופכת את פאזת הגל ב-⁦pi⁩
+  belief:
+    en: Light bouncing off any glass surface always suffers a half-wavelength (pi) phase reversal, whether approaching from air or from inside the glass.
+    he: אור המוחזר מכל משטח זכוכית סובל תמיד מהיפוך פאזה של חצי אורך גל (⁦pi⁩), בין אם הוא מגיע מהאוויר ובין אם מתוך הזכוכית.
+  truth:
+    en: 'External reflection (n1 < n2, rare to dense) flips s-polarized electric field by pi (r_s < 0, like a wave hitting a heavier string in Module 10). Internal reflection (n1 > n2, dense to rare, below theta_c) has r_s > 0 and ZERO phase shift — the exact asymmetry that makes soap bubbles and anti-reflection coatings work in Chapter 24!'
+    he: 'החזרה חיצונית (⁦n1 < n2⁩, מדליל לצפוף) הופכת את השדה החשמלי בקיטוב ⁦s⁩ ב-⁦pi⁩ (⁦r_s < 0⁩, כמו גל הפוגע במיתר כבד יותר במודול 10). להחזרה פנימית (⁦n1 > n2⁩, מצפוף לדליל מתחת ל-⁦theta_c⁩) יש ⁦r_s > 0⁩ ואפס היסט פאזה — אי-הסימטריה שמניעה בועות סבון וציפויים מונעי החזרה בפרק 24!'
+  remedy:
+    lesson: '18.1'
+    anchor: normal-glass-4pct
+    label:
+      en: Compare external vs internal reflected phase signs in the Fresnel explorer
+      he: השוו בין סימני הפאזה המוחזרת בהחזרה חיצונית ופנימית בחוקר משוואות פרנל

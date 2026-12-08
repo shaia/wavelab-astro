@@ -1,0 +1,487 @@
+# Lesson 17.1 question bank (Reflection and refraction: three routes to Snell's law).
+# Core items Q-17.1-01 … Q-17.1-05 are the in-lesson <Check> questions;
+# ids, answer keys and misconception indices are shared identically with the Hebrew bank.
+lang: en
+chapter: 17
+questions:
+  - id: Q-17.1-01
+    type: mc
+    level: basic
+    qualitative: true
+    objectives: [OBJ-17.1-1]
+    prompt: >-
+      A monochromatic ray travelling in air ($n_1 = 1.00$) enters a flat block of crown glass ($n_2 = 1.52$) obliquely at angle of incidence $\theta_1 = 40^\circ$ measured from the surface normal. How does the refracted angle $\theta_2$ compare with $\theta_1$, and what happens if the exact same ray is reversed from glass back into air?
+    choices:
+      - text: >-
+          Entering denser glass bends the ray **toward** the normal ($\theta_2 < 40^\circ$); reversing the ray from glass into air bends it **away** from the normal back to the exact original $40^\circ$.
+        correct: true
+        feedback: >-
+          Right! Snell's law keeps $n\sin\theta$ constant across the boundary: when $n_2 > n_1$, $\sin\theta_2 = (n_1/n_2)\sin\theta_1 < \sin\theta_1$ so $\theta_2 < \theta_1$, and swapping $(1 \leftrightarrow 2)$ retraces the path identically!
+      - text: >-
+          Entering denser glass bends the ray **away** from the normal ($\theta_2 > 40^\circ$) because $n_2 > n_1$, so a larger refractive index produces a larger angle.
+        feedback: >-
+          Because $n_1\sin\theta_1 = n_2\sin\theta_2$, index and $\sin\theta$ move in **opposite** directions! Larger $n_2$ forces smaller $\sin\theta_2$, bending the ray **toward** the normal ($\theta_2 = 25.0^\circ < 40^\circ$).
+        misconception: MC-snell-denser-bends-away
+      - text: >-
+          Entering glass bends the ray toward the normal, and reversing the ray from glass into air also bends it further toward the normal.
+        feedback: >-
+          Exiting into a **rarer** medium ($n_2 < n_1$) increases $\sin\theta_2 = (n_1/n_2)\sin\theta_1 > \sin\theta_1$, swinging the ray **away** from the normal so every optical ray is reversible!
+      - text: >-
+          The ray bends away from the normal in glass, and reversing it returns at $90^\circ - 40^\circ = 50^\circ$.
+        feedback: >-
+          Glass is optically denser than air ($n_2 > n_1$), so the ray bends **toward** the normal, and optical reversibility always restores the exact original angle $40^\circ$.
+        misconception: MC-snell-denser-bends-away
+
+  - id: Q-17.1-02
+    type: mc
+    level: basic
+    qualitative: true
+    objectives: [OBJ-17.1-2]
+    prompt: >-
+      In Huygens's wavefront construction for a plane wave crossing obliquely from medium $1$ ($n_1$) into a slower, denser medium $2$ ($n_2 > n_1$), consecutive crests are spaced by $\lambda_1 = \lambda_0 / n_1$ above the interface and $\lambda_2 = \lambda_0 / n_2 < \lambda_1$ below it. Why must the wavefronts hinge so that the transmitted ray bends **toward** the normal?
+    choices:
+      - text: >-
+          Every crest remains unbroken across a shared interface segment $L = \lambda_1/\sin\theta_1 = \lambda_2/\sin\theta_2$; because $\lambda_2 < \lambda_1$, sharing the same $L$ forces $\sin\theta_2 < \sin\theta_1$, tilting the wavefronts closer to parallel with the boundary and bending the perpendicular ray toward the normal.
+        correct: true
+        feedback: >-
+          Right! Refraction is wavefront traffic: the side of each wavefront that enters the slower medium first covers less distance ($\lambda_2 < \lambda_1$), swinging the front more parallel to the interface and the perpendicular ray toward the normal!
+      - text: >-
+          Because $\lambda_2 < \lambda_1$, the refracted wavefronts must crowd into a steeper angle to the boundary, forcing $\sin\theta_2 > \sin\theta_1$ and bending the ray away from the normal.
+        feedback: >-
+          Check the right triangle on the boundary! Since $\sin\theta = \lambda / L$ with the same hypotenuse $L$ along the interface, smaller $\lambda_2$ forces **smaller** $\sin\theta_2$ — bending the ray **toward** the normal!
+        misconception: MC-snell-denser-bends-away
+      - text: >-
+          Huygens's construction requires $\lambda_2 > \lambda_1$ in the denser medium, which bends the ray toward the normal.
+        feedback: >-
+          In a denser medium ($n_2 > n_1$), the wave slows down ($v_2 = c/n_2 < v_1$) while $f$ stays fixed, so the wavelength **shortens** to $\lambda_2 = \lambda_0/n_2 < \lambda_1$!
+      - text: >-
+          Wavefronts break into disconnected pieces at $z = 0$, so their spacing $\lambda_2$ has no geometric relation to $\theta_2$.
+        feedback: >-
+          Boundary continuity keeps every crest strictly unbroken across $z = 0$ — that shared footprint $L$ along the boundary is literally what generates Snell's law $\lambda_1/\sin\theta_1 = \lambda_2/\sin\theta_2$!
+
+  - id: Q-17.1-03
+    type: mc
+    level: basic
+    qualitative: true
+    objectives: [OBJ-17.1-3]
+    prompt: >-
+      When incident, reflected, and transmitted plane waves $e^{\ii(\mathbf{k}\cdot\mathbf{r} - \omega t)}$ meet a flat stationary interface at $z = 0$, Maxwell's linear boundary conditions must hold at **every** point $(x, y, 0)$ and **every** instant $t$. Which quantities are forced to be identical for all three waves by this single phase-matching requirement?
+    choices:
+      - text: >-
+          Both the angular frequency $\omega$ and the tangential wavevector component $k_\parallel$ along the interface ($k_x, k_y$) — simultaneously yielding $\omega_{\mathrm{i}} = \omega_{\mathrm{r}} = \omega_{\mathrm{t}}$, the law of reflection $\theta_r = \theta_1$, and Snell's law $n_1\sin\theta_1 = n_2\sin\theta_2$.
+        correct: true
+        feedback: >-
+          Right! Matching $k_x x + k_y y - \omega t$ identically for all $(x, y, t)$ on $z = 0$ locks $\omega$, $k_x$, and $k_y$ across all three waves in one stroke — producing frequency invariance, coplanarity, reflection, and Snell's law before any amplitude is computed!
+      - text: >-
+          The normal wavevector component $k_z$ and the wavelength $\lambda$ must be identical on both sides of $z = 0$, while $\omega$ adjusts to match speed.
+        feedback: >-
+          Both are backwards! On $z = 0$, the term $k_z z$ vanishes identically, so $k_z$ is **not** matched across the boundary — instead $\omega$ and the **tangential** component $k_\parallel$ match, while $k_z$ jumps to satisfy $k_\parallel^2 + k_z^2 = n_2^2 k_0^2$!
+      - text: >-
+          The total wavevector magnitude $|\mathbf{k}| = n k_0$ must stay identical across the boundary, while $k_\parallel$ changes by $n_2/n_1$.
+        feedback: >-
+          Total magnitude changes from $n_1 k_0$ to $n_2 k_0$ because the wavelength compresses, whereas the **tangential** component $k_\parallel = n k_0\sin\theta$ stays strictly invariant along $z = 0$!
+      - text: >-
+          Only the electric field amplitudes $|\mathbf{E}_0|$ must be equal at $z = 0$; the phases of the three waves can oscillate at independent frequencies.
+        feedback: >-
+          If two sinusoids oscillate at different frequencies or spatial rates along $z = 0$, they drift out of step immediately and can never satisfy a linear boundary condition for all $(x, t)$!
+
+  - id: Q-17.1-04
+    type: mc
+    level: basic
+    qualitative: true
+    objectives: [OBJ-17.1-4]
+    prompt: >-
+      A popular textbook shortcut says: *"Light bends at a water surface because photons inspect all possible routes and choose the fastest path from $A$ to $B$."* Which statement correctly replaces this teleological slogan with the real wave physics of Fermat's principle?
+    choices:
+      - text: >-
+          Light has no foresight or intention: waves explore neighbouring paths together, cancelling by destructive interference where $\mathrm{d}T/\mathrm{d}x \ne 0$ and reinforcing constructively only in the flat stationary-phase valley around $\mathrm{d}T/\mathrm{d}x = 0$ (which coincides with Snell's law).
+        correct: true
+        feedback: >-
+          Right! Fermat's principle is a compact summary of **stationary-phase constructive interference** among neighbouring wave paths, never a decision made in advance by a particle!
+      - text: >-
+          Each photon genuinely measures the refractive index of the water ahead of time and adjusts its launch angle so its clock reads the smallest possible arrival time.
+        feedback: >-
+          That is the teleology trap! A wave has no consciousness and cannot "preview" medium 2 before reaching the interface; the bent ray emerges solely because neighbouring paths near $\mathrm{d}T/\mathrm{d}x = 0$ arrive in phase and add constructively.
+        misconception: MC-fermat-teleology
+      - text: >-
+          Fermat's principle only applies to straight rays in vacuum; in water, light takes the shortest geometric distance instead of stationary optical time.
+        feedback: >-
+          The shortest geometric path is a straight line ($\theta_1 = \theta_2$), which violates Snell's law! Minimizing optical travel time $T(x) = (n_1 L_1 + n_2 L_2)/c$ sets $\mathrm{d}T/\mathrm{d}x = (n_1\sin\theta_1 - n_2\sin\theta_2)/c = 0$, reproducing Snell's law identically.
+      - text: >-
+          Fermat's principle proves light slows down voluntarily in air so that its arrival time matches the slower water path.
+        feedback: >-
+          Light always propagates at local phase speed $c/n$; stationary optical time $\mathrm{d}T/\mathrm{d}x = 0$ selects the crossing point where neighbouring wavelets share the same phase!
+
+  - id: Q-17.1-05
+    type: mc
+    level: basic
+    qualitative: true
+    objectives: [OBJ-17.1-5]
+    prompt: >-
+      A beam of monochromatic red light passes obliquely from air ($n_1 = 1.00$) into water ($n_2 = 1.33$). From boundary phase matching at the stationary surface $z = 0$, what happens to the wave's frequency $f$ and wavelength $\lambda$ inside the water?
+    choices:
+      - text: >-
+          Frequency stays strictly unchanged ($f_2 = f_1$) because $e^{-\ii\omega_1 t}$ and $e^{-\ii\omega_2 t}$ must match at every instant $t$ on $z = 0$, while wavelength compresses to $\lambda_2 = \lambda_1 (n_1 / n_2) = \lambda_1 / 1.33$.
+        correct: true
+        feedback: >-
+          Right! Matching phases for all $t$ on a stationary linear boundary locks $\omega_2 = \omega_1$ identically; since phase speed drops to $v_2 = c/n_2$, wavelength must compress by the exact same factor $n_1/n_2$!
+      - text: >-
+          Wavelength stays unchanged ($\lambda_2 = \lambda_1$) while frequency drops to $f_2 = f_1 / 1.33$ so that $v_2 = \lambda_2 f_2 = c / 1.33$.
+        feedback: >-
+          If $\omega_2 \ne \omega_1$, the incident and transmitted fields on $z = 0$ would drift out of phase within femtoseconds and violate Maxwell's boundary conditions! Frequency is untouchable; **wavelength** pays the factor $n_1/n_2$.
+        misconception: MC-frequency-changes-in-medium
+      - text: >-
+          Both frequency and wavelength drop by $\sqrt{1.33}$ so their product equals $c / 1.33$.
+        feedback: >-
+          Boundary phase matching allows zero change in $\omega$ across a stationary linear interface — the entire factor of $1/1.33$ goes into shortening the wavelength $\lambda_2 = \lambda_1/1.33$!
+        misconception: MC-frequency-changes-in-medium
+      - text: >-
+          Frequency increases to $1.33\,f_1$ while wavelength compresses to $\lambda_1 / 1.33^2$.
+        feedback: >-
+          A stationary linear boundary cannot create extra wave cycles per second: $f_2 = f_1$ identically and $\lambda_2 = \lambda_1 (n_1/n_2)$.
+
+  - id: Q-17.1-06
+    type: numeric
+    level: basic
+    objectives: [OBJ-17.1-1]
+    prompt: >-
+      A narrow laser beam in air ($n_1 = 1.00$) strikes a flat glass surface ($n_2 = 1.50$) at angle of incidence $\theta_1 = 30.0^\circ$ measured from the surface normal. Compute the refracted angle $\theta_2$ inside the glass (in degrees).
+    answer: 19.5
+    unit: deg
+    tolerance: 0.03
+    correctFeedback: >-
+      From Snell's law, $\sin\theta_2 = \dfrac{n_1}{n_2}\sin\theta_1 = \dfrac{1.00}{1.50}\sin 30.0^\circ = \dfrac{0.500}{1.50} = 0.3333$, giving $\theta_2 = \arcsin(0.3333) = 19.47^\circ \approx 19.5^\circ$ (bent clearly toward the normal!).
+    wrongFeedback: >-
+      Apply Snell's law $n_1\sin\theta_1 = n_2\sin\theta_2$ with $n_1 = 1.00$, $n_2 = 1.50$, and $\theta_1 = 30.0^\circ$, then take $\arcsin$ in degrees.
+    commonWrong:
+      - value: 48.6
+        feedback: >-
+          $48.6^\circ = \arcsin(1.50\sin 30^\circ)$ inverted the index ratio to $n_2/n_1$, bending the ray **away** from the normal! Entering denser glass ($n_2 > n_1$) always gives $\theta_2 < \theta_1$: $\arcsin(0.500/1.50) = 19.5^\circ$.
+        misconception: MC-snell-denser-bends-away
+      - value: 35.3
+        feedback: >-
+          $35.3^\circ = \arcsin(\sin 60^\circ / 1.50)$ replaced $\theta_1 = 30^\circ$ with $90^\circ - 30^\circ = 60^\circ$! Here $30.0^\circ$ is already measured from the surface normal, so use $\sin 30^\circ = 0.500$ directly.
+        misconception: MC-angle-from-surface-not-normal
+
+  - id: Q-17.1-07
+    type: numeric
+    level: basic
+    objectives: [OBJ-17.1-1]
+    prompt: >-
+      A ray of sunlight in air ($n_1 = 1.000$) strikes a calm lake surface ($n_2 = 1.333$) at an elevation angle of **$25.0^\circ$ above the flat water surface** (measured from the water plane itself, not from the normal). Compute the refracted angle $\theta_2$ inside the water, measured from the **surface normal** (in degrees).
+    answer: 42.8
+    unit: deg
+    tolerance: 0.03
+    correctFeedback: >-
+      First convert the surface angle to the angle of incidence from the normal: $\theta_1 = 90.0^\circ - 25.0^\circ = 65.0^\circ$! Then $\sin\theta_2 = \dfrac{1.000}{1.333}\sin 65.0^\circ = \dfrac{0.9063}{1.333} = 0.6799 \implies \theta_2 = 42.84^\circ \approx 42.8^\circ$.
+    wrongFeedback: >-
+      Careful! Always convert an angle measured from the surface into the normal-referenced angle $\theta_1 = 90^\circ - 25.0^\circ = 65.0^\circ$ before substituting into $n_1\sin\theta_1 = n_2\sin\theta_2$.
+    commonWrong:
+      - value: 18.5
+        feedback: >-
+          $18.5^\circ = \arcsin(\sin 25^\circ / 1.333)$ plugged the **surface angle** $25^\circ$ straight into Snell's law! All angles in Snell's law are measured from the **surface normal**, so $\theta_1 = 90^\circ - 25^\circ = 65^\circ$, giving $\theta_2 = 42.8^\circ$!
+        misconception: MC-angle-from-surface-not-normal
+      - value: 47.2
+        feedback: >-
+          $47.2^\circ = 90^\circ - 42.8^\circ$ is the refracted ray's angle below the water surface, whereas the question asks for $\theta_2$ measured from the **surface normal** ($42.8^\circ$).
+        misconception: MC-angle-from-surface-not-normal
+
+  - id: Q-17.1-08
+    type: numeric
+    level: basic
+    objectives: [OBJ-17.1-5]
+    prompt: >-
+      A monochromatic red laser beam with wavelength $\lambda_1 = 640\,\mathrm{nm}$ in air ($n_1 = 1.00$) enters a flint-glass prism of refractive index $n_2 = 1.60$ at oblique incidence. Compute the wavelength $\lambda_2$ inside the glass (in $\mathrm{nm}$).
+    answer: 400
+    unit: nm
+    tolerance: 0.02
+    correctFeedback: >-
+      Because boundary phase matching keeps frequency $f$ strictly invariant, $\lambda_2 = \lambda_1 (n_1 / n_2) = (640\,\mathrm{nm})(1.00 / 1.60) = 400\,\mathrm{nm}$ (independent of the angle of incidence!).
+    wrongFeedback: >-
+      Use wavelength compression $\lambda_2 = \lambda_1 (n_1 / n_2)$ with $\lambda_1 = 640\,\mathrm{nm}$, $n_1 = 1.00$, and $n_2 = 1.60$.
+    commonWrong:
+      - value: 640
+        feedback: >-
+          Wavelength does **not** stay fixed at $640\,\mathrm{nm}$! Frequency stays invariant across the boundary, so slowing from $c$ to $c/1.60$ compresses the wavelength to $640/1.60 = 400\,\mathrm{nm}$.
+        misconception: MC-frequency-changes-in-medium
+      - value: 1024
+        feedback: >-
+          $1024\,\mathrm{nm} = 640 \times 1.60$ multiplied by $n_2$ instead of dividing! In a denser, slower medium, wavefronts pack **closer** together: $\lambda_2 = \lambda_1 / n_2 = 400\,\mathrm{nm}$.
+
+  - id: Q-17.1-09
+    type: mc
+    level: mid
+    qualitative: true
+    objectives: [OBJ-17.1-2, OBJ-17.1-5]
+    prompt: >-
+      In Figure 17.1a, a monochromatic wave enters glass ($n_2 = 1.50$) from air ($n_1 = 1.00$) at $\theta_1 = 45^\circ$. Imagine placing a ruler flat along the interface $z = 0$ and measuring the horizontal spacing $L$ between adjacent crest intersections on the **air side** ($L_1$) versus on the **glass side** ($L_2$). How do $L_1$ and $L_2$ compare, and how do the perpendicular crest spacings $\lambda_1$ and $\lambda_2$ compare?
+    choices:
+      - text: >-
+          Along the interface $z = 0$, $L_1 = L_2 = \lambda_1 / \sin\theta_1$ identically (phase matching!), while the perpendicular crest spacing shrinks in glass to $\lambda_2 = \lambda_1 / 1.50$.
+        correct: true
+        feedback: >-
+          Right! Every crest in air hinges directly onto its partner in glass at the exact same points along $z = 0$ ($L_1 = L_2 = 2\pi / k_\parallel$), while the perpendicular wavelength shrinks to $\lambda_2 = \lambda_1/n_2$!
+      - text: >-
+          Along the interface $z = 0$, $L_2 = L_1 / 1.50$, while the perpendicular crest spacings stay equal ($\lambda_2 = \lambda_1$).
+        feedback: >-
+          If $L_2 \ne L_1$ along $z = 0$, the air and glass crests would disconnect and drift out of alignment across the boundary! Instead $L_1 = L_2$ while $\lambda_2 = \lambda_1 / 1.50$.
+      - text: >-
+          Both the interface spacing and the perpendicular crest spacing shrink by $1.50$ inside glass ($L_2 = L_1 / 1.50$ and $\lambda_2 = \lambda_1 / 1.50$).
+        feedback: >-
+          Only the perpendicular wavelength shrinks by $1.50$; because the wavefront hinges to a smaller angle $\theta_2$ ($\sin\theta_2 = \sin\theta_1/1.50$), the interface spacing $L_2 = \lambda_2/\sin\theta_2 = \lambda_1/\sin\theta_1 = L_1$ stays strictly conserved!
+      - text: >-
+          Along the interface $z = 0$, $L_2 = 1.50\,L_1$ because the beam slows down inside glass.
+        feedback: >-
+          Conserving $k_\parallel = 2\pi / L$ across the boundary keeps $L_1 = L_2$ identically for every angle and every pair of media!
+
+  - id: Q-17.1-10
+    type: numeric
+    level: mid
+    objectives: [OBJ-17.1-1]
+    prompt: >-
+      A shiny coin rests on the flat bottom of a swimming pool filled to true depth $d = 2.40\,\mathrm{m}$ with clear water ($n_2 = 1.333$). Looking nearly straight down from air ($n_1 = 1.000$), compute the paraxial apparent depth $d_{\mathrm{app}}$ of the coin (in $\mathrm{m}$).
+    answer: 1.8
+    unit: m
+    tolerance: 0.03
+    correctFeedback: >-
+      In the paraxial limit, $d_{\mathrm{app}} = d\,(n_1 / n_2) = (2.40\,\mathrm{m})(1.000 / 1.333) = 1.80\,\mathrm{m}$ — the pool bottom looks $0.60\,\mathrm{m}$ ($25\%$) shallower than its true depth!
+    wrongFeedback: >-
+      Use the paraxial apparent-depth relation $d_{\mathrm{app}} = d\,(n_{\mathrm{obs}}/n_{\mathrm{med}})$ with $n_{\mathrm{obs}} = 1.000$ (air) and $n_{\mathrm{med}} = 1.333$ (water).
+    commonWrong:
+      - value: 3.2
+        feedback: >-
+          $3.20\,\mathrm{m} = 2.40 \times 1.333$ inverted the ratio! Exiting from water into air bends rays **away** from the normal, making submerged objects appear **shallower** ($1.80\,\mathrm{m}$), not deeper!
+        misconception: MC-snell-denser-bends-away
+
+  - id: Q-17.1-11
+    type: numeric
+    level: mid
+    objectives: [OBJ-17.1-1]
+    prompt: >-
+      A light ray crosses directly from flint glass ($n_1 = 1.50$) into a diamond ($n_2 = 2.42$) across a flat optical-contact interface at angle of incidence $\theta_1 = 40.0^\circ$. Compute the refracted angle $\theta_2$ inside the diamond (in degrees).
+    answer: 23.5
+    unit: deg
+    tolerance: 0.03
+    correctFeedback: >-
+      Snell's law gives $\sin\theta_2 = \dfrac{1.50}{2.42}\sin 40.0^\circ = \dfrac{1.50(0.6428)}{2.42} = 0.3984 \implies \theta_2 = 23.48^\circ \approx 23.5^\circ$ (diamond's high index pulls the ray sharply toward the normal!).
+    wrongFeedback: >-
+      Apply $n_1\sin\theta_1 = n_2\sin\theta_2$ with $n_1 = 1.50$, $n_2 = 2.42$, and $\theta_1 = 40.0^\circ$.
+    commonWrong:
+      - value: 15.4
+        feedback: >-
+          $15.4^\circ = \arcsin(\sin 40^\circ / 2.42)$ forgot the incident glass index $n_1 = 1.50$ (treating medium 1 as air)! Include $n_1 = 1.50$ to get $23.5^\circ$.
+
+  - id: Q-17.1-12
+    type: numeric
+    level: mid
+    objectives: [OBJ-17.1-1]
+    prompt: >-
+      A laser beam in air ($n_1 = 1.00$) passes through a flat, parallel-sided plate of glass ($n_2 = 1.50$) of thickness $t = 3.00\,\mathrm{cm}$ ($30.0\,\mathrm{mm}$) at angle of incidence $\theta_1 = 45.0^\circ$. Compute the perpendicular lateral displacement $\Delta x$ of the emerging beam (in $\mathrm{mm}$).
+    answer: 9.87
+    unit: mm
+    tolerance: 0.03
+    correctFeedback: >-
+      Inside the glass, $\sin\theta_2 = \sin 45.0^\circ / 1.50 = 0.4714 \implies \theta_2 = 28.13^\circ$. Substituting into $\Delta x = t\,\dfrac{\sin(\theta_1 - \theta_2)}{\cos\theta_2} = (30.0\,\mathrm{mm})\dfrac{\sin 16.87^\circ}{\cos 28.13^\circ} = (30.0)\dfrac{0.2903}{0.8819} = 9.87\,\mathrm{mm}$!
+    wrongFeedback: >-
+      First find $\theta_2 = \arcsin(\sin 45.0^\circ / 1.50) = 28.13^\circ$, then evaluate $\Delta x = t\sin(\theta_1 - \theta_2)/\cos\theta_2$ with $t = 30.0\,\mathrm{mm}$.
+    commonWrong:
+      - value: 8.71
+        feedback: >-
+          $8.71\,\mathrm{mm} = t\sin(\theta_1 - \theta_2)$ forgot the factor $1/\cos\theta_2$ from the longer slant path $L = t/\cos\theta_2$ inside the slab! Dividing by $\cos 28.13^\circ$ gives $9.87\,\mathrm{mm}$.
+
+  - id: Q-17.1-13
+    type: numeric
+    level: mid
+    objectives: [OBJ-17.1-3]
+    prompt: >-
+      A green plane wave of vacuum wavelength $\lambda_0 = 500\,\mathrm{nm}$ ($0.500\,\mu\mathrm{m}$) propagates inside glass ($n_1 = 1.50$) and meets a flat planar interface at angle of incidence $\theta_1 = 30.0^\circ$. Compute the conserved tangential wavenumber $k_\parallel = n_1 k_0 \sin\theta_1$ along the interface (in $\mathrm{rad\,\mu m^{-1}}$).
+    answer: 9.42
+    unit: rad/um
+    tolerance: 0.03
+    correctFeedback: >-
+      With $k_0 = 2\pi / \lambda_0 = 2\pi / (0.500\,\mu\mathrm{m}) = 4\pi\,\mathrm{rad\,\mu m^{-1}}$, the conserved tangential component is $k_\parallel = n_1 k_0\sin\theta_1 = (1.50)(4\pi)(0.500) = 3\pi = 9.425 \approx 9.42\,\mathrm{rad\,\mu m^{-1}}$!
+    wrongFeedback: >-
+      Compute $k_0 = 2\pi / \lambda_0$ in $\mathrm{rad\,\mu m^{-1}}$ (using $\lambda_0 = 0.500\,\mu\mathrm{m}$), then multiply by $n_1\sin\theta_1$.
+    commonWrong:
+      - value: 6.28
+        feedback: >-
+          $6.28 = 2\pi$ omitted the glass refractive index $n_1 = 1.50$! Inside medium 1, $|\mathbf{k}_1| = n_1 k_0$, so $k_\parallel = 1.50\,k_0\sin 30^\circ = 9.42\,\mathrm{rad\,\mu m^{-1}}$.
+      - value: 16.3
+        feedback: >-
+          $16.3 = n_1 k_0 \cos 30^\circ$ computed the **normal** component $k_z$ instead of the **tangential** component $k_\parallel = n_1 k_0\sin 30^\circ$!
+        misconception: MC-angle-from-surface-not-normal
+
+  - id: Q-17.1-14
+    type: mc
+    level: mid
+    qualitative: true
+    objectives: [OBJ-17.1-4]
+    prompt: >-
+      In Figure 17.1b, dragging the trial crossing point $x$ along the air–water interface plots optical path length $c T(x)$ versus $x$. Compare a small bundle of neighbouring trial paths centred around an off-Snell crossing ($x = 0.60\,\mathrm{m}$, where $\mathrm{d}T/\mathrm{d}x \ne 0$) against a bundle of the same width $\Delta x$ centred right at the stationary crossing $x^*$ (where $\mathrm{d}T/\mathrm{d}x = 0$). Why does observable light arrive at $B$ from $x^*$ and not from $x = 0.60\,\mathrm{m}$?
+    choices:
+      - text: >-
+          Near $x = 0.60\,\mathrm{m}$, $T(x)$ varies linearly with $x$, so across $\Delta x$ the optical phase $\omega T(x)$ cycles rapidly through many radians and neighbouring phasors cancel to zero; near $x^*$, $T(x)$ is flat to first order ($\mathrm{d}T/\mathrm{d}x = 0$), so neighbouring paths arrive nearly in phase and add constructively!
+        correct: true
+        feedback: >-
+          Right! That stationary-phase mechanism explains Fermat's principle cleanly from wave superposition, without attributing any foresight or choice to light!
+      - text: >-
+          Photons emitted from $A$ check the derivative $\mathrm{d}T/\mathrm{d}x$ at the source and refuse to travel toward $x = 0.60\,\mathrm{m}$ because they want to minimize travel time.
+        feedback: >-
+          Waves have no intention and do not inspect $T(x)$ at the source! Wavelets propagate toward every point on $z = 0$, and interference alone cancels the sloped regions while preserving the stationary-phase valley around $x^*$.
+        misconception: MC-fermat-teleology
+      - text: >-
+          The water interface physically absorbs all rays crossing anywhere except at $x^*$, leaving only the single ray through $x^*$.
+        feedback: >-
+          Transparent water absorbs no light at $x = 0.60\,\mathrm{m}$! Wavelets crossing near $x = 0.60\,\mathrm{m}$ still propagate onward, yet their phases vary so rapidly with $x$ that they interfere destructively at $B$.
+      - text: >-
+          At $x^*$, $\mathrm{d}T/\mathrm{d}x$ reaches its largest possible magnitude, maximizing the phase spread across $\Delta x$.
+        feedback: >-
+          Maximum phase spread causes **destructive** cancellation! Constructive reinforcement requires **stationary phase** — minimum phase spread — which happens precisely where $\mathrm{d}T/\mathrm{d}x = 0$!
+
+  - id: Q-17.1-15
+    type: mc
+    level: mid
+    qualitative: true
+    objectives: [OBJ-17.1-2, OBJ-17.1-5]
+    prompt: >-
+      An underwater sonar pulse (a linear acoustic wave of frequency $f_1 = 20\,\mathrm{kHz}$) crosses obliquely from seawater ($v_1 = 1500\,\mathrm{m\,s^{-1}}$) into a flat seafloor sediment layer where sound travels **faster** ($v_2 = 2200\,\mathrm{m\,s^{-1}}$) at angle of incidence $\theta_1 = 30^\circ$. Which statement accurately predicts what happens to the sonar wave's frequency, wavelength, and direction inside the sediment?
+    choices:
+      - text: >-
+          Frequency stays unchanged ($f_2 = 20\,\mathrm{kHz}$), wavelength **lengthens** by $2200/1500 = 1.47$, and the wave bends **away** from the normal to $\theta_2 = \arcsin[(2200/1500)\sin 30^\circ] = 47.2^\circ$.
+        correct: true
+        feedback: >-
+          Right! Both Huygens wavefronts ($\sin\theta_1 / v_1 = \sin\theta_2 / v_2$) and boundary phase matching apply to *every* linear wave — faster medium means longer wavelength and bending away from the normal, while frequency never changes!
+      - text: >-
+          Because sound travels faster in sediment, its frequency jumps to $20\,\mathrm{kHz} \times (2200/1500) = 29.3\,\mathrm{kHz}$ while its wavelength stays fixed.
+        feedback: >-
+          Boundary phase matching applies to acoustic waves just as strictly as to light: a stationary seafloor cannot change frequency ($f_2 = f_1 = 20\,\mathrm{kHz}$), so the faster speed stretches the **wavelength**!
+        misconception: MC-frequency-changes-in-medium
+      - text: >-
+          Snell's law only governs electromagnetic waves; acoustic waves do not refract at a flat seafloor.
+        feedback: >-
+          Snell's law $\sin\theta_1 / v_1 = \sin\theta_2 / v_2$ is pure wave kinematics (Huygens + phase matching) — it governs light, ocean sonar, and earthquake seismic waves identically!
+      - text: >-
+          Because sediment is physically denser than water, the sonar wave bends **toward** the normal even though $v_2 > v_1$.
+        feedback: >-
+          Refraction is controlled strictly by **wave speed** $v$ (wavelength $\lambda = v/f$), not mass density! Because sound travels *faster* in stiff sediment ($v_2 > v_1$), wavefronts stretch and bend **away** from the normal!
+
+  - id: Q-17.1-16
+    type: numeric
+    level: bagrut
+    objectives: [OBJ-17.1-4]
+    prompt: >-
+      In Figure 17.1b's Fermat setup ($h_1 = 1.00\,\mathrm{m}$ in air $n_1 = 1.00$, $h_2 = 1.00\,\mathrm{m}$ in water $n_2 = 1.33$, horizontal separation $d = 2.00\,\mathrm{m}$), evaluate the **optical path length** $c T(x) = n_1\sqrt{h_1^2 + x^2} + n_2\sqrt{h_2^2 + (d - x)^2}$ for the **straight-line** trial path crossing at $x = 1.00\,\mathrm{m}$ (in $\mathrm{m}$).
+    answer: 3.3
+    unit: m
+    tolerance: 0.02
+    correctFeedback: >-
+      At $x = 1.00\,\mathrm{m}$, both legs have length $L_1 = L_2 = \sqrt{1^2 + 1^2} = \sqrt{2} = 1.4142\,\mathrm{m}$, so $c T(1.00) = (1.00 + 1.33)\sqrt{2} = 3.295 \approx 3.30\,\mathrm{m}$ — noticeably longer than the stationary Snell minimum $c T(1.268\,\mathrm{m}) = 3.263\,\mathrm{m}$!
+    wrongFeedback: >-
+      Remember to weight each geometric leg length by its medium's refractive index: $c T(x) = n_1\sqrt{1 + x^2} + n_2\sqrt{1 + (2 - x)^2}$ at $x = 1.00\,\mathrm{m}$.
+    commonWrong:
+      - value: 2.83
+        feedback: >-
+          $2.83\,\mathrm{m} = 2\sqrt{2}$ is the **geometric** length $L_1 + L_2$, forgetting that medium 2 slows the wave by $n_2 = 1.33$! Optical path length is $n_1 L_1 + n_2 L_2 = 3.30\,\mathrm{m}$.
+
+  - id: Q-17.1-17
+    type: mc
+    level: bagrut
+    qualitative: true
+    objectives: [OBJ-17.1-1, OBJ-17.1-3]
+    prompt: >-
+      A laser beam in air ($n_1 = 1.00$) enters a flat horizontal stack of three transparent, parallel-sided liquids ($n_2 = 1.33$, $n_3 = 1.47$, $n_4 = 1.62$) resting on a flat glass floor ($n_5 = 1.50$), at angle of incidence $\theta_1 = 40^\circ$ in air. You now drain out the middle liquid $n_3$ completely, replacing it with extra water ($n_2 = 1.33$). How does the ray angle $\theta_5$ inside the bottom glass floor change?
+    choices:
+      - text: >-
+          $\theta_5$ does **not change at all**: phase matching across parallel interfaces conserves $k_\parallel / k_0 = n_1\sin\theta_1 = n_5\sin\theta_5$ regardless of what intermediate parallel layers sit in between (provided none triggers TIR).
+        correct: true
+        feedback: >-
+          Right! Every intermediate layer cancels out of the chain $n_1\sin\theta_1 = n_2\sin\theta_2 = \dots = n_5\sin\theta_5$ — only the horizontal offset changes, never the final angle $\theta_5$!
+      - text: >-
+          $\theta_5$ increases because removing a denser intermediate layer reduces the cumulative bending toward the normal.
+        feedback: >-
+          Every bend *toward* the normal on entering a denser intermediate layer is undone by an equal bend *away* on leaving it! The invariant $n_j\sin\theta_j = n_1\sin\theta_1$ locks $\theta_5 = \arcsin(\sin 40^\circ / 1.50) = 25.4^\circ$ identically.
+      - text: >-
+          $\theta_5$ decreases because water ($1.33$) has a smaller index than $n_3 = 1.47$.
+        feedback: >-
+          No matter how you shuffle or swap intermediate parallel layers (as long as $n_j \ge n_1\sin\theta_1$), $n_5\sin\theta_5 = n_1\sin\theta_1$ fixes $\theta_5$ uniquely!
+      - text: >-
+          $\theta_5$ depends on the thicknesses of all three liquid layers as well as their refractive indices.
+        feedback: >-
+          Layer thicknesses control the **lateral shift** $\Delta x$, never the refraction angle $\theta_5$!
+
+  - id: Q-17.1-18
+    type: mc
+    level: bagrut
+    objectives: [OBJ-17.1-1, OBJ-17.1-2]
+    prompt: >-
+      In a refractometry experiment, a student shines a laser from air ($n_1 = 1.00$) into an unknown transparent liquid at several normal-referenced incidence angles $\theta_1$ and plots $\sin\theta_1$ on the vertical axis against $\sin\theta_2$ on the horizontal axis. What shape should the plot have, and what physical quantity equals its slope?
+    choices:
+      - text: >-
+          A straight line through the origin whose slope equals the refractive index ratio $n_2 / n_1 = n_2$ (which also equals the wavelength compression ratio $\lambda_1 / \lambda_2$).
+        correct: true
+        feedback: >-
+          Right! Rewriting Snell's law as $\sin\theta_1 = (n_2/n_1)\sin\theta_2$ turns refractometry into a clean straight-line fit through $(0, 0)$ with slope $n_2/n_1 = v_1/v_2 = \lambda_1/\lambda_2$!
+      - text: >-
+          A straight line through the origin whose slope equals $n_1 / n_2 = 1 / n_2$.
+        feedback: >-
+          Check which variable is on the vertical axis! With $\sin\theta_1$ vertical and $\sin\theta_2$ horizontal, $\sin\theta_1 / \sin\theta_2 = n_2 / n_1$ (slope $> 1$ for air into liquid!).
+      - text: >-
+          A straight line through the origin when plotting $\theta_1$ directly against $\theta_2$, with slope $n_2$ valid at all angles up to $90^\circ$.
+        feedback: >-
+          $\theta_1 / \theta_2 \approx n_2/n_1$ holds **only** in the paraxial small-angle limit! At large angles, $\theta_1$ vs $\theta_2$ curves noticeably because Snell's law is linear in the **sines**, not the raw angles!
+      - text: >-
+          A parabola opening upward because optical path length varies quadratically near the stationary point.
+        feedback: >-
+          $\sin\theta_1$ vs $\sin\theta_2$ is strictly **linear** across the entire $[0^\circ, 90^\circ)$ range by Snell's law $n_1\sin\theta_1 = n_2\sin\theta_2$!
+
+  - id: Q-17.1-19
+    type: mc
+    level: bagrut
+    objectives: [OBJ-17.1-3]
+    prompt: >-
+      **Forward link to Module 31 (gratings):** Suppose we etch periodic parallel grooves of spacing $d = 2.00\,\mu\mathrm{m}$ onto a flat air–glass interface ($n_1 = 1.00$, $n_2 = 1.50$). Because the surface now repeats every distance $d$, boundary phase matching allows the tangential wavenumber to shift by integer multiples of $2\pi / d$: $k_{\parallel,\mathrm{t}} = k_{\parallel,\mathrm{i}} + 2\pi m / d$ ($m = 0, \pm 1, \pm 2, \dots$), giving $n_2\sin\theta_{2,m} = n_1\sin\theta_1 + m\lambda_0 / d$. For $\lambda_0 = 500\,\mathrm{nm}$ ($0.500\,\mu\mathrm{m}$) incident at $\theta_1 = 30.0^\circ$, compute the refracted angles of the $m = 0$ (unshifted Snell) and $m = +1$ diffracted orders inside the glass!
+    choices:
+      - text: >-
+          $m = 0$: $\theta_{2,0} = 19.5^\circ$ (ordinary Snell's law); $m = +1$: $n_2\sin\theta_{2,+1} = 0.500 + 0.250 = 0.750 \implies \theta_{2,+1} = 30.0^\circ$!
+        correct: true
+        feedback: >-
+          Right! With $\lambda_0/d = 0.500/2.00 = 0.250$: $m = 0$ gives $\sin\theta_{2,0} = 0.500/1.50 = 1/3 \implies 19.47^\circ$ (plain Snell's law!), and $m = +1$ adds one grating momentum lump to give $\sin\theta_{2,+1} = 0.750/1.50 = 0.500 \implies 30.0^\circ$!
+      - text: >-
+          $m = 0$: $\theta_{2,0} = 30.0^\circ$; $m = +1$: $\theta_{2,+1} = 48.6^\circ$.
+        feedback: >-
+          You forgot to divide by $n_2 = 1.50$ inside the glass! Solving $1.50\sin\theta_{2,m} = 0.500 + 0.250 m$ gives $19.5^\circ$ ($m = 0$) and $30.0^\circ$ ($m = +1$).
+      - text: >-
+          All orders exit at the single Snell angle $19.5^\circ$ because grooves cannot change tangential wavevector conservation.
+        feedback: >-
+          Continuous translational symmetry conserves $k_\parallel$ strictly; breaking it into periodic symmetry of period $d$ conserves $k_\parallel$ **modulo $2\pi/d$**, spawning discrete diffraction orders (Module 31)!
+      - text: >-
+          $m = 0$: $\theta_{2,0} = 19.5^\circ$; $m = +1$: $\theta_{2,+1} = 9.6^\circ$.
+        feedback: >-
+          $9.6^\circ$ is the **$m = -1$** order ($0.500 - 0.250 = 0.250 \implies \sin\theta_{2,-1} = 0.250/1.50 = 1/6$)! Adding $+1$ gives $0.750/1.50 = 0.500 \implies 30.0^\circ$.
+
+  - id: Q-17.1-20
+    type: mc
+    level: bagrut
+    qualitative: true
+    objectives: [OBJ-17.1-4]
+    prompt: >-
+      Why is Fermat's principle stated precisely as **stationary** optical travel time ($\delta T = 0$) rather than always **minimum** travel time — and how does this connect to wave interference?
+    choices:
+      - text: >-
+          Constructive interference of neighbouring wavelets requires only that first-order phase variation vanish ($\mathrm{d}T/\mathrm{d}x = 0$), which holds at a local minimum, a local maximum (as on certain concave mirrors), or a saddle point — any flat stationary point lets nearby paths arrive in phase!
+        correct: true
+        feedback: >-
+          Right! Whether the bottom of the valley curves up (minimum) or the top of the hill curves down (maximum), the tangent is horizontal ($\mathrm{d}T/\mathrm{d}x = 0$), so nearby paths share identical phase to first order and reinforce constructively!
+      - text: >-
+          Because photons occasionally prefer taking the slowest possible route when bouncing off a curved mirror.
+        feedback: >-
+          Photons have no preferences! Both minima and maxima satisfy $\mathrm{d}T/\mathrm{d}x = 0$ — the exact mathematical condition for neighbouring wavelets to arrive in phase and interfere constructively.
+        misconception: MC-fermat-teleology
+      - text: >-
+          Because in a denser medium $n_2 > n_1$, the flat interface gives a maximum of $T(x)$ rather than a minimum.
+        feedback: >-
+          At a **flat** interface, $\mathrm{d}^2(c T)/\mathrm{d}x^2 = n_1 h_1^2 / L_1^3 + n_2 h_2^2 / L_2^3$ is strictly **positive**, so a flat interface is always a true minimum; maxima occur on sufficiently curved reflecting surfaces (Module 33)!
+      - text: >-
+          Because Fermat's principle only holds approximately when $n_1 \approx n_2$, so $\delta T = 0$ is weaker than Snell's law.
+        feedback: >-
+          Fermat's stationary-time condition $\mathrm{d}T/\mathrm{d}x = 0$ is **exact** for every pair of indices $n_1, n_2 > 0$ and reproduces Snell's law to machine precision!

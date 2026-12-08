@@ -1,0 +1,505 @@
+# שאלות החזרה של מודול 17 (החזרה ושבירה: שלוש דרכים לחוק סנל).
+# המזהים, הניקוד, היעדים, מפתחות התשובה, סוגי שלבי הפתרון ומשקלי המחוונים זהים במדויק לקובץ באנגלית.
+lang: he
+chapter: 17
+questions:
+  - id: Q-17-bagrut-1
+    type: bagrut
+    level: bagrut
+    title: >-
+      מכל אופטי רב-שכבתי: זוויות מהאנך, התאמת פאזה והזזה רוחבית בלוח
+    prompt: >-
+      אלומת לייזר כתומה מונוכרומטית (אורך גל בריק $\lambda_0 = 600\,\mathrm{nm}$) מתקדמת באוויר ($n_1 = 1.000$) ופוגעת בפני השטח האופקיים והשטוחים של שכבת מים ($n_2 = 1.333$) בזווית של **$30.0^\circ$ מעל פני המים** (הנמדדת ממישור המים). מתחת למים נמצאת רצפת אקווריום מזכוכית שטוחה ומקבילת-פאות בעלת מקדם שבירה $n_3 = 1.500$ ועובי $t = 4.00\,\mathrm{cm}$ ($40.0\,\mathrm{mm}$), הנשענת מעל אוויר פתוח ($n_4 = 1.000$) מתחתיה.
+    parts:
+      - label: א
+        type: mc
+        points: 4
+        objectives: [OBJ-17.1-1, OBJ-17.1-5]
+        prompt: >-
+          זהו את זווית הפגיעה הנכונה $\theta_1$ בחוק סנל והשוו את זווית ההתקדמות, התדירות $f$ ואורך הגל $\lambda$ של האלומה במעברה מאוויר ($n_1 = 1.000$) דרך מים ($n_2 = 1.333$) אל זכוכית ($n_3 = 1.500$).
+        choices:
+          - text: >-
+              $\theta_1 = 90^\circ - 30^\circ = 60^\circ$ (הנמדדת מהאנך); האלומה נשברת בהדרגה אל האנך ($\theta_1 > \theta_2 > \theta_3$), התדירות $f$ נשמרת ללא שינוי בכל גבול, ואורך הגל מתכווץ לפי $\lambda_j = \lambda_0 / n_j$.
+            correct: true
+            feedback: >-
+              נכון! זוויות בחוק סנל נמדדות תמיד מהאנך למשטח ($\theta_1 = 60^\circ$), מקדם $n$ גדול יותר שובר את הקרן אל האנך, והתאמת פאזה נועלת את $f$ ללא שינוי בעוד $\lambda_j = \lambda_0/n_j$!
+          - text: >-
+              $\theta_1 = 30^\circ$ (הנמדדת מפני המים); האלומה נשברת אל האנך בעוד התדירות נשארת ללא שינוי.
+            feedback: >-
+              מדדו תמיד את $\theta_1$ מן ה**אנך למשטח**, לעולם לא ממישור הגבול! לקרן בזווית $30^\circ$ מעל המים יש $\theta_1 = 90^\circ - 30^\circ = 60^\circ$.
+            misconception: MC-angle-from-surface-not-normal
+          - text: >-
+              $\theta_1 = 60^\circ$; כניסה למים ולזכוכית הצפופים יותר שוברת את הקרן בהדרגה **הרחק** מהאנך ($\theta_1 < \theta_2 < \theta_3$).
+            feedback: >-
+              שימור $n\sin\theta$ פירושו ש-$n$ גדול יותר כופה $\sin\theta$ **קטן יותר**: כניסה לתווכים צפופים יותר שוברת קרניים תמיד **אל** האנך ($\theta_1 > \theta_2 > \theta_3$)!
+            misconception: MC-snell-denser-bends-away
+          - text: >-
+              $\theta_1 = 60^\circ$; אורך הגל נשאר קבוע על $600\,\mathrm{nm}$ בכל השכבות בעוד התדירות יורדת אל $f/n_2$ במים ואל $f/n_3$ בזכוכית.
+            feedback: >-
+              התאמת פאזה בכל גבול נייח אוסרת על כל שינוי בתדירות ($f_1 = f_2 = f_3$); **אורך הגל** הוא שמתכווץ ל-$\lambda_0/n_j$!
+            misconception: MC-frequency-changes-in-medium
+
+      - label: ב
+        type: numeric
+        points: 5
+        objectives: [OBJ-17.1-1]
+        prompt: >-
+          חשבו את זווית השבירה $\theta_2$ בתוך המים ($n_2 = 1.333$), הנמדדת מהאנך למשטח (במעלות).
+        answer: 40.5
+        unit: deg
+        tolerance: 0.03
+        correctFeedback: >-
+          המרה לאנך נותנת $\theta_1 = 90.0^\circ - 30.0^\circ = 60.0^\circ$. חוק סנל מניב $\sin\theta_2 = \dfrac{1.000}{1.333}\sin 60.0^\circ = \dfrac{0.8660}{1.333} = 0.6497 \implies \theta_2 = 40.52^\circ \approx 40.5^\circ$!
+        wrongFeedback: >-
+          המירו תחילה את הזווית מהמשטח $30.0^\circ$ ל-$\theta_1 = 90.0^\circ - 30.0^\circ = 60.0^\circ$, ולאחר מכן פתרו $n_1\sin\theta_1 = n_2\sin\theta_2$ עבור $\theta_2$ במעלות.
+        commonWrong:
+          - value: 22
+            feedback: >-
+              $22.0^\circ = \arcsin(\sin 30^\circ / 1.333)$ הציב את הזווית מפני המים $30^\circ$ ישירות בחוק סנל! מדידה מהאנך נותנת $\theta_1 = 60^\circ$ ו-$\theta_2 = 40.5^\circ$.
+            misconception: MC-angle-from-surface-not-normal
+
+      - label: ג
+        type: open
+        points: 8
+        objectives: [OBJ-17.1-3, OBJ-17.1-5]
+        prompt: >-
+          (1) באמצעות התאמת פאזה בגבולות האופקיים המקבילים, רשמו את האינווריאנט המשיקי השמור $k_\parallel / k_0$ לאורך כל ארבעת התווכים ($n_1 \to n_2 \to n_3 \to n_4$), הוכיחו כי הזווית $\theta_3$ בתוך רצפת הזכוכית **אינה** תלויה בשכבת המים $n_2$, וחשבו את $\theta_3$ ואת זווית היציאה $\theta_4$ אל האוויר שמתחת.
+          (2) חשבו את התדירות האופטית השמורה $f$ ($c = 2.998 \times 10^8\,\mathrm{m\,s^{-1}}$) ואת אורכי הגל המכווצים $\lambda_2$ (במים) ו-$\lambda_3$ (בזכוכית), והסבירו במשפט אחד מדוע התדירות אינה יכולה להשתנות באף גבול.
+        solution:
+          - kind: law
+            text: >-
+              התאמת פאזה על מישורים נייחים מקבילים משמרת את $\omega$ ואת $k_\parallel = n_j k_0\sin\theta_j$ בכל שכבה: $n_1\sin\theta_1 = n_2\sin\theta_2 = n_3\sin\theta_3 = n_4\sin\theta_4$, עם $f = c/\lambda_0$ ו-$\lambda_j = \lambda_0 / n_j$.
+          - kind: manipulation
+            text: >-
+              (1) השוואת האיבר הראשון והשלישי מצמצמת ישירות את מקדם המים $n_2$:
+              $n_3\sin\theta_3 = n_1\sin\theta_1 \implies \sin\theta_3 = \dfrac{n_1}{n_3}\sin\theta_1$.
+              משום ש-$n_2$ נופל זהותית, $\theta_3$ אינה תלויה כלל בשכבת המים (ובלבד ש-$n_2 \ge n_1\sin\theta_1$ כך שאין החזרה מלאה). בדומה, $n_4\sin\theta_4 = n_1\sin\theta_1$ עם $n_4 = n_1 = 1.000$ מכתיב $\theta_4 = \theta_1 = 60.0^\circ$.
+              (2) השוואת $e^{-\ii\omega_j t}$ לכל $t$ בכל גבול ליניארי נייח נועלת $\omega_1 = \omega_2 = \omega_3 = \omega_4$ (פסגות אינן יכולות להצטבר או להיעלם על גבול קבוע).
+          - kind: substitution
+            text: >-
+              - $k_\parallel / k_0 = (1.000)\sin 60.0^\circ = 0.8660$.
+              - זווית בזכוכית: $\sin\theta_3 = 0.8660 / 1.500 = 0.5774 \implies \theta_3 = 35.26^\circ \approx 35.3^\circ$.
+              - זווית יציאה לאוויר: $\theta_4 = \theta_1 = 60.0^\circ$.
+              - תדירות שמורה: $f = \dfrac{2.998 \times 10^8\,\mathrm{m\,s^{-1}}}{6.00 \times 10^{-7}\,\mathrm{m}} = 5.00 \times 10^{14}\,\mathrm{Hz}$ ($500\,\mathrm{THz}$) בכל ארבעת האזורים.
+              - אורכי גל: $\lambda_2 = \dfrac{600\,\mathrm{nm}}{1.333} = 450\,\mathrm{nm}$ (מים) ו-$\lambda_3 = \dfrac{600\,\mathrm{nm}}{1.500} = 400\,\mathrm{nm}$ (זכוכית).
+          - kind: result
+            text: >-
+              (1) $k_\parallel/k_0 = 0.866$, $\theta_3 = 35.3^\circ$ (בלתי תלוי ב-$n_2$), $\theta_4 = 60.0^\circ$; (2) $f = 5.00 \times 10^{14}\,\mathrm{Hz}$ שמורה בכל מקום, $\lambda_2 = 450\,\mathrm{nm}$, $\lambda_3 = 400\,\mathrm{nm}$.
+        rubric:
+          - text: >-
+              רושם $k_\parallel/k_0 = n_1\sin\theta_1 = n_2\sin\theta_2 = n_3\sin\theta_3 = n_4\sin\theta_4$, מוכיח כי $n_2$ מצטמצם ומחשב $\theta_3 = 35.3^\circ$ ו-$\theta_4 = 60.0^\circ$.
+            weight: 4
+          - text: >-
+              מחשב תדירות שמורה $f = 5.00 \times 10^{14}\,\mathrm{Hz}$, $\lambda_2 = 450\,\mathrm{nm}$ ו-$\lambda_3 = 400\,\mathrm{nm}$, ומסביר שימור תדירות מהתאמת פאזה בזמן.
+            weight: 4
+
+      - label: ד
+        type: open
+        points: 8
+        objectives: [OBJ-17.1-1]
+        prompt: >-
+          הניחו שמנקזים את המים כך שהאלומה ($\theta_1 = 60.0^\circ$ באוויר) עוברת אך ורק דרך רצפת הזכוכית מקבילת-הפאות בעובי $t = 4.00\,\mathrm{cm}$ ($40.0\,\mathrm{mm}$, $n_3 = 1.500$) וחזרה אל האוויר.
+          (1) גזרו מגאומטריית קרניים את ההזזה הרוחבית הניצבת $\Delta x = t\sin(\theta_1 - \theta_3)/\cos\theta_3$ וחשבו את $\Delta x$ ב-$\mathrm{mm}$.
+          (2) **שלוש בדיקות גבולות:** אמתו את התנהגות הנוסחה הסמלית $\Delta x$ עבור (i) $\theta_1 \to 0$, (ii) $n_3 \to n_1$, ו-(iii) $\theta_1 \to 90^\circ$.
+        solution:
+          - kind: law
+            text: >-
+              הקרן היוצאת מלוח מקביל ממשיכה במקביל לקרן הנכנסת ($\theta_4 = \theta_1$), עם אורך מסלול פנימי $L = t / \cos\theta_3$ בזווית $\theta_1 - \theta_3$ לקו הפגיעה.
+          - kind: manipulation
+            text: >-
+              בתוך לוח הזכוכית בעובי $t$, הקרן הנשברת עוברת קטע אלכסוני באורך $L = t / \cos\theta_3$. הורדת אנך מנקודת היציאה אל המשך קו הפגיעה המקורי יוצרת משולש ישר-זווית בעל יתר $L$ וזווית נגדית $\theta_1 - \theta_3$, המניב:
+              $\Delta x = L\sin(\theta_1 - \theta_3) = t\,\dfrac{\sin(\theta_1 - \theta_3)}{\cos\theta_3}$.
+          - kind: substitution
+            text: >-
+              עם $t = 40.0\,\mathrm{mm}$, $\theta_1 = 60.0^\circ$ ו-$\theta_3 = 35.26^\circ$:
+              $\theta_1 - \theta_3 = 24.74^\circ$, $\sin(24.74^\circ) = 0.4184$, $\cos(35.26^\circ) = 0.8165$,
+              $\Delta x = (40.0\,\mathrm{mm})\dfrac{0.4184}{0.8165} = 20.5\,\mathrm{mm}$ ($2.05\,\mathrm{cm}$).
+          - kind: limit
+            text: >-
+              **שלוש בדיקות גבולות:**
+              - (i) **פגיעה ניצבת ($\theta_1 \to 0$):** $\theta_3 \to 0 \implies \sin(\theta_1 - \theta_3) \to 0 \implies \Delta x \to 0$ (קרן ניצבת עוברת ישר ללא הסטה).
+              - (ii) **לוח מתואם-מקדם ($n_3 \to n_1$):** $\theta_3 \to \theta_1 \implies \sin(\theta_1 - \theta_3) \to 0 \implies \Delta x \to 0$ (אין גבול אופטי, אפס הסטה).
+              - (iii) **פגיעה מלחכת ($\theta_1 \to 90^\circ$):** $\sin(90^\circ - \theta_3) = \cos\theta_3$, כך ש-$\cos\theta_3$ מצטמצם זהותית ו-$\Delta x \to t = 40.0\,\mathrm{mm}$ (האלומה מוסטת הצידה במלוא עובי הלוח!).
+          - kind: result
+            text: >-
+              (1) $\Delta x = t\sin(\theta_1 - \theta_3)/\cos\theta_3 = 20.5\,\mathrm{mm}$; (2) $\theta_1 \to 0 \implies \Delta x \to 0$, $n_3 \to n_1 \implies \Delta x \to 0$, $\theta_1 \to 90^\circ \implies \Delta x \to t$.
+        rubric:
+          - text: >-
+              גוזר $\Delta x = t\sin(\theta_1 - \theta_3)/\cos\theta_3$ בצורה נקייה מתוך $L = t/\cos\theta_3$ ומחשב $\Delta x = 20.5\,\mathrm{mm}$.
+            weight: 4
+          - text: >-
+              מאמת את כל שלושת הגבולות הפיזיקליים ($\theta_1 \to 0 \Rightarrow 0$, $n_3 \to n_1 \Rightarrow 0$, $\theta_1 \to 90^\circ \Rightarrow t$).
+            weight: 4
+
+  - id: Q-17-bagrut-2
+    type: bagrut
+    level: bagrut
+    title: >-
+      עקרון הזמן הסטציונרי של פרמה: הוכחה וריאציונית של חוק סנל ללא טלאולוגיה
+    prompt: >-
+      מקור אור נקודתי מוצב ב-$A = (0, h_1)$ באוויר ($n_1 = 1.00$) בגובה $h_1 = 3.00\,\mathrm{m}$ מעל גבול זכוכית שטוח $z = 0$, וגלאי מוצב בתוך הזכוכית ($n_2 = 1.50$) ב-$B = (d, -h_2)$ בהפרדה אופקית $d = 5.00\,\mathrm{m}$ ובעומק $h_2 = 2.00\,\mathrm{m}$. התבוננו בכל המסלולים השבורים הניסיוניים מ-$A$ דרך נקודת חצייה $(x, 0)$ על הגבול אל $B$.
+    parts:
+      - label: א
+        type: mc
+        points: 4
+        objectives: [OBJ-17.1-4]
+        prompt: >-
+          מדוע האור המדיד מתקדם לאורך המסלול השבור דרך $x^* \ne 3.00\,\mathrm{m}$ ולא לאורך הקו הגאומטרי הישר המחבר את $A$ אל $B$?
+        choices:
+          - text: >-
+              גלונים חוקרים את כל נקודות החצייה הסמוכות בו-זמנית; הרחק מ-$x^*$ היכן ש-$\mathrm{d}T/\mathrm{d}x \ne 0$ מסלולים סמוכים מגיעים בפאזות שונות ומתבטלים בהריסה, ואילו סביב $\mathrm{d}T/\mathrm{d}x = 0$ (פאזה סטציונרית) הם מגיעים באותה פאזה ומתאבכים בבנייה.
+            correct: true
+            feedback: >-
+              נכון! התאבכות בונה בפאזה סטציונרית בוררת את $x^*$ בצורה נקייה וללא כל טלאולוגיה או ראיית הנולד!
+          - text: >-
+              פוטונים מודדים את מקדם השבירה של הזכוכית לפני שהם עוזבים את $A$ ובוחרים במודע בנקודת החצייה הממזערת את זמן המעבר שלהם.
+            feedback: >-
+              לאור אין ראיית הנולד או כוונה! הקרן השבורה נובעת מהתאבכות בונה סביב הנקודה הסטציונרית $\mathrm{d}T/\mathrm{d}x = 0$, לעולם לא מהחלטה של פוטון.
+            misconception: MC-fermat-teleology
+          - text: >-
+              לקו הגאומטרי הישר יש זמן מעבר אופטי $T$ קצר יותר, ולכן האור נשבר רק מפני שהזכוכית דוחפת פוטונים אופקית.
+            feedback: >-
+              לקו הישר יש אורך *גאומטרי* קצר יותר, אך זמן מעבר אופטי **ארוך יותר** ($c T = 8.485\,\mathrm{m}$ מול $8.340\,\mathrm{m}$) והוא יושב היכן ש-$\mathrm{d}T/\mathrm{d}x \ne 0$!
+          - text: >-
+              משום ש-$n_2 > n_1$, החצייה הסטציונרית מוזזת *שמאלה* ($x^* < 3.00\,\mathrm{m}$) כדי שהאלומה תעבור מרחק גדול יותר בזכוכית.
+            feedback: >-
+              מעבר מרחק *גדול יותר* בזכוכית האיטית מאריך את זמן המעבר! כדי לקצר את הזמן האופטי, הנקודה הסטציונרית זזה **ימינה** ($x^* = 3.776\,\mathrm{m} > 3.00\,\mathrm{m}$) — יותר אוויר, פחות זכוכית!
+
+      - label: ב
+        type: numeric
+        points: 5
+        objectives: [OBJ-17.1-4]
+        prompt: >-
+          הקו הגאומטרי הישר מ-$A(0, 3.00\,\mathrm{m})$ אל $B(5.00\,\mathrm{m}, -2.00\,\mathrm{m})$ חוצה את $z = 0$ ב-$x = 3.00\,\mathrm{m}$. חשבו את **אורך הדרך האופטי** שלו $c T(3.00\,\mathrm{m}) = n_1 L_1 + n_2 L_2$ (ב-$\mathrm{m}$).
+        answer: 8.49
+        unit: m
+        tolerance: 0.02
+        correctFeedback: >-
+          ב-$x = 3.00\,\mathrm{m}$: $L_1 = \sqrt{3.00^2 + 3.00^2} = 3\sqrt{2} = 4.243\,\mathrm{m}$ ו-$L_2 = \sqrt{2.00^2 + 2.00^2} = 2\sqrt{2} = 2.828\,\mathrm{m}$. שקלול ב-$n_1 = 1.00$ וב-$n_2 = 1.50$ נותן $c T(3.00) = 1.00(4.243) + 1.50(2.828) = 8.485 \approx 8.49\,\mathrm{m}$!
+        wrongFeedback: >-
+          חשבו $c T(x) = n_1\sqrt{h_1^2 + x^2} + n_2\sqrt{h_2^2 + (d - x)^2}$ ב-$x = 3.00\,\mathrm{m}$ עם $h_1 = 3.00\,\mathrm{m}$, $h_2 = 2.00\,\mathrm{m}$, $d = 5.00\,\mathrm{m}$, $n_1 = 1.00$, $n_2 = 1.50$.
+        commonWrong:
+          - value: 7.07
+            feedback: >-
+              $7.07\,\mathrm{m} = 5\sqrt{2}$ הוא המרחק **הגאומטרי** $L_1 + L_2$, ללא הכפלה ב-$n_2 = 1.50$! הכפלת $L_2$ ב-$1.50$ נותנת אורך דרך אופטי של $8.49\,\mathrm{m}$.
+
+      - label: ג
+        type: open
+        points: 8
+        objectives: [OBJ-17.1-4, OBJ-17.1-1]
+        prompt: >-
+          (1) רשמו את $c T(x)$ במונחי $h_1, h_2, d, n_1, n_2, x$, גזרו לפי $x$, והוכיחו כי $\mathrm{d}(c T)/\mathrm{d}x = 0$ משחזר זהותית את חוק סנל $n_1\sin\theta_1 = n_2\sin\theta_2$.
+          (2) אמתו נומרית ב-$x^* = 3.776\,\mathrm{m}$ כי $\theta_1$ ו-$\theta_2$ מקיימות את חוק סנל, והשוו את $c T(x^*)$ לאורך הדרך האופטי של הקו הישר $c T(3.00\,\mathrm{m}) = 8.485\,\mathrm{m}$.
+        solution:
+          - kind: law
+            text: >-
+              אורך דרך אופטי $c T(x) = n_1 L_1(x) + n_2 L_2(x)$ עם $L_1 = \sqrt{h_1^2 + x^2}$, $L_2 = \sqrt{h_2^2 + (d - x)^2}$, ותנאי הסטציונריות $\mathrm{d}T/\mathrm{d}x = 0$.
+          - kind: manipulation
+            text: >-
+              גזירת $c T(x) = n_1\sqrt{h_1^2 + x^2} + n_2\sqrt{h_2^2 + (d - x)^2}$ לפי $x$:
+              $\dfrac{\mathrm{d}(c T)}{\mathrm{d}x} = \dfrac{n_1 x}{\sqrt{h_1^2 + x^2}} - \dfrac{n_2(d - x)}{\sqrt{h_2^2 + (d - x)^2}}$.
+              מן המשולשים ישרי-הזווית מעל ומתחת ל-$z = 0$ (כאשר $\theta_1, \theta_2$ נמדדות מהאנך האנכי ב-$(x, 0)$), מתקיים $\sin\theta_1 = x / L_1$ ו-$\sin\theta_2 = (d - x) / L_2$. לכן:
+              $\dfrac{\mathrm{d}(c T)}{\mathrm{d}x} = n_1\sin\theta_1 - n_2\sin\theta_2 = 0 \;\Longleftrightarrow\; n_1\sin\theta_1 = n_2\sin\theta_2$!
+          - kind: substitution
+            text: >-
+              ב-$x^* = 3.776\,\mathrm{m}$ ($d - x^* = 1.224\,\mathrm{m}$):
+              - $L_1 = \sqrt{3.00^2 + 3.776^2} = \sqrt{23.258} = 4.823\,\mathrm{m}$, $\;\sin\theta_1 = 3.776 / 4.823 = 0.7830 \implies \theta_1 = 51.53^\circ$;
+              - $L_2 = \sqrt{2.00^2 + 1.224^2} = \sqrt{5.498} = 2.345\,\mathrm{m}$, $\;\sin\theta_2 = 1.224 / 2.345 = 0.5220 \implies \theta_2 = 31.47^\circ$;
+              - בדיקת סנל: $n_1\sin\theta_1 = (1.00)(0.7830) = 0.7830$ ו-$n_2\sin\theta_2 = (1.50)(0.5220) = 0.7830$ — התאמה מדויקת!
+              - דרך אופטית סטציונרית: $c T(x^*) = 1.00(4.823) + 1.50(2.345) = 8.340\,\mathrm{m}$, קצרה ב-$0.145\,\mathrm{m}$ ($0.48\,\mathrm{ns}$) מן הקו הישר ($8.485\,\mathrm{m}$)!
+          - kind: result
+            text: >-
+              (1) $\mathrm{d}(c T)/\mathrm{d}x = n_1\sin\theta_1 - n_2\sin\theta_2 = 0$; (2) ב-$x^* = 3.776\,\mathrm{m}$, $\theta_1 = 51.53^\circ$, $\theta_2 = 31.47^\circ$, $n_1\sin\theta_1 = n_2\sin\theta_2 = 0.7830$ ו-$c T(x^*) = 8.340\,\mathrm{m} < 8.485\,\mathrm{m}$.
+        rubric:
+          - text: >-
+              גוזר במדויק את $c T(x)$ ומזהה $\sin\theta_1 = x/L_1$ ו-$\sin\theta_2 = (d - x)/L_2$ להוכחת חוק סנל.
+            weight: 4
+          - text: >-
+              מאמת נומרית ב-$x^* = 3.776\,\mathrm{m}$ כי $n_1\sin\theta_1 = n_2\sin\theta_2 = 0.7830$ ומחשב $c T(x^*) = 8.340\,\mathrm{m} < 8.485\,\mathrm{m}$.
+            weight: 4
+
+      - label: ד
+        type: open
+        points: 8
+        objectives: [OBJ-17.1-4]
+        prompt: >-
+          (1) גזרו את $\mathrm{d}(c T)/\mathrm{d}x$ פעם שנייה כדי להוכיח $\dfrac{\mathrm{d}^2(c T)}{\mathrm{d}x^2} = \dfrac{n_1 h_1^2}{L_1^3} + \dfrac{n_2 h_2^2}{L_2^3} > 0$, ובכך לבסס שלגבול מישורי יש תמיד מינימום יחיד וממשי — והסבירו בשני משפטים מדוע העיקרון הכללי מדבר בכל זאת על זמן **סטציונרי** ($\delta T = 0$) ולא על זמן "מינימלי".
+          (2) **שלוש בדיקות גבולות:** חזו את נקודת החצייה הסטציונרית $x^*$ ואת גאומטריית הקרן בגבולות (i) $n_2 \to n_1$, (ii) $n_2 / n_1 \to \infty$, ו-(iii) $d \to 0$.
+        solution:
+          - kind: law
+            text: >-
+              מבחן הנגזרת השנייה לקמירות ממשית של $c T(x)$ וניסוח הפאזה הסטציונרית הכללי $\delta\!\int n\,\mathrm{d}s = 0$.
+          - kind: manipulation
+            text: >-
+              (1) גזירת $\dfrac{n_1 x}{(h_1^2 + x^2)^{1/2}}$ נותנת:
+              $\dfrac{\mathrm{d}}{\mathrm{d}x}\left(\dfrac{n_1 x}{L_1}\right) = n_1\,\dfrac{L_1 - x(x/L_1)}{L_1^2} = n_1\,\dfrac{L_1^2 - x^2}{L_1^3} = \dfrac{n_1 h_1^2}{L_1^3}$.
+              באותו כלל על האיבר השני (שני סימני המינוס מצטמצמים), $\dfrac{\mathrm{d}}{\mathrm{d}x}\left(-\dfrac{n_2(d - x)}{L_2}\right) = +\dfrac{n_2 h_2^2}{L_2^3}$.
+              לכן $\dfrac{\mathrm{d}^2(c T)}{\mathrm{d}x^2} = \dfrac{n_1 h_1^2}{L_1^3} + \dfrac{n_2 h_2^2}{L_2^3} > 0$ בכל נקודה ב-$[0, d]$ — $c T(x)$ קמורה ממש ובעלת מינימום גלובלי יחיד! אולם על מראות **עקומות** (מודול 33), עקמומיות המשטח יכולה להפוך את $\mathrm{d}^2 T/\mathrm{d}x^2 < 0$ (מקסימום מקומי), ובכל זאת גלונים סמוכים עדיין מגיעים באותה פאזה בכל מקום שבו $\mathrm{d}T/\mathrm{d}x = 0$, ולכן החוק הכללי של פרמה מציין זמן **סטציונרי**.
+          - kind: limit
+            text: >-
+              (2) **שלושה גבולות פיזיקליים:**
+              - (i) **מקדמים שווים ($n_2 \to n_1$):** $\sin\theta_1 = \sin\theta_2 \implies \theta_1 = \theta_2$, כך ש-$x^* = d\,\dfrac{h_1}{h_1 + h_2} = 5.00\,\dfrac{3}{5} = 3.00\,\mathrm{m}$ (הקו הישר!).
+              - (ii) **תווך 2 איטי אינסופית ($n_2 / n_1 \to \infty$):** $\sin\theta_2 = (n_1/n_2)\sin\theta_1 \to 0 \implies \theta_2 \to 0$ ו-$x^* \to d = 5.00\,\mathrm{m}$ (הקרן רצה את כל הדרך באוויר המהיר וצונחת אנכית אל תווך 2 כדי למזער את המרחק בתווך האיטי!).
+              - (iii) **אפס הסטה אופקית ($d \to 0$):** $B$ נמצא ישר מתחת ל-$A$, מה שכופה $x^* = 0$ ו-$\theta_1 = \theta_2 = 0$ (מסלול אנכי ישר בפגיעה ניצבת).
+          - kind: result
+            text: >-
+              (1) $\mathrm{d}^2(c T)/\mathrm{d}x^2 = n_1 h_1^2/L_1^3 + n_2 h_2^2/L_2^3 > 0$ (מינימום יחיד לגבול שטוח; מראות עקומות יכולות לתת מקסימום סטציונרי); (2) $n_2 \to n_1 \implies x^* = 3.00\,\mathrm{m}$, $n_2/n_1 \to \infty \implies x^* \to 5.00\,\mathrm{m}$, $d \to 0 \implies x^* = 0$.
+        rubric:
+          - text: >-
+              גוזר $\mathrm{d}^2(c T)/\mathrm{d}x^2 = n_1 h_1^2/L_1^3 + n_2 h_2^2/L_2^3 > 0$ בצורה נקייה ומסביר מדוע האופטיקה הכללית של פרמה מנוסחת בזמן סטציונרי ולא מינימלי.
+            weight: 4
+          - text: >-
+              מחשב את כל שלושת הגבולות הפיזיקליים ($n_2 \to n_1$, $n_2/n_1 \to \infty$, $d \to 0$) עם פרשנות פיזיקלית ברורה.
+            weight: 4
+
+  - id: Q-17-bagrut-3
+    type: bagrut
+    level: bagrut
+    title: >-
+      חזיתות הויגנס, התאמת פאזה בגבול והכללת הסריג המחזורי
+    prompt: >-
+      גל מישורי ירוק מונוכרומטי בעל אורך גל בריק $\lambda_0 = 500\,\mathrm{nm}$ מתקדם באוויר ($n_1 = 1.00$) במישור $xz$ ופוגע במשטח זכוכית שטוח ($n_2 = 1.50$, גבול ב-$z = 0$) בזווית פגיעה $\theta_1 = 30.0^\circ$. בסעיף (ד), חורצים על $z = 0$ חריצים מקבילים מחזוריים במרווח $d = 2.00\,\mu\mathrm{m}$ (הרצים לאורך $y$) כדי להפוך את הגבול לסריג עקיפה בהעברה.
+    parts:
+      - label: א
+        type: mc
+        points: 4
+        objectives: [OBJ-17.1-3, OBJ-17.1-5]
+        prompt: >-
+          על הגבול השטוח ללא חריצים $z = 0$, הגל הפוגע, המוחזר והמועבר מקיימים תנאי שפה ליניארי לכל $(x, y, t)$. איזה היגד מזהה נכונה את הגדלים השמורים ואת התוצאה אילו היה $\omega_{\mathrm{t}} \ne \omega_{\mathrm{i}}$?
+        choices:
+          - text: >-
+              $\omega$, $k_x$ ו-$k_y$ זהים במדויק לכל שלושת הגלים; אילו היה $\omega_{\mathrm{t}} \ne \omega_{\mathrm{i}}$, השדות על $z = 0$ היו יוצאים מפאזה בזמן ומפרים מיד את תנאי השפה של מקסוול.
+            correct: true
+            feedback: >-
+              נכון! זהות פונקציונלית לכל $(x, y, t)$ על $z = 0$ נועלת את $\omega$, $k_x$ ו-$k_y$ בגל הפוגע, המוחזר והמועבר בו-זמנית!
+          - text: >-
+              רק $k_z$ נשמר במעבר $z = 0$, בעוד $\omega_{\mathrm{t}} = \omega_{\mathrm{i}} / n_2$ מאטה כדי להתאים למהירות הפאזה בזכוכית.
+            feedback: >-
+              על $z = 0$, האיבר $k_z z = 0$ אינו נכנס כלל לפאזת הגבול — במקום זאת $\omega$ ו-$k_\parallel = (k_x, k_y)$ נשמרים בעוד $k_z$ משתנה!
+            misconception: MC-frequency-changes-in-medium
+          - text: >-
+              $k_x$ נשמר רק עבור הגל המוחזר; עבור הגל המועבר מתקיים $k_{\mathrm{t},x} = n_2 k_{\mathrm{i},x}$.
+            feedback: >-
+              אילו היה $k_{\mathrm{t},x} \ne k_{\mathrm{i},x}$, חזיתות האוויר והזכוכית לא היו נפגשות לאורך $z = 0$! ההשוואה $k_{\mathrm{t},x} = k_{\mathrm{i},x}$ היא ממש מה שמוליד את חוק סנל $n_1\sin\theta_1 = n_2\sin\theta_2$!
+          - text: >-
+              התאמת פאזה קובעת ישירות את משרעות ההחזרה וההעברה $r, t$ בלי צורך במשוואות רציפות השדות של מקסוול.
+            feedback: >-
+              התאמת פאזה קובעת את ה**קינמטיקה** ($\omega$, $\theta_r$, $\theta_2$); חישוב ה**משרעות** $r, t$ דורש את יחסי השדות המשיקיים $E, H$ של מודול 18!
+
+      - label: ב
+        type: numeric
+        points: 5
+        objectives: [OBJ-17.1-2, OBJ-17.1-3]
+        prompt: >-
+          חשבו את המרווח האופקי המשותף $L$ לאורך הגבול $z = 0$ בין מפגשי פסגות חזית עוקבות (ב-$\mathrm{nm}$) עבור $\lambda_0 = 500\,\mathrm{nm}$, $n_1 = 1.00$ ו-$\theta_1 = 30.0^\circ$.
+        answer: 1000
+        unit: nm
+        tolerance: 0.02
+        correctFeedback: >-
+          לאורך $z = 0$, $L = \dfrac{\lambda_1}{\sin\theta_1} = \dfrac{2\pi}{k_\parallel} = \dfrac{500\,\mathrm{nm}}{(1.00)\sin 30.0^\circ} = \dfrac{500\,\mathrm{nm}}{0.500} = 1000\,\mathrm{nm}$ ($1.00\,\mu\mathrm{m}$) — זהה משני צדי הגבול!
+        wrongFeedback: >-
+          מתוך משולש הויגנס ישר-הזווית על $z = 0$, מתקיים $\sin\theta_1 = \lambda_1 / L \implies L = \lambda_1 / \sin\theta_1$ (ובאופן שקול $L = 2\pi / k_\parallel$).
+        commonWrong:
+          - value: 500
+            feedback: >-
+              $500\,\mathrm{nm}$ הוא אורך הגל הניצב $\lambda_1$ באוויר, לא מרווח העקבות האלכסוני $L = \lambda_1/\sin\theta_1 = 1000\,\mathrm{nm}$ לאורך $z = 0$!
+          - value: 667
+            feedback: >-
+              $667\,\mathrm{nm} = \lambda_2/\sin 30^\circ$ חילק את $\lambda_2$ ב-$\sin\theta_1$ במקום ב-$\sin\theta_2$! עם $\sin\theta_2 = \sin 30^\circ/1.50 = 1/3$ מתקבל $L_2 = (333.3\,\mathrm{nm})/(1/3) = 1000\,\mathrm{nm} = L_1$!
+
+      - label: ג
+        type: open
+        points: 8
+        objectives: [OBJ-17.1-2, OBJ-17.1-3, OBJ-17.1-5]
+        prompt: >-
+          (1) **דרך 1 (הויגנס):** באמצעות טביעת הרגל המשותפת $L$ לאורך $z = 0$ וכיווץ אורך הגל $\lambda_j = \lambda_0 / n_j$, גזרו את חוק סנל וחשבו את $\lambda_2$ ואת $\theta_2$ בתוך הזכוכית ($n_2 = 1.50$).
+          (2) **דרך 2 (התאמת פאזה):** מתוך $\mathbf{E}_j \propto e^{\ii(k_{j,x} x + k_{j,y} y + k_{j,z} z - \omega_j t)}$ המוערך על $z = 0$, גזרו בטיעון מאוחד אחד את $\omega_{\mathrm{i}} = \omega_{\mathrm{r}} = \omega_{\mathrm{t}}$, מישוריות משותפת ($k_{j,y} = 0$), חוק ההחזרה ($\theta_r = \theta_1$) וחוק סנל ($n_1\sin\theta_1 = n_2\sin\theta_2$).
+        solution:
+          - kind: law
+            text: >-
+              חזיתות רציפות של הויגנס ($\lambda_j = \lambda_0/n_j$) והתאמת פאזה בגבול של $e^{\ii(\mathbf{k}\cdot\mathbf{r} - \omega t)}$ לכל $(x, y, t)$ על $z = 0$.
+          - kind: manipulation
+            text: >-
+              (1) **דרך הויגנס:** מעל $z = 0$, פסגות עוקבות במרווח $\lambda_1$ פוגשות את הגבול במרווח $L$ עם $\sin\theta_1 = \lambda_1 / L$. מתחת ל-$z = 0$, הפסגות המחוברות במרווח $\lambda_2$ חולקות בדיוק את אותו $L$, ולכן $\sin\theta_2 = \lambda_2 / L$. חילוץ $L$ נותן $\sin\theta_1 / \lambda_1 = \sin\theta_2 / \lambda_2$; הצבת $\lambda_j = \lambda_0 / n_j$ מניבה $n_1\sin\theta_1 = n_2\sin\theta_2$.
+              (2) **דרך התאמת הפאזה:** תנאי שפה ליניארי $c_{\mathrm{i}} E_{\mathrm{i}} + c_{\mathrm{r}} E_{\mathrm{r}} = c_{\mathrm{t}} E_{\mathrm{t}}$ מתקיים לכל $(x, y, t)$ על $z = 0$ אם ורק אם שלוש הפאזות על הגבול זהות:
+              $k_{\mathrm{i},x} x + k_{\mathrm{i},y} y - \omega_{\mathrm{i}} t = k_{\mathrm{r},x} x + k_{\mathrm{r},y} y - \omega_{\mathrm{r}} t = k_{\mathrm{t},x} x + k_{\mathrm{t},y} y - \omega_{\mathrm{t}} t$.
+              השוואת מקדמי $t$, $y$ ו-$x$:
+              - $\omega_{\mathrm{i}} = \omega_{\mathrm{r}} = \omega_{\mathrm{t}} \equiv \omega$ (תדירות שמורה, ולכן $\lambda_2 = \lambda_1 n_1/n_2$);
+              - $k_{\mathrm{i},y} = 0 \implies k_{\mathrm{r},y} = k_{\mathrm{t},y} = 0$ (שלושת וקטורי הגל במישור אחד);
+              - $k_{\mathrm{r},x} = k_{\mathrm{i},x} \implies n_1 k_0\sin\theta_r = n_1 k_0\sin\theta_1 \implies \theta_r = \theta_1$ (חוק ההחזרה);
+              - $k_{\mathrm{t},x} = k_{\mathrm{i},x} \implies n_2 k_0\sin\theta_2 = n_1 k_0\sin\theta_1 \implies n_1\sin\theta_1 = n_2\sin\theta_2$ (חוק סנל)!
+          - kind: substitution
+            text: >-
+              עם $\lambda_0 = 500\,\mathrm{nm}$, $n_1 = 1.00$, $n_2 = 1.50$, $\theta_1 = 30.0^\circ$:
+              $\lambda_2 = 500\,\mathrm{nm} / 1.50 = 333.3\,\mathrm{nm}$;
+              $\sin\theta_2 = (1.00/1.50)\sin 30.0^\circ = 1/3 \implies \theta_2 = 19.47^\circ \approx 19.5^\circ$ (ו-$\theta_r = 30.0^\circ$).
+          - kind: result
+            text: >-
+              שתי הדרכים מניבות $n_1\sin\theta_1 = n_2\sin\theta_2$ (והתאמת פאזה נותנת גם שימור $\omega$, מישוריות משותפת ו-$\theta_r = \theta_1$); $\lambda_2 = 333.3\,\mathrm{nm}$, $\theta_2 = 19.5^\circ$.
+        rubric:
+          - text: >-
+              גוזר את חוק סנל ממשולשי הויגנס על טביעת הרגל המשותפת $L$ ומחשב $\lambda_2 = 333.3\,\mathrm{nm}$ ו-$\theta_2 = 19.5^\circ$.
+            weight: 4
+          - text: >-
+              גוזר שימור תדירות, מישוריות משותפת, חוק ההחזרה וחוק סנל יחד מהתאמת פאזה ב-$(x, y, t)$ על $z = 0$.
+            weight: 4
+
+      - label: ד
+        type: open
+        points: 8
+        objectives: [OBJ-17.1-3]
+        prompt: >-
+          כעת חורצים על $z = 0$ חריצים מחזוריים במרווח $d = 2.00\,\mu\mathrm{m}$ לאורך $y$. משום שהגבול חוזר על עצמו בכל מרחק $d$ לאורך $x$, התאמת הפאזה בגבול מוכללת ל-$k_{\mathrm{t},x} = k_{\mathrm{i},x} + m\,(2\pi / d)$ עבור סדרי עקיפה שלמים $m = 0, \pm 1, \pm 2, \dots$.
+          (1) גזרו את חוק שבירת הסריג $n_2\sin\theta_{2,m} = n_1\sin\theta_1 + m\lambda_0 / d$ וחשבו את זוויות ההעברה $\theta_{2,m}$ בתוך הזכוכית ($n_2 = 1.50$) עבור הסדרים $m = -1, 0, +1$ (עם $\lambda_0 = 500\,\mathrm{nm}$, $\theta_1 = 30.0^\circ$).
+          (2) **בדיקות גבולות:** הראו כיצד חוק זה מתכנס לחוק סנל הרגיל כאשר $m = 0$ או $d \to \infty$, והסבירו מה קורה כאשר שלם $m$ דוחף את $|n_1\sin\theta_1 + m\lambda_0/d| > n_2$ (קדימון למודול 19 ולמודול 31!).
+        solution:
+          - kind: law
+            text: >-
+              התאמת פאזה מחזורית $k_{\mathrm{t},x} = k_{\mathrm{i},x} + 2\pi m / d$ עם $k_{\mathrm{i},x} = n_1 k_0\sin\theta_1$, $k_{\mathrm{t},x} = n_2 k_0\sin\theta_{2,m}$ ו-$k_0 = 2\pi/\lambda_0$.
+          - kind: manipulation
+            text: >-
+              חלוקת $n_2 (2\pi/\lambda_0)\sin\theta_{2,m} = n_1 (2\pi/\lambda_0)\sin\theta_1 + 2\pi m / d$ ב-$k_0 = 2\pi/\lambda_0$ נותנת:
+              $n_2\sin\theta_{2,m} = n_1\sin\theta_1 + \dfrac{m\lambda_0}{d}$.
+          - kind: substitution
+            text: >-
+              עם $n_1\sin\theta_1 = (1.00)(0.500) = 0.500$, $\lambda_0 / d = 0.500\,\mu\mathrm{m} / 2.00\,\mu\mathrm{m} = 0.250$ ו-$n_2 = 1.50$:
+              - **$m = -1$:** $\sin\theta_{2,-1} = (0.500 - 0.250)/1.50 = 0.1667 \implies \theta_{2,-1} = 9.59^\circ$;
+              - **$m = 0$:** $\sin\theta_{2,0} = 0.500/1.50 = 0.3333 \implies \theta_{2,0} = 19.47^\circ$ (חוק סנל הרגיל!);
+              - **$m = +1$:** $\sin\theta_{2,+1} = (0.500 + 0.250)/1.50 = 0.5000 \implies \theta_{2,+1} = 30.00^\circ$.
+          - kind: limit
+            text: >-
+              **בדיקות גבולות:**
+              - **$m = 0$ או $d \to \infty$ (גבול שטוח ללא חריצים):** איבר הסריג $m\lambda_0/d \to 0$, והחוק קורס זהותית לחוק סנל הרגיל $n_2\sin\theta_2 = n_1\sin\theta_1$!
+              - **סף קטעון ($|n_1\sin\theta_1 + m\lambda_0/d| > n_2$):** אז $|\sin\theta_{2,m}| > 1$, כך ש-$k_z = \sqrt{n_2^2 k_0^2 - k_{\mathrm{t},x}^2}$ הופך מדומה טהור — אותו סדר עקיפה גבוה אינו יכול להתקדם לתוך הזכוכית והופך ל**גל דועך** הנצמד לפני השטח (מודול 19 ומודול 31)!
+          - kind: result
+            text: >-
+              (1) $n_2\sin\theta_{2,m} = n_1\sin\theta_1 + m\lambda_0/d$, המניב $\theta_{2,-1} = 9.59^\circ$, $\theta_{2,0} = 19.47^\circ$, $\theta_{2,+1} = 30.00^\circ$; (2) $m = 0$ או $d \to \infty$ משחזר את חוק סנל, ו-$|\sin\theta_{2,m}| > 1$ הופך סדרים גבוהים לדועכים.
+        rubric:
+          - text: >-
+              גוזר $n_2\sin\theta_{2,m} = n_1\sin\theta_1 + m\lambda_0/d$ ומחשב את כל שלוש הזוויות ($9.59^\circ$, $19.47^\circ$, $30.00^\circ$).
+            weight: 4
+          - text: >-
+              מדגים את גבולות סנל ב-$m = 0$ וב-$d \to \infty$ ומזהה את $|\sin\theta_{2,m}| > 1$ כסף קטעון לסדרים דועכים.
+            weight: 4
+
+  - id: Q-17-bagrut-4
+    type: bagrut
+    level: bagrut
+    title: >-
+      סטייה מינימלית במנסרה, עומק מדומה ומיראז׳ים אטמוספריים במקדם רציף
+    prompt: >-
+      שלוש מערכות אופטיות ותופעות טבע קלאסיות מקיימות כולן את חוק סנל: (I) מנסרת זכוכית שוות-צלעות (זווית ראש $A = 60.0^\circ$, מקדם שבירה $n = 1.50$ באוויר $n_1 = 1.00$), (II) אקווריום מים שקט ($n_{\mathrm{w}} = 1.333$) שבקרקעיתו מטבע בעומק אמיתי $d = 1.20\,\mathrm{m}$, ו-(III) אוויר מדברי חם מעל אספלט שטוף שמש שבו $n(y)$ משתנה בחלקות מ-$n_0 = 1.00029$ בגובה העין עד $n_{\mathrm{g}} = 1.00020$ על פני הכביש.
+    parts:
+      - label: א
+        type: mc
+        points: 4
+        objectives: [OBJ-17.1-1]
+        prompt: >-
+          בהתבוננות מלמעלה מן האוויר ($n_1 = 1.000$) אל המטבע השקוע במים ($n_{\mathrm{w}} = 1.333$), לאיזה כיוון נשברות הקרניים היוצאות מן המטבע אל האוויר — והאם המטבע נראה רדוד או עמוק יותר מ-$1.20\,\mathrm{m}$?
+        choices:
+          - text: >-
+              קרניים היוצאות ממים צפופים אל אוויר נשברות **הרחק** מהאנך ($\theta_1 > \theta_2$), מה שגורם לדמות המדומה להיראות **רדודה יותר** מ-$1.20\,\mathrm{m}$.
+            correct: true
+            feedback: >-
+              נכון! יציאה אל אוויר דליל יותר מטה את הקרניים הרחק מהאנך כך שהן מתבדרות בחדות רבה יותר, והמוח מאריך אותן לאחור אל עומק קרוב יותר לפני השטח ($d_{\mathrm{app}} = 0.90\,\mathrm{m}$ בגבול הפרקסיאלי)!
+          - text: >-
+              קרניים היוצאות ממים אל אוויר נשברות **אל** האנך, מה שגורם למטבע להיראות **עמוק יותר** מ-$1.20\,\mathrm{m}$.
+            feedback: >-
+              יציאה ממים צפופים ($n = 1.333$) אל אוויר דליל ($n = 1.000$) שוברת קרניים **הרחק** מהאנך ($\sin\theta_1 = 1.333\sin\theta_2 > \sin\theta_2$), והמטבע נראה **רדוד יותר**!
+            misconception: MC-snell-denser-bends-away
+          - text: >-
+              קרניים היוצאות ממים נשברות הרחק מהאנך, מה שגורם למטבע להיראות **עמוק יותר** מ-$1.20\,\mathrm{m}$.
+            feedback: >-
+              עקבו אחר ההארכות לאחור! קרניים תלולות יותר היוצאות לאוויר חותכות את האנך האנכי **קרוב יותר** לפני המים, ולכן $d_{\mathrm{app}} = d/n_{\mathrm{w}} < d$ (רדוד יותר, לא עמוק יותר)!
+          - text: >-
+              העומק המדומה שווה ל-$1.20\,\mathrm{m}$ בכל פעם שמביטים ישר למטה, משום שחוק סנל נותן אפס סטייה ב-$\theta = 0$.
+            feedback: >-
+              עין אנושית (או עדשת מצלמה) אוספת **חרוט** צר של קרניים סביב $\theta = 0$ ($\theta_1, \theta_2 \ll 1$), וכל הקרניים בזוויות קטנות אלה מתבדרות מ-$d_{\mathrm{app}} = d/n_{\mathrm{w}} = 0.90\,\mathrm{m}$!
+
+      - label: ב
+        type: numeric
+        points: 5
+        objectives: [OBJ-17.1-1]
+        prompt: >-
+          עבור מנסרת הזכוכית שוות-הצלעות ($A = 60.0^\circ$, $n = 1.50$ באוויר $n_1 = 1.00$), ב**סטייה המינימלית** הסימטרית הקרן נעה בתוך הזכוכית במקביל לבסיס המנסרה (שתי זוויות השבירה הפנימיות שוות ל-$A/2 = 30.0^\circ$). חשבו את זווית הסטייה המינימלית $D_{\min} = 2\theta_1 - A$ (במעלות).
+        answer: 37.2
+        unit: deg
+        tolerance: 0.03
+        correctFeedback: >-
+          בסטייה מינימלית סימטרית, $\sin\theta_1 = n\sin(A/2) = (1.50)\sin 30.0^\circ = 0.750 \implies \theta_1 = 48.59^\circ$. לכן $D_{\min} = 2(48.59^\circ) - 60.0^\circ = 37.18^\circ \approx 37.2^\circ$!
+        wrongFeedback: >-
+          השתמשו ב-$\sin\theta_1 = n\sin(A/2)$ עם $n = 1.50$ ו-$A/2 = 30.0^\circ$ למציאת זווית הפגיעה $\theta_1$, ואז חשבו את הסטייה הכוללת $D_{\min} = 2\theta_1 - A$.
+        commonWrong:
+          - value: 48.6
+            feedback: >-
+              $48.6^\circ$ היא זווית הכניסה $\theta_1$, לא זווית הסטייה הכוללת $D_{\min} = 2\theta_1 - A = 2(48.59^\circ) - 60.0^\circ = 37.2^\circ$!
+          - value: 18.6
+            feedback: >-
+              $18.6^\circ = \theta_1 - A/2$ היא הסטייה בפאה **אחת** בלבד של המנסרה! מעבר סימטרי מסיט את הקרן פעמיים: $D_{\min} = 2(\theta_1 - A/2) = 37.2^\circ$.
+
+      - label: ג
+        type: open
+        points: 8
+        objectives: [OBJ-17.1-1]
+        prompt: >-
+          (1) גזרו את משוואת הרפרקטומטר המדויקת למנסרה $n = \dfrac{\sin\!\big((A + D_{\min})/2\big)}{\sin(A/2)}$ מתוך חוק סנל וגאומטריית קרניים סימטרית במנסרה בעלת זווית ראש $A$. חשבו בכמה גדלה $D_{\min}$ אם אור כחול חווה $n = 1.52$ במקום $n = 1.50$ (קישור חזרה לנפיצה של פרק 16!).
+          (2) גזרו את נוסחת העומק המדומה הפרקסיאלי $d_{\mathrm{app}} = d\,(n_1 / n_{\mathrm{w}})$ עבור המטבע ב-$d = 1.20\,\mathrm{m}$ במים ($n_{\mathrm{w}} = 1.333$) וחשבו את $d_{\mathrm{app}}$.
+        solution:
+          - kind: law
+            text: >-
+              חוק סנל בשתי פאות המנסרה ($\theta_{2a} + \theta_{2b} = A$, סטייה כוללת $D = \theta_{1a} + \theta_{1b} - A$) והטלת קרן פרקסיאלית ($x = d\tan\theta_2 = d_{\mathrm{app}}\tan\theta_1$).
+          - kind: manipulation
+            text: >-
+              (1) **סטייה מינימלית במנסרה:** מהפיכות הקרניים, הסטייה המינימלית מתקבלת סימטרית כאשר $\theta_{1a} = \theta_{1b} \equiv \theta_1$ ו-$\theta_{2a} = \theta_{2b} = A/2$. אז הסטייה הכוללת היא $D_{\min} = 2\theta_1 - A \implies \theta_1 = (A + D_{\min})/2$. הפעלת חוק סנל $1\cdot\sin\theta_1 = n\sin(A/2)$ נותנת ישירות:
+              $n = \dfrac{\sin\!\big((A + D_{\min})/2\big)}{\sin(A/2)}$.
+              (2) **עומק מדומה פרקסיאלי:** קרן היוצאת מהמטבע בעומק $d$ ובזווית $\theta_2$ פוגעת בפני המים ב-$x = d\tan\theta_2$ ויוצאת לאוויר ב-$\theta_1$. הארכה לאחור חותכת את האנך ב-$d_{\mathrm{app}} = x/\tan\theta_1 = d\tan\theta_2/\tan\theta_1$. בזוויות קטנות ($\tan\theta \approx \sin\theta$), חוק סנל $\sin\theta_2/\sin\theta_1 = n_1/n_{\mathrm{w}}$ נותן $d_{\mathrm{app}} = d\,(n_1/n_{\mathrm{w}})$.
+          - kind: substitution
+            text: >-
+              - עבור $n = 1.50$, $A = 60.0^\circ$: $\theta_1 = \arcsin(0.750) = 48.59^\circ \implies D_{\min} = 37.18^\circ$.
+              - עבור $n = 1.52$, $A = 60.0^\circ$: $\sin\theta_1 = (1.52)(0.500) = 0.760 \implies \theta_1 = 49.46^\circ \implies D_{\min} = 2(49.46^\circ) - 60.0^\circ = 38.93^\circ$ — אור כחול מוסט ב-$\Delta D_{\min} = 1.75^\circ$ יותר מאור אדום!
+              - עומק מדומה למטבע: $d_{\mathrm{app}} = (1.20\,\mathrm{m})(1.000 / 1.333) = 0.900\,\mathrm{m}$.
+          - kind: result
+            text: >-
+              (1) $n = \sin((A + D_{\min})/2)/\sin(A/2)$; $D_{\min}$ עולה מ-$37.18^\circ$ ($n = 1.50$) אל $38.93^\circ$ ($n = 1.52$), $\Delta D_{\min} = 1.75^\circ$; (2) $d_{\mathrm{app}} = d(n_1/n_{\mathrm{w}}) = 0.900\,\mathrm{m}$.
+        rubric:
+          - text: >-
+              גוזר $n = \sin((A + D_{\min})/2)/\sin(A/2)$ בצורה נקייה ומחשב $D_{\min}(1.52) = 38.93^\circ$ ($\Delta D_{\min} = 1.75^\circ$).
+            weight: 4
+          - text: >-
+              גוזר $d_{\mathrm{app}} = d(n_1/n_{\mathrm{w}})$ מגאומטריית קרניים בזוויות קטנות ומחשב $0.900\,\mathrm{m}$.
+            weight: 4
+
+      - label: ד
+        type: open
+        points: 8
+        objectives: [OBJ-17.1-1, OBJ-17.1-3]
+        prompt: >-
+          (1) באמצעות פריסת האטמוספרה המדברית לשכבות אופקיות דקיקות $n(y_1), n(y_2), \dots$, הוכיחו כי שבירה רציפה משמרת את $n(y)\sin\theta(y) = n_0\sin\theta_0$ לאורך קרן מתעקלת, וחשבו את זווית השקיעה המרבית $\alpha_{\max} = 90^\circ - \theta_{0,\mathrm{min}}$ מתחת לאופק שבה אור שמיים עדיין מתעקל בחלקות כלפי מעלה מעל האספלט ($n_0 = 1.00029$, $n_{\mathrm{g}} = 1.00020$).
+          (2) **שלוש בדיקות גבולות:** אמתו את גבול אפס-הניגודיות של כל שלוש המערכות: (i) $n \to 1$ עבור $D_{\min}$ במנסרה, (ii) $n_{\mathrm{w}} \to 1$ עבור $d_{\mathrm{app}}$, ו-(iii) $n_{\mathrm{g}} \to n_0$ עבור זווית המיראז׳ $\alpha_{\max}$.
+        solution:
+          - kind: law
+            text: >-
+              התאמת פאזה רב-שכבתית $n(y_1)\sin\theta_1 = n(y_2)\sin\theta_2 = \dots \implies n(y)\sin\theta(y) = \mathrm{const}$ בגבול הרצף $\Delta y \to 0$.
+          - kind: manipulation
+            text: >-
+              (1) בין כל שתי פרוסות אופקיות סמוכות בעובי $\Delta y$, התאמת פאזה כופה $n(y_k)\sin\theta_k = n(y_{k+1})\sin\theta_{k+1}$. בגבול $\Delta y \to 0$ הופכת המכפלה $n(y)\sin\theta(y) = n_0\sin\theta_0$ לאינווריאנט מדויק לאורך כל המסלול העקום. הקרן היורדת התלולה ביותר שעדיין נמנעת מפגיעה באספלט הופכת אופקית ($\theta = 90^\circ$, $\sin\theta = 1$) בדיוק ב-$y = 0$, ומניבה:
+              $n_0\sin\theta_{0,\mathrm{min}} = n_{\mathrm{g}} \implies \sin\theta_{0,\mathrm{min}} = \dfrac{n_{\mathrm{g}}}{n_0}, \qquad \alpha_{\max} = \arccos\!\left(\dfrac{n_{\mathrm{g}}}{n_0}\right)$.
+          - kind: substitution
+            text: >-
+              $\dfrac{n_{\mathrm{g}}}{n_0} = \dfrac{1.00020}{1.00029} = 0.99991003 \implies \theta_{0,\mathrm{min}} = 89.23^\circ$ ו-$\alpha_{\max} = 90^\circ - 89.23^\circ = 0.77^\circ$ ($0.0134\,\mathrm{rad}$).
+          - kind: limit
+            text: >-
+              (2) **שלוש בדיקות גבול באפס ניגודיות:**
+              - (i) **מנסרה ($n \to 1$):** $\sin((A + D_{\min})/2) \to \sin(A/2) \implies D_{\min} \to 0^\circ$ (אין ניגודיות זכוכית, אפס סטייה!).
+              - (ii) **עומק מדומה ($n_{\mathrm{w}} \to 1$):** $d_{\mathrm{app}} = d(1/n_{\mathrm{w}}) \to d = 1.20\,\mathrm{m}$ (המטבע נראה בדיוק בעומקו האמיתי!).
+              - (iii) **מיראז׳ ($n_{\mathrm{g}} \to n_0$):** $n_{\mathrm{g}}/n_0 \to 1 \implies \alpha_{\max} = \arccos(1) = 0^\circ$ (אוויר אחיד יוצר קרניים ישרות ואפס מיראז׳!).
+          - kind: result
+            text: >-
+              (1) $n(y)\sin\theta(y) = \mathrm{const}$, המניב $\theta_{0,\mathrm{min}} = 89.23^\circ$ ו-$\alpha_{\max} = 0.77^\circ$; (2) $n \to 1 \implies D_{\min} \to 0$, $n_{\mathrm{w}} \to 1 \implies d_{\mathrm{app}} \to d$, $n_{\mathrm{g}} \to n_0 \implies \alpha_{\max} \to 0$.
+        rubric:
+          - text: >-
+              גוזר את האינווריאנט הרציף $n(y)\sin\theta(y) = \mathrm{const}$ מפרוסות מקבילות דקות ומחשב $\alpha_{\max} = 0.77^\circ$.
+            weight: 4
+          - text: >-
+              מאמת את כל שלושת גבולות אפס-הניגודיות ($D_{\min} \to 0$, $d_{\mathrm{app}} \to d$, $\alpha_{\max} \to 0$).
+            weight: 4

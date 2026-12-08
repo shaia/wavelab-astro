@@ -1,0 +1,379 @@
+# Lesson 18.1 workbook (Fresnel equations and the Brewster angle).
+# Practice items adapt WaveLab's problem set (plans/part-06-interfaces.md §5.2);
+# challenge problems are adapted from MIT 8.03SC Physics III: Vibrations and Waves (OCW, Fall 2016).
+# Ids, levels, qualitative flags, objectives and solution step kinds match the Hebrew workbook identically.
+lang: en
+lesson: '18.1'
+practice:
+  - id: W-18.1-01
+    level: basic
+    qualitative: true
+    objectives: [OBJ-18.1-1, OBJ-18.1-2]
+    prompt: >-
+      **Maxwell's tangential boundary conditions and sign-convention hygiene (Hecht vs Griffiths):**
+      (a) For an $s$-polarized plane wave ($\mathbf{E} \parallel \hat{\mathbf{y}}$) meeting a flat nonmagnetic interface at $z = 0$, start from continuity of tangential $E_y$ and tangential $H_x$ (using $|\mathbf{H}| = (n/Z_0)|\mathbf{E}|$) to derive $r_s = \dfrac{n_1\cos\theta_1 - n_2\cos\theta_2}{n_1\cos\theta_1 + n_2\cos\theta_2}$ and $t_s = 1 + r_s$.
+      (b) At normal incidence ($\theta_1 = 0^\circ$) from air ($1.00$) onto glass ($1.50$), WaveLab (Hecht) gives $r_s(0) = -0.200$ and $r_p(0) = +0.200$, whereas Griffiths gives $r_p(0) = -0.200$. Explain in two crisp sentences why both books describe the exact same physical reflected wave and agree identically on $R_p$, $T_p$, and $\theta_B$.
+    answer: >-
+      (a) Continuity of $E_y$ gives $1 + r_s = t_s$, and continuity of $H_x$ gives $n_1\cos\theta_1(1 - r_s) = n_2\cos\theta_2\,t_s$; eliminating $t_s$ yields $r_s = (n_1\cos\theta_1 - n_2\cos\theta_2)/(n_1\cos\theta_1 + n_2\cos\theta_2)$ and $t_s = 2n_1\cos\theta_1/(n_1\cos\theta_1 + n_2\cos\theta_2) = 1 + r_s$. (b) Hecht and Griffiths simply draw the reference arrow for the reflected in-plane vector $\mathbf{E}_{r,p}$ in opposite directions, flipping the overall algebraic sign of $r_p$ ($r_p^{\mathrm{Griffiths}} = -r_p^{\mathrm{Hecht}}$); every physical observable ($R_p = |r_p|^2$, $T_p$, $\theta_B$, and the 3D vector $\mathbf{E}_r$) is $100\%$ identical!
+    solution:
+      - kind: law
+        text: >-
+          Tangential continuity of $\mathbf{E}$ and $\mathbf{H}$ at $z = 0$ in source-free nonmagnetic media ($\mu = \mu_0$), with $\mathbf{H} = (n/Z_0)(\hat{\mathbf{k}}\times\mathbf{E})$.
+      - kind: manipulation
+        text: >-
+          (a) **Derivation of $r_s$ and $t_s$:**
+          All three electric fields point along $+\hat{\mathbf{y}}$ and share the identical boundary phase $e^{\ii(k_x x - \omega t)}$, so $E_y$ continuity gives:
+          $E_i + E_r = E_t \implies 1 + r_s = t_s$.
+          Using $\hat{\mathbf{k}}_i = (\sin\theta_1, 0, \cos\theta_1)$, $\hat{\mathbf{k}}_r = (\sin\theta_1, 0, -\cos\theta_1)$, and $\hat{\mathbf{k}}_t = (\sin\theta_2, 0, \cos\theta_2)$, crossing with $\hat{\mathbf{y}}$ yields $H_{i,x} = -(n_1/Z_0)E_i\cos\theta_1$, $H_{r,x} = +(n_1/Z_0)E_r\cos\theta_1$, and $H_{t,x} = -(n_2/Z_0)E_t\cos\theta_2$.
+          Equating $H_{i,x} + H_{r,x} = H_{t,x}$ and dividing by $-E_i/Z_0$ gives $n_1\cos\theta_1(1 - r_s) = n_2\cos\theta_2\,t_s$.
+          Substituting $t_s = 1 + r_s$: $(n_1\cos\theta_1 + n_2\cos\theta_2)r_s = n_1\cos\theta_1 - n_2\cos\theta_2$, hence $r_s = \dfrac{n_1\cos\theta_1 - n_2\cos\theta_2}{n_1\cos\theta_1 + n_2\cos\theta_2}$ and $t_s = \dfrac{2n_1\cos\theta_1}{n_1\cos\theta_1 + n_2\cos\theta_2}$.
+      - kind: reasoning
+        text: >-
+          (b) **Why Hecht and Griffiths differ only by an overall sign on $r_p$:**
+          At $\theta_1 = 0^\circ$, the physical reflected electric field $\mathbf{E}_r$ points opposite to $\mathbf{E}_i$ (a $\pi$ flip). Hecht defines the positive $p$-reflected reference arrow $\hat{\mathbf{e}}_{r,p}$ already pointing opposite to $\hat{\mathbf{e}}_{i,p}$ at $\theta_1 = 0^\circ$, so $r_p(0) = +0.200$ yields $\mathbf{E}_r = (+0.200)\hat{\mathbf{e}}_{r,p} = -0.200\,\mathbf{E}_i$; Griffiths aligns $\hat{\mathbf{e}}_{r,p}$ with $\hat{\mathbf{e}}_{i,p}$, so $r_p(0) = -0.200$ yields the **exact same** 3D vector $-0.200\,\mathbf{E}_i$! Squaring ($R_p = |r_p|^2$) or setting $r_p = 0$ ($\theta_B$) is completely blind to that overall minus sign.
+      - kind: result
+        text: >-
+          (a) $r_s = (n_1\cos\theta_1 - n_2\cos\theta_2)/(n_1\cos\theta_1 + n_2\cos\theta_2)$, $t_s = 1 + r_s$; (b) opposite reference arrows for $\mathbf{E}_{r,p}$ flip only the scalar sign of $r_p$, leaving $\mathbf{E}_r$, $R_p$, $T_p$, and $\theta_B$ unchanged.
+
+  - id: W-18.1-02
+    level: basic
+    qualitative: true
+    objectives: [OBJ-18.1-4]
+    prompt: >-
+      **The Module 10 string-junction dictionary (double inversion unveiled):**
+      (a) Write down the normal-incidence Fresnel coefficients $r_s(0)$, $t_s(0)$, $R(0)$, and $T(0)$ alongside Module 10's string-junction formulas ($r, t, R, T$ in terms of $Z_1, Z_2$), showing the letter-for-letter map $Z_j \leftrightarrow n_j$.
+      (b) Explain why $n_j$ sits in $Z_j$'s slot even though the electromagnetic wave impedance is $Z_{\mathrm{EM},j} = Z_0 / n_j$ (inversely proportional to $n_j$), and verify the two mechanical extreme limits — fixed end ($Z_2 \to \infty \leftrightarrow n_2 \to \infty$) and free end ($Z_2 \to 0 \leftrightarrow n_2 \to 0$).
+    answer: >-
+      (a) $r_s(0) = (n_1 - n_2)/(n_1 + n_2) \leftrightarrow (Z_1 - Z_2)/(Z_1 + Z_2)$, $t_s(0) = 2n_1/(n_1 + n_2) \leftrightarrow 2Z_1/(Z_1 + Z_2)$, $R = |r|^2$, $T = (n_2/n_1)|t|^2 \leftrightarrow (Z_2/Z_1)|t|^2$. (b) Double inversion: $E$ is voltage/force-like (conjugate to velocity-like string displacement $y$), giving $r_E = (Z_{\mathrm{EM},2} - Z_{\mathrm{EM},1})/(Z_{\mathrm{EM},2} + Z_{\mathrm{EM},1})$, and substituting $Z_{\mathrm{EM}} = Z_0/n$ inverts the ratio back into $(n_1 - n_2)/(n_1 + n_2)$! As $n_2 \to \infty$ (fixed end): $r_s \to -1, t_s \to 0, R \to 1$; as $n_2 \to 0$ (free end): $r_s \to +1, t_s \to 2, R \to 1$.
+    solution:
+      - kind: law
+        text: >-
+          Module 10 string junction $r_y = (Z_1 - Z_2)/(Z_1 + Z_2), t_y = 2Z_1/(Z_1 + Z_2), T = (Z_2/Z_1)t_y^2$ versus normal-incidence EM reflection $r_E = (Z_{\mathrm{EM},2} - Z_{\mathrm{EM},1})/(Z_{\mathrm{EM},2} + Z_{\mathrm{EM},1})$ with $Z_{\mathrm{EM}} = Z_0/n$.
+      - kind: manipulation
+        text: >-
+          (a) **Term-by-term map ($Z_j \longleftrightarrow n_j$):**
+          - Reflection: $r_s(0) = \dfrac{n_1 - n_2}{n_1 + n_2} \longleftrightarrow r = \dfrac{Z_1 - Z_2}{Z_1 + Z_2}$;
+          - Transmission: $t_s(0) = \dfrac{2 n_1}{n_1 + n_2} = 1 + r_s(0) \longleftrightarrow t = \dfrac{2 Z_1}{Z_1 + Z_2} = 1 + r$;
+          - Power: $R = |r_s|^2$ and $T = \dfrac{n_2}{n_1}|t_s|^2 \longleftrightarrow T = \dfrac{Z_2}{Z_1}|t|^2$, both satisfying $R + T = 1$ identically!
+      - kind: reasoning
+        text: >-
+          (b) **Why two inversions cancel:**
+          First, swapping from the velocity-like variable ($y$ on a string, or $H$ in EM) to the force/voltage-like variable ($F$ on a string, or $E$ in EM) reverses the reflection sign: $r_E = -r_H = (Z_{\mathrm{EM},2} - Z_{\mathrm{EM},1})/(Z_{\mathrm{EM},2} + Z_{\mathrm{EM},1})$. Second, for nonmagnetic optics $\mu = \mu_0$, $Z_{\mathrm{EM},j} = Z_0/n_j$ inverts $n_j$. Combining both inversions yields $\dfrac{1/n_2 - 1/n_1}{1/n_2 + 1/n_1} = \dfrac{n_1 - n_2}{n_1 + n_2}$!
+          - **Fixed-end limit ($n_2 \to \infty$, i.e. $Z_{\mathrm{EM},2} \to 0$, ideal conductor):** $r_s \to -1$ ($\pi$ flip), $t_s \to 0$ (clamped $E = 0$), $R \to 1$.
+          - **Free-end limit ($n_2 \to 0$, i.e. $Z_{\mathrm{EM},2} \to \infty$):** $r_s \to +1$ ($0$ shift), $t_s \to 2$ (double surface field), $R \to 1, T = (n_2/n_1)4 \to 0$!
+      - kind: result
+        text: >-
+          (a) $Z_j \leftrightarrow n_j$ maps $r, t, R, T$ verbatim; (b) double inversion ($E$ vs $y$ and $Z_{\mathrm{EM}} = Z_0/n$) explains the map, and $n_2 \to \infty, 0$ reproduce fixed and free ends exactly.
+
+  - id: W-18.1-03
+    level: basic
+    qualitative: true
+    objectives: [OBJ-18.1-5]
+    prompt: >-
+      **Brewster's angle via oscillating dipoles — and why $T_p(\theta_B) = 100\%$:**
+      (a) Explain microscopically why $p$-polarized reflection vanishes when $\theta_1 + \theta_2 = 90^\circ$ ($\tan\theta_B = n_2/n_1$), and refute the misconception "at Brewster's angle no $p$-polarized light is transmitted."
+      (b) Using the exact same dipole radiation pattern $I(\psi) \propto \sin^2\psi$, explain why $s$-polarized light **never** has a Brewster angle at any nonmagnetic dielectric interface ($n_1 \neq n_2$).
+    answer: >-
+      (a) Transmitted $\mathbf{E}_{t,p} \perp \mathbf{k}_t$ drives medium-2 dipoles along an axis that aligns directly with $\mathbf{k}_r$ when $\theta_1 + \theta_2 = 90^\circ$; since a dipole radiates zero along its own axis ($\sin^2 0 = 0$), $R_p = 0$, and lossless energy balance $R_p + T_p = 1$ forces $T_p = 100\%$ (maximal transmission, not zero!). (b) For $s$-polarization, dipoles oscillate perpendicular to the plane of incidence ($\psi = 90^\circ$ to $\mathbf{k}_r$ at EVERY angle!), so $\sin^2 90^\circ = 1$ and they always radiate strongly toward $\mathbf{k}_r$ ($R_s > 0$ for all $\theta_1$).
+    solution:
+      - kind: law
+        text: >-
+          Electric dipole radiation intensity $I(\psi) \propto \sin^2\psi$ ($\psi$ = angle from dipole axis), transversality $\mathbf{E}_t \perp \mathbf{k}_t$, and lossless conservation $R + T = 1$.
+      - kind: reasoning
+        text: >-
+          (a) **Microscopic $p$-null and $100\%$ transmission:**
+          In medium 2, the transmitted $p$-wave drives bound electrons to oscillate along $\mathbf{E}_{t,p}$, which lies in the plane of incidence perpendicular to $\mathbf{k}_t$. Because $\mathbf{k}_r$ and $\mathbf{k}_t$ meet at angle $180^\circ - (\theta_1 + \theta_2)$, setting $\theta_1 + \theta_2 = 90^\circ$ makes $\mathbf{k}_r \perp \mathbf{k}_t$, aligning the dipole oscillation axis **strictly along $\mathbf{k}_r$** ($\psi = 0$)! A dipole cannot radiate along its own axis ($\sin^2 0 = 0$), so the reflected $p$-wave vanishes ($R_p = 0$). Because a transparent dielectric absorbs zero energy, $R_p + T_p = 1$ immediately forces **$T_p(\theta_B) = 1$ ($100\%$ transmission!)** — all of the $p$-energy enters medium 2!
+          (b) **Why $s$-polarization never vanishes:**
+          An $s$-polarized wave drives medium-2 dipoles strictly perpendicular to the plane of incidence (out of the page, along $\hat{\mathbf{y}}$). Since $\mathbf{k}_r$ always lies *inside* the plane of incidence, the angle between the $s$-dipole axis and $\mathbf{k}_r$ is locked at $\psi = 90^\circ$ for **every** $\theta_1 \in [0^\circ, 90^\circ]$! Thus $\sin^2\psi = 1$ at every angle, keeping $R_s(\theta_1) > 0$ everywhere!
+      - kind: result
+        text: >-
+          (a) At $\theta_B + \theta_2 = 90^\circ$, $p$-dipoles point along $\mathbf{k}_r$ ($\psi = 0 \implies R_p = 0, T_p = 100\%$); (b) $s$-dipoles always sit at $\psi = 90^\circ$ to $\mathbf{k}_r$, so $R_s > 0$ for all angles.
+
+  - id: W-18.1-04
+    level: basic
+    objectives: [OBJ-18.1-3, OBJ-18.1-4]
+    prompt: >-
+      **Normal-incidence reflection losses in everyday windows and lenses:**
+      (a) Compute the single-surface normal-incidence reflectance $R(0)$ and transmittance $T(0)$ in air ($n_1 = 1.000$) for water ($n = 1.333$), crown glass ($n = 1.500$), and polycarbonate eyeglass plastic ($n = 1.590$).
+      (b) Compute the single-pass incoherent transmission $(1 - R)^m$ through (i) an uncoated polycarbonate eyeglass lens ($m = 2$ surfaces) and (ii) an uncoated double-glazed crown-glass window ($2$ panes $\implies m = 4$ air–glass surfaces), explaining why multi-element camera lenses require anti-reflection coatings (Chapter 24)!
+    answer: >-
+      (a) Water: $R = 2.04\%, T = 97.96\%$; crown glass: $R = 4.00\%, T = 96.00\%$; polycarbonate: $R = 5.19\%, T = 94.81\%$. (b) Single polycarbonate lens ($2$ faces): $T = (0.9481)^2 = 89.9\%$ ($10.1\%$ lost!); double-glazed glass window ($4$ faces): $T = (0.9600)^4 = 84.9\%$ ($15.1\%$ lost!).
+    solution:
+      - kind: law
+        text: >-
+          Normal-incidence reflectance $R(0) = [(n_1 - n_2)/(n_1 + n_2)]^2$, $T(0) = 1 - R(0)$, and single-pass transmission across $m$ identical interfaces $T_m = (1 - R)^m$.
+      - kind: substitution
+        text: >-
+          (a) **Single-surface values ($n_1 = 1.000$):**
+          - **Water ($n = 1.333$):** $R = (0.333/2.333)^2 = 0.02037 = 2.04\%$, $T = 97.96\%$.
+          - **Crown glass ($n = 1.500$):** $R = (0.500/2.500)^2 = 0.0400 = 4.00\%$, $T = 96.00\%$.
+          - **Polycarbonate ($n = 1.590$):** $R = (0.590/2.590)^2 = 0.05189 = 5.19\%$, $T = 94.81\%$.
+          (b) **Multi-surface single-pass losses:**
+          - **(i) Uncoated polycarbonate lens ($m = 2$):** $T_2 = (0.94811)^2 = 0.8989 = \mathbf{89.9\%}$ (over $10\%$ reflected as annoying ghost images!).
+          - **(ii) Uncoated double-glazed glass window ($m = 4$):** $T_4 = (0.9600)^4 = 0.8493 = \mathbf{84.9\%}$ ($15.1\%$ lost — and a $10$-element camera lens with $20$ uncoated glass surfaces would transmit only $0.96^{20} = 44.2\%$, losing over half the light!).
+      - kind: result
+        text: >-
+          (a) Water $2.04\%$, glass $4.00\%$, polycarbonate $5.19\%$; (b) polycarbonate lens $89.9\%$, double-glazed glass window $84.9\%$ (motivating Chapter 24's anti-reflection coatings!).
+
+  - id: W-18.1-05
+    level: mid
+    qualitative: true
+    objectives: [OBJ-18.1-6]
+    prompt: >-
+      **The $0$ vs $\pi$ reflected phase-shift ledger — external, internal, and soap-bubble preview:**
+      (a) Using WaveLab's (Hecht) convention, fill out the complete reflected phase-shift table ($\arg r_s$ and $\arg r_p$, each $0$ or $\pi$) for both **external** ($n_1 < n_2$, across $0 < \theta_1 < \theta_B$ and $\theta_B < \theta_1 < 90^\circ$) and **internal** ($n_1 > n_2$, across $0 < \theta_1 < \theta_B$ and $\theta_B < \theta_1 < \theta_c$) lossless reflection.
+      (b) A soap bubble ($n = 1.33$) in air drains at its very top until its thickness is $d \ll \lambda$ (nearly zero path-length difference between front and back reflections). Using your ledger, explain why the top of the soap bubble turns **jet black** in reflected light right before it pops!
+    answer: >-
+      (a) External ($n_1 < n_2$): $\arg r_s = \pi$ everywhere; Hecht $\arg r_p = 0$ for $\theta_1 < \theta_B$ and jumps to $\pi$ for $\theta_1 > \theta_B$. Internal ($n_1 > n_2$, below $\theta_c$): $\arg r_s = 0$ everywhere; Hecht $\arg r_p = \pi$ for $\theta_1 < \theta_B$ and jumps to $0$ for $\theta_B < \theta_1 < \theta_c$. (b) At the soap film, front reflection (air $\to$ soap, external) flips the field by $\pi$, whereas back reflection (soap $\to$ air, internal) has $0$ shift; when $d \ll \lambda$, the two equal-magnitude echoes arrive $\pi$ out of phase and cancel destructively to black!
+    solution:
+      - kind: law
+        text: >-
+          Below $\theta_c$, $r_s = -\sin(\theta_1 - \theta_2)/\sin(\theta_1 + \theta_2)$ and $r_p = \tan(\theta_1 - \theta_2)/\tan(\theta_1 + \theta_2)$ (Hecht convention) are purely real, so $r > 0 \implies \arg r = 0$ and $r < 0 \implies \arg r = \pi$.
+      - kind: reasoning
+        text: >-
+          (a) **Sign analysis on every interval:**
+          - **External ($n_1 < n_2 \implies \theta_1 > \theta_2$, $\theta_1 - \theta_2 > 0$):** $\sin(\theta_1 - \theta_2) > 0$ makes $r_s < 0$ (**$\pi$ shift**) at every angle! For $r_p$, $\tan(\theta_1 - \theta_2) > 0$, while $\tan(\theta_1 + \theta_2)$ is positive for $\theta_1 < \theta_B$ ($\theta_1 + \theta_2 < 90^\circ \implies r_p > 0, \arg = 0$) and negative for $\theta_1 > \theta_B$ ($\theta_1 + \theta_2 > 90^\circ \implies r_p < 0, \arg = \pi$)!
+          - **Internal ($n_1 > n_2, \theta_1 < \theta_c \implies \theta_1 < \theta_2$, $\theta_1 - \theta_2 < 0$):** $\sin(\theta_1 - \theta_2) < 0$ makes $r_s > 0$ (**$0$ shift**) everywhere below $\theta_c$! For $r_p$, $\tan(\theta_1 - \theta_2) < 0$, so $r_p < 0$ ($\arg = \pi$) for $\theta_1 < \theta_B$ and $r_p > 0$ ($\arg = 0$) for $\theta_B < \theta_1 < \theta_c$!
+          (b) **Why an ultrathin soap film reflects black:**
+          At near-normal viewing, the front air $\to$ soap bounce is external ($\pi$ phase flip, $r_1 = -0.142$) while the back soap $\to$ air bounce is internal ($0$ phase shift, $r_2 = +0.142$). As $d \to 0$, the round-trip optical path phase $4\pi n d/\lambda \to 0$, so the two reflections superpose with net phase difference $\pi$ — cancelling destructively to darkness! (Notice why the misconception "every reflection flips by $\pi$" would falsely predict a *bright* white film!)
+      - kind: result
+        text: >-
+          (a) External: $r_s \to \pi$, Hecht $r_p: 0 \to \pi$ across $\theta_B$; internal ($<\theta_c$): $r_s \to 0$, Hecht $r_p: \pi \to 0$ across $\theta_B$; (b) opposite phase shifts ($\pi$ front, $0$ back) cause complete destructive cancellation as $d \ll \lambda$.
+
+  - id: W-18.1-06
+    level: mid
+    objectives: [OBJ-18.1-2, OBJ-18.1-3]
+    prompt: >-
+      **Steep oblique external incidence past Brewster's angle ($70^\circ$ air $\to$ glass):**
+      Unpolarized light in air ($n_1 = 1.00$) strikes flat crown glass ($n_2 = 1.50$) at steep incidence $\theta_1 = 70.0^\circ$ (well past $\theta_B = 56.3^\circ$).
+      (a) Compute $\theta_2$ and all four Fresnel amplitude coefficients ($r_s, t_s, r_p, t_p$ in Hecht's convention), noting that **both** $r_s$ and $r_p$ are now negative!
+      (b) Compute $R_s, T_s, R_p, T_p$ (verifying $R + T = 1$), the unpolarized reflectance $R_{\mathrm{unpol}}$, and the reflected degree of linear polarization $P = (R_s - R_p)/(R_s + R_p)$.
+    answer: >-
+      (a) $\theta_2 = 38.79^\circ$, $r_s = -0.5474$, $t_s = 0.4526$, $r_p = -0.2061$, $t_p = 0.5292$ (both $r_s, r_p < 0$ past $\theta_B$!). (b) Flux factor $= 3.418$; $R_s = 30.0\%, T_s = 70.0\%$; $R_p = 4.25\%, T_p = 95.75\%$; $R_{\mathrm{unpol}} = 17.1\%$; $P = 75.2\%$.
+    solution:
+      - kind: law
+        text: >-
+          Snell's law $n_1\sin\theta_1 = n_2\sin\theta_2$, Fresnel amplitudes (Hecht), $R = |r|^2$, $T = [(n_2\cos\theta_2)/(n_1\cos\theta_1)]|t|^2$, and $P = |R_s - R_p|/(R_s + R_p)$.
+      - kind: substitution
+        text: >-
+          (a) **Refraction angle and amplitudes ($\theta_1 = 70.0^\circ$, $\sin 70^\circ = 0.93969$, $\cos 70^\circ = 0.34202$):**
+          - $\sin\theta_2 = 0.93969 / 1.50 = 0.62646 \implies \theta_2 = 38.79^\circ$, $\cos\theta_2 = 0.77945$.
+          - $n_1\cos\theta_1 = 0.34202$, $n_2\cos\theta_2 = 1.16918$, $n_2\cos\theta_1 = 0.51303$, $n_1\cos\theta_2 = 0.77945$.
+          - $r_s = \dfrac{0.34202 - 1.16918}{0.34202 + 1.16918} = -0.5474$, $\;t_s = 1 + r_s = 0.4526$.
+          - $r_p = \dfrac{0.51303 - 0.77945}{0.51303 + 0.77945} = -0.2061$, $\;t_p = \dfrac{2(0.34202)}{1.29248} = 0.5292$.
+          (b) **Power balance and polarization degree:**
+          - Flux factor: $F = \dfrac{1.16918}{0.34202} = 3.4184$.
+          - $R_s = (-0.5474)^2 = \mathbf{29.96\%}$, $\;T_s = (3.4184)(0.4526)^2 = \mathbf{70.04\%}$ ($R_s + T_s = 100.00\%$!).
+          - $R_p = (-0.2061)^2 = \mathbf{4.25\%}$, $\;T_p = (3.4184)(0.5292)^2 = \mathbf{95.75\%}$ ($R_p + T_p = 100.00\%$!).
+          - $R_{\mathrm{unpol}} = \tfrac{1}{2}(29.96 + 4.25) = \mathbf{17.1\%}$, and $P = \dfrac{29.96 - 4.25}{29.96 + 4.25} = \mathbf{75.2\%}$ (down from $100\%$ at $\theta_B = 56.3^\circ$ as $R_p$ rebounds toward grazing!).
+      - kind: result
+        text: >-
+          (a) $\theta_2 = 38.79^\circ$, $r_s = -0.5474, t_s = 0.4526, r_p = -0.2061, t_p = 0.5292$; (b) $R_s = 30.0\%, T_s = 70.0\%, R_p = 4.25\%, T_p = 95.75\%, R_{\mathrm{unpol}} = 17.1\%, P = 75.2\%$.
+
+  - id: W-18.1-07
+    level: mid
+    objectives: [OBJ-18.1-3, OBJ-18.1-6]
+    prompt: >-
+      **Submerged glass-to-water internal boundary ($1.50 \to 1.333$ at $40.0^\circ$):**
+      A beam inside an underwater crown-glass viewport ($n_1 = 1.50$) approaches the flat glass–water boundary ($n_2 = 1.333$) at $\theta_1 = 40.0^\circ$.
+      (a) Verify that $40.0^\circ$ lies just below the internal Brewster angle $\theta_{B,\mathrm{int}}$ and well below the critical angle $\theta_c$; compute $\theta_2$ and all four Fresnel amplitudes ($r_s, t_s, r_p, t_p$).
+      (b) Compute the flux factor and $R_s, T_s, R_p, T_p$, verifying $R + T = 1$ even though both $t_s, t_p > 1$, and state the reflected polarization degree $P$.
+    answer: >-
+      (a) $\theta_{B,\mathrm{int}} = 41.63^\circ$, $\theta_c = 62.71^\circ$; $\theta_2 = 46.33^\circ$, $r_s = +0.1105$, $t_s = 1.1105$, $r_p = -0.0071$, $t_p = 1.1173$. (b) Flux factor $= 0.8010$; $R_s = 1.22\%, T_s = 98.78\%$; $R_p = 0.005\%, T_p = 99.995\%$; $P = 99.2\%$ (almost pure $s$-polarization since $40^\circ$ is right beside $\theta_{B,\mathrm{int}} = 41.6^\circ$!).
+    solution:
+      - kind: law
+        text: >-
+          $\theta_{B,\mathrm{int}} = \arctan(n_2/n_1)$, $\theta_c = \arcsin(n_2/n_1)$, Snell's law, Fresnel formulas, and flux factor $(n_2\cos\theta_2)/(n_1\cos\theta_1)$.
+      - kind: substitution
+        text: >-
+          (a) **Angles and amplitudes:**
+          - $\theta_{B,\mathrm{int}} = \arctan(1.333/1.50) = 41.63^\circ$, $\;\theta_c = \arcsin(1.333/1.50) = 62.71^\circ$ (so $40.0^\circ < \theta_{B,\mathrm{int}} < \theta_c$).
+          - $\sin\theta_2 = (1.50/1.333)\sin 40.0^\circ = 0.7233 \implies \theta_2 = 46.33^\circ$; $\cos\theta_1 = 0.76604$, $\cos\theta_2 = 0.69051$.
+          - $n_1\cos\theta_1 = 1.1491$, $n_2\cos\theta_2 = 0.9204$, $n_2\cos\theta_1 = 1.0211$, $n_1\cos\theta_2 = 1.0358$.
+          - $r_s = \dfrac{1.1491 - 0.9204}{1.1491 + 0.9204} = +0.1105$ ($0$ shift!), $\;t_s = 1.1105 > 1$.
+          - $r_p = \dfrac{1.0211 - 1.0358}{1.0211 + 1.0358} = -0.0071$, $\;t_p = \dfrac{2(1.1491)}{2.0569} = 1.1173 > 1$.
+          (b) **Power balance:**
+          - Flux factor: $F = \dfrac{0.9204}{1.1491} = 0.8010$.
+          - $R_s = (0.1105)^2 = \mathbf{1.22\%}$, $\;T_s = (0.8010)(1.1105)^2 = \mathbf{98.78\%}$ ($R_s + T_s = 100.00\%$!).
+          - $R_p = (-0.0071)^2 = \mathbf{0.005\%}$, $\;T_p = (0.8010)(1.1173)^2 = \mathbf{99.995\%}$ ($R_p + T_p = 100.00\%$!).
+          - $P = \dfrac{1.220 - 0.005}{1.220 + 0.005} = \mathbf{99.2\%}$!
+      - kind: result
+        text: >-
+          (a) $\theta_{B,\mathrm{int}} = 41.63^\circ, \theta_c = 62.71^\circ, \theta_2 = 46.33^\circ, r_s = +0.1105, t_s = 1.1105, r_p = -0.0071, t_p = 1.1173$; (b) $F = 0.8010, R_s = 1.22\%, T_s = 98.78\%, R_p = 0.005\%, T_p = 99.995\%, P = 99.2\%$.
+
+  - id: W-18.1-08
+    level: bagrut
+    objectives: [OBJ-18.1-1, OBJ-18.1-2]
+    prompt: >-
+      **Deriving $r_p, t_p$ from Maxwell's boundary conditions and proving Fresnel's trigonometric forms:**
+      (a) For a $p$-polarized plane wave ($\mathbf{H} \parallel \hat{\mathbf{y}}$, $\mathbf{E}$ in the $xz$-plane) in Hecht's convention, write the continuity equations for tangential $H_y$ and tangential $E_x$ at $z = 0$ and solve them explicitly to derive $r_p = \dfrac{n_2\cos\theta_1 - n_1\cos\theta_2}{n_2\cos\theta_1 + n_1\cos\theta_2}$ and $t_p = \dfrac{2 n_1\cos\theta_1}{n_2\cos\theta_1 + n_1\cos\theta_2}$.
+      (b) Using Snell's law $n_2/n_1 = \sin\theta_1/\sin\theta_2$ (for real angles below $\theta_c$), convert $r_s$ and $r_p$ into Fresnel's famous pure-angle forms $r_s = -\dfrac{\sin(\theta_1 - \theta_2)}{\sin(\theta_1 + \theta_2)}$ and $r_p = \dfrac{\tan(\theta_1 - \theta_2)}{\tan(\theta_1 + \theta_2)}$, verifying directly that $r_p = 0$ when $\theta_1 + \theta_2 = 90^\circ$!
+    answer: >-
+      (a) Continuity of $H_y$ gives $n_1(1 + r_p) = n_2 t_p$ and continuity of $E_x$ gives $\cos\theta_1(1 - r_p) = \cos\theta_2\,t_p$; eliminating $t_p$ yields $r_p = (n_2\cos\theta_1 - n_1\cos\theta_2)/(n_2\cos\theta_1 + n_1\cos\theta_2)$ and $t_p = 2 n_1\cos\theta_1/(n_2\cos\theta_1 + n_1\cos\theta_2)$. (b) Substituting $n_2/n_1 = \sin\theta_1/\sin\theta_2$ and angle-sum identities yields $r_s = -\sin(\theta_1 - \theta_2)/\sin(\theta_1 + \theta_2)$ and $r_p = \tan(\theta_1 - \theta_2)/\tan(\theta_1 + \theta_2)$, which vanishes at $\theta_1 + \theta_2 = 90^\circ$ where $\tan 90^\circ \to \infty$!
+    solution:
+      - kind: law
+        text: >-
+          Tangential continuity of $H_y$ and $E_x$ at $z = 0$ for TM ($p$) polarization (Hecht arrows), Snell's law $n_2/n_1 = \sin\theta_1/\sin\theta_2$, and $\sin(\alpha \pm \beta) = \sin\alpha\cos\beta \pm \cos\alpha\sin\beta$.
+      - kind: manipulation
+        text: >-
+          (a) **Deriving $r_p$ and $t_p$:**
+          In Hecht's convention, all three $\mathbf{H}$ vectors point along $+\hat{\mathbf{y}}$ with $H = (n/Z_0)E$, so $H_y$ continuity gives:
+          $n_1(E_i + E_r) = n_2 E_t \implies n_1(1 + r_p) = n_2 t_p$.
+          Meanwhile, the tangential $E_x$ components are $E_i\cos\theta_1$, $-E_r\cos\theta_1$ (Hecht's reflected arrow reverses $E_x$!), and $E_t\cos\theta_2$, giving:
+          $\cos\theta_1(1 - r_p) = \cos\theta_2\,t_p$.
+          Substitute $t_p = (n_1/n_2)(1 + r_p)$ into $E_x$ continuity:
+          $n_2\cos\theta_1(1 - r_p) = n_1\cos\theta_2(1 + r_p) \implies r_p = \dfrac{n_2\cos\theta_1 - n_1\cos\theta_2}{n_2\cos\theta_1 + n_1\cos\theta_2}$,
+          and $t_p = \dfrac{n_1}{n_2}(1 + r_p) = \dfrac{2 n_1\cos\theta_1}{n_2\cos\theta_1 + n_1\cos\theta_2}$!
+          (b) **Converting to pure trigonometric forms:**
+          Divide numerator and denominator of $r_s$ by $n_1$ and replace $n_2/n_1 = \sin\theta_1/\sin\theta_2$:
+          $r_s = \dfrac{\sin\theta_2\cos\theta_1 - \sin\theta_1\cos\theta_2}{\sin\theta_2\cos\theta_1 + \sin\theta_1\cos\theta_2} = -\dfrac{\sin(\theta_1 - \theta_2)}{\sin(\theta_1 + \theta_2)}$.
+          Similarly, for $r_p$:
+          $r_p = \dfrac{\sin\theta_1\cos\theta_1 - \sin\theta_2\cos\theta_2}{\sin\theta_1\cos\theta_1 + \sin\theta_2\cos\theta_2} = \dfrac{\sin(2\theta_1) - \sin(2\theta_2)}{\sin(2\theta_1) + \sin(2\theta_2)} = \dfrac{2\cos(\theta_1 + \theta_2)\sin(\theta_1 - \theta_2)}{2\sin(\theta_1 + \theta_2)\cos(\theta_1 - \theta_2)} = \dfrac{\tan(\theta_1 - \theta_2)}{\tan(\theta_1 + \theta_2)}$!
+          Right at $\theta_1 + \theta_2 = 90^\circ$, $\tan(\theta_1 + \theta_2) \to \infty$ (while $\tan(\theta_1 - \theta_2)$ is finite), driving $r_p = 0$ cleanly!
+      - kind: result
+        text: >-
+          (a) $r_p = (n_2\cos\theta_1 - n_1\cos\theta_2)/(n_2\cos\theta_1 + n_1\cos\theta_2)$, $t_p = 2n_1\cos\theta_1/(n_2\cos\theta_1 + n_1\cos\theta_2)$; (b) $r_s = -\sin(\theta_1 - \theta_2)/\sin(\theta_1 + \theta_2)$ and $r_p = \tan(\theta_1 - \theta_2)/\tan(\theta_1 + \theta_2)$.
+
+  - id: W-18.1-09
+    level: bagrut
+    objectives: [OBJ-18.1-5, OBJ-18.1-3]
+    prompt: >-
+      **Germanium ($n = 4.00$) infrared optics — huge normal reflection vs ultra-sharp Brewster polarizer:**
+      In the mid-infrared ($\lambda_0 = 10.6\,\mu\mathrm{m}$, $\mathrm{CO_2}$ laser), pure germanium is transparent with an extraordinary refractive index $n_2 = 4.00$ (in air $n_1 = 1.00$).
+      (a) Compute the normal-incidence reflectance $R(0)$ and transmittance $T(0)$ of one uncoated Ge face.
+      (b) Compute Ge's Brewster angle $\theta_B$, refraction angle $\theta_2$, $R_p(\theta_B)$, $T_p(\theta_B)$, $R_s(\theta_B)$, and $T_s(\theta_B)$, comparing Ge's $s$-rejection at $\theta_B$ with crown glass ($n = 1.50$).
+    answer: >-
+      (a) $R(0) = (3/5)^2 = 36.0\%$, $T(0) = 64.0\%$. (b) $\theta_B = 75.96^\circ$, $\theta_2 = 14.04^\circ$; $R_p = 0\%, T_p = 100\%$; $R_s(\theta_B) = (15/17)^2 = 77.9\%$, $T_s(\theta_B) = 22.1\%$ — a single Ge face reflects $77.9\%$ of $s$ (vs only $14.8\%$ for glass!), making a single Ge Brewster plate an outstanding IR polarizer!
+    solution:
+      - kind: law
+        text: >-
+          Normal reflectance $R(0) = [(n_1 - n_2)/(n_1 + n_2)]^2$, Brewster angle $\tan\theta_B = n_2/n_1$, $\theta_2 = 90^\circ - \theta_B$, and $R_s(\theta_B) = [(n_1^2 - n_2^2)/(n_1^2 + n_2^2)]^2$.
+      - kind: substitution
+        text: >-
+          (a) **Normal incidence ($n_1 = 1.00, n_2 = 4.00$):**
+          - $r_s(0) = \dfrac{1.00 - 4.00}{1.00 + 4.00} = -0.600 \implies R(0) = (-0.600)^2 = \mathbf{36.0\%}$, $T(0) = \mathbf{64.0\%}$ (over a third of IR power bounces off a single uncoated Ge lens face!).
+          (b) **Brewster's angle:**
+          - $\theta_B = \arctan(4.00) = \mathbf{75.96^\circ}$, $\;\theta_2 = 90^\circ - 75.96^\circ = \mathbf{14.04^\circ}$.
+          - $p$-polarization: $R_p(\theta_B) = \mathbf{0.0\%}$, $T_p(\theta_B) = \mathbf{100.0\%}$ (and the back face of a parallel Ge plate hits $\theta_{B,\mathrm{int}} = 14.04^\circ$ automatically!).
+          - $s$-polarization: $r_s(\theta_B) = \dfrac{1 - 16}{1 + 16} = -\dfrac{15}{17} = -0.8824 \implies R_s(\theta_B) = (-0.8824)^2 = \mathbf{77.9\%}$, $T_s(\theta_B) = \mathbf{22.1\%}$!
+          - Passing through both faces of a single Ge plate drops $s$ to $(0.2214)^2 = 4.9\%$ while transmitting $100\%$ of $p$ — giving transmitted polarization $(1 - 0.049)/(1 + 0.049) = 90.7\%$ from ONE plate (compared to just $15.9\%$ for one glass plate)!
+      - kind: result
+        text: >-
+          (a) $R(0) = 36.0\%, T(0) = 64.0\%$; (b) $\theta_B = 75.96^\circ, \theta_2 = 14.04^\circ, R_p = 0\%, T_p = 100\%, R_s = 77.9\%, T_s = 22.1\%$.
+
+  - id: W-18.1-10
+    level: bagrut
+    objectives: [OBJ-18.1-3, OBJ-18.1-5]
+    prompt: >-
+      **Pile-of-plates Brewster polarizer:**
+      An unpolarized beam in air ($n_1 = 1.00$) passes through a stack of $N$ identical parallel, lossless glass microscope slides ($n_2 = 1.50$) all tilted at Brewster's angle $\theta_B = 56.31^\circ$ (neglecting secondary multiple reflections between separate plates).
+      (a) Show that for any number of plates $N$, the transmitted $p$-fraction stays $T_{p,N} = 1$, while the transmitted $s$-fraction is $T_{s,N} = (1 - R_s(\theta_B))^{2N}$ (each plate has $2$ identical Brewster interfaces!).
+      (b) Evaluate $T_{s,N}$ and the **transmitted degree of linear polarization** $P_T = \dfrac{T_{p,N} - T_{s,N}}{T_{p,N} + T_{s,N}}$ for $N = 1$, $N = 4$, and $N = 8$ glass slides.
+    answer: >-
+      (a) Because every front and back face sits at $\theta_{B,\mathrm{ext}}$ or $\theta_{B,\mathrm{int}}$, $R_p = 0$ everywhere ($T_{p,N} = 1$) while every face reflects $R_s(\theta_B) = 14.79\%$, leaving $T_{s,N} = (0.8521)^{2N} = (0.7260)^N$. (b) $N = 1$: $T_s = 72.6\%, P_T = 15.9\%$; $N = 4$: $T_s = 27.8\%, P_T = 56.5\%$; $N = 8$: $T_s = 7.72\%, P_T = 85.7\%$.
+    solution:
+      - kind: law
+        text: >-
+          Single-face Brewster reflectance $R_s(\theta_B) = [(n_1^2 - n_2^2)/(n_1^2 + n_2^2)]^2$, $T_s = 1 - R_s$, $T_p = 1$, and transmitted polarization degree $P_T = (T_p - T_s)/(T_p + T_s)$.
+      - kind: manipulation
+        text: >-
+          (a) **Stack scaling across $2N$ interfaces:**
+          Each parallel glass slide has a front air $\to$ glass face at $\theta_{B,\mathrm{ext}} = 56.31^\circ$ and a back glass $\to$ air face at $\theta_2 = 33.69^\circ = \theta_{B,\mathrm{int}}$, both having $R_p = 0$ and the identical $s$-reflectance $R_s(\theta_B) = [(1 - 2.25)/(1 + 2.25)]^2 = (1.25/3.25)^2 = 0.14793 = 14.79\%$.
+          Across $N$ slides ($2N$ interfaces): $T_{p,N} = 1^{2N} = 1$ and $T_{s,N} = (1 - R_s)^{2N} = (0.85207)^{2N} = (0.72603)^N$.
+      - kind: substitution
+        text: >-
+          (b) **Evaluating $N = 1, 4, 8$:**
+          - **$N = 1$ slide:** $T_{s,1} = 0.7260 = \mathbf{72.6\%}$, $\;P_T = \dfrac{1 - 0.7260}{1 + 0.7260} = \mathbf{15.9\%}$.
+          - **$N = 4$ slides:** $T_{s,4} = (0.72603)^4 = 0.2778 = \mathbf{27.8\%}$, $\;P_T = \dfrac{1 - 0.2778}{1 + 0.2778} = \mathbf{56.5\%}$.
+          - **$N = 8$ slides:** $T_{s,8} = (0.72603)^8 = 0.0772 = \mathbf{7.72\%}$, $\;P_T = \dfrac{1 - 0.0772}{1 + 0.0772} = \mathbf{85.7\%}$!
+      - kind: result
+        text: >-
+          (a) $T_{p,N} = 1$, $T_{s,N} = (1 - R_s)^{2N} = (0.7260)^N$; (b) $N = 1$: $72.6\%, P_T = 15.9\%$; $N = 4$: $27.8\%, P_T = 56.5\%$; $N = 8$: $7.72\%, P_T = 85.7\%$.
+
+challenge:
+  - id: W-18.1-c1
+    stars: 2
+    objectives: [OBJ-18.1-1, OBJ-18.1-2, OBJ-18.1-4, OBJ-18.1-5]
+    prompt: >-
+      **Fresnel Equations for Magnetic Media ($\mu_1 \neq \mu_2$) — Vindicating the Impedance Unification Box:**
+      In this chapter we assumed nonmagnetic dielectrics ($\mu_1 = \mu_2 = \mu_0$). Now generalize to two linear, isotropic, lossless **magnetic** media with arbitrary $(\varepsilon_1, \mu_1)$ and $(\varepsilon_2, \mu_2)$, defining refractive indices $n_j = \sqrt{\varepsilon_j\mu_j/(\varepsilon_0\mu_0)}$ and electromagnetic wave impedances $Z_j = \sqrt{\mu_j/\varepsilon_j}$.
+      (a) Re-derive $r_s(\theta_1)$ and $r_p(\theta_1)$ (Hecht convention) from continuity of tangential $\mathbf{E}$ and $\mathbf{H}$ using $|\mathbf{H}| = |\mathbf{E}|/Z_j$, proving that $r_s = \dfrac{Z_2\cos\theta_1 - Z_1\cos\theta_2}{Z_2\cos\theta_1 + Z_1\cos\theta_2}$ and $r_p = \dfrac{Z_1\cos\theta_1 - Z_2\cos\theta_2}{Z_1\cos\theta_1 + Z_2\cos\theta_2}$ — confirming that **wave impedance $Z_j$**, not refractive index $n_j$, is the true fundamental dynamical variable!
+      (b) **The $s$-polarization Brewster angle!** Show that when $\mu_1 \neq \mu_2$ while $\varepsilon_1 = \varepsilon_2$ (a purely magnetic contrast), $r_p$ NEVER vanishes, whereas **$r_s$ vanishes** at a magnetic Brewster angle satisfying $\tan\theta_{B,s} = n_2/n_1 = \sqrt{\mu_2/\mu_1}$ and $\theta_{B,s} + \theta_2 = 90^\circ$! Explain this dual result via oscillating **magnetic** dipoles.
+      (c) Check the nonmagnetic limit ($\mu_1 = \mu_2 = \mu_0$) and the impedance-matched metamaterial limit ($Z_1 = Z_2$ with $n_1 \neq n_2$).
+    answer: >-
+      (a) $r_s = (Z_2\cos\theta_1 - Z_1\cos\theta_2)/(Z_2\cos\theta_1 + Z_1\cos\theta_2)$ and $r_p = (Z_1\cos\theta_1 - Z_2\cos\theta_2)/(Z_1\cos\theta_1 + Z_2\cos\theta_2)$ (Hecht). (b) When $\varepsilon_1 = \varepsilon_2$ and $\mu_1 \neq \mu_2$, $Z_2/Z_1 = n_2/n_1 = \sqrt{\mu_2/\mu_1}$, swapping the algebraic roles of $r_s$ and $r_p$: now $r_s = 0$ at $\tan\theta_{B,s} = \sqrt{\mu_2/\mu_1}$ ($\theta_{B,s} + \theta_2 = 90^\circ$) because medium-2 **magnetic** dipoles driven by $\mathbf{H}_{t,s}$ align directly along $\mathbf{k}_r$ and radiate zero along their own axis! (c) $\mu_1 = \mu_2 = \mu_0 \implies Z_j = Z_0/n_j$ recovers standard dielectric Fresnel identically; $Z_1 = Z_2$ gives $r_s(0) = r_p(0) = 0$ and $r_s(\theta_1) = r_p(\theta_1)$ at EVERY angle!
+    solution:
+      - kind: law
+        text: >-
+          Tangential $\mathbf{E}$ and $\mathbf{H}$ continuity at $z = 0$ with $\mathbf{H} = (\hat{\mathbf{k}}\times\mathbf{E})/Z_j$, $Z_j = \sqrt{\mu_j/\varepsilon_j}$, and Snell's law $n_1\sin\theta_1 = n_2\sin\theta_2$.
+      - kind: manipulation
+        text: >-
+          (a) **General impedance Fresnel derivation:**
+          - **$s$-polarization:** $E_y$ continuity gives $1 + r_s = t_s$; $H_x$ continuity gives $(\cos\theta_1/Z_1)(1 - r_s) = (\cos\theta_2/Z_2)t_s$. Eliminating $t_s$:
+            $Z_2\cos\theta_1(1 - r_s) = Z_1\cos\theta_2(1 + r_s) \implies r_s = \dfrac{Z_2\cos\theta_1 - Z_1\cos\theta_2}{Z_2\cos\theta_1 + Z_1\cos\theta_2}$.
+          - **$p$-polarization (Hecht):** $H_y$ continuity gives $(1 + r_p)/Z_1 = t_p/Z_2 \implies t_p = (Z_2/Z_1)(1 + r_p)$; $E_x$ continuity gives $\cos\theta_1(1 - r_p) = \cos\theta_2\,t_p$. Substituting $t_p$:
+            $Z_1\cos\theta_1(1 - r_p) = Z_2\cos\theta_2(1 + r_p) \implies r_p = \dfrac{Z_1\cos\theta_1 - Z_2\cos\theta_2}{Z_1\cos\theta_1 + Z_2\cos\theta_2}$!
+          Look at the breathtaking duality: swapping $Z_1 \leftrightarrow Z_2$ swaps $r_s \leftrightarrow r_p$ (up to sign)!
+          (b) **Purely magnetic contrast ($\varepsilon_1 = \varepsilon_2, \mu_1 \neq \mu_2$):**
+          Here $n_2/n_1 = \sqrt{\mu_2/\mu_1} = Z_2/Z_1$. Setting $r_s = 0$ requires $Z_2\cos\theta_{B,s} = Z_1\cos\theta_2 \implies n_2\cos\theta_{B,s} = n_1\cos\theta_2$ — the **exact equation** that previously gave $r_p = 0$! Combined with Snell's law $n_1\sin\theta_{B,s} = n_2\sin\theta_2$, this yields $\theta_{B,s} + \theta_2 = 90^\circ$ and $\tan\theta_{B,s} = n_2/n_1 = \sqrt{\mu_2/\mu_1}$!
+          Microscopically: in an $s$-wave, $\mathbf{H}_{t,s}$ lies in the plane of incidence perpendicular to $\mathbf{k}_t$, driving oscillating **magnetic dipoles** in medium 2; at $\theta_{B,s} + \theta_2 = 90^\circ$, those magnetic dipoles point right along $\mathbf{k}_r$ and radiate zero along their own axis!
+      - kind: limit
+        text: >-
+          (c) **Two decisive limits:**
+          - **Nonmagnetic dielectrics ($\mu_1 = \mu_2 = \mu_0$):** $Z_j = Z_0/n_j$, so multiplying top and bottom of $r_s$ and $r_p$ by $n_1 n_2/Z_0$ immediately recovers $r_s = (n_1\cos\theta_1 - n_2\cos\theta_2)/(n_1\cos\theta_1 + n_2\cos\theta_2)$ and $r_p = (n_2\cos\theta_1 - n_1\cos\theta_2)/(n_2\cos\theta_1 + n_1\cos\theta_2)$ verbatim!
+          - **Impedance-matched metamaterial ($Z_1 = Z_2$ with $n_1 \neq n_2$):** $Z$ cancels completely out of both formulas, leaving $r_s(\theta_1) = r_p(\theta_1) = \dfrac{\cos\theta_1 - \cos\theta_2}{\cos\theta_1 + \cos\theta_2}$! At $\theta_1 = 0^\circ$, $R(0) = 0$ identically; at oblique angles $\theta_1 > 0^\circ$, reflection reappears purely from beam-tilt mismatch ($\theta_1 \neq \theta_2$), with $R_s = R_p$ at every angle and no Brewster angle!
+      - kind: result
+        text: >-
+          (a) $r_s = (Z_2\cos\theta_1 - Z_1\cos\theta_2)/(Z_2\cos\theta_1 + Z_1\cos\theta_2)$, $r_p = (Z_1\cos\theta_1 - Z_2\cos\theta_2)/(Z_1\cos\theta_1 + Z_2\cos\theta_2)$; (b) purely magnetic contrast gives an $s$-Brewster angle $\tan\theta_{B,s} = \sqrt{\mu_2/\mu_1}$ from the magnetic-dipole null; (c) $\mu = \mu_0$ recovers dielectric Fresnel and $Z_1 = Z_2$ yields $R(0) = 0$ and $r_s = r_p$ everywhere.
+    source:
+      name: 'MIT 8.03SC Physics III: Vibrations and Waves (OpenCourseWare)'
+      year: 2016
+      problem: 'Unit III, Lectures 16–17: Fresnel Equations, Wave Impedance, and Brewster Angle in Magnetic Media'
+      url: 'https://ocw.mit.edu/courses/8-03sc-physics-iii-vibrations-and-waves-fall-2016/'
+      verified: '2026-12-08'
+      adapted: true
+
+  - id: W-18.1-c2
+    stars: 2
+    objectives: [OBJ-18.1-2, OBJ-18.1-3, OBJ-18.1-5, OBJ-18.1-6]
+    prompt: >-
+      **Brewster-Angle Refractometry Sensitivity & Metallic Pseudo-Brewster Minimum:**
+      In a teaching lab, you measure the refractive index $n$ of an unknown glass plate in air ($n_1 = 1.00$) by hunting for the minimum of $R_p(\theta_1)$ near $\theta_B = \arctan(n)$.
+      (a) Differentiating $r_p(\theta_1) = \dfrac{\tan(\theta_1 - \theta_2)}{\tan(\theta_1 + \theta_2)}$ at $\theta_1 = \theta_B$ (where $\theta_1 + \theta_2 = \pi/2$ and $\mathrm{d}\theta_2/\mathrm{d}\theta_1|_{\theta_B} = \cos\theta_B / (n\cos\theta_2) = 1/n^2$), prove that $\left.\dfrac{\mathrm{d}r_p}{\mathrm{d}\theta_1}\right|_{\theta_B} = -\dfrac{n^4 - 1}{2 n^3}$ and hence $R_p(\theta_B + \Delta\theta) \approx \left(\dfrac{n^4 - 1}{2 n^3}\right)^2 (\Delta\theta)^2$!
+      (b) Evaluate the quadratic curvature coefficient $C = [(n^4 - 1)/(2 n^3)]^2$ for crown glass ($n = 1.50$), compute $R_p$ at a $2.0^\circ$ ($0.0349\,\mathrm{rad}$) offset from $\theta_B$, and propagate an angular measurement uncertainty $\sigma_\theta = 0.20^\circ$ into the inferred index uncertainty $\sigma_n = (1 + n^2)\sigma_\theta$.
+      (c) Explain how adding absorption ($\tilde{n}_2 = n + \ii\kappa$, e.g. silver $\tilde{n}_2 = 0.14 + 3.50\,\ii$ with $R(0) = 95.9\%$ and $R_{p,\min} = 91.8\%$ near $73.0^\circ$) alters this curve and checks the lossless limit $\kappa \to 0$.
+    answer: >-
+      (a) $\mathrm{d}r_p/\mathrm{d}\theta_1|_{\theta_B} = -(n^4 - 1)/(2 n^3)$, so $R_p(\theta_B + \Delta\theta) \approx [(n^4 - 1)/(2 n^3)]^2 (\Delta\theta)^2$. (b) For $n = 1.50$: slope $= -0.602\,\mathrm{rad^{-1}}$, curvature $C = 0.362\,\mathrm{rad^{-2}}$; at $\Delta\theta = 2.0^\circ$, $R_p \approx 0.044\%$ (tiny — explaining why locating the flat bottom takes a full curve fit rather than eyeballing one dark point!); $\sigma_\theta = 0.20^\circ$ propagates to $\sigma_n = (3.25)(0.00349) = 0.011$. (c) Absorption $\kappa > 0$ lifts the quadratic minimum strictly above zero ($R_{p,\min} > 0$, pseudo-Brewster), returning continuously to $R_{p,\min} \to 0$ as $\kappa \to 0$.
+    solution:
+      - kind: law
+        text: >-
+          $r_p(\theta_1) = \tan(\theta_1 - \theta_2)/\tan(\theta_1 + \theta_2)$, Snell derivative $\mathrm{d}\theta_2/\mathrm{d}\theta_1 = \cos\theta_1/(n\cos\theta_2)$, $R_p = |r_p|^2$, and $n = \tan\theta_B \implies \mathrm{d}n/\mathrm{d}\theta_B = \sec^2\theta_B = 1 + n^2$.
+      - kind: manipulation
+        text: >-
+          (a) **Exact Taylor expansion of $R_p$ around $\theta_B$:**
+          Write $r_p(\theta_1) = \tan(\theta_1 - \theta_2)\cot(\theta_1 + \theta_2)$. At $\theta_1 = \theta_B$, $\theta_1 + \theta_2 = \pi/2$ so $\cot(\pi/2) = 0$ and $\mathrm{d}[\cot(\theta_1 + \theta_2)]/\mathrm{d}\theta_1|_{\theta_B} = -(1 + \mathrm{d}\theta_2/\mathrm{d}\theta_1|_{\theta_B})$.
+          Differentiating Snell's law $\sin\theta_1 = n\sin\theta_2$ gives $\dfrac{\mathrm{d}\theta_2}{\mathrm{d}\theta_1} = \dfrac{\cos\theta_1}{n\cos\theta_2}$; at $\theta_B$, $\cos\theta_2 = \sin\theta_B$ and $\cot\theta_B = 1/n$, so $\left.\dfrac{\mathrm{d}\theta_2}{\mathrm{d}\theta_1}\right|_{\theta_B} = \dfrac{1}{n^2}$!
+          Also $\tan(\theta_B - \theta_2) = \tan(2\theta_B - \pi/2) = -\cot(2\theta_B) = \dfrac{\tan^2\theta_B - 1}{2\tan\theta_B} = \dfrac{n^2 - 1}{2n}$.
+          Multiplying the two factors yields the exact slope:
+          $\left.\dfrac{\mathrm{d}r_p}{\mathrm{d}\theta_1}\right|_{\theta_B} = -\left(\dfrac{n^2 - 1}{2n}\right)\left(1 + \dfrac{1}{n^2}\right) = -\dfrac{(n^2 - 1)(n^2 + 1)}{2 n^3} = -\dfrac{n^4 - 1}{2 n^3}$!
+          Squaring $r_p(\theta_B + \Delta\theta) \approx (\mathrm{d}r_p/\mathrm{d}\theta_1|_{\theta_B})\Delta\theta$ immediately gives $R_p(\theta_B + \Delta\theta) \approx \left(\dfrac{n^4 - 1}{2 n^3}\right)^2 (\Delta\theta)^2$!
+      - kind: substitution
+        text: >-
+          (b) **Numbers for crown glass ($n = 1.50$, $\theta_B = 56.31^\circ$):**
+          - Slope: $-\dfrac{1.50^4 - 1}{2(1.50)^3} = -\dfrac{5.0625 - 1}{6.750} = -0.6019\,\mathrm{rad^{-1}}$; curvature $C = (-0.6019)^2 = \mathbf{0.3622\,\mathrm{rad^{-2}}}$.
+          - At $\Delta\theta = 2.0^\circ = 0.03491\,\mathrm{rad}$: $R_p \approx (0.3622)(0.03491)^2 = 4.41 \times 10^{-4} = \mathbf{0.044\%}$ — visually almost indistinguishable from $0\%$, which is why precision Brewster refractometry fits a parabola/Fresnel curve across $\pm 10^\circ$ rather than reading a single "darkest" angle by eye!
+          - Uncertainty propagation: $\sigma_\theta = 0.20^\circ = 0.003491\,\mathrm{rad} \implies \sigma_n = (1 + n^2)\sigma_\theta = (1 + 2.25)(0.003491) = \mathbf{0.0113 \approx 0.011}$!
+      - kind: limit
+        text: >-
+          (c) **Lossy conductors and the $\kappa \to 0$ limit:**
+          When $\kappa > 0$, $r_p(\theta_1)$ acquires a nonzero imaginary part at the angle where $\Real(r_p) = 0$, lifting the bottom of the parabola vertically to $R_p(\theta_1) \approx R_{p,\min} + C'(\theta_1 - \theta_{\mathrm{pB}})^2$ with $R_{p,\min} > 0$ (for silver $\tilde{n}_2 = 0.14 + 3.50\,\ii$, $R(0) = 95.9\%$ dips only slightly to $R_{p,\min} = 91.8\%$ near $73.0^\circ$!). As $\kappa \to 0$, $\Imag(r_p) \to 0$, $R_{p,\min} \to 0$, and $\theta_{\mathrm{pB}} \to \arctan(n)$ smoothly; and as $n \to 1$ in the lossless formula, $C = [(n^4 - 1)/(2 n^3)]^2 \to 0$ (no reflection at any angle!).
+      - kind: result
+        text: >-
+          (a) $R_p(\theta_B + \Delta\theta) \approx [(n^4 - 1)/(2 n^3)]^2(\Delta\theta)^2$; (b) for $n = 1.50$: $C = 0.362\,\mathrm{rad^{-2}}$, $R_p(\theta_B + 2^\circ) \approx 0.044\%$, and $\sigma_\theta = 0.20^\circ \implies \sigma_n = 0.011$; (c) $\kappa > 0$ lifts the minimum to $R_{p,\min} > 0$ (pseudo-Brewster) and returns smoothly to $0$ as $\kappa \to 0$.
+    source:
+      name: 'MIT 8.03SC Physics III: Vibrations and Waves (OpenCourseWare)'
+      year: 2016
+      problem: 'Unit III, Lectures 16–17: Brewster Angle Measurements, Error Propagation, and Metallic Reflection'
+      url: 'https://ocw.mit.edu/courses/8-03sc-physics-iii-vibrations-and-waves-fall-2016/'
+      verified: '2026-12-08'
+      adapted: true

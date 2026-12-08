@@ -1,0 +1,49 @@
+---
+lang: en
+chapter: 17
+title: "Module 17 in one page: reflection, refraction, and three routes to Snell's law"
+---
+
+## The big idea
+
+When a monochromatic plane wave meets a flat stationary boundary between transparent media $n_1$ and $n_2$, its new directions follow from one organizing principle — **boundary phase matching** — illuminated by three complementary routes. Visually (**Route 1, Huygens wavefronts**), slowing down in a denser medium ($n_2 > n_1$) compresses wavefront spacing to $\lambda = \lambda_0 / n$, so unbroken crests sharing one interface footprint hinge the ray **toward the normal**. Fundamentally (**Route 2, phase matching**), requiring incident, reflected, and transmitted waves to agree at every $(x, y, t)$ on $z = 0$ forces invariant frequency ($\omega_{\mathrm{i}} = \omega_{\mathrm{r}} = \omega_{\mathrm{t}}$, hence $\lambda_2 = \lambda_1 n_1 / n_2$), coplanarity, the law of reflection ($\theta_r = \theta_1$), and Snell’s law ($k_\parallel = n_1 k_0\sin\theta_1 = n_2 k_0\sin\theta_2$) in one stroke. Variationally (**Route 3, Fermat’s principle**), stationary optical travel time ($\mathrm{d}T/\mathrm{d}x = 0$) reproduces Snell’s law identically — not because photons foresee the fastest route, but because neighbouring wavelets reinforce constructively only where the phase is stationary.
+
+## What to remember
+
+<Formula tex="\omega_{\mathrm{i}} = \omega_{\mathrm{r}} = \omega_{\mathrm{t}}, \qquad \lambda_2 = \lambda_1\frac{n_1}{n_2}, \qquad k_\parallel = n_1 k_0\sin\theta_1 = n_1 k_0\sin\theta_r = n_2 k_0\sin\theta_2" label="Boundary phase matching: invariant frequency, wavelength compression, reflection, and Snell's law" />
+
+<Formula tex="\theta_r = \theta_1, \qquad n_1\sin\theta_1 = n_2\sin\theta_2" label="Law of reflection and Snell's law (all angles measured from the surface normal)" />
+
+<Formula tex="\Delta x = t\,\frac{\sin(\theta_1 - \theta_2)}{\cos\theta_2}, \qquad d_{\mathrm{app}} = d\,\frac{n_1}{n_2}" label="Parallel-slab lateral displacement and paraxial apparent depth" />
+
+<Formula tex="T(x) = \frac{1}{c}\left(n_1\sqrt{h_1^2 + x^2} + n_2\sqrt{h_2^2 + (d - x)^2}\right), \qquad \frac{\mathrm{d}T}{\mathrm{d}x} = 0 \;\Longleftrightarrow\; n_1\sin\theta_1 = n_2\sin\theta_2" label="Fermat's stationary-time principle at a planar interface" />
+
+<Formula tex="n(y)\sin\theta(y) = n_0\sin\theta_0 = \mathrm{const}" label="Continuous Snell invariant in stratified media n(y) (mirages and acoustic channels)" />
+
+- **Normal-referenced angles & optical reversibility:** Always measure $\theta_1, \theta_r, \theta_2$ from the **surface normal**. Entering a denser medium ($n_2 > n_1$) always bends the ray **toward** the normal ($\theta_2 < \theta_1$, <LessonLink id="17.1" anchor="air-to-glass-45">air into glass at 45°</LessonLink>); reversing any ray retraces its exact path (<LessonLink id="17.1" anchor="glass-to-air-reversibility">glass-to-air reversibility</LessonLink>).
+- **Phase matching generalizes everywhere:** Beyond critical ($k_\parallel > n_2 k_0$), $k_z$ turns imaginary to create evanescent waves (Module 19); ruling periodic grooves of period $d$ adds $2\pi m/d$ to $k_\parallel$, yielding the grating equation $n_2\sin\theta_{2,m} = n_1\sin\theta_1 + m\lambda_0/d$ (Module 31). See <LessonLink id="17.1" anchor="derive">Huygens and phase-matching derivations</LessonLink>.
+- **Fermat without teleology:** Neighbouring wavelets cancel where $\mathrm{d}T/\mathrm{d}x \ne 0$ (<LessonLink id="17.1" anchor="fermat-off-snell">off-Snell trial path</LessonLink>) and interfere constructively only in the flat stationary-phase valley $\mathrm{d}T/\mathrm{d}x = 0$ (<LessonLink id="17.1" anchor="fermat-air-water">Fermat air–water minimum</LessonLink>).
+
+## Common mistakes
+
+- **"Entering a denser medium ($n_2 > n_1$) bends the ray away from the normal."** Keeping $n\sin\theta$ constant means larger $n_2$ forces **smaller** $\sin\theta_2$, bending slower wavefronts **toward** the normal ($\theta_2 < \theta_1$) — and making submerged fish appear shallower when exiting rays bend away from the normal into air (<LessonLink id="17.1" anchor="air-to-water-spearfish">spearfisher’s ray</LessonLink>).
+- **Plugging the angle to the surface straight into Snell’s law.** A ray $30^\circ$ above a water surface has angle of incidence $\theta_1 = 90^\circ - 30^\circ = 60^\circ$! Measuring from the surface swaps sine and cosine and breaks both normal incidence ($\theta = 0$) and $k_\parallel = n k_0\sin\theta$.
+- **"Light bends because photons know in advance which route is fastest."** Light has zero foresight or intention; Fermat’s principle is a wave-superposition summary of **stationary phase** ($\mathrm{d}T/\mathrm{d}x = 0$), not a particle choosing a route (<LessonLink id="17.1" anchor="fermat-and-mirages">Fermat without teleology</LessonLink>).
+- **"Light changes frequency when it enters glass or water."** Matching $e^{-\ii\omega t}$ across a stationary linear boundary locks $\omega_2 = \omega_1$ identically; **wavelength** compresses to $\lambda_2 = \lambda_1 (n_1/n_2)$.
+- **Forgetting $1/\cos\theta_2$ in slab shift or applying $\arcsin$ past the critical angle.** Inside a slab of thickness $t$, the slant path is $L = t/\cos\theta_2$, giving $\Delta x = t\sin(\theta_1 - \theta_2)/\cos\theta_2$; and when $n_1\sin\theta_1 > n_2$, no real $\theta_2$ exists (TIR, Module 19).
+
+## How to solve
+
+1. **Always check the reference axis first:** Draw the dashed **surface normal**; if a problem gives an angle $\alpha$ to the surface, immediately convert to $\theta_1 = 90^\circ - \alpha$.
+2. **Apply Snell & check bending direction:** Compute $\sin\theta_2 = (n_1/n_2)\sin\theta_1$. Verify sanity: $n_2 > n_1 \implies \theta_2 < \theta_1$; $n_2 < n_1 \implies \theta_2 > \theta_1$ (and check if $\sin\theta_2 > 1 \implies$ TIR).
+3. **Parallel slabs & multilayer stacks:** Conserve $k_\parallel / k_0 = n_j\sin\theta_j$ straight from entry to exit (intermediate parallel layers cancel out of the final angle!), and evaluate $\Delta x = t\sin(\theta_1 - \theta_2)/\cos\theta_2$.
+4. **Apparent depth & Fermat checks:** Use $d_{\mathrm{app}} = d\,(n_1/n_2)$ in the paraxial limit (and $y_{\mathrm{app}} = d\tan\theta_2/\tan\theta_1$ for oblique aiming); for Fermat, write $c T(x) = n_1 L_1 + n_2 L_2$ and verify $\mathrm{d}(c T)/\mathrm{d}x = n_1\sin\theta_1 - n_2\sin\theta_2 = 0$.
+5. **Run limit checks:** Verify $n_2 \to n_1 \implies \theta_2 = \theta_1, \Delta x = 0, d_{\mathrm{app}} = d$; $\theta_1 \to 0 \implies \theta_2 = 0, \Delta x = 0$; and $\theta_1 \to 90^\circ \implies \Delta x \to t$.
+
+## Checklist before an exam
+
+- I can apply $n_1\sin\theta_1 = n_2\sin\theta_2$ with normal-referenced angles, compute parallel-slab lateral shifts $\Delta x = t\sin(\theta_1 - \theta_2)/\cos\theta_2$, and calculate paraxial apparent depth $d_{\mathrm{app}} = d\,(n_1/n_2)$.
+- I can derive Snell’s law from Huygens’s wavefront construction using shared interface spacing $L = \lambda_1/\sin\theta_1 = \lambda_2/\sin\theta_2$ and $\lambda = \lambda_0/n$.
+- I can derive frequency invariance, coplanarity, $\theta_r = \theta_1$, and $n_1\sin\theta_1 = n_2\sin\theta_2$ simultaneously from boundary phase matching on $z = 0$ — and generalize $k_\parallel$ conservation to parallel stacks, continuous $n(y)$ mirages, and periodic gratings.
+- I can derive Snell’s law by differentiating Fermat’s optical path length $c T(x)$, verify it numerically, and explain stationary-phase interference cleanly without teleology.
+- I can prove from boundary matching why frequency never changes across a stationary interface while wavelength compresses as $\lambda_2 = \lambda_1 (n_1/n_2)$.

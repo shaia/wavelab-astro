@@ -1,0 +1,7 @@
+---
+/** Interactive Brewster-angle oscillating dipole radiation null & reflected polarization figure for lesson MDX: <Spread figure={BrewsterDipole} figureProps={{ medium: 'glass', theta1Deg: 56.3 }}>. */
+import BrewsterDipole, { type BrewsterDipoleProps } from './BrewsterDipole';
+type Props = BrewsterDipoleProps;
+---
+
+<BrewsterDipole client:visible {...Astro.props} />

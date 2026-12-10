@@ -163,7 +163,7 @@ questions:
         solution:
           - kind: law
             text: >-
-              Complex-amplitude method under WaveLab's convention: write $x(t) = \Real\!\left[X\,e^{-\ii\omega t}\right]$ with a constant complex amplitude $X$, so $\dfrac{d}{dt} \leftrightarrow -\ii\omega$.
+              Complex-amplitude method under the course convention: write $x(t) = \Real\!\left[X\,e^{-\ii\omega t}\right]$ with a constant complex amplitude $X$, so $\dfrac{d}{dt} \leftrightarrow -\ii\omega$.
           - kind: manipulation
             text: >-
               Substituting into $m\ddot{x} + b\dot{x} + kx = F_0\cos\omega t$ and solving the complex equation $m(-\ii\omega)^2 X e^{-\ii\omega t} + b(-\ii\omega) X e^{-\ii\omega t} + k X e^{-\ii\omega t} = F_0 e^{-\ii\omega t}$, divide through by $m\,e^{-\ii\omega t}$:

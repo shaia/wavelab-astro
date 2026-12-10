@@ -9,7 +9,7 @@ questions:
     title: >-
       Oblique external incidence on Schott BK7 glass: Fresnel derivation, all four amplitudes, and power conservation
     prompt: >-
-      A monochromatic plane wave in air ($n_1 = 1.00$) strikes a flat polished face of Schott BK7 crown glass ($n_2 = 1.52$, nonmagnetic $\mu = \mu_0$, negligible absorption) at angle of incidence $\theta_1 = 40.0^\circ$. WaveLab uses Hecht's sign convention ($r_p(0) = -r_s(0)$).
+      A monochromatic plane wave in air ($n_1 = 1.00$) strikes a flat polished face of Schott BK7 crown glass ($n_2 = 1.52$, nonmagnetic $\mu = \mu_0$, negligible absorption) at angle of incidence $\theta_1 = 40.0^\circ$. The course uses Hecht's sign convention ($r_p(0) = -r_s(0)$).
     parts:
       - label: a
         type: mc

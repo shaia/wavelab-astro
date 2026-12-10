@@ -236,7 +236,7 @@ questions:
       - text: >-
           $\left(\wnat^2 - \omega^2 + \ii\gamma\omega\right) X = \dfrac{F_0}{m}$.
         feedback: >-
-          Check the sign of the first derivative under WaveLab's convention $e^{-\ii\omega t}$: $\dfrac{d}{dt} e^{-\ii\omega t} = -\ii\omega e^{-\ii\omega t}$, giving $-\ii\gamma\omega$, not $+\ii\gamma\omega$ (the plus sign belongs to $e^{+\ii\omega t}$).
+          Check the sign of the first derivative under the course convention $e^{-\ii\omega t}$: $\dfrac{d}{dt} e^{-\ii\omega t} = -\ii\omega e^{-\ii\omega t}$, giving $-\ii\gamma\omega$, not $+\ii\gamma\omega$ (the plus sign belongs to $e^{+\ii\omega t}$).
       - text: >-
           $\left(\wnat^2 + \omega^2 - \ii\gamma\omega\right) X = \dfrac{F_0}{m}$.
         feedback: >-

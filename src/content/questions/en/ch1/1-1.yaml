@@ -368,7 +368,7 @@ questions:
         feedback: >-
           Exactly. That geometric rule ($v > 0 \Rightarrow \dot{x} > 0$, $v < 0 \Rightarrow \dot{x} < 0$) forces **every** 1D mechanical orbit in the $(x, v)$ plane to circulate clockwise.
       - text: >-
-          Because WaveLab's phasor convention rotates clockwise, whereas the engineering convention would reverse the phase-space orbit to counterclockwise.
+          Because the course's phasor convention rotates clockwise, whereas the engineering convention would reverse the phase-space orbit to counterclockwise.
         feedback: >-
           Phase space $(x, v)$ is purely real and physical — it does not depend on any complex-exponential convention! Whether you use $e^{-\ii\omega t}$ or $e^{+\ii\omega t}$, $v = \dot{x} > 0$ always moves right, so the $(x, v)$ ellipse is always clockwise.
       - text: >-

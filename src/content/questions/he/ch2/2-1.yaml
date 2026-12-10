@@ -236,7 +236,7 @@ questions:
       - text: >-
           $\left(\wnat^2 - \omega^2 + \ii\gamma\omega\right) X = \dfrac{F_0}{m}$.
         feedback: >-
-          בדקו את סימן הנגזרת הראשונה במוסכמת WaveLab ($e^{-\ii\omega t}$): $\dfrac{d}{dt} e^{-\ii\omega t} = -\ii\omega e^{-\ii\omega t}$, ולכן מתקבל $-\ii\gamma\omega$, לא $+\ii\gamma\omega$ (סימן הפלוס שייך ל-$e^{+\ii\omega t}$).
+          בדקו את סימן הנגזרת הראשונה במוסכמת הקורס ($e^{-\ii\omega t}$): $\dfrac{d}{dt} e^{-\ii\omega t} = -\ii\omega e^{-\ii\omega t}$, ולכן מתקבל $-\ii\gamma\omega$, לא $+\ii\gamma\omega$ (סימן הפלוס שייך ל-$e^{+\ii\omega t}$).
       - text: >-
           $\left(\wnat^2 + \omega^2 - \ii\gamma\omega\right) X = \dfrac{F_0}{m}$.
         feedback: >-

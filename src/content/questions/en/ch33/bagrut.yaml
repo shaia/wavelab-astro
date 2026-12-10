@@ -9,7 +9,7 @@ questions:
     title: >-
       Microscopic Lorentz oscillator: susceptibility, complex index at 0.6 omega0, and anomalous dispersion
     prompt: >-
-      A homogeneous nonmagnetic dielectric medium ($\mu = \mu_0$) consists of $N$ identical bound electrons per unit volume, each modelled as a damped driven harmonic oscillator of charge $q_e = -e$, mass $m_e$, natural resonance frequency $\wnat = 1.00 \times 10^{16}\,\mathrm{rad\,s^{-1}}$ ($\lambda_{\mathrm{res}} = 2\pi c/\wnat = 188.4\,\mathrm{nm}$, deep UV), and damping rate $\gamma = 0.10\,\wnat = 1.00 \times 10^{15}\,\mathrm{rad\,s^{-1}}$. The collective plasma frequency is $\omega_p = \sqrt{N e^2/(\varepsilon_0 m_e)} = 0.80\,\wnat = 8.00 \times 10^{15}\,\mathrm{rad\,s^{-1}}$. Monochromatic waves carry WaveLab's time dependence $e^{-\ii\omega t}$.
+      A homogeneous nonmagnetic dielectric medium ($\mu = \mu_0$) consists of $N$ identical bound electrons per unit volume, each modelled as a damped driven harmonic oscillator of charge $q_e = -e$, mass $m_e$, natural resonance frequency $\wnat = 1.00 \times 10^{16}\,\mathrm{rad\,s^{-1}}$ ($\lambda_{\mathrm{res}} = 2\pi c/\wnat = 188.4\,\mathrm{nm}$, deep UV), and damping rate $\gamma = 0.10\,\wnat = 1.00 \times 10^{15}\,\mathrm{rad\,s^{-1}}$. The collective plasma frequency is $\omega_p = \sqrt{N e^2/(\varepsilon_0 m_e)} = 0.80\,\wnat = 8.00 \times 10^{15}\,\mathrm{rad\,s^{-1}}$. Monochromatic waves carry the course's time dependence $e^{-\ii\omega t}$.
     parts:
       - label: a
         type: mc

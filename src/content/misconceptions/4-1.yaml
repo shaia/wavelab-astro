@@ -24,8 +24,8 @@
     en: Only positive frequencies exist in a spectrum; the negative-omega half of F(omega) can be ignored or discarded without consequence.
     he: רק תדרים חיוביים קיימים בספקטרום; אפשר להתעלם מהחצי השלילי של ציר ⁦omega⁩ ב-⁦F(omega)⁩ בלי השלכה.
   truth:
-    en: A real cosine is (1/2)(e^(-i omega0 t) + e^(+i omega0 t)), needing both ±omega0 in conjugate symmetry F(-omega) = F*(omega). Keeping only one side turns the real signal into a complex analytic signal, and under WaveLab's e^(-i omega t) convention the phasor sits at −omega0.
-    he: קוסינוס ממשי הוא ⁦(1/2)(e^(−i omega0 t) + e^(+i omega0 t))⁩ וזקוק לשני הצדדים בסימטריה צמודה ⁦F(−omega) = F*(omega)⁩. שמירת צד אחד בלבד הופכת את האות הממשי לאות אנליטי מרוכב, ותחת מוסכמת ⁦e^(−i omega t)⁩ של WaveLab הפאזור יושב ב-⁦−omega0⁩.
+    en: A real cosine is (1/2)(e^(-i omega0 t) + e^(+i omega0 t)), needing both ±omega0 in conjugate symmetry F(-omega) = F*(omega). Keeping only one side turns the real signal into a complex analytic signal, and under the course's e^(-i omega t) convention the phasor sits at −omega0.
+    he: קוסינוס ממשי הוא ⁦(1/2)(e^(−i omega0 t) + e^(+i omega0 t))⁩ וזקוק לשני הצדדים בסימטריה צמודה ⁦F(−omega) = F*(omega)⁩. שמירת צד אחד בלבד הופכת את האות הממשי לאות אנליטי מרוכב, ותחת מוסכמת ⁦e^(−i omega t)⁩ של הקורס הפאזור יושב ב-⁦−omega0⁩.
   remedy:
     lesson: '4.1'
     anchor: negative-freq

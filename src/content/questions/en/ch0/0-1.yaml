@@ -394,7 +394,7 @@ questions:
     qualitative: true
     objectives: [OBJ-0.1-5]
     prompt: >-
-      Under WaveLab's course convention $x(t) = \Real[\hat{x}\,e^{-\ii\omega t}]$ with $\hat{x} = A e^{-\ii\varphi}$, which of the following statements are true?
+      Under the course convention $x(t) = \Real[\hat{x}\,e^{-\ii\omega t}]$ with $\hat{x} = A e^{-\ii\varphi}$, which of the following statements are true?
     choices:
       - text: >-
           As time $t$ advances, the rotating complex number $\hat{x}\,e^{-\ii\omega t}$ turns clockwise in the complex plane.

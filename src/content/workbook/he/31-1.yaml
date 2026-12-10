@@ -236,7 +236,7 @@ practice:
     qualitative: true
     objectives: [OBJ-31.1-1, OBJ-31.1-3]
     prompt: >-
-      **אימות חישובי — שאריות מקסוול בהפרשים סופיים והתכנסות מסדר שני:** במחברת האימות של ⁦WaveLab⁩, הפונקציה `plane_wave_fields` מחשבת את $\mathbf{E}(z, t) = E_0\cos(kz - \omega t)\,\hat{\mathbf{x}}$ ואת $\mathbf{B}(z, t) = (E_0/c)\cos(kz - \omega t)\,\hat{\mathbf{y}}$ על רשת מרחבית בצעד $h$, ומשווה את רוטור ההפרשים המרכזיים $D_h E_x \equiv \dfrac{E_x(z + h, t) - E_x(z - h, t)}{2h}$ אל הנגזרת המדויקת $-\partial_t B_y = -\omega B_0\sin(kz - \omega t)$.
+      **אימות חישובי — שאריות מקסוול בהפרשים סופיים והתכנסות מסדר שני:** במחברת האימות של הקורס, הפונקציה `plane_wave_fields` מחשבת את $\mathbf{E}(z, t) = E_0\cos(kz - \omega t)\,\hat{\mathbf{x}}$ ואת $\mathbf{B}(z, t) = (E_0/c)\cos(kz - \omega t)\,\hat{\mathbf{y}}$ על רשת מרחבית בצעד $h$, ומשווה את רוטור ההפרשים המרכזיים $D_h E_x \equiv \dfrac{E_x(z + h, t) - E_x(z - h, t)}{2h}$ אל הנגזרת המדויקת $-\partial_t B_y = -\omega B_0\sin(kz - \omega t)$.
       (א) פתחו את $D_h f(z)$ בטור טיילור כדי להוכיח ששגיאת הקטימה המובילה היא $\dfrac{h^2}{6}f'''(z)$, והסיקו שעבור גל חד-צבעי השארית היחסית של פאראדיי היא $r(h) = \dfrac{|D_h E_x - \partial_z E_x|}{|\partial_z E_x|} \approx \dfrac{1}{6}(kh)^2 = \dfrac{2\pi^2}{3}\left(\dfrac{h}{\lambda}\right)^2 \propto h^2$ (שיפוע $+2$ בגרף לוג–לוג!).
       (ב) חשבו את המספר המזערי של נקודות רשת לאורך גל ($\lambda/h$) הנדרש כדי להוריד את השארית היחסית מתחת ל-$1.0 \times 10^{-3}$, והסבירו מדוע שארית **קבועה** מסדר $O(1)$ (שיפוע $0$ כאשר $h \to 0$) מאבחנת מיד תקלה בפיזיקה (כגון סימן שגוי ב-$\mathbf{B}_0$ או $\omega \ne ck$) ולא שגיאת דיסקרטיזציה!
     answer: >-

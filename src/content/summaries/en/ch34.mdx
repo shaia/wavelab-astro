@@ -20,7 +20,7 @@ Snell’s law fixes where reflected and refracted rays point, but Maxwell’s ta
 
 <Formula tex="\tan\theta_B = \frac{n_2}{n_1}, \qquad \theta_B + \theta_2 = 90^\circ, \qquad R_p(\theta_B) = 0, \quad T_p(\theta_B) = 1, \quad R_s(\theta_B) = \left(\frac{n_1^2 - n_2^2}{n_1^2 + n_2^2}\right)^2" label="Brewster's angle, perpendicular ray geometry, 100% p-transmission, and s-reflectance at Brewster" />
 
-- **Course sign convention (Hecht) fixed once:** WaveLab sets $r_p(0) = -r_s(0) = (n_2 - n_1)/(n_1 + n_2)$; Griffiths chooses the opposite reflected $p$-arrow ($r_p^{\mathrm{Griffiths}} = -r_p^{\mathrm{Hecht}}$), while all physical observables ($R_p, T_p, \theta_B, \mathbf{E}_r$) agree identically. See <LessonLink id="34.1" anchor="derive">Fresnel derivation and sign-convention box</LessonLink>.
+- **Course sign convention (Hecht) fixed once:** The course sets $r_p(0) = -r_s(0) = (n_2 - n_1)/(n_1 + n_2)$; Griffiths chooses the opposite reflected $p$-arrow ($r_p^{\mathrm{Griffiths}} = -r_p^{\mathrm{Hecht}}$), while all physical observables ($R_p, T_p, \theta_B, \mathbf{E}_r$) agree identically. See <LessonLink id="34.1" anchor="derive">Fresnel derivation and sign-convention box</LessonLink>.
 - **Numbers to carry for life:** Air $\to$ glass ($n = 1.50$) reflects **$4.0\%$** head-on ($R(0) = 4.0\%$, two-sided pane transmits $\approx 92.2\%$) and has $\theta_B = 56.3^\circ$ ($R_s = 14.8\%, R_p = 0\%, T_p = 100\%$); air $\to$ water ($n = 1.333$) reflects $2.04\%$ head-on and has $\theta_B = 53.1^\circ$ ($R_s = 7.8\%$). See <LessonLink id="34.1" anchor="normal-glass-4pct">head-on 4% glass preset</LessonLink>.
 - **External vs internal phase ledger (below $\theta_c$):** External reflection ($n_1 < n_2$) flips $s$-fields by $\pi$ ($r_s < 0$ at all angles), whereas internal reflection ($n_1 > n_2$, below $\theta_c$) adds $0$ shift ($r_s > 0$); crossing $\theta_B$ flips $r_p$’s sign by $\pi$ in both modes. See <LessonLink id="34.1" anchor="brewster-and-phase">Brewster’s angle and reflected phase ledger</LessonLink>.
 
@@ -43,7 +43,7 @@ Snell’s law fixes where reflected and refracted rays point, but Maxwell’s ta
 ## Checklist before an exam
 
 - I can derive $r_s = (n_1\cos\theta_1 - n_2\cos\theta_2)/(n_1\cos\theta_1 + n_2\cos\theta_2)$ and $t_s = 1 + r_s$ from continuity of tangential $E_y$ and $H_x$ across a planar boundary.
-- I can apply all four Fresnel amplitude formulas ($r_s, t_s, r_p, t_p$) in WaveLab’s Hecht convention ($r_p(0) = -r_s(0)$) and explain how Hecht’s and Griffiths’s signs relate.
+- I can apply all four Fresnel amplitude formulas ($r_s, t_s, r_p, t_p$) in the course’s Hecht convention ($r_p(0) = -r_s(0)$) and explain how Hecht’s and Griffiths’s signs relate.
 - I can compute $R = |r|^2$ and $T = [(n_2\cos\theta_2)/(n_1\cos\theta_1)]|t|^2$, verify $R + T = 1$, and explain why $|t| > 1$ on internal incidence never violates energy conservation.
 - I can show how normal incidence $r_s(0) = (n_1 - n_2)/(n_1 + n_2)$ maps letter-for-letter onto Module 11’s string junction via the double inversion ($Z_{\mathrm{EM}} = Z_0/n$ and tracking $E$), and recall the $4\%$ glass rule.
 - I can derive $\tan\theta_B = n_2/n_1$ and $\theta_B + \theta_2 = 90^\circ$ from $r_p = 0$, explain Brewster’s angle via the oscillating-dipole radiation null, prove $T_p(\theta_B) = 100\%$, and design sunglasses and double-face laser Brewster windows.

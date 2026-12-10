@@ -36,7 +36,7 @@ questions:
     level: mid
     objectives: [OBJ-4.1-1]
     prompt: >-
-      במוסכמת WaveLab, לאות הרמוני ממשי $x(t) = A\cos(\wnat t + \varphi) = \Real\!\left[\hat{x}e^{-\ii\wnat t}\right]$ יש פאזור $\hat{x} = Ae^{-\ii\varphi}$, וההתמרה קדימה היא $F(\omega) = \int_{-\infty}^{\infty} x(t)e^{-\ii\omega t}\,\mathrm{d}t$. מהו $F(\omega)$?
+      במוסכמת הקורס, לאות הרמוני ממשי $x(t) = A\cos(\wnat t + \varphi) = \Real\!\left[\hat{x}e^{-\ii\wnat t}\right]$ יש פאזור $\hat{x} = Ae^{-\ii\varphi}$, וההתמרה קדימה היא $F(\omega) = \int_{-\infty}^{\infty} x(t)e^{-\ii\omega t}\,\mathrm{d}t$. מהו $F(\omega)$?
     choices:
       - text: >-
           $F(\omega) = \pi\hat{x}\,\delta(\omega + \wnat) + \pi\hat{x}^*\,\delta(\omega - \wnat)$ — פאזור הקורס נוחת ב-$-\wnat$ וצמודו ב-$+\wnat$.

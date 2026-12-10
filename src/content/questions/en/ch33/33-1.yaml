@@ -37,7 +37,7 @@ questions:
     qualitative: true
     objectives: [OBJ-33.1-2]
     prompt: >-
-      Under WaveLab's time convention $e^{-\ii\omega t}$, a plane wave propagating along $+\hat{\mathbf{z}}$ in a homogeneous medium has complex wavenumber $\tilde{k} = \tilde{n}\omega/c$ with $\tilde{n} = n + \ii\kappa$, so $E(z, t) = E_0 e^{\ii(\tilde{k}z - \omega t)}$. Why must a **passive absorbing** medium satisfy $\kappa > 0$, and what is its Beer–Lambert irradiance absorption coefficient $\alpha$ in $I(z) = I(0)e^{-\alpha z}$?
+      Under the course's time convention $e^{-\ii\omega t}$, a plane wave propagating along $+\hat{\mathbf{z}}$ in a homogeneous medium has complex wavenumber $\tilde{k} = \tilde{n}\omega/c$ with $\tilde{n} = n + \ii\kappa$, so $E(z, t) = E_0 e^{\ii(\tilde{k}z - \omega t)}$. Why must a **passive absorbing** medium satisfy $\kappa > 0$, and what is its Beer–Lambert irradiance absorption coefficient $\alpha$ in $I(z) = I(0)e^{-\alpha z}$?
     choices:
       - text: >-
           Substituting $\tilde{k} = (n + \ii\kappa)\omega/c$ gives $E(z, t) = E_0 e^{-\kappa(\omega/c)z} e^{\ii(n\omega z/c - \omega t)}$: $\kappa > 0$ forces exponential decay (whereas $\kappa < 0$ would mean exponential gain!), and squaring $|E|^2$ yields $\alpha = 2\kappa\omega/c = 4\pi\kappa/\lambda_0$.
@@ -508,7 +508,7 @@ questions:
     qualitative: true
     objectives: [OBJ-33.1-2, OBJ-33.1-1]
     prompt: >-
-      An electrical engineering textbook writes harmonic plane waves using the opposite time convention $e^{+\ii\omega t}$ (so a $+z$-travelling wave is written $E_0 e^{\ii(\omega t - \tilde{k}z)}$) instead of WaveLab's physics convention $e^{-\ii\omega t}$. In that engineering textbook, how must the complex refractive index $\tilde{n}$ and Lorentz susceptibility $\chi(\omega)$ of a **passive absorbing** medium be written so that the wave still decays as $e^{-\kappa k_0 z}$ ($\kappa > 0$)?
+      An electrical engineering textbook writes harmonic plane waves using the opposite time convention $e^{+\ii\omega t}$ (so a $+z$-travelling wave is written $E_0 e^{\ii(\omega t - \tilde{k}z)}$) instead of the course's physics convention $e^{-\ii\omega t}$. In that engineering textbook, how must the complex refractive index $\tilde{n}$ and Lorentz susceptibility $\chi(\omega)$ of a **passive absorbing** medium be written so that the wave still decays as $e^{-\kappa k_0 z}$ ($\kappa > 0$)?
     choices:
       - text: >-
           $\tilde{n} = n - \ii\kappa$ (with $\kappa > 0$) and $\chi(\omega) = \dfrac{\omega_p^2}{\wnat^2 - \omega^2 + \ii\gamma\omega}$ — replacing $\ii \to -\ii$ converts $e^{-\ii(n - \ii\kappa)k_0 z} = e^{-\kappa k_0 z} e^{-\ii n k_0 z}$, preserving physical attenuation!

@@ -61,7 +61,7 @@ practice:
     objectives: [OBJ-35.1-2, OBJ-35.1-3]
     prompt: >-
       **Three-sentence audit — why evanescent decay is NOT absorption:**
-      (a) In TIR ($n_1 > n_2$, $\theta_1 > \theta_c$), solving $k_{2z}^2 = k_0^2(n_2^2 - n_1^2\sin^2\theta_1) < 0$ gives two mathematical roots, $k_{2z} = +\ii/\delta$ and $k_{2z} = -\ii/\delta$. Under WaveLab's convention $e^{\ii(k_x x + k_{2z} z - \omega t)}$, which root is kept and why?
+      (a) In TIR ($n_1 > n_2$, $\theta_1 > \theta_c$), solving $k_{2z}^2 = k_0^2(n_2^2 - n_1^2\sin^2\theta_1) < 0$ gives two mathematical roots, $k_{2z} = +\ii/\delta$ and $k_{2z} = -\ii/\delta$. Under the course convention $e^{\ii(k_x x + k_{2z} z - \omega t)}$, which root is kept and why?
       (b) A classmate insists that because $|E(z)| = |E(0^+)|e^{-z/\delta}$ looks identical to Module 33's Beer–Lambert exponential decay, the air outside the prism must be absorbing light and warming up. Refute this in three crisp physical arguments (referencing $\kappa$, $R$, and the Poynting vector $\langle S_z\rangle$).
     answer: >-
       (a) $k_{2z} = +\ii/\delta$ is kept because $e^{\ii(+\ii/\delta)z} = e^{-z/\delta}$ decays to zero as $z \to +\infty$, whereas $-\ii/\delta$ gives unphysical exponential blow-up $e^{+z/\delta} \to \infty$. (b) (1) Both media are completely lossless ($\kappa = 0$), so $\delta$ depends purely on geometry ($\theta_1$), not on any absorption constant; (2) $|r_s| = |r_p| = 1.000$ identically, leaving $0\%$ power missing for heating; (3) imaginary $k_{2z} = +\ii/\delta$ puts $\hat{H}_x$ in $\pi/2$ quadrature with $\hat{E}_y$, forcing $\langle S_z\rangle = 0$ (quarter-cycle energy sloshing like a standing wave, zero dissipation!).

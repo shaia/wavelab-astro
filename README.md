@@ -1,7 +1,8 @@
-# WaveLab on the living-book platform
+# Waves and Optics (HUJI 77305) on the living-book platform
 
-Moving [WaveLab](../wavelab) (waves, oscillations and optics, English and Hebrew, built with MyST)
-onto the bilingual Astro "living book" platform pioneered by [ThermoLab](../thermolab-astro) and
+The site is named after Hebrew University course 77305 *Waves and Optics* (גלים ואופטיקה), whose
+syllabus it follows. Its content comes from [WaveLab](../wavelab) (waves, oscillations and optics, English and Hebrew, built with MyST),
+moved onto the bilingual Astro "living book" platform pioneered by [ThermoLab](../thermolab-astro) and
 unimech: spreads and scrollytelling steps, live Preact simulations powered by TypeScript physics
 ports, interactive practice, module tests, workbooks, summaries, glossary, misconception tracking,
 Pagefind search and end-to-end Playwright verification.

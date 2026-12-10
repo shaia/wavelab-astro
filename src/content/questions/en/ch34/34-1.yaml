@@ -36,7 +36,7 @@ questions:
     qualitative: true
     objectives: [OBJ-34.1-2]
     prompt: >-
-      In WaveLab's course (Hecht) sign convention, at normal incidence ($\theta_1 = 0^\circ$) from air ($n_1 = 1.00$) onto glass ($n_2 = 1.50$), we obtain $r_s(0) = -0.200$ while $r_p(0) = +0.200$, whereas Griffiths writes $r_p(0) = -0.200$. Why do these two textbooks assign opposite signs to $r_p(0)$ even though $s$ and $p$ waves are physically identical head-on?
+      In the course (Hecht) sign convention, at normal incidence ($\theta_1 = 0^\circ$) from air ($n_1 = 1.00$) onto glass ($n_2 = 1.50$), we obtain $r_s(0) = -0.200$ while $r_p(0) = +0.200$, whereas Griffiths writes $r_p(0) = -0.200$. Why do these two textbooks assign opposite signs to $r_p(0)$ even though $s$ and $p$ waves are physically identical head-on?
     choices:
       - text: >-
           They choose opposite reference arrows for the reflected in-plane vector $\mathbf{E}_{r,p}$: Hecht's arrow reverses at $\theta_1 = 0^\circ$ ($r_p(0) = -r_s(0)$) while Griffiths's aligns with $\mathbf{E}_{i,p}$, yet the physical reflected vector $\mathbf{E}_r$, $R_p = |r_p|^2$, $T_p$, and $\theta_B$ are $100\%$ identical in both books!
@@ -166,7 +166,7 @@ questions:
     level: basic
     objectives: [OBJ-34.1-2]
     prompt: >-
-      A $p$-polarized plane wave in air ($n_1 = 1.00$) strikes flat crown glass ($n_2 = 1.50$) at $\theta_1 = 60.0^\circ$, where Snell's law gives $\theta_2 = 35.26^\circ$ ($\cos\theta_1 = 0.5000$, $\cos\theta_2 = 0.8165$). Compute the signed amplitude reflection coefficient $r_p$ for $p$-polarization in WaveLab's (Hecht) convention: $r_p = \dfrac{n_2\cos\theta_1 - n_1\cos\theta_2}{n_2\cos\theta_1 + n_1\cos\theta_2}$.
+      A $p$-polarized plane wave in air ($n_1 = 1.00$) strikes flat crown glass ($n_2 = 1.50$) at $\theta_1 = 60.0^\circ$, where Snell's law gives $\theta_2 = 35.26^\circ$ ($\cos\theta_1 = 0.5000$, $\cos\theta_2 = 0.8165$). Compute the signed amplitude reflection coefficient $r_p$ for $p$-polarization in the course (Hecht) convention: $r_p = \dfrac{n_2\cos\theta_1 - n_1\cos\theta_2}{n_2\cos\theta_1 + n_1\cos\theta_2}$.
     answer: -0.0424
     unit: ''
     tolerance: 0.05
@@ -177,7 +177,7 @@ questions:
     commonWrong:
       - value: 0.0424
         feedback: >-
-          $+0.0424$ has the opposite sign (Griffiths's convention)! In WaveLab's Hecht convention, $n_2\cos 60^\circ = 0.7500 < n_1\cos 35.26^\circ = 0.8165$, giving $r_p = -0.0424$ past $\theta_B = 56.3^\circ$.
+          $+0.0424$ has the opposite sign (Griffiths's convention)! In the course's Hecht convention, $n_2\cos 60^\circ = 0.7500 < n_1\cos 35.26^\circ = 0.8165$, giving $r_p = -0.0424$ past $\theta_B = 56.3^\circ$.
       - value: -0.42
         feedback: >-
           $-0.420$ is the **$s$-polarization** coefficient $r_s = (n_1\cos\theta_1 - n_2\cos\theta_2)/(n_1\cos\theta_1 + n_2\cos\theta_2)$! For $p$-polarization, $n_1$ and $n_2$ swap places, giving $r_p = -0.0424$.
@@ -440,7 +440,7 @@ questions:
     qualitative: true
     objectives: [OBJ-34.1-6]
     prompt: >-
-      In WaveLab's (Hecht) convention, track the reflected phase shifts $\arg(r_s)$ and $\arg(r_p)$ as the incident angle $\theta_1$ sweeps smoothly from $0^\circ$ to $89^\circ$ for **external** reflection ($n_1 = 1.00 \to n_2 = 1.50$, $\theta_B = 56.3^\circ$). Which description is exact?
+      In the course (Hecht) convention, track the reflected phase shifts $\arg(r_s)$ and $\arg(r_p)$ as the incident angle $\theta_1$ sweeps smoothly from $0^\circ$ to $89^\circ$ for **external** reflection ($n_1 = 1.00 \to n_2 = 1.50$, $\theta_B = 56.3^\circ$). Which description is exact?
     choices:
       - text: >-
           $\arg(r_s) = \pi$ across the entire range $(0^\circ, 90^\circ)$; $\arg(r_p) = 0$ for $\theta_1 < 56.3^\circ$, vanishes at $\theta_B = 56.3^\circ$, and jumps discontinuously by $\pi$ to $\arg(r_p) = \pi$ for $\theta_1 > 56.3^\circ$!

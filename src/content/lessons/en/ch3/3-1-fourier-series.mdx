@@ -118,7 +118,7 @@ Figure 3.1a displays a periodic signal in two linked panels at once: the time-do
 
 When $m = n$, the integrand is $1$ and the average is $1$. When $m \neq n$, the exponential executes $|m - n|$ complete turns around the unit circle, averaging to exact zero. Multiplying the series $f(t) = \sum_m c_m e^{+\ii m\wnat t}$ by $e^{-\ii n\wnat t}$ and averaging over one period annihilates every term except $m = n$, returning $c_n$ directly. Think of <Term id="orthogonality">orthogonality</Term> geometrically: the harmonics form an orthonormal basis of functions, and $c_n$ is the dot-product projection of $f$ onto the $n$th basis direction — each coefficient is extracted independently of all the others.
 
-**Real signals and WaveLab’s clockwise phasor.** Taking the complex conjugate of the analysis integral for a real signal $f(t) = f(t)^*$ gives the conjugate-symmetry condition
+**Real signals and the course’s clockwise phasor.** Taking the complex conjugate of the analysis integral for a real signal $f(t) = f(t)^*$ gives the conjugate-symmetry condition
 
 <Formula tex="c_{-n} = c_n^*, \qquad \hat{x}_n = 2c_{-n} = 2c_n^* \quad (n \ge 1)" label="Conjugate symmetry for real signals and link to Module 00 phasor" />
 
@@ -454,7 +454,7 @@ $$
 
 </Example>
 
-<Example id="ex-3-1-6" title="Converting complex Fourier coefficients into WaveLab’s clockwise phasors">
+<Example id="ex-3-1-6" title="Converting complex Fourier coefficients into the course’s clockwise phasors">
 
 A real periodic voltage signal $v(t)$ of fundamental angular frequency $\wnat$ has second-harmonic complex Fourier coefficient $c_2 = (1.5 - 2.0\ii)\,\mathrm{V}$ in the synthesis $v(t) = \sum_{n=-\infty}^{\infty} c_n e^{+\ii n\wnat t}$.
 

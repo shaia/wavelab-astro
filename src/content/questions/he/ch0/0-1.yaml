@@ -394,7 +394,7 @@ questions:
     qualitative: true
     objectives: [OBJ-0.1-5]
     prompt: >-
-      תחת מוסכמת הקורס של WaveLab — $x(t) = \Real[\hat{x}\,e^{-\ii\omega t}]$ עם $\hat{x} = A e^{-\ii\varphi}$ — אילו מן הטענות הבאות נכונות?
+      תחת מוסכמת הקורס — $x(t) = \Real[\hat{x}\,e^{-\ii\omega t}]$ עם $\hat{x} = A e^{-\ii\varphi}$ — אילו מן הטענות הבאות נכונות?
     choices:
       - text: >-
           ככל שהזמן $t$ מתקדם, המספר המרוכב המסתובב $\hat{x}\,e^{-\ii\omega t}$ מסתובב בכיוון השעון במישור המרוכב.

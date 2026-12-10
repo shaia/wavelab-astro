@@ -36,7 +36,7 @@ questions:
     level: mid
     objectives: [OBJ-4.1-1]
     prompt: >-
-      Under WaveLab's convention, a real harmonic signal $x(t) = A\cos(\wnat t + \varphi) = \Real\!\left[\hat{x}e^{-\ii\wnat t}\right]$ has phasor $\hat{x} = Ae^{-\ii\varphi}$, and the forward transform is $F(\omega) = \int_{-\infty}^{\infty} x(t)e^{-\ii\omega t}\,\mathrm{d}t$. What is $F(\omega)$?
+      Under the course convention, a real harmonic signal $x(t) = A\cos(\wnat t + \varphi) = \Real\!\left[\hat{x}e^{-\ii\wnat t}\right]$ has phasor $\hat{x} = Ae^{-\ii\varphi}$, and the forward transform is $F(\omega) = \int_{-\infty}^{\infty} x(t)e^{-\ii\omega t}\,\mathrm{d}t$. What is $F(\omega)$?
     choices:
       - text: >-
           $F(\omega) = \pi\hat{x}\,\delta(\omega + \wnat) + \pi\hat{x}^*\,\delta(\omega - \wnat)$ — the course phasor lands at $-\wnat$ and its conjugate at $+\wnat$.

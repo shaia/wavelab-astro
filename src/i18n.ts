@@ -36,8 +36,8 @@ export const locale = (lang: Lang) => (lang === 'he' ? 'he-IL' : 'en-GB');
 export type BlockKind = 'hook' | 'predict' | 'explore' | 'explain' | 'example' | 'check' | 'summary';
 
 const en = {
-  siteName: 'WaveLab',
-  siteFull: 'WaveLab: waves, oscillations and optics you can run',
+  siteName: 'Waves and Optics',
+  siteFull: 'Waves and Optics (HUJI 77305): waves, oscillations and optics you can run',
   siteDescription: 'An interactive university course in waves, oscillations and optics.',
   skip: 'Skip to content',
   langName: 'English',
@@ -173,8 +173,8 @@ const en = {
 type Strings = typeof en;
 
 const he: Strings = {
-  siteName: 'מעבדת גלים',
-  siteFull: 'מעבדת גלים: גלים, תנודות ואופטיקה שאפשר להריץ',
+  siteName: 'גלים ואופטיקה',
+  siteFull: 'גלים ואופטיקה (77305, האוניברסיטה העברית): גלים, תנודות ואופטיקה שאפשר להריץ',
   siteDescription: 'קורס אוניברסיטאי אינטראקטיבי בגלים, תנודות ואופטיקה.',
   skip: 'דלגו לתוכן',
   langName: 'עברית',

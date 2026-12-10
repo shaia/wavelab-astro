@@ -163,7 +163,7 @@ questions:
         solution:
           - kind: law
             text: >-
-              שיטת המשרעת המרוכבת במוסכמת WaveLab: כותבים $x(t) = \Real\!\left[X\,e^{-\ii\omega t}\right]$ עם משרעת מרוכבת קבועה $X$, כך ש-$\dfrac{d}{dt} \leftrightarrow -\ii\omega$.
+              שיטת המשרעת המרוכבת במוסכמת הקורס: כותבים $x(t) = \Real\!\left[X\,e^{-\ii\omega t}\right]$ עם משרעת מרוכבת קבועה $X$, כך ש-$\dfrac{d}{dt} \leftrightarrow -\ii\omega$.
           - kind: manipulation
             text: >-
               הצבה ב-$m\ddot{x} + b\dot{x} + kx = F_0\cos\omega t$ ופתרון המשוואה המרוכבת $m(-\ii\omega)^2 X e^{-\ii\omega t} + b(-\ii\omega) X e^{-\ii\omega t} + k X e^{-\ii\omega t} = F_0 e^{-\ii\omega t}$, וחלוקה ב-$m\,e^{-\ii\omega t}$:

@@ -99,7 +99,7 @@ Figure 34.1a plots the power <Term id="reflectance">reflectance</Term> $R_s(\the
 
 <Note>
 
-**Course Sign Convention Box (Hecht vs Griffiths — fixed once for all of WaveLab):** For $s$-polarization, the incident, reflected, and transmitted electric fields all point along $+\hat{\mathbf{y}}$, so every textbook agrees on $r_s$ and $t_s$. For $p$-polarization, the reflected $\mathbf{E}_{r,p}$ lies in the plane of incidence and can be drawn pointing *either* toward the interface or away from it. **WaveLab fixes Hecht’s convention** throughout: at normal incidence ($\theta_1 = 0$), the reflected $p$-arrow points opposite to the incident $p$-arrow, so
+**Course Sign Convention Box (Hecht vs Griffiths — fixed once for the whole course):** For $s$-polarization, the incident, reflected, and transmitted electric fields all point along $+\hat{\mathbf{y}}$, so every textbook agrees on $r_s$ and $t_s$. For $p$-polarization, the reflected $\mathbf{E}_{r,p}$ lies in the plane of incidence and can be drawn pointing *either* toward the interface or away from it. **The course fixes Hecht’s convention** throughout: at normal incidence ($\theta_1 = 0$), the reflected $p$-arrow points opposite to the incident $p$-arrow, so
 $$
 r_p(0) = -r_s(0) = \frac{n_2 - n_1}{n_1 + n_2}, \qquad r_s(0) = \frac{n_1 - n_2}{n_1 + n_2}.
 $$
@@ -210,7 +210,7 @@ Look at that formula: when $\kappa$ is large (as in silver at $550\,\mathrm{nm}$
 
 <Note>
 
-**Transfer — where Chapter 34’s Fresnel machinery powers optics across WaveLab:**
+**Transfer — where Chapter 34’s Fresnel machinery powers optics across the course:**
 
 - **Module 35 (Total internal reflection & evanescent waves):** Push internal incidence past $\theta_c$: $\cos\theta_2$ turns purely imaginary ($+\ii\sqrt{n_1^2\sin^2\theta_1 - n_2^2}/n_2$), making $|r_s| = |r_p| = 1$ identically while $\arg r_s$ and $\arg r_p$ sweep smoothly across complex values!
 - **Module 36 (Polarization) & Module 37 (Jones calculus):** Our $s$ and $p$ basis vectors become the diagonal Jones matrix of an optical interface, turning Brewster stacks into precision reflection polarizers.
@@ -496,7 +496,7 @@ $$
 
 <Summary title="What we learned">
 
-- **Fresnel equations from Maxwell’s boundary conditions:** Mirror symmetry decouples $s$ ($\mathbf{E} \perp$ plane of incidence) and $p$ ($\mathbf{E} \parallel$ plane of incidence) waves; matching tangential $\mathbf{E}$ and $\mathbf{H}$ gives $r_s = (n_1\cos\theta_1 - n_2\cos\theta_2)/(n_1\cos\theta_1 + n_2\cos\theta_2)$, $t_s = 1 + r_s$, and (in WaveLab’s **Hecht convention**, $r_p(0) = -r_s(0)$) $r_p = (n_2\cos\theta_1 - n_1\cos\theta_2)/(n_2\cos\theta_1 + n_1\cos\theta_2)$, $t_p = 2 n_1\cos\theta_1/(n_2\cos\theta_1 + n_1\cos\theta_2)$.
+- **Fresnel equations from Maxwell’s boundary conditions:** Mirror symmetry decouples $s$ ($\mathbf{E} \perp$ plane of incidence) and $p$ ($\mathbf{E} \parallel$ plane of incidence) waves; matching tangential $\mathbf{E}$ and $\mathbf{H}$ gives $r_s = (n_1\cos\theta_1 - n_2\cos\theta_2)/(n_1\cos\theta_1 + n_2\cos\theta_2)$, $t_s = 1 + r_s$, and (in the course’s **Hecht convention**, $r_p(0) = -r_s(0)$) $r_p = (n_2\cos\theta_1 - n_1\cos\theta_2)/(n_2\cos\theta_1 + n_1\cos\theta_2)$, $t_p = 2 n_1\cos\theta_1/(n_2\cos\theta_1 + n_1\cos\theta_2)$.
 - **Normal incidence & Module 11 unification:** At $\theta_1 = 0^\circ$, $r_s(0) = (n_1 - n_2)/(n_1 + n_2)$ and $t_s(0) = 2 n_1/(n_1 + n_2)$ map letter-for-letter onto Module 11’s string junction with $n$ in the impedance slot (via double inversion $Z_{\mathrm{EM}} = Z_0/n$ and tracking $E$), giving the $4.0\%$ reflectance rule for air–glass ($n = 1.50$).
 - **Power conservation & the flux factor:** Reflectance is $R = |r|^2$, while transmittance is $T = [(n_2\cos\theta_2)/(n_1\cos\theta_1)]|t|^2$ (incorporating both irradiance scaling with $n$ and beam-width change $\cos\theta_2/\cos\theta_1$). Thus $R + T = 1$ holds identically even on internal incidence where $|t| > 1$!
 - **Brewster’s angle and the dipole null:** Setting $r_p = 0$ yields $\tan\theta_B = n_2/n_1$ and $\theta_B + \theta_2 = 90^\circ$ ($56.3^\circ$ for glass, $53.1^\circ$ for water). Because medium-2 dipoles oscillate along $\mathbf{E}_{t,p} \perp \mathbf{k}_t$, at $\theta_B$ their oscillation axis points right down $\mathbf{k}_r$ where dipole radiation is zero — killing $R_p = 0$, forcing **$T_p = 100\%$** (not $0\%$!), and leaving $100\%$ $s$-polarized reflected glare.

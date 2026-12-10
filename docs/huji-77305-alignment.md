@@ -1,6 +1,6 @@
 # Alignment with HUJI 77305 "Waves and Optics" (גלים ואופטיקה)
 
-WaveLab follows the syllabus of Hebrew University course **77305 Waves and Optics** (5 credits,
+This site, named after the course, follows the syllabus of Hebrew University course **77305 Waves and Optics** (5 credits,
 semester A, physics B.Sc.; core text O. Agam, *גלים ואופטיקה*, Open University 2017). This file
 records the mapping, the renumbering it required, and the decisions behind it.
 

@@ -114,7 +114,7 @@ As $T \to \infty$, the spacing $\Delta\omega = 2\pi/T \to 0$: the gaps between h
 
 <Formula tex="F(\omega) = \int_{-\infty}^{\infty} f(t)\,e^{-\ii\omega t}\,\mathrm{d}t, \qquad f(t) = \frac{1}{2\pi}\int_{-\infty}^{\infty} F(\omega)\,e^{+\ii\omega t}\,\mathrm{d}\omega" label="The Fourier transform pair (course convention: minus on forward, 1/(2 pi) on inverse)" />
 
-That solves the opening puzzle. A hand-clap has no period, so it has no discrete harmonics; it has a continuous spectral density $F(\omega)$, and because the clap is brief, that density spreads across a broad band. Keeping the minus sign on the forward integral matches `numpy.fft` and WaveLab’s global convention, while placing $1/(2\pi)$ solely on the inverse keeps $F(0) = \int_{-\infty}^{\infty} f(t)\,\mathrm{d}t$ equal to the signal’s area.
+That solves the opening puzzle. A hand-clap has no period, so it has no discrete harmonics; it has a continuous spectral density $F(\omega)$, and because the clap is brief, that density spreads across a broad band. Keeping the minus sign on the forward integral matches `numpy.fft` and the course’s global convention, while placing $1/(2\pi)$ solely on the inverse keeps $F(0) = \int_{-\infty}^{\infty} f(t)\,\mathrm{d}t$ equal to the signal’s area.
 
 <Step fig="fig-4-1a" set={{ shape: 'gaussian', width: 0.8 }} id="negative-freq">
 
@@ -205,7 +205,7 @@ Inspect phase mode in figure 4.1b. When every frequency component has its <Term 
 
 </Step>
 
-**Where these exact ideas return across WaveLab:**
+**Where these exact ideas return across the course:**
 - **Impulse response (Module 05):** The Fourier transform of a system’s Green function *is* its frequency response $H(\omega)$; the convolution theorem turns time-domain response integrals into simple multiplication.
 - **Wave packets and dispersion (Modules 13–14):** Swapping $(t, \omega)$ for $(x, k)$ turns the bandwidth theorem into $\Delta x_{\mathrm{rms}}\,\Delta k_{\mathrm{rms}} \ge 1/2$: a spatially localised wave packet must contain a spread of wavenumbers and therefore disperses.
 - **Coherence (Module 24) and Fraunhofer diffraction (Module 26):** A light source’s spectral width sets its coherence time $\tau_c \sim 1/\Delta\omega$, and the far-field diffraction pattern of any aperture is literally the spatial Fourier transform of the aperture — a slit gives a sinc, a Gaussian beam stays Gaussian, and a grating gives a comb.
@@ -446,7 +446,7 @@ $$
 <Summary title="What we learned">
 
 - **The Fourier transform is the $T \to \infty$ limit of the Fourier series:** as the harmonic spacing $\Delta\omega = 2\pi/T \to 0$, the discrete comb fills into a continuous spectral density $F(\omega) = \int_{-\infty}^{\infty} f(t)\,e^{-\ii\omega t}\,\mathrm{d}t$, inverted with $f(t) = \frac{1}{2\pi}\int_{-\infty}^{\infty} F(\omega)\,e^{+\ii\omega t}\,\mathrm{d}\omega$.
-- **Both halves of the frequency axis are essential:** real signals obey conjugate symmetry $F(-\omega) = F^*(\omega)$, and under WaveLab’s clockwise convention $e^{-\ii\wnat t}$ the phasor $\hat{x}$ lands at $-\wnat$ ($\pi\hat{x}\,\delta(\omega + \wnat)$) with its conjugate at $+\wnat$; keeping only one side produces the complex analytic signal.
+- **Both halves of the frequency axis are essential:** real signals obey conjugate symmetry $F(-\omega) = F^*(\omega)$, and under the course’s clockwise convention $e^{-\ii\wnat t}$ the phasor $\hat{x}$ lands at $-\wnat$ ($\pi\hat{x}\,\delta(\omega + \wnat)$) with its conjugate at $+\wnat$; keeping only one side produces the complex analytic signal.
 - **Four pairs let you sketch spectra on sight:** rectangle $\leftrightarrow$ sinc, Gaussian $\leftrightarrow$ Gaussian, one-sided exponential $\leftrightarrow$ Lorentzian ($1/(1/\tau + \ii\omega)$), and Dirac comb $\leftrightarrow$ Dirac comb — all governed by the unbreakable bandwidth theorem $\Delta t_{\mathrm{rms}}\,\Delta\omega_{\mathrm{rms}} \ge 1/2$, with equality only for an unchirped Gaussian.
 - **Convolution in one domain is multiplication in the other:** $\mathcal{F}[f * g] = F \cdot G$ turns linear time-invariant filtering into multiplication, while $\mathcal{F}[f \cdot g] = \frac{1}{2\pi}F * G$ explains both sampling (comb replication $\implies$ aliasing above $f_{\mathrm{N}} = f_s/2$) and finite windowing (sinc smearing $\implies$ spectral leakage that zero-padding only interpolates without narrowing).
 - **Magnitude says what, phase says when:** delaying a signal by $t_0$ multiplies $F(\omega)$ by $e^{-\ii\omega t_0}$, leaving $|F(\omega)|$ unchanged; stripping $\arg F(\omega)$ collapses every feature onto $t = 0$.

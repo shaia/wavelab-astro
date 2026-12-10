@@ -10,7 +10,7 @@ questions:
     title: >-
       The phasor representation, both ways
     prompt: >-
-      Throughout this problem, use WaveLab's course convention: a harmonic oscillation $x(t) = A\cos(\omega t + \varphi)$ is represented by the time-independent phasor $\hat{x} = A e^{-\ii\varphi}$, so that $x(t) = \Real[\hat{x}\,e^{-\ii\omega t}]$ with clockwise rotation in the complex plane.
+      Throughout this problem, use the course convention: a harmonic oscillation $x(t) = A\cos(\omega t + \varphi)$ is represented by the time-independent phasor $\hat{x} = A e^{-\ii\varphi}$, so that $x(t) = \Real[\hat{x}\,e^{-\ii\omega t}]$ with clockwise rotation in the complex plane.
     parts:
       - label: a
         type: mc

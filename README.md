@@ -32,7 +32,7 @@ reasoning are in [docs/huji-77305-alignment.md](docs/huji-77305-alignment.md).
 | 3 Finite string | 09 Standing waves: boundaries quantize | 9.1 | done |
 | 4 Energy of waves | 10 Wave energy and flux | 10.1 | done |
 | 5 Reflection and transmission | 11 Impedance and boundaries | 11.1 | done |
-| 6 Longitudinal waves | 12 Longitudinal waves and sound | 12.1 | planned |
+| 6 Longitudinal waves | 12 Longitudinal waves and sound | 12.1 | done |
 | 7 Dispersion and wave packets | 13 Wave packets: phase and group velocity | 13.1 | done |
 | | 14 Dispersion: how media sort waves | 14.1 | done |
 | 8 Waves in higher dimensions | 15 Plane waves and the wave vector | 15.1 | planned |

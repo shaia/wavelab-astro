@@ -1,0 +1,49 @@
+---
+lang: en
+chapter: 12
+title: 'Module 12 in one page: longitudinal waves and sound'
+---
+
+## The big idea
+
+Sound is Module 08’s wave equation with the displacement $\xi$ along the direction of travel. A mass–spring chain in its continuum limit becomes a thin rod with $\rho\,\xi_{tt} = Y\xi_{xx}$ and $c = \sqrt{Y/\rho}$; a fluid, held together by mass conservation and Newton’s law, has the acoustic pressure $p = -B\xi_x$ and $c = \sqrt{B/\rho_0}$. A gas is compressed adiabatically, because heat cannot cross half a wavelength in a period, so $B = \gamma p_0$ and $c = \sqrt{\gamma RT/M} = 343.2\,\mathrm{m\,s^{-1}}$ in air at $20\,^\circ\mathrm{C}$, not Newton’s isothermal $290.1\,\mathrm{m\,s^{-1}}$. In a travelling wave the pressure $p = \rho_0 c\,u$ runs a quarter wavelength from the displacement and peaks where neighbouring parcels converge; the impedance $Z = \rho_0 c$ sets the intensity $I = p_0^2/(2\rho_0 c)$, the decibel scale measures it, and Module 11’s junction algebra, with pressure as the force-like field, gives $r_p = -r_\xi$: a closed end is a displacement node and a pressure antinode, an open end a pressure node, and the two kinds of end build the harmonic ladders of pipes and rods.
+
+## What to remember
+
+<Formula tex="\rho\,\frac{\partial^2\xi}{\partial t^2} = Y\,\frac{\partial^2\xi}{\partial x^2}, \qquad c = \sqrt{\frac{Y}{\rho}} = a\sqrt{\frac{K}{m}}" label="Thin elastic rod as the continuum limit of a mass–spring chain" />
+
+<Formula tex="p = -B\,\frac{\partial\xi}{\partial x}, \qquad c = \sqrt{\frac{B}{\rho_0}}, \qquad c_S = \sqrt{\frac{\gamma p_0}{\rho_0}} = \sqrt{\frac{\gamma R T}{M}} = \sqrt{\gamma}\,c_T" label="Acoustic pressure, speed of sound in a fluid, and the adiabatic speed in an ideal gas" />
+
+<Formula tex="p = \rho_0 c\,u, \qquad Z = \rho_0 c = \sqrt{B\rho_0}, \qquad I = \frac{p_0^2}{2\rho_0 c} = \frac{1}{2}\rho_0 c\,\omega^2\xi_0^2, \qquad L_p = 20\log_{10}\frac{p_{\mathrm{rms}}}{20\,\mu\mathrm{Pa}}" label="Travelling-wave anatomy, acoustic impedance, intensity and sound pressure level" />
+
+<Formula tex="f_n^{\mathrm{OO}} = f_n^{\mathrm{CC}} = \frac{nc}{2L}, \qquad f_n^{\mathrm{OC}} = \frac{(2n - 1)\,c}{4L}, \qquad \delta \approx 0.61a" label="Pipe modes: open–open and closed–closed, open–closed, and the end correction δ added to L at each open end" />
+
+<Formula tex="r_p = -r_\xi = \frac{Z_2 - Z_1}{Z_1 + Z_2}, \qquad t_p = \frac{2Z_2}{Z_1 + Z_2} = 1 + r_p, \qquad T = \frac{4Z_1 Z_2}{(Z_1 + Z_2)^2}" label="Pressure reflection and transmission at an acoustic interface" />
+
+- **Pressure lives where the displacement changes:** $p$ peaks where $\xi = 0$ and $\xi_x < 0$, in phase with the particle velocity $u$ and a quarter period from $\xi$. See <LessonLink id="12.1" anchor="compressions">where the pressure peaks</LessonLink>.
+- **Sound is slow in dense media unless they are stiffer still:** $c$ is the square root of stiffness over density; helium is fast because it is light, water and steel because they are stiff, and an ideal gas’s $c$ does not depend on pressure. See <LessonLink id="12.1" anchor="media-tour">the tour of four media</LessonLink>.
+- **One junction algebra, two fields:** displacement follows Module 11 unchanged, while pressure, the force-like field, reflects with the opposite sign, $r_p = -r_\xi$; the power fractions are the same in either field. See <LessonLink id="12.1" anchor="pipes-and-interfaces">pipes, rods and interfaces</LessonLink>.
+
+## Common mistakes
+
+- **"The pressure is highest where the air is displaced most."** A parcel moved as far as its neighbours is not squeezed: $p = -B\xi_x$ vanishes at the displacement extremes and peaks where $\xi$ crosses zero with the neighbours converging. See <LessonLink id="12.1" anchor="compressions">compressions and rarefactions</LessonLink>.
+- **"Sound compressions are isothermal, so $c = \sqrt{p_0/\rho_0}$."** That is Newton’s $290.1\,\mathrm{m\,s^{-1}}$. At $1\,\mathrm{kHz}$ heat diffuses only $59\,\mu\mathrm{m}$ in a time $1/\omega$ (a sixth of a period) against a half wavelength of $17\,\mathrm{cm}$, so the compressions are adiabatic and $c = \sqrt{\gamma p_0/\rho_0} = 343.2\,\mathrm{m\,s^{-1}}$. See <LessonLink id="12.1" anchor="newton-vs-laplace">Newton versus Laplace</LessonLink>.
+- **"Sound is faster in denser media, and faster at higher pressure."** Density in the denominator slows sound; water and steel win only because their stiffness is $10^4$ to $10^6$ times air’s, and compressing a gas raises $B$ and $\rho_0$ together. See <LessonLink id="12.1" anchor="media-tour">the media tour</LessonLink>.
+- **"At a closed end nothing moves, so the pressure is zero there."** A closed end is a displacement node and a pressure *antinode*: $r_p = +1$, so the pressure on a rigid wall doubles. The open end is the pressure node. See <LessonLink id="12.1" anchor="stopped-pipe">the stopped pipe</LessonLink>.
+- **"Helium raises the pitch of your voice."** The vocal folds set the fundamental, and they hardly change; helium raises the resonances of the vocal tract by $c_{\mathrm{He}}/c_{\mathrm{air}} = 2.94$, which changes the timbre. See <LessonLink id="12.1" anchor="helium-pipe">the helium-filled pipe</LessonLink>.
+
+## How to solve
+
+1. **Find the stiffness and the density first:** $Y$ and $\rho$ for a thin rod; $B$ and $\rho_0$ for a liquid; $B = \gamma p_0$ and $\rho_0 = p_0 M/(RT)$, or directly $c = \sqrt{\gamma RT/M}$, for a gas (temperature in kelvin). Then $c$ is the square root of stiffness over density, and $Z = \rho c$ (<LessonLink id="12.1" anchor="derive">the derivation</LessonLink>).
+2. **Convert between the amplitudes with $Z$ and $\omega$:** $p_0 = Z u_0 = Z\omega\xi_0$; $I = p_0^2/(2Z) = p_{\mathrm{rms}}^2/Z$; for a sinusoid $p_0 = \sqrt{2}\,p_{\mathrm{rms}}$. From decibels, $p_{\mathrm{rms}} = 20\,\mu\mathrm{Pa} \times 10^{L_p/20}$ and $I = 10^{-12}\,\mathrm{W\,m^{-2}} \times 10^{L_I/10}$ (<LessonLink id="12.1" anchor="threshold-of-hearing">the threshold of hearing</LessonLink>).
+3. **For a pipe or rod, label each end before writing a formula:** closed end or clamp is a displacement node, open end or free rod end a displacement antinode. Equal ends give $f_n = nc/(2L)$; unequal ends give $f_n = (2n - 1)c/(4L)$, odd harmonics only. Add $0.61a$ per open end when the radius is given (<LessonLink id="12.1" anchor="end-correction">the end correction</LessonLink>).
+4. **At an interface, compute $\zeta = Z_2/Z_1$ and say which field you need:** $r_\xi = (1 - \zeta)/(1 + \zeta)$, $r_p = -r_\xi$, $t_\xi = 2/(1 + \zeta)$, $t_p = 2\zeta/(1 + \zeta)$; check $1 + r = t$ for each field and $R + T = 1$ with $T = 4\zeta/(1 + \zeta)^2$ (<LessonLink id="12.1" anchor="ex-12-1-6">air to water</LessonLink>).
+5. **Run the limit and unit checks:** a rigid wall ($\zeta \to \infty$) must give $r_p = +1$ and $t_\xi = 0$; an open end ($\zeta \to 0$) $r_p = -1$; equal impedances no reflection; $c$ in $\mathrm{m\,s^{-1}}$, $Z$ in $\mathrm{Rayl} = \mathrm{kg\,m^{-2}\,s^{-1}}$, $I$ in $\mathrm{W\,m^{-2}}$, and $p_0/B \ll 1$ for linear acoustics.
+
+## Checklist before an exam
+
+- I can derive $\rho\,\xi_{tt} = Y\xi_{xx}$ from a mass–spring chain, identify $\rho = m/(Aa)$ and $Y = Ka/A$, and state when the continuum limit and the thin-rod speed $\sqrt{Y/\rho}$ apply.
+- I can derive $\delta\rho/\rho_0 = -\xi_x$, $p = -B\xi_x$ and $c = \sqrt{B/\rho_0}$, explain why sound in a gas is adiabatic ($B = \gamma p_0$), and compute Newton’s $15.5\%$ error and the dependence of $c$ on temperature, molar mass and (not) pressure.
+- I can write $\xi$, $u$ and $p$ for a travelling wave, locate the compressions, show $p = \rho_0 c\,u$, and compute $p_0$, $\xi_0$, $I$ and the level in dB SPL and in intensity level.
+- I can find the modes of open–open, open–closed and closed–closed pipes and of free–free and centre-clamped rods, explain the odd-only ladder of a stopped pipe, apply the end correction, and analyse Kundt’s tube.
+- I can compute $r_\xi$, $t_\xi$, $r_p$, $t_p$, $R$ and $T$ at an acoustic interface, explain pressure doubling at a rigid wall and pressure inversion at an open end, and explain why sound from the air barely enters water.

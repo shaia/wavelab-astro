@@ -1,0 +1,477 @@
+---
+lang: en
+id: '12.1'
+chapter: 12
+order: 1
+title: 'Longitudinal waves and sound'
+subtitle: "Read Module 07's chain lengthwise and the wave equation returns with the displacement along the propagation: c = sqrt(stiffness/density) in a rod and a fluid, Laplace's adiabatic correction to Newton, pressure a quarter wave from displacement, intensity in decibels, the harmonic ladders of open and stopped pipes, and the impedance Z = rho c that keeps sound out of a swimming pool"
+minutes: 85
+objectives:
+  - id: OBJ-12.1-1
+    text: 'Derive the longitudinal wave equation xi_tt = (Y/rho) xi_xx for a thin elastic rod as the continuum limit of a mass-spring chain, and compute the bar speed c = sqrt(Y/rho).'
+  - id: OBJ-12.1-2
+    text: "Derive the speed of sound c = sqrt(B/rho) in a fluid from the acoustic pressure p = -B xi_x, and explain why sound in a gas is adiabatic (B = gamma p0, c = sqrt(gamma R T / M)), quantifying Newton's isothermal error."
+  - id: OBJ-12.1-3
+    text: 'Relate the displacement, particle-velocity and pressure waves of a travelling sound wave (p = rho c u, with pressure a quarter period out of step with displacement), and compute the intensity I = p0^2/(2 rho c) and the sound level in decibels.'
+  - id: OBJ-12.1-4
+    text: 'Apply the end conditions of pipes and rods — a closed end is a displacement node and pressure antinode, an open end a pressure node — to find the normal modes: f_n = n c/(2L) for open-open and f_n = (2n - 1) c/(4L) for open-closed.'
+  - id: OBJ-12.1-5
+    text: 'Use the acoustic impedance Z = rho c to compute pressure and displacement reflection at an interface (r_p = (Z2 - Z1)/(Z2 + Z1) = -r_xi), and explain why a closed end doubles the pressure while an open end inverts it.'
+prerequisites: ['7.1', '8.1', '10.1', '11.1']
+figures: [fig-12-1a, fig-12-1b]
+---
+
+import SoundWaveAnatomy from '~/sims/SoundWaveAnatomy.astro';
+import PipeModes from '~/sims/PipeModes.astro';
+
+<Spread
+  fig="fig-12-1a"
+  n="12.1a"
+  caption="A right-moving sound wave $\xi = \xi_0\cos(kx - \omega t)$: a row of gas parcels (or rod slices) displaced by an exaggerated $\xi$ and shaded by density, above the aligned traces of displacement $\xi$, particle velocity $u = \xi_t$, and acoustic pressure $p = -B\xi_x$ over two wavelengths. The marker shows that the pressure peaks where $\xi$ crosses zero with $\xi_x < 0$. Switch the medium (air, helium, water, a steel rod), the frequency and the level in dB SPL, and toggle Newton’s isothermal assumption in the gases."
+  figure={SoundWaveAnatomy}
+  figureProps={{ medium: 'air', frequency: 1000, level: 94, tasks: ['compressions', 'newton-vs-laplace', 'media-tour', 'threshold-of-hearing'] }}
+>
+
+<Hook title="Newton’s missing fifteen percent, and the silent swimming pool">
+
+In 1687, in Book II of the *Principia*, Isaac Newton did something no one had done before: he computed the speed of a wave from the properties of the medium alone. Air has a pressure and a density, and by Boyle’s law its pressure is proportional to its density, so a disturbance should run through it at $\sqrt{p_0/\rho_0}$. For the air in a room today that gives $290\,\mathrm{m\,s^{-1}}$. A starting pistol and a stopwatch say $343\,\mathrm{m\,s^{-1}}$. Newton knew his number was low, and in the second edition he patched the gap with the “crassitude” of the air particles and the vapours floating among them. The patch was wrong, and the real reason took another century, until Laplace in 1816.
+
+Now duck your head under water at a crowded swimming pool. The shouting from the poolside turns faint, about thirty decibels quieter, even though water carries sound four times faster than air and whales hear one another across hundreds of kilometres. The sound reaches the surface and almost all of it goes back.
+
+Both puzzles have the same root. What sets the speed of a compression wave, and what decides how much of it crosses into a new medium?
+
+<Note>
+
+**The same equation, turned lengthwise:** Modules 08–11 built the wave equation, its standing waves, its energy and its impedance on a string whose elements move *sideways*. Sound is the case where each element moves *along* the direction of travel: a <Term id="longitudinal-wave">longitudinal wave</Term>. Nothing in the mathematics changes. The work is in finding the new stiffness and the new inertia, and in learning to read pressure where we used to read slope.
+
+</Note>
+
+</Hook>
+
+<Predict
+  id="pred-12-1"
+  title="Predict before you calculate"
+  prompt="A sinusoidal sound wave travels to the right through air. Each small parcel of air oscillates back and forth about its equilibrium position. Where along the wave is the excess pressure $p$ greatest?"
+  choices={[
+    'Where the parcels are displaced furthest forward, along the direction of propagation.',
+    'Where a parcel sits at its equilibrium position while its neighbours on both sides are displaced toward it.',
+    'Nowhere in particular: the excess pressure is the same everywhere, because sound is a displacement wave rather than a pressure wave.',
+    'Wherever the displacement is largest, forward or backward.',
+  ]}
+  answer={1}
+>
+
+Commit to a choice before running Figure 12.1a. It is natural to think the air is most squeezed where it has been pushed furthest. But a parcel that has moved a long way while its neighbours moved just as far is not squeezed at all, because the spacing between parcels has not changed. Pressure measures crowding, and crowding depends on how the displacement *changes* from one parcel to the next.
+
+</Predict>
+
+<Explore title="Compressions, Newton’s error, four media, and the quietest sound">
+
+Figure 12.1a draws a travelling sound wave three ways at once: as parcels, as a displacement trace, and as pressure and velocity traces. Use the four steps below to find where the pressure lives, to repeat Newton’s calculation and Laplace’s correction, to compare four media, and to measure how little air moves at the threshold of hearing.
+
+<Step fig="fig-12-1a" set={{ medium: 'air', frequency: 1000, level: 94, isothermal: false }} id="compressions">
+
+**Where the pressure peaks (air, $1\,\mathrm{kHz}$, $94\,\mathrm{dB}$ SPL).** The readouts give $c = 343.2\,\mathrm{m\,s^{-1}}$, $\lambda = 0.343\,\mathrm{m}$, $Z = 413\,\mathrm{Rayl}$, a pressure amplitude $p_0 = 1.42\,\mathrm{Pa}$ ($p_{\mathrm{rms}} = 1.00\,\mathrm{Pa}$, the level at which microphones are calibrated) and a displacement amplitude $\xi_0 = 546\,\mathrm{nm}$. Follow the marker. The densest <Term id="compression">compression</Term> sits where a parcel is *at* its equilibrium position and the displacement trace crosses zero going down ($\xi = 0$, $\xi_x < 0$): the parcel behind it has moved forward and the parcel ahead has moved back, so both crowd in. Where the displacement is largest, the parcels are shifted but evenly spaced, and the <Term id="acoustic-pressure">acoustic pressure</Term> is zero. The pressure trace runs a quarter wavelength from the displacement trace and exactly in step with the particle velocity: in a compression the air moves forward, with the wave, and in a rarefaction it moves backward.
+
+</Step>
+
+<Step fig="fig-12-1a" set={{ medium: 'air', isothermal: true }} id="newton-vs-laplace">
+
+**Newton’s isothermal air ($B = p_0$).** Toggle the isothermal assumption on. The speed drops to $c = 290.1\,\mathrm{m\,s^{-1}}$ and the wavelength at $1\,\mathrm{kHz}$ to $0.290\,\mathrm{m}$. This is Newton’s calculation: if every compression stayed at room temperature, its pressure would rise only in proportion to its density. A real compression is too brief for its heat to escape. It warms slightly, its pressure rises faster, and the air is stiffer by the factor $\gamma = 1.4$, the <Term id="adiabatic-index">adiabatic index</Term>. Toggle back: $290.1 \times \sqrt{1.4} = 343.2\,\mathrm{m\,s^{-1}}$. Newton’s speed is $15.5\%$ low at every temperature, because the error is the constant factor $1/\sqrt{\gamma}$.
+
+</Step>
+
+<Step fig="fig-12-1a" set={{ medium: 'helium', isothermal: false }} id="media-tour">
+
+**A tour of four media.** In helium the readouts jump to $c = 1007.4\,\mathrm{m\,s^{-1}}$ and $\lambda = 1.007\,\mathrm{m}$, almost three times air ($2.94\times$), while $Z = 168\,\mathrm{Rayl}$ falls to $0.41$ of air’s. Helium is barely stiffer: at the same pressure its <Term id="bulk-modulus">bulk modulus</Term> $\gamma p_0$ is only $5/3 \div 7/5 = 1.19$ times air’s, $19\%$ more. It is fast because it is light. Now pick water: $c = 1481.2\,\mathrm{m\,s^{-1}}$ and $Z = 1.479\,\mathrm{MRayl}$. Water is $829$ times denser than air, yet its bulk modulus ($2.19\,\mathrm{GPa}$) is $15\,400$ times air’s, so it wins by $\sqrt{15\,400/829} = 4.3$. The steel rod, $6500$ times denser than air, has a <Term id="youngs-modulus">Young’s modulus</Term> $1.4$ million times air’s bulk modulus, and $c = 5047.5\,\mathrm{m\,s^{-1}}$. Density alone never makes sound faster: the speed is the square root of stiffness over density, and the dense media are fast *despite* their density. Nor does pressure: compressing an ideal gas raises $B = \gamma p_0$ and $\rho_0$ in the same proportion and leaves $c$ unchanged.
+
+</Step>
+
+<Step fig="fig-12-1a" set={{ medium: 'air', frequency: 1000, level: 0, isothermal: false }} id="threshold-of-hearing">
+
+**The threshold of hearing ($0\,\mathrm{dB}$ SPL at $1\,\mathrm{kHz}$).** Turn the level down to $0\,\mathrm{dB}$, about the faintest $1\,\mathrm{kHz}$ tone a young ear can detect. The pressure amplitude is $p_0 = 28.3\,\mu\mathrm{Pa}$ ($0.0000283\,\mathrm{Pa}$), less than three parts in ten billion of atmospheric pressure, and the displacement amplitude is $\xi_0 = 0.0109\,\mathrm{nm}$, about a tenth of a hydrogen atom’s diameter (a thirtieth of an air molecule’s). Each $20\,\mathrm{dB}$ on the <Term id="sound-level">sound level</Term> scale multiplies $p_0$ and $\xi_0$ by $10$, so the $94\,\mathrm{dB}$ tone of the first step moved the air $10^{94/20} \approx 50\,000$ times further. The ear spans this range of a million in amplitude, which is why its natural scale is logarithmic.
+
+</Step>
+
+<Note>
+
+**Model specification for a sound wave:** The system is the small longitudinal displacement field $\xi(x,t)$ of a thin elastic rod (Young’s modulus $Y$, density $\rho$) or of a fluid at rest (density $\rho_0$, pressure $p_0$, bulk modulus $B$), with the derived fields particle velocity $u = \xi_t$, strain $\xi_x$, and acoustic pressure $p = -B\xi_x$. The dynamics are $\rho\,\xi_{tt} = Y\xi_{xx}$ or $\rho_0\,\xi_{tt} = B\xi_{xx}$, Module 08’s wave equation; a gas obeys the ideal-gas law and is compressed adiabatically. The model **ignores** viscosity and heat conduction (and hence absorption), gravity and the resulting stratification of the atmosphere, wind and any other mean flow, and losses to pipe walls. It is **valid when** strains are small ($|\xi_x| \ll 1$, equivalently $|p| \ll B$; even at $120\,\mathrm{dB}$ the strain is only $2 \times 10^{-4}$), when the wavelength is far longer than the atomic spacing or the molecular mean free path, when a rod is thin compared with the wavelength, and when heat cannot diffuse across half a wavelength within a period. Its **failure modes** are extreme levels, or moderate levels over long paths, where the compressions travel faster than the rarefactions and the wave steepens into a shock (sonic booms, blast waves; the steepening accumulates with distance, and without losses even a $120\,\mathrm{dB}$, $1\,\mathrm{kHz}$ tone would form a shock after about $230\,\mathrm{m}$); thick rods, whose sideways inertia makes the longitudinal waves dispersive, and bulk solids, whose stiffness becomes the larger $B + \tfrac{4}{3}G$; and propagation over long distances, where absorption, rising as $f^2$, removes the high frequencies first.
+
+</Note>
+
+</Explore>
+
+<Explain title="From a chain of atoms to the speed of sound" id="derive">
+
+**A rod as a chain of atoms.** Read Module 07’s mass–spring chain lengthwise. Masses $m$ sit at equilibrium positions $x_j = ja$, joined by springs of constant $K$ (Module 07’s $k_s$), and $\xi_j(t)$ is the displacement of mass $j$ *along* the chain. The spring on the right of mass $j$ is stretched by $\xi_{j+1} - \xi_j$ and the one on its left by $\xi_j - \xi_{j-1}$, so
+
+$$
+m\,\frac{\mathrm{d}^2\xi_j}{\mathrm{d}t^2} = K\left(\xi_{j+1} - \xi_j\right) - K\left(\xi_j - \xi_{j-1}\right) = K\left(\xi_{j+1} - 2\xi_j + \xi_{j-1}\right)
+$$
+
+When the displacement varies slowly from atom to atom, Taylor expansion gives $\xi_{j+1} - 2\xi_j + \xi_{j-1} = a^2\xi_{xx} + \tfrac{1}{12}a^4\xi_{xxxx} + \dots$, and keeping the first term is the <Term id="continuum-limit">continuum limit</Term>: $\xi_{tt} = (Ka^2/m)\,\xi_{xx}$. The neglected term is exactly what bends Module 07’s dispersion relation $\omega = 2\sqrt{K/m}\,|\sin(ka/2)| \approx ck\,[1 - (ka)^2/24]$ and produces its <Term id="cutoff-frequency">cutoff frequency</Term> $\omega_{\max} = 2c/a$. Now give the chain a cross-section $A$, so each atom owns a slab of volume $Aa$. Its density is $\rho = m/(Aa)$. A slab stretched by $\delta$ carries a force $K\delta$, so the tensile stress is $\sigma = K\delta/A = (Ka/A)(\delta/a)$: stress is proportional to the fractional stretch, the <Term id="strain">strain</Term> $\xi_x$, and the constant of proportionality is Young’s modulus $Y = Ka/A$. Then $Ka^2/m = Y/\rho$, and the same result follows directly from Newton’s second law for a slab of rod of length $\mathrm{d}x$, mass $\rho A\,\mathrm{d}x$, pulled by $A\sigma$ at both faces:
+
+<Formula tex="\rho\,\frac{\partial^2\xi}{\partial t^2} = \frac{\partial\sigma}{\partial x} = Y\,\frac{\partial^2\xi}{\partial x^2}, \qquad \sigma = Y\,\frac{\partial\xi}{\partial x}, \qquad c = \sqrt{\frac{Y}{\rho}} = a\sqrt{\frac{K}{m}}" label="Longitudinal wave equation of a thin elastic rod, Hooke’s law for the stress, and the bar speed" />
+
+This is Module 08’s <Term id="wave-equation">wave equation</Term> with $\xi$ in place of $y$, $Y$ in place of $T$ and $\rho$ in place of $\mu$. One thing is different. A string is linear only for small *slopes*; a longitudinal chain is exactly linear as long as Hooke’s law holds, so here the condition is small *strain*, $|\xi_x| \ll 1$. Two other conditions are new. The wavelength must be much longer than $a$, which for audible sound in a metal holds by nine orders of magnitude (Example 12-1-1). And the rod must be thin compared with the wavelength. A stretched rod contracts sideways, and in a thin rod that contraction is free. For a plane wave in an unbounded (bulk) solid the surrounding material prevents it, the effective stiffness rises to $B + \tfrac{4}{3}G$ (bulk modulus $B$, shear modulus $G$), and the speed rises with it. A rod that is not thin compared with $\lambda$ is a different case: its longitudinal waves become dispersive and *slower* than $\sqrt{Y/\rho}$ (the Pochhammer–Chree modes), not faster.
+
+**A fluid: mass, pressure, and Newton’s second law.** A gas or liquid has no Young’s modulus, but it resists compression. Follow a slab of fluid that sits between $x$ and $x + \mathrm{d}x$ at rest. The wave moves its faces to $x + \xi(x)$ and $x + \mathrm{d}x + \xi(x + \mathrm{d}x)$, so its length becomes $\mathrm{d}x\,(1 + \xi_x)$. Its mass is unchanged, so its density becomes $\rho_0/(1 + \xi_x) \approx \rho_0(1 - \xi_x)$: a slab that is stretched ($\xi_x > 0$) is thinned, and one that is squeezed ($\xi_x < 0$) is crowded. The pressure rises with density at a rate set by the bulk modulus $B = \rho\,\mathrm{d}P/\mathrm{d}\rho = -V\,\mathrm{d}P/\mathrm{d}V$, so the excess pressure $p = P - p_0$ is $p = B\,\delta\rho/\rho_0$. Finally, the slab is pushed forward by the pressure on its left face and back by the pressure on its right face, and the net force per unit area is $-p_x\,\mathrm{d}x$:
+
+<Formula tex="\frac{\delta\rho}{\rho_0} = -\frac{\partial\xi}{\partial x}, \qquad p = -B\,\frac{\partial\xi}{\partial x}, \qquad \rho_0\,\frac{\partial^2\xi}{\partial t^2} = -\frac{\partial p}{\partial x} = B\,\frac{\partial^2\xi}{\partial x^2}, \qquad c = \sqrt{\frac{B}{\rho_0}}" label="Mass conservation, the acoustic pressure, Newton’s second law for a slab of fluid, and the speed of sound" />
+
+The minus sign in $p = -B\xi_x$ is the whole answer to the prediction: pressure is high where the displacement *decreases* along $x$, because that is where neighbouring parcels converge.
+
+**Isothermal or adiabatic: Newton against Laplace.** For an ideal gas $P = \rho RT/M$. If a compression keeps the gas at constant temperature, $P \propto \rho$ and $B_T = p_0$: that was Newton’s calculation in 1687, which used Boyle’s law ($P \propto \rho$, which we now read as isothermal). If a compression is too fast for heat to flow in or out, $P \propto \rho^\gamma$ with the <Term id="adiabatic-index">adiabatic index</Term> $\gamma = c_p/c_v$ ($7/5$ for air, $5/3$ for helium), and $B_S = \gamma p_0$: that was Laplace’s correction, published in 1816. The two speeds are
+
+<Formula tex="c_T = \sqrt{\frac{p_0}{\rho_0}} = \sqrt{\frac{RT}{M}}, \qquad c_S = \sqrt{\frac{\gamma p_0}{\rho_0}} = \sqrt{\frac{\gamma R T}{M}} = \sqrt{\gamma}\,c_T" label="Speed of sound in an ideal gas: isothermal (Newton) and adiabatic (Laplace)" />
+
+Three consequences follow from $c_S = \sqrt{\gamma RT/M}$. The speed does not depend on pressure, because $p_0/\rho_0 = RT/M$ is fixed by the temperature. It grows as $\sqrt{T}$: $331.3\,\mathrm{m\,s^{-1}}$ at $0\,^\circ\mathrm{C}$ and $343.2\,\mathrm{m\,s^{-1}}$ at $20\,^\circ\mathrm{C}$. And it falls as $1/\sqrt{M}$, which is why helium, seven times lighter per mole than air, carries sound almost three times faster.
+
+Why is sound adiabatic? Heat diffuses a distance $\ell$ in a time of order $\ell^2/D$, where $D$ is the thermal diffusivity ($2.2 \times 10^{-5}\,\mathrm{m^2\,s^{-1}}$ for air). To equalise the temperature between a compression and the rarefaction next to it, heat must travel about half a wavelength within a fraction of a period. The ratio of the diffusion rate to the oscillation rate is $Dk^2/\omega$, which at $1\,\mathrm{kHz}$ is $1.2 \times 10^{-6}$: in a time $1/\omega$, about a sixth of a period, heat diffuses about $\sqrt{D/\omega} = 59\,\mu\mathrm{m}$, while the compression and rarefaction are $\lambda/2 = 17\,\mathrm{cm}$ apart. Since $Dk^2/\omega = D\omega/c^2$ grows with frequency, sound becomes *more* adiabatic at low frequencies, not less. The ratio would reach $1$ only near $0.85\,\mathrm{GHz}$, where the wavelength has shrunk to a few molecular mean free paths and the continuum model has failed too. That is not a coincidence. In kinetic theory $D \sim \ell\bar{c}$ (mean free path $\ell$, molecular speed $\bar{c} \sim c$), so $Dk^2/\omega \sim k\ell$: the adiabatic criterion and the continuum criterion are the same condition. A free gas therefore never reaches an isothermal high-frequency regime; absorption and molecular relaxation take over long before.
+
+**Anatomy of a travelling sound wave.** Take a right-moving harmonic wave in the course convention and differentiate:
+
+$$
+\xi = \xi_0\cos(kx - \omega t), \qquad u = \frac{\partial\xi}{\partial t} = \omega\xi_0\sin(kx - \omega t), \qquad p = -B\,\frac{\partial\xi}{\partial x} = Bk\,\xi_0\sin(kx - \omega t)
+$$
+
+Because $Bk = B\omega/c = \rho_0 c\,\omega$, the pressure is $p = \rho_0 c\,\omega\xi_0\sin(kx - \omega t) = \rho_0 c\,u$. In phasor form, with $\xi = \Real[\tilde{\xi}\,e^{\ii(kx - \omega t)}]$, the time derivative brings down $-\ii\omega$ and the space derivative $\ii k$, so $\tilde{u} = -\ii\omega\tilde{\xi}$ and $\tilde{p} = -\ii Bk\,\tilde{\xi} = \rho_0 c\,\tilde{u}$. The factor $-\ii$ is the quarter period: pressure and particle velocity are in phase with each other and a quarter period (a quarter wavelength) out of step with the displacement. The pressure peaks where $\sin(kx - \omega t) = 1$, which is where $\xi = 0$ and $\xi_x = -k\xi_0 < 0$: the parcel is at home and its neighbours lean in. Displacement extremes ($\cos = \pm 1$) are pressure zeros. (Careful with the letter $u$: here it is the particle velocity, at most centimetres per second, even at the threshold of pain, not Module 10’s energy density and not the wave speed $c$.)
+
+The ratio $p/u$ of a right-moving wave is a property of the medium alone, the <Term id="acoustic-impedance">acoustic impedance</Term>:
+
+<Formula tex="Z = \frac{p}{u} = \rho_0 c = \sqrt{B\rho_0}, \qquad p_0 = Z\,\omega\xi_0" label="Specific acoustic impedance: pressure per unit particle velocity of a right-moving wave (in Rayl = kg m^-2 s^-1)" />
+
+It is Module 11’s <Term id="impedance">impedance</Term> $Z = \sqrt{T\mu}$ with $B$ for $T$ and $\rho_0$ for $\mu$, now per unit area. A left-moving wave has $p = -Z u$, exactly as a left-moving string pulse has $-Ty_x = -Zy_t$. Module 11 already used $Z = \rho c$ for its ultrasound gel; this is where that formula comes from.
+
+**Intensity and decibels.** The pressure on the left face of a parcel does work on it at the rate $p\,u$ per unit area, so the acoustic energy flux is $p\,u$, Module 10’s $-Ty_x y_t$ in new clothes. Averaged over a period, $\langle \sin^2 \rangle = \tfrac{1}{2}$ gives the <Term id="intensity">intensity</Term>
+
+<Formula tex="I = \langle p\,u \rangle = \frac{p_0^2}{2\rho_0 c} = \frac{1}{2}\rho_0 c\,\omega^2\xi_0^2 = \frac{p_{\mathrm{rms}}^2}{\rho_0 c}" label="Intensity of a travelling sound wave (Module 10’s mean power per unit area, (1/2) Z omega^2 A^2)" />
+
+As on the string, the kinetic and potential energy densities $\tfrac{1}{2}\rho_0 u^2$ and $\tfrac{1}{2}p^2/B$ are equal at every point of a travelling wave, and $I$ is their sum times $c$. The ear responds to intensities from $10^{-12}$ to about $1\,\mathrm{W\,m^{-2}}$, so levels are quoted logarithmically, in decibels:
+
+<Formula tex="L_I = 10\log_{10}\frac{I}{I_0}, \quad I_0 = 10^{-12}\,\mathrm{W\,m^{-2}}; \qquad L_p = 20\log_{10}\frac{p_{\mathrm{rms}}}{p_{\mathrm{ref}}}, \quad p_{\mathrm{ref}} = 20\,\mu\mathrm{Pa}" label="Sound intensity level and sound pressure level (dB SPL)" />
+
+The factor $20$ in $L_p$ is $10$ times the $2$ in $I \propto p^2$. With $Z = 413\,\mathrm{Rayl}$ the two references agree: $p_{\mathrm{ref}}^2/Z = 0.968 \times 10^{-12}\,\mathrm{W\,m^{-2}}$, so in air $L_I = L_p - 0.14\,\mathrm{dB}$, and for most purposes the two scales are interchangeable. Adding $10\,\mathrm{dB}$ multiplies the intensity by $10$; adding $20\,\mathrm{dB}$ multiplies the pressure and displacement by $10$.
+
+**A dictionary from strings to sound.** Every result of Modules 08–11 carries over by substitution:
+
+| Quantity | Taut string | Sound in a fluid | Thin rod |
+|---|---|---|---|
+| Displacement field | $y$ (transverse) | $\xi$ (longitudinal) | $\xi$ (longitudinal) |
+| Force-like field | $-T y_x$ | $p = -B\xi_x$ | $-\sigma = -Y\xi_x$ |
+| Inertia | $\mu$ | $\rho_0$ | $\rho$ |
+| Stiffness | $T$ | $B$ ($= \gamma p_0$ in a gas) | $Y$ |
+| Wave speed | $v = \sqrt{T/\mu}$ | $c = \sqrt{B/\rho_0}$ | $c = \sqrt{Y/\rho}$ |
+| Impedance | $Z = \sqrt{T\mu}$ ($\mathrm{kg\,s^{-1}}$) | $Z = \rho_0 c = \sqrt{B\rho_0}$ ($\mathrm{Rayl}$) | $Z = \rho c = \sqrt{Y\rho}$ ($\mathrm{Rayl}$) |
+| Energy flux | $P = -T y_x y_t$ | $p\,u$ per unit area | $-\sigma u$ per unit area |
+
+</Explain>
+
+</Spread>
+
+<Spread
+  fig="fig-12-1b"
+  n="12.1b"
+  caption="Standing sound waves in a pipe of length $L = 0.50\,\mathrm{m}$ and radius $a = 2.0\,\mathrm{cm}$: parcels oscillating along the axis in mode $n$, the displacement standing wave and the pressure standing wave a quarter wavelength apart, with nodes and antinodes marked. Choose open–open, open–closed or closed–closed ends, the mode $n = 1$ to $5$, air or helium, and switch on the end correction $\delta = 0.61a$ at each open end."
+  figure={PipeModes}
+  figureProps={{ ends: 'open-open', mode: 1, gas: 'air', tasks: ['open-open-pipe', 'stopped-pipe', 'helium-pipe', 'end-correction'] }}
+>
+
+<Explain title="Pipes, rods, and sound at an interface" id="pipes-and-interfaces">
+
+**Two kinds of end.** At a closed end, a rigid wall, the gas cannot move: $\xi = 0$, a displacement <Term id="node">node</Term>. Newton’s law $\rho_0\xi_{tt} = -p_x$ then forces $p_x = 0$ at the wall, so the pressure there is an <Term id="antinode">antinode</Term>: the gas swings hardest against the wall exactly where it cannot move. At an open end the gas meets the open air, which holds the pressure close to $p_0$: $p \approx 0$, a pressure node, and since $p = -B\xi_x$ also $\xi_x = 0$, a displacement antinode. In Module 09’s language, for the displacement a closed end is a <Term id="fixed-end">fixed end</Term> and an open end is a <Term id="free-end">free end</Term>; for the pressure the roles are swapped. In Module 11’s language a closed end is the limit $Z_2 \to \infty$ and an ideal open end the limit $Z_2 \to 0$.
+
+**Standing waves in a pipe.** Put the open end at $x = 0$. A <Term id="standing-wave">standing wave</Term> with a displacement antinode there is $\xi = \xi_m\cos(kx)\cos(\omega t)$, and its pressure is $p = -B\xi_x = Bk\,\xi_m\sin(kx)\cos(\omega t)$: in a standing wave, pressure and displacement oscillate in step in time but sit a quarter wavelength apart in space. Each <Term id="boundary-condition">boundary condition</Term> at $x = L$ now picks the allowed wavenumbers. If the far end is also open, $p(L) = 0$ requires $\sin(kL) = 0$, so $k_n = n\pi/L$. If it is closed, $\xi(L) = 0$ requires $\cos(kL) = 0$, so $k_n = (2n - 1)\pi/(2L)$. A pipe closed at both ends has $\xi \propto \sin(kx)$ and the same frequencies as the open–open pipe. With $f = ck/(2\pi)$:
+
+<Formula tex="f_n^{\mathrm{OO}} = f_n^{\mathrm{CC}} = \frac{nc}{2L}, \qquad f_n^{\mathrm{OC}} = \frac{(2n - 1)\,c}{4L}, \qquad n = 1, 2, 3, \dots" label="Normal-mode frequencies of open–open (OO), closed–closed (CC) and open–closed (OC) pipes" />
+
+These are Module 09’s free–free, fixed–fixed and fixed–free ladders. (Module 09’s free–free $m = 0$ mode becomes a steady flow straight through an open pipe. For the pressure field, the closed–closed pipe’s $m = 0$ mode is a static change of pressure; the displacement, fixed at both ends, has no such mode. Neither is a sound.) The same ladders follow from Module 09’s round-trip condition $r_0 r_L e^{2\ii kL} = 1$: two open ends give $r_p = -1$ twice, so $2kL = 2\pi n$; one open and one closed end give $(-1)(+1) = -1$, so $2kL = (2n - 1)\pi$.
+
+<Step fig="fig-12-1b" set={{ ends: 'open-open', mode: 1, gas: 'air', endCorrection: false }} id="open-open-pipe">
+
+**The open pipe ($n = 1$, air).** The readouts give $f_1 = 343.20\,\mathrm{Hz}$, $\lambda_1 = 1.000\,\mathrm{m} = 2L$ and harmonic number $1.00$. Both ends are pressure nodes and displacement antinodes; in the middle the air barely moves while its pressure swings the most. Step the mode up to $n = 5$: $686.40$, $1029.61$, $1372.81$ and $1716.02\,\mathrm{Hz}$, harmonic numbers $2.00$ to $5.00$. An open organ pipe or a flute sounds every <Term id="harmonic">harmonic</Term> of its fundamental, like a string fixed at both ends, although its ends are free.
+
+</Step>
+
+<Step fig="fig-12-1b" set={{ ends: 'open-closed', mode: 2, gas: 'air', endCorrection: false }} id="stopped-pipe">
+
+**The stopped pipe ($n = 2$, open–closed).** Close the far end. The fundamental readout drops to $f_1 = 171.60\,\mathrm{Hz}$, an octave below the open pipe, because only a quarter <Term id="wavelength">wavelength</Term> fits in $L$. The second mode shown has $f = 514.81\,\mathrm{Hz}$, $\lambda = 0.667\,\mathrm{m} = 4L/3$ and harmonic number $3.00$: there is nothing at $2f_1 = 343.20\,\mathrm{Hz}$. Look at the closed end. The displacement is pinned at zero, and the pressure there swings to its *largest* value, not to zero: the incoming and reflected pressure waves arrive in phase and add ($r_p = +1$). A stopped pipe sounds only odd harmonics, $f_1, 3f_1, 5f_1, \dots$, which is the hollow tone of a stopped organ pipe and, roughly, of a clarinet.
+
+</Step>
+
+<Step fig="fig-12-1b" set={{ ends: 'open-open', mode: 1, gas: 'helium', endCorrection: false }} id="helium-pipe">
+
+**The same pipe filled with helium.** Switch the gas: $f_1 = 1007.43\,\mathrm{Hz}$, $2.94$ times higher, while $\lambda_1 = 1.000\,\mathrm{m}$ does not change. The geometry fixes the wavelength; the gas fixes the speed and therefore the frequency. This is the real story of the helium voice. The pitch of your voice, its fundamental, is set by how fast your vocal folds open and close, and that hardly changes in helium. What changes are the resonances of the vocal tract, a tube about $17\,\mathrm{cm}$ long, closed at the vocal folds and open at the lips. Its resonances, the formants, lie near $500$, $1500$ and $2500\,\mathrm{Hz}$ in air and would move up by $2.94$ in pure helium. In practice the gas in the tract is a mixture with air and the shift is smaller. The voice keeps its pitch but its harmonics are filtered differently: the timbre changes, and we hear the change as squeaky.
+
+</Step>
+
+<Step fig="fig-12-1b" set={{ ends: 'open-open', mode: 1, gas: 'air', endCorrection: true }} id="end-correction">
+
+**The end correction.** A real open end is not a perfect pressure node. The air just outside the mouth must be pushed back and forth too, so the standing wave inside the pipe, extrapolated outward, would vanish a little beyond the mouth, by the <Term id="end-correction">end correction</Term> $\delta \approx 0.61a$ for an unflanged pipe of radius $a$ ($12.3\,\mathrm{mm}$ here; $0.6133a$ is the limit $ka \to 0$). There is no actual node out there: outside the pipe the sound spreads into the room. Switch it on: the effective length grows to $L + 2\delta = 0.5245\,\mathrm{m}$ and $f_1$ falls from $343.20$ to $327.15\,\mathrm{Hz}$, $4.7\%$ ($83$ cents) flat, more than a musician can tolerate. With one open end the shift is half as large: the stopped pipe’s $171.60\,\mathrm{Hz}$ becomes $167.49\,\mathrm{Hz}$. The coupling to the outside air also lets the sound out, but through a different part of it: the end correction comes from the reactive, mass-like part of the radiation load (the air that moves with the column), while the radiated power comes from the small resistive part, which grows as $(ka)^2$. An ideal open end would reflect everything and we would hear nothing.
+
+</Step>
+
+**Rods and Kundt’s tube.** A rod has the same two kinds of end. At a free end the stress vanishes, $\sigma = Y\xi_x = 0$, so the free end is a displacement antinode, like an open pipe end; a clamped point is a displacement node, like a closed end. A free–free rod therefore rings at $f_n = nc/(2L)$, with $c = \sqrt{Y/\rho}$ instead of the speed of sound in air. Clamping it at its middle imposes a node there, which removes every even mode and leaves $f_1 = c/(2L)$, $\lambda = 2L$, as the fundamental. In 1866 August Kundt used this to measure sound speeds in solids. A rod clamped at its middle and stroked lengthwise drives a disc at one end into a glass tube of air sprinkled with fine powder. The air column resonates at the rod’s frequency, the powder is swept from the displacement antinodes and settles in heaps at the nodes, and adjacent heaps are $d = \lambda_{\mathrm{a}}/2$ apart. The rod and the air share one frequency, so $c_{\mathrm{s}}/(2L) = c_{\mathrm{a}}/(2d)$, and a ruler turns into a speed meter:
+
+<Formula tex="c_{\mathrm{s}} = c_{\mathrm{a}}\,\frac{L}{d}, \qquad Y = \rho\,c_{\mathrm{s}}^2" label="Kundt’s tube: rod speed from the dust spacing d in air (rod of length L clamped at its middle)" />
+
+**Sound at an interface.** At a boundary between fluids $1$ and $2$ two conditions hold: the fluids stay in contact, so the displacement (and the particle velocity) is continuous; and the boundary is massless, so the pressure is continuous. These are Module 11’s two junction conditions with $\xi$ as the displacement-like field and $p$ as the force-like field. Module 11’s result therefore applies to the displacement unchanged: $r_\xi = (Z_1 - Z_2)/(Z_1 + Z_2)$ and $t_\xi = 2Z_1/(Z_1 + Z_2)$. Pressure behaves differently. The reflected wave moves left, and for a left-moving wave $p = -Zu$, so the reflected pressure has the opposite sign to the reflected velocity; the transmitted wave moves right with $p = Z_2 u$ while the incident wave has $p = Z_1 u$, so $t_p = (Z_2/Z_1)\,t_\xi$:
+
+<Formula tex="r_\xi = \frac{Z_1 - Z_2}{Z_1 + Z_2}, \quad t_\xi = \frac{2Z_1}{Z_1 + Z_2}; \qquad r_p = -r_\xi = \frac{Z_2 - Z_1}{Z_1 + Z_2}, \quad t_p = \frac{Z_2}{Z_1}\,t_\xi = \frac{2Z_2}{Z_1 + Z_2} = 1 + r_p" label="Displacement and pressure reflection and transmission coefficients at an acoustic interface (normal incidence)" />
+
+The power fractions do not care which field you track: $R = r_p^2 = r_\xi^2$ and $T = (Z_2/Z_1)\,t_\xi^2 = (Z_1/Z_2)\,t_p^2 = 4Z_1Z_2/(Z_1 + Z_2)^2$, with $R + T = 1$. The two limits now read in pressure. At a rigid wall ($Z_2 \to \infty$) $r_\xi = -1$ and $r_p = +1$: the displacements cancel and the pressures add, so the pressure on a wall is *twice* that of the incident wave. At an ideal open end ($Z_2 \to 0$) $r_p = -1$: the pressure comes back inverted and cancels at the opening. An open end inverts the pressure wave, and a closed end does not.
+
+Between air and water the impedance ratio is $Z_2/Z_1 = 1.4785 \times 10^6/413.3 = 3577$. Sound arriving from the air sees an almost rigid wall: $r_p = +0.99944$, the pressure just below the surface is $t_p = 1.99944$ times the incident pressure, but the water barely moves ($t_\xi = 5.6 \times 10^{-4}$) and only $T = 0.11\%$ of the power, $-29.5\,\mathrm{dB}$, gets in (Example 12-1-6). This is the swimming pool of the Hook, and it is Module 11’s ultrasound gel seen from the other side: whenever two impedances differ by a factor of thousands, almost nothing crosses, and the cure is to remove the air.
+
+<Note>
+
+**What “open” and “closed” hide:** (1) The ideal ends are limits. A real open end reflects with $|r_p|$ slightly below $1$, and the small part that leaks out is the sound of the instrument; the phase of its reflection is the end correction. A real wall, even concrete, has a finite impedance and lets a little through. (2) All of this is for normal incidence in one dimension. In three dimensions a source radiates spherical waves whose pressure falls as $1/r$ and whose intensity falls as $1/r^2$; plane waves in space wait for Module 15, and oblique incidence for Module 17.
+
+</Note>
+
+</Explain>
+
+</Spread>
+
+<Page>
+
+<Example id="ex-12-1-1" title="Atoms as springs: the steel rod, its interatomic spring, and the terahertz cutoff">
+
+A steel rod has Young’s modulus $Y = 200\,\mathrm{GPa}$ and density $\rho = 7850\,\mathrm{kg\,m^{-3}}$. Model it as a chain of iron atoms of mass $m = 55.845\,\mathrm{u} = 9.273 \times 10^{-26}\,\mathrm{kg}$ spaced $a = 2.48 \times 10^{-10}\,\mathrm{m}$ apart (the nearest-neighbour distance in iron).
+
+(a) Compute the bar speed $c$, the acoustic impedance $Z = \rho c$, and the wavelength of a $20\,\mathrm{kHz}$ tone in the rod.
+
+(b) Find the spring constant $K$ of the chain that reproduces this speed, the cutoff angular frequency $\omega_{\max}$ and cutoff frequency $f_{\max}$ of the chain, and $ka$ at $20\,\mathrm{kHz}$. Explain why the continuum limit is excellent for all audible sound.
+
+<Solution>
+
+**Given:** $Y = 200\,\mathrm{GPa}$, $\rho = 7850\,\mathrm{kg\,m^{-3}}$, $m = 9.273 \times 10^{-26}\,\mathrm{kg}$, $a = 2.48 \times 10^{-10}\,\mathrm{m}$, $f = 20\,\mathrm{kHz}$.
+
+**General law:** thin-rod bar speed $c = \sqrt{Y/\rho}$; chain continuum speed $c = a\sqrt{K/m}$; Module 07’s chain dispersion $\omega = 2\sqrt{K/m}\,|\sin(ka/2)|$ with cutoff $\omega_{\max} = 2\sqrt{K/m}$.
+
+**Symbolic result:**
+
+$$
+c = \sqrt{\frac{Y}{\rho}}, \qquad Z = \sqrt{Y\rho}, \qquad K = \frac{m c^2}{a^2}, \qquad \omega_{\max} = \frac{2c}{a}, \qquad ka = \frac{2\pi f a}{c}, \qquad \frac{\omega}{ck} \approx 1 - \frac{(ka)^2}{24}
+$$
+
+**Limit check:** as $a \to 0$ at fixed $c$ the cutoff $2c/a \to \infty$ and the dispersive correction $(ka)^2/24 \to 0$, recovering the non-dispersive wave equation; as $ka \to \pi$ (wavelength $2a$, neighbouring atoms moving in opposite directions) the chain reaches its cutoff and no shorter wave exists.
+
+**Units:** $\sqrt{\mathrm{Pa}/(\mathrm{kg\,m^{-3}})} = \sqrt{\mathrm{m^2\,s^{-2}}} = \mathrm{m\,s^{-1}}$; $Z$ in $\mathrm{kg\,m^{-2}\,s^{-1}} = \mathrm{Rayl}$; $mc^2/a^2$ in $\mathrm{kg\,s^{-2}} = \mathrm{N\,m^{-1}}$; $ka$ dimensionless.
+
+**Substitution:**
+
+(a) $c = \sqrt{2.00 \times 10^{11}/7850} = 5047.5\,\mathrm{m\,s^{-1}}$, $14.7$ times the speed of sound in air. $Z = 7850 \times 5047.5 = 3.96 \times 10^7\,\mathrm{Rayl} = 39.6\,\mathrm{MRayl}$. At $20\,\mathrm{kHz}$, $\lambda = 5047.5/20\,000 = 0.252\,\mathrm{m}$.
+
+(b) $K = (9.273 \times 10^{-26})(5047.5)^2/(2.48 \times 10^{-10})^2 = 38.4\,\mathrm{N\,m^{-1}}$, a modest spring by laboratory standards, acting over a quarter of a nanometre. The cutoff is $\omega_{\max} = 2 \times 5047.5/(2.48 \times 10^{-10}) = 4.07 \times 10^{13}\,\mathrm{rad\,s^{-1}}$, $f_{\max} = 6.48\,\mathrm{THz}$, in the infrared. At $20\,\mathrm{kHz}$, $ka = 2\pi \times 0.248\,\mathrm{nm}/0.252\,\mathrm{m} = 6.2 \times 10^{-9}$, and the relative change of speed caused by the lattice is $(ka)^2/24 = 1.6 \times 10^{-18}$. Audible sound spans at least a billion atoms per wavelength ($\lambda/a = 1.0 \times 10^9$ at $20\,\mathrm{kHz}$); it cannot tell that the steel is made of atoms. (Treating each atom as owning a cube $a^3$ gives a density of $6080\,\mathrm{kg\,m^{-3}}$ rather than $7850$, because iron’s atoms are packed body-centred, but $c$ depends only on $K a^2/m$, which we fixed.)
+
+**Result:** (a) $c = 5047.5\,\mathrm{m\,s^{-1}}$, $Z = 39.6\,\mathrm{MRayl}$, $\lambda(20\,\mathrm{kHz}) = 0.252\,\mathrm{m}$; (b) $K = 38.4\,\mathrm{N\,m^{-1}}$, $\omega_{\max} = 4.07 \times 10^{13}\,\mathrm{rad\,s^{-1}}$, $f_{\max} = 6.48\,\mathrm{THz}$, $ka = 6.2 \times 10^{-9}$ at $20\,\mathrm{kHz}$, so the continuum limit holds to one part in $10^{18}$.
+
+</Solution>
+
+</Example>
+
+<Example id="ex-12-1-2" title="Newton versus Laplace: the speed of sound in air and in helium">
+
+Air is an ideal gas with $\gamma = 1.4$ and molar mass $M = 0.02897\,\mathrm{kg\,mol^{-1}}$; helium has $\gamma = 5/3$ and $M = 4.0026 \times 10^{-3}\,\mathrm{kg\,mol^{-1}}$. Take $R = 8.314\,\mathrm{J\,mol^{-1}\,K^{-1}}$ and $p_0 = 101\,325\,\mathrm{Pa}$.
+
+(a) Compute Newton’s isothermal speed $c_T$ and Laplace’s adiabatic speed $c_S$ in air at $0\,^\circ\mathrm{C}$ and at $20\,^\circ\mathrm{C}$, and the fractional error of Newton’s value.
+
+(b) Show that doubling the pressure at $20\,^\circ\mathrm{C}$ leaves $c_S$ unchanged, and compute $c_S$ in helium at $20\,^\circ\mathrm{C}$ and its ratio to air.
+
+<Solution>
+
+**Given:** air $\gamma = 1.4$, $M = 0.02897\,\mathrm{kg\,mol^{-1}}$; helium $\gamma = 5/3$, $M = 4.0026 \times 10^{-3}\,\mathrm{kg\,mol^{-1}}$; $T = 273.15\,\mathrm{K}$ and $293.15\,\mathrm{K}$; $p_0 = 101\,325\,\mathrm{Pa}$.
+
+**General law:** $c = \sqrt{B/\rho_0}$ with $B_T = p_0$ (isothermal) or $B_S = \gamma p_0$ (adiabatic) and the ideal-gas density $\rho_0 = p_0 M/(RT)$.
+
+**Symbolic result:**
+
+$$
+c_T = \sqrt{\frac{RT}{M}}, \qquad c_S = \sqrt{\frac{\gamma RT}{M}}, \qquad \frac{c_T}{c_S} = \frac{1}{\sqrt{\gamma}}, \qquad \frac{c_S^{(2)}}{c_S^{(1)}} = \sqrt{\frac{\gamma_2 M_1}{\gamma_1 M_2}}
+$$
+
+**Limit check:** as $\gamma \to 1$ (a gas of very complex molecules, whose many internal motions absorb the heat of compression) $c_S \to c_T$ and Newton becomes right. As $T \to 0$ both speeds vanish as $\sqrt{T}$: sound in a gas is carried by molecular motion and cannot outrun it. The pressure $p_0$ does not appear in either formula.
+
+**Units:** $\sqrt{(\mathrm{J\,mol^{-1}\,K^{-1}})(\mathrm{K})/(\mathrm{kg\,mol^{-1}})} = \sqrt{\mathrm{J\,kg^{-1}}} = \mathrm{m\,s^{-1}}$; $\gamma$ and the ratios are dimensionless.
+
+**Substitution:**
+
+(a) At $0\,^\circ\mathrm{C}$: $c_T = \sqrt{8.314 \times 273.15/0.02897} = 280.0\,\mathrm{m\,s^{-1}}$ and $c_S = \sqrt{1.4} \times 280.0 = 331.3\,\mathrm{m\,s^{-1}}$. At $20\,^\circ\mathrm{C}$: $c_T = 290.1\,\mathrm{m\,s^{-1}}$ and $c_S = 343.2\,\mathrm{m\,s^{-1}}$; the ratio $343.2/331.3 = 1.036 = \sqrt{293.15/273.15}$. Newton’s value is low by $1 - 1/\sqrt{1.4} = 15.5\%$ at every temperature.
+
+(b) At $2p_0$ and $20\,^\circ\mathrm{C}$ the density doubles, from $1.204$ to $2.409\,\mathrm{kg\,m^{-3}}$, and so does $B_S = \gamma p$; their ratio, and $c_S = 343.2\,\mathrm{m\,s^{-1}}$, are unchanged. (On a cold day sound is slower because the air is colder, not because it is denser.) For helium, $c_S = \sqrt{(5/3)(8.314)(293.15)/0.0040026} = 1007.4\,\mathrm{m\,s^{-1}}$, and $c_{\mathrm{He}}/c_{\mathrm{air}} = \sqrt{(5/3)(0.02897)/(1.4 \times 0.0040026)} = 2.94$. Almost all of that factor comes from the mass: $\sqrt{M_{\mathrm{air}}/M_{\mathrm{He}}} = 2.69$, and $\sqrt{\gamma_{\mathrm{He}}/\gamma_{\mathrm{air}}} = 1.09$.
+
+**Result:** (a) $0\,^\circ\mathrm{C}$: $c_T = 280.0$, $c_S = 331.3\,\mathrm{m\,s^{-1}}$; $20\,^\circ\mathrm{C}$: $c_T = 290.1$, $c_S = 343.2\,\mathrm{m\,s^{-1}}$; Newton is $15.5\%$ low. (b) $c_S$ is independent of pressure; helium $c_S = 1007.4\,\mathrm{m\,s^{-1}} = 2.94\,c_{\mathrm{air}}$.
+
+</Solution>
+
+</Example>
+
+<Example id="ex-12-1-3" title="Anatomy of a 1 kHz tone at the threshold of hearing and at the threshold of pain">
+
+A $1\,\mathrm{kHz}$ tone travels through air at $20\,^\circ\mathrm{C}$ ($\rho_0 = 1.204\,\mathrm{kg\,m^{-3}}$, $c = 343.2\,\mathrm{m\,s^{-1}}$, $Z = 413\,\mathrm{Rayl}$, $p_{\mathrm{atm}} = 101\,325\,\mathrm{Pa}$).
+
+(a) At $0\,\mathrm{dB}$ SPL, compute $p_{\mathrm{rms}}$, the pressure amplitude $p_0$, the displacement amplitude $\xi_0$, the particle-velocity amplitude $u_0$, the intensity $I$, and the intensity level $L_I$. Compare $\xi_0$ with the size of an atom.
+
+(b) Repeat for $120\,\mathrm{dB}$ SPL (the threshold of pain), and compute $p_0/p_{\mathrm{atm}}$ and $u_0/c$. Is linear acoustics still valid?
+
+<Solution>
+
+**Given:** $f = 1000\,\mathrm{Hz}$ ($\omega = 6283\,\mathrm{rad\,s^{-1}}$), $Z = \rho_0 c = 413.3\,\mathrm{Rayl}$, $p_{\mathrm{ref}} = 20\,\mu\mathrm{Pa}$, $I_0 = 10^{-12}\,\mathrm{W\,m^{-2}}$, levels $L_p = 0$ and $120\,\mathrm{dB}$.
+
+**General law:** $p_{\mathrm{rms}} = p_{\mathrm{ref}}\,10^{L_p/20}$; for a sinusoid $p_0 = \sqrt{2}\,p_{\mathrm{rms}}$; in a travelling wave $p_0 = Z u_0 = Z\omega\xi_0$ and $I = p_0^2/(2Z)$; $L_I = 10\log_{10}(I/I_0)$.
+
+**Symbolic result:**
+
+$$
+p_0 = \sqrt{2}\,p_{\mathrm{ref}}\,10^{L_p/20}, \qquad u_0 = \frac{p_0}{Z}, \qquad \xi_0 = \frac{p_0}{Z\omega}, \qquad I = \frac{p_0^2}{2Z}, \qquad \frac{u_0}{c} = \frac{p_0}{\rho_0 c^2} = \frac{p_0}{\gamma p_{\mathrm{atm}}}
+$$
+
+**Limit check:** the last identity says the Mach number of the air’s motion equals the strain $|\xi_x| = p_0/B$; linearity needs both to be small. A sinusoid cannot have $p_0 > p_{\mathrm{atm}}$ at all, since the rarefactions would need negative absolute pressure; that happens at $L_p = 20\log_{10}(p_{\mathrm{atm}}/(\sqrt{2}\,p_{\mathrm{ref}})) = 191\,\mathrm{dB}$, the absolute ceiling for any sinusoid in air, not a limit of undistorted sound. At the ceiling $p_0/B = 1/\gamma = 0.71$: the wave is grossly nonlinear well before it and steepens into a shock within a fraction of a wavelength. At fixed $p_0$, $\xi_0 \propto 1/f$: the same level at $20\,\mathrm{Hz}$ moves the air $50$ times further.
+
+**Units:** $p/Z$ is $\mathrm{Pa}/(\mathrm{kg\,m^{-2}\,s^{-1}}) = \mathrm{m\,s^{-1}}$; $p/(Z\omega)$ is $\mathrm{m}$; $p^2/Z$ is $\mathrm{Pa\,m\,s^{-1}} = \mathrm{W\,m^{-2}}$; levels in $\mathrm{dB}$.
+
+**Substitution:**
+
+(a) $p_{\mathrm{rms}} = 20\,\mu\mathrm{Pa}$, $p_0 = 28.3\,\mu\mathrm{Pa}$, $u_0 = 2.83 \times 10^{-5}/413.3 = 6.84 \times 10^{-8}\,\mathrm{m\,s^{-1}}$, $\xi_0 = 6.84 \times 10^{-8}/6283 = 1.09 \times 10^{-11}\,\mathrm{m} = 0.0109\,\mathrm{nm}$, about a tenth of a hydrogen atom’s diameter (a thirtieth of an air molecule’s). $I = (2.83 \times 10^{-5})^2/(2 \times 413.3) = 9.68 \times 10^{-13}\,\mathrm{W\,m^{-2}}$, so $L_I = -0.14\,\mathrm{dB}$: the two decibel scales agree to $0.14\,\mathrm{dB}$.
+
+(b) At $120\,\mathrm{dB}$ every amplitude is $10^{120/20} = 10^6$ times larger: $p_{\mathrm{rms}} = 20\,\mathrm{Pa}$, $p_0 = 28.3\,\mathrm{Pa}$, $u_0 = 6.84\,\mathrm{cm\,s^{-1}}$, $\xi_0 = 10.9\,\mu\mathrm{m}$, and the intensity is $10^{12}$ times larger, $I = 0.968\,\mathrm{W\,m^{-2}}$. Even so, $p_0/p_{\mathrm{atm}} = 2.8 \times 10^{-4}$ and $u_0/c = 2.0 \times 10^{-4}$: a sound loud enough to hurt is still a tiny, locally linear ripple on the atmosphere (its small nonlinearity builds up only over hundreds of metres).
+
+**Result:** (a) $0\,\mathrm{dB}$: $p_0 = 28.3\,\mu\mathrm{Pa}$, $\xi_0 = 0.0109\,\mathrm{nm}$, $u_0 = 6.84 \times 10^{-8}\,\mathrm{m\,s^{-1}}$, $I = 9.68 \times 10^{-13}\,\mathrm{W\,m^{-2}}$ ($L_I = -0.14\,\mathrm{dB}$); (b) $120\,\mathrm{dB}$: $p_0 = 28.3\,\mathrm{Pa}$, $\xi_0 = 10.9\,\mu\mathrm{m}$, $u_0 = 6.84\,\mathrm{cm\,s^{-1}}$, $I = 0.968\,\mathrm{W\,m^{-2}}$, $p_0/p_{\mathrm{atm}} = 2.8 \times 10^{-4}$: linear acoustics holds locally.
+
+</Solution>
+
+</Example>
+
+<Example id="ex-12-1-4" title="Organ pipes: open versus stopped, end corrections, and a warm church">
+
+An organ pipe of length $L = 1.00\,\mathrm{m}$ and radius $a = 5.0\,\mathrm{cm}$ stands in air at $20\,^\circ\mathrm{C}$ ($c = 343.2\,\mathrm{m\,s^{-1}}$). Use the end correction $\delta = 0.6133\,a$ per open end.
+
+(a) Compute the fundamental of the pipe open at both ends and of the same pipe stopped at one end, first ignoring and then including the end correction.
+
+(b) List the first three resonances of each pipe (with the end correction) and explain the difference between the two ladders.
+
+(c) The church warms to $30\,^\circ\mathrm{C}$ ($c = 349.0\,\mathrm{m\,s^{-1}}$). By how many cents ($1200\log_2$ of the frequency ratio) does every pipe go sharp?
+
+<Solution>
+
+**Given:** $L = 1.00\,\mathrm{m}$, $a = 0.050\,\mathrm{m}$, $\delta = 0.6133a = 0.0307\,\mathrm{m}$, $c_{20} = 343.2\,\mathrm{m\,s^{-1}}$, $c_{30} = 349.0\,\mathrm{m\,s^{-1}}$.
+
+**General law:** open–open $f_n = nc/(2L_{\mathrm{eff}})$ with $L_{\mathrm{eff}} = L + 2\delta$; open–closed $f_n = (2n - 1)c/(4L_{\mathrm{eff}})$ with $L_{\mathrm{eff}} = L + \delta$; $c \propto \sqrt{T}$ in an ideal gas.
+
+**Symbolic result:**
+
+$$
+f_1^{\mathrm{OO}} = \frac{c}{2(L + 2\delta)}, \qquad f_1^{\mathrm{OC}} = \frac{c}{4(L + \delta)}, \qquad \Delta = 1200\log_2\frac{c_{30}}{c_{20}} = 600\log_2\frac{T_{30}}{T_{20}}
+$$
+
+**Limit check:** as $a/L \to 0$ the corrections vanish and $f_1^{\mathrm{OC}}/f_1^{\mathrm{OO}} \to 1/2$ exactly (an octave). The cent shift depends only on the temperature ratio, not on $L$, $a$ or the end conditions, so a warm church shifts every flue pipe by the same interval and the organ stays in tune with itself.
+
+**Units:** $c/L$ is $\mathrm{s^{-1}} = \mathrm{Hz}$; cents are a dimensionless logarithmic ratio.
+
+**Substitution:**
+
+(a) Without correction: $f_1^{\mathrm{OO}} = 343.2/2.00 = 171.60\,\mathrm{Hz}$ and $f_1^{\mathrm{OC}} = 343.2/4.00 = 85.80\,\mathrm{Hz}$. With $\delta = 30.7\,\mathrm{mm}$: $L_{\mathrm{eff}}^{\mathrm{OO}} = 1.0613\,\mathrm{m}$ gives $f_1^{\mathrm{OO}} = 161.69\,\mathrm{Hz}$, and $L_{\mathrm{eff}}^{\mathrm{OC}} = 1.0307\,\mathrm{m}$ gives $f_1^{\mathrm{OC}} = 83.25\,\mathrm{Hz}$. The open pipe sounds a full semitone flat of the naive estimate ($-103$ cents); the stopped pipe, with one correction, only about half a semitone ($-52$ cents).
+
+(b) Open: $161.69$, $323.37$, $485.06\,\mathrm{Hz}$ ($1 : 2 : 3$). Stopped: $83.25$, $249.74$, $416.24\,\mathrm{Hz}$ ($1 : 3 : 5$). The closed end is a displacement node and pressure antinode, so the pipe holds an odd number of quarter wavelengths; every even harmonic would need a pressure node at the closed end, which it cannot have. With the corrections the stopped pipe sits a little less than an octave below the open one ($161.69/83.25 = 1.94$), because it loses only one correction.
+
+(c) Every frequency scales with $c$: the open pipe rises to $164.42\,\mathrm{Hz}$ and the stopped one to $84.66\,\mathrm{Hz}$, both by $1200\log_2(349.0/343.2) = 29.0$ cents, almost a third of a semitone. The flue pipes stay in tune with one another, but not with any instrument whose pitch is not set by an air column.
+
+**Result:** (a) open $171.60 \to 161.69\,\mathrm{Hz}$, stopped $85.80 \to 83.25\,\mathrm{Hz}$ with end corrections; (b) open $161.69, 323.37, 485.06\,\mathrm{Hz}$ (all harmonics), stopped $83.25, 249.74, 416.24\,\mathrm{Hz}$ (odd harmonics only); (c) $+29.0$ cents for every pipe.
+
+</Solution>
+
+</Example>
+
+<Example id="ex-12-1-5" title="Kundt’s tube: weighing a brass rod’s stiffness with a ruler">
+
+A brass rod of length $L = 1.00\,\mathrm{m}$ and density $\rho = 8500\,\mathrm{kg\,m^{-3}}$ is clamped at its middle and stroked lengthwise. A disc on one end drives the air in a glass tube at $20\,^\circ\mathrm{C}$ ($c_{\mathrm{a}} = 343.2\,\mathrm{m\,s^{-1}}$), and powder in the tube collects in heaps spaced $d = 10.01\,\mathrm{cm}$ apart.
+
+(a) Find the frequency, the wavelength in air, the speed $c_{\mathrm{s}}$ of longitudinal waves in the rod, and Young’s modulus $Y$.
+
+(b) Explain why the rod is clamped at its middle, and which other frequencies it could ring at with that clamp.
+
+<Solution>
+
+**Given:** $L = 1.00\,\mathrm{m}$, $\rho = 8500\,\mathrm{kg\,m^{-3}}$, $c_{\mathrm{a}} = 343.2\,\mathrm{m\,s^{-1}}$, $d = 0.1001\,\mathrm{m}$.
+
+**General law:** the powder heaps sit at the displacement nodes of the air, $d = \lambda_{\mathrm{a}}/2$; a rod with free ends clamped at its centre rings with $\lambda_{\mathrm{s}} = 2L$; rod and air share the frequency; $Y = \rho c_{\mathrm{s}}^2$.
+
+**Symbolic result:**
+
+$$
+f = \frac{c_{\mathrm{a}}}{2d}, \qquad c_{\mathrm{s}} = 2Lf = c_{\mathrm{a}}\,\frac{L}{d}, \qquad Y = \rho\,c_{\mathrm{a}}^2\,\frac{L^2}{d^2}
+$$
+
+**Limit check:** if the rod were made of something with the speed of sound of air ($c_{\mathrm{s}} = c_{\mathrm{a}}$), the formula gives $d = L$: the heaps would be a rod length apart, as they must be when both waves have $\lambda = 2L$. A stiffer rod ($c_{\mathrm{s}}$ larger) rings higher and packs the heaps closer, $d \propto 1/c_{\mathrm{s}}$.
+
+**Units:** $c_{\mathrm{a}}L/d$ is $\mathrm{m\,s^{-1}}$; $\rho c^2$ is $\mathrm{kg\,m^{-3}\,m^2\,s^{-2}} = \mathrm{N\,m^{-2}} = \mathrm{Pa}$.
+
+**Substitution:**
+
+(a) $f = 343.2/(2 \times 0.1001) = 1714\,\mathrm{Hz}$ and $\lambda_{\mathrm{a}} = 2d = 0.2002\,\mathrm{m}$. Then $c_{\mathrm{s}} = 343.2 \times 1.00/0.1001 = 3429\,\mathrm{m\,s^{-1}}$, ten times the speed in air, and $Y = 8500 \times 3429^2 = 9.99 \times 10^{10}\,\mathrm{Pa} \approx 100\,\mathrm{GPa}$, the tabulated value for brass (which gives $c_{\mathrm{s}} = 3430.0\,\mathrm{m\,s^{-1}}$ and $d = 0.1001\,\mathrm{m}$).
+
+(b) A free end is a displacement antinode and the clamp is a node, so the clamp at the centre selects the free–free modes with a node there, $\xi \propto \cos(n\pi x/L)$ with $n$ odd. The fundamental, $n = 1$, has $\lambda_{\mathrm{s}} = 2L$ and a single node at the clamp; $n = 2$ would have an antinode at the clamp and is suppressed. With the clamp in place the rod can ring at $f$, $3f = 5143\,\mathrm{Hz}$, $5f = 8571\,\mathrm{Hz}$, … A rod a centimetre thick is thin compared with $\lambda_{\mathrm{s}} = 2\,\mathrm{m}$, so the thin-rod speed $\sqrt{Y/\rho}$ applies.
+
+**Result:** (a) $f = 1714\,\mathrm{Hz}$, $\lambda_{\mathrm{a}} = 0.200\,\mathrm{m}$, $c_{\mathrm{s}} = 3429\,\mathrm{m\,s^{-1}}$, $Y = 99.9\,\mathrm{GPa}$; (b) the central clamp forces a node at the middle, leaving only the odd free–free modes $f, 3f, 5f, \dots$ with the fundamental $\lambda_{\mathrm{s}} = 2L$.
+
+</Solution>
+
+</Example>
+
+<Example id="ex-12-1-6" title="Air to water: why the swimmer cannot hear you">
+
+A $1\,\mathrm{kHz}$ tone at $94\,\mathrm{dB}$ SPL ($p_0 = 1.42\,\mathrm{Pa}$, $\xi_0 = 546\,\mathrm{nm}$, $I = 2.43\,\mathrm{mW\,m^{-2}}$) arrives at normal incidence from air ($\rho_1 = 1.204\,\mathrm{kg\,m^{-3}}$, $c_1 = 343.2\,\mathrm{m\,s^{-1}}$) on a calm water surface ($\rho_2 = 998.2\,\mathrm{kg\,m^{-3}}$, $c_2 = 1481.2\,\mathrm{m\,s^{-1}}$).
+
+(a) Compute $Z_1$, $Z_2$ and $\zeta = Z_2/Z_1$, the displacement coefficients $r_\xi$, $t_\xi$, the pressure coefficients $r_p$, $t_p$, and the power fractions $R$ and $T$, and express $T$ in decibels.
+
+(b) Find the transmitted pressure amplitude, displacement amplitude and intensity. How can the pressure in the water be twice the incident pressure while almost no energy enters?
+
+<Solution>
+
+**Given:** $\rho_1 = 1.204\,\mathrm{kg\,m^{-3}}$, $c_1 = 343.2\,\mathrm{m\,s^{-1}}$, $\rho_2 = 998.2\,\mathrm{kg\,m^{-3}}$, $c_2 = 1481.2\,\mathrm{m\,s^{-1}}$; incident $p_0 = 1.42\,\mathrm{Pa}$, $\xi_0 = 546\,\mathrm{nm}$, $I = 2.43\,\mathrm{mW\,m^{-2}}$.
+
+**General law:** continuity of displacement and of pressure at the surface give $r_\xi = (Z_1 - Z_2)/(Z_1 + Z_2)$, $t_\xi = 2Z_1/(Z_1 + Z_2)$, $r_p = -r_\xi$, $t_p = 2Z_2/(Z_1 + Z_2)$, $R = r_p^2$, $T = 4Z_1Z_2/(Z_1 + Z_2)^2$.
+
+**Symbolic result:**
+
+$$
+r_p = \frac{\zeta - 1}{\zeta + 1}, \qquad t_p = \frac{2\zeta}{\zeta + 1}, \qquad t_\xi = \frac{2}{\zeta + 1}, \qquad T = \frac{4\zeta}{(\zeta + 1)^2} \approx \frac{4}{\zeta} \quad (\zeta \gg 1)
+$$
+
+**Limit check:** $\zeta \to \infty$ (a rigid wall) gives $r_p = +1$, $t_p = 2$, $t_\xi = 0$, $T = 0$: pressure doubling with no motion. $\zeta = 1$ gives $r_p = 0$, $t_p = t_\xi = 1$, $T = 1$. Reversing the direction ($\zeta \to 1/\zeta$) flips the sign of $r_p$ and leaves $T$ unchanged.
+
+**Units:** $Z = \rho c$ in $\mathrm{Rayl}$; $\zeta$, $r$, $t$, $R$ and $T$ are dimensionless; $10\log_{10}T$ in $\mathrm{dB}$.
+
+**Substitution:**
+
+(a) $Z_1 = 1.204 \times 343.2 = 413\,\mathrm{Rayl}$, $Z_2 = 998.2 \times 1481.2 = 1.479 \times 10^6\,\mathrm{Rayl}$, $\zeta = 3577$. Then $r_p = 3576/3578 = +0.99944$, $t_p = 1.99944$ (check: $1 + r_p = t_p$), $r_\xi = -0.99944$, $t_\xi = 2/3578 = 5.59 \times 10^{-4}$ (check: $1 + r_\xi = t_\xi$). $R = 0.99944^2 = 0.99888$ and $T = 4 \times 3577/3578^2 = 1.118 \times 10^{-3}$, summing to $1$. In decibels, $10\log_{10}(1.118 \times 10^{-3}) = -29.5\,\mathrm{dB}$.
+
+(b) The transmitted wave has $p_0 = 1.99944 \times 1.42 = 2.83\,\mathrm{Pa}$, $\xi_0 = 5.59 \times 10^{-4} \times 546\,\mathrm{nm} = 0.305\,\mathrm{nm}$, and $I = 1.118 \times 10^{-3} \times 2.43\,\mathrm{mW\,m^{-2}} = 2.72\,\mu\mathrm{W\,m^{-2}}$ (check: $p_0^2/(2Z_2) = 2.83^2/(2.958 \times 10^6) = 2.72\,\mu\mathrm{W\,m^{-2}}$). The water is $3577$ times harder to set in motion: a pressure of $2.83\,\mathrm{Pa}$ drives it at only $1.9\,\mu\mathrm{m\,s^{-1}}$, and power is pressure times velocity. To the air the surface is almost a rigid wall, where incident and reflected pressures add while the displacements cancel. The $94\,\mathrm{dB}$ shout reaches the swimmer at an intensity level of $64\,\mathrm{dB}$. In water the two decibel scales no longer agree: $Z_2$ is $3577$ times larger, so the same intensity takes far more pressure, and the transmitted $p_{\mathrm{rms}} = 2.00\,\mathrm{Pa}$ is a sound pressure level of $100\,\mathrm{dB}$ re $20\,\mu\mathrm{Pa}$.
+
+**Result:** (a) $Z_1 = 413\,\mathrm{Rayl}$, $Z_2 = 1.479\,\mathrm{MRayl}$, $\zeta = 3577$; $r_p = +0.99944$, $t_p = 1.99944$, $r_\xi = -0.99944$, $t_\xi = 5.59 \times 10^{-4}$; $R = 0.99888$, $T = 1.118 \times 10^{-3}$ ($-29.5\,\mathrm{dB}$); (b) transmitted $p_0 = 2.83\,\mathrm{Pa}$ (nearly doubled), $\xi_0 = 0.305\,\mathrm{nm}$, $I = 2.72\,\mu\mathrm{W\,m^{-2}}$ ($0.11\%$ of the incident intensity).
+
+</Solution>
+
+</Example>
+
+<Check
+  title="Check your understanding"
+  ids={['Q-12.1-01', 'Q-12.1-02', 'Q-12.1-03', 'Q-12.1-04', 'Q-12.1-05']}
+/>
+
+<Summary title="What we learned">
+
+- **Sound is the wave equation turned lengthwise:** a mass–spring chain in its continuum limit becomes a thin rod with $\rho\,\xi_{tt} = Y\xi_{xx}$ and $c = \sqrt{Y/\rho} = a\sqrt{K/m}$, valid for small strain, wavelengths far above the atomic spacing ($ka = 6 \times 10^{-9}$ for $20\,\mathrm{kHz}$ in steel) and rods thin compared with $\lambda$.
+- **A fluid’s stiffness is its bulk modulus, and a gas is adiabatic:** mass conservation and Newton’s law give $p = -B\xi_x$ and $c = \sqrt{B/\rho_0}$. Heat cannot cross half a wavelength in a period ($Dk^2/\omega \approx 10^{-6}$), so $B = \gamma p_0$ (Laplace, 1816), not $p_0$ (Newton, 1687): $c = \sqrt{\gamma RT/M} = 343.2\,\mathrm{m\,s^{-1}}$ rather than $290.1\,\mathrm{m\,s^{-1}}$, independent of pressure and growing as $\sqrt{T}$. Media are fast when they are stiff or light, never because they are dense.
+- **Pressure is a quarter wave from displacement:** in $\xi = \xi_0\cos(kx - \omega t)$ the pressure $p = \rho_0 c\,u$ peaks where $\xi = 0$ and the neighbours converge ($\xi_x < 0$). The impedance $Z = \rho_0 c$ ($413\,\mathrm{Rayl}$ for air) links $p_0 = Z\omega\xi_0$, and $I = p_0^2/(2\rho_0 c)$; on the decibel scale $0\,\mathrm{dB}$ SPL is $20\,\mu\mathrm{Pa}$ rms, which at $1\,\mathrm{kHz}$ is a displacement of $0.01\,\mathrm{nm}$.
+- **Ends set the ladder:** a closed end is a displacement node and a pressure antinode, an open end a pressure node. Open–open and closed–closed pipes and free–free rods ring at $f_n = nc/(2L)$; an open–closed pipe rings at $f_n = (2n - 1)c/(4L)$, an octave lower and with odd harmonics only. A real open end adds $\delta \approx 0.61a$ to the length, and Kundt’s tube turns the dust spacing into $c_{\mathrm{s}} = c_{\mathrm{a}}L/d$.
+- **Pressure reflects with the opposite sign to displacement:** $r_p = -r_\xi = (Z_2 - Z_1)/(Z_1 + Z_2)$ and $t_p = 1 + r_p$, so a rigid wall doubles the pressure ($r_p = +1$) while an open end inverts it ($r_p = -1$). The joules agree in either variable: from air into water $r_p = +0.99944$, yet only $T = 0.11\%$ ($-29.5\,\mathrm{dB}$) of the power crosses.
+
+**Where this sits in the course:** This module reused, rather than rebuilt, the whole string toolkit. Module 08’s wave equation and d’Alembert solution hold with $\xi$ for $y$ and $B$ for $T$; Module 09’s fixed and free ends became closed and open ends, with the clarinet’s odd ladder now derived instead of quoted; Module 10’s flux $-Ty_xy_t$ became the acoustic intensity $p\,u$; and Module 11’s impedance became $\rho c$, with the pressure playing the force-like role that flips the sign of $r$. Next, Modules 13 and 14 release waves from boundaries into wave packets and dispersive media; sound in air is the non-dispersive reference case there, while the atomic chain behind every solid shows where dispersion comes from. Module 15 lifts waves into two and three dimensions, and Module 16 returns to sound with spherical waves from a point source, whose pressure falls as $1/r$ so that a loudspeaker loses $6\,\mathrm{dB}$ every time you double your distance.
+
+<Revisit id="pred-12-1" />
+
+</Summary>
+
+</Page>

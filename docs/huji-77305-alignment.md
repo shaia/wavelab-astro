@@ -41,7 +41,7 @@ Each syllabus topic is a Part of the site (`PARTS` in `src/course.ts`), in sylla
 | 3 Finite string (separation of variables) | 09 standing waves | built |
 | 4 Energy of waves | 10 wave energy and flux | built |
 | 5 Reflection and transmission | 11 impedance, r and t, matching | built |
-| 6 Longitudinal waves | 12 longitudinal waves and sound: rod (Young's modulus), gas (bulk modulus, adiabatic speed), acoustic impedance ρc, pipes | planned |
+| 6 Longitudinal waves | 12 longitudinal waves and sound: rod (Young's modulus), gas (bulk modulus, adiabatic speed), acoustic impedance ρc, pipes | built |
 | 7 Dispersion and wave packets | 13 wave packets · 14 dispersion | built |
 | 8 Waves in higher dimensions | 15 2-D/3-D wave equation, plane waves, the wave vector, multi-D Fourier · 16 membranes and drums (rectangular, circular/Bessel), spherical waves | planned |
 | 9 Geometrical optics | 17 refraction: Snell, Fermat, rays and the eikonal · 18 lenses and mirrors · 19 optical instruments | 17 built |
@@ -81,9 +81,10 @@ Consequences handled with the renumbering:
 
 - **Saved progress** (browser storage) moved from schema 1 to 2; `src/progress/migrate.ts`
   rewrites old ids on first load and when an old export is imported.
-- **Old URLs** redirect (`astro.config.mjs`) only where no new lesson lives at the old address:
-  old 12, 15, 16, 18 and 19, until modules with those numbers are written. Old 9, 10, 11, 13 and 14
-  are served by different lessons at once.
+- **Old URLs** redirect (`astro.config.mjs`) only while no new lesson lives at the old address: at the
+  renumbering that was old 12, 15, 16, 18 and 19, and each redirect lapses by itself when a module
+  with that number is written (old 12 lapsed with Module 12). Old 9, 10, 11, 13 and 14 were served by
+  different lessons at once.
 - The upstream WaveLab repo keeps its own numbering; `docs/porting-a-module.md` says how to translate.
 
 ## Order changes and how the content absorbed them
@@ -102,8 +103,8 @@ Consequences handled with the renumbering:
 
 ## Development order from here
 
-1. Module 12 (longitudinal waves), then 15 and 16 (higher dimensions): the two syllabus topics
-   WaveLab had no content for.
+1. Module 12 (longitudinal waves; built), then 15 and 16 (higher dimensions): the two syllabus
+   topics WaveLab had no content for.
 2. Geometrical optics 18–19, interference 20–24, diffraction 25–30, polarization 36 — in syllabus
    order, one Part per change, with the usual gates and physics/Hebrew reviews.
 3. Further optics (37–49) and electives after the syllabus is covered.

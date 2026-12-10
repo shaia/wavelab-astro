@@ -1,0 +1,85 @@
+# Misconceptions lesson 12.1 is built to catch (original to this course: WaveLab has no sound module).
+- id: MC-pressure-peaks-at-max-displacement
+  title:
+    en: Pressure is highest where the air is displaced most
+    he: הלחץ גבוה ביותר היכן שהאוויר מוסט הכי הרבה
+  belief:
+    en: In a sound wave the air is most squeezed, and the pressure highest, where the parcels have been pushed furthest from their equilibrium positions.
+    he: בגל קול האוויר דחוס ביותר, והלחץ גבוה ביותר, היכן שהחלקיקים נדחפו הכי רחוק ממקום שיווי המשקל שלהם.
+  truth:
+    en: 'Pressure measures crowding, not displacement: p = -B xi_x. A parcel displaced exactly as far as its neighbours is not squeezed at all, so p = 0 at the displacement extremes. The pressure peaks where xi = 0 and xi_x < 0, with the neighbours on both sides displaced toward the parcel, a quarter wavelength from the displacement peaks.'
+    he: 'הלחץ מודד צפיפות ולא העתק: ⁦p = −B xi_x⁩. חלקיק שהוסט בדיוק כמו שכניו אינו נדחס כלל, ולכן ⁦p = 0⁩ בקיצוני ההעתק. הלחץ מרבי היכן ש-⁦xi = 0⁩ ו-⁦xi_x < 0⁩, כשהשכנים משני הצדדים מוסטים לעבר החלקיק, רבע אורך גל משיאי ההעתק.'
+  remedy:
+    lesson: '12.1'
+    anchor: compressions
+    label:
+      en: Follow the marker at 94 dB and see the pressure peak where the displacement crosses zero
+      he: עקבו אחר הסמן ב-⁦94 dB⁩ וראו שהלחץ מרבי היכן שההעתק חוצה את האפס
+
+- id: MC-sound-is-isothermal
+  title:
+    en: The compressions of a sound wave stay at constant temperature
+    he: הדחיסות בגל קול נשארות בטמפרטורה קבועה
+  belief:
+    en: The compressions and rarefactions of a sound wave are so slight that the gas stays at room temperature, so B = p0 and c = sqrt(p0/rho0).
+    he: הדחיסות וההתמעטויות של גל קול חלשות כל כך שהגז נשאר בטמפרטורת החדר, ולכן ⁦B = p0⁩ ו-⁦c = sqrt(p0/rho0)⁩.
+  truth:
+    en: 'That was Newton''s assumption in 1687, and it gives 290.1 m/s in air at 20 °C instead of the measured 343.2 m/s. Heat cannot diffuse across half a wavelength within a period (D k^2/omega = 1.2e-6 at 1 kHz), so each compression is adiabatic: B = gamma p0 and c = sqrt(gamma p0/rho0), Laplace''s correction of 1816 by the factor sqrt(1.4).'
+    he: 'זו הייתה ההנחה של ניוטון ב-1687, והיא נותנת ⁦290.1 m/s⁩ באוויר ב-⁦20 °C⁩ במקום ⁦343.2 m/s⁩ הנמדדים. החום אינו מספיק להתפזר לאורך חצי אורך גל בתוך מחזור אחד (⁦D k^2/omega = 1.2e-6⁩ ב-⁦1 kHz⁩), ולכן כל דחיסה אדיאבטית: ⁦B = gamma p0⁩ ו-⁦c = sqrt(gamma p0/rho0)⁩, התיקון של לפלס משנת 1816 בגורם ⁦sqrt(1.4)⁩.'
+  remedy:
+    lesson: '12.1'
+    anchor: newton-vs-laplace
+    label:
+      en: Toggle Newton's isothermal air and watch c drop from 343.2 to 290.1 m/s
+      he: הפעילו את האוויר האיזותרמי של ניוטון וצפו במהירות ⁦c⁩ יורדת מ-⁦343.2⁩ ל-⁦290.1 m/s⁩
+
+- id: MC-denser-medium-faster-sound
+  title:
+    en: Sound travels faster in denser media
+    he: הקול מתקדם מהר יותר בתווך צפוף יותר
+  belief:
+    en: Sound is faster in water and steel than in air because they are denser, and in a gas it is faster at higher pressure because the molecules are packed closer together.
+    he: הקול מהיר יותר במים ובפלדה מאשר באוויר משום שהם צפופים יותר, ובגז הוא מהיר יותר בלחץ גבוה משום שהמולקולות צפופות יותר.
+  truth:
+    en: 'The speed is the square root of stiffness over density, c = sqrt(B/rho), so density alone slows sound down. Water, 829 times denser than air, is 4.3 times faster because its bulk modulus is 15,400 times larger; steel is fast because its Young''s modulus is enormous; helium (c = 1007.4 m/s) is fast because it is light. In an ideal gas B = gamma p0 and rho0 both grow with pressure, so c = sqrt(gamma R T/M) does not depend on pressure at all.'
+    he: 'המהירות היא שורש היחס בין הקשיחות לצפיפות, ⁦c = sqrt(B/rho)⁩, ולכן צפיפות לבדה מאטה את הקול. מים, הצפופים פי 829 מאוויר, מהירים פי 4.3 משום שמודול הנפח שלהם גדול פי 15,400; פלדה מהירה משום שמודול יאנג שלה עצום; הליום (⁦c = 1007.4 m/s⁩) מהיר משום שהוא קל. בגז אידיאלי גם ⁦B = gamma p0⁩ וגם ⁦rho0⁩ גדלים עם הלחץ, ולכן ⁦c = sqrt(gamma R T/M)⁩ אינה תלויה בלחץ כלל.'
+  remedy:
+    lesson: '12.1'
+    anchor: media-tour
+    label:
+      en: Tour helium, water and the steel rod and see that the fast media are light or stiff, not dense
+      he: סיירו בהליום, במים ובמוט הפלדה וראו שהתווכים המהירים קלים או קשיחים, לא צפופים
+
+- id: MC-closed-end-pressure-node
+  title:
+    en: At a closed end the pressure is zero
+    he: בקצה סגור הלחץ מתאפס
+  belief:
+    en: At the closed end of a pipe nothing moves, so the acoustic pressure there must vanish, just like the displacement.
+    he: בקצה הסגור של צינור דבר אינו זז, ולכן הלחץ האקוסטי שם חייב להתאפס, בדיוק כמו ההעתק.
+  truth:
+    en: 'A closed end is a displacement node but a pressure ANTINODE. Since rho0 xi_tt = -p_x and xi = 0 at the wall, p_x = 0 there. Equivalently, Z2 -> infinity gives r_xi = -1 but r_p = +1: incident and reflected pressures add, and the pressure on a rigid wall is twice the incident pressure. It is the open end that is (ideally) a pressure node.'
+    he: 'קצה סגור הוא נקודת צומת של ההעתק אבל בטן של הלחץ. מכיוון ש-⁦rho0 xi_tt = −p_x⁩ ו-⁦xi = 0⁩ בקיר, שם ⁦p_x = 0⁩. באופן שקול, ⁦Z2 → ∞⁩ נותן ⁦r_xi = −1⁩ אבל ⁦r_p = +1⁩: הלחץ הפוגע והלחץ המוחזר מתחברים, והלחץ על קיר קשיח כפול מן הלחץ הפוגע. דווקא הקצה הפתוח הוא (באופן אידיאלי) נקודת צומת של הלחץ.'
+  remedy:
+    lesson: '12.1'
+    anchor: stopped-pipe
+    label:
+      en: Close one end of the pipe and watch the pressure swing hardest at the closed end
+      he: סגרו קצה אחד של הצינור וצפו בלחץ המתנודד בחוזקה הרבה ביותר דווקא בקצה הסגור
+
+- id: MC-helium-raises-voice-pitch
+  title:
+    en: Helium raises the pitch of your voice
+    he: הליום מגביה את גובה הצליל של הקול
+  belief:
+    en: Breathing helium makes the voice squeaky because the vocal folds vibrate faster in the lighter gas, raising the fundamental frequency of the voice.
+    he: נשימת הליום הופכת את הקול לצפצפני משום שמיתרי הקול רוטטים מהר יותר בגז הקל, וכך עולה התדירות היסודית של הקול.
+  truth:
+    en: 'The fundamental f0 is set by the vocal folds, whose vibration hardly changes in helium. What helium changes is the vocal tract, a tube closed at the folds and open at the lips: its resonances (the formants) scale with c, which is 2.94 times higher in pure helium. The same harmonics of f0 are filtered differently, so the timbre changes, not the pitch.'
+    he: 'התדירות היסודית ⁦f0⁩ נקבעת על ידי מיתרי הקול, שתנודתם כמעט אינה משתנה בהליום. מה שההליום משנה הוא צינור הקול (חלל הגרון והפה), צינור הסגור במיתרי הקול ופתוח בשפתיים: התהודות שלו (הפורמנטים) גדלות ביחס ל-⁦c⁩, הגבוהה פי 2.94 בהליום טהור. אותן הרמוניות של ⁦f0⁩ מסוננות אחרת, ולכן משתנה גוון הצליל ולא גובהו.'
+  remedy:
+    lesson: '12.1'
+    anchor: helium-pipe
+    label:
+      en: Fill the pipe with helium and see the resonance rise 2.94 times while the wavelength stays the same
+      he: מלאו את הצינור בהליום וראו שהתהודה עולה פי 2.94 בעוד אורך הגל נשאר קבוע

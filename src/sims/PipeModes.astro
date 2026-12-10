@@ -1,0 +1,7 @@
+---
+/** Interactive pipe normal modes (parcels, displacement and pressure standing waves, end conditions, end correction) for lesson MDX: <Spread figure={PipeModes} figureProps={{ ends: 'open-open', mode: 1 }}>. */
+import PipeModes, { type PipeModesProps } from './PipeModes';
+type Props = PipeModesProps;
+---
+
+<PipeModes client:visible {...Astro.props} />

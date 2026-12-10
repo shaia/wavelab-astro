@@ -1,0 +1,70 @@
+# Terms introduced in lesson 12.1 (longitudinal waves and sound).
+# Hebrew spellings follow WaveLab's canonical glossary (glossary/terms.yml) where it has them.
+- id: longitudinal-wave
+  term: { en: longitudinal wave, he: גל אורך }
+  definition:
+    en: 'A wave in which each element of the medium is displaced along the direction of propagation, $\xi(x,t)$, as in sound in a fluid or in a rod; it obeys the same wave equation as a transverse wave, with a stiffness and a density in place of $T$ and $\mu$.'
+    he: 'גל שבו כל אלמנט של התווך מוסט לאורך כיוון ההתקדמות, $\xi(x,t)$, כמו קול בזורם או במוט; הוא מקיים את אותה משוואת גלים כמו גל רוחב, כשקשיחות וצפיפות באות במקום $T$ ו-$\mu$.'
+  lesson: '12.1'
+- id: strain
+  term: { en: strain, he: מעוות }
+  symbol: '\xi_x'
+  definition:
+    en: 'The fractional stretch $\partial\xi/\partial x$ of a longitudinally displaced medium, positive where it is stretched and negative where it is compressed; in a fluid the fractional density change is $\delta\rho/\rho_0 = -\xi_x$.'
+    he: 'המתיחה היחסית $\partial\xi/\partial x$ של תווך שמוסט לאורכו, חיובית היכן שהוא נמתח ושלילית היכן שהוא נדחס; בזורם שינוי הצפיפות היחסי הוא $\delta\rho/\rho_0 = -\xi_x$.'
+  lesson: '12.1'
+- id: youngs-modulus
+  term: { en: Young's modulus, he: מודול יאנג }
+  symbol: 'Y'
+  definition:
+    en: 'The ratio of tensile stress to strain in a thin rod, $\sigma = Y\xi_x$, which sets the bar speed $c = \sqrt{Y/\rho}$; for a chain of atoms with spring constant $K$ and spacing $a$ per cross-section $A$, $Y = Ka/A$.'
+    he: 'היחס בין מאמץ המתיחה למעוות במוט דק, $\sigma = Y\xi_x$, הקובע את מהירות הגל במוט $c = \sqrt{Y/\rho}$; לשרשרת אטומים עם קבוע קפיץ $K$ ומרווח $a$ לכל שטח חתך $A$ מתקיים $Y = Ka/A$.'
+  lesson: '12.1'
+- id: bulk-modulus
+  term: { en: bulk modulus, he: מודול הנפח }
+  symbol: 'B'
+  definition:
+    en: 'The pressure needed per unit fractional compression, $B = \rho\,\mathrm{d}P/\mathrm{d}\rho = -V\,\mathrm{d}P/\mathrm{d}V$, so that the acoustic pressure is $p = -B\xi_x$ and the speed of sound in a fluid is $c = \sqrt{B/\rho_0}$; for an ideal gas $B = \gamma p_0$ (adiabatic), not $p_0$ (isothermal).'
+    he: 'הלחץ הנדרש ליחידת דחיסה יחסית, $B = \rho\,\mathrm{d}P/\mathrm{d}\rho = -V\,\mathrm{d}P/\mathrm{d}V$, כך שהלחץ האקוסטי הוא $p = -B\xi_x$ ומהירות הקול בזורם היא $c = \sqrt{B/\rho_0}$; בגז אידיאלי $B = \gamma p_0$ (אדיאבטי) ולא $p_0$ (איזותרמי).'
+  lesson: '12.1'
+- id: adiabatic-index
+  term: { en: adiabatic index, he: אינדקס אדיאבטי }
+  symbol: '\gamma'
+  definition:
+    en: 'The ratio of specific heats $\gamma = c_p/c_v$ ($7/5$ for air, $5/3$ for helium) that makes an adiabatically compressed gas stiffer than an isothermal one, $B = \gamma p_0$, and raises Newton’s isothermal speed of sound by the factor $\sqrt{\gamma}$.'
+    he: 'מנת החומים הסגוליים $\gamma = c_p/c_v$ ($7/5$ לאוויר, $5/3$ להליום), שבגללה גז הנדחס באופן אדיאבטי קשיח יותר מגז איזותרמי, $B = \gamma p_0$, ומהירות הקול גבוהה פי $\sqrt{\gamma}$ מן המהירות האיזותרמית שחישב ניוטון.'
+  lesson: '12.1'
+- id: acoustic-pressure
+  term: { en: acoustic pressure, he: לחץ אקוסטי }
+  symbol: 'p'
+  definition:
+    en: 'The excess pressure $p = P - p_0 = -B\xi_x$ carried by a sound wave, greatest where the displacement crosses zero with the neighbouring parcels converging ($\xi_x < 0$) and zero where the displacement is largest; in a right-moving wave $p = \rho_0 c\,u$.'
+    he: 'הלחץ העודף $p = P - p_0 = -B\xi_x$ שנושא גל קול, הגדול ביותר היכן שההעתק חוצה את האפס והחלקיקים השכנים מתכנסים ($\xi_x < 0$), ואפס היכן שההעתק מרבי; בגל הנע ימינה $p = \rho_0 c\,u$.'
+  lesson: '12.1'
+- id: compression
+  term: { en: compression, he: דחיסה }
+  definition:
+    en: 'A region of a longitudinal wave where the medium is crowded ($\xi_x < 0$, density and pressure above ambient); the regions between, where it is thinned ($\xi_x > 0$), are rarefactions. Compressions and rarefactions travel with the wave while each parcel only oscillates in place.'
+    he: 'אזור בגל אורך שבו התווך צפוף ($\xi_x < 0$, צפיפות ולחץ מעל ערכיהם בשיווי משקל); האזורים שביניהם, שבהם התווך מדולל ($\xi_x > 0$), הם התמעטויות. הדחיסות וההתמעטויות מתקדמות עם הגל, בעוד כל חלקיק רק מתנודד סביב מקומו.'
+  lesson: '12.1'
+- id: acoustic-impedance
+  term: { en: acoustic impedance, he: עכבה אקוסטית }
+  symbol: 'Z'
+  definition:
+    en: 'The pressure per unit particle velocity of a right-moving sound wave, $Z = p/u = \rho_0 c = \sqrt{B\rho_0}$, measured in rayl ($\mathrm{kg\,m^{-2}\,s^{-1}}$): $413\,\mathrm{Rayl}$ for air and $1.48\,\mathrm{MRayl}$ for water. It plays the role of the string impedance $\sqrt{T\mu}$ in every reflection formula.'
+    he: 'הלחץ ליחידת מהירות חלקיקים של גל קול הנע ימינה, $Z = p/u = \rho_0 c = \sqrt{B\rho_0}$, הנמדד בריילים ($\mathrm{kg\,m^{-2}\,s^{-1}}$): $413\,\mathrm{Rayl}$ לאוויר ו-$1.48\,\mathrm{MRayl}$ למים. היא ממלאת את תפקיד עכבת המיתר $\sqrt{T\mu}$ בכל נוסחאות ההחזרה.'
+  lesson: '12.1'
+- id: sound-level
+  term: { en: sound level, he: רמת קול }
+  symbol: 'L_p'
+  definition:
+    en: 'A logarithmic measure of loudness: the sound pressure level $L_p = 20\log_{10}(p_{\mathrm{rms}}/20\,\mu\mathrm{Pa})$ in dB SPL, or the intensity level $L_I = 10\log_{10}(I/10^{-12}\,\mathrm{W\,m^{-2}})$. In air the two agree to $0.14\,\mathrm{dB}$, and every $20\,\mathrm{dB}$ multiplies the pressure amplitude by $10$.'
+    he: 'מדד לוגריתמי לעוצמת הקול: רמת לחץ הקול $L_p = 20\log_{10}(p_{\mathrm{rms}}/20\,\mu\mathrm{Pa})$ ביחידות ⁦dB SPL⁩, או רמת העוצמה $L_I = 10\log_{10}(I/10^{-12}\,\mathrm{W\,m^{-2}})$. באוויר השתיים מתלכדות עד כדי $0.14\,\mathrm{dB}$, וכל $20\,\mathrm{dB}$ מכפילים את משרעת הלחץ פי $10$.'
+  lesson: '12.1'
+- id: end-correction
+  term: { en: end correction, he: תיקון קצה }
+  symbol: '\delta'
+  definition:
+    en: 'The extra length $\delta \approx 0.61a$ (for an unflanged pipe of radius $a$, in the limit $ka \to 0$) by which a real open end lengthens the pipe: the standing wave inside, extrapolated outward, vanishes $\delta$ beyond the mouth, because the air just outside the mouth moves with the column (the mass-like part of the radiation load); the pipe resonates as if each open end were longer by $\delta$.'
+    he: 'האורך הנוסף $\delta \approx 0.61a$ (בצינור ללא אוגן שרדיוסו $a$, בגבול $ka \to 0$) שבו קצה פתוח אמיתי מאריך את הצינור: הגל העומד שבתוכו, אם ממשיכים אותו החוצה, מתאפס במרחק $\delta$ מעבר לפתח, משום שהאוויר שממש מחוץ לפתח נע יחד עם העמוד (החלק דמוי-המסה של עומס הקרינה); הצינור מהדהד כאילו כל קצה פתוח ארוך יותר ב-$\delta$.'
+  lesson: '12.1'

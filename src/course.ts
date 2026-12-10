@@ -690,8 +690,54 @@ export const chapters: Chapter[] = [
       },
     ],
   },
-  // Planned modules (docs/huji-77305-alignment.md)
-  planned(12, 'longitudinal', 'Longitudinal waves and sound', 'גלי אורך וקול'),
+  {
+    n: 12,
+    part: 'longitudinal',
+    title: { en: 'Longitudinal waves and sound', he: 'גלי אורך וקול' },
+    lessons: [
+      {
+        id: '12.1',
+        title: { en: 'Longitudinal waves and sound', he: 'גלי אורך וקול' },
+        objectives: [
+          {
+            id: 'OBJ-12.1-1',
+            text: {
+              en: "Derive the longitudinal wave equation xi_tt = (Y/rho) xi_xx for a thin elastic rod as the continuum limit of a mass-spring chain, and compute the bar speed c = sqrt(Y/rho).",
+              he: `לגזור את משוואת גלי האורך ${f('xi_tt = (Y/rho) xi_xx')} למוט אלסטי דק כגבול הרצף של שרשרת מסות וקפיצים, ולחשב את מהירות הגל במוט ${f('c = sqrt(Y/rho)')}.`,
+            },
+          },
+          {
+            id: 'OBJ-12.1-2',
+            text: {
+              en: "Derive the speed of sound c = sqrt(B/rho) in a fluid from the acoustic pressure p = -B xi_x, and explain why sound in a gas is adiabatic (B = gamma p0, c = sqrt(gamma R T / M)), quantifying Newton's isothermal error.",
+              he: `לגזור את מהירות הקול ${f('c = sqrt(B/rho)')} בזורם מן הלחץ האקוסטי ${f('p = −B xi_x')}, ולהסביר מדוע הקול בגז אדיאבטי (${f('B = gamma p0, c = sqrt(gamma R T / M)')}), תוך כימות השגיאה האיזותרמית של ניוטון.`,
+            },
+          },
+          {
+            id: 'OBJ-12.1-3',
+            text: {
+              en: 'Relate the displacement, particle-velocity and pressure waves of a travelling sound wave (p = rho c u, with pressure a quarter period out of step with displacement), and compute the intensity I = p0^2/(2 rho c) and the sound level in decibels.',
+              he: `לקשר בין גלי ההעתק, מהירות החלקיקים והלחץ בגל קול מתקדם (${f('p = rho c u')}, כשהלחץ מוסט ברבע מחזור ביחס להעתק), ולחשב את העוצמה ${f('I = p0^2/(2 rho c)')} ואת רמת הקול בדציבלים.`,
+            },
+          },
+          {
+            id: 'OBJ-12.1-4',
+            text: {
+              en: 'Apply the end conditions of pipes and rods — a closed end is a displacement node and pressure antinode, an open end a pressure node — to find the normal modes: f_n = n c/(2L) for open-open and f_n = (2n - 1) c/(4L) for open-closed.',
+              he: `ליישם את תנאי הקצה של צינורות ומוטות — קצה סגור הוא נקודת צומת של ההעתק ובטן של הלחץ, קצה פתוח הוא נקודת צומת של הלחץ — כדי למצוא את האופנים הנורמליים: ${f('f_n = n c/(2L)')} לצינור פתוח–פתוח ו-${f('f_n = (2n − 1) c/(4L)')} לצינור פתוח–סגור.`,
+            },
+          },
+          {
+            id: 'OBJ-12.1-5',
+            text: {
+              en: 'Use the acoustic impedance Z = rho c to compute pressure and displacement reflection at an interface (r_p = (Z2 - Z1)/(Z2 + Z1) = -r_xi), and explain why a closed end doubles the pressure while an open end inverts it.',
+              he: `להשתמש בעכבה האקוסטית ${f('Z = rho c')} כדי לחשב החזרה של לחץ ושל העתק בממשק (${f('r_p = (Z2 − Z1)/(Z2 + Z1) = −r_xi')}), ולהסביר מדוע קצה סגור מכפיל את הלחץ ואילו קצה פתוח הופך את סימנו.`,
+            },
+          },
+        ],
+      },
+    ],
+  },
   {
     n: 13,
     part: 'dispersion',
@@ -788,6 +834,7 @@ export const chapters: Chapter[] = [
       },
     ],
   },
+  // Planned modules (docs/huji-77305-alignment.md)
   planned(15, 'higherDimensions', 'Waves in two and three dimensions: plane waves and the wave vector', 'גלים בשניים ובשלושה ממדים: גלים מישוריים ווקטור הגל'),
   planned(16, 'higherDimensions', 'Membranes, drums and spherical waves', 'ממברנות, תופים וגלים כדוריים'),
   {

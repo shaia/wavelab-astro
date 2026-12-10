@@ -1,0 +1,7 @@
+---
+/** Interactive anatomy of a sound wave (parcels shaded by density above displacement, velocity and pressure traces) for lesson MDX: <Spread figure={SoundWaveAnatomy} figureProps={{ medium: 'air', frequency: 1000, level: 94 }}>. */
+import SoundWaveAnatomy, { type SoundWaveAnatomyProps } from './SoundWaveAnatomy';
+type Props = SoundWaveAnatomyProps;
+---
+
+<SoundWaveAnatomy client:visible {...Astro.props} />

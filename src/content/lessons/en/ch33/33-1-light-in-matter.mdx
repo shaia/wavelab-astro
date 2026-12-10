@@ -1,0 +1,504 @@
+---
+lang: en
+id: '33.1'
+chapter: 33
+order: 1
+title: 'Light in matter: the refractive index'
+subtitle: 'Bound electrons driven by light act as Module 02 damped oscillators, producing complex index n + i kappa = sqrt(1 + chi), normal and anomalous dispersion, Beer-Lambert absorption alpha = 4 pi kappa / lambda0, Sellmeier glass curves, and group index n_g = n - lambda dn/dlambda'
+minutes: 85
+objectives:
+  - id: OBJ-33.1-1
+    text: "Model a bound electron as a damped driven oscillator forced by the wave's E field and derive chi(omega) = omega_p^2 / (omega0^2 - omega^2 - i gamma omega) with omega_p^2 = N e^2 / (eps0 m_e)."
+  - id: OBJ-33.1-2
+    text: 'Obtain the complex index n + i kappa from n^2 = 1 + chi, read off the phase velocity c/n and Beer-Lambert attenuation alpha = 4 pi kappa / lambda0, and explain why the plus sign is forced by the e^(-i omega t) convention.'
+  - id: OBJ-33.1-3
+    text: 'Identify normal and anomalous dispersion on an n(omega) curve and locate the absorption band of width gamma where kappa peaks.'
+  - id: OBJ-33.1-4
+    text: 'Show that frequency is continuous across a boundary while the wavelength shortens to lambda0/n, and refute "light changes frequency in glass" by crest-arrival-rate reasoning.'
+  - id: OBJ-33.1-5
+    text: 'Use the Sellmeier equation as the transparent-region limit of the Lorentz model to evaluate n(lambda) across the visible spectrum.'
+  - id: OBJ-33.1-6
+    text: 'Compute the group index n_g = n + omega dn/domega = n - lambda dn/dlambda, and connect material dispersion to pulse spreading and optical fibers.'
+prerequisites: ['2.1', '13.1', '14.1', '31.1', '32.1']
+figures: [fig-33-1a, fig-33-1b]
+---
+
+import LorentzIndex from '~/sims/LorentzIndex.astro';
+import MediumWavefront from '~/sims/MediumWavefront.astro';
+
+<Spread
+  fig="fig-33-1a"
+  n="33.1a"
+  caption="Lorentz-oscillator optical response — real refractive index $n(\omega)$ showing normal dispersion below resonance ($\mathrm{d}n/\mathrm{d}\omega > 0$, $n > 1$), the shaded anomalous-dispersion band ($\mathrm{d}n/\mathrm{d}\omega < 0$), and the high-frequency $n < 1$ regime ($v_{\mathrm{p}} > c$), stacked directly above the absorption peak $\kappa(\omega) \ge 0$ of width $\sim\gamma$ near $\omega = \wnat$ (centred strictly at $\wnat$ in the dilute limit)."
+  figure={LorentzIndex}
+  figureProps={{ omegaRatio: 0.6, gammaRatio: 0.15, strength: 0.5, tasks: ['normal-glass-window', 'anomalous-absorption', 'xray-above-resonance'] }}
+>
+
+<Hook title="One colourless prism, one grey fin underwater — and one secret oscillator">
+
+Hold a clear glass prism in a beam of white sunlight and a sharp rainbow fans out across the wall: the prism itself has no pigment, yet it clearly slows violet light more strongly than red. Now dive ten metres beneath a sunlit ocean surface and look at a bright red diving fin — it appears dull grey, because seawater selectively devours red wavelengths while letting blue-green light pass. In Module 32 we treated a medium’s <Term id="refractive-index">refractive index</Term> $n$ as a given real constant. Now we open the hood and ask the central microscopic question of optical materials:
+
+**What does matter actually do to an electromagnetic wave to slow it down, sort it by colour via <Term id="dispersion">dispersion</Term>, and swallow specific bands of wavelengths — and can one single physical model explain all three at once?**
+
+The kept secret of optics is that you already solved this model in Part 1! Every bound atomic electron tugged by a passing electric field is literally **Module 02’s damped driven oscillator wearing electromagnetic clothes**. Its steady-state response manufactures $n(\omega)$, absorption $\kappa(\omega)$, glass rainbows, and even why X-rays see $n < 1$ — all from one differential equation.
+
+<Note>
+
+**Why this chapter underpins all of optics:** Every optics module relies on a real refractive index $n(\lambda)$ — Snell’s law (Module 17) and thin-film interference colours (Module 21) took it on faith, and Fresnel reflections (Module 34), chromatic lens aberrations (Module 40), and optical-fiber pulse spreading (Module 49) will lean on it again. Here we derive where $n(\omega)$ and $\kappa(\omega)$ come from microscopically instead of taking them on faith.
+
+</Note>
+
+</Hook>
+
+<Predict
+  id="pred-33-1"
+  title="Predict before you dial"
+  prompt="A beam of green light (vacuum wavelength lambda0 = 550 nm in air) crosses into a flat block of BK7 glass (n = 1.52). Which of the wave's properties change inside the glass?"
+  choices={[
+    'Speed slows to c/n and wavelength shortens to lambda0/n, while frequency stays strictly unchanged (f_in / f_out = 1).',
+    'Speed slows to c/n and frequency drops to f/n, while wavelength stays fixed at lambda0.',
+    'Wavelength lengthens to n * lambda0 and frequency rises to n * f to conserve energy.',
+    'Speed, wavelength, and frequency all stay unchanged; only the beam direction bends.',
+  ]}
+  answer={0}
+>
+
+Commit to a choice before running the live figures. Think back to Module 02’s <Term id="steady-state">steady state</Term> theorem: a linear oscillator driven at frequency $\omega$ can only answer at $\omega$ — never at a shifted frequency. Picture each <Term id="wavefront">wavefront</Term> arriving at the stationary glass surface: can crests pile up or vanish at the boundary?
+
+</Predict>
+
+<Explore title="Exploring the Lorentz oscillator: normal glass, anomalous absorption, and n < 1">
+
+Figure 33.1a plots the real refractive index $n(\omega)$ directly above the <Term id="extinction-coefficient">extinction coefficient</Term> $\kappa(\omega)$ for a single-resonance Lorentz medium, tracking the <Term id="phase-velocity">phase velocity</Term> ratio $v_{\mathrm{p}}/c = 1/n$. Step through all three regimes before we derive the complex index from Maxwell’s equations.
+
+<Step fig="fig-33-1a" set={{ omegaRatio: 0.6, gammaRatio: 0.15, strength: 0.5 }} id="normal-glass-window">
+
+**Regime 1 — Transparent window below resonance ($\omega/\wnat = 0.60$, $\gamma/\wnat = 0.15$, $\omega_p^2/\wnat^2 = 0.50$).** Below the atomic resonance, bound electrons oscillate nearly in phase with $\mathbf{E}$, slowing the wave to $v_{\mathrm{p}}/c = 0.752$ with $n = 1.330$ and tiny extinction $\kappa = 0.041$. Notice the upward slope $\mathrm{d}n/\mathrm{d}\omega > 0$ (**normal dispersion**): higher frequencies (closer to the UV resonance) see a larger $n$ and travel more slowly — exactly why blue bends more than red in glass!
+
+</Step>
+
+<Step fig="fig-33-1a" set={{ omegaRatio: 1.0, gammaRatio: 0.15, strength: 0.5 }} id="anomalous-absorption">
+
+**Regime 2 — Inside the absorption band ($\omega/\wnat = 1.00$).** Tune right onto the atomic natural frequency $\omega = \wnat$. The extinction coefficient spikes sharply to $\kappa = 1.114$ across a band of full width $\approx \gamma$, while $n(\omega)$ plunges downward with negative slope $\mathrm{d}n/\mathrm{d}\omega < 0$ (**<Term id="anomalous-dispersion">anomalous dispersion</Term>**). Wherever dispersion turns anomalous, the medium is strongly absorbing!
+
+</Step>
+
+<Step fig="fig-33-1a" set={{ omegaRatio: 1.4, gammaRatio: 0.15, strength: 0.5 }} id="xray-above-resonance">
+
+**Regime 3 — Above resonance: $n < 1$ and $v_{\mathrm{p}} > c$ ($\omega/\wnat = 1.40$).** Move past the absorption peak to $\omega/\wnat = 1.40$. Driven faster than their natural frequency, bound electrons lag by nearly $\pi$ (opposite to $\mathbf{E}$), pulling the refractive index **below unity** to $n = 0.713$! Phase velocity jumps to $v_{\mathrm{p}} = 1.402\,c > c$, yet relativity is completely safe: as Module 13 proved, phase crests carry no information, and every <Term id="signal-velocity">signal velocity</Term> still obeys $\le c$.
+
+</Step>
+
+<Note>
+
+**Model specification for the Lorentz-oscillator dielectric:** The system is a classical monochromatic electromagnetic plane wave propagating through an unbounded, linear, homogeneous, isotropic, nonmagnetic ($\mu = \mu_0$) medium containing $N$ bound electrons per unit volume, each of charge $-e$, mass $m_e$, natural frequency $\wnat$, and linear damping rate $\gamma$. Dynamics combine Newton’s second law for the bound electron with Maxwell’s macroscopic equations under the course convention $e^{-\ii\omega t}$; observables are $\chi(\omega)$, $\tilde{n}(\omega) = n + \ii\kappa$, $v_{\mathrm{p}}$, $\alpha$, $\delta_I$, and $n_{\mathrm{g}}$. The model **ignores** magnetic response ($\mu = \mu_0$), crystal anisotropy (Modules 36–38), optical nonlinearity (high intensities), quantum discrete transitions (replaced by classical oscillator strengths $f_i$), and Clausius–Mossotti local-field corrections in dense solids (noted explicitly below). **Failure modes** are applying the dilute expansion $n \approx 1 + \chi/2$ to dense glass, evaluating Sellmeier inside an absorption pole, flipping the sign to $n - \ii\kappa$ under $e^{-\ii\omega t}$ (which turns passive absorption into exponential gain!), or reading $n < 1$ ($v_{\mathrm{p}} > c$) as a causality violation.
+
+</Note>
+
+</Explore>
+
+<Explain title="The Lorentz oscillator, complex refractive index, and Beer-Lambert absorption" id="derive">
+
+**Step 1 — Bound electrons as Module 02’s damped driven oscillator.** Consider an electron of mass $m_e$ and charge $-e$ bound to an atom by an effective restoring force $-m_e\wnat^2 x$ and experiencing linear <Term id="damping">damping</Term> $-m_e\gamma\dot{x}$ (representing radiation reaction and collisions). When a monochromatic electric field $E(t) = E_0 e^{-\ii\omega t}$ sweeps past, the magnetic Lorentz force $q\mathbf{v}\times\mathbf{B}$ is smaller than $q\mathbf{E}$ by $v/c \ll 1$ and drops out, leaving the exact driven-oscillator equation of Module 02:
+
+$$
+m_e\ddot{x} + m_e\gamma\dot{x} + m_e\wnat^2 x = -e E_0 e^{-\ii\omega t} \;\Longrightarrow\; \hat{x}(\omega) = \frac{-e/m_e}{\wnat^2 - \omega^2 - \ii\gamma\omega}\,E_0
+$$
+
+Look closely at that denominator $\wnat^2 - \omega^2 - \ii\gamma\omega$: it is **identical** to Module 02’s steady-state <Term id="resonance">resonance</Term> response! Trying the <Term id="phasor">phasor</Term> solution $x(t) = \hat{x}\,e^{-\ii\omega t}$ immediately locks the electron’s <Term id="phase-lag">phase lag</Term> relative to the driving force $-e\mathbf{E}$: in phase for $\omega \ll \wnat$, lagging by $\pi/2$ right at $\omega = \wnat$, and reversing by $\pi$ for $\omega \gg \wnat$.
+
+Each displaced electron creates an atomic dipole moment $p = -e x$. Multiplying by the number density $N$ of bound electrons per unit volume gives the macroscopic polarization $P = N p = -N e x$, which defines the dimensionless complex <Term id="susceptibility">electric susceptibility</Term> $\chi(\omega)$ via $P = \varepsilon_0 \chi(\omega) E$:
+
+<Formula tex="\chi(\omega) = \frac{\omega_p^2}{\wnat^2 - \omega^2 - \ii\gamma\omega} = \chi'(\omega) + \ii\chi''(\omega), \qquad \omega_p^2 = \frac{N e^2}{\varepsilon_0 m_e}" label="Lorentz-oscillator electric susceptibility and plasma frequency under the e^(-i omega t) convention" />
+
+Here $\omega_p = \sqrt{N e^2 / (\varepsilon_0 m_e)}$ is the <Term id="plasma-frequency">plasma frequency</Term> — the collective oscillation frequency of electrons of density $N$, setting the overall strength of the optical response. Splitting $\chi = \chi' + \ii\chi''$ by multiplying numerator and denominator by the complex conjugate $(\wnat^2 - \omega^2) + \ii\gamma\omega$ reveals two crisp facts:
+- The real part $\chi'(\omega) = \omega_p^2(\wnat^2 - \omega^2) / [(\wnat^2 - \omega^2)^2 + \gamma^2\omega^2]$ is **positive** below resonance ($\omega < \wnat$), passes through zero right at $\omega = \wnat$, and turns **negative** above resonance ($\omega > \wnat$).
+- The imaginary part $\chi''(\omega) = \omega_p^2\gamma\omega / [(\wnat^2 - \omega^2)^2 + \gamma^2\omega^2]$ is **strictly non-negative** ($\chi'' \ge 0$ for all $\omega > 0$) and peaks sharply at $\omega = \wnat$ with the exact <Term id="lorentzian">Lorentzian</Term> lineshape of Module 02’s absorbed power!
+
+<Note>
+
+**Local-field caveat (dilute gases versus dense solids):** In a dense solid or liquid, the electric field actually felt by a given atom includes the dipole fields of its immediate neighbours in addition to the macroscopic average field $\mathbf{E}$. Including this **Clausius–Mossotti (Lorentz–Lorenz)** local-field correction replaces $\chi = (\tilde{n}^2 - 1)$ with $(\tilde{n}^2 - 1)/(\tilde{n}^2 + 2) = \frac{1}{3}\chi_{\mathrm{dilute}}$, which shifts the effective resonance frequency downward to $\omega_{\mathrm{eff}}^2 = \wnat^2 - \omega_p^2/3$ without changing the Lorentzian functional form. In this chapter we work directly with the effective Lorentz form $\tilde{n}^2 = 1 + \chi(\omega)$.
+
+</Note>
+
+**Step 2 — Inserting $\mathbf{D} = \varepsilon_0(1 + \chi)\mathbf{E}$ into Maxwell’s wave equation.** In a linear, isotropic, nonmagnetic ($\mu = \mu_0$) medium with no free charges or free currents, the electric displacement is $\mathbf{D} = \varepsilon_0\mathbf{E} + \mathbf{P} = \varepsilon_0(1 + \chi)\mathbf{E}$. Running Module 31’s curl-of-curl derivation with $\varepsilon_0 \to \varepsilon_0(1 + \chi)$ gives the wave equation for a monochromatic <Term id="plane-wave">plane wave</Term> $E(z,t) = E_0 e^{\ii(\tilde{k}z - \omega t)}$:
+
+$$
+\nabla^2\mathbf{E} = \mu_0\varepsilon_0\big(1 + \chi(\omega)\big)\frac{\partial^2\mathbf{E}}{\partial t^2} \;\Longrightarrow\; \tilde{k}^2 = \left(\frac{\omega}{c}\right)^2\big(1 + \chi(\omega)\big) = \left(\frac{\tilde{n}(\omega)\,\omega}{c}\right)^2
+$$
+
+Taking the square root defines the **complex refractive index** $\tilde{n}(\omega) = n(\omega) + \ii\kappa(\omega)$:
+
+<Formula tex="\tilde{n}(\omega) = n(\omega) + \ii\kappa(\omega) = \sqrt{1 + \chi(\omega)}, \qquad n^2 - \kappa^2 = 1 + \chi', \qquad 2n\kappa = \chi''" label="Complex refractive index from susceptibility: real index n and extinction coefficient kappa" />
+
+For a dilute gas ($|\chi| \ll 1$), $\sqrt{1 + \chi} \approx 1 + \chi/2$, so $n \approx 1 + \chi'/2$ and $\kappa \approx \chi''/2$. For dense media such as glass or near a strong resonance, never use that dilute approximation — evaluate the exact complex square root $n = \sqrt{\frac{1}{2}(|1+\chi| + 1 + \chi')}$ and $\kappa = \sqrt{\frac{1}{2}(|1+\chi| - 1 - \chi')}$ instead!
+
+**Step 3 — Sign convention and Beer–Lambert exponential attenuation.** Why is the complex index written $n + \ii\kappa$ with a **plus** sign? Substitute $\tilde{k} = \tilde{n}k_0 = (n + \ii\kappa)k_0$ (where $k_0 = \omega/c = 2\pi/\lambda_0$ is the vacuum wavenumber) into our course’s <Term id="sign-convention">sign convention</Term> $e^{\ii(\tilde{k}z - \omega t)}$:
+
+$$
+E(z,t) = E_0\,e^{\ii[(n + \ii\kappa)k_0 z - \omega t]} = E_0\,e^{-\kappa k_0 z}\,e^{\ii(n k_0 z - \omega t)}, \qquad k_0 = \frac{\omega}{c} = \frac{2\pi}{\lambda_0}
+$$
+
+Read both exponential factors side by side:
+- The oscillating factor $e^{\ii(n k_0 z - \omega t)}$ advances phase fronts at **phase velocity** $v_{\mathrm{p}} = \omega/(n k_0) = c/n$ with shortened wavenumber $k = n k_0$ and shortened wavelength $\lambda = \lambda_0/n$.
+- The real envelope $e^{-\kappa k_0 z}$ **decays** along $+z$ if and only if $\kappa \ge 0$! Because passive glass cannot create energy out of nowhere, thermodynamics and $\chi'' \ge 0$ **force** the plus sign $\tilde{n} = n + \ii\kappa$ with $\kappa \ge 0$. Writing $n - \ii\kappa$ under $e^{-\ii\omega t}$ would produce $e^{+\kappa k_0 z}$ — exponential amplification (an active laser gain medium, Module 47, not passive glass!). Conversely, engineering texts that adopt $e^{+\ii\omega t}$ flip the sign to $n - \ii\kappa$ for the exact same physical decay.
+
+Since <Term id="irradiance">irradiance</Term> scales as field amplitude squared ($I(z) \propto |E(z)|^2 \propto (e^{-\kappa k_0 z})^2 = e^{-2\kappa k_0 z}$, Module 32), the wave obeys **Beer–Lambert’s law**, defining the intensity <Term id="absorption-coefficient">absorption coefficient</Term> $\alpha$ and $1/e$ intensity penetration depth $\delta_I$:
+
+<Formula tex="I(z) = I(0)\,e^{-\alpha z}, \qquad \alpha = 2\kappa k_0 = \frac{4\pi\kappa}{\lambda_0}, \qquad \delta_I = \frac{1}{\alpha} = \frac{\lambda_0}{4\pi\kappa}" label="Beer-Lambert intensity attenuation, absorption coefficient alpha, and 1/e penetration depth" />
+
+Notice the factor of **2** in $\alpha = 2\kappa k_0$: field amplitude falls to $1/e$ in distance $\delta_E = 1/(\kappa k_0)$, so intensity $I \propto |E|^2$ falls to $1/e$ in **half** that distance, $\delta_I = 1/(2\kappa k_0) = \lambda_0/(4\pi\kappa)$!
+
+**Step 4 — Reading the three Lorentz regimes (and why $n < 1$ never breaks relativity).** Collecting everything we just derived gives the complete physical map of Figure 33.1a:
+
+| Frequency regime | Electron phase lag | Sign of $\chi'$ and $n$ | Dispersion slope | Absorption $\kappa$ | Physical example |
+|---|---|---|---|---|---|
+| Below resonance ($\omega < \wnat$) | Small ($\approx 0$, in phase) | $\chi' > 0 \implies n > 1$ ($v_{\mathrm{p}} < c$) | Normal ($\mathrm{d}n/\mathrm{d}\omega > 0$) | Small ($\kappa \ll 1$ far from $\wnat$) | Visible light in glass, water, air (below UV poles) |
+| Absorption band ($\lvert\omega - \wnat\rvert \lesssim \gamma/2$) | Sweeps through $\pi/2$ | $\chi'$ crosses $0$ | Anomalous ($\mathrm{d}n/\mathrm{d}\omega < 0$) | Sharp absorption peak ($\kappa$ peaks near $\wnat$; strictly at $\wnat$ in dilute media) | UV cutoff of glass; IR vibrational bands of water |
+| Above resonance ($\omega > \wnat$) | Nearly $\pi$ (out of phase) | $\chi' < 0 \implies n < 1$ ($v_{\mathrm{p}} > c$) | Normal ($\mathrm{d}n/\mathrm{d}\omega > 0$, $n \to 1^-$) | Small far above $\wnat$ | X-rays in metal mirrors; HF radio in the ionosphere |
+
+This directly refutes the common misconception that **$n$ can never be less than $1$**. Above resonance, electrons lag by $\pi$ and radiate fields that advance the net phase, pushing $n < 1$ and $v_{\mathrm{p}} = c/n > c$! As Module 13 established, phase velocity tracks the crests of an eternal infinite sinusoid carrying zero new information. A sharp wavefront (turning a flashlight on at $t = 0$) contains arbitrarily high frequencies $\omega \to \infty$ where $\chi(\omega) \to 0$ and $n(\omega) \to 1$, so the **forerunner** of any physical signal travels strictly at $c$ — causality is never broken. Better still, because X-rays have $n < 1$ in every solid, X-ray space telescopes such as Chandra reflect X-rays from vacuum into metal by **grazing-incidence total external reflection**!
+
+</Explain>
+
+</Spread>
+
+<Spread
+  fig="fig-33-1b"
+  n="33.1b"
+  caption="Plane wave crossing an air–glass boundary — twin crest counters verify exact frequency continuity ($f_{\mathrm{in}}/f_{\mathrm{out}} = 1.000$) while wavelength visibly compresses to $\lambda = \lambda_0 / n$ and optional absorption ($\kappa > 0$) damps the wave exponentially inside the medium, paired with real Sellmeier curves $n(\lambda)$ and group index $n_{\mathrm{g}}(\lambda)$ for fused silica, BK7, and SF11."
+  figure={MediumWavefront}
+  figureProps={{ material: 'bk7', lambdaNm: 550, kappa: 0, tasks: ['crest-counter-bk7', 'blue-vs-red-sf11', 'absorbing-medium'] }}
+>
+
+<Explain title="Frequency continuity, Sellmeier glasses, and the group index" id="boundaries-and-sellmeier">
+
+Now watch a real monochromatic plane wave strike a stationary air–glass boundary in Figure 33.1b. Step through all three presets to test what changes at the interface, how real optical glasses disperse colours, and what happens when $\kappa > 0$.
+
+<Step fig="fig-33-1b" set={{ material: 'bk7', lambdaNm: 550, kappa: 0 }} id="crest-counter-bk7">
+
+**Preset 1 — Twin crest counters across air into BK7 ($\lambda_0 = 550\,\mathrm{nm}$, $\kappa = 0$).** Watch the two probes sitting just outside and just inside Schott BK7 glass. Both counters tick in **exact synchrony** ($f_{\mathrm{in}} / f_{\mathrm{out}} = 1.000$)! Because the wave slows from $c$ to $v_{\mathrm{p}} = c/n$ ($n = 1.5185$), its spatial wavelength compresses visibly from $550\,\mathrm{nm}$ down to $\lambda = \lambda_0 / n = 362.2\,\mathrm{nm}$, while its group index sits higher at $n_{\mathrm{g}} = 1.5462$.
+
+</Step>
+
+<Step fig="fig-33-1b" set={{ material: 'sf11', lambdaNm: 450, kappa: 0 }} id="blue-vs-red-sf11">
+
+**Preset 2 — Blue light in high-dispersion SF11 flint glass ($\lambda_0 = 450\,\mathrm{nm}$, $\kappa = 0$).** Switch from crown glass (BK7) to dense flint glass (SF11) and tune toward blue at $\lambda_0 = 450\,\mathrm{nm}$. Because SF11’s UV resonance lies much closer to the visible violet ($\lambda_{0,2} \approx 250\,\mathrm{nm}$), its refractive index climbs to $n = 1.8192$ — compressing the wavelength all the way down to $247.4\,\mathrm{nm}$ — and its steep Sellmeier slope pushes the group index above $2.00$!
+
+</Step>
+
+<Step fig="fig-33-1b" set={{ material: 'bk7', lambdaNm: 550, kappa: 0.09 }} id="absorbing-medium">
+
+**Preset 3 — Switching on absorption ($\lambda_0 = 550\,\mathrm{nm}$, $\kappa = 0.09$).** Raise the extinction coefficient from $0$ to $\kappa = 0.09$. Frequency continuity still holds ($f_{\mathrm{in}} / f_{\mathrm{out}} = 1.000$) and the crest spacing stays $\lambda_0 / n$, but the electric-field envelope now decays visibly as $e^{-\kappa k_0 z}$ (intensity $1/e$ depth $\delta_I = \lambda_0/(4\pi\kappa) \approx 486\,\mathrm{nm}$, less than a single vacuum wavelength!).
+
+</Step>
+
+**Why frequency never changes when light enters glass or water.** Two independent arguments lock $f_{\mathrm{in}} = f_{\mathrm{out}}$ identically, completely refuting the misconception that slowing light lowers its frequency:
+1. **Crest-arrival-rate kinematics:** Every wave crest arriving from air at rate $f_{\mathrm{out}}$ must enter the stationary glass surface at the exact same rate $f_{\mathrm{in}}$ — crests cannot accumulate forever at a fixed boundary, nor can new crests be created out of nothing!
+2. **Microscopic linear response (Module 02):** Bound electrons in a linear dielectric driven at angular frequency $\omega$ oscillate in steady state **strictly at $\omega$** and re-radiate solely at $\omega$. (Changing light’s frequency inside a crystal requires intense laser fields that break linearity — **nonlinear optics**, such as frequency doubling in a green laser pointer!)
+
+Because $v_{\mathrm{p}} = \lambda f$ holds on both sides while $f$ is invariant, slowing to $v_{\mathrm{p}} = c/n$ forces the wavelength to contract by the exact same factor $n$:
+
+<Formula tex="f_{\mathrm{in}} = f_{\mathrm{out}}, \qquad \lambda = \frac{\lambda_0}{n}, \qquad v_{\mathrm{p}} = \frac{c}{n} = \lambda f" label="Boundary frequency continuity and wavelength compression inside a medium of index n" />
+
+**And why does that red diving fin look grey ten metres underwater?** Not because water shifted red light’s frequency into blue-green! Sunlight entering the ocean keeps every frequency intact, but water’s vibrational overtone bands give red light ($\lambda_0 \approx 650\,\mathrm{nm}$) a much larger absorption coefficient $\alpha$ ($\delta_I \approx 2.8\,\mathrm{m}$) than blue-green light ($\delta_I \approx 20$–$40\,\mathrm{m}$). Ten metres down, $e^{-\alpha z}$ has stripped away over $97\%$ of the red sunlight, leaving almost no red light left to reflect off the fin — shine a white underwater flashlight right on it, and its vivid red colour snaps straight back!
+
+**From Lorentz oscillators to the Sellmeier equation in transparent glasses.** Real solids have not one atomic resonance, but several discrete UV electronic transitions ($\lambda_{0,i} \sim 80$–$250\,\mathrm{nm}$) plus mid-IR lattice vibrations ($\lambda_{0,i} \sim 10\,\mu\mathrm{m}$). Far from every absorption band ($\gamma_i \to 0$), summing independent Lorentz oscillators converts $\omega_p^2 / (\omega_{0,i}^2 - \omega^2)$ into vacuum wavelengths via $\omega = 2\pi c / \lambda$, yielding the celebrated **<Term id="sellmeier-equation">Sellmeier equation</Term>**:
+
+<Formula tex="n^2(\lambda) = 1 + \sum_i \frac{B_i\,\lambda^2}{\lambda^2 - C_i}, \qquad C_i = \lambda_{0,i}^2" label="Sellmeier equation: lossless multi-resonance limit of the Lorentz model in transparent windows" />
+
+Notice how cleanly every Sellmeier coefficient carries physical meaning: each $C_i = \lambda_{0,i}^2$ is the squared wavelength of a real UV or IR absorption pole, and each dimensionless $B_i$ measures that resonance’s oscillator strength. (Expanding $B_i\lambda^2/(\lambda^2 - C_i)$ for $\lambda \gg \sqrt{C_i}$ gives the older **Cauchy approximation** $n(\lambda) \approx A + B/\lambda^2 + C/\lambda^4$.) Real optical glasses are **never** described by one fixed number — compare three workhorse materials computed from their verified 3-term Schott/Malitson Sellmeier constants:
+
+| Optical material | Violet ($400\,\mathrm{nm}$) | Green ($550\,\mathrm{nm}$) | Red ($700\,\mathrm{nm}$) | Visible spread $\Delta n$ ($400$–$700\,\mathrm{nm}$) | Group index $n_{\mathrm{g}}$ ($550\,\mathrm{nm}$) |
+|---|---|---|---|---|---|
+| Fused silica ($\mathrm{SiO_2}$) | $1.4701$ | $1.4599$ | $1.4553$ | $0.0148$ | $1.4831$ |
+| Schott BK7 (crown glass) | $1.5308$ | $1.5185$ | $1.5131$ | $0.0178$ | $1.5462$ |
+| Schott SF11 (dense flint) | $1.8454$ | $1.7912$ | $1.7718$ | $0.0737$ | $1.8967$ |
+
+Look at the fourth column: SF11 varies by $\Delta n = 0.074$ across the visible spectrum — more than **four times** BK7’s spread — which is why optical designers pair a crown-glass lens (BK7) with a flint-glass lens (SF11) to build an achromatic doublet that cancels colour fringes!
+
+**Material dispersion and the group index $n_{\mathrm{g}}$.** A single-colour crest travels at phase velocity $v_{\mathrm{p}} = c/n$, but a real optical pulse — a laser burst or a data bit in an optical fiber — is a wave packet (Modules 13–14) whose envelope travels at the <Term id="group-velocity">group velocity</Term> $v_{\mathrm{g}} = \mathrm{d}\omega/\mathrm{d}k$. Differentiate the material dispersion relation $k(\omega) = n(\omega)\,\omega/c$ with respect to $\omega$:
+
+$$
+\frac{1}{v_{\mathrm{g}}} = \frac{\mathrm{d}k}{\mathrm{d}\omega} = \frac{\mathrm{d}}{\mathrm{d}\omega}\!\left(\frac{n(\omega)\,\omega}{c}\right) = \frac{1}{c}\!\left(n + \omega\frac{\mathrm{d}n}{\mathrm{d}\omega}\right) = \frac{n_{\mathrm{g}}}{c}
+$$
+
+Using the chain rule with $\omega = 2\pi c/\lambda$ ($\mathrm{d}\omega/\omega = -\mathrm{d}\lambda/\lambda$) rewrites the exact same <Term id="group-index">group index</Term> $n_{\mathrm{g}}$ directly in terms of vacuum wavelength $\lambda$:
+
+<Formula tex="n_{\mathrm{g}} = \frac{c}{v_{\mathrm{g}}} = n + \omega\frac{\mathrm{d}n}{\mathrm{d}\omega} = n - \lambda\frac{\mathrm{d}n}{\mathrm{d}\lambda}, \qquad v_{\mathrm{g}} = \frac{c}{n_{\mathrm{g}}}" label="Group index and optical pulse group velocity in a dispersive medium" />
+
+Check the sign immediately: throughout the visible normal-dispersion window of glass, $n$ decreases as $\lambda$ increases ($\mathrm{d}n/\mathrm{d}\lambda < 0$, equivalently $\mathrm{d}n/\mathrm{d}\omega > 0$), so $-\lambda\,\mathrm{d}n/\mathrm{d}\lambda > 0$ and **$n_{\mathrm{g}}$ is strictly larger than $n$** — optical pulses travel **slower** than individual phase crests ($v_{\mathrm{g}} < v_{\mathrm{p}}$)! Look back at the table above: in BK7 at $550\,\mathrm{nm}$, $n = 1.5185$ while $n_{\mathrm{g}} = 1.5462$; in SF11, $n = 1.7912$ while $n_{\mathrm{g}} = 1.8967$. Even more importantly, the rate at which $n_{\mathrm{g}}$ itself changes with wavelength ($\mathrm{d}n_{\mathrm{g}}/\mathrm{d}\lambda = -\lambda\,\mathrm{d}^2 n/\mathrm{d}\lambda^2$) sets the material’s <Term id="group-velocity-dispersion">group-velocity dispersion</Term> — and for fused silica, the competition between the UV electronic poles and the $9.9\,\mu\mathrm{m}$ IR vibrational pole makes $\mathrm{d}^2 n/\mathrm{d}\lambda^2$ pass cleanly through **zero at $\lambda \approx 1.27\,\mu\mathrm{m}$**, creating the famous low-dispersion telecom window of global fiber-optic networks!
+
+<Note>
+
+**Transfer — where Chapter 33’s optical response drives optics across WaveLab:**
+
+- **Module 17 (Reflection and refraction):** Snell’s law $n_1\sin\theta_1 = n_2\sin\theta_2$ is simply our wavelength compression $\lambda = \lambda_0/n$ combined with wavefront matching along a boundary; inserting Sellmeier $n(\lambda)$ immediately produces a prism’s rainbow!
+- **Module 34 (Fresnel equations) & Module 35 (Total internal reflection):** The $n(\omega)$ derived here sets the reflection coefficients at glass surfaces — and our complex wavevector $\tilde{k} = (n + \ii\kappa)k_0$ returns as an imaginary normal wavevector $k_z = \ii\kappa_z$ inside evanescent waves.
+- **Module 21 (Thin films) & Module 40 (Aberrations):** Wavelength-dependent $n(\lambda)$ governs soap-bubble colours and lens chromatic aberration (cured by pairing BK7 crown with SF11 flint).
+- **Module 47 (Lasers):** Optically pumping an inverted atomic population flips the sign of $\chi''$ and $\kappa$ to **negative** ($\kappa < 0$ under $e^{-\ii\omega t}$), turning Beer–Lambert decay $e^{-\alpha z}$ into exponential laser gain $e^{+g z}$!
+- **Module 49 (Optical fibers):** Group index $n_{\mathrm{g}}(\lambda)$ and its zero-dispersion wavelength near $1.3\,\mu\mathrm{m}$ in fused silica govern how fast transoceanic internet pulses travel and how slowly they spread.
+
+</Note>
+
+</Explain>
+
+</Spread>
+
+<Page>
+
+<Example id="ex-33-1-1" title="Evaluating Lorentz susceptibility, complex index, and limiting regimes">
+
+A single-resonance Lorentz medium has relative damping $\gamma/\wnat = 0.15$ and oscillator strength $\omega_p^2/\wnat^2 = 0.50$ (the exact parameters of Figure 33.1a).
+
+(a) Evaluate the real and imaginary susceptibility components $\chi'$ and $\chi''$, the real refractive index $n$, the extinction coefficient $\kappa$, and the normalized phase velocity $v_{\mathrm{p}}/c$ at $\omega/\wnat = 0.60$.
+
+(b) Compute the exact static limit $n(\omega \to 0)$ and the high-frequency limit $n(\omega \to \infty)$.
+
+<Solution>
+
+**Given:** Dimensionless ratios $u = \omega/\wnat = 0.60$, $g = \gamma/\wnat = 0.15$, and $S = \omega_p^2/\wnat^2 = 0.50$.
+
+**General law:** Under $e^{-\ii\omega t}$, $\chi(u) = S / [(1 - u^2) - \ii g u]$ and $\tilde{n} = n + \ii\kappa = \sqrt{1 + \chi}$ with $n, \kappa \ge 0$, $v_{\mathrm{p}}/c = 1/n$.
+
+**Symbolic result:**
+
+$$
+\chi' = \frac{S(1 - u^2)}{(1 - u^2)^2 + (gu)^2}, \qquad \chi'' = \frac{S g u}{(1 - u^2)^2 + (gu)^2}, \qquad n = \sqrt{\frac{R + 1 + \chi'}{2}}, \qquad \kappa = \sqrt{\frac{R - 1 - \chi'}{2}}
+$$
+
+where $R = |1 + \chi| = \sqrt{(1 + \chi')^2 + (\chi'')^2}$.
+
+**Limit check:** as $u = \omega/\wnat \to 0$ (static DC field), $\chi'' \to 0$ and $\chi' \to S$, so $\kappa \to 0$ and $n(0) = \sqrt{1 + S} = \sqrt{1.50} = 1.225$; as $u \to \infty$ (ultra-high frequency, inertia locks electrons still), $\chi' \approx -S/u^2 \to 0^-$ and $\chi'' \approx S g/u^3 \to 0^+$, so $n \to 1^-$ and $\kappa \to 0$; as $S \to 0$ (vacuum, $N \to 0$), $\chi \to 0$, $n \to 1$, $\kappa \to 0$.
+
+**Units:** $u$, $g$, $S$, $\chi'$, $\chi''$, $n$, $\kappa$, and $v_{\mathrm{p}}/c$ are all strictly dimensionless.
+
+**Substitution:**
+
+(a) At $u = 0.60$, we have $1 - u^2 = 1 - 0.36 = 0.64$ and $gu = (0.15)(0.60) = 0.090$. The squared denominator is $D = 0.64^2 + 0.090^2 = 0.4096 + 0.0081 = 0.4177$. Therefore:
+- $\chi' = (0.50)(0.64) / 0.4177 = 0.7661$ and $\chi'' = (0.50)(0.090) / 0.4177 = 0.1077$.
+- $1 + \chi' = 1.7661$, giving modulus $R = \sqrt{1.7661^2 + 0.1077^2} = \sqrt{3.1191 + 0.0116} = 1.7694$.
+- Real index: $n = \sqrt{(1.7694 + 1.7661)/2} = \sqrt{1.7677} = 1.330$.
+- Extinction: $\kappa = \sqrt{(1.7694 - 1.7661)/2} = \sqrt{0.00164} = 0.041$ (checking $2n\kappa = 2(1.3296)(0.0405) = 0.1077 = \chi''$ identically!).
+- Phase speed: $v_{\mathrm{p}}/c = 1/1.3296 = 0.752$ — matching Figure 33.1a’s Preset 1 readouts to every digit!
+
+(b) In the static limit $\omega \to 0$, $n(0) = \sqrt{1 + 0.50} = \sqrt{1.50} = 1.225$ (note $n(0.60) = 1.330 > n(0) = 1.225$, confirming normal dispersion $\mathrm{d}n/\mathrm{d}\omega > 0$ below resonance). In the high-frequency limit $\omega \to \infty$, $n \to 1$ from below and $\kappa \to 0$.
+
+**Result:** (a) $\chi' = 0.766$, $\chi'' = 0.108$, $n = 1.330$, $\kappa = 0.041$, $v_{\mathrm{p}}/c = 0.752$; (b) $n(\omega \to 0) = 1.225$ and $n(\omega \to \infty) = 1$.
+
+</Solution>
+
+</Example>
+
+<Example id="ex-33-1-2" title="Beer-Lambert absorption coefficient, penetration depth, and slab transmission">
+
+A tinted green optical filter has extinction coefficient $\kappa = 1.00 \times 10^{-5}$ at vacuum wavelength $\lambda_0 = 550\,\mathrm{nm}$. Neglecting surface reflection losses, a beam passes normally through a filter slab of thickness $L = 1.00\,\mathrm{cm}$.
+
+(a) Compute the intensity absorption coefficient $\alpha$ and the $1/e$ intensity penetration depth $\delta_I$ (and compare $\delta_I$ with the $1/e$ electric-field decay length $\delta_E$).
+
+(b) Compute the fraction of irradiance $I(L)/I(0)$ transmitted through the $1.00\,\mathrm{cm}$ slab.
+
+<Solution>
+
+**Given:** $\kappa = 1.00 \times 10^{-5}$, $\lambda_0 = 550\,\mathrm{nm} = 5.50 \times 10^{-7}\,\mathrm{m}$, slab thickness $L = 1.00\,\mathrm{cm} = 1.00 \times 10^{-2}\,\mathrm{m}$.
+
+**General law:** Under $e^{-\ii\omega t}$, field amplitude decays as $e^{-\kappa k_0 z}$ with $k_0 = 2\pi/\lambda_0$, so irradiance $I \propto |E|^2$ obeys Beer–Lambert’s law $I(z) = I(0)e^{-\alpha z}$ with $\alpha = 2\kappa k_0 = 4\pi\kappa/\lambda_0$.
+
+**Symbolic result:**
+
+$$
+\alpha = \frac{4\pi\kappa}{\lambda_0}, \qquad \delta_I = \frac{1}{\alpha} = \frac{\lambda_0}{4\pi\kappa} = \frac{\delta_E}{2}, \qquad \frac{I(L)}{I(0)} = e^{-\alpha L} = \exp\!\left(-\frac{4\pi\kappa L}{\lambda_0}\right)
+$$
+
+**Limit check:** as $\kappa \to 0$ (perfectly lossless glass), $\alpha \to 0$, $\delta_I \to \infty$, and $I(L)/I(0) \to 1$ ($100\%$ transmission); as $L \to 0$ (zero thickness), $I(L)/I(0) \to 1$; if $\kappa$ increases tenfold, $\delta_I$ shrinks tenfold and absorption grows exponentially steeper.
+
+**Units:** $[\alpha] = [1/\lambda_0] = \mathrm{m^{-1}}$ ($\kappa$ is dimensionless); $[\delta_I] = [1/\alpha] = \mathrm{m}$; $[\alpha L] = \mathrm{m^{-1}}\cdot\mathrm{m} = 1$, making the exponent strictly dimensionless.
+
+**Substitution:**
+
+(a) Substituting $\kappa$ and $\lambda_0$ gives $\alpha = \frac{4\pi(1.00 \times 10^{-5})}{5.50 \times 10^{-7}\,\mathrm{m}} = 228.5\,\mathrm{m^{-1}}$ ($2.285\,\mathrm{cm^{-1}}$). The $1/e$ intensity penetration depth is $\delta_I = 1 / (228.5\,\mathrm{m^{-1}}) = 4.38 \times 10^{-3}\,\mathrm{m} = 4.38\,\mathrm{mm}$. Because intensity goes as amplitude squared, the electric-field $1/e$ decay length is twice as long: $\delta_E = 2\delta_I = 8.75\,\mathrm{mm}$. Notice how tiny $\kappa = 10^{-5}$ is — only ten parts per million — yet because a centimetre contains nearly $20{,}000$ wavelengths of green light, even $\kappa = 10^{-5}$ makes glass strongly tinted!
+
+(b) Across $L = 1.00\,\mathrm{cm} = 1.00 \times 10^{-2}\,\mathrm{m}$, the optical depth is $\alpha L = (228.5\,\mathrm{m^{-1}})(0.0100\,\mathrm{m}) = 2.285$, yielding transmitted fraction $I(L)/I(0) = e^{-2.285} = 0.102 = 10.2\%$ (nearly $90\%$ of the beam’s power is converted into heat inside the glass!).
+
+**Result:** (a) $\alpha = 228.5\,\mathrm{m^{-1}}$, $\delta_I = 4.38\,\mathrm{mm}$ ($\delta_E = 8.75\,\mathrm{mm}$); (b) $I(L)/I(0) = 0.102$ ($10.2\%$).
+
+</Solution>
+
+</Example>
+
+<Example id="ex-33-1-3" title="Above resonance: n < 1 in Earth's ionosphere and why v_p v_g = c^2">
+
+In Earth’s upper ionosphere, free electrons ($\wnat \to 0$, negligible collisions $\gamma \to 0$) have peak number density $N = 1.00 \times 10^{12}\,\mathrm{m^{-3}}$ ($e = 1.602 \times 10^{-19}\,\mathrm{C}$, $m_e = 9.109 \times 10^{-31}\,\mathrm{kg}$, $\varepsilon_0 = 8.854 \times 10^{-12}\,\mathrm{F\,m^{-1}}$). A shortwave radio signal of frequency $f = 15.0\,\mathrm{MHz}$ passes through this layer.
+
+(a) Show that the lossless free-electron limit of the Lorentz model yields $n(\omega) = \sqrt{1 - \omega_p^2/\omega^2}$ and compute the ionospheric plasma frequency $f_p = \omega_p/(2\pi)$.
+
+(b) Compute $n$, phase velocity $v_{\mathrm{p}}$, and group velocity $v_{\mathrm{g}}$ at $f = 15.0\,\mathrm{MHz}$, and prove that $v_{\mathrm{p}} v_{\mathrm{g}} = c^2$ identically for all $\omega > \omega_p$.
+
+<Solution>
+
+**Given:** $N = 1.00 \times 10^{12}\,\mathrm{m^{-3}}$, $\wnat = 0$, $\gamma = 0$, $f = 15.0\,\mathrm{MHz}$, $c = 2.998 \times 10^8\,\mathrm{m\,s^{-1}}$, $e = 1.602 \times 10^{-19}\,\mathrm{C}$, $m_e = 9.109 \times 10^{-31}\,\mathrm{kg}$, $\varepsilon_0 = 8.854 \times 10^{-12}\,\mathrm{F\,m^{-1}}$.
+
+**General law:** Setting $\wnat = 0$ and $\gamma = 0$ in $\chi(\omega) = \omega_p^2/(\wnat^2 - \omega^2 - \ii\gamma\omega)$ gives $\chi(\omega) = -\omega_p^2/\omega^2$, with $\omega_p = \sqrt{N e^2/(\varepsilon_0 m_e)}$ and $n^2 = 1 + \chi$.
+
+**Symbolic result:**
+
+$$
+n(\omega) = \sqrt{1 - \frac{\omega_p^2}{\omega^2}}, \qquad \omega^2 = \omega_p^2 + c^2 k^2, \qquad v_{\mathrm{p}} = \frac{c}{n} > c, \qquad v_{\mathrm{g}} = \frac{\mathrm{d}\omega}{\mathrm{d}k} = c n < c, \qquad v_{\mathrm{p}} v_{\mathrm{g}} = c^2
+$$
+
+**Limit check:** as $\omega \to \infty$ ($\omega \gg \omega_p$, e.g. gigahertz GPS satellites), $n \to 1^-$, $v_{\mathrm{p}} \to c^+$, and $v_{\mathrm{g}} \to c^-$ so the signal pierces the ionosphere almost undisturbed; as $\omega \to \omega_p^+$, $n \to 0^+$, $v_{\mathrm{p}} \to \infty$, and $v_{\mathrm{g}} \to 0$; for $\omega < \omega_p$ (AM/HF broadcast below $f_p$), $n^2 < 0$ so $\tilde{n} = \ii\kappa$ is purely imaginary and the wave reflects back to Earth!
+
+**Units:** $[N e^2/(\varepsilon_0 m_e)] = \mathrm{m^{-3}\cdot C^2 / [(C^2\,N^{-1}\,m^{-2})\cdot kg]} = \mathrm{N/(kg\cdot m)} = \mathrm{s^{-2}}$, so $[\omega_p] = \mathrm{rad\,s^{-1}}$ and $[f_p] = \mathrm{Hz}$; $n$ is dimensionless and $[v_{\mathrm{p}} v_{\mathrm{g}}] = \mathrm{m^2\,s^{-2}} = [c^2]$.
+
+**Substitution:**
+
+(a) With $\wnat = \gamma = 0$, $\tilde{n}^2 = 1 - \omega_p^2/\omega^2$, giving real index $n = \sqrt{1 - (\omega_p/\omega)^2} = \sqrt{1 - (f_p/f)^2} < 1$ whenever $f > f_p$. Evaluating $\omega_p^2$:
+- $\omega_p^2 = \frac{(1.00 \times 10^{12})(1.6022 \times 10^{-19})^2}{(8.8542 \times 10^{-12})(9.1094 \times 10^{-31})} = \frac{2.567 \times 10^{-26}}{8.066 \times 10^{-42}} = 3.183 \times 10^{15}\,\mathrm{rad^2\,s^{-2}}$.
+- $\omega_p = 5.641 \times 10^7\,\mathrm{rad\,s^{-1}}$, so $f_p = \omega_p / (2\pi) = 8.98 \times 10^6\,\mathrm{Hz} = 8.98\,\mathrm{MHz}$.
+
+(b) At $f = 15.0\,\mathrm{MHz} > f_p$, $f_p/f = 8.979 / 15.0 = 0.5986$, so $n = \sqrt{1 - 0.5986^2} = \sqrt{0.6417} = 0.801 < 1$. Hence $v_{\mathrm{p}} = c/n = c/0.801 = 1.25\,c = 3.74 \times 10^8\,\mathrm{m\,s^{-1}}$! Meanwhile, rewriting $k = n\omega/c$ as $\omega^2 = \omega_p^2 + c^2 k^2$ and differentiating gives $2\omega\,\mathrm{d}\omega = 2c^2 k\,\mathrm{d}k$, so $v_{\mathrm{g}} = \mathrm{d}\omega/\mathrm{d}k = c^2 k/\omega = c^2 / v_{\mathrm{p}} = c n = 0.801\,c = 2.40 \times 10^8\,\mathrm{m\,s^{-1}} < c$. Multiplying confirms $v_{\mathrm{p}} v_{\mathrm{g}} = (c/n)(cn) = c^2$ identically: the phase crests outrun $c$, while the radio message lags comfortably behind $c$! (The exact same formula with $\omega \gg \wnat$ explains $n < 1$ for X-rays in solid matter.)
+
+**Result:** (a) $f_p = 8.98\,\mathrm{MHz}$; (b) $n = 0.801 < 1$, $v_{\mathrm{p}} = 1.25\,c$, $v_{\mathrm{g}} = 0.801\,c$, with $v_{\mathrm{p}} v_{\mathrm{g}} = c^2$.
+
+</Solution>
+
+</Example>
+
+<Example id="ex-33-1-4" title="Crossing air into BK7 glass: invariant frequency, compressed wavelength, and field amplitude">
+
+A monochromatic green laser beam of vacuum wavelength $\lambda_0 = 550\,\mathrm{nm}$ enters a lossless, anti-reflection-coated Schott BK7 glass block ($n = 1.5185$ at $550\,\mathrm{nm}$, $\kappa \approx 0$) from air ($n \approx 1$).
+
+(a) Compute the wave’s frequency $f$ in air and inside the glass, its phase speed $v_{\mathrm{p}}$ inside the glass, and its wavelength $\lambda$ inside the glass.
+
+(b) Connecting back to Module 32, if $100\%$ of the irradiance $I$ transmits into the glass, compute the ratio $E_{0,\mathrm{glass}}/E_{0,\mathrm{air}}$ of electric field amplitudes.
+
+<Solution>
+
+**Given:** $\lambda_0 = 550\,\mathrm{nm} = 5.50 \times 10^{-7}\,\mathrm{m}$, $c = 2.998 \times 10^8\,\mathrm{m\,s^{-1}}$, $n = 1.5185$ (BK7 at $550\,\mathrm{nm}$).
+
+**General law:** Boundary continuity locks $f_{\mathrm{glass}} = f_{\mathrm{air}} = c/\lambda_0$, while $v_{\mathrm{p}} = c/n$ and $\lambda = \lambda_0/n$; from Module 32, lossless irradiance is $I = \frac{1}{2} c\varepsilon_0 n E_0^2$.
+
+**Symbolic result:**
+
+$$
+f_{\mathrm{glass}} = f_{\mathrm{air}} = \frac{c}{\lambda_0}, \qquad v_{\mathrm{p}} = \frac{c}{n}, \qquad \lambda = \frac{\lambda_0}{n}, \qquad \frac{E_{0,\mathrm{glass}}}{E_{0,\mathrm{air}}} = \frac{1}{\sqrt{n}}
+$$
+
+**Limit check:** as $n \to 1$ (glass replaced by air), $v_{\mathrm{p}} \to c$, $\lambda \to \lambda_0$, and $E_{0,\mathrm{glass}}/E_{0,\mathrm{air}} \to 1$; for any $n > 1$, checking the wave relation inside glass confirms $v_{\mathrm{p}}/\lambda = (c/n)/(\lambda_0/n) = c/\lambda_0 = f$ identically.
+
+**Units:** $[c/\lambda_0] = (\mathrm{m\,s^{-1}})/\mathrm{m} = \mathrm{Hz}$; $[c/n] = \mathrm{m\,s^{-1}}$; $[\lambda_0/n] = \mathrm{nm}$; $[1/\sqrt{n}] = 1$.
+
+**Substitution:**
+
+(a) In air, the optical frequency is $f = (2.9979 \times 10^8\,\mathrm{m\,s^{-1}}) / (5.50 \times 10^{-7}\,\mathrm{m}) = 5.451 \times 10^{14}\,\mathrm{Hz}$ ($545.1\,\mathrm{THz}$). Crossing the stationary interface leaves this frequency strictly untouched: $f_{\mathrm{glass}} = 5.451 \times 10^{14}\,\mathrm{Hz}$ ($f_{\mathrm{in}}/f_{\mathrm{out}} = 1.000$). Inside BK7, phase speed drops to $v_{\mathrm{p}} = (2.9979 \times 10^8\,\mathrm{m\,s^{-1}}) / 1.5185 = 1.974 \times 10^8\,\mathrm{m\,s^{-1}}$ ($0.659\,c$), and the spatial wavelength compresses to $\lambda = 550\,\mathrm{nm} / 1.5185 = 362.2\,\mathrm{nm}$ — matching Figure 33.1b’s Preset 1 readout!
+
+(b) Holding irradiance $I = \frac{1}{2} c\varepsilon_0 n E_0^2$ constant across the anti-reflection-coated boundary gives $E_{0,\mathrm{glass}}/E_{0,\mathrm{air}} = 1/\sqrt{n} = 1/\sqrt{1.5185} = 0.812$: the electric field amplitude drops by $18.8\%$ inside BK7 (while the magnetic amplitude $B_0 = n E_0/c$ rises by $\sqrt{n} = 1.232$).
+
+**Result:** (a) $f = 5.451 \times 10^{14}\,\mathrm{Hz}$ unchanged, $v_{\mathrm{p}} = 1.974 \times 10^8\,\mathrm{m\,s^{-1}}$, $\lambda = 362.2\,\mathrm{nm}$; (b) $E_{0,\mathrm{glass}}/E_{0,\mathrm{air}} = 0.812$.
+
+</Solution>
+
+</Example>
+
+<Example id="ex-33-1-5" title="Three-term Sellmeier dispersion: comparing BK7 crown glass with SF11 flint glass">
+
+Schott N-BK7 crown glass has 3-term Sellmeier coefficients $B_1 = 1.03961$, $C_1 = 0.006001\,\mu\mathrm{m^2}$; $B_2 = 0.23179$, $C_2 = 0.020018\,\mu\mathrm{m^2}$; $B_3 = 1.01047$, $C_3 = 103.561\,\mu\mathrm{m^2}$. Dense flint glass SF11 has $B_1 = 1.73760$, $C_1 = 0.013189\,\mu\mathrm{m^2}$; $B_2 = 0.31375$, $C_2 = 0.062307\,\mu\mathrm{m^2}$; $B_3 = 1.89878$, $C_3 = 155.236\,\mu\mathrm{m^2}$.
+
+(a) Evaluate $n(\lambda)$ for BK7 at blue ($\lambda = 0.450\,\mu\mathrm{m}$) and red ($\lambda = 0.650\,\mu\mathrm{m}$), and compute the visible dispersion spread $\Delta n_{\mathrm{BK7}} = n(450\,\mathrm{nm}) - n(650\,\mathrm{nm})$.
+
+(b) Repeat for SF11, compare $\Delta n_{\mathrm{SF11}} / \Delta n_{\mathrm{BK7}}$, and explain microscopically from the UV pole positions $\sqrt{C_2}$ why SF11 disperses colours so much more strongly.
+
+<Solution>
+
+**Given:** Three-term Sellmeier coefficients $(B_i, C_i)$ for BK7 and SF11 with $\lambda$ in $\mu\mathrm{m}$ ($0.450\,\mu\mathrm{m}$ and $0.650\,\mu\mathrm{m}$).
+
+**General law:** Transparent-window Sellmeier equation $n^2(\lambda) = 1 + \sum_{i=1}^3 \frac{B_i\lambda^2}{\lambda^2 - C_i}$ (valid strictly between the UV poles $\sqrt{C_1}, \sqrt{C_2}$ and the IR pole $\sqrt{C_3}$).
+
+**Symbolic result:**
+
+$$
+n(\lambda) = \sqrt{1 + \frac{B_1\lambda^2}{\lambda^2 - C_1} + \frac{B_2\lambda^2}{\lambda^2 - C_2} + \frac{B_3\lambda^2}{\lambda^2 - C_3}}, \qquad \Delta n = n(0.450\,\mu\mathrm{m}) - n(0.650\,\mu\mathrm{m})
+$$
+
+**Limit check:** in the low-dispersion intermediate limit $\sqrt{C_1}, \sqrt{C_2} \ll \lambda \ll \sqrt{C_3}$, the UV terms flatten toward $B_1 + B_2$ and the IR term vanishes as $-B_3\lambda^2/C_3 \to 0$, so $n(\lambda)$ approaches the nearly flat plateau $\sqrt{1 + B_1 + B_2}$ (giving $\sqrt{1 + 1.0396 + 0.2318} = 1.507$ for BK7); approaching a UV pole $\lambda \to \sqrt{C_2}^+$ makes the denominator $\lambda^2 - C_2$ shrink rapidly, steepening dispersion!
+
+**Units:** $\lambda^2$ and $C_i$ are both in $\mu\mathrm{m^2}$, so each ratio $\lambda^2/(\lambda^2 - C_i)$, $B_i$, $n(\lambda)$, and $\Delta n$ are strictly dimensionless.
+
+**Substitution:**
+
+(a) For **BK7**:
+- At $\lambda = 0.450\,\mu\mathrm{m}$ ($\lambda^2 = 0.2025\,\mu\mathrm{m^2}$):
+  $n^2 = 1 + \frac{1.03961(0.2025)}{0.2025 - 0.006001} + \frac{0.23179(0.2025)}{0.2025 - 0.020018} + \frac{1.01047(0.2025)}{0.2025 - 103.561} = 1 + 1.0714 + 0.2572 - 0.0020 = 2.3266 \implies n(450\,\mathrm{nm}) = 1.5253$.
+- At $\lambda = 0.650\,\mu\mathrm{m}$ ($\lambda^2 = 0.4225\,\mu\mathrm{m^2}$):
+  $n^2 = 1 + \frac{1.03961(0.4225)}{0.41650} + \frac{0.23179(0.4225)}{0.40248} + \frac{1.01047(0.4225)}{-103.138} = 1 + 1.0546 + 0.2433 - 0.0041 = 2.2938 \implies n(650\,\mathrm{nm}) = 1.5145$.
+- Dispersion spread: $\Delta n_{\mathrm{BK7}} = 1.5253 - 1.5145 = 0.0108$.
+
+(b) For **SF11**:
+- At $\lambda = 0.450\,\mu\mathrm{m}$ ($\lambda^2 = 0.2025\,\mu\mathrm{m^2}$):
+  $n^2 = 1 + \frac{1.73760(0.2025)}{0.18931} + \frac{0.31375(0.2025)}{0.14019} + \frac{1.89878(0.2025)}{-155.034} = 1 + 1.8587 + 0.4532 - 0.0025 = 3.3094 \implies n(450\,\mathrm{nm}) = 1.8192$.
+- At $\lambda = 0.650\,\mu\mathrm{m}$ ($\lambda^2 = 0.4225\,\mu\mathrm{m^2}$):
+  $n^2 = 1 + \frac{1.73760(0.4225)}{0.40931} + \frac{0.31375(0.4225)}{0.36019} + \frac{1.89878(0.4225)}{-154.814} = 1 + 1.7936 + 0.3680 - 0.0052 = 3.1564 \implies n(650\,\mathrm{nm}) = 1.7766$.
+- Dispersion spread: $\Delta n_{\mathrm{SF11}} = 1.8192 - 1.7766 = 0.0426$, which is **$\Delta n_{\mathrm{SF11}} / \Delta n_{\mathrm{BK7}} = 3.94\times$** larger than BK7! Microscopically, BK7’s nearest UV resonance lies deep in the vacuum UV at $\lambda_{0,2} = \sqrt{0.020018} = 141.5\,\mathrm{nm}$, whereas SF11’s nearest UV pole sits much closer to visible blue at $\lambda_{0,2} = \sqrt{0.062307} = 249.6\,\mathrm{nm}$ (and carries stronger $B_1, B_2$), so visible blue light climbs a much steeper Lorentz shoulder in SF11.
+
+**Result:** (a) BK7: $n(450\,\mathrm{nm}) = 1.5253$, $n(650\,\mathrm{nm}) = 1.5145$, $\Delta n_{\mathrm{BK7}} = 0.0108$; (b) SF11: $n(450\,\mathrm{nm}) = 1.8192$, $n(650\,\mathrm{nm}) = 1.7766$, $\Delta n_{\mathrm{SF11}} = 0.0426$ ($3.94\times$ BK7).
+
+</Solution>
+
+</Example>
+
+<Example id="ex-33-1-6" title="Group index and optical pulse transit lag in a 10 m BK7 glass rod">
+
+A short green optical pulse centred at vacuum wavelength $\lambda = 550\,\mathrm{nm}$ ($0.550\,\mu\mathrm{m}$) travels through a $L = 10.0\,\mathrm{m}$ long rod of Schott N-BK7 glass, where the 3-term Sellmeier curve gives $n(0.550\,\mu\mathrm{m}) = 1.5185$ and slope $\mathrm{d}n/\mathrm{d}\lambda = -0.05032\,\mu\mathrm{m^{-1}}$ (verifiable directly from differentiating the Sellmeier sum).
+
+(a) Compute the group index $n_{\mathrm{g}}$ and the pulse’s group velocity $v_{\mathrm{g}}$ at $\lambda = 550\,\mathrm{nm}$, comparing $v_{\mathrm{g}}$ with the phase velocity $v_{\mathrm{p}}$.
+
+(b) Compute the transit time $t_{\mathrm{g}} = L/v_{\mathrm{g}}$ of the pulse envelope across the $10.0\,\mathrm{m}$ rod, and the extra lag $\Delta t = t_{\mathrm{g}} - t_{\mathrm{p}}$ by which the pulse trails a phase crest.
+
+<Solution>
+
+**Given:** $\lambda = 0.550\,\mu\mathrm{m}$, $n = 1.5185$, $\mathrm{d}n/\mathrm{d}\lambda = -0.05032\,\mu\mathrm{m^{-1}}$, $L = 10.0\,\mathrm{m}$, $c = 2.998 \times 10^8\,\mathrm{m\,s^{-1}}$.
+
+**General law:** $n_{\mathrm{g}} = n - \lambda\,\mathrm{d}n/\mathrm{d}\lambda$, $v_{\mathrm{g}} = c/n_{\mathrm{g}}$, $v_{\mathrm{p}} = c/n$, transit times $t_{\mathrm{g}} = L n_{\mathrm{g}}/c$ and $t_{\mathrm{p}} = L n/c$.
+
+**Symbolic result:**
+
+$$
+n_{\mathrm{g}} = n - \lambda\frac{\mathrm{d}n}{\mathrm{d}\lambda}, \qquad v_{\mathrm{g}} = \frac{c}{n_{\mathrm{g}}}, \qquad t_{\mathrm{g}} = \frac{L n_{\mathrm{g}}}{c}, \qquad \Delta t = t_{\mathrm{g}} - t_{\mathrm{p}} = \frac{L(n_{\mathrm{g}} - n)}{c} = -\frac{L\lambda}{c}\frac{\mathrm{d}n}{\mathrm{d}\lambda}
+$$
+
+**Limit check:** in a non-dispersive medium ($\mathrm{d}n/\mathrm{d}\lambda = 0$), $n_{\mathrm{g}} = n$, $v_{\mathrm{g}} = v_{\mathrm{p}}$, and $\Delta t = 0$ (the pulse envelope and carrier crests march in lockstep); in normal dispersion ($\mathrm{d}n/\mathrm{d}\lambda < 0$), $n_{\mathrm{g}} > n$ so $\Delta t > 0$ — the envelope lags behind the carrier crests, exactly as in Module 13!
+
+**Units:** $[\lambda\,\mathrm{d}n/\mathrm{d}\lambda] = \mu\mathrm{m}\cdot\mu\mathrm{m^{-1}} = 1$, so $n_{\mathrm{g}}$ is dimensionless; $[L(n_{\mathrm{g}} - n)/c] = \mathrm{m}/(\mathrm{m\,s^{-1}}) = \mathrm{s}$.
+
+**Substitution:**
+
+(a) Evaluating the dispersion correction gives $-\lambda\,\mathrm{d}n/\mathrm{d}\lambda = -(0.550\,\mu\mathrm{m})(-0.05032\,\mu\mathrm{m^{-1}}) = +0.02768$. Adding to $n = 1.51852$ yields $n_{\mathrm{g}} = 1.51852 + 0.02768 = 1.5462$ (matching Figure 33.1b’s Preset 1!). The pulse travels at $v_{\mathrm{g}} = (2.9979 \times 10^8\,\mathrm{m\,s^{-1}}) / 1.5462 = 1.939 \times 10^8\,\mathrm{m\,s^{-1}}$, noticeably slower than the carrier’s phase velocity $v_{\mathrm{p}} = (2.9979 \times 10^8) / 1.5185 = 1.974 \times 10^8\,\mathrm{m\,s^{-1}}$.
+
+(b) Across $L = 10.0\,\mathrm{m}$, the pulse envelope arrives in $t_{\mathrm{g}} = (10.0\,\mathrm{m})(1.5462) / (2.9979 \times 10^8\,\mathrm{m\,s^{-1}}) = 51.58\,\mathrm{ns}$, whereas a phase crest crosses in $t_{\mathrm{p}} = (10.0)(1.5185)/(2.9979 \times 10^8) = 50.65\,\mathrm{ns}$. The pulse envelope trails the phase crests by $\Delta t = 51.576 - 50.652 = 0.923\,\mathrm{ns}$ — nearly a full nanosecond of delay over just ten metres of glass, corresponding to over half a million green optical cycles slipping forward through the pulse!
+
+**Result:** (a) $n_{\mathrm{g}} = 1.5462$, $v_{\mathrm{g}} = 1.939 \times 10^8\,\mathrm{m\,s^{-1}}$ ($< v_{\mathrm{p}} = 1.974 \times 10^8\,\mathrm{m\,s^{-1}}$); (b) $t_{\mathrm{g}} = 51.58\,\mathrm{ns}$, lag $\Delta t = 0.923\,\mathrm{ns}$.
+
+</Solution>
+
+</Example>
+
+<Check
+  title="Check your understanding"
+  ids={['Q-33.1-01', 'Q-33.1-02', 'Q-33.1-03', 'Q-33.1-04', 'Q-33.1-05']}
+/>
+
+<Summary title="What we learned">
+
+- **Light in matter is Module 02 with charge:** Driving a bound electron with $E_0 e^{-\ii\omega t}$ yields the Lorentz susceptibility $\chi(\omega) = \omega_p^2 / (\wnat^2 - \omega^2 - \ii\gamma\omega)$ with $\omega_p^2 = N e^2 / (\varepsilon_0 m_e)$, and Maxwell’s wave equation gives $\tilde{n}(\omega) = n + \ii\kappa = \sqrt{1 + \chi(\omega)}$.
+- **Sign convention & Beer–Lambert absorption:** Under $e^{-\ii\omega t}$, $e^{\ii(\tilde{k}z - \omega t)} = e^{-\kappa k_0 z} e^{\ii(n k_0 z - \omega t)}$ forces $\kappa \ge 0$ for passive dissipation; irradiance decays as $I(z) = I(0)e^{-\alpha z}$ with $\alpha = 4\pi\kappa/\lambda_0$ and $1/e$ penetration depth $\delta_I = 1/\alpha$.
+- **Normal, anomalous, and $n < 1$ regimes:** Below $\wnat$, $n > 1$ rises with frequency (normal dispersion, $\mathrm{d}n/\mathrm{d}\omega > 0$); inside the $\gamma$-wide absorption band around $\wnat$, $\kappa$ peaks and $\mathrm{d}n/\mathrm{d}\omega < 0$ (anomalous dispersion); above $\wnat$, electrons lag by $\pi$, yielding $n < 1$ and $v_{\mathrm{p}} > c$ (X-rays, ionosphere) without violating causality ($v_{\mathrm{g}}, v_{\mathrm{signal}} \le c$).
+- **Frequency never changes at a boundary:** Crest conservation and linear steady-state response lock $f_{\mathrm{in}} = f_{\mathrm{out}}$ across any stationary interface while wavelength compresses to $\lambda = \lambda_0 / n$. Red objects look grey underwater because water absorbs red light, not because frequency shifts.
+- **Sellmeier glasses and the group index:** Summing lossless Lorentz poles across a transparent window yields the Sellmeier equation $n^2(\lambda) = 1 + \sum_i B_i\lambda^2/(\lambda^2 - C_i)$, proving $n$ is a function of wavelength, not one number. Optical pulses travel at $v_{\mathrm{g}} = c / n_{\mathrm{g}}$ with $n_{\mathrm{g}} = n + \omega\,\mathrm{d}n/\mathrm{d}\omega = n - \lambda\,\mathrm{d}n/\mathrm{d}\lambda > n$ in normal dispersion — directly governing optical-fiber transit times and dispersion.
+
+**Looking ahead to Chapter 34 — Fresnel equations and the Brewster angle:** The first three chapters of the electromagnetic-waves part are now complete — we derived electromagnetic waves from Maxwell’s equations (Ch 31), balanced their energy and momentum via Poynting’s theorem (Ch 32), and built the complex refractive index $\tilde{n}(\omega)$ out of bound atomic oscillators (Ch 33). Module 17 already showed how wavelength compression $\lambda = \lambda_0/n$ assembles Snell’s law at an interface between two media $n_1$ and $n_2$ — but it fixed only the *directions* of the waves. In **Chapter 34**, we impose Maxwell’s boundary conditions on the full vector fields at that interface to find *how much* light reflects and how much transmits — and why, at one special angle, the reflected wave of one polarization vanishes completely!
+
+<Revisit id="pred-33-1" />
+
+</Summary>
+
+</Page>

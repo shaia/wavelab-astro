@@ -1,0 +1,51 @@
+# Misconceptions lesson 31.1 is built to catch (from WaveLab part-05-em-waves.md).
+- id: MC-em-wave-on-a-line
+  title:
+    en: An electromagnetic wave exists only along the line where E and B arrows are drawn
+    he: גל אלקטרומגנטי קיים רק לאורך הקו שעליו מצוירים חיצי ⁦E⁩ ו-⁦B⁩
+  belief:
+    en: Because textbook diagrams draw E and B arrows sticking out of a single z-axis, the wave physically displaces sideways along that ray and a detector 1 m off-axis reads zero.
+    he: מכיוון שתרשימים בספרי לימוד מציירים חיצי ⁦E⁩ ו-⁦B⁩ היוצאים מציר ⁦z⁩ יחיד, הגל נע פיזית הצדה לאורך אותה קרן וגלאי במרחק מטר אחד מחוץ לציר מודד אפס.
+  truth:
+    en: 'The arrows represent field VALUES (V/m and T), not spatial displacements, and a plane wave E(r,t) = E0 cos(k . r - omega t) has the exact same field at EVERY point of each infinite phase plane perpendicular to k. Moving a probe off-axis changes its reading by zero (E_off / E_on = 1.000).'
+    he: 'החצים מייצגים ערכי שדה (⁦V/m⁩ ו-⁦T⁩), לא העתקים במרחב, ולגל מישורי ⁦E(r,t) = E0 cos(k . r − omega t)⁩ יש בדיוק אותו שדה בכל נקודה של כל חזית גל אינסופית המאונכת ל-⁦k⁩. הזזת גשוש מחוץ לציר אינה משנה את קריאתו כלל (⁦E_off / E_on = 1.000⁩).'
+  remedy:
+    lesson: '31.1'
+    anchor: off-axis-probe
+    label:
+      en: Slide the off-axis probe out to 1.0 m and confirm E_off(t) stays identically locked to E_on(t)
+      he: הזיזו את הגשוש שמחוץ לציר עד ⁦1.0 m⁩ וודאו ש-⁦E_off(t)⁩ נשאר זהה לחלוטין ל-⁦E_on(t)⁩
+
+- id: MC-em-waves-are-longitudinal
+  title:
+    en: Light and radio waves can oscillate along their direction of travel like sound
+    he: אור וגלי רדיו יכולים להתנודד לאורך כיוון התקדמותם כמו גלי קול
+  belief:
+    en: Like acoustic pressure waves in air, electromagnetic plane waves in vacuum can have an electric field component oscillating forward and backward along k.
+    he: כמו גלי לחץ אקוסטיים באוויר, לגלים אלקטרומגנטיים מישוריים בריק יכול להיות רכיב שדה חשמלי המתנודד קדימה ואחורה לאורך ⁦k⁩.
+  truth:
+    en: 'Gauss''s law in charge-free vacuum (div E = 0) gives i k . E0 = 0 immediately, forbidding any longitudinal component. Likewise div B = 0 forces k . B0 = 0, and Faraday''s law locks B = (k_hat x E)/c into a strictly right-handed transverse triad.'
+    he: 'חוק גאוס בריק חופשי ממטענים (⁦div E = 0⁩) נותן מיידית ⁦i k . E0 = 0⁩ ואוסר על כל רכיב אורכי. באופן דומה ⁦div B = 0⁩ מאלץ ⁦k . B0 = 0⁩, וחוק פאראדיי נועל את ⁦B = (k_hat x E)/c⁩ לשלשה רוחבית ימנית.'
+  remedy:
+    lesson: '31.1'
+    anchor: sunlight-triad
+    label:
+      en: Inspect the 3-D right-handed E, B, k triad in vacuum with E perp B perp k
+      he: בחנו את השלשה התלת-ממדית הימנית ⁦(E, B, k)⁩ בריק שבה ⁦E ⊥ B ⊥ k⁩
+
+- id: MC-spectrum-changes-speed
+  title:
+    en: X-rays travel faster through vacuum than radio waves because they have higher frequency
+    he: קרינת ⁦X⁩ נעה בריק מהר יותר מגלי רדיו משום שתדירותה גבוהה יותר
+  belief:
+    en: Higher-frequency, more energetic electromagnetic waves like gamma rays and X-rays travel faster across empty space than low-frequency radio waves.
+    he: גלים אלקטרומגנטיים בתדירות גבוהה יותר, כגון קרינת גמא וקרינת ⁦X⁩, מתקדמים בחלל הריק מהר יותר מגלי רדיו בתדירות נמוכה.
+  truth:
+    en: 'Every band of the electromagnetic spectrum obeys the single nondispersive vacuum relation omega = c |k| with c = 1/sqrt(mu0 eps0) = 2.998e8 m/s. Only frequency f and wavelength lambda = c/f vary across 20 decades; vacuum speed never does.'
+    he: 'כל תחומי הספקטרום האלקטרומגנטי מצייתים ליחס הנפיצה הליניארי (חסר הנפיצה) היחיד בריק ⁦omega = c |k|⁩ עם ⁦c = 1/sqrt(mu0 eps0) = 2.998e8 m/s⁩. רק התדירות ⁦f⁩ ואורך הגל ⁦lambda = c/f⁩ משתנים על פני 20 סדרי גודל; המהירות בריק אינה משתנה לעולם.'
+  remedy:
+    lesson: '31.1'
+    anchor: visible-band
+    label:
+      en: Switch across FM radio, microwave, visible, and X-ray bands and watch v/c stay locked at 1.000
+      he: עברו בין רדיו ⁦FM⁩, מיקרוגל, אור נראה וקרינת ⁦X⁩ וודאו ש-⁦v/c⁩ נשאר נעול על ⁦1.000⁩

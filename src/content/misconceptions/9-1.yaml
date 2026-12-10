@@ -1,68 +1,51 @@
-# Misconceptions lesson 9.1 is built to catch. Preserves WaveLab's MC-energy-peaks-at-crests.
-- id: MC-energy-peaks-at-crests
+# Misconceptions lesson 9.1 is built to catch (from WaveLab part-04-fourier-waves.md).
+- id: MC-pluck-single-frequency
   title:
-    en: Wave energy is concentrated at the crests and troughs
-    he: אנרגיית הגל מרוכזת בפסגות ובעמקים
+    en: A plucked string vibrates at a single frequency, its fundamental
+    he: מיתר שנפרט מתנודד בתדירות יחידה — תדירות היסוד שלו
   belief:
-    en: Because crests and troughs have the largest displacement y, the energy density u on a travelling wave must be largest at the crests and zero at the zero crossings.
-    he: מכיוון שבפסגות ובעמקים ההעתק ⁦y⁩ הוא הגדול ביותר, צפיפות האנרגיה ⁦u⁩ בגל מתקדם חייבת להיות מרבית בפסגות ואפס בנקודות החצייה של האפס.
+    en: Plucking a guitar string excites only the fundamental mode f_1; higher harmonics require touching the string or playing a different fret.
+    he: פריטה על מיתר גיטרה מעוררת רק את אופן היסוד ⁦f_1⁩; הרמוניות גבוהות יותר דורשות נגיעה במיתר או לחיצה על שריג אחר.
   truth:
-    en: 'Displacement itself stores zero energy: u_P = (1/2) T y_x^2 needs slope and u_K = (1/2) mu y_t^2 needs transverse velocity. At a crest of a travelling sine, the string is momentarily flat and at rest (u = 0); both densities peak together at the zero crossings!'
-    he: 'ההעתק עצמו אינו אוגר אנרגיה כלל: ⁦u_P = (1/2) T y_x^2⁩ דורש שיפוע ו-⁦u_K = (1/2) mu y_t^2⁩ דורש מהירות רוחבית. בפסגת גל סינוס מתקדם המיתר שטוח ונייח רגעית (⁦u = 0⁩); שתי הצפיפויות מגיעות לשיא יחד דווקא בנקודות החצייה של האפס!'
+    en: 'A triangular pluck has a sharp corner whose Fourier series a_n ~ sin(n pi x_p / L) / n^2 excites an entire ladder of harmonics simultaneously. Moving the pluck point acts as a graphic equalizer: any mode with a node at x_p vanishes (e.g., plucking at L/2 silences all even harmonics).'
+    he: 'לפריטה משולשת יש פינה חדה שטור פורייה שלה ⁦a_n ~ sin(n pi x_p / L) / n^2⁩ מעורר בו-זמנית סולם שלם של הרמוניות. הזזת נקודת הפריטה פועלת כמסנן תדרים: כל אופן שיש לו נקודת צומת ב-⁦x_p⁩ נעלם (למשל פריטה ב-⁦L/2⁩ משתיקה את כל ההרמוניות הזוגיות).'
   remedy:
     lesson: '9.1'
-    anchor: crest-is-empty
+    anchor: midpoint-pluck
     label:
-      en: Track the orange crest marker sitting in the energy trough while the green zero crossing rides the peak
-      he: עקבו אחר סמן הפסגה הכתום היושב בשקע האנרגיה בעוד סמן חציית האפס הירוק רוכב על השיא
+      en: Slide the pluck position from L/2 to L/4 and watch silent harmonics appear in the modal bar chart
+      he: הזיזו את נקודת הפריטה מ-⁦L/2⁩ אל ⁦L/4⁩ וצפו בהרמוניות המושתקות מופיעות בגרף האופנים
 
-- id: MC-transverse-equals-wave-speed
+- id: MC-flat-string-no-energy
   title:
-    en: Pieces of the string move at the wave speed v
-    he: חלקיקי המיתר נעים במהירות הגל ⁦v⁩
+    en: When a vibrating string passes through flat, its energy momentarily vanishes
+    he: כשהמיתר המתנודד עובר דרך מצב ישר, האנרגיה שלו מתאפסת רגעית
   belief:
-    en: Because the wave has one speed v = sqrt(T/mu), the pieces of string themselves must move up and down at speed v as the pulse goes by.
-    he: מכיוון שלגל יש מהירות אחת ⁦v = sqrt(T/mu)⁩, חלקיקי המיתר עצמם חייבים לנוע מעלה ומטה במהירות ⁦v⁩ כשהפולס חולף.
+    en: At the instant a standing wave becomes completely flat (y = 0 everywhere), the string is unstretched so its mechanical energy drops to zero twice per period.
+    he: ברגע שגל עומד הופך ישר לחלוטין (⁦y = 0⁩ בכל מקום), המיתר אינו מתוח ולכן האנרגיה המכנית שלו יורדת לאפס פעמיים בכל מחזור.
   truth:
-    en: 'The pattern and energy both move along x at v = sqrt(T/mu) (fixed by the medium), whereas each string element moves sideways at y_t = -v y_x (chosen by the source). Since |y_x| << 1, the string crawls compared with its own wave.'
-    he: 'התבנית והאנרגיה נעות יחד לאורך ⁦x⁩ במהירות ⁦v = sqrt(T/mu)⁩ (שקובע התווך), בעוד כל אלמנט מיתר נע לרוחב במהירות ⁦y_t = −v y_x⁩ (שבוחר המקור). מכיוון ש-⁦|y_x| << 1⁩, המיתר זוחל בהשוואה לגל שלו עצמו.'
+    en: 'At the flat instant potential energy u_P = (1/2) T y_x^2 is indeed zero, but every non-node element is whipping through equilibrium at peak transverse speed y_t: 100% of the standing wave''s energy has converted into kinetic energy, keeping E_K + E_P strictly constant.'
+    he: 'ברגע הישר האנרגיה הפוטנציאלית ⁦u_P = (1/2) T y_x^2⁩ אכן אפס, אך כל אלמנט שאינו נקודת צומת חוצה את שיווי המשקל במהירות רוחבית מרבית ⁦y_t⁩: 100% מאנרגיית הגל העומד הומרו לאנרגיה קינטית, כך ש-⁦E_K + E_P⁩ נשאר קבוע במדויק.'
   remedy:
     lesson: '9.1'
-    anchor: pulse-equipartition
+    anchor: flat-instant-energy
     label:
-      en: Compare P/u = 20 m/s against the peak transverse speed |y_t|_max on a pulse
-      he: השוו בין ⁦P/u = 20 m/s⁩ לבין המהירות הרוחבית המרבית ⁦|y_t|_max⁩ של פולס
+      en: Watch the kinetic and potential energy bars swap 100% at the flat instant while their sum stays constant
+      he: צפו בעמודות האנרגיה הקינטית והפוטנציאלית מתחלפות במלואן ברגע הישר בעוד סכומן נשאר קבוע
 
-- id: MC-standing-wave-transports-energy
+- id: MC-fixed-free-has-all-harmonics
   title:
-    en: A standing wave transports energy at the same rate as a travelling wave
-    he: גל עומד מסיע אנרגיה באותו קצב כמו גל מתקדם
+    en: A fixed-free cavity supports all integer multiples of its fundamental
+    he: חלל בעל קצה קבוע וקצה חופשי תומך בכל הכפולות השלמות של תדירות היסוד
   belief:
-    en: A standing wave and a travelling wave of the same amplitude and frequency have comparable stored energy on the string, so they must deliver comparable average power past a point.
-    he: לגל עומד ולגל מתקדם בעלי אותה משרעת ותדירות יש אנרגיה אגורה דומה על המיתר, ולכן הם חייבים להעביר הספק ממוצע דומה דרך נקודה.
+    en: Just like a guitar string fixed at both ends, a pipe closed at one end and open at the other resonates at f_1, 2f_1, 3f_1, 4f_1, and so on.
+    he: בדיוק כמו מיתר גיטרה הקבוע בשני קצותיו, צינור הסגור בקצה אחד ופתוח בקצהו האחר מהדהד בתדירויות ⁦f_1, 2f_1, 3f_1, 4f_1⁩ וכן הלאה.
   truth:
-    en: 'A standing wave''s instantaneous flux P(x,t) is nonzero (up to 1/4 of a travelling wave''s peak), sloshing energy back and forth across each quarter-wavelength twice a cycle, but it reverses sign symmetrically and averages to strictly zero everywhere.'
-    he: 'השטף הרגעי ⁦P(x,t)⁩ של גל עומד אינו אפס (עד רבע משיא השטף של גל מתקדם), והוא מניע אנרגיה הלוך ושוב בין רבעי אורך גל פעמיים במחזור, אך הוא הופך סימן בסימטריה וממוצעו אפס מדויק בכל מקום.'
+    en: 'Requiring a node at x = 0 and an antinode (y_x = 0) at x = L forces cos(k L) = 0, so k_n = (n - 1/2) pi / L and f_n = (2n - 1) f_1: only ODD harmonics (f_1, 3f_1, 5f_1, ...) fit — the reason a clarinet sounds hollow compared with a flute.'
+    he: 'הדרישה לנקודת צומת ב-⁦x = 0⁩ ולבטן (⁦y_x = 0⁩) ב-⁦x = L⁩ מאלצת ⁦cos(k L) = 0⁩, ולכן ⁦k_n = (n − 1/2) pi / L⁩ ו-⁦f_n = (2n − 1) f_1⁩: רק הרמוניות אי-זוגיות (⁦f_1, 3f_1, 5f_1, ...⁩) מתאפשרות — הסיבה לצליל החלול של קלרינט לעומת חליל.'
   remedy:
     lesson: '9.1'
-    anchor: standing-vs-travelling
+    anchor: fixed-free-ladder
     label:
-      en: Compare the always-positive travelling flux against the symmetric zero-mean standing flux
-      he: השוו את השטף החיובי תמיד של גל מתקדם לשטף הסימטרי בעל הממוצע האפסי של גל עומד
-
-- id: MC-power-linear-in-amplitude
-  title:
-    en: Doubling a wave's amplitude doubles the power it carries
-    he: הכפלת משרעת הגל מכפילה פי שניים את ההספק שהוא נושא
-  belief:
-    en: Sending a wave twice as tall or at twice the frequency delivers twice the average power along the string.
-    he: שליחת גל גבוה פי שניים או בתדירות כפולה מעבירה הספק ממוצע כפול לאורך המיתר.
-  truth:
-    en: 'Mean power is <P> = (1/2) mu v omega^2 A^2 = (1/2) Z (A omega)^2, quadratic in the transverse velocity A omega. Doubling either A or omega quadruples the delivered power.'
-    he: 'ההספק הממוצע הוא ⁦<P> = (1/2) mu v omega^2 A^2 = (1/2) Z (A omega)^2⁩ — ריבועי במהירות הרוחבית ⁦A omega⁩. הכפלת ⁦A⁩ או הכפלת ⁦omega⁩ מגדילה את ההספק פי ארבעה.'
-  remedy:
-    lesson: '9.1'
-    anchor: power-scaling
-    label:
-      en: Double A from 2 mm to 4 mm and watch the mean power jump by exactly 4x
-      he: הכפילו את ⁦A⁩ מ-⁦2 mm⁩ ל-⁦4 mm⁩ וצפו בהספק הממוצע קופץ בדיוק פי 4
+      en: Switch to fixed-free boundaries and check the odd-integer ladder k_n = 0.5 pi, 1.5 pi, 2.5 pi
+      he: עברו לתנאי שפה קבוע–חופשי ובדקו את סולם הכפולות האי-זוגיות ⁦k_n = 0.5 pi, 1.5 pi, 2.5 pi⁩

@@ -1,0 +1,476 @@
+# Lesson 33.1 workbook (Light in matter: the refractive index).
+# Practice items adapt WaveLab's problem set (content/en/em-waves/16-light-in-matter-problems.md);
+# challenge problems are adapted from MIT 8.03SC Physics III: Vibrations and Waves (OCW, Fall 2016).
+# Ids, levels, qualitative flags, objectives and solution step kinds match the Hebrew workbook identically.
+lang: en
+lesson: '33.1'
+practice:
+  - id: W-33.1-01
+    level: basic
+    qualitative: true
+    objectives: [OBJ-33.1-1]
+    prompt: >-
+      **The Lorentz-oscillator dictionary (Lesson 2.1 in electromagnetic clothes):**
+      (a) Build a complete term-by-term dictionary mapping Lesson 2.1's mechanical damped driven oscillator $m\ddot{x} + m\gamma\dot{x} + m\wnat^2 x = F_0 e^{-\ii\omega t}$ onto a bound electron of charge $q_e = -e$ and mass $m_e$ driven by a monochromatic plane wave $E(t) = E_0 e^{-\ii\omega t}$ in a dilute medium of electron number density $N$. Derive $\chi(\omega) = \omega_p^2 / (\wnat^2 - \omega^2 - \ii\gamma\omega)$ with $\omega_p^2 = N e^2/(\varepsilon_0 m_e)$.
+      (b) Using only Lesson 2.1's phase-lag curve $\varphi_{\mathrm{lag}}(\omega)$ (without plugging numbers), predict qualitatively why transparent glass slows light ($n > 1$) below its UV resonance, why absorption peaks sharply right at $\wnat$, and why X-rays above resonance see $n < 1$.
+    answer: >-
+      (a) $m \leftrightarrow m_e$, $b/m \leftrightarrow \gamma$, $\sqrt{k/m} \leftrightarrow \wnat$, $F_0 \leftrightarrow q_e E_0$, and macroscopic polarization $P = N q_e x = \varepsilon_0\chi E$ rescales Lesson 2.1's steady-state response by $N e^2/\varepsilon_0$ to yield $\chi(\omega) = \omega_p^2/(\wnat^2 - \omega^2 - \ii\gamma\omega)$. (b) Below $\wnat$, electrons move in phase ($\varphi_{\mathrm{lag}} \approx 0 \implies \chi' > 0 \implies n > 1$); at $\wnat$, velocity is in phase with force ($\varphi_{\mathrm{lag}} = \pi/2 \implies \chi' = 0$ and $\chi''$ peaks, absorbing peak power); above $\wnat$, inertia reverses motion ($\varphi_{\mathrm{lag}} \approx \pi \implies \chi' < 0 \implies n < 1$).
+    solution:
+      - kind: law
+        text: >-
+          Driven bound electron $m_e\ddot{x} + m_e\gamma\dot{x} + m_e\wnat^2 x = q_e E_0 e^{-\ii\omega t}$, electric dipole density $P = N q_e x = \varepsilon_0\chi(\omega)E$, and Maxwell's relation $\tilde{n}^2 = 1 + \chi(\omega)$.
+      - kind: manipulation
+        text: >-
+          (a) **Term-by-term dictionary (Lesson 2.1 $\longleftrightarrow$ Lesson 33.1):**
+          - Mass $m \longleftrightarrow m_e$ (electron mass);
+          - Viscous damping rate $\gamma = b/m \longleftrightarrow \gamma$ (radiative/collisional decay rate);
+          - Natural spring frequency $\wnat = \sqrt{k/m} \longleftrightarrow \wnat$ (atomic transition frequency);
+          - Driving force $F_0 e^{-\ii\omega t} \longleftrightarrow q_e E_0 e^{-\ii\omega t}$;
+          - Steady-state displacement $x_0 = \dfrac{F_0/m}{\wnat^2 - \omega^2 - \ii\gamma\omega} \longleftrightarrow x_0 = \dfrac{q_e E_0/m_e}{\wnat^2 - \omega^2 - \ii\gamma\omega}$.
+          Multiplying by $N q_e$ (with $q_e^2 = e^2$) gives $P_0 = \dfrac{N e^2/m_e}{\wnat^2 - \omega^2 - \ii\gamma\omega}\,E_0 \equiv \varepsilon_0\chi(\omega)E_0$, hence:
+          $\chi(\omega) = \dfrac{\omega_p^2}{\wnat^2 - \omega^2 - \ii\gamma\omega}, \qquad \omega_p^2 \equiv \dfrac{N e^2}{\varepsilon_0 m_e}$.
+      - kind: reasoning
+        text: >-
+          (b) **Three phase regimes straight from Lesson 2.1:**
+          - **Below resonance ($\omega \ll \wnat$):** The binding spring dominates, so the electron follows the driving force nearly in phase ($\varphi_{\mathrm{lag}} \to 0$). Thus $\mathbf{P}$ aligns with $\mathbf{E}$ ($\chi' > 0$), increasing total permittivity $\varepsilon = \varepsilon_0(1 + \chi') > \varepsilon_0$ and slowing the wave ($n > 1$)!
+          - **On resonance ($\omega = \wnat$):** Spring and inertia cancel identically; displacement lags force by $\pi/2$, so **velocity** is strictly in phase with the electric force! Just like Lesson 2.1's absorbed-power peak, the wave does maximum work per cycle on the electrons, giving $\chi' = 0$ and a sharp absorption peak $\chi''(\wnat) = \omega_p^2/(\gamma\wnat)$!
+          - **Above resonance ($\omega \gg \wnat$):** Electron inertia overwhelms the spring, so the electron oscillates nearly $\pi$ out of phase with the driving force ($\varphi_{\mathrm{lag}} \to \pi$). Thus $\mathbf{P}$ opposes $\mathbf{E}$ ($\chi' < 0$), dropping $n = \sqrt{1 + \chi'} < 1$ (X-rays in matter)!
+      - kind: result
+        text: >-
+          (a) $\chi(\omega) = \omega_p^2/(\wnat^2 - \omega^2 - \ii\gamma\omega)$ is Lesson 2.1's mechanical response rescaled by $N e^2/\varepsilon_0$; (b) $\varphi_{\mathrm{lag}} \approx 0, \pi/2, \pi$ maps directly to $n > 1$ (below $\wnat$), peak absorption (at $\wnat$), and $n < 1$ (above $\wnat$).
+
+  - id: W-33.1-02
+    level: basic
+    objectives: [OBJ-33.1-4]
+    prompt: >-
+      **Wavelength compression and optical path length across air, water, BK7, and diamond:** A monochromatic green laser beam ($\lambda_0 = 532\,\mathrm{nm}$, $c = 2.998 \times 10^8\,\mathrm{m\,s^{-1}}$) passes from vacuum into water ($n = 1.333$), Schott BK7 glass ($n = 1.519$), and diamond ($n = 2.417$).
+      (a) Compute the frequency $f$ (which stays invariant in every medium!), the phase speed $v_{\mathrm{p}} = c/n$, and the in-medium wavelength $\lambda = \lambda_0/n$ for all three materials.
+      (b) Compare a $L = 1.00\,\mathrm{mm}$ slab of diamond against $1.00\,\mathrm{mm}$ of vacuum: how many wavelengths fit in each, how many **extra** wavelengths fit inside the diamond, and what is the extra optical path length $\Delta\mathrm{OPL} = (n - 1)L$?
+    answer: >-
+      (a) $f = 5.635 \times 10^{14}\,\mathrm{Hz}$ in all media; water: $v_{\mathrm{p}} = 2.249 \times 10^8\,\mathrm{m\,s^{-1}}, \lambda = 399.1\,\mathrm{nm}$; BK7: $v_{\mathrm{p}} = 1.974 \times 10^8\,\mathrm{m\,s^{-1}}, \lambda = 350.2\,\mathrm{nm}$; diamond: $v_{\mathrm{p}} = 1.240 \times 10^8\,\mathrm{m\,s^{-1}}, \lambda = 220.1\,\mathrm{nm}$. (b) $N_{\mathrm{vac}} = 1880$, $N_{\mathrm{diam}} = 4543$ ($\Delta N_\lambda = 2664$ extra waves); $\Delta\mathrm{OPL} = 1.417\,\mathrm{mm}$.
+    solution:
+      - kind: law
+        text: >-
+          Boundary frequency invariance $f = c/\lambda_0 = \mathrm{const}$, phase velocity $v_{\mathrm{p}} = c/n$, in-medium wavelength $\lambda = \lambda_0/n$, wave count $N_\lambda = L/\lambda = n L/\lambda_0$, and extra optical path length $\Delta\mathrm{OPL} = (n - 1)L$.
+      - kind: substitution
+        text: >-
+          (a) **Frequency, phase speed, and wavelength:**
+          - Invariant frequency: $f = \dfrac{2.998 \times 10^8\,\mathrm{m\,s^{-1}}}{5.32 \times 10^{-7}\,\mathrm{m}} = 5.635 \times 10^{14}\,\mathrm{Hz}$ (identical in vacuum, water, BK7, and diamond!).
+          - **Water ($n = 1.333$):** $v_{\mathrm{p}} = \dfrac{2.998 \times 10^8}{1.333} = 2.249 \times 10^8\,\mathrm{m\,s^{-1}}$, $\;\lambda = \dfrac{532\,\mathrm{nm}}{1.333} = 399.1\,\mathrm{nm}$.
+          - **Schott BK7 ($n = 1.519$):** $v_{\mathrm{p}} = \dfrac{2.998 \times 10^8}{1.519} = 1.974 \times 10^8\,\mathrm{m\,s^{-1}}$, $\;\lambda = \dfrac{532\,\mathrm{nm}}{1.519} = 350.2\,\mathrm{nm}$.
+          - **Diamond ($n = 2.417$):** $v_{\mathrm{p}} = \dfrac{2.998 \times 10^8}{2.417} = 1.240 \times 10^8\,\mathrm{m\,s^{-1}}$, $\;\lambda = \dfrac{532\,\mathrm{nm}}{2.417} = 220.1\,\mathrm{nm}$!
+          (b) **Wave count in $L = 1.00\,\mathrm{mm} = 1.00 \times 10^{-3}\,\mathrm{m}$:**
+          - Vacuum: $N_{\mathrm{vac}} = \dfrac{1.00 \times 10^{-3}}{5.32 \times 10^{-7}} = 1879.7 \approx 1880$ wavelengths;
+          - Diamond: $N_{\mathrm{diam}} = n N_{\mathrm{vac}} = 2.417(1879.7) = 4543.2 \approx 4543$ wavelengths;
+          - Extra waves: $\Delta N_\lambda = (n - 1)L/\lambda_0 = 1.417(1879.7) = 2663.5 \approx 2664$ wavelengths;
+          - Extra optical path length: $\Delta\mathrm{OPL} = (n - 1)L = (2.417 - 1)(1.00\,\mathrm{mm}) = 1.417\,\mathrm{mm}$!
+      - kind: result
+        text: >-
+          (a) $f = 5.635 \times 10^{14}\,\mathrm{Hz}$ everywhere; water: $2.249 \times 10^8\,\mathrm{m\,s^{-1}}, 399.1\,\mathrm{nm}$; BK7: $1.974 \times 10^8\,\mathrm{m\,s^{-1}}, 350.2\,\mathrm{nm}$; diamond: $1.240 \times 10^8\,\mathrm{m\,s^{-1}}, 220.1\,\mathrm{nm}$; (b) $N_{\mathrm{vac}} = 1880$, $N_{\mathrm{diam}} = 4543$ ($2664$ extra waves), $\Delta\mathrm{OPL} = 1.417\,\mathrm{mm}$.
+
+  - id: W-33.1-03
+    level: basic
+    qualitative: true
+    objectives: [OBJ-33.1-2]
+    prompt: >-
+      **Sign-convention hygiene ($e^{-\ii\omega t}$ versus $e^{+\ii\omega t}$) and loss versus laser gain:**
+      (a) Starting from WaveLab's plane-wave convention $E(z, t) = E_0 e^{\ii(\tilde{k}z - \omega t)}$ with $\tilde{k} = (n + \ii\kappa)\omega/c$, prove explicitly why $\kappa > 0$ produces spatial Beer–Lambert attenuation $I(z) = I(0)e^{-\alpha z}$ with $\alpha = 4\pi\kappa/\lambda_0$, whereas $\kappa < 0$ produces exponential amplification (a pumped laser gain medium, Module 47!).
+      (b) Explain why electrical engineering texts using $e^{+\ii\omega t}$ (writing $E_0 e^{\ii(\omega t - \tilde{k}z)}$) write $\tilde{n} = n - \ii\kappa$ ($\kappa > 0$) for the **exact same** passive absorber, and state the single safe translation rule between the two conventions.
+    answer: >-
+      (a) Expanding $\ii[(n + \ii\kappa)k_0 z - \omega t] = -\kappa k_0 z + \ii(n k_0 z - \omega t)$ gives $|E(z)| = E_0 e^{-\kappa k_0 z}$ and $I(z) \propto |E|^2 = I(0)e^{-2\kappa k_0 z} = I(0)e^{-(4\pi\kappa/\lambda_0)z}$: $\kappa > 0$ decays passively, while $\kappa < 0$ amplifies exponentially (laser gain!). (b) Under $e^{+\ii\omega t}$, the spatial factor is $e^{-\ii\tilde{k}z}$, so passive decay requires $-\ii(n - \ii\kappa)k_0 z = -\kappa k_0 z - \ii n k_0 z$, i.e., $\tilde{n} = n - \ii\kappa$; the universal translation rule is simply $\ii \leftrightarrow -\ii$ everywhere!
+    solution:
+      - kind: law
+        text: >-
+          Harmonic plane wave $E(z, t) = \Real[E_0 e^{\ii(\tilde{k}z - \omega t)}]$ under $e^{-\ii\omega t}$ versus $\Real[E_0 e^{\ii(\omega t - \tilde{k}z)}]$ under $e^{+\ii\omega t}$, with $k_0 = \omega/c = 2\pi/\lambda_0$ and irradiance $I \propto |E|^2$.
+      - kind: manipulation
+        text: >-
+          (a) **Physics convention ($e^{-\ii\omega t}$):**
+          Substitute $\tilde{k} = (n + \ii\kappa)k_0$ into $e^{\ii(\tilde{k}z - \omega t)}$:
+          $E(z, t) = E_0 e^{\ii(n + \ii\kappa)k_0 z - \ii\omega t} = E_0 e^{-\kappa k_0 z}\,e^{\ii(n k_0 z - \omega t)}$.
+          Taking the real part gives $E_{\mathrm{phys}}(z, t) = E_0 e^{-\kappa k_0 z}\cos(n k_0 z - \omega t)$, and squaring the envelope yields:
+          $I(z) = I(0)\,e^{-2\kappa k_0 z} = I(0)\,e^{-\alpha z}, \qquad \alpha = 2\kappa k_0 = \dfrac{4\pi\kappa}{\lambda_0}$.
+          - **Passive medium ($\kappa > 0$):** $e^{-\alpha z}$ decays monotonically with $z$ as bound-electron damping converts wave energy into heat.
+          - **Active / pumped gain medium ($\kappa < 0$):** $e^{-\alpha z} = e^{+|\alpha|z}$ grows exponentially with $z$ — stimulated emission in an inverted laser medium feeds energy **into** the wave!
+      - kind: reasoning
+        text: >-
+          (b) **Engineering convention ($e^{+\ii\omega t}$):**
+          To represent the exact same $+z$-travelling real wave $\cos(n k_0 z - \omega t) = \cos(\omega t - n k_0 z)$ with $e^{+\ii\omega t}$, the complex form must be $E_0 e^{\ii(\omega t - \tilde{k}_{\mathrm{eng}}z)}$. Substituting $\tilde{k}_{\mathrm{eng}} = (n - \ii\kappa)k_0$ gives:
+          $e^{\ii\omega t - \ii(n - \ii\kappa)k_0 z} = e^{-\kappa k_0 z}\,e^{\ii(\omega t - n k_0 z)}$,
+          whose real part is the **identical** physical wave $E_0 e^{-\kappa k_0 z}\cos(n k_0 z - \omega t)$! Notice that $\tilde{n}_{\mathrm{eng}} = \tilde{n}_{\mathrm{phys}}^*$ and $\chi_{\mathrm{eng}}(\omega) = \chi_{\mathrm{phys}}^*(\omega)$: replacing **$\ii \leftrightarrow -\ii$** everywhere converts any linear-optics formula cleanly and error-free between the two conventions!
+      - kind: result
+        text: >-
+          (a) Under $e^{-\ii\omega t}$, $\tilde{n} = n + \ii\kappa$ gives $I(z) = I(0)e^{-(4\pi\kappa/\lambda_0)z}$ ($\kappa > 0$: passive loss; $\kappa < 0$: laser gain); (b) under $e^{+\ii\omega t}$, passive loss is $\tilde{n} = n - \ii\kappa$, linked by the universal complex-conjugation rule $\ii \leftrightarrow -\ii$.
+
+  - id: W-33.1-04
+    level: basic
+    objectives: [OBJ-33.1-2, OBJ-33.1-4]
+    prompt: >-
+      **Why red dive fins look grey underwater (Beer–Lambert colour filtering):** Clear ocean water has absorption coefficients $\alpha_{\mathrm{red}} = 0.35\,\mathrm{m^{-1}}$ at $\lambda_0 = 650\,\mathrm{nm}$ (red) and $\alpha_{\mathrm{blue}} = 0.015\,\mathrm{m^{-1}}$ at $\lambda_0 = 470\,\mathrm{nm}$ (blue).
+      (a) Compute the extinction coefficient $\kappa = \alpha\lambda_0/(4\pi)$ and $1/e$ intensity penetration depth $\delta_I = 1/\alpha$ for both red and blue light in seawater.
+      (b) Vertical midday sunlight travels down $d = 10.0\,\mathrm{m}$ to a diver's red fin and reflects straight back up $10.0\,\mathrm{m}$ to a snorkeller at the surface (total water path $L = 20.0\,\mathrm{m}$). Compute the surviving irradiance fraction $I(20\,\mathrm{m})/I(0) = e^{-\alpha L}$ for both red and blue light, and explain in one sentence why this — not a change of frequency — turns the red fin dark grey!
+    answer: >-
+      (a) Red ($650\,\mathrm{nm}$): $\delta_I = 2.86\,\mathrm{m}$, $\kappa = 1.81 \times 10^{-8}$; blue ($470\,\mathrm{nm}$): $\delta_I = 66.7\,\mathrm{m}$, $\kappa = 5.61 \times 10^{-10}$. (b) Over $L = 20.0\,\mathrm{m}$: red retains only $e^{-7.00} = 9.12 \times 10^{-4}$ ($0.091\%$ — virtually extinguished!), whereas blue retains $e^{-0.300} = 0.741$ ($74.1\%$!). Frequency never changed; seawater simply absorbed $99.9\%$ of the red light!
+    solution:
+      - kind: law
+        text: >-
+          Beer–Lambert attenuation $I(L)/I(0) = e^{-\alpha L}$, $1/e$ intensity penetration depth $\delta_I = 1/\alpha$, and extinction coefficient $\kappa = \alpha\lambda_0/(4\pi)$.
+      - kind: substitution
+        text: >-
+          (a) **Penetration depths and extinction coefficients:**
+          - **Red ($\lambda_0 = 6.50 \times 10^{-7}\,\mathrm{m}$, $\alpha_{\mathrm{red}} = 0.35\,\mathrm{m^{-1}}$):**
+            $\delta_{I,\mathrm{red}} = \dfrac{1}{0.35\,\mathrm{m^{-1}}} = 2.86\,\mathrm{m}$;
+            $\kappa_{\mathrm{red}} = \dfrac{(0.35\,\mathrm{m^{-1}})(6.50 \times 10^{-7}\,\mathrm{m})}{4\pi} = 1.81 \times 10^{-8}$.
+          - **Blue ($\lambda_0 = 4.70 \times 10^{-7}\,\mathrm{m}$, $\alpha_{\mathrm{blue}} = 0.015\,\mathrm{m^{-1}}$):**
+            $\delta_{I,\mathrm{blue}} = \dfrac{1}{0.015\,\mathrm{m^{-1}}} = 66.7\,\mathrm{m}$;
+            $\kappa_{\mathrm{blue}} = \dfrac{(0.015\,\mathrm{m^{-1}})(4.70 \times 10^{-7}\,\mathrm{m})}{4\pi} = 5.61 \times 10^{-10}$.
+          (b) **Round-trip survival over $L = 20.0\,\mathrm{m}$:**
+          - **Red:** $\alpha_{\mathrm{red}} L = (0.35)(20.0) = 7.00 \implies \dfrac{I_{\mathrm{red}}(20\,\mathrm{m})}{I_{\mathrm{red}}(0)} = e^{-7.00} = 9.12 \times 10^{-4} = 0.091\%$;
+          - **Blue:** $\alpha_{\mathrm{blue}} L = (0.015)(20.0) = 0.300 \implies \dfrac{I_{\mathrm{blue}}(20\,\mathrm{m})}{I_{\mathrm{blue}}(0)} = e^{-0.300} = 0.741 = 74.1\%$.
+      - kind: reasoning
+        text: >-
+          Even though $\kappa_{\mathrm{red}} = 1.81 \times 10^{-8}$ looks tiny, $20\,\mathrm{m}$ of water spans over $3 \times 10^7$ red wavelengths, compounding $e^{-4\pi\kappa L/\lambda_0}$ to $e^{-7} < 0.1\%$! The light's frequency $f$ remained strictly invariant across the air–water surface; the red fin looks dark grey simply because $99.9\%$ of ambient red sunlight was absorbed before completing the round trip (and a white dive torch held right next to the fin instantly restores its bright red colour!).
+      - kind: result
+        text: >-
+          (a) Red: $\delta_I = 2.86\,\mathrm{m}, \kappa = 1.81 \times 10^{-8}$; blue: $\delta_I = 66.7\,\mathrm{m}, \kappa = 5.61 \times 10^{-10}$; (b) $20\,\mathrm{m}$ survival: $0.091\%$ (red) vs $74.1\%$ (blue) — differential Beer–Lambert absorption, not frequency shift.
+
+  - id: W-33.1-05
+    level: mid
+    objectives: [OBJ-33.1-1, OBJ-33.1-3]
+    prompt: >-
+      **Dilute Lorentz gas, near-resonance FWHM, and where $n \approx 1 + \chi/2$ breaks down:**
+      (a) For a dilute gas ($|\chi| \ll 1$), expand $\tilde{n} = \sqrt{1 + \chi} \approx 1 + \tfrac12\chi$ to obtain $n(\omega) \approx 1 + \tfrac12\chi'(\omega)$ and $\kappa(\omega) \approx \tfrac12\chi''(\omega)$. Near resonance ($|\omega - \wnat| \ll \wnat$, $\gamma \ll \wnat$), show that $\kappa(\omega) \approx \dfrac{\omega_p^2}{4\wnat}\,\dfrac{\gamma/2}{(\omega - \wnat)^2 + (\gamma/2)^2}$ has $\mathrm{FWHM} = \gamma$, and locate the exact extrema of $n(\omega)$ at $\omega_\pm = \wnat \pm \gamma/2$.
+      (b) Test the accuracy of the dilute formula in the static limit ($\omega = 0$, $\chi_0 = \omega_p^2/\wnat^2$) by comparing $n_{\mathrm{exact}} = \sqrt{1 + \chi_0}$ against $n_{\mathrm{dil}} = 1 + \tfrac12\chi_0$ at three densities: $\chi_0 = 0.020$ (gas), $\chi_0 = 0.500$ (moderate), and $\chi_0 = 1.300$ (optical glass). Compute the percentage error $(n_{\mathrm{dil}} - n_{\mathrm{exact}})/n_{\mathrm{exact}}$ for each!
+    answer: >-
+      (a) Near resonance ($\delta = \omega - \wnat$), $\kappa(\delta) \approx \dfrac{\omega_p^2}{4\wnat}\,\dfrac{\gamma/2}{\delta^2 + (\gamma/2)^2}$ ($\mathrm{FWHM} = \gamma$) and $n(\delta) - 1 \approx -\dfrac{\omega_p^2}{4\wnat}\,\dfrac{\delta}{\delta^2 + (\gamma/2)^2}$, peaking at $\wnat - \gamma/2$ and troughing at $\wnat + \gamma/2$. (b) $\chi_0 = 0.020$: $1.0100$ vs $1.0100$ ($+0.005\%$); $\chi_0 = 0.500$: $1.2500$ vs $1.2247$ ($+2.06\%$); $\chi_0 = 1.300$: $1.6500$ vs $1.5166$ ($+8.80\%$ — fails in dense glass!).
+    solution:
+      - kind: law
+        text: >-
+          Lorentz susceptibility $\chi(\omega) = \omega_p^2/(\wnat^2 - \omega^2 - \ii\gamma\omega)$, complex index $\tilde{n} = \sqrt{1 + \chi}$, and binomial expansion $\sqrt{1 + \chi} = 1 + \tfrac12\chi - \tfrac18\chi^2 + \dots$ valid for $|\chi| \ll 1$.
+      - kind: manipulation
+        text: >-
+          (a) **Dilute near-resonance forms ($\delta \equiv \omega - \wnat$, $\wnat^2 - \omega^2 \approx -2\wnat\delta$, $\gamma\omega \approx \gamma\wnat$):**
+          From $\tilde{n} \approx 1 + \tfrac12(\chi' + \ii\chi'')$:
+          - Imaginary part: $\kappa(\delta) \approx \dfrac{1}{2}\chi''(\delta) \approx \dfrac{1}{2}\,\dfrac{\omega_p^2\gamma\wnat}{4\wnat^2\delta^2 + \gamma^2\wnat^2} = \dfrac{\omega_p^2}{4\wnat}\,\dfrac{\gamma/2}{\delta^2 + (\gamma/2)^2}$.
+            Half-maximum occurs at $\delta^2 = (\gamma/2)^2 \implies \delta = \pm\gamma/2$, giving exact $\mathrm{FWHM} = \gamma$!
+          - Real part: $n(\delta) - 1 \approx \dfrac{1}{2}\chi'(\delta) \approx -\dfrac{\omega_p^2}{4\wnat}\,\dfrac{\delta}{\delta^2 + (\gamma/2)^2}$.
+            Setting $\dfrac{\mathrm{d}}{\mathrm{d}\delta}\!\left(\dfrac{\delta}{\delta^2 + (\gamma/2)^2}\right) = \dfrac{(\gamma/2)^2 - \delta^2}{[\delta^2 + (\gamma/2)^2]^2} = 0$ yields $\delta = \pm\gamma/2$, so $n(\omega)$ peaks at $\omega_- = \wnat - \gamma/2$ and hits its minimum at $\omega_+ = \wnat + \gamma/2$!
+      - kind: substitution
+        text: >-
+          (b) **Error map of $n_{\mathrm{dil}} = 1 + \tfrac12\chi_0$ versus $n_{\mathrm{exact}} = \sqrt{1 + \chi_0}$:**
+          - **$\chi_0 = 0.020$ (gas):** $n_{\mathrm{exact}} = \sqrt{1.020} = 1.00995$, $n_{\mathrm{dil}} = 1.01000$, error $= +0.005\%$ (virtually exact — notice the neglected term $\chi_0^2/8 = 5 \times 10^{-5}$!).
+          - **$\chi_0 = 0.500$ (moderate):** $n_{\mathrm{exact}} = \sqrt{1.500} = 1.22474$, $n_{\mathrm{dil}} = 1.25000$, error $= \dfrac{0.02526}{1.22474} = +2.06\%$.
+          - **$\chi_0 = 1.300$ (BK7 glass):** $n_{\mathrm{exact}} = \sqrt{2.300} = 1.51658$, $n_{\mathrm{dil}} = 1.65000$, error $= \dfrac{0.13342}{1.51658} = +8.80\%$!
+      - kind: reasoning
+        text: >-
+          Because the binomial truncation error grows as $\chi^2/8$, the dilute formula $n \approx 1 + \chi/2$ is outstanding for gases ($\chi \ll 1$, error $< 0.01\%$) but overestimates $n$ by nearly $9\%$ in solid glass ($\chi \sim 1.3$)! For liquids and solids, always use the exact square root $\tilde{n} = \sqrt{1 + \chi}$.
+      - kind: result
+        text: >-
+          (a) $\kappa(\delta)$ is a Lorentzian of $\mathrm{FWHM} = \gamma$, and $n(\omega)$ extrema lie at $\wnat \pm \gamma/2$; (b) dilute errors: $+0.005\%$ ($\chi_0 = 0.02$), $+2.06\%$ ($\chi_0 = 0.50$), $+8.80\%$ ($\chi_0 = 1.30$).
+
+  - id: W-33.1-06
+    level: mid
+    qualitative: true
+    objectives: [OBJ-33.1-3]
+    prompt: >-
+      **Reading $n(\omega)$ and $\kappa(\omega)$ cold — and why neither $v_{\mathrm{p}} > c$ nor $v_{\mathrm{g}} > c$ breaks causality:**
+      (a) Divide a single-resonance Lorentz plot ($n(\omega)$ and $\kappa(\omega)$ versus $\omega$) into four physical regions: (1) $\omega \ll \wnat$, (2) $\omega \lesssim \wnat - \gamma/2$, (3) $|\omega - \wnat| < \gamma/2$, and (4) $\omega > \wnat + \gamma/2$. State for each region whether dispersion is normal or anomalous, whether $n > 1$ or $n < 1$, and whether absorption is weak or strong.
+      (b) Explain clearly why **both** $v_{\mathrm{p}} > c$ (in Region 4 where $n < 1$) **and** $v_{\mathrm{g}} > c$ or even $v_{\mathrm{g}} < 0$ (inside Region 3's anomalous band where $\omega\,\mathrm{d}n/\mathrm{d}\omega$ is large and negative!) occur in real media without ever violating special relativity!
+    answer: >-
+      (a) (1) $\omega \ll \wnat$: normal ($\mathrm{d}n/\mathrm{d}\omega > 0$), $n > 1$, weak absorption; (2) approaching $\wnat - \gamma/2$: steep normal dispersion, $n > 1$ rising to peak, moderate absorption; (3) $|\omega - \wnat| < \gamma/2$: anomalous dispersion ($\mathrm{d}n/\mathrm{d}\omega < 0$), $n$ plunges across $1$, strong Lorentzian absorption peak; (4) $\omega > \wnat + \gamma/2$: normal dispersion again ($\mathrm{d}n/\mathrm{d}\omega > 0$), $n < 1$ rising toward $1^-$, weak absorption. (b) $v_{\mathrm{p}} > c$ tracks an unmodulated infinite sine wave carrying zero information; inside an anomalous band, strong reshaping/absorption invalidates $v_{\mathrm{g}}$ as signal speed — true causal information rides on a sharp turn-on **front**, whose $\omega \to \infty$ Fourier components see $n(\infty) = 1$ and propagate strictly at $c$ (Sommerfeld–Brillouin theorem)!
+    solution:
+      - kind: law
+        text: >-
+          Normal dispersion $\mathrm{d}n/\mathrm{d}\omega > 0$, anomalous dispersion $\mathrm{d}n/\mathrm{d}\omega < 0$, phase velocity $v_{\mathrm{p}} = c/n$, group velocity $v_{\mathrm{g}} = c/(n + \omega\,\mathrm{d}n/\mathrm{d}\omega)$, and high-frequency limit $\lim_{\omega \to \infty} \tilde{n}(\omega) = 1$.
+      - kind: reasoning
+        text: >-
+          (a) **Four regions of the Lorentz curve:**
+          - **(1) Low-frequency transparent window ($\omega \ll \wnat$):** $\mathrm{d}n/\mathrm{d}\omega > 0$ (normal), $n > 1$ gently rising, $\kappa \approx 0$ (transparent — visible light in glass!).
+          - **(2) Lower resonance wing ($\omega \lesssim \wnat - \gamma/2$):** $\mathrm{d}n/\mathrm{d}\omega > 0$ (steep normal), $n > 1$ climbs to its maximum at $\wnat - \gamma/2$, $\kappa$ begins rising.
+          - **(3) Anomalous absorption band ($|\omega - \wnat| < \gamma/2$):** $\mathrm{d}n/\mathrm{d}\omega < 0$ (**anomalous**), $n$ plunges from its peak through $1$ down to its trough ($n < 1$), while $\kappa(\omega)$ peaks sharply at $\wnat$ (opaque!).
+          - **(4) High-frequency flank ($\omega > \wnat + \gamma/2$):** $\mathrm{d}n/\mathrm{d}\omega > 0$ (**normal** again!), $n < 1$ rises smoothly toward $1^-$ as $\omega \to \infty$, and $\kappa \to 0$ (X-rays in matter / radio in plasma!).
+          (b) **Why causality is never broken:**
+          - **Superluminal $v_{\mathrm{p}} > c$ (Region 4):** A pure monochromatic wave extends from $t = -\infty$ to $+\infty$ and carries zero new information; modulated packets travel at $v_{\mathrm{g}} < c$.
+          - **Superluminal or negative $v_{\mathrm{g}}$ (Region 3):** Inside the anomalous band, $\omega\,\mathrm{d}n/\mathrm{d}\omega$ is large and negative, so $n_{\mathrm{g}} = n + \omega\,\mathrm{d}n/\mathrm{d}\omega$ can drop below $1$ ($v_{\mathrm{g}} > c$) or turn negative ($v_{\mathrm{g}} < 0$)! However, in a strongly absorbing band, the pulse peak is severely reshaped by differential attenuation — the **leading tail** of a smooth analytic pulse already entered the medium earlier, so reshaping the peak forward does not transmit new information! Any genuinely new bit of information requires a non-analytic **turn-on front** (zero for $t < 0$, nonzero for $t > 0$). By Fourier's theorem (Module 04), a sharp front contains arbitrarily high frequencies ($\omega \to \infty$). Because bound electrons have finite inertia, they cannot respond instantaneously ($\lim_{\omega \to \infty} \chi(\omega) = 0 \implies n(\infty) = 1$), so the **front velocity** is identically $c$ — Sommerfeld and Brillouin's classic proof of optical causality!
+      - kind: result
+        text: >-
+          (a) Regions (1), (2), (4) are normal with weak/moderate loss ($n > 1$ in 1–2, $n < 1$ in 4); Region (3) ($|\omega - \wnat| < \gamma/2$) is anomalous with peak absorption; (b) neither $v_{\mathrm{p}} > c$ nor reshaped anomalous $v_{\mathrm{g}} > c$ carries new information — sharp causal fronts always travel at $v_{\mathrm{front}} = c/n(\infty) = c$.
+
+  - id: W-33.1-07
+    level: mid
+    objectives: [OBJ-33.1-5]
+    prompt: >-
+      **From lossless Lorentz to Sellmeier and Cauchy — and where Cauchy fails:**
+      (a) Start from a lossless single-UV-pole Lorentz medium $n^2(\omega) = 1 + \dfrac{\omega_p^2}{\wnat^2 - \omega^2}$. Substitute $\omega = 2\pi c/\lambda$ and $\wnat = 2\pi c/\lambda_0$ to derive the one-term Sellmeier equation $n^2(\lambda) = 1 + \dfrac{B_1\lambda^2}{\lambda^2 - C_1}$, identifying $B_1$ and $C_1$ explicitly.
+      (b) Expand the Sellmeier form for $\lambda^2 \gg C_1$ to derive Cauchy's two-term law $n(\lambda) \approx A + B/\lambda^2$ with $A = \sqrt{1 + B_1}$ and $B = B_1 C_1/(2A)$. For $B_1 = 1.250$ and $C_1 = 0.0120\,\mu\mathrm{m}^2$ ($\lambda_0 = \sqrt{C_1} = 0.1095\,\mu\mathrm{m}$), compare Sellmeier against Cauchy at $\lambda = 0.400\,\mu\mathrm{m}$ (visible violet) and at $\lambda = 0.200\,\mu\mathrm{m}$ (near-UV), explaining why Cauchy loses accuracy near the pole!
+    answer: >-
+      (a) $B_1 = \omega_p^2/\wnat^2$ and $C_1 = \lambda_0^2$. (b) $A = 1.5000$, $B = 5.00 \times 10^{-3}\,\mu\mathrm{m}^2$; at $0.400\,\mu\mathrm{m}$: $n_{\mathrm{Sell}} = 1.5334$ vs $n_{\mathrm{Cau}} = 1.5313$ ($-0.14\%$ error); at $0.200\,\mu\mathrm{m}$: $n_{\mathrm{Sell}} = 1.6691$ vs $n_{\mathrm{Cau}} = 1.6250$ ($-2.64\%$ error — nearly $20\times$ worse because $C_1/\lambda^2 = 0.30$ is no longer small!).
+    solution:
+      - kind: law
+        text: >-
+          Lossless Lorentz index $n^2(\omega) = 1 + \dfrac{\omega_p^2}{\wnat^2 - \omega^2}$, wavelength relation $\omega/\wnat = \lambda_0/\lambda$, and geometric/binomial expansions $(1 - u)^{-1} \approx 1 + u$ and $\sqrt{1 + \epsilon} \approx 1 + \tfrac12\epsilon$.
+      - kind: manipulation
+        text: >-
+          (a) **Deriving Sellmeier from Lorentz:**
+          Factor $\wnat^2$ out of the denominator and substitute $\omega/\wnat = \lambda_0/\lambda$:
+          $n^2(\lambda) = 1 + \dfrac{\omega_p^2/\wnat^2}{1 - (\omega/\wnat)^2} = 1 + \dfrac{\omega_p^2/\wnat^2}{1 - \lambda_0^2/\lambda^2} = 1 + \dfrac{(\omega_p^2/\wnat^2)\lambda^2}{\lambda^2 - \lambda_0^2} = 1 + \dfrac{B_1\lambda^2}{\lambda^2 - C_1}$,
+          identifying $B_1 \equiv \omega_p^2/\wnat^2$ (dimensionless oscillator strength) and $C_1 \equiv \lambda_0^2$ (squared UV resonance wavelength!).
+          (b) **Deriving Cauchy for $\lambda^2 \gg C_1$:**
+          Using $(1 - C_1/\lambda^2)^{-1} \approx 1 + C_1/\lambda^2$:
+          $n^2(\lambda) \approx 1 + B_1\left(1 + \dfrac{C_1}{\lambda^2}\right) = (1 + B_1)\left(1 + \dfrac{B_1 C_1}{(1 + B_1)\lambda^2}\right)$.
+          Taking the square root with $A \equiv \sqrt{1 + B_1}$ and $\sqrt{1 + \epsilon} \approx 1 + \tfrac12\epsilon$:
+          $n(\lambda) \approx A\left(1 + \dfrac{B_1 C_1}{2 A^2\lambda^2}\right) = A + \dfrac{B}{\lambda^2}, \qquad B = \dfrac{B_1 C_1}{2A}$.
+      - kind: substitution
+        text: >-
+          With $B_1 = 1.250$ and $C_1 = 0.0120\,\mu\mathrm{m}^2$:
+          - Cauchy parameters: $A = \sqrt{1 + 1.250} = 1.5000$, $\;B = \dfrac{(1.250)(0.0120)}{2(1.5000)} = 5.00 \times 10^{-3}\,\mu\mathrm{m}^2$.
+          - **At $\lambda = 0.400\,\mu\mathrm{m}$ ($\lambda^2 = 0.1600\,\mu\mathrm{m}^2$, $C_1/\lambda^2 = 0.075$):**
+            - Sellmeier: $n^2 = 1 + \dfrac{1.250(0.1600)}{0.1600 - 0.0120} = 2.35135 \implies n_{\mathrm{Sell}} = 1.5334$;
+            - Cauchy: $n_{\mathrm{Cau}} = 1.5000 + \dfrac{0.00500}{0.1600} = 1.5313$ (error $-0.0022$, or $-0.14\%$!).
+          - **At $\lambda = 0.200\,\mu\mathrm{m}$ ($\lambda^2 = 0.0400\,\mu\mathrm{m}^2$, $C_1/\lambda^2 = 0.300$):**
+            - Sellmeier: $n^2 = 1 + \dfrac{1.250(0.0400)}{0.0400 - 0.0120} = 2.78571 \implies n_{\mathrm{Sell}} = 1.6691$;
+            - Cauchy: $n_{\mathrm{Cau}} = 1.5000 + \dfrac{0.00500}{0.0400} = 1.6250$ (error $-0.0441$, or $-2.64\%$ — nearly $20\times$ larger!).
+      - kind: reasoning
+        text: >-
+          Cauchy drops $(C_1/\lambda^2)^2$ and higher powers: at $400\,\mathrm{nm}$, $(C_1/\lambda^2)^2 = 0.0056$ is tiny, so Cauchy works nicely across the visible; by $200\,\mathrm{nm}$, $(C_1/\lambda^2)^2 = 0.090$ is huge, so Cauchy systematically underpredicts the steep rise toward the UV pole (and fails completely in the IR where $n$ curves downward)!
+      - kind: result
+        text: >-
+          (a) $B_1 = \omega_p^2/\wnat^2$, $C_1 = \lambda_0^2$; (b) $A = 1.5000$, $B = 5.00 \times 10^{-3}\,\mu\mathrm{m}^2$; $0.400\,\mu\mathrm{m}$: $1.5334$ vs $1.5313$ ($-0.14\%$); $0.200\,\mu\mathrm{m}$: $1.6691$ vs $1.6250$ ($-2.64\%$).
+
+  - id: W-33.1-08
+    level: bagrut
+    objectives: [OBJ-33.1-6, OBJ-33.1-5]
+    prompt: >-
+      **Group-delay racer across fused silica, BK7, and SF11:** A narrowband $550\,\mathrm{nm}$ ($0.550\,\mu\mathrm{m}$) optical pulse and a single constant-phase crest enter three $L = 1.00\,\mathrm{m}$ optical-glass rods simultaneously ($c = 2.998 \times 10^8\,\mathrm{m\,s^{-1}}$):
+      - **Fused silica ($\mathrm{SiO_2}$):** $n = 1.4599$, $\mathrm{d}n/\mathrm{d}\lambda = -0.0422\,\mu\mathrm{m}^{-1}$;
+      - **Schott BK7:** $n = 1.5185$, $\mathrm{d}n/\mathrm{d}\lambda = -0.0503\,\mu\mathrm{m}^{-1}$;
+      - **Schott SF11:** $n = 1.7912$, $\mathrm{d}n/\mathrm{d}\lambda = -0.1919\,\mu\mathrm{m}^{-1}$.
+      (a) For each glass, compute the group index $n_{\mathrm{g}} = n - \lambda\,\mathrm{d}n/\mathrm{d}\lambda$, phase velocity $v_{\mathrm{p}} = c/n$, group velocity $v_{\mathrm{g}} = c/n_{\mathrm{g}}$, and the arrival-time lag $\Delta t = (n_{\mathrm{g}} - n)L/c$ (in $\mathrm{ps}$) of the pulse behind the phase crest.
+      (b) Compute the total pulse transit time $t_{\mathrm{g}} = n_{\mathrm{g}} L/c$ (in $\mathrm{ns}$) through each $1.00\,\mathrm{m}$ rod, rank the three glasses from fastest to slowest pulse arrival, and explain why fused silica's small $|\mathrm{d}n/\mathrm{d}\lambda|$ makes it the material of choice for long-haul optical fibers.
+    answer: >-
+      (a) Fused silica: $n_{\mathrm{g}} = 1.4831$, $v_{\mathrm{p}} = 2.054 \times 10^8\,\mathrm{m\,s^{-1}}$, $v_{\mathrm{g}} = 2.021 \times 10^8\,\mathrm{m\,s^{-1}}$, $\Delta t = 77.4\,\mathrm{ps}$; BK7: $n_{\mathrm{g}} = 1.5462$, $v_{\mathrm{p}} = 1.974 \times 10^8\,\mathrm{m\,s^{-1}}$, $v_{\mathrm{g}} = 1.939 \times 10^8\,\mathrm{m\,s^{-1}}$, $\Delta t = 92.3\,\mathrm{ps}$; SF11: $n_{\mathrm{g}} = 1.8967$, $v_{\mathrm{p}} = 1.674 \times 10^8\,\mathrm{m\,s^{-1}}$, $v_{\mathrm{g}} = 1.581 \times 10^8\,\mathrm{m\,s^{-1}}$, $\Delta t = 352\,\mathrm{ps}$. (b) $t_{\mathrm{g}}$: fused silica ($4.947\,\mathrm{ns}$, fastest!) $<$ BK7 ($5.157\,\mathrm{ns}$) $<$ SF11 ($6.327\,\mathrm{ns}$, slowest!).
+    solution:
+      - kind: law
+        text: >-
+          Group index $n_{\mathrm{g}} = n - \lambda\,\mathrm{d}n/\mathrm{d}\lambda$, velocities $v_{\mathrm{p}} = c/n$ and $v_{\mathrm{g}} = c/n_{\mathrm{g}}$, pulse transit time $t_{\mathrm{g}} = n_{\mathrm{g}} L/c$, and pulse-behind-crest lag $\Delta t = (n_{\mathrm{g}} - n)L/c$.
+      - kind: substitution
+        text: >-
+          Evaluating at $\lambda = 0.550\,\mu\mathrm{m}$, $L = 1.00\,\mathrm{m}$, $c = 2.998 \times 10^8\,\mathrm{m\,s^{-1}}$:
+          - **Fused silica:**
+            $n_{\mathrm{g}} - n = -(0.550)(-0.0422) = 0.0232 \implies n_{\mathrm{g}} = 1.4599 + 0.0232 = 1.4831$;
+            $v_{\mathrm{p}} = 2.054 \times 10^8\,\mathrm{m\,s^{-1}}$, $\;v_{\mathrm{g}} = 2.021 \times 10^8\,\mathrm{m\,s^{-1}}$;
+            $\Delta t = \dfrac{0.0232}{2.998 \times 10^8} = 77.4\,\mathrm{ps}$, $\;t_{\mathrm{g}} = \dfrac{1.4831}{2.998 \times 10^8} = 4.947\,\mathrm{ns}$.
+          - **Schott BK7:**
+            $n_{\mathrm{g}} - n = -(0.550)(-0.0503) = 0.0277 \implies n_{\mathrm{g}} = 1.5185 + 0.0277 = 1.5462$;
+            $v_{\mathrm{p}} = 1.974 \times 10^8\,\mathrm{m\,s^{-1}}$, $\;v_{\mathrm{g}} = 1.939 \times 10^8\,\mathrm{m\,s^{-1}}$;
+            $\Delta t = \dfrac{0.0277}{2.998 \times 10^8} = 92.3\,\mathrm{ps}$, $\;t_{\mathrm{g}} = \dfrac{1.5462}{2.998 \times 10^8} = 5.157\,\mathrm{ns}$.
+          - **Schott SF11:**
+            $n_{\mathrm{g}} - n = -(0.550)(-0.1919) = 0.1055 \implies n_{\mathrm{g}} = 1.7912 + 0.1055 = 1.8967$;
+            $v_{\mathrm{p}} = 1.674 \times 10^8\,\mathrm{m\,s^{-1}}$, $\;v_{\mathrm{g}} = 1.581 \times 10^8\,\mathrm{m\,s^{-1}}$;
+            $\Delta t = \dfrac{0.1055}{2.998 \times 10^8} = 352\,\mathrm{ps}$, $\;t_{\mathrm{g}} = \dfrac{1.8967}{2.998 \times 10^8} = 6.327\,\mathrm{ns}$.
+      - kind: reasoning
+        text: >-
+          Because fused silica's UV electronic resonances lie far deeper in the UV ($\lambda_{0,1} \approx 68\,\mathrm{nm}$) than SF11's ($\sim 250\,\mathrm{nm}$), silica exhibits both the lowest refractive index and the flattest dispersion slope $|\mathrm{d}n/\mathrm{d}\lambda|$ (over $4.5\times$ flatter than SF11!) — minimizing pulse distortion and scattering losses over transoceanic optical fibers!
+      - kind: result
+        text: >-
+          (a) Silica: $n_{\mathrm{g}} = 1.4831, \Delta t = 77.4\,\mathrm{ps}$; BK7: $n_{\mathrm{g}} = 1.5462, \Delta t = 92.3\,\mathrm{ps}$; SF11: $n_{\mathrm{g}} = 1.8967, \Delta t = 352\,\mathrm{ps}$; (b) fastest-to-slowest arrival: fused silica ($4.947\,\mathrm{ns}$) $<$ BK7 ($5.157\,\mathrm{ns}$) $<$ SF11 ($6.327\,\mathrm{ns}$).
+
+  - id: W-33.1-09
+    level: bagrut
+    qualitative: true
+    objectives: [OBJ-33.1-1, OBJ-33.1-3]
+    prompt: >-
+      **Blue skies, red sunsets, and grazing X-ray mirrors — two surprising payoffs of the Lorentz oscillator:**
+      (a) Air molecules ($\mathrm{N_2}$, $\mathrm{O_2}$) have deep-UV resonances ($\wnat \gg \omega_{\mathrm{vis}}$). Show from the Lorentz displacement $x_0(\omega) \approx (q_e E_0)/(m_e\wnat^2)$ far below resonance that the electron's acceleration scales as $|\ddot{x}_0| = \omega^2 |x_0| \propto \omega^2 E_0$. Accepting that an oscillating dipole radiates scattered power $P_{\mathrm{scat}} \propto |\ddot{x}_0|^2 \propto \omega^4 \propto \lambda^{-4}$ (**Rayleigh scattering**), compute the ratio of scattered power for blue ($450\,\mathrm{nm}$) versus red ($650\,\mathrm{nm}$) sunlight, and explain both the blue daytime sky and the crimson sunset!
+      (b) Now push the electromagnetic wave far **above** all atomic resonances (hard X-rays, $\omega \gg \wnat$, so $n \approx 1 - \omega_p^2/(2\omega^2) < 1$). Explain why an ordinary convex glass lens **diverges** X-rays instead of focusing them, and how X-ray space telescopes (like Chandra) focus X-rays using barrel-shaped grazing-incidence mirrors!
+    answer: >-
+      (a) Far below $\wnat$, $x_0$ is nearly independent of $\omega$, so $|\ddot{x}_0| = \omega^2|x_0| \propto \omega^2$ and $P_{\mathrm{scat}} \propto \omega^4 \propto \lambda^{-4}$; blue ($450\,\mathrm{nm}$) scatters $(650/450)^4 = 4.35\times$ more strongly than red ($650\,\mathrm{nm}$), painting the off-Sun sky blue while depleting blue from the long slant path of a sunset so the setting Sun looks red! (b) Because $n < 1$ for X-rays, the middle of a convex glass lens is optically **faster** than vacuum, advancing the central wavefront and **diverging** the beam; however, since vacuum is optically denser than metal ($1 > n$), X-rays striking smooth gold barrels at tiny grazing angles undergo **total external reflection** to a sharp focus!
+    solution:
+      - kind: law
+        text: >-
+          Lorentz displacement $x(t) = \dfrac{q_e E_0/m_e}{\wnat^2 - \omega^2 - \ii\gamma\omega}\,e^{-\ii\omega t}$, Larmor dipole radiation $P_{\mathrm{scat}} \propto |\ddot{x}|^2$, and high-frequency plasma index $n(\omega) \approx 1 - \omega_p^2/(2\omega^2) < 1$.
+      - kind: manipulation
+        text: >-
+          (a) **Rayleigh $\omega^4$ scaling far below resonance ($\omega \ll \wnat$):**
+          Dropping $-\omega^2 - \ii\gamma\omega$ relative to $\wnat^2$ gives a nearly frequency-independent displacement amplitude $|x_0| \approx \dfrac{e E_0}{m_e\wnat^2}$. Differentiating twice in time brings down $-\omega^2$:
+          $|\ddot{x}_0| = \omega^2 |x_0| \approx \dfrac{e E_0}{m_e\wnat^2}\,\omega^2 \propto \omega^2$.
+          Since radiated dipole power scales as $|\ddot{x}_0|^2$:
+          $P_{\mathrm{scat}}(\lambda) \propto \omega^4 = \left(\dfrac{2\pi c}{\lambda}\right)^4 \propto \dfrac{1}{\lambda^4}$.
+      - kind: substitution
+        text: >-
+          Comparing blue ($\lambda_{\mathrm{blue}} = 450\,\mathrm{nm}$) with red ($\lambda_{\mathrm{red}} = 650\,\mathrm{nm}$):
+          $\dfrac{P_{\mathrm{scat}}(450\,\mathrm{nm})}{P_{\mathrm{scat}}(650\,\mathrm{nm})} = \left(\dfrac{650}{450}\right)^4 = \left(\dfrac{13}{9}\right)^4 = (1.4444)^4 = 4.35$!
+      - kind: reasoning
+        text: >-
+          - **Daytime sky & red sunset:** Looking away from the Sun, you see sunlight re-radiated sideways by air molecules — enriched more than $4\times$ in blue over red! At sunset, direct sunlight traverses a vastly thicker slant column of atmosphere: blue is preferentially scattered out of the direct line of sight, leaving the long-wavelength reds and oranges to reach your eye!
+          - **X-ray lenses vs grazing mirrors ($n < 1$):** For visible light ($n > 1$), a convex lens slows the center of a wavefront more than the edges, curving the wavefront inward to a focus. For X-rays ($n = 1 - \delta < 1$, $\delta \sim 10^{-5}$), the thicker glass center **advances** the wavefront slightly faster than vacuum, weakly **diverging** the beam (and absorbing it)! Instead, because vacuum has a higher index than gold ($1 > 1 - \delta$), X-rays skimming a nested paraboloid–hyperboloid gold mirror at grazing angles $\theta_{\mathrm{graze}} < \sqrt{2\delta} \sim 0.5^\circ$ experience **total external reflection** (Module 35!), focusing X-rays cleanly onto detectors in orbit!
+      - kind: result
+        text: >-
+          (a) $P_{\mathrm{scat}} \propto \omega^4 \propto \lambda^{-4}$ scatters $450\,\mathrm{nm}$ blue $4.35\times$ more strongly than $650\,\mathrm{nm}$ red (blue sky sideways, red sunset head-on); (b) $n < 1$ makes convex lenses diverge X-rays while enabling total external reflection in grazing-incidence X-ray telescopes.
+
+  - id: W-33.1-10
+    level: bagrut
+    objectives: [OBJ-33.1-1, OBJ-33.1-6]
+    prompt: >-
+      **Redeeming Module 14's material dispersion sketch and measuring pulsar distances through interstellar plasma:**
+      (a) In the lossless limit ($\gamma \to 0$) of a single-resonance Lorentz medium, write $c^2 k^2 = \omega^2\left(1 + \dfrac{\omega_p^2}{\wnat^2 - \omega^2}\right)$. Show that real propagating $k(\omega)$ exists on **two** distinct branches — a lower optical branch ($0 < \omega < \wnat$) and an upper plasma-like branch ($\omega > \sqrt{\wnat^2 + \omega_p^2}$) — separated by a **forbidden stop-band** $\wnat < \omega < \sqrt{\wnat^2 + \omega_p^2}$ where $n^2 < 0$ (redeeming Module 14's material dispersion sketch!).
+      (b) In the ionized interstellar medium ($\wnat = 0$, free electron density $N = 3.0 \times 10^4\,\mathrm{m^{-3}}$), compute the plasma frequency $f_p = \dfrac{1}{2\pi}\sqrt{\dfrac{N e^2}{\varepsilon_0 m_e}}$ (in $\mathrm{kHz}$; use $e^2/(\varepsilon_0 m_e) = 3183\,\mathrm{m^3\,s^{-2}}$). A radio pulsar at distance $L = 3.09 \times 10^{19}\,\mathrm{m}$ ($1.0\,\mathrm{kpc}$) emits a broadband pulse detected at $f_1 = 400\,\mathrm{MHz}$ and $f_2 = 800\,\mathrm{MHz}$. Using $n_{\mathrm{g}}(f) = 1/n(f) = (1 - f_p^2/f^2)^{-1/2} \approx 1 + \dfrac{f_p^2}{2 f^2}$ for $f \gg f_p$, compute which frequency arrives **first** and the arrival delay $\Delta t = t_{\mathrm{g}}(f_1) - t_{\mathrm{g}}(f_2)$ (in $\mathrm{ms}$, $c = 2.998 \times 10^8\,\mathrm{m\,s^{-1}}$)!
+    answer: >-
+      (a) $n^2(\omega) = \dfrac{\wnat^2 + \omega_p^2 - \omega^2}{\wnat^2 - \omega^2} > 0$ for $0 < \omega < \wnat$ (lower branch, $k \to \infty$ as $\omega \to \wnat^-$) and $\omega > \sqrt{\wnat^2 + \omega_p^2}$ (upper branch, approaching $\omega = ck$ as $\omega \to \infty$), with a stop-band ($n^2 < 0$, evanescent) on $\wnat < \omega < \sqrt{\wnat^2 + \omega_p^2}$. (b) $f_p = 1.56\,\mathrm{kHz}$; $800\,\mathrm{MHz}$ arrives **first**, ahead of $400\,\mathrm{MHz}$ by $\Delta t = 584\,\mathrm{ms}$!
+    solution:
+      - kind: law
+        text: >-
+          Lossless Lorentz dispersion $c^2 k^2/\omega^2 = n^2(\omega) = 1 + \omega_p^2/(\wnat^2 - \omega^2)$, interstellar plasma $n_{\mathrm{g}}(f) = (1 - f_p^2/f^2)^{-1/2} \approx 1 + f_p^2/(2 f^2)$ ($f \gg f_p$), and pulse travel time $t_{\mathrm{g}}(f) = n_{\mathrm{g}}(f)L/c$.
+      - kind: manipulation
+        text: >-
+          (a) **Two propagating branches and the stop-band ($\gamma \to 0$):**
+          Combine fractions:
+          $n^2(\omega) = 1 + \dfrac{\omega_p^2}{\wnat^2 - \omega^2} = \dfrac{(\wnat^2 + \omega_p^2) - \omega^2}{\wnat^2 - \omega^2}$.
+          Check the sign of numerator and denominator across $\omega$:
+          - **$0 < \omega < \wnat$ (lower branch):** both numerator and denominator $> 0 \implies n^2 > 1$ (real $k$ rising smoothly from slope $c/n(0)$ and bending flat toward $\omega = \wnat$ as $k \to \infty$!).
+          - **$\wnat < \omega < \sqrt{\wnat^2 + \omega_p^2}$ (forbidden stop-band):** numerator $> 0$ while denominator $< 0 \implies n^2 < 0$ (purely imaginary $k$, evanescent wave — zero propagation!).
+          - **$\omega > \sqrt{\wnat^2 + \omega_p^2}$ (upper branch):** both numerator and denominator $< 0 \implies 0 < n^2 < 1$ (real $k$ starting at $k = 0$ with horizontal tangent at $\omega = \sqrt{\wnat^2 + \omega_p^2}$ and asymptotically approaching the light line $\omega = ck$ from above!).
+          This reproduces Module 14's material dispersion sketch point for point!
+          (b) **Pulsar arrival delay for $f \gg f_p$:**
+          $t_{\mathrm{g}}(f) = \dfrac{L}{c}\left(1 + \dfrac{f_p^2}{2 f^2}\right) \implies \Delta t = t_{\mathrm{g}}(f_1) - t_{\mathrm{g}}(f_2) = \dfrac{L f_p^2}{2 c}\left(\dfrac{1}{f_1^2} - \dfrac{1}{f_2^2}\right) > 0$.
+          Because $t_{\mathrm{g}}(f)$ decreases with $f$, the **higher frequency ($800\,\mathrm{MHz}$)** travels faster ($v_{\mathrm{g}}$ closer to $c$) and arrives **first**!
+      - kind: substitution
+        text: >-
+          - Interstellar plasma frequency ($N = 3.0 \times 10^4\,\mathrm{m^{-3}}$):
+            $\omega_p = \sqrt{(3183\,\mathrm{m^3\,s^{-2}})(3.0 \times 10^4\,\mathrm{m^{-3}})} = \sqrt{9.549 \times 10^7} = 9772\,\mathrm{rad\,s^{-1}}$;
+            $f_p = \dfrac{9772}{2\pi} = 1555\,\mathrm{Hz} = 1.56\,\mathrm{kHz}$ ($f_p^2 = 2.419 \times 10^6\,\mathrm{Hz}^2$).
+          - Vacuum light travel time: $\dfrac{L}{c} = \dfrac{3.09 \times 10^{19}\,\mathrm{m}}{2.998 \times 10^8\,\mathrm{m\,s^{-1}}} = 1.031 \times 10^{11}\,\mathrm{s}$.
+          - Frequency factor: $\dfrac{1}{(4.00 \times 10^8)^2} - \dfrac{1}{(8.00 \times 10^8)^2} = \dfrac{0.75}{1.60 \times 10^{17}} = 4.688 \times 10^{-18}\,\mathrm{Hz}^{-2}$.
+          - Delay: $\Delta t = \dfrac{1}{2}(1.031 \times 10^{11}\,\mathrm{s})(2.419 \times 10^6\,\mathrm{Hz}^2)(4.688 \times 10^{-18}\,\mathrm{Hz}^{-2}) = 0.584\,\mathrm{s} = 584\,\mathrm{ms}$!
+          (Radio astronomers measure $\Delta t$ across frequencies to map free-electron distances across the Milky Way!)
+      - kind: result
+        text: >-
+          (a) Propagating branches on $0 < \omega < \wnat$ and $\omega > \sqrt{\wnat^2 + \omega_p^2}$, with stop-band on $\wnat < \omega < \sqrt{\wnat^2 + \omega_p^2}$; (b) $f_p = 1.56\,\mathrm{kHz}$, $800\,\mathrm{MHz}$ arrives $584\,\mathrm{ms}$ ahead of $400\,\mathrm{MHz}$.
+
+challenge:
+  - id: W-33.1-c1
+    stars: 1
+    objectives: [OBJ-33.1-5, OBJ-33.1-6]
+    prompt: >-
+      **Two-resonance fused silica and the zero-dispersion wavelength of optical telecom fibers:** Modern global internet traffic rides on picosecond light pulses through fused silica ($\mathrm{SiO_2}$) fibers, where Module 14's Gaussian pulse-broadening rate is controlled by the group-velocity dispersion (GVD) parameter $\beta_2 \equiv \mathrm{d}^2 k/\mathrm{d}\omega^2$.
+      (a) Starting from $k(\omega) = n(\omega)\omega/c$, $n_{\mathrm{g}} = n - \lambda\,\mathrm{d}n/\mathrm{d}\lambda$, and $\lambda = 2\pi c/\omega$, derive both exact expressions
+      $$\beta_2 \equiv \frac{\mathrm{d}^2 k}{\mathrm{d}\omega^2} = \frac{1}{c}\left(2\frac{\mathrm{d}n}{\mathrm{d}\omega} + \omega\frac{\mathrm{d}^2 n}{\mathrm{d}\omega^2}\right) = \frac{\lambda^3}{2\pi c^2}\,\frac{\mathrm{d}^2 n}{\mathrm{d}\lambda^2},$$
+      verify $[\beta_2] = \mathrm{s^2\,m^{-1}}$, and prove $\dfrac{\mathrm{d}n_{\mathrm{g}}}{\mathrm{d}\lambda} = -\lambda\,\dfrac{\mathrm{d}^2 n}{\mathrm{d}\lambda^2}$ — showing that $\beta_2 = 0$ occurs precisely where $n_{\mathrm{g}}(\lambda)$ hits its minimum!
+      (b) Model fused silica across the transparent window $\lambda_{\mathrm{UV}} \ll \lambda \ll \lambda_{\mathrm{IR}}$ with one effective electronic UV pole ($B_{\mathrm{UV}} = 1.104$, $\lambda_{\mathrm{UV}} = 0.0891\,\mu\mathrm{m}$) and one vibrational IR pole ($B_{\mathrm{IR}} = 0.8975$, $\lambda_{\mathrm{IR}} = 9.90\,\mu\mathrm{m}$):
+      $$n^2(\lambda) = 1 + \frac{B_{\mathrm{UV}}\lambda^2}{\lambda^2 - \lambda_{\mathrm{UV}}^2} + \frac{B_{\mathrm{IR}}\lambda^2}{\lambda^2 - \lambda_{\mathrm{IR}}^2}.$$
+      Expand to leading order in $\lambda_{\mathrm{UV}}^2/\lambda^2 \ll 1$ and $\lambda^2/\lambda_{\mathrm{IR}}^2 \ll 1$ to obtain $n(\lambda) \approx n_0 + \dfrac{A_{\mathrm{UV}}}{2 n_0\lambda^2} - \dfrac{A_{\mathrm{IR}}}{2 n_0}\lambda^2$ (with $n_0 = \sqrt{1 + B_{\mathrm{UV}}}$, $A_{\mathrm{UV}} = B_{\mathrm{UV}}\lambda_{\mathrm{UV}}^2$, $A_{\mathrm{IR}} = B_{\mathrm{IR}}/\lambda_{\mathrm{IR}}^2$). Show why the UV pole gives **positive** curvature ($\mathrm{d}^2 n/\mathrm{d}\lambda^2 > 0$) while the IR pole gives **negative** curvature ($\mathrm{d}^2 n/\mathrm{d}\lambda^2 < 0$), derive the closed-form crossover wavelength $\lambda_{\mathrm{ZD}} = (3 A_{\mathrm{UV}}/A_{\mathrm{IR}})^{1/4}$, and evaluate it numerically (also noting how higher-order IR/square-root terms refine it to silica's exact $\lambda_{\mathrm{ZD}} = 1.27\,\mu\mathrm{m}$!).
+      (c) Check the two single-pole limits ($B_{\mathrm{IR}} \to 0$ and $B_{\mathrm{UV}} \to 0$) and connect $\beta_2(\lambda_{\mathrm{ZD}}) = 0$ to Module 14's Gaussian pulse spreading $\sigma_t(z) = \sigma_{t0}\sqrt{1 + [|\beta_2|z/(2\sigma_{t0}^2)]^2}$ and to why modern optical telecom networks operate specifically in the $1.31\,\mu\mathrm{m}$ and $1.55\,\mu\mathrm{m}$ bands (Module 49!).
+    answer: >-
+      (a) $\dfrac{\mathrm{d}k}{\mathrm{d}\omega} = \dfrac{n_{\mathrm{g}}}{c}$, $\dfrac{\mathrm{d}n_{\mathrm{g}}}{\mathrm{d}\lambda} = -\lambda\dfrac{\mathrm{d}^2 n}{\mathrm{d}\lambda^2}$, and $\beta_2 = \dfrac{1}{c}\left(2\dfrac{\mathrm{d}n}{\mathrm{d}\omega} + \omega\dfrac{\mathrm{d}^2 n}{\mathrm{d}\omega^2}\right) = \dfrac{\lambda^3}{2\pi c^2}\dfrac{\mathrm{d}^2 n}{\mathrm{d}\lambda^2}$ ($[\beta_2] = \mathrm{s^2\,m^{-1}}$), vanishing right at the minimum of $n_{\mathrm{g}}(\lambda)$. (b) $\dfrac{\mathrm{d}^2 n}{\mathrm{d}\lambda^2} \approx \dfrac{3 A_{\mathrm{UV}}}{n_0\lambda^4} - \dfrac{A_{\mathrm{IR}}}{n_0}$: UV gives $+$, IR gives $-$, crossing zero at $\lambda_{\mathrm{ZD}} = (3 A_{\mathrm{UV}}/A_{\mathrm{IR}})^{1/4} = 1.30\,\mu\mathrm{m}$ (exact two-pole root: $1.27\,\mu\mathrm{m}$!). (c) $B_{\mathrm{IR}} \to 0 \implies \lambda_{\mathrm{ZD}} \to \infty$ (no crossover!); $B_{\mathrm{UV}} \to 0 \implies \lambda_{\mathrm{ZD}} \to 0$; at $1.31\,\mu\mathrm{m}$, $\beta_2 \approx 0$ eliminates first-order pulse broadening ($L_{\mathrm{D}} \to \infty$), while at $1.55\,\mu\mathrm{m}$ (minimum fiber loss!) silica's small $\beta_2 < 0$ is cancelled by waveguide dispersion or dispersion-shifted fibers!
+    solution:
+      - kind: law
+        text: >-
+          Wavenumber $k(\omega) = n(\omega)\omega/c$, group index $n_{\mathrm{g}} = c\,\mathrm{d}k/\mathrm{d}\omega = n - \lambda\,\mathrm{d}n/\mathrm{d}\lambda$, wavelength $\lambda = 2\pi c/\omega$ ($\mathrm{d}\lambda/\mathrm{d}\omega = -\lambda^2/(2\pi c)$), and GVD parameter $\beta_2 \equiv \mathrm{d}^2 k/\mathrm{d}\omega^2$.
+      - kind: manipulation
+        text: >-
+          (a) **Exact GVD identities:**
+          Differentiating $k(\omega) = n(\omega)\omega/c$ twice with respect to $\omega$:
+          $\dfrac{\mathrm{d}k}{\mathrm{d}\omega} = \dfrac{1}{c}\left(n + \omega\dfrac{\mathrm{d}n}{\mathrm{d}\omega}\right) = \dfrac{n_{\mathrm{g}}}{c}$,
+          $\beta_2 = \dfrac{\mathrm{d}^2 k}{\mathrm{d}\omega^2} = \dfrac{1}{c}\left(2\dfrac{\mathrm{d}n}{\mathrm{d}\omega} + \omega\dfrac{\mathrm{d}^2 n}{\mathrm{d}\omega^2}\right)$.
+          To switch to $\lambda$, differentiate $n_{\mathrm{g}} = n - \lambda\,\mathrm{d}n/\mathrm{d}\lambda$ directly with respect to $\lambda$:
+          $\dfrac{\mathrm{d}n_{\mathrm{g}}}{\mathrm{d}\lambda} = \dfrac{\mathrm{d}n}{\mathrm{d}\lambda} - \left(\dfrac{\mathrm{d}n}{\mathrm{d}\lambda} + \lambda\dfrac{\mathrm{d}^2 n}{\mathrm{d}\lambda^2}\right) = -\lambda\dfrac{\mathrm{d}^2 n}{\mathrm{d}\lambda^2}$!
+          Now apply the chain rule $\dfrac{\mathrm{d}}{\mathrm{d}\omega} = \dfrac{\mathrm{d}\lambda}{\mathrm{d}\omega}\dfrac{\mathrm{d}}{\mathrm{d}\lambda} = -\dfrac{\lambda^2}{2\pi c}\dfrac{\mathrm{d}}{\mathrm{d}\lambda}$ to $\dfrac{n_{\mathrm{g}}}{c}$:
+          $\beta_2 = \dfrac{1}{c}\dfrac{\mathrm{d}n_{\mathrm{g}}}{\mathrm{d}\lambda}\dfrac{\mathrm{d}\lambda}{\mathrm{d}\omega} = \dfrac{1}{c}\left(-\lambda\dfrac{\mathrm{d}^2 n}{\mathrm{d}\lambda^2}\right)\left(-\dfrac{\lambda^2}{2\pi c}\right) = \dfrac{\lambda^3}{2\pi c^2}\dfrac{\mathrm{d}^2 n}{\mathrm{d}\lambda^2}$!
+          Because $\mathrm{d}n_{\mathrm{g}}/\mathrm{d}\lambda = -\lambda\,\mathrm{d}^2 n/\mathrm{d}\lambda^2$ changes from negative (short $\lambda$) to positive (long $\lambda$) right where $\mathrm{d}^2 n/\mathrm{d}\lambda^2 = 0$, the zero-dispersion wavelength is simultaneously the **minimum of $n_{\mathrm{g}}(\lambda)$** (fastest pulse velocity in the fiber!).
+          (b) **Two-resonance fused silica expansion ($\lambda_{\mathrm{UV}} \ll \lambda \ll \lambda_{\mathrm{IR}}$):**
+          - UV term: $\dfrac{B_{\mathrm{UV}}}{1 - \lambda_{\mathrm{UV}}^2/\lambda^2} \approx B_{\mathrm{UV}} + \dfrac{B_{\mathrm{UV}}\lambda_{\mathrm{UV}}^2}{\lambda^2} = B_{\mathrm{UV}} + \dfrac{A_{\mathrm{UV}}}{\lambda^2}$;
+          - IR term: $\dfrac{B_{\mathrm{IR}}\lambda^2}{-\lambda_{\mathrm{IR}}^2(1 - \lambda^2/\lambda_{\mathrm{IR}}^2)} \approx -\dfrac{B_{\mathrm{IR}}}{\lambda_{\mathrm{IR}}^2}\lambda^2 = -A_{\mathrm{IR}}\lambda^2$.
+          Thus $n^2(\lambda) \approx n_0^2 + \dfrac{A_{\mathrm{UV}}}{\lambda^2} - A_{\mathrm{IR}}\lambda^2$ ($n_0 \equiv \sqrt{1 + B_{\mathrm{UV}}}$). Taking $\sqrt{\phantom{x}}$ for small dispersive terms:
+          $n(\lambda) \approx n_0 + \dfrac{A_{\mathrm{UV}}}{2 n_0\lambda^2} - \dfrac{A_{\mathrm{IR}}}{2 n_0}\lambda^2$.
+          Differentiating twice with respect to $\lambda$:
+          - First derivative: $\dfrac{\mathrm{d}n}{\mathrm{d}\lambda} \approx -\dfrac{A_{\mathrm{UV}}}{n_0\lambda^3} - \dfrac{A_{\mathrm{IR}}}{n_0}\lambda < 0$ (normal dispersion across the whole window!).
+          - Second derivative: $\dfrac{\mathrm{d}^2 n}{\mathrm{d}\lambda^2} \approx +\dfrac{3 A_{\mathrm{UV}}}{n_0\lambda^4} - \dfrac{A_{\mathrm{IR}}}{n_0}$!
+          The UV pole bends $n(\lambda)$ **concave up** ($+3 A_{\mathrm{UV}}/(n_0\lambda^4) > 0$, dominating at visible/short $\lambda$), while the IR pole bends $n(\lambda)$ **concave down** ($-A_{\mathrm{IR}}/n_0 < 0$, dominating at longer near-IR $\lambda$)! Setting $\mathrm{d}^2 n/\mathrm{d}\lambda^2 = 0$:
+          $\dfrac{3 A_{\mathrm{UV}}}{\lambda_{\mathrm{ZD}}^4} = A_{\mathrm{IR}} \implies \lambda_{\mathrm{ZD}} = \left(\dfrac{3 A_{\mathrm{UV}}}{A_{\mathrm{IR}}}\right)^{1/4} = \left(\dfrac{3 B_{\mathrm{UV}}}{B_{\mathrm{IR}}}\lambda_{\mathrm{UV}}^2\lambda_{\mathrm{IR}}^2\right)^{1/4}$!
+      - kind: units
+        text: >-
+          $[\beta_2] = \left[\dfrac{\lambda^3}{c^2}\dfrac{\mathrm{d}^2 n}{\mathrm{d}\lambda^2}\right] = \dfrac{\mathrm{m^3}}{(\mathrm{m^2\,s^{-2}})(\mathrm{m^2})} = \dfrac{\mathrm{s^2}}{\mathrm{m}} = \mathrm{s^2\,m^{-1}}$ (matching $[\mathrm{d}^2 k/\mathrm{d}\omega^2] = \mathrm{m^{-1}\,s^2}$, commonly quoted in $\mathrm{ps^2\,km^{-1}}$!).
+      - kind: substitution
+        text: >-
+          With $B_{\mathrm{UV}} = 1.104$, $\lambda_{\mathrm{UV}} = 0.0891\,\mu\mathrm{m}$ and $B_{\mathrm{IR}} = 0.8975$, $\lambda_{\mathrm{IR}} = 9.90\,\mu\mathrm{m}$:
+          - $A_{\mathrm{UV}} = (1.104)(0.0891)^2 = 8.765 \times 10^{-3}\,\mu\mathrm{m}^2$;
+          - $A_{\mathrm{IR}} = \dfrac{0.8975}{(9.90)^2} = 9.157 \times 10^{-3}\,\mu\mathrm{m}^{-2}$;
+          - Leading-order crossover: $\lambda_{\mathrm{ZD}} = \left(\dfrac{3(8.765 \times 10^{-3})}{9.157 \times 10^{-3}}\right)^{1/4} = (2.872)^{1/4} = 1.302\,\mu\mathrm{m} \approx 1.30\,\mu\mathrm{m}$!
+          Including the next IR series term ($-A_{\mathrm{IR}}\lambda^4/\lambda_{\mathrm{IR}}^2$) and exact $n'' = [(n^2)'' - 2(n')^2]/(2n)$ shifts the exact two-pole zero slightly downward from $1.30\,\mu\mathrm{m}$ to **$\lambda_{\mathrm{ZD}} = 1.27\,\mu\mathrm{m}$** — matching real fused silica to three significant figures!
+      - kind: limit
+        text: >-
+          (c) **Single-pole limits and telecom engineering:**
+          - **No IR resonance ($B_{\mathrm{IR}} \to 0 \implies A_{\mathrm{IR}} \to 0$):** $\lambda_{\mathrm{ZD}} \to \infty$ — a UV-only glass stays concave up ($\beta_2 > 0$) forever and **never** has a zero-dispersion wavelength! The IR Si–O lattice vibration is strictly essential!
+          - **No UV resonance ($B_{\mathrm{UV}} \to 0 \implies A_{\mathrm{UV}} \to 0$):** $\lambda_{\mathrm{ZD}} \to 0$ — curvature stays strictly negative everywhere.
+          - **Connection to Module 14 and telecom bands ($1.31 / 1.55\,\mu\mathrm{m}$):** In Module 14, a Gaussian pulse of initial width $\sigma_{t0}$ broadens over fiber length $z$ as $\sigma_t(z) = \sigma_{t0}\sqrt{1 + (z/L_{\mathrm{D}})^2}$ with $L_{\mathrm{D}} = 2\sigma_{t0}^2/|\beta_2|$. At $1.31\,\mu\mathrm{m}$ (the O-band, right next to $\lambda_{\mathrm{ZD}} = 1.27\,\mu\mathrm{m}$), $|\beta_2| \to 0$ sends $L_{\mathrm{D}} \to \infty$, keeping ultra-short pulses crisp over tens of kilometres! Meanwhile, silica's **minimum optical loss** ($\alpha \approx 0.2\,\mathrm{dB\,km^{-1}}$) occurs at $1.55\,\mu\mathrm{m}$ (the C-band, where Rayleigh $\lambda^{-4}$ scattering meets the IR absorption tail): in standard silica fibers $\beta_2 \approx -20\,\mathrm{ps^2\,km^{-1}} < 0$ (bulk silica $-28\,\mathrm{ps^2\,km^{-1}}$) is cancelled either by waveguide geometry (dispersion-shifted fibers) or by periodic dispersion-compensating fiber segments — previewing Module 49!
+      - kind: result
+        text: >-
+          (a) $\beta_2 = \dfrac{1}{c}(2n_\omega + \omega n_{\omega\omega}) = \dfrac{\lambda^3}{2\pi c^2}\dfrac{\mathrm{d}^2 n}{\mathrm{d}\lambda^2}$ ($[\beta_2] = \mathrm{s^2\,m^{-1}}$), $\mathrm{d}n_{\mathrm{g}}/\mathrm{d}\lambda = -\lambda\,\mathrm{d}^2 n/\mathrm{d}\lambda^2$; (b) UV gives $+$, IR gives $-$, yielding $\lambda_{\mathrm{ZD}} = (3 A_{\mathrm{UV}}/A_{\mathrm{IR}})^{1/4} = 1.30\,\mu\mathrm{m}$ (exact two-pole root: $1.27\,\mu\mathrm{m}$); (c) both UV and IR poles are needed for the crossover, explaining the $1.31\,\mu\mathrm{m}$ zero-dispersion and $1.55\,\mu\mathrm{m}$ minimum-loss telecom bands!
+    source:
+      name: 'MIT 8.03SC Physics III: Vibrations and Waves (OpenCourseWare)'
+      year: 2016
+      problem: 'Unit III, Lectures 14–15: Dispersion in Dielectrics, Group Velocity, and Zero-Dispersion Optical Fibers'
+      url: 'https://ocw.mit.edu/courses/8-03sc-physics-iii-vibrations-and-waves-fall-2016/'
+      verified: '2026-12-05'
+      adapted: true
+
+  - id: W-33.1-c2
+    stars: 2
+    objectives: [OBJ-33.1-1, OBJ-33.1-4, OBJ-33.1-6]
+    prompt: >-
+      **Electromagnetic-Waves Capstone Synthesis (Chapters 31–33) and the Dense-Medium Local-Field Correction:**
+      (a) **Chapters 31–32 vacuum chain:** Starting from benchtop electrical constants $\mu_0 = 4\pi \times 10^{-7}\,\mathrm{H\,m^{-1}}$ and $\varepsilon_0 = 8.854 \times 10^{-12}\,\mathrm{F\,m^{-1}}$, compute the electromagnetic wave speed $c = 1/\sqrt{\mu_0\varepsilon_0}$. A monochromatic $\lambda_0 = 550\,\mathrm{nm}$ laser beam in vacuum carries irradiance $I = 500\,\mathrm{W\,m^{-2}}$: compute its frequency $f$, vacuum peak fields $E_{0,\mathrm{vac}}$ and $B_{0,\mathrm{vac}}$, and the normal radiation pressure $P_{\mathrm{rad}} = (1 + R)I/c$ on a perfect absorber ($R = 0$) versus a perfect mirror ($R = 1$).
+      (b) **Chapter 33 entry into Schott BK7:** The $500\,\mathrm{W\,m^{-2}}$, $550\,\mathrm{nm}$ beam enters an anti-reflection-coated Schott BK7 glass block ($n = 1.5185$, $n_{\mathrm{g}} = 1.5462$, $100\%$ power transmission) at normal incidence. Compute the in-glass frequency $f_{\mathrm{glass}}$, wavelength $\lambda_{\mathrm{glass}}$, phase velocity $v_{\mathrm{p}}$, group velocity $v_{\mathrm{g}}$, and in-glass field amplitudes $E_{0,\mathrm{glass}}$ and $B_{0,\mathrm{glass}}$.
+      (c) **Dense-medium local field (Lorentz–Lorenz / Clausius–Mossotti):** In a dense isotropic dielectric like BK7, each bound electron feels not merely the macroscopic field $\mathbf{E}$, but the **local field** $\mathbf{E}_{\mathrm{loc}} = \mathbf{E} + \dfrac{\mathbf{P}}{3\varepsilon_0}$ from its polarized neighbours. Substitute $\mathbf{E}_{\mathrm{loc}}$ into the bound-electron equation $m_e(\wnat^2 - \omega^2 - \ii\gamma\omega)\mathbf{x} = q_e\mathbf{E}_{\mathrm{loc}}$ (with $\mathbf{P} = N q_e\mathbf{x} = \varepsilon_0\chi\mathbf{E}$) to prove that (1) the susceptibility keeps the **exact same Lorentzian form** with a downward-shifted effective resonance $\omega_{\mathrm{eff}}^2 = \wnat^2 - \omega_p^2/3$, and (2) $\dfrac{\tilde{n}^2 - 1}{\tilde{n}^2 + 2} = \dfrac{\omega_p^2/3}{\wnat^2 - \omega^2 - \ii\gamma\omega}$. Finally, quantify the redshift $\omega_{\mathrm{eff}}/\wnat$ and compare the dilute-field static index $\sqrt{1 + \omega_p^2/\wnat^2}$ against the local-field static index for a dilute gas ($\omega_p/\wnat = 0.20$) versus dense glass ($\omega_p/\wnat = 1.00$), checking the $N \to 0$ limit!
+    answer: >-
+      (a) $c = 2.998 \times 10^8\,\mathrm{m\,s^{-1}}$, $f = 5.451 \times 10^{14}\,\mathrm{Hz}$, $E_{0,\mathrm{vac}} = 614\,\mathrm{V\,m^{-1}}$, $B_{0,\mathrm{vac}} = 2.05\,\mu\mathrm{T}$; radiation pressure $P_{\mathrm{abs}} = 1.67\,\mu\mathrm{Pa}$ ($R = 0$) vs $P_{\mathrm{mir}} = 3.34\,\mu\mathrm{Pa}$ ($R = 1$). (b) In BK7: $f_{\mathrm{glass}} = 5.451 \times 10^{14}\,\mathrm{Hz}$ (invariant!), $\lambda_{\mathrm{glass}} = 362.2\,\mathrm{nm}$, $v_{\mathrm{p}} = 1.974 \times 10^8\,\mathrm{m\,s^{-1}}$, $v_{\mathrm{g}} = 1.939 \times 10^8\,\mathrm{m\,s^{-1}}$, $E_{0,\mathrm{glass}} = 498\,\mathrm{V\,m^{-1}}$, $B_{0,\mathrm{glass}} = 2.52\,\mu\mathrm{T}$. (c) $\chi(\omega) = \dfrac{\omega_p^2}{\omega_{\mathrm{eff}}^2 - \omega^2 - \ii\gamma\omega}$ with $\omega_{\mathrm{eff}}^2 = \wnat^2 - \omega_p^2/3$ and $\dfrac{\tilde{n}^2 - 1}{\tilde{n}^2 + 2} = \dfrac{\omega_p^2/3}{\wnat^2 - \omega^2 - \ii\gamma\omega}$; at $\omega_p/\wnat = 0.20$ (gas): $\omega_{\mathrm{eff}}/\wnat = 0.993$ ($n = 1.0198$ vs $1.0201$, $0.03\%$ shift!); at $\omega_p/\wnat = 1.00$ (dense glass): $\omega_{\mathrm{eff}}/\wnat = 0.8165$ ($18.4\%$ redshift!) and $n$ jumps $+11.8\%$ from $1.414$ to $1.581$!
+    solution:
+      - kind: law
+        text: >-
+          Chapters 31–33 chain: $c = 1/\sqrt{\mu_0\varepsilon_0}$ (Ch. 31), $I = \tfrac12 c\varepsilon_0 n E_0^2$, $B_0 = n E_0/c$, $P_{\mathrm{rad}} = (1 + R)I/c$ (Ch. 32), $f_{\mathrm{in}} = f_{\mathrm{out}}$, $\lambda = \lambda_0/n$, $v_{\mathrm{p}} = c/n$, $v_{\mathrm{g}} = c/n_{\mathrm{g}}$, and Lorentz local field $\mathbf{E}_{\mathrm{loc}} = \mathbf{E} + \mathbf{P}/(3\varepsilon_0)$ (Ch. 33).
+      - kind: substitution
+        text: >-
+          (a) **Chapters 31–32 vacuum chain ($I = 500\,\mathrm{W\,m^{-2}}$, $\lambda_0 = 550\,\mathrm{nm}$):**
+          - $c = \dfrac{1}{\sqrt{(4\pi \times 10^{-7})(8.854 \times 10^{-12})}} = 2.998 \times 10^8\,\mathrm{m\,s^{-1}}$;
+          - $f = \dfrac{c}{\lambda_0} = \dfrac{2.998 \times 10^8}{5.50 \times 10^{-7}} = 5.451 \times 10^{14}\,\mathrm{Hz}$;
+          - $E_{0,\mathrm{vac}} = \sqrt{\dfrac{2I}{c\varepsilon_0}} = \sqrt{(753.5\,\Omega)(500\,\mathrm{W\,m^{-2}})} = \sqrt{3.767 \times 10^5} = 613.8 \approx 614\,\mathrm{V\,m^{-1}}$;
+          - $B_{0,\mathrm{vac}} = \dfrac{E_{0,\mathrm{vac}}}{c} = \dfrac{613.8}{2.998 \times 10^8} = 2.047 \times 10^{-6}\,\mathrm{T} = 2.05\,\mu\mathrm{T}$;
+          - Radiation pressure: absorber ($R = 0$) $P_{\mathrm{abs}} = \dfrac{500}{2.998 \times 10^8} = 1.67\,\mu\mathrm{Pa}$; mirror ($R = 1$) $P_{\mathrm{mir}} = 2 P_{\mathrm{abs}} = 3.34\,\mu\mathrm{Pa}$.
+          (b) **Chapter 33 entry into Schott BK7 ($n = 1.5185$, $n_{\mathrm{g}} = 1.5462$, $\sqrt{n} = 1.2323$):**
+          - $f_{\mathrm{glass}} = f = 5.451 \times 10^{14}\,\mathrm{Hz}$ (strictly invariant across the boundary!);
+          - $\lambda_{\mathrm{glass}} = \dfrac{\lambda_0}{n} = \dfrac{550\,\mathrm{nm}}{1.5185} = 362.2\,\mathrm{nm}$;
+          - $v_{\mathrm{p}} = \dfrac{c}{n} = \dfrac{2.998 \times 10^8}{1.5185} = 1.974 \times 10^8\,\mathrm{m\,s^{-1}}$;
+          - $v_{\mathrm{g}} = \dfrac{c}{n_{\mathrm{g}}} = \dfrac{2.998 \times 10^8}{1.5462} = 1.939 \times 10^8\,\mathrm{m\,s^{-1}}$ (pulses lag crests by $1.8\%$!);
+          - $E_{0,\mathrm{glass}} = \dfrac{E_{0,\mathrm{vac}}}{\sqrt{n}} = \dfrac{613.8}{1.2323} = 498\,\mathrm{V\,m^{-1}}$, $\;B_{0,\mathrm{glass}} = B_{0,\mathrm{vac}}\sqrt{n} = (2.047)(1.2323) = 2.52\,\mu\mathrm{T}$ (check: $\tfrac12 c\varepsilon_0 n E_{0,\mathrm{glass}}^2 = 500\,\mathrm{W\,m^{-2}}$!).
+      - kind: manipulation
+        text: >-
+          (c) **Dense-medium local-field derivation (Lorentz–Lorenz / Clausius–Mossotti):**
+          Substitute $\mathbf{E}_{\mathrm{loc}} = \mathbf{E} + \dfrac{\mathbf{P}}{3\varepsilon_0}$ into $m_e(\wnat^2 - \omega^2 - \ii\gamma\omega)\mathbf{x} = q_e\mathbf{E}_{\mathrm{loc}}$ and multiply both sides by $N q_e/m_e$ (using $\mathbf{P} = N q_e\mathbf{x}$ and $\omega_p^2 = N e^2/(\varepsilon_0 m_e)$):
+          $(\wnat^2 - \omega^2 - \ii\gamma\omega)\mathbf{P} = \varepsilon_0\omega_p^2\left(\mathbf{E} + \dfrac{\mathbf{P}}{3\varepsilon_0}\right) = \varepsilon_0\omega_p^2\mathbf{E} + \dfrac{\omega_p^2}{3}\mathbf{P}$.
+          Move the $\mathbf{P}$ term to the left-hand side:
+          $\left[\left(\wnat^2 - \dfrac{\omega_p^2}{3}\right) - \omega^2 - \ii\gamma\omega\right]\mathbf{P} = \varepsilon_0\omega_p^2\mathbf{E}$.
+          Dividing by $\varepsilon_0\mathbf{E}$ gives the exact susceptibility:
+          $\chi(\omega) = \dfrac{\omega_p^2}{\omega_{\mathrm{eff}}^2 - \omega^2 - \ii\gamma\omega}, \qquad \omega_{\mathrm{eff}}^2 \equiv \wnat^2 - \dfrac{\omega_p^2}{3}$!
+          Now form $\dfrac{\tilde{n}^2 - 1}{\tilde{n}^2 + 2} = \dfrac{\chi}{\chi + 3}$ (since $\tilde{n}^2 = 1 + \chi$):
+          $\dfrac{\tilde{n}^2 - 1}{\tilde{n}^2 + 2} = \dfrac{\omega_p^2}{\omega_p^2 + 3(\wnat^2 - \omega_p^2/3 - \omega^2 - \ii\gamma\omega)} = \dfrac{\omega_p^2/3}{\wnat^2 - \omega^2 - \ii\gamma\omega}$ — the celebrated **Lorentz–Lorenz / Clausius–Mossotti equation**!
+      - kind: substitution
+        text: >-
+          **Quantifying when the dilute-field formula fails ($\omega = 0$):**
+          - **Dilute gas ($\omega_p/\wnat = 0.20$, $\omega_p^2/\wnat^2 = 0.0400$):**
+            $\omega_{\mathrm{eff}}/\wnat = \sqrt{1 - 0.0400/3} = 0.9933$ (only $0.67\%$ redshift!);
+            Dilute-field $n = \sqrt{1 + 0.0400} = 1.01980$ vs local-field $\chi(0) = 0.0400/0.98667 = 0.04054 \implies n = \sqrt{1.04054} = 1.02007$ (difference just $+0.026\%$!).
+          - **Dense glass ($\omega_p/\wnat = 1.00$, $\omega_p^2/\wnat^2 = 1.000$):**
+            $\omega_{\mathrm{eff}}/\wnat = \sqrt{1 - 1/3} = \sqrt{2/3} = 0.8165$ (a dramatic $18.4\%$ downward redshift!);
+            Dilute-field $n = \sqrt{1 + 1.000} = 1.4142$ vs local-field $\chi(0) = 1.000/(2/3) = 1.500 \implies n = \sqrt{2.500} = 1.5811$ (a $+11.8\%$ jump — straight into real optical-glass territory!).
+      - kind: limit
+        text: >-
+          **Dilute limit ($N \to 0 \implies \omega_p \to 0$):** $\omega_{\mathrm{eff}}^2 = \wnat^2 - \omega_p^2/3 \to \wnat^2$, $\tilde{n}^2 + 2 \to 3$, and Lorentz–Lorenz collapses identically to the dilute formula $\tilde{n}^2 - 1 \approx \omega_p^2/(\wnat^2 - \omega^2 - \ii\gamma\omega)$! Crucially, even in dense BK7 glass where the quantitative local-field shift is large, the **mathematical shape** of $\chi(\omega)$ (and therefore of the Sellmeier equation!) survives completely intact — every fitted Sellmeier pole $\sqrt{C_i}$ simply measures the dense-medium shifted resonance $\omega_{\mathrm{eff}}$!
+      - kind: result
+        text: >-
+          (a) $c = 2.998 \times 10^8\,\mathrm{m\,s^{-1}}$, $f = 5.451 \times 10^{14}\,\mathrm{Hz}$, $E_{0,\mathrm{vac}} = 614\,\mathrm{V\,m^{-1}}$, $B_{0,\mathrm{vac}} = 2.05\,\mu\mathrm{T}$, $P_{\mathrm{abs}} = 1.67\,\mu\mathrm{Pa}$, $P_{\mathrm{mir}} = 3.34\,\mu\mathrm{Pa}$; (b) BK7: $f = 5.451 \times 10^{14}\,\mathrm{Hz}$, $\lambda = 362.2\,\mathrm{nm}$, $v_{\mathrm{p}} = 1.974 \times 10^8\,\mathrm{m\,s^{-1}}$, $v_{\mathrm{g}} = 1.939 \times 10^8\,\mathrm{m\,s^{-1}}$, $E_0 = 498\,\mathrm{V\,m^{-1}}$, $B_0 = 2.52\,\mu\mathrm{T}$; (c) $\omega_{\mathrm{eff}}^2 = \wnat^2 - \omega_p^2/3$ and $(\tilde{n}^2 - 1)/(\tilde{n}^2 + 2) = (\omega_p^2/3)/(\wnat^2 - \omega^2 - \ii\gamma\omega)$, giving $0.03\%$ shift at $\omega_p/\wnat = 0.20$ vs $18.4\%$ redshift and $+11.8\%$ jump in $n$ ($1.414 \to 1.581$) at $\omega_p/\wnat = 1.00$.
+    source:
+      name: 'MIT 8.03SC Physics III: Vibrations and Waves (OpenCourseWare)'
+      year: 2016
+      problem: 'Unit III, Lectures 13–15: Electromagnetic Waves in Matter, Clausius–Mossotti Local Field, and Electromagnetic-Waves Synthesis'
+      url: 'https://ocw.mit.edu/courses/8-03sc-physics-iii-vibrations-and-waves-fall-2016/'
+      verified: '2026-12-05'
+      adapted: true

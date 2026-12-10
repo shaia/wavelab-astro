@@ -1,7 +1,7 @@
 /**
  * Standing wave on a finite string as the sum of two counter-propagating travelling waves,
  * across fixed-fixed, fixed-free, and free-free boundary conditions, above its live
- * kinetic/potential total-energy cycle (lesson 11.1, figure fig-11-1a).
+ * kinetic/potential total-energy cycle (lesson 9.1, figure fig-9-1a).
  *
  * String parameters: L = 1.0 m, T = 4.0 N, mu = 0.01 kg/m => v = sqrt(T / mu) = 20.0 m/s.
  *
@@ -39,7 +39,7 @@ export interface StandingWaveSumProps {
   tasks?: StandingWaveSumTaskId[];
 }
 
-const DEFAULT_FIG_ID = 'fig-11-1a';
+const DEFAULT_FIG_ID = 'fig-9-1a';
 const L_STR = 1.0; // m
 const TENSION = 4.0; // N
 const MU = 0.01; // kg/m

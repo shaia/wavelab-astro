@@ -1,6 +1,6 @@
 /**
  * Fresnel amplitude and power reflection coefficients vs angle of incidence
- * (lesson 18.1, figure fig-18-1a).
+ * (lesson 34.1, figure fig-34-1a).
  *
  * Non-magnetic lossless planar interface (mu = mu_0), course / Hecht sign convention:
  *   - r_s = (n1 cos theta1 - n2 cos theta2) / (n1 cos theta1 + n2 cos theta2),  t_s = 1 + r_s
@@ -9,7 +9,7 @@
  *   - Brewster's angle: theta_B = arctan(n2 / n1) where r_p = 0, R_p = 0, T_p = 1.
  *
  * Top panel: power reflectance R_s(theta_1) and R_p(theta_1) in percent across [0, 90 deg],
- * vertical marker at theta_B, shaded TIR region beyond theta_c in internal mode ("TIR — Mod. 19"),
+ * vertical marker at theta_B, shaded TIR region beyond theta_c in internal mode ("TIR — Mod. 35"),
  * and live cursor dots at theta1Deg.
  * Bottom panel: signed real amplitude coefficients r_s(theta_1) and r_p(theta_1) in [-1, +1]
  * below critical (showing r_p = 0 at theta_B and the 0 vs pi phase flip between external and
@@ -48,7 +48,7 @@ export interface FresnelExplorerProps {
   tasks?: FresnelExplorerTaskId[];
 }
 
-const DEFAULT_FIG_ID = 'fig-18-1a';
+const DEFAULT_FIG_ID = 'fig-34-1a';
 const DEG = Math.PI / 180;
 const SAMPLES = 360;
 
@@ -96,7 +96,7 @@ const TEXT = {
     xAxis: 'incident angle θ₁ (°)',
     topYAxis: 'R (%)',
     botYAxis: 'r',
-    tirLabel: 'TIR — Mod. 19',
+    tirLabel: 'TIR — Mod. 35',
     tirAmpCue: '|r| = 1 (complex phase)',
     phaseTag: (isTir: boolean, rsRe: number, rpRe: number, tsRe: number) => {
       if (isTir) return 'TIR: |r_s| = |r_p| = 1';
@@ -129,7 +129,7 @@ const TEXT = {
     xAxis: `זווית פגיעה ${iso('θ₁ (°)')}`,
     topYAxis: iso('R (%)'),
     botYAxis: iso('r'),
-    tirLabel: 'החזרה מלאה — מודול 19',
+    tirLabel: 'החזרה מלאה — מודול 35',
     tirAmpCue: `${iso('|r| = 1')} (פאזה מרוכבת)`,
     phaseTag: (isTir: boolean, rsRe: number, rpRe: number, tsRe: number) => {
       if (isTir) return `החזרה מלאה: ${iso('|r_s| = |r_p| = 1')}`;

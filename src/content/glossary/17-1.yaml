@@ -47,3 +47,17 @@
     en: 'The shallower depth $d_{\mathrm{app}} = d\,(n_{\mathrm{obs}}/n_{\mathrm{med}})$ (in the paraxial limit) at which a submerged object appears when viewed across a planar interface due to rays bending away from the normal upon exiting a denser medium.'
     he: 'העומק הרדוד יותר $d_{\mathrm{app}} = d\,(n_{\mathrm{obs}}/n_{\mathrm{med}})$ (בגבול הפרקסיאלי) שבו נראה עצם שקוע כשצופים בו מבעד לגבול מישורי, עקב שבירת הקרניים הרחק מהאנך ביציאה מתווך צפוף יותר.'
   lesson: '17.1'
+- id: refractive-index
+  term: { en: refractive index, he: מקדם שבירה }
+  symbol: 'n'
+  definition:
+    en: 'The ratio $n(\omega) = c / v_{\mathrm{p}}$ of vacuum light speed to phase velocity in a medium (Module 33 derives it as the real part of $\tilde{n} = n + \ii\kappa = \sqrt{1 + \chi}$), shortening the wavelength to $\lambda = \lambda_0 / n$ while frequency stays unchanged.'
+    he: 'היחס $n(\omega) = c / v_{\mathrm{p}}$ בין מהירות האור בריק למהירות הפאזה בתווך (מודול 33 גוזר אותו כחלק הממשי של $\tilde{n} = n + \ii\kappa = \sqrt{1 + \chi}$), המקצר את אורך הגל ל-$\lambda = \lambda_0 / n$ בעוד התדירות נשארת ללא שינוי.'
+  lesson: '17.1'
+- id: wave-vector
+  term: { en: wave vector, he: וקטור גל }
+  symbol: '\mathbf{k}'
+  definition:
+    en: 'The 3-D vector $\mathbf{k} = (2\pi/\lambda)\hat{\mathbf{k}}$ pointing perpendicular to the wavefronts in the direction of phase propagation, with magnitude equal to the wavenumber $k = 2\pi/\lambda$.'
+    he: 'הווקטור התלת-ממדי $\mathbf{k} = (2\pi/\lambda)\hat{\mathbf{k}}$ המצביע במאונך לחזיתות הגל בכיוון התקדמות הפאזה, וגודלו שווה למספר הגל $k = 2\pi/\lambda$.'
+  lesson: '17.1'

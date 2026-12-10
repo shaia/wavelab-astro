@@ -1,6 +1,6 @@
 /**
  * Reflection, refraction, Fresnel equations, total internal reflection, and evanescent waves
- * (Part VI: Modules 17, 18, and 19).
+ * (refraction in geometrical optics, Module 17; Fresnel and TIR in the electromagnetic-waves part, Modules 34 and 35).
  *
  * Model specification:
  * - System: monochromatic plane EM wave meeting a planar interface between homogeneous, isotropic,
@@ -13,7 +13,7 @@
  *     r_s = (n1 cos(theta1) - n2 cos(theta2)) / (n1 cos(theta1) + n2 cos(theta2)),  t_s = 1 + r_s
  *     r_p = (n2 cos(theta1) - n1 cos(theta2)) / (n2 cos(theta1) + n1 cos(theta2)),  t_p = 2 n1 cos(theta1) / (n2 cos(theta1) + n1 cos(theta2))
  *   At normal incidence: r_p(0) = -r_s(0) = (n2 - n1) / (n1 + n2), while r_s(0) = (n1 - n2) / (n1 + n2)
- *   matches Module 10's `junctionCoefficients(n1, n2)` identically.
+ *   matches Module 11's `junctionCoefficients(n1, n2)` identically.
  * - Branch convention: q_j = n_j cos(theta_j) = sqrt(n_j^2 - n_1^2 sin^2(theta_1)) chooses the
  *   branch with Im(q_j) > 0, or Im(q_j) == 0 and Re(q_j) >= 0, so transmitted waves decay as z -> +inf
  *   under exp(i(k_z z - omega t)).
@@ -238,7 +238,7 @@ export function apparentDepthParaxial(realDepth: number, nMedium: number, nObser
   return realDepth * (nObserver / nMedium);
 }
 
-/* ------------------------------------------- Module 18: Fresnel equations & Brewster */
+/* ------------------------------------------- Module 34: Fresnel equations & Brewster */
 
 /**
  * Complex s-polarization (TE) amplitude reflection coefficient (Hecht/course convention):
@@ -336,7 +336,7 @@ export function reflectedPolarizationDegree(n1: IndexInput, n2: IndexInput, thet
   return Math.abs(rs - rp) / sum;
 }
 
-/* ------------------------------------------- Module 19: TIR, evanescent decay & FTIR */
+/* ------------------------------------------- Module 35: TIR, evanescent decay & FTIR */
 
 /**
  * Evanescent field 1/e amplitude penetration depth [m]:

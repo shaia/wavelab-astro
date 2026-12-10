@@ -11,6 +11,11 @@ from, how numbers are verified, the two reviews, and the order of work.
 WaveLab lives in the sibling repo `../wavelab` (`C:\development\courses\wavelab`). For module
 `NN-slug`:
 
+**Numbering.** This site follows HUJI 77305 and renumbered WaveLab's modules
+([huji-77305-alignment.md](huji-77305-alignment.md)). WaveLab's `NN` is the *old* number: translate it
+with `src/lib/renumber-v2.json` (old → new) before naming any file, id or cross-reference here, and
+translate every "Module NN" inside ported text the same way.
+
 | What | Where in WaveLab |
 |---|---|
 | Lesson text, objectives (frontmatter) | `content/en/<part>/NN-slug.md`, `content/he/<part>/NN-slug.md` |

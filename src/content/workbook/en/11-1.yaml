@@ -1,5 +1,6 @@
-# Lesson 11.1 workbook (Standing waves: boundaries quantize).
-# Challenge problems are adapted from MIT 8.03SC Physics III: Vibrations and Waves (OCW, Fall 2016).
+# Lesson 11.1 workbook (Impedance: what decides how much comes back).
+# Practice items adapt WaveLab's problem set (content/en/waves/10-impedance-problems.md);
+# challenge problems are adapted from MIT 8.03SC Physics III: Vibrations and Waves (OCW, Fall 2016).
 # Ids, levels, qualitative flags, objectives and solution step kinds match the Hebrew workbook identically.
 lang: en
 lesson: '11.1'
@@ -9,430 +10,433 @@ practice:
     qualitative: true
     objectives: [OBJ-11.1-1]
     prompt: >-
-      Two sinusoidal travelling waves of equal amplitude $A$, wavenumber $k$, and angular frequency $\omega$ propagate in opposite directions along an ideal taut string in the course convention: $y(x, t) = \Real\!\left[A e^{\ii(kx - \omega t)} - A e^{\ii(-kx - \omega t)}\right]$.
-      (a) Derive $y(x, t) = 2A\sin(kx)\sin(\omega t)$ algebraically using complex exponentials, and locate all nodes and antinodes on $x \ge 0$.
-      (b) Using the pointwise phasor sum at fixed $x$, explain why adjacent nodes are separated by $\lambda/2$ (not $\lambda$), why every point between two adjacent nodes oscillates strictly in phase while points across a node oscillate $180^\circ$ out of phase, and what changes physically if the two travelling amplitudes are unequal ($A_+ > A_- > 0$).
+      A semi-infinite taut string occupies $x \ge 0$ under tension $T$ and linear mass density $\mu$. You hold the end $x = 0$ and move your hand smoothly up and down so that only a pure right-moving wave $y(x, t) = f(x - vt)$ exists on the string.
+      (a) Starting from $y_t = -v y_x$ and the transverse tension force on the string at $x = 0$, show that the transverse force your hand must supply is $F(t) = Z\,y_t(0, t)$ with $Z = \sqrt{T\mu} = \mu v = T/v$, and express the SI unit of $Z$ in base units.
+      (b) Explain in one clear sentence each why your hand's force is in phase with its **velocity** (like a viscous dashpot) rather than its displacement (like a spring), what that implies about the cycle-averaged work your hand performs, and where that energy goes given that the ideal string has zero friction.
     answer: >-
-      (a) $y(x, t) = 2A\sin(kx)\sin(\omega t)$, with nodes at $x_m = m\lambda/2$ ($m = 0, 1, 2, \dots$) and antinodes at $x_m = (m + \tfrac12)\lambda/2$ of peak amplitude $2A$. (b) The relative phasor angle $2kx - \pi$ advances by $2\pi$ every $\Delta x = \lambda/2$, repeating cancellation twice per wavelength; $\sin(kx)$ keeps one sign inside each loop and flips sign across each node; if $A_+ > A_-$, the sum splits into a pure standing wave of amplitude $2A_-$ plus a right-moving travelling wave of amplitude $A_+ - A_-$, so the minima never reach zero (partial standing wave with minimum amplitude $A_+ - A_-$ and maximum $A_+ + A_-$).
+      (a) $F = -T y_x(0, t) = (T/v) y_t(0, t) = Z\,y_t(0, t)$ with $Z = \sqrt{T\mu}$ and SI units $\mathrm{N/(m\,s^{-1})} = \mathrm{kg\,s^{-1}}$. (b) Because $y_t = -v y_x$ locks slope directly to velocity, $F$ is strictly in phase with $y_t$, so your hand does positive average work $\bar P = \langle F y_t \rangle = Z\langle y_t^2 \rangle > 0$ every cycle; instead of turning into heat, that energy radiates away toward $x \to +\infty$ as a travelling wave and never returns.
     solution:
       - kind: law
         text: >-
-          By linearity of the wave equation, counter-propagating harmonic waves superpose pointwise as $y(x, t) = \Real\!\left[(A_+ e^{\ii kx} - A_- e^{-\ii kx})e^{-\ii\omega t}\right]$.
+          For small slopes ($|y_x| \ll 1$), the string to the right of $x = 0$ pulls your hand vertically with $F_{\mathrm{string}} = +T y_x(0, t)$, so your hand must apply the opposite force $F(t) = -T y_x(0, t)$. On a pure right-mover $y(x, t) = f(x - vt)$, the chain rule gives $y_t = -v y_x$ with $v = \sqrt{T/\mu}$.
       - kind: manipulation
         text: >-
-          (a) Setting $A_+ = A_- = A$ and factoring out $e^{-\ii\omega t}$:
-          $A(e^{\ii kx} - e^{-\ii kx})e^{-\ii\omega t} = 2\ii A\sin(kx)e^{-\ii\omega t}$.
-          Since $\Real[\ii(\cos\omega t - \ii\sin\omega t)] = \sin(\omega t)$, we obtain:
-          $y(x, t) = 2A\sin(kx)\sin(\omega t)$.
-          Nodes satisfy $\sin(kx) = 0 \implies k x_m = m\pi \implies x_m = \dfrac{m\pi}{k} = m\dfrac{\lambda}{2}$ ($m = 0, 1, 2, \dots$).
-          Antinodes satisfy $|\sin(kx)| = 1 \implies k x_m = \left(m + \dfrac{1}{2}\right)\pi \implies x_m = \left(m + \dfrac{1}{2}\right)\dfrac{\lambda}{2}$, reaching peak amplitude $2A$.
-          For unequal amplitudes ($A_+ > A_-$), rewrite $A_+ = (A_+ - A_-) + A_-$:
-          $y(x, t) = (A_+ - A_-)\cos(kx - \omega t) + 2A_-\sin(kx)\sin(\omega t)$ — a right-moving travelling wave riding on top of a standing wave!
+          (a) Solving $y_t = -v y_x$ for $y_x = -y_t/v$ and substituting into $F = -T y_x$:
+          $F(t) = -T\left(-\dfrac{y_t(0, t)}{v}\right) = \dfrac{T}{v}\,y_t(0, t) = Z\,y_t(0, t)$.
+          Using $v = \sqrt{T/\mu}$ gives three equivalent forms of the impedance:
+          $Z = \dfrac{T}{v} = \dfrac{T}{\sqrt{T/\mu}} = \sqrt{T\mu} = \mu\sqrt{\dfrac{T}{\mu}} = \mu v$.
+      - kind: units
+        text: >-
+          $[Z] = [F]/[y_t] = \dfrac{\mathrm{N}}{\mathrm{m\,s^{-1}}} = \dfrac{\mathrm{kg\,m\,s^{-2}}}{\mathrm{m\,s^{-1}}} = \mathrm{kg\,s^{-1}}$ (checking $[\sqrt{T\mu}] = \sqrt{(\mathrm{kg\,m\,s^{-2}})(\mathrm{kg\,m^{-1}})} = \sqrt{\mathrm{kg^2\,s^{-2}}} = \mathrm{kg\,s^{-1}}$).
       - kind: reasoning
         text: >-
-          (b) At each fixed $x$, the right-moving phasor $A e^{\ii kx}$ and left-moving phasor $-A e^{-\ii kx} = A e^{\ii(\pi - kx)}$ have relative phase $\Delta\phi(x) = 2kx - \pi$. Shifting $x$ by $\lambda/2$ increases $kx$ by $\pi$ and therefore advances $2kx$ by a full **$2\pi$**, returning the phasors to cancellation — which is why nodes occur every $\lambda/2$ instead of $\lambda$. Because $e^{-\ii\omega t}$ rotates the entire resultant rigidly while $\sin(kx)$ is strictly positive on $(0, \lambda/2)$ and strictly negative on $(\lambda/2, \lambda)$, every point in a given half-wave loop moves in unison ($0^\circ$ phase difference), whereas adjacent loops move in exact opposition ($180^\circ$ phase flip across every node). When $A_+ > A_-$, the two phasors can never cancel completely: the resultant length oscillates in space between minimum $A_+ - A_- > 0$ and maximum $A_+ + A_-$, and net energy flows rightward at rate $\tfrac12 Z\omega^2(A_+^2 - A_-^2) > 0$.
+          (b) Because moving your hand upward tilts the string behind the crest downward ($y_x < 0$) in exact proportion to your upward speed ($y_x = -y_t/v$), the string pulls back strictly in phase with your **velocity** rather than your displacement. Multiplying force by velocity gives instantaneous power $P(t) = F y_t = Z y_t^2 \ge 0$, whose cycle average is strictly positive ($\bar P = \tfrac12 Z \omega^2 A^2$ for a sinusoid) rather than zero as for a spring. Even though the ideal string has zero friction, this positive work does not accumulate at your hand — it leaves down the semi-infinite string at speed $v$ as travelling wave energy and never bounces back.
       - kind: result
         text: >-
-          (a) $y(x, t) = 2A\sin(kx)\sin(\omega t)$, nodes at $m\lambda/2$, antinodes at $(m + \tfrac12)\lambda/2$ with amplitude $2A$; (b) relative phase $2kx - \pi$ cycles every $\lambda/2$, sign of $\sin(kx)$ gives $0^\circ$ phase inside loops and $180^\circ$ across nodes, and $A_+ > A_-$ produces a partial standing wave with minima $A_+ - A_-$ and maxima $A_+ + A_-$.
+          (a) $F(t) = Z\,y_t(0, t)$ with $Z = \sqrt{T\mu} = \mu v = T/v$ and SI unit $\mathrm{kg\,s^{-1}}$; (b) $F \propto y_t$ is in phase with velocity, so $\bar P = Z\langle y_t^2 \rangle > 0$ is continuously exported down the string as travelling wave energy.
 
   - id: W-11.1-02
     level: basic
     objectives: [OBJ-11.1-1, OBJ-11.1-2]
     prompt: >-
-      A fixed–fixed string of length $L = 0.90\,\mathrm{m}$ and linear mass density $\mu = 2.0\,\mathrm{g\,m^{-1}}$ vibrates in a pure standing mode given in SI units by $y(x, t) = 0.0080\sin\!\left(\dfrac{10\pi}{3}x\right)\cos(600\pi t)$.
-      (a) Determine the mode number $n$, wavelength $\lambda_n$, cyclic frequency $f_n$, wave speed $v$, and string tension $T$.
-      (b) Locate all interior nodes (strictly between $0$ and $L$), and compute the maximum transverse speed $v_{y,\max}$ and maximum transverse acceleration $a_{y,\max}$ of an antinode.
+      A light string with $\mu_1 = 10\,\mathrm{g\,m^{-1}}$ is joined at $x = 0$ to a heavy string with $\mu_2 = 90\,\mathrm{g\,m^{-1}}$ under a common tension $T = 36\,\mathrm{N}$. A sinusoidal travelling wave of amplitude $A_{\mathrm{inc}} = 2.0\,\mathrm{mm}$ and cyclic frequency $f = 50\,\mathrm{Hz}$ arrives from the light side ($x < 0$).
+      (a) Compute $v_1$, $v_2$, $Z_1$, $Z_2$, and the wavelengths $\lambda_1$ and $\lambda_2$ on both sides, stating which quantity stays identical across $x = 0$ and why.
+      (b) Compute $r$, $t$, the reflected and transmitted amplitudes $A_{\mathrm{ref}}$ and $A_{\mathrm{tr}}$ (in $\mathrm{mm}$), the power fractions $R$ and $T$, and the three cycle-averaged powers $\bar P_{\mathrm{inc}}$, $\bar P_{\mathrm{ref}}$, and $\bar P_{\mathrm{tr}}$ (in $\mathrm{mW}$) directly from $\tfrac12 Z\omega^2 A^2$, verifying $\bar P_{\mathrm{inc}} = \bar P_{\mathrm{ref}} + \bar P_{\mathrm{tr}}$.
     answer: >-
-      (a) $n = 3$, $\lambda_3 = 0.60\,\mathrm{m}$, $f_3 = 300\,\mathrm{Hz}$, $v = 180\,\mathrm{m\,s^{-1}}$, $T = 64.8\,\mathrm{N}$. (b) Interior nodes at $x = 0.30\,\mathrm{m}$ and $x = 0.60\,\mathrm{m}$; $v_{y,\max} = 15.1\,\mathrm{m\,s^{-1}}$, $a_{y,\max} = 2.84 \times 10^4\,\mathrm{m\,s^{-2}}$.
+      (a) $v_1 = 60\,\mathrm{m\,s^{-1}}$, $v_2 = 20\,\mathrm{m\,s^{-1}}$, $Z_1 = 0.60\,\mathrm{kg\,s^{-1}}$, $Z_2 = 1.80\,\mathrm{kg\,s^{-1}}$, $\lambda_1 = 1.20\,\mathrm{m}$, $\lambda_2 = 0.40\,\mathrm{m}$ (frequency $f = 50\,\mathrm{Hz}$ is continuous across the knot). (b) $r = -0.50$ (inverted), $t = 0.50$, $A_{\mathrm{ref}} = -1.0\,\mathrm{mm}$, $A_{\mathrm{tr}} = 1.0\,\mathrm{mm}$, $R = 0.25$, $T = 0.75$; $\bar P_{\mathrm{inc}} = 118.4\,\mathrm{mW}$, $\bar P_{\mathrm{ref}} = 29.6\,\mathrm{mW}$, $\bar P_{\mathrm{tr}} = 88.8\,\mathrm{mW}$ ($29.6 + 88.8 = 118.4\,\mathrm{mW}$).
     solution:
       - kind: law
         text: >-
-          Comparing with $y(x, t) = A\sin(k_n x)\cos(\omega_n t)$ for a fixed–fixed string gives $k_n = n\pi/L$, $\lambda_n = 2\pi/k_n$, $f_n = \omega_n/(2\pi)$, $v = \omega_n/k_n = \sqrt{T/\mu}$, $v_{y,\max} = \omega_n A$, and $a_{y,\max} = \omega_n^2 A$.
+          $v_j = \sqrt{T/\mu_j}$, $\;Z_j = \sqrt{T\mu_j} = \mu_j v_j$, $\;\lambda_j = v_j/f$, $\;r = (Z_1 - Z_2)/(Z_1 + Z_2)$, $\;t = 2Z_1/(Z_1 + Z_2)$, and $\bar P = \tfrac12 Z\omega^2 A^2$ with $\omega = 2\pi f$.
       - kind: substitution
         text: >-
-          (a) Reading directly off the formula: $A = 0.0080\,\mathrm{m} = 8.0\,\mathrm{mm}$, $k_n = \dfrac{10\pi}{3}\,\mathrm{m^{-1}}$, and $\omega_n = 600\pi\,\mathrm{rad\,s^{-1}}$.
-          - **Mode number:** $k_n L = \dfrac{10\pi}{3}(0.90) = 3\pi = n\pi \implies n = 3$ (third harmonic).
-          - **Wavelength:** $\lambda_3 = \dfrac{2\pi}{10\pi/3} = 0.60\,\mathrm{m}$ (checking $2L/3 = 1.80/3 = 0.60\,\mathrm{m}$).
-          - **Frequency:** $f_3 = \dfrac{600\pi}{2\pi} = 300\,\mathrm{Hz}$ (so $f_1 = 100\,\mathrm{Hz}$).
-          - **Wave speed:** $v = \dfrac{\omega_3}{k_3} = \dfrac{600\pi}{10\pi/3} = 180\,\mathrm{m\,s^{-1}}$ (checking $f_3\lambda_3 = 300 \times 0.60 = 180\,\mathrm{m\,s^{-1}}$).
-          - **Tension:** Converting $\mu = 2.0\,\mathrm{g\,m^{-1}} = 0.0020\,\mathrm{kg\,m^{-1}}$, $T = \mu v^2 = (0.0020)(180)^2 = (0.0020)(32{,}400) = 64.8\,\mathrm{N}$.
-          (b) **Interior nodes:** $\sin\!\left(\dfrac{3\pi x}{L}\right) = 0$ gives $x = \dfrac{m L}{3}$: the interior nodes ($m = 1, 2$) sit at $x = 0.30\,\mathrm{m}$ and $x = 0.60\,\mathrm{m}$ (spaced by $\lambda_3/2 = 0.30\,\mathrm{m}$).
-          **Antinode kinematics:**
-          $v_{y,\max} = \omega_3 A = (600\pi\,\mathrm{s^{-1}})(0.0080\,\mathrm{m}) = 4.8\pi\,\mathrm{m\,s^{-1}} \approx 15.1\,\mathrm{m\,s^{-1}}$,
-          $a_{y,\max} = \omega_3^2 A = (600\pi\,\mathrm{s^{-1}})^2(0.0080\,\mathrm{m}) = 2880\pi^2\,\mathrm{m\,s^{-2}} \approx 2.84 \times 10^4\,\mathrm{m\,s^{-2}}$.
+          (a) Converting to SI units ($\mu_1 = 0.010\,\mathrm{kg\,m^{-1}}$, $\mu_2 = 0.090\,\mathrm{kg\,m^{-1}}$):
+          $v_1 = \sqrt{36/0.010} = 60.0\,\mathrm{m\,s^{-1}}$, $\;v_2 = \sqrt{36/0.090} = 20.0\,\mathrm{m\,s^{-1}}$;
+          $Z_1 = \sqrt{36 \times 0.010} = 0.60\,\mathrm{kg\,s^{-1}}$, $\;Z_2 = \sqrt{36 \times 0.090} = 1.80\,\mathrm{kg\,s^{-1}}$.
+          Because both strings meet at the single moving knot $x = 0$, the **frequency** $f = 50\,\mathrm{Hz}$ ($\omega = 100\pi\,\mathrm{rad\,s^{-1}}$) must be identical on both sides, while the wavelength adjusts to $\lambda_1 = 60.0/50 = 1.20\,\mathrm{m}$ and $\lambda_2 = 20.0/50 = 0.40\,\mathrm{m}$.
+          (b) With $Z_2/Z_1 = 1.80/0.60 = 3$:
+          $r = \dfrac{0.60 - 1.80}{0.60 + 1.80} = -0.50$ (inverted echo), $\;t = \dfrac{2(0.60)}{2.40} = 0.50$ (check: $1 + r = 1 - 0.50 = 0.50 = t$).
+          Amplitudes: $A_{\mathrm{ref}} = -0.50(2.0\,\mathrm{mm}) = -1.0\,\mathrm{mm}$ and $A_{\mathrm{tr}} = 0.50(2.0\,\mathrm{mm}) = 1.0\,\mathrm{mm}$.
+          Power fractions: $R = (-0.50)^2 = 0.25$ and $T = 3(0.50)^2 = 0.75$ ($R + T = 1.00$).
+          Direct powers with $\omega = 100\pi\,\mathrm{rad\,s^{-1}}$ ($\omega^2 = 10^4\pi^2\,\mathrm{s^{-2}}$) and $A_{\mathrm{inc}} = 2.0 \times 10^{-3}\,\mathrm{m}$:
+          $\bar P_{\mathrm{inc}} = \tfrac12(0.60)(10^4\pi^2)(2.0 \times 10^{-3})^2 = 0.012\pi^2\,\mathrm{W} = 118.44\,\mathrm{mW}$;
+          $\bar P_{\mathrm{ref}} = \tfrac12(0.60)(10^4\pi^2)(1.0 \times 10^{-3})^2 = 0.003\pi^2\,\mathrm{W} = 29.61\,\mathrm{mW}$;
+          $\bar P_{\mathrm{tr}} = \tfrac12(1.80)(10^4\pi^2)(1.0 \times 10^{-3})^2 = 0.009\pi^2\,\mathrm{W} = 88.83\,\mathrm{mW}$.
+          Sum: $29.61 + 88.83 = 118.44\,\mathrm{mW} = \bar P_{\mathrm{inc}}$!
       - kind: units
         text: >-
-          $[T] = [\mu v^2] = (\mathrm{kg\,m^{-1}})(\mathrm{m^2\,s^{-2}}) = \mathrm{kg\,m\,s^{-2}} = \mathrm{N}$; $[\omega A] = \mathrm{s^{-1}\,m} = \mathrm{m\,s^{-1}}$; $[\omega^2 A] = \mathrm{m\,s^{-2}}$.
+          $[Z\omega^2 A^2] = (\mathrm{kg\,s^{-1}})(\mathrm{s^{-2}})(\mathrm{m^2}) = \mathrm{kg\,m^2\,s^{-3}} = \mathrm{J\,s^{-1}} = \mathrm{W}$.
       - kind: result
         text: >-
-          (a) $n = 3$, $\lambda_3 = 0.60\,\mathrm{m}$, $f_3 = 300\,\mathrm{Hz}$, $v = 180\,\mathrm{m\,s^{-1}}$, $T = 64.8\,\mathrm{N}$; (b) interior nodes at $x = 0.30\,\mathrm{m}, 0.60\,\mathrm{m}$, $v_{y,\max} = 15.1\,\mathrm{m\,s^{-1}}$, $a_{y,\max} = 2.84 \times 10^4\,\mathrm{m\,s^{-2}}$.
+          (a) $v_1 = 60$, $v_2 = 20\,\mathrm{m\,s^{-1}}$, $Z_1 = 0.60$, $Z_2 = 1.80\,\mathrm{kg\,s^{-1}}$, $\lambda_1 = 1.20\,\mathrm{m}$, $\lambda_2 = 0.40\,\mathrm{m}$; (b) $r = -0.50$, $t = 0.50$, $A_{\mathrm{ref}} = -1.0\,\mathrm{mm}$, $A_{\mathrm{tr}} = 1.0\,\mathrm{mm}$, $R = 0.25$, $T = 0.75$, and $\bar P_{\mathrm{inc}} = 118.4\,\mathrm{mW} = 29.6\,\mathrm{mW} + 88.8\,\mathrm{mW}$.
 
   - id: W-11.1-03
     level: basic
     qualitative: true
-    objectives: [OBJ-11.1-2]
+    objectives: [OBJ-11.1-3]
     prompt: >-
-      Separable solutions $y(x, t) = \phi(x)\cos(\omega t)$ of the 1D wave equation $y_{tt} = v^2 y_{xx}$ on $[0, L]$ satisfy the spatial eigenvalue equation $\phi''(x) + k^2\phi(x) = 0$ with $k = \omega/v$.
-      (a) Impose all three canonical endpoint pairs — (i) fixed–fixed ($\phi(0) = \phi(L) = 0$), (ii) fixed–free ($\phi(0) = 0, \phi'(L) = 0$), and (iii) free–free ($\phi'(0) = \phi'(L) = 0$) — to derive the allowed wavenumbers $k_n$, eigenfunctions $\phi_n(x)$, and frequency ladders $f_n = v k_n/(2\pi)$ for each family.
-      (b) Use your results to explain why a clarinet (modeled as a fixed–free pipe of length $L$) sounds one full octave lower than a flute (modeled as a free–free pipe of the exact same length $L$) and lacks all even harmonics, producing its characteristic hollow timbre.
+      A Gaussian pulse $f(x) = A\exp\!\left[-(x - x_0)^2/w^2\right]$ ($x_0 < L$) travels rightward at speed $v$ along a string ($x \le L$) toward a boundary at $x = L$.
+      (a) Take the limits $Z_2 \to \infty$ (fixed wall) and $Z_2 \to 0$ (free sliding ring) in $r$ and $t$, write the method-of-images solution $y(x, t)$ for $x \le L$ in each case, and verify directly that the fixed end obeys $y(L, t) = 0$ while the free end obeys $y_x(L, t) = 0$ and reaches peak displacement $2A$.
+      (b) Energy is $100\%$ reflected ($R = 1$) at **both** ends, yet the fixed wall exerts a nonzero transverse force on the string while the free ring exerts zero transverse force. Resolve this apparent paradox using instantaneous power $P = F_y\,y_t$.
     answer: >-
-      (a) Fixed–fixed: $k_n = n\pi/L$, $\phi_n = \sin(n\pi x/L)$, $f_n = n v/(2L)$ ($n \ge 1$). Fixed–free: $k_n = (n - \tfrac12)\pi/L$, $\phi_n = \sin((n - \tfrac12)\pi x/L)$, $f_n = (2n - 1)v/(4L)$ ($n \ge 1$). Free–free: $k_n = n\pi/L$, $\phi_n = \cos(n\pi x/L)$, $f_n = n v/(2L)$ ($n \ge 0$, including the rigid-translation $n = 0$ mode). (b) The clarinet fits $\lambda_1/4 = L$ ($f_1 = v/(4L)$, half the flute's $v/(2L)$ — one octave lower), and $\cos(kL) = 0$ admits only odd multiples $(2n - 1)f_1$, omitting every even harmonic.
+      (a) Fixed wall ($Z_2 \to \infty$): $r = -1, t = 0$, $y(x, t) = f(x - vt) - f(2L - x - vt) \implies y(L, t) = 0$. Free end ($Z_2 \to 0$): $r = +1, t = 2$, $y(x, t) = f(x - vt) + f(2L - x - vt) \implies y_x(L, t) = 0$ and $y_{\max}(L) = 2A$. (b) Mechanical power is $P = F_y y_t$: at the fixed wall $y_t(L, t) = 0$ (force acts through zero velocity), whereas at the free ring $F_y(L, t) = 0$ (velocity occurs under zero force), so $P = 0$ at both ends!
     solution:
       - kind: law
         text: >-
-          The general solution of $\phi''(x) + k^2\phi(x) = 0$ for $k > 0$ is $\phi(x) = C_1\sin(kx) + C_2\cos(kx)$ (and $\phi(x) = C_1 + C_2 x$ for $k = 0$), with $\phi'(x) = k C_1\cos(kx) - k C_2\sin(kx)$.
+          The junction limits are $Z_2 \to \infty$ (fixed wall) and $Z_2 \to 0$ (free ring). Placing an image pulse centred at the mirror coordinate $2L - x_0$ moving leftward gives $y(x, t) = f(x - vt) \pm f(2L - x - vt)$ for $x \le L$.
       - kind: manipulation
         text: >-
-          (a) **Applying the three boundary pairs:**
-          - **(i) Fixed–fixed ($\phi(0) = \phi(L) = 0$):** $\phi(0) = C_2 = 0 \implies \phi(x) = C_1\sin(kx)$. Then $\phi(L) = C_1\sin(kL) = 0$ ($C_1 \ne 0$) forces $k_n L = n\pi \implies k_n = \dfrac{n\pi}{L}$, $\phi_n(x) = \sin\!\left(\dfrac{n\pi x}{L}\right)$, $f_n = \dfrac{n v}{2L}$ ($n = 1, 2, 3, \dots$; $k = 0$ gives only the trivial $\phi \equiv 0$).
-          - **(ii) Fixed–free ($\phi(0) = 0, \phi'(L) = 0$):** $\phi(0) = 0 \implies \phi(x) = C_1\sin(kx)$. Then $\phi'(L) = k C_1\cos(kL) = 0$ forces $k_n L = \left(n - \dfrac{1}{2}\right)\pi \implies k_n = \left(n - \dfrac{1}{2}\right)\dfrac{\pi}{L}$, $\phi_n(x) = \sin\!\left[\left(n - \dfrac{1}{2}\right)\dfrac{\pi x}{L}\right]$, $f_n = \dfrac{(2n - 1)v}{4L}$ ($n = 1, 2, 3, \dots$).
-          - **(iii) Free–free ($\phi'(0) = \phi'(L) = 0$):** $\phi'(0) = k C_1 = 0 \implies C_1 = 0 \implies \phi(x) = C_2\cos(kx)$. Then $\phi'(L) = -k C_2\sin(kL) = 0$ forces $k_n = \dfrac{n\pi}{L}$, $\phi_n(x) = \cos\!\left(\dfrac{n\pi x}{L}\right)$, $f_n = \dfrac{n v}{2L}$ ($n = 1, 2, 3, \dots$), **plus** the $k_0 = 0$ constant eigenfunction $\phi_0(x) = 1$ (rigid translation)!
+          (a) **Fixed wall ($Z_2 \to \infty$):** $r = \dfrac{Z_1 - Z_2}{Z_1 + Z_2} \to -1$ and $t = \dfrac{2Z_1}{Z_1 + Z_2} \to 0$. Choosing the minus sign (inverted image):
+          $y(x, t) = A\exp\!\left[-\dfrac{(x - vt - x_0)^2}{w^2}\right] - A\exp\!\left[-\dfrac{(2L - x - vt - x_0)^2}{w^2}\right]$.
+          Evaluating at $x = L$: $2L - L = L$, so both terms are identical and cancel identically: $y(L, t) = 0$ for all $t$!
+          **Free end ($Z_2 \to 0$):** $r \to +1$ and $t \to 2$. Choosing the plus sign (upright image):
+          $y(x, t) = f(x - vt) + f(2L - x - vt)$.
+          Differentiating with respect to $x$: $y_x(x, t) = f'(x - vt) - f'(2L - x - vt)$, so at $x = L$, $y_x(L, t) = f'(L - vt) - f'(L - vt) = 0$ for all $t$! Meanwhile $y(L, t) = 2f(L - vt)$, reaching peak height **$2A$** when $L - vt = x_0$ (the pulse centre hits $x = L$).
       - kind: reasoning
         text: >-
-          (b) For a flute (open at both ends, free–free in air displacement), the lowest oscillating mode has $k_1 = \pi/L \implies \lambda_1 = 2L$ and $f_{1,\mathrm{flute}} = v/(2L)$, with all integer harmonics $f_1, 2f_1, 3f_1, 4f_1, \dots$ present. For a clarinet of the exact same length $L$ (reed mouthpiece closed, bell open: fixed–free), the lowest mode has $k_1 = \pi/(2L) \implies \lambda_1 = 4L$ and $f_{1,\mathrm{clarinet}} = v/(4L) = \tfrac12 f_{1,\mathrm{flute}}$ — a full octave lower! Moreover, $\cos(kL) = 0$ permits only odd multiples $f_1, 3f_1, 5f_1, \dots$; the missing even harmonics ($2f_1, 4f_1, \dots$) give the clarinet its woody, hollow low-register sound!
+          (b) The rate at which any boundary does work on the string is $P_{\mathrm{boundary}} = F_y(L, t)\,y_t(L, t)$. At a **fixed wall**, the wall supplies a nonzero reaction force $F_y = T y_x(L^-, t) \ne 0$, **but** the endpoint never moves ($y_t(L, t) = 0$), so $P_{\mathrm{boundary}} = F_y \cdot 0 = 0$. At a **free ring**, the endpoint moves rapidly ($y_t(L, t) \ne 0$), **but** the frictionless rod supplies zero vertical force ($F_y = T y_x(L^-, t) = 0$), so $P_{\mathrm{boundary}} = 0 \cdot y_t = 0$. Neither end can absorb or inject energy, forcing $R = 1$ in both limits!
       - kind: result
         text: >-
-          (a) Fixed–fixed: $k_n = n\pi/L$, $\sin(n\pi x/L)$; fixed–free: $k_n = (n - \tfrac12)\pi/L$, $\sin((n - \tfrac12)\pi x/L)$; free–free: $k_n = n\pi/L$, $\cos(n\pi x/L)$ ($n \ge 0$); (b) clarinet has $f_1 = v/(4L)$ (octave below flute's $v/(2L)$) and odd harmonics only.
+          (a) Fixed: $r = -1, t = 0$, $y = f(x - vt) - f(2L - x - vt)$, $y(L, t) = 0$; free: $r = +1, t = 2$, $y = f(x - vt) + f(2L - x - vt)$, $y_x(L, t) = 0$, $y_{\max}(L) = 2A$; (b) $P = F_y y_t = 0$ at both ends ($y_t = 0$ at fixed wall, $F_y = 0$ at free ring).
 
   - id: W-11.1-04
     level: basic
-    objectives: [OBJ-11.1-2]
+    objectives: [OBJ-11.1-2, OBJ-11.1-3]
     prompt: >-
-      A vertical glass cylinder of height $1.00\,\mathrm{m}$ is partially filled with water so the air column of adjustable length $L$ above the water surface has fixed–free boundary conditions (displacement node at the water surface, displacement antinode at the open top). A tuning fork of frequency $f = 425\,\mathrm{Hz}$ is held above the top as water drains slowly; strong resonances occur at column lengths $L_1 = 20.0\,\mathrm{cm}$ and $L_2 = 60.0\,\mathrm{cm}$ (ignoring open-end correction at first).
-      (a) Identify the mode numbers $n$ corresponding to $L_1$ and $L_2$, compute the room speed of sound $v$ from $\Delta L = L_2 - L_1 = \lambda/2$, and verify $L_1 = \lambda/4$.
-      (b) In reality, air sloshing just outside the open rim shifts the true displacement antinode outward by an end correction $e = 1.5\,\mathrm{cm}$ (effective length $L_{\mathrm{eff}} = L + e$). Prove that subtracting consecutive resonances ($\Delta L = L_2' - L_1'$) eliminates $e$ completely, whereas using $v \approx 4 f L_1'$ introduces a systematic underestimate, and predict the shifted resonant depths $L_1'$ and $L_2'$ for $v = 340\,\mathrm{m\,s^{-1}}$ and $f = 425\,\mathrm{Hz}$.
+      Two strings under common tension $T$ meet at $x = 0$ with linear mass densities $\mu_A = 4\mu_B$ (so $Z_A = 2Z_B$). An upright pulse of peak height $A_{\mathrm{inc}} = 9.0\,\mathrm{mm}$ approaches the junction.
+      (a) Compute $r$, $t$, $A_{\mathrm{ref}}$, $A_{\mathrm{tr}}$, $R$, and $T$ when the pulse arrives from the **heavy** side ($A \to B$, $Z_2/Z_1 = 0.50$), verifying $1 + r = t$ and $R + T = 1$.
+      (b) Repeat for the same pulse arriving from the **light** side ($B \to A$, $Z_2/Z_1 = 2.0$). State which of the four coefficients $(r, t, R, T)$ changed and which stayed identical.
     answer: >-
-      (a) $n = 1$ ($L_1 = \lambda/4$) and $n = 2$ ($L_2 = 3\lambda/4$); $\Delta L = 40.0\,\mathrm{cm} \implies \lambda = 0.80\,\mathrm{m} \implies v = f\lambda = 340\,\mathrm{m\,s^{-1}}$ (checking $L_1 = 0.80/4 = 20.0\,\mathrm{cm}$). (b) $(L_2' + e) - (L_1' + e) = L_2' - L_1' = \lambda/2$ cancels $e$ identically, whereas $4 f L_1' = v - 4 f e$ underestimates $v$ by $7.5\%$; corrected resonant lengths are $L_1' = 18.5\,\mathrm{cm}$ and $L_2' = 58.5\,\mathrm{cm}$.
+      (a) Heavy-to-light ($Z_2/Z_1 = 0.50$): $r = +1/3$, $t = 4/3$, $A_{\mathrm{ref}} = +3.0\,\mathrm{mm}$ (upright), $A_{\mathrm{tr}} = 12.0\,\mathrm{mm}$, $R = 1/9 \approx 0.111$, $T = 8/9 \approx 0.889$. (b) Light-to-heavy ($Z_2/Z_1 = 2.0$): $r = -1/3$, $t = 2/3$, $A_{\mathrm{ref}} = -3.0\,\mathrm{mm}$ (inverted), $A_{\mathrm{tr}} = 6.0\,\mathrm{mm}$, $R = 1/9 \approx 0.111$, $T = 8/9 \approx 0.889$; $r$ flipped sign and $t$ halved, while $R$ and $T$ stayed strictly identical.
     solution:
       - kind: law
         text: >-
-          A fixed–free air column resonates at fixed driving frequency $f$ whenever its effective length satisfies $L_n + e = (2n - 1)\dfrac{\lambda}{4}$ ($n = 1, 2, 3, \dots$) with $\lambda = v/f$.
+          $r = \dfrac{1 - \eta}{1 + \eta}$, $\;t = \dfrac{2}{1 + \eta}$, $\;R = r^2$, and $T = \eta t^2$ where $\eta = Z_2/Z_1 = \sqrt{\mu_2/\mu_1}$.
       - kind: substitution
         text: >-
-          (a) Setting $e = 0$, the first two resonant lengths are $L_1 = \lambda/4$ ($n = 1$) and $L_2 = 3\lambda/4$ ($n = 2$).
-          Their difference is $\Delta L = L_2 - L_1 = \dfrac{3\lambda}{4} - \dfrac{\lambda}{4} = \dfrac{\lambda}{2} = 60.0 - 20.0 = 40.0\,\mathrm{cm} = 0.400\,\mathrm{m}$, so $\lambda = 0.800\,\mathrm{m}$.
-          Hence $v = f\lambda = (425\,\mathrm{Hz})(0.800\,\mathrm{m}) = 340\,\mathrm{m\,s^{-1}}$ (checking $L_1 = 0.800/4 = 0.200\,\mathrm{m} = 20.0\,\mathrm{cm}$).
-          (b) With end correction $e = 1.5\,\mathrm{cm}$:
-          $L_1' = \dfrac{\lambda}{4} - e = 20.0 - 1.5 = 18.5\,\mathrm{cm}$,
-          $L_2' = \dfrac{3\lambda}{4} - e = 60.0 - 1.5 = 58.5\,\mathrm{cm}$.
-          Check: $L_2' - L_1' = 58.5 - 18.5 = 40.0\,\mathrm{cm} = \lambda/2$ (exact $v = 340\,\mathrm{m\,s^{-1}}$!), whereas $4 f L_1' = 4(425)(0.185) = 314.5\,\mathrm{m\,s^{-1}}$ (a $7.5\%$ systematic underestimate!).
+          (a) **Heavy-to-light ($\eta = Z_B/Z_A = 0.50$):**
+          $r = \dfrac{1 - 0.50}{1 + 0.50} = +\dfrac{1}{3}$, $\;t = \dfrac{2}{1 + 0.50} = \dfrac{4}{3}$ (check: $1 + 1/3 = 4/3 = t$).
+          Amplitudes: $A_{\mathrm{ref}} = (+1/3)(9.0) = +3.0\,\mathrm{mm}$ (upright), $A_{\mathrm{tr}} = (4/3)(9.0) = 12.0\,\mathrm{mm}$.
+          Power fractions: $R = (1/3)^2 = \dfrac{1}{9} \approx 0.111$, $T = 0.50\left(\dfrac{4}{3}\right)^2 = \dfrac{8}{9} \approx 0.889$ ($1/9 + 8/9 = 1$).
+          (b) **Light-to-heavy ($\eta = Z_A/Z_B = 2.0$):**
+          $r = \dfrac{1 - 2.0}{1 + 2.0} = -\dfrac{1}{3}$, $\;t = \dfrac{2}{1 + 2.0} = \dfrac{2}{3}$ (check: $1 - 1/3 = 2/3 = t$).
+          Amplitudes: $A_{\mathrm{ref}} = (-1/3)(9.0) = -3.0\,\mathrm{mm}$ (inverted), $A_{\mathrm{tr}} = (2/3)(9.0) = 6.0\,\mathrm{mm}$.
+          Power fractions: $R = (-1/3)^2 = \dfrac{1}{9} \approx 0.111$, $T = 2.0\left(\dfrac{2}{3}\right)^2 = \dfrac{8}{9} \approx 0.889$ ($1/9 + 8/9 = 1$).
       - kind: reasoning
         text: >-
-          Because the same constant end correction $e$ shifts **every** resonant column length downward by $e$ ($L_n' = (2n - 1)\lambda/4 - e$), taking the difference $L_{n+1}' - L_n' = \lambda/2$ cancels $e$ identically — a textbook experimental trick for eliminating unknown boundary offsets!
+          Swapping the two sides flips the sign of $r$ ($+1/3 \to -1/3$) and changes $t$ ($4/3 \to 2/3$, notice $4/3 + 2/3 = 2$), yet leaves both power fractions $R = 1/9$ and $T = 8/9$ completely unchanged — a universal consequence of time-reversal symmetry on lossless junctions!
       - kind: result
         text: >-
-          (a) $n = 1, 2$, $\lambda = 0.800\,\mathrm{m}$, $v = 340\,\mathrm{m\,s^{-1}}$; (b) $L_2' - L_1' = \lambda/2$ cancels $e$ exactly, with $L_1' = 18.5\,\mathrm{cm}$ and $L_2' = 58.5\,\mathrm{cm}$.
+          (a) $r = +1/3$, $t = 4/3$, $A_{\mathrm{ref}} = +3.0\,\mathrm{mm}$, $A_{\mathrm{tr}} = 12.0\,\mathrm{mm}$, $R = 1/9$, $T = 8/9$; (b) $r = -1/3$, $t = 2/3$, $A_{\mathrm{ref}} = -3.0\,\mathrm{mm}$, $A_{\mathrm{tr}} = 6.0\,\mathrm{mm}$, $R = 1/9$, $T = 8/9$ ($R, T$ invariant).
 
   - id: W-11.1-05
     level: mid
-    objectives: [OBJ-11.1-3]
+    objectives: [OBJ-11.1-4]
     prompt: >-
-      A fixed–fixed string of length $L$ is pulled sideways into a triangle of peak height $h$ at arbitrary pluck point $x_p \in (0, L)$: $y_0(x) = \dfrac{h}{x_p}x$ on $[0, x_p]$ and $y_0(x) = \dfrac{h}{L - x_p}(L - x)$ on $[x_p, L]$.
-      (a) Evaluate $a_n = \dfrac{2}{L}\int_0^L y_0(x)\sin(k_n x)\,\mathrm{d}x$ ($k_n = n\pi/L$) by integration by parts to derive the general triangular-pluck formula $a_n = \dfrac{2h L^2}{\pi^2 x_p(L - x_p)}\,\dfrac{\sin(n\pi x_p/L)}{n^2}$.
-      (b) Set $x_p = L/4$: compute $a_1, a_2, a_3, a_4, a_5$ in units of $h$, identify every harmonic silenced by this pluck, and evaluate the 5-mode partial sum $\sum_{n=1}^5 a_n\sin(n\pi/4)$ at the pluck corner $x = L/4$ to see what percentage of the corner height $h$ is already captured by the first five modes.
+      (a) Prove that $1 < t < 2$ for every sharp junction with $0 < Z_2 < Z_1$, and that $t = 2$ is approached only in the free-end limit $Z_2 \to 0$.
+      (b) For a heavy-to-light junction with $Z_2/Z_1 = 0.10$ ($\mu_2/\mu_1 = 0.01$), compute exact fractions and decimals for $r$, $t$, $R$, and $T$, and prove $R + T = 1$ algebraically for general $Z_1, Z_2 > 0$.
+      (c) Suppose an unseen junction reflects $R = 1/4 = 0.25$ of incident power. Find **both** possible values of $Z_2/Z_1$ consistent with this measurement and explain what additional observation resolves the ambiguity.
     answer: >-
-      (a) $a_n = \dfrac{2h L^2}{\pi^2 x_p(L - x_p)}\,\dfrac{\sin(n\pi x_p/L)}{n^2}$. (b) For $x_p = L/4$: $a_1 = 0.764\,h$, $a_2 = 0.270\,h$, $a_3 = 0.0849\,h$, $a_4 = 0$, $a_5 = -0.0306\,h$; every multiple of $4$ ($n = 4m$) is silenced; the first five modes already recover $y_5(L/4) = 0.892\,h$ ($89.2\%$ of the peak height).
+      (a) $t = 2/(1 + Z_2/Z_1)$ lies strictly in $(1, 2)$ whenever $0 < Z_2/Z_1 < 1$, reaching $2$ only as $Z_2/Z_1 \to 0$. (b) $r = 9/11 \approx 0.818$, $t = 20/11 \approx 1.818$, $R = 81/121 \approx 0.669$, $T = 40/121 \approx 0.331$; $(Z_1 - Z_2)^2 + 4Z_1 Z_2 = (Z_1 + Z_2)^2 \implies R + T = 1$. (c) $Z_2/Z_1 = 3$ or $Z_2/Z_1 = 1/3$; checking whether the reflected pulse is inverted ($r = -1/2 \implies 3$) or upright ($r = +1/2 \implies 1/3$) resolves the ambiguity.
     solution:
       - kind: law
         text: >-
-          Orthogonality of $\sin(k_n x)$ on $[0, L]$ gives $a_n = \dfrac{2}{L}\int_0^L y_0(x)\sin(k_n x)\,\mathrm{d}x$ with $k_n = n\pi/L$.
+          $r = \dfrac{Z_1 - Z_2}{Z_1 + Z_2}$, $\;t = \dfrac{2Z_1}{Z_1 + Z_2}$, $\;R = r^2$, and $T = \dfrac{Z_2}{Z_1}t^2 = \dfrac{4Z_1 Z_2}{(Z_1 + Z_2)^2}$.
       - kind: manipulation
         text: >-
-          (a) Integrating by parts once, the boundary term $\left[-y_0(x)\cos(k_n x)/k_n\right]_0^L$ vanishes because $y_0(0) = y_0(L) = 0$:
-          $a_n = \dfrac{2}{L k_n}\int_0^L y_0'(x)\cos(k_n x)\,\mathrm{d}x = \dfrac{2}{L k_n}\left[\int_0^{x_p} \dfrac{h}{x_p}\cos(k_n x)\,\mathrm{d}x - \int_{x_p}^L \dfrac{h}{L - x_p}\cos(k_n x)\,\mathrm{d}x\right]$.
-          Evaluating both cosine integrals (using $\sin(0) = \sin(k_n L) = 0$):
-          $a_n = \dfrac{2h}{L k_n^2}\left[\dfrac{\sin(k_n x_p)}{x_p} + \dfrac{\sin(k_n x_p)}{L - x_p}\right] = \dfrac{2h}{L k_n^2}\cdot\dfrac{L\sin(k_n x_p)}{x_p(L - x_p)} = \dfrac{2h L^2}{\pi^2 x_p(L - x_p)}\,\dfrac{\sin(n\pi x_p/L)}{n^2}$.
+          (a) Writing $t = \dfrac{2}{1 + \eta}$ with $\eta = Z_2/Z_1$: whenever $0 < \eta < 1$, the denominator obeys $1 < 1 + \eta < 2$, so dividing $2$ by it forces $1 < t < 2$ strictly. As $\eta \to 0^+$ (free end), $t \to 2$.
+          (b) General proof of $R + T = 1$:
+          $R + T = \dfrac{(Z_1 - Z_2)^2}{(Z_1 + Z_2)^2} + \dfrac{4Z_1 Z_2}{(Z_1 + Z_2)^2} = \dfrac{Z_1^2 - 2Z_1 Z_2 + Z_2^2 + 4Z_1 Z_2}{(Z_1 + Z_2)^2} = \dfrac{(Z_1 + Z_2)^2}{(Z_1 + Z_2)^2} = 1$.
+          (c) Given $R = r^2 = 0.25$, taking the square root yields **two** roots: $r = \pm 0.50$. Solving $r = (1 - \eta)/(1 + \eta)$ for $\eta = (1 - r)/(1 + r)$:
+          - $r = -0.50$ (inverted echo): $\eta = \dfrac{1 - (-0.50)}{1 + (-0.50)} = \dfrac{1.50}{0.50} = 3$ ($Z_2 = 3Z_1$, light-to-heavy).
+          - $r = +0.50$ (upright echo): $\eta = \dfrac{1 - 0.50}{1 + 0.50} = \dfrac{0.50}{1.50} = \dfrac{1}{3}$ ($Z_2 = Z_1/3$, heavy-to-light).
       - kind: substitution
         text: >-
-          (b) At $x_p = L/4$: $x_p(L - x_p) = (L/4)(3L/4) = \dfrac{3}{16}L^2 \implies \dfrac{2 L^2}{x_p(L - x_p)} = \dfrac{32}{3}$, so $a_n = \dfrac{32 h}{3\pi^2}\,\dfrac{\sin(n\pi/4)}{n^2} \approx 1.0808\,h\,\dfrac{\sin(n\pi/4)}{n^2}$.
-          - $n = 1$: $a_1 = 1.0808\,h\cdot\dfrac{\sqrt{2}/2}{1} = +0.7642\,h$.
-          - $n = 2$: $a_2 = 1.0808\,h\cdot\dfrac{1}{4} = +0.2702\,h$.
-          - $n = 3$: $a_3 = 1.0808\,h\cdot\dfrac{\sqrt{2}/2}{9} = +0.0849\,h$.
-          - $n = 4$: $a_4 = 1.0808\,h\cdot\dfrac{0}{16} = 0$ (and identically $a_{4m} = 0$ for every multiple of $4$!).
-          - $n = 5$: $a_5 = 1.0808\,h\cdot\dfrac{-\sqrt{2}/2}{25} = -0.0306\,h$.
-          Evaluating the 5-mode sum at the pluck corner $x = L/4$:
-          $y_5(L/4) = \sum_{n=1}^5 a_n\sin\!\left(\dfrac{n\pi}{4}\right) = (0.7642)\dfrac{\sqrt{2}}{2} + (0.2702)(1) + (0.0849)\dfrac{\sqrt{2}}{2} + 0 + (-0.0306)\left(-\dfrac{\sqrt{2}}{2}\right) = (0.5404 + 0.2702 + 0.0600 + 0.0216)\,h = 0.892\,h$ ($89.2\%$ of the sharp corner height $h$!).
+          For $\eta = Z_2/Z_1 = 0.10 = 1/10$:
+          $r = \dfrac{1 - 1/10}{1 + 1/10} = \dfrac{9}{11} \approx 0.8182$,
+          $t = \dfrac{2}{1 + 1/10} = \dfrac{20}{11} \approx 1.8182$,
+          $R = \left(\dfrac{9}{11}\right)^2 = \dfrac{81}{121} \approx 0.6694$,
+          $T = \dfrac{1}{10}\left(\dfrac{20}{11}\right)^2 = \dfrac{40}{121} \approx 0.3306$.
+          Check: $81/121 + 40/121 = 121/121 = 1.000$ — the transmitted pulse is $1.82\times$ taller yet carries only $33.1\%$ of the power!
+      - kind: reasoning
+        text: >-
+          Measuring $R$ alone erases the sign of $r$ and therefore can only report the ratio up to inversion ($\eta$ vs $1/\eta$). Observing whether the reflected pulse returns upright ($r > 0 \implies Z_2 < Z_1$) or inverted ($r < 0 \implies Z_2 > Z_1$) uniquely selects between $Z_2/Z_1 = 1/3$ and $3$.
       - kind: result
         text: >-
-          (a) $a_n = \dfrac{2h L^2}{\pi^2 x_p(L - x_p)}\dfrac{\sin(n\pi x_p/L)}{n^2}$; (b) $a_1 = 0.764\,h$, $a_2 = 0.270\,h$, $a_3 = 0.0849\,h$, $a_4 = 0$, $a_5 = -0.0306\,h$, all $n = 4m$ silenced, and $y_5(L/4) = 0.892\,h$ ($89.2\%$).
+          (a) $1 < t < 2$ for $0 < Z_2/Z_1 < 1$, $t \to 2$ only as $Z_2 \to 0$; (b) $r = 9/11 \approx 0.818$, $t = 20/11 \approx 1.818$, $R = 81/121 \approx 0.669$, $T = 40/121 \approx 0.331$, $R + T = 1$; (c) $Z_2/Z_1 = 3$ (inverted) or $1/3$ (upright).
 
   - id: W-11.1-06
     level: mid
-    objectives: [OBJ-11.1-4]
+    objectives: [OBJ-11.1-1, OBJ-11.1-5]
     prompt: >-
-      A fixed–fixed string of length $L = 1.00\,\mathrm{m}$ and wave speed $v = 100\,\mathrm{m\,s^{-1}}$ ($f_1 = 50\,\mathrm{Hz}$, fundamental period $T_1 = 20\,\mathrm{ms}$) is released from rest ($y_t(x, 0) = 0$) in the two-mode initial shape $y_0(x) = 6.0\sin(\pi x/L) - 2.0\sin(3\pi x/L)$ (in $\mathrm{mm}$).
-      (a) Write the full time evolution $y(x, t)$ for $t \ge 0$, and show by substituting $y(x, t) = \sum_n q_n(t)\sin(k_n x)$ into $y_{tt} = v^2 y_{xx}$ that each modal coordinate obeys the independent harmonic-oscillator equation $\ddot q_n + \omega_n^2 q_n = 0$.
-      (b) Evaluate the midpoint displacement $y(L/2, t)$ at $t = 0$, $t = T_1/6 = 3.33\,\mathrm{ms}$, $t = T_1/4 = 5.00\,\mathrm{ms}$, and $t = T_1/2 = 10.0\,\mathrm{ms}$, and show that the entire string shape inverts exactly at $t = T_1/2$ and repeats identically at $t = T_1$.
+      Acoustic impedance in a fluid is $Z = \rho c$. Take $Z_{\mathrm{tissue}} = 1.5 \times 10^6$, $Z_{\mathrm{gel}} = 1.6 \times 10^6$, and $Z_{\mathrm{air}} = 430$ (all in $\mathrm{kg\,m^{-2}\,s^{-1}}$).
+      (a) Compute the reflected power fraction $R$ for a tissue–air interface (as a percentage) and for a tissue–gel interface, and explain what happens to an ultrasound scan without gel.
+      (b) A $50\,\Omega$ coaxial cable is left unterminated (open circuit, $Z_2 \to \infty$) and a positive voltage pulse is launched down it. State the sign and amplitude of the reflected voltage pulse, and explain what connecting a $50\,\Omega$ resistor across the far end changes (including where the energy goes).
+      (c) A student suggests matching two strings of different densities ($\mu_1 \ne \mu_2$) knotted together by tightening the lighter string until $T_1\mu_1 = T_2\mu_2$. Explain why this cannot work on a single knotted string in static equilibrium.
     answer: >-
-      (a) $y(x, t) = 6.0\sin(\pi x/L)\cos(100\pi t) - 2.0\sin(3\pi x/L)\cos(300\pi t)\,\mathrm{mm}$, with each $q_n$ obeying $\ddot q_n + \omega_n^2 q_n = 0$ ($\omega_n = v k_n$). (b) $y(L/2, 0) = +8.0\,\mathrm{mm}$, $y(L/2, T_1/6) = +1.0\,\mathrm{mm}$, $y(L/2, T_1/4) = 0\,\mathrm{mm}$, $y(L/2, T_1/2) = -8.0\,\mathrm{mm}$; since $\cos(n\pi) = -1$ for odd $n$, $y(x, T_1/2) = -y_0(x)$, and $\cos(2n\pi) = +1$ gives $y(x, T_1) = y_0(x)$.
+      (a) $R_{\mathrm{ta}} = 0.9989 = 99.89\%$ (image goes black), whereas $R_{\mathrm{tg}} = 0.00104 = 0.104\%$ ($99.90\%$ transmitted). (b) Open circuit reflects an **upright** voltage pulse of equal height ($r_V = +1$); a $50\,\Omega$ resistor gives $r_V = 0$ (no echo) and dissipates $100\%$ of the pulse energy as Joule heat. (c) Horizontal force balance at a free knot forces $T_1 = T_2$ identically, so two knotted strings cannot sustain different tensions without an external horizontal clamp/post.
     solution:
       - kind: law
         text: >-
-          Substituting $y(x, t) = \sum_{n=1}^\infty q_n(t)\sin(k_n x)$ ($k_n = n\pi/L$) into the linear wave equation $y_{tt} = v^2 y_{xx}$ decouples the modes by orthogonality of $\sin(k_n x)$.
-      - kind: manipulation
-        text: >-
-          (a) Differentiating term by term:
-          $\sum_{n=1}^\infty \ddot q_n(t)\sin(k_n x) = v^2 \sum_{n=1}^\infty q_n(t)(-k_n^2)\sin(k_n x)$.
-          Projecting onto $\sin(k_m x)$ isolates each mode into an independent Module-01 simple harmonic oscillator:
-          $\ddot q_n(t) + \omega_n^2 q_n(t) = 0, \qquad \omega_n = v k_n = \dfrac{n\pi v}{L}$.
-          Release from rest ($\dot q_n(0) = 0$) selects $q_n(t) = a_n\cos(\omega_n t)$. With $\omega_1 = 2\pi(50) = 100\pi\,\mathrm{rad\,s^{-1}}$ and $\omega_3 = 3\omega_1 = 300\pi\,\mathrm{rad\,s^{-1}}$:
-          $y(x, t) = 6.0\sin\!\left(\dfrac{\pi x}{L}\right)\cos(100\pi t) - 2.0\sin\!\left(\dfrac{3\pi x}{L}\right)\cos(300\pi t)\;\mathrm{mm}$.
-          At $t = T_1/2 = 10.0\,\mathrm{ms}$, $\omega_1 t = \pi$ and $\omega_3 t = 3\pi$, so $\cos(\pi) = \cos(3\pi) = -1$ and therefore $y(x, T_1/2) = -y_0(x)$ everywhere! At $t = T_1 = 20.0\,\mathrm{ms}$, $\cos(2\pi) = \cos(6\pi) = +1$, so $y(x, T_1) = +y_0(x)$ identically!
+          At any two-medium boundary, $R = \left(\dfrac{Z_1 - Z_2}{Z_1 + Z_2}\right)^2$; for a transmission line of impedance $Z_0$ ending on load $R_L$, $r_V = \dfrac{R_L - Z_0}{R_L + Z_0}$.
       - kind: substitution
         text: >-
-          (b) At the midpoint $x = L/2$, $\sin(\pi/2) = +1$ and $\sin(3\pi/2) = -1$, so:
-          $y(L/2, t) = 6.0\cos(\omega_1 t) - 2.0(-1)\cos(3\omega_1 t) = 6.0\cos(\omega_1 t) + 2.0\cos(3\omega_1 t)\;\mathrm{mm}$.
-          Evaluating at the four instants:
-          - $t = 0$ ($\omega_1 t = 0$): $6.0(1) + 2.0(1) = +8.0\,\mathrm{mm}$.
-          - $t = T_1/6$ ($\omega_1 t = \pi/3$, $3\omega_1 t = \pi$): $6.0(1/2) + 2.0(-1) = 3.0 - 2.0 = +1.0\,\mathrm{mm}$.
-          - $t = T_1/4$ ($\omega_1 t = \pi/2$, $3\omega_1 t = 3\pi/2$): $6.0(0) + 2.0(0) = 0\,\mathrm{mm}$.
-          - $t = T_1/2$ ($\omega_1 t = \pi$, $3\omega_1 t = 3\pi$): $6.0(-1) + 2.0(-1) = -8.0\,\mathrm{mm}$.
+          (a) **Tissue–air:**
+          $r = \dfrac{1.5\times 10^6 - 430}{1.5\times 10^6 + 430} = \dfrac{1{,}499{,}570}{1{,}500{,}430} = 0.999427 \implies R = r^2 = 0.99885 \approx 99.89\%$ reflected (only $0.115\%$ enters air!). Without gel, virtually none of the beam enters the patient and the image is black.
+          **Tissue–gel:**
+          $r = \dfrac{1.5\times 10^6 - 1.6\times 10^6}{1.5\times 10^6 + 1.6\times 10^6} = -\dfrac{0.1}{3.1} = -\dfrac{1}{31} \approx -0.0323 \implies R = \dfrac{1}{961} = 0.00104 = 0.104\%$ reflected ($99.90\%$ transmitted!).
+      - kind: reasoning
+        text: >-
+          (b) At an open end of a $50\,\Omega$ cable ($R_L \to \infty$), $r_V = (R_L - Z_0)/(R_L + Z_0) \to +1$, so the voltage pulse reflects **upright** with full amplitude ($+V_{\mathrm{inc}}$) and doubles momentarily at the open tip. Attaching a $50\,\Omega$ resistor sets $R_L = Z_0$, giving $r_V = 0$: zero echo returns down the cable, and $100\%$ of the pulse energy is converted into heat inside the resistor (matching the dashpot $b = Z$ on a string!).
+          (c) On a single knotted string under horizontal tension, Newton's law in the $x$-direction on the massless knot demands $T_2 - T_1 = 0 \implies T_1 = T_2$. You cannot hold two different tensions on opposite sides of a free knot; equal tension forces $Z_1/Z_2 = \sqrt{\mu_1/\mu_2} \ne 1$, so matching two given strings requires an intermediate quarter-wave section (or an external tension-changing mechanism).
       - kind: result
         text: >-
-          (a) $y(x, t) = 6.0\sin(\pi x/L)\cos(100\pi t) - 2.0\sin(3\pi x/L)\cos(300\pi t)\,\mathrm{mm}$, $\ddot q_n + \omega_n^2 q_n = 0$; (b) $y(L/2, t) = +8.0, +1.0, 0, -8.0\,\mathrm{mm}$ at $t = 0, T_1/6, T_1/4, T_1/2$, with exact inversion $y(x, T_1/2) = -y_0(x)$ and exact repetition $y(x, T_1) = y_0(x)$.
+          (a) $R_{\mathrm{ta}} = 99.89\%$ vs $R_{\mathrm{tg}} = 0.104\%$; (b) open end reflects upright ($r_V = +1$), while a $50\,\Omega$ resistor eliminates reflections ($r_V = 0$) by converting $100\%$ of the energy to heat; (c) horizontal force balance enforces $T_1 = T_2$ at a free knot.
 
   - id: W-11.1-07
     level: mid
     qualitative: true
-    objectives: [OBJ-11.1-4, OBJ-11.1-5]
+    objectives: [OBJ-11.1-1, OBJ-11.1-5]
     prompt: >-
-      Consider an arbitrary two-mode superposition on a fixed–fixed string of length $L$: $y(x, t) = q_1(t)\sin(\pi x/L) + q_2(t)\sin(2\pi x/L)$, where $q_n(t) = a_n\cos(\omega_n t) + b_n\sin(\omega_n t)$.
-      (a) Substitute $y(x, t)$ into $E_K(t) = \int_0^L \tfrac12\mu y_t^2\,\mathrm{d}x$ and $E_P(t) = \int_0^L \tfrac12 T y_x^2\,\mathrm{d}x$, evaluate the cross-term integrals $\int_0^L \sin(\pi x/L)\sin(2\pi x/L)\,\mathrm{d}x$ and $\int_0^L \cos(\pi x/L)\cos(2\pi x/L)\,\mathrm{d}x$ explicitly, and prove that $E_{\mathrm{tot}}(t) = E_1 + E_2$ with zero cross-term at **every** instant $t$.
-      (b) Explain physically why individual modal energies $E_n$ are separately conserved forever on an ideal linear string, contrasting this with the periodic energy exchange between two coupled pendulums (Module 06) or between adjacent segments of the string.
+      A student claims: "Reflection at a boundary is caused by the change in wave speed $v$; if two media have the exact same wave speed, a wave crosses straight through with $r = 0$."
+      (a) Test this claim on two immiscible liquids sharing the **exact same sound speed** $c_1 = c_2 = 1500\,\mathrm{m\,s^{-1}}$ while differing in density: $\rho_1 = 1000\,\mathrm{kg\,m^{-3}}$ and $\rho_2 = 2500\,\mathrm{kg\,m^{-3}}$ (with bulk moduli $B_j = \rho_j c_j^2$). Compute $Z_1$, $Z_2$, $r$, and $R$, and state what happens to the wavelength $\lambda$ across the interface.
+      (b) Now construct the opposite counterexample: two liquids with **different** sound speeds ($c_2 = 2c_1$, so $\lambda_2 = 2\lambda_1$) that nevertheless produce **zero reflection** ($r = 0$). What density ratio $\rho_2/\rho_1$ and bulk-modulus ratio $B_2/B_1$ achieve this?
     answer: >-
-      (a) Both cross integrals vanish identically by orthogonality ($\int_0^L \sin(k_1 x)\sin(k_2 x)\,\mathrm{d}x = \int_0^L \cos(k_1 x)\cos(k_2 x)\,\mathrm{d}x = 0$), leaving $E_{\mathrm{tot}} = \sum_{n=1}^2 \left(\tfrac14\mu L\dot q_n^2 + \tfrac14 T L k_n^2 q_n^2\right) = E_1 + E_2$ with each $E_n = \tfrac14\mu L\omega_n^2(a_n^2 + b_n^2)$ constant. (b) Normal modes are exact uncoupled eigenstates of a linear system so no cross-force transfers energy between them, whereas physical sites (pendulum 1 vs 2, or left vs right halves of the string) mix multiple modes that beat against one another and continuously trade energy back and forth.
+      (a) $Z_1 = 1.50 \times 10^6$ and $Z_2 = 3.75 \times 10^6\,\mathrm{kg\,m^{-2}\,s^{-1}}$ ($Z_2/Z_1 = 2.5$), giving $r = -3/7 \approx -0.429$ and $R = 9/49 \approx 18.4\%$ reflected even though $\lambda_2 = \lambda_1$ is unchanged! (b) Set $Z_2 = Z_1 \implies \rho_2 c_2 = \rho_1 c_1$: with $c_2 = 2c_1$, choose $\rho_2/\rho_1 = 1/2$ and $B_2/B_1 = (\rho_2 c_2^2)/(\rho_1 c_1^2) = 2$, giving $r = 0$ despite a $2\times$ speed and wavelength jump!
     solution:
       - kind: law
         text: >-
-          Total kinetic and potential energies are $E_K(t) = \int_0^L \tfrac12\mu y_t^2\,\mathrm{d}x$ and $E_P(t) = \int_0^L \tfrac12 T y_x^2\,\mathrm{d}x$, with $k_n = n\pi/L$ and $T k_n^2 = \mu\omega_n^2$.
-      - kind: manipulation
+          In a fluid, sound speed is $c = \sqrt{B/\rho}$ and acoustic impedance is $Z = \rho c = \sqrt{B\rho}$ — two independent combinations of $B$ and $\rho$. Reflection depends solely on $Z_2/Z_1$, while wavelength $\lambda = c/f$ depends solely on $c$.
+      - kind: substitution
         text: >-
-          (a) Squaring $y_t = \dot q_1\sin(k_1 x) + \dot q_2\sin(k_2 x)$ and $y_x = k_1 q_1\cos(k_1 x) + k_2 q_2\cos(k_2 x)$ produces two diagonal terms and one cross-term in each integral.
-          Evaluating both cross-term integrals with product-to-sum identities:
-          $\int_0^L \sin\!\left(\dfrac{\pi x}{L}\right)\sin\!\left(\dfrac{2\pi x}{L}\right)\mathrm{d}x = \dfrac{1}{2}\int_0^L \left[\cos\!\left(\dfrac{\pi x}{L}\right) - \cos\!\left(\dfrac{3\pi x}{L}\right)\right]\mathrm{d}x = \dfrac{L}{2\pi}\left[\sin(\pi) - \dfrac{1}{3}\sin(3\pi)\right] = 0$,
-          $\int_0^L \cos\!\left(\dfrac{\pi x}{L}\right)\cos\!\left(\dfrac{2\pi x}{L}\right)\mathrm{d}x = \dfrac{1}{2}\int_0^L \left[\cos\!\left(\dfrac{\pi x}{L}\right) + \cos\!\left(\dfrac{3\pi x}{L}\right)\right]\mathrm{d}x = \dfrac{L}{2\pi}\left[\sin(\pi) + \dfrac{1}{3}\sin(3\pi)\right] = 0$.
-          Using $\int_0^L \sin^2(k_n x)\,\mathrm{d}x = \int_0^L \cos^2(k_n x)\,\mathrm{d}x = L/2$:
-          $E_K(t) = \tfrac14\mu L\dot q_1^2 + \tfrac14\mu L\dot q_2^2$, $\quad E_P(t) = \tfrac14 T L k_1^2 q_1^2 + \tfrac14 T L k_2^2 q_2^2$.
-          Grouping by mode $n$ and using $T k_n^2 = \mu\omega_n^2$:
-          $E_{\mathrm{tot}}(t) = \sum_{n=1}^2 \dfrac{1}{4}\mu L\left(\dot q_n^2 + \omega_n^2 q_n^2\right) = \sum_{n=1}^2 \dfrac{1}{4}\mu L\omega_n^2(a_n^2 + b_n^2) = E_1 + E_2$,
-          where each $E_n$ is strictly constant in time!
+          (a) **Same speed, different impedance:**
+          $Z_1 = \rho_1 c_1 = (1000)(1500) = 1.50 \times 10^6\,\mathrm{kg\,m^{-2}\,s^{-1}}$,
+          $Z_2 = \rho_2 c_2 = (2500)(1500) = 3.75 \times 10^6\,\mathrm{kg\,m^{-2}\,s^{-1}}$,
+          so $Z_2/Z_1 = 2.5$. Hence
+          $r = \dfrac{1 - 2.5}{1 + 2.5} = -\dfrac{1.5}{3.5} = -\dfrac{3}{7} \approx -0.429$,
+          $R = r^2 = \dfrac{9}{49} \approx 0.184$ ($18.4\%$ reflected!).
+          Meanwhile $\lambda_2/\lambda_1 = c_2/c_1 = 1$: the wavelength does **not** change at all!
+          (b) **Different speed, same impedance ($r = 0$):**
+          Requiring $Z_2 = Z_1$ gives $\rho_2 c_2 = \rho_1 c_1 \implies \dfrac{\rho_2}{\rho_1} = \dfrac{c_1}{c_2} = \dfrac{1}{2}$.
+          Since $B = \rho c^2$, the bulk modulus ratio is $\dfrac{B_2}{B_1} = \dfrac{\rho_2}{\rho_1}\left(\dfrac{c_2}{c_1}\right)^2 = \dfrac{1}{2}(2)^2 = 2$.
+          Here the wave doubles its speed and doubles its wavelength ($\lambda_2 = 2\lambda_1$) while crossing with **$0\%$ reflection**!
       - kind: reasoning
         text: >-
-          (b) Choosing the eigenbasis $\sin(k_n x)$ diagonalizes **both** the kinetic energy operator (mass $\mu$) and the potential energy operator (stiffness $-T\partial_{xx}$) simultaneously — the continuum generalization of Module 07's $M$-orthogonality! Because no linear restoring force couples $q_1$ to $q_2$, mode $1$ and mode $2$ never exchange energy (only **nonlinear** terms like large-amplitude stretching or non-uniform damping can mix modes). By contrast, localized physical coordinates — like Pendulum 1 vs Pendulum 2 in Module 06, or the left half $[0, L/2]$ vs right half $[L/2, L]$ of this string — are linear combinations of multiple modes whose relative phase $(\omega_2 - \omega_1)t$ drifts continuously, causing real energy to slosh back and forth in space even while $E_1$ and $E_2$ remain frozen!
+          The two counterexamples completely decouple speed from reflection: equal speed ($c_1 = c_2$) is neither necessary nor sufficient for $r = 0$. The exact condition for zero reflection is always $Z_1 = Z_2$.
       - kind: result
         text: >-
-          (a) Both cross-term integrals vanish identically, yielding $E_{\mathrm{tot}}(t) = E_1 + E_2$ with each $E_n = \tfrac14\mu L\omega_n^2(a_n^2 + b_n^2)$ constant; (b) eigenmodes diagonalize both $E_K$ and $E_P$ so modes never trade energy, unlike localized spatial regions which mix modes and exchange energy as phases drift.
+          (a) $c_1 = c_2$ yet $Z_2/Z_1 = 2.5 \implies r = -3/7, R = 18.4\%$ with unchanged $\lambda$; (b) $c_2 = 2c_1$, $\rho_2 = \rho_1/2$, $B_2 = 2B_1$ gives $Z_2 = Z_1$ and $r = 0$ despite $\lambda_2 = 2\lambda_1$.
 
   - id: W-11.1-08
     level: mid
-    objectives: [OBJ-11.1-5]
+    objectives: [OBJ-11.1-2, OBJ-11.1-3]
     prompt: >-
-      A fixed–fixed string of length $L = 1.00\,\mathrm{m}$, tension $T = 64\,\mathrm{N}$, and linear mass density $\mu = 0.010\,\mathrm{kg\,m^{-1}}$ vibrates in its fundamental standing mode $y(x, t) = A\sin(\pi x/L)\cos(\omega_1 t)$ with antinode amplitude $A = 10\,\mathrm{mm}$.
-      (a) Compute $v$, $f_1$, $\omega_1$, the total mechanical energy $E_1$ (in $\mathrm{mJ}$), the peak kinetic energy density $u_{K,\max}$ at the midpoint ($x = L/2$, flat instant), and the peak potential energy density $u_{P,\max}$ at the fixed ends ($x = 0, L$, turning instant) (in $\mathrm{mJ\,m^{-1}}$), verifying $u_{K,\max} = u_{P,\max} = 2E_1/L$.
-      (b) Write the instantaneous energy flux $P(x, t) = -T y_x y_t$, compute its peak magnitude $P_{\max}$ at $x = L/4$ (in $\mathrm{W}$), and confirm $\langle P(x, t) \rangle = 0$ over one full period.
+      You knot a thick rope ($\mu_1 = 48\,\mathrm{g\,m^{-1}}$) to a thin rope ($\mu_2 = 12\,\mathrm{g\,m^{-1}}$), lay them straight on a smooth floor under uniform tension, and film pulses crossing the knot with a smartphone at $60\,\mathrm{fps}$ next to a metre stick.
+      (a) Predict $r$, $t$, and the spatial pulse-width ratio $w_{\mathrm{tr}}/w_{\mathrm{inc}}$ for both launch directions (thick-to-thin and thin-to-thick).
+      (b) When filming the thick-to-thin pulse, a student reads the reflected amplitude as the largest excursion visible on the thick rope near the knot and obtains an apparent $|r|$ far larger than $1/3$. Explain why this reading is biased high and describe how to measure $r$ without that bias.
+      (c) What independent physical test does measuring the pulse-width ratio $w_{\mathrm{tr}}/w_{\mathrm{inc}}$ provide that measuring amplitude ratios alone does not?
     answer: >-
-      (a) $v = 80\,\mathrm{m\,s^{-1}}$, $f_1 = 40\,\mathrm{Hz}$, $\omega_1 = 80\pi\,\mathrm{rad\,s^{-1}}$, $E_1 = 1.6\pi^2\,\mathrm{mJ} = 15.8\,\mathrm{mJ}$, $u_{K,\max} = u_{P,\max} = 3.2\pi^2\,\mathrm{mJ\,m^{-1}} = 31.6\,\mathrm{mJ\,m^{-1}} = 2E_1/L$. (b) $P(x, t) = \tfrac14 T A^2 k_1\omega_1\sin(2\pi x/L)\sin(2\omega_1 t)$ with $P_{\max} = 0.128\pi^2\,\mathrm{W} = 1.26\,\mathrm{W}$ at $x = L/4$ and time average $\langle P \rangle = 0$.
+      (a) Thick-to-thin: $r = +1/3$ (upright), $t = 4/3$, $w_{\mathrm{tr}}/w_{\mathrm{inc}} = 2.0$. Thin-to-thick: $r = -1/3$ (inverted), $t = 2/3$, $w_{\mathrm{tr}}/w_{\mathrm{inc}} = 0.50$. (b) Near the knot, the upright echo overlaps constructively with the incident pulse to reach $(1 + r)A_{\mathrm{inc}} = \tfrac43 A_{\mathrm{inc}}$; you must wait until the reflected pulse has cleanly separated from the incident tail (at least one full pulse width away from the knot) before reading its peak. (c) $w_{\mathrm{tr}}/w_{\mathrm{inc}} = v_{\mathrm{far}}/v_{\mathrm{near}} = \sqrt{\mu_{\mathrm{near}}/\mu_{\mathrm{far}}}$ directly tests the **wave-speed** ratio and uniform tension without relying on displacement-amplitude linearity or knot-mass corrections to $r$.
     solution:
       - kind: law
         text: >-
-          $v = \sqrt{T/\mu}$, $k_1 = \pi/L$, $\omega_1 = v k_1$, $E_1 = \tfrac14 T L k_1^2 A^2 = \tfrac14\mu L\omega_1^2 A^2$, $u_K = \tfrac12\mu y_t^2$, $u_P = \tfrac12 T y_x^2$, and $P = -T y_x y_t = \tfrac14 T A^2 k_1\omega_1\sin(2k_1 x)\sin(2\omega_1 t)$.
+          Under uniform tension $T$, $Z_2/Z_1 = \sqrt{\mu_2/\mu_1}$, $v_2/v_1 = \sqrt{\mu_1/\mu_2}$, $r = (1 - Z_2/Z_1)/(1 + Z_2/Z_1)$, $t = 2/(1 + Z_2/Z_1)$, and $w_{\mathrm{tr}}/w_{\mathrm{inc}} = v_{\mathrm{far}}/v_{\mathrm{near}}$.
       - kind: substitution
         text: >-
-          (a) With $T = 64\,\mathrm{N}$, $\mu = 0.010\,\mathrm{kg\,m^{-1}}$, $L = 1.00\,\mathrm{m}$, and $A = 0.010\,\mathrm{m}$ ($A^2 = 1.0 \times 10^{-4}\,\mathrm{m^2}$):
-          - $v = \sqrt{64/0.010} = \sqrt{6400} = 80.0\,\mathrm{m\,s^{-1}}$, $Z = \sqrt{64 \times 0.010} = 0.80\,\mathrm{kg\,s^{-1}}$.
-          - $f_1 = \dfrac{v}{2L} = \dfrac{80.0}{2.00} = 40.0\,\mathrm{Hz}$, $\omega_1 = 2\pi f_1 = 80\pi\,\mathrm{rad\,s^{-1}}$, $k_1 = \pi\,\mathrm{m^{-1}}$.
-          - $E_1 = \dfrac{1}{4}(64)(1.00)(\pi^2)(1.0 \times 10^{-4}) = 1.6\pi^2 \times 10^{-3}\,\mathrm{J} = 1.6\pi^2\,\mathrm{mJ} \approx 15.8\,\mathrm{mJ}$.
-          - Peak densities: $u_{K,\max} = \dfrac{1}{2}\mu\omega_1^2 A^2 = \dfrac{1}{2}(0.010)(6400\pi^2)(1.0 \times 10^{-4}) = 3.2\pi^2\,\mathrm{mJ\,m^{-1}} \approx 31.6\,\mathrm{mJ\,m^{-1}}$;
-            $u_{P,\max} = \dfrac{1}{2}T k_1^2 A^2 = \dfrac{1}{2}(64)(\pi^2)(1.0 \times 10^{-4}) = 3.2\pi^2\,\mathrm{mJ\,m^{-1}} \approx 31.6\,\mathrm{mJ\,m^{-1}} = \dfrac{2E_1}{L}$!
-          (b) At $x = L/4$, $\sin(2\pi(L/4)/L) = \sin(\pi/2) = 1$, so peak flux is:
-          $P_{\max} = \dfrac{1}{4} T A^2 k_1\omega_1 = \dfrac{1}{4}(64)(1.0 \times 10^{-4})(\pi)(80\pi) = 0.128\pi^2\,\mathrm{W} \approx 1.26\,\mathrm{W}$ (equivalently $\tfrac14 Z\omega_1^2 A^2 = 0.25(0.80)(6400\pi^2)(10^{-4}) = 1.26\,\mathrm{W}$).
-          Averaging $\sin(2\omega_1 t)$ over $T_1 = 2\pi/\omega_1$ yields $\langle P(x, t) \rangle = 0$ everywhere!
-      - kind: units
+          (a) With $\mu_1/\mu_2 = 48/12 = 4$, we have $\sqrt{\mu_1/\mu_2} = 2$:
+          - **Thick-to-thin ($\mu_1 \to \mu_2$, $Z_2/Z_1 = 1/2$):** $r = \dfrac{1 - 1/2}{1 + 1/2} = +\dfrac{1}{3} \approx +0.33$ (upright), $t = \dfrac{4}{3} \approx 1.33$, and $w_{\mathrm{tr}}/w_{\mathrm{inc}} = v_2/v_1 = 2.0$ (transmitted pulse is twice as wide!).
+          - **Thin-to-thick ($\mu_2 \to \mu_1$, $Z_1/Z_2 = 2$):** $r = \dfrac{1 - 2}{1 + 2} = -\dfrac{1}{3} \approx -0.33$ (inverted), $t = \dfrac{2}{3} \approx 0.67$, and $w_{\mathrm{tr}}/w_{\mathrm{inc}} = v_1/v_2 = 0.50$ (transmitted pulse is compressed to half width!).
+      - kind: reasoning
         text: >-
-          $[T A^2 k_1\omega_1] = (\mathrm{N})(\mathrm{m^2})(\mathrm{m^{-1}})(\mathrm{s^{-1}}) = \mathrm{N\,m\,s^{-1}} = \mathrm{J\,s^{-1}} = \mathrm{W}$.
+          (b) During the thick-to-thin reflection ($r = +1/3 > 0$), the returning upright echo sits directly on top of the trailing part of the incident pulse near the knot, creating a temporary superposition hump of height $(1 + r)A_{\mathrm{inc}} = 1.33\,A_{\mathrm{inc}}$ right at the knot! Reading the largest excursion near the knot therefore mixes incident and reflected waves. To avoid this bias, launch a pulse narrower than half the thick rope's length and measure $A_{\mathrm{ref}}$ only after the reflected peak has travelled back at least one full pulse width from the knot, cleanly separated from the incident pulse.
+          (c) Amplitude ratios $r$ and $t$ are sensitive to knot inertia (a heavy knot adds a frequency-dependent reflection) and floor damping between frames, whereas the spatial width ratio $w_{\mathrm{tr}}/w_{\mathrm{inc}} = v_{\mathrm{far}}/v_{\mathrm{near}}$ directly measures the speed ratio $\sqrt{\mu_{\mathrm{near}}/\mu_{\mathrm{far}}}$ (verifying constant tension $T$ across both ropes) even if floor friction slightly shrinks both amplitudes!
       - kind: result
         text: >-
-          (a) $v = 80\,\mathrm{m\,s^{-1}}$, $f_1 = 40\,\mathrm{Hz}$, $\omega_1 = 80\pi\,\mathrm{rad\,s^{-1}}$, $E_1 = 15.8\,\mathrm{mJ}$, $u_{K,\max} = u_{P,\max} = 31.6\,\mathrm{mJ\,m^{-1}}$; (b) $P_{\max} = 1.26\,\mathrm{W}$ at $x = L/4$ and $\langle P \rangle = 0$.
+          (a) Thick-to-thin: $r = +1/3, t = 4/3, w_{\mathrm{tr}}/w_{\mathrm{inc}} = 2.0$; thin-to-thick: $r = -1/3, t = 2/3, w_{\mathrm{tr}}/w_{\mathrm{inc}} = 0.50$; (b) wait for full spatial separation from the knot to avoid $(1 + r)A_{\mathrm{inc}}$ overlap; (c) width ratio directly verifies $v_2/v_1 = \sqrt{\mu_1/\mu_2}$ independently of amplitude attenuation.
 
   - id: W-11.1-09
     level: bagrut
     qualitative: true
-    objectives: [OBJ-11.1-2, OBJ-11.1-4]
+    objectives: [OBJ-11.1-2, OBJ-11.1-5]
     prompt: >-
-      This problem connects Module 07's discrete $N$-mass chain to Module 11's continuous string and explains how a real guitar note evolves over time.
-      (a) Recall that an $N$-mass fixed-end chain of spacing $a$, total length $L = (N + 1)a$, and long-wavelength wave speed $v = a\sqrt{k_s/m}$ has exact normal-mode frequencies $\omega_n = 2\sqrt{k_s/m}\sin\!\left(\dfrac{n\pi}{2(N + 1)}\right)$ for $n = 1, 2, \dots, N$. Expand $\sin\theta \approx \theta - \theta^3/6$ for low modes ($n \ll N$) to prove that $\omega_n \to \dfrac{n\pi v}{L}$ with relative error $-\dfrac{n^2\pi^2}{24(N + 1)^2} \propto 1/N^2$, and explain what happens to the finite mode count $N$ in the continuum limit $N \to \infty$.
-      (b) On a real plucked guitar string, air drag and internal bending losses damp higher modes much faster than lower modes, approximately $\gamma_n \propto n^2$ (so each mode evolves as $a_n e^{-\gamma_n t/2}\cos(\omega_n t)$). Describe quantitatively how the harmonic spectrum (and musical timbre) of a plucked note changes from the bright attack ($t = 0$) to the late tail ($t \gg 1/\gamma_2$).
+      Replace a sharp density step ($\mu_1$ to $\mu_2 = 9\mu_1$, where $R_{\mathrm{step}} = 0.25$) by a smooth linear ramp of spatial width $w$ over which $\mu(x)$ rises continuously from $\mu_1$ to $9\mu_1$. A sinusoidal wave packet of wavelength $\lambda_1$ (in medium $1$) arrives from the left.
+      (a) Explain physically why the reflected power fraction $R$ depends only on the dimensionless ratio $w/\lambda_1$, and describe its two limiting behaviours for $w \ll \lambda_1$ versus $w \gg \lambda_1$ (**adiabatic matching**).
+      (b) In the adiabatic limit ($w \gg \lambda_1$, so $R \approx 0$ and nearly $100\%$ of the power transmits smoothly), use energy-flux conservation $\bar P = \tfrac12 Z(x)\omega^2 A(x)^2 = \mathrm{const}$ to derive how the local wave amplitude $A(x)$ scales with $Z(x)$, compute the transmitted amplitude ratio $A_2/A_1$ for $\mu_2 = 9\mu_1$ (comparing it with the sharp step's $t = 0.50$), and connect this scaling to shoaling tsunamis or acoustic horns.
     answer: >-
-      (a) $\omega_n \approx \dfrac{n\pi v}{L}\left[1 - \dfrac{n^2\pi^2}{24(N + 1)^2}\right]$, converging to the continuous string's harmonic ladder with $O(1/N^2)$ error while the discrete cutoff $N$ moves to $\infty$, opening an infinite ladder of modes. (b) Because mode $n$'s amplitude decays $e^{-(n^2 - 1)\gamma_1 t/2}$ faster than $f_1$, high harmonics die out first ($n = 4$ decays $16\times$ faster than $f_1$, $n = 2$ decays $4\times$ faster), turning the sharp, bright initial pluck smoothly into a pure, mellow sine wave at $f_1$ in the late tail!
+      (a) A wave resolves medium variations only over one wavelength $\lambda$; for $w \ll \lambda_1$ all partial echoes add in phase ($R \to 0.25$), whereas for $w \gg \lambda_1$ partial echoes spread over many radians of phase cancel destructively ($R \to 0$). (b) $\bar P = \mathrm{const} \implies A(x) \propto Z(x)^{-1/2}$; for $\mu_2 = 9\mu_1$ ($Z_2 = 3Z_1$), $A_2/A_1 = 1/\sqrt{3} \approx 0.577$ (larger than the sharp step's $t = 0.50$, transmitting $100\%$ instead of $75\%$ of the power!). Going the opposite way toward **smaller** $Z$ (shallow coastal water for a tsunami), $A \propto Z^{-1/2}$ grows smoothly without reflecting.
     solution:
       - kind: law
         text: >-
-          Chain frequencies are $\omega_n = \dfrac{2v}{a}\sin\!\left(\dfrac{n\pi}{2(N + 1)}\right)$ with $a = L/(N + 1)$; under light modal damping $\gamma_n \ll \omega_n$, each normal mode decays independently as $q_n(t) \approx a_n e^{-\gamma_n t/2}\cos(\omega_n t)$.
-      - kind: manipulation
-        text: >-
-          (a) Let $\theta_n = \dfrac{n\pi}{2(N + 1)} \ll 1$ and substitute $a = L/(N + 1)$ into $\dfrac{2v}{a} = \dfrac{2(N + 1)v}{L}$:
-          $\omega_n = \dfrac{2(N + 1)v}{L}\left[\theta_n - \dfrac{\theta_n^3}{6} + O(\theta_n^5)\right] = \dfrac{2(N + 1)v}{L}\cdot\dfrac{n\pi}{2(N + 1)}\left[1 - \dfrac{1}{6}\left(\dfrac{n\pi}{2(N + 1)}\right)^2 + \dots\right]$.
-          Simplifying gives:
-          $\omega_n = \dfrac{n\pi v}{L}\left[1 - \dfrac{n^2\pi^2}{24(N + 1)^2} + \dots\right]$.
-          Thus the relative deviation from the continuous string's exact integer harmonic $\omega_n^{\mathrm{cont}} = n\pi v/L$ is $\dfrac{\omega_n - \omega_n^{\mathrm{cont}}}{\omega_n^{\mathrm{cont}}} \approx -\dfrac{n^2\pi^2}{24(N + 1)^2} \propto \dfrac{1}{N^2}$ (slightly flat for finite $N$, matching Module 07's log-log slope of $-2$!).
+          Because the ramp has one length scale $w$ and the wave has one length scale $\lambda_1$, any dimensionless reflectance $R$ can depend only on $w/\lambda_1$ (and the impedance ratio $Z_2/Z_1$). In a slowly varying lossless medium ($R \to 0$), cycle-averaged power flux $\bar P = \tfrac12 Z(x)\omega^2 A(x)^2$ is conserved along the ramp.
       - kind: reasoning
         text: >-
-          (b) At $t = 0$, the sharp triangular pluck contains a rich comb of harmonics ($a_n \propto \sin(n\pi x_p/L)/n^2$), giving the bright, crisp attack of a freshly plucked note. Under $\gamma_n = n^2\gamma_1$, the amplitude ratio of harmonic $n$ to the fundamental evolves as:
-          $\dfrac{|a_n(t)|}{|a_1(t)|} = \dfrac{|a_n(0)|}{|a_1(0)|}\,\exp\!\left[-\dfrac{(n^2 - 1)\gamma_1 t}{2}\right]$.
-          For $n = 2$, the decay rate is $4\gamma_1$; for $n = 5$, it is $25\gamma_1$! Thus high overtones vanish rapidly in the first fractions of a second, rounding off the sharp triangular corner in space and transforming the bright plucked tone smoothly into a nearly pure, mellow fundamental sinusoid $a_1 e^{-\gamma_1 t/2}\sin(\pi x/L)\cos(\omega_1 t)$ in the sustaining tail!
+          (a) Picture the smooth ramp as a cascade of many tiny impedance steps $\mathrm{d}Z$, each producing a weak partial echo $\mathrm{d}r \approx -\mathrm{d}Z/(2Z)$.
+          - When $w \ll \lambda_1$, the round-trip phase difference $2k w \ll 1$ between the front and back of the ramp is negligible, so every partial echo returns **in phase**, summing to the sharp-step value $R \to ((Z_1 - Z_2)/(Z_1 + Z_2))^2 = 0.25$.
+          - When $w \gtrsim \lambda_1$, partial echoes launched across the ramp span more than a full $2\pi$ cycle of return phase and interfere **destructively**, driving $R \to 0$ (in fact $R$ already falls below one-tenth of $0.25$ once $w/\lambda_1 \gtrsim 0.5$–$1$!). This is **adiabatic matching**: whenever $Z$ changes only slightly over one wavelength ($(\lambda/Z)|\mathrm{d}Z/\mathrm{d}x| \ll 1$), the junction ceases to behave like a reflecting boundary.
+      - kind: manipulation
+        text: >-
+          (b) With $R \approx 0$, constant frequency $\omega$ and constant power flux give:
+          $\dfrac{1}{2}Z_1\omega^2 A_1^2 = \dfrac{1}{2}Z(x)\omega^2 A(x)^2 \implies A(x) = A_1\sqrt{\dfrac{Z_1}{Z(x)}} \propto Z(x)^{-1/2}$.
+          For $\mu_2 = 9\mu_1$ ($Z_2/Z_1 = 3$):
+          $\dfrac{A_2}{A_1} = \sqrt{\dfrac{Z_1}{Z_2}} = \dfrac{1}{\sqrt{3}} \approx 0.577$!
+          Compare with the sharp step: at the sharp step $t = 0.500$ transmitted $T = 3(0.500)^2 = 0.75$ ($75\%$), whereas along the adiabatic ramp $A_2/A_1 = 0.577$ transmits $T = 3(1/\sqrt{3})^2 = 1.00$ ($100\%$)!
+          Going in reverse (decreasing $Z$, as when an ocean tsunami climbs a gently sloping continental shelf where depth $h$ drops over many wavelengths), reflection stays near zero while $A \propto Z^{-1/2} \propto h^{-1/4}$ (Green's law!) channels nearly all the wave's energy into towering coastal height — the exact same principle lets a smoothly flared acoustic horn couple a narrow speaker throat efficiently into open air!
       - kind: limit
         text: >-
-          As $N \to \infty$ at fixed $L$ and $v$, the error $-n^2\pi^2/(24(N+1)^2) \to 0$ for every fixed $n$, while the total number of modes $N$ diverges to $\infty$ — turning the finite $N$-component eigenvector basis of Module 07 into the infinite Fourier sine series of Module 11!
+          Check $Z_2 \to Z_1$: $A_2/A_1 = \sqrt{Z_1/Z_2} \to 1$ and $R = 0$ for every $w$. Check $w/\lambda_1 \to 0$: recovers $R = 0.25$ and $t = 0.50$.
       - kind: result
         text: >-
-          (a) $\omega_n = (n\pi v/L)[1 - n^2\pi^2/(24(N+1)^2)] \to n\pi v/L$ as $N \to \infty$ with $O(1/N^2)$ error and infinitely many modes; (b) $\gamma_n \propto n^2$ damps high harmonics exponentially faster than $f_1$, evolving a bright pluck smoothly into a pure fundamental tone.
+          (a) $R(w/\lambda_1) \to 0.25$ for $w \ll \lambda_1$ and $R \to 0$ for $w \gg \lambda_1$ via destructive interference of distributed echoes; (b) adiabatic flux conservation yields $A(x) \propto Z(x)^{-1/2}$, giving $A_2/A_1 = 1/\sqrt{3} \approx 0.577$ ($T = 100\%$) for $Z_2 = 3Z_1$ and explaining tsunami amplification and horn matching.
 
   - id: W-11.1-10
     level: bagrut
-    objectives: [OBJ-11.1-2, OBJ-11.1-3]
+    objectives: [OBJ-11.1-4, OBJ-11.1-5]
     prompt: >-
-      (a) In a standing-wave laboratory experiment, a student drives a fixed–fixed wire of length $L = 1.20\,\mathrm{m}$ (stretched to $T = 64.8\,\mathrm{N}$ with $\mu = 2.00\,\mathrm{g\,m^{-1}}$) and measures its first four resonant frequencies: $f_1 = 74.8\,\mathrm{Hz}$, $f_2 = 150.4\,\mathrm{Hz}$, $f_3 = 224.7\,\mathrm{Hz}$, and $f_4 = 300.5\,\mathrm{Hz}$. Using the least-squares zero-intercept fit $\hat f_1 = \dfrac{\sum_{n=1}^4 n f_n}{\sum_{n=1}^4 n^2}$, extract the best-fit fundamental $\hat f_1$ and measured wave speed $\hat v = 2L\hat f_1$, and compare $\hat v$ against the theoretical speed $v = \sqrt{T/\mu}$.
-      (b) Inside a domestic microwave oven operating at $f = 2.45\,\mathrm{GHz}$ ($c = 3.00 \times 10^8\,\mathrm{m\,s^{-1}}$), the metallic walls enforce standing electromagnetic waves. Compute the distance between adjacent melted-cheese hot spots (antinodes) on a stationary plate, and explain why microwave ovens require a rotating turntable.
+      For normal-incidence light in a non-magnetic transparent dielectric of refractive index $n$, the optical wave impedance is $Z = Z_0/n$ (where $Z_0 \approx 377\,\Omega$ is the impedance of free space), so the exact string impedance formulas apply verbatim! Consider a glass camera lens ($n_3 = 1.50$) in air ($n_1 = 1.00$).
+      (a) Compute the bare glass reflectance $R_{13}$ at a single air–glass surface (as a percentage).
+      (b) To eliminate reflection for green light at the centre of the visible spectrum ($\lambda_0 = 550\,\mathrm{nm}$ in air), find the ideal single-layer coating index $n_2$ and quarter-wave thickness $d = \lambda_2/4$ (in $\mathrm{nm}$). Real coatings use magnesium fluoride ($\mathrm{MgF_2}$, $n_2 = 1.38$): compute its quarter-wave thickness for $\lambda_0 = 550\,\mathrm{nm}$ and its minimum reflectance $R_{\min} = \left(\dfrac{n_2^2 - n_1 n_3}{n_2^2 + n_1 n_3}\right)^2$.
+      (c) Explain physically why a single-layer camera lens coated for green ($\lambda_0 = 550\,\mathrm{nm}$) looks **purple (magenta)** in reflected white room light, and state what a "broadband anti-reflection coating" must do instead.
     answer: >-
-      (a) $\hat f_1 = 75.06\,\mathrm{Hz}$ and $\hat v = 180.1\,\mathrm{m\,s^{-1}}$, agreeing with $v = \sqrt{T/\mu} = 180.0\,\mathrm{m\,s^{-1}}$ to $0.08\%$. (b) $\lambda = 12.24\,\mathrm{cm}$, so adjacent antinode hot spots are spaced by $\lambda/2 = 6.12\,\mathrm{cm}$; a turntable moves food continuously through the fixed nodes and antinodes for uniform heating.
+      (a) $R_{13} = 1/25 = 4.0\%$. (b) Ideal: $n_2 = \sqrt{1.50} \approx 1.225$, $d = 112\,\mathrm{nm}$; with $\mathrm{MgF_2}$ ($n_2 = 1.38$): $d = 99.6\,\mathrm{nm}$ and $R_{\min} = 1.41\%$ (nearly $3\times$ lower than bare glass). (c) Destructive interference is exact only at green ($\lambda_0 = 550\,\mathrm{nm}$), so red ($\sim 650\,\mathrm{nm}$) and blue/violet ($\sim 440\,\mathrm{nm}$) reflect residually, blending into purple/magenta; broadband coatings stack multiple layers of tuned indices and thicknesses to widen the low-reflection band.
     solution:
       - kind: law
         text: >-
-          For a fixed–fixed wire, $f_n = n f_1$ with $f_1 = v/(2L)$ and $v = \sqrt{T/\mu}$; minimizing $\sum (f_n - n f_1)^2$ gives $\hat f_1 = \dfrac{\sum n f_n}{\sum n^2}$. For standing waves in a cavity, adjacent antinodes (hot spots) are spaced by $\lambda/2 = c/(2f)$.
+          Substituting $Z_j = Z_0/n_j$ into $R_{13} = \left(\dfrac{Z_1 - Z_3}{Z_1 + Z_3}\right)^2$ and $Z_2 = \sqrt{Z_1 Z_3}$ gives $R_{13} = \left(\dfrac{n_3 - n_1}{n_3 + n_1}\right)^2$, ideal quarter-wave index $n_2 = \sqrt{n_1 n_3}$, and thickness $d = \dfrac{\lambda_2}{4} = \dfrac{\lambda_0}{4n_2}$.
       - kind: substitution
         text: >-
-          (a) **Least-squares fit:**
-          $\sum_{n=1}^4 n^2 = 1^2 + 2^2 + 3^2 + 4^2 = 1 + 4 + 9 + 16 = 30$.
-          $\sum_{n=1}^4 n f_n = 1(74.8) + 2(150.4) + 3(224.7) + 4(300.5) = 74.8 + 300.8 + 674.1 + 1202.0 = 2251.7\,\mathrm{Hz}$.
-          $\hat f_1 = \dfrac{2251.7}{30} = 75.057 \approx 75.06\,\mathrm{Hz}$.
-          $\hat v = 2L\hat f_1 = 2(1.20\,\mathrm{m})(75.057\,\mathrm{Hz}) = 180.14 \approx 180.1\,\mathrm{m\,s^{-1}}$.
-          **Theoretical check:** With $\mu = 2.00 \times 10^{-3}\,\mathrm{kg\,m^{-1}}$, $v = \sqrt{64.8/0.00200} = \sqrt{32{,}400} = 180.0\,\mathrm{m\,s^{-1}}$ — agreement to $0.08\%$!
-          (b) **Microwave hot spots:**
-          $\lambda = \dfrac{c}{f} = \dfrac{3.00 \times 10^8\,\mathrm{m\,s^{-1}}}{2.45 \times 10^9\,\mathrm{Hz}} = 0.12245\,\mathrm{m} = 12.24\,\mathrm{cm}$.
-          Adjacent antinode spacing: $\Delta x = \dfrac{\lambda}{2} = 6.12\,\mathrm{cm}$.
+          (a) **Bare air–glass surface ($n_1 = 1.00$, $n_3 = 1.50$):**
+          $R_{13} = \left(\dfrac{1.50 - 1.00}{1.50 + 1.00}\right)^2 = \left(\dfrac{0.50}{2.50}\right)^2 = \left(\dfrac{1}{5}\right)^2 = 0.040 = 4.0\%$ per surface! (Over a multi-element camera lens with $10$–$14$ glass surfaces, uncoated lenses lose $> 35\%$ of the light and suffer severe ghost flare!)
+          (b) **Ideal coating:** $n_2 = \sqrt{n_1 n_3} = \sqrt{1.00 \times 1.50} = 1.2247 \approx 1.225$, with quarter-wave thickness
+          $d_{\mathrm{ideal}} = \dfrac{550\,\mathrm{nm}}{4 \times 1.2247} = 112.3 \approx 112\,\mathrm{nm}$.
+          **Practical $\mathrm{MgF_2}$ coating ($n_2 = 1.38$):**
+          $d = \dfrac{550\,\mathrm{nm}}{4 \times 1.38} = \dfrac{550}{5.52} = 99.6\,\mathrm{nm}$,
+          $R_{\min} = \left(\dfrac{1.38^2 - 1.50}{1.38^2 + 1.50}\right)^2 = \left(\dfrac{1.9044 - 1.50}{1.9044 + 1.50}\right)^2 = \left(\dfrac{0.4044}{3.4044}\right)^2 = (0.1188)^2 = 0.0141 = 1.41\%$.
       - kind: reasoning
         text: >-
-          Because metal cavity walls reflect microwaves almost completely ($|r| \approx 1$), the oven interior forms a 3D standing-wave pattern with fixed electric-field nodes (cold spots) and antinodes (scorching hot spots) separated by $\lambda/2 \approx 6.1\,\mathrm{cm}$. Without a rotating turntable, parts of the food sitting at nodes stay frozen while parts at antinodes overheat — rotating the plate sweeps every point across nodes and antinodes alike to average out the heating!
+          (c) Because the coating thickness $d$ equals $\lambda_2/4$ **only** at green ($\lambda_0 = 550\,\mathrm{nm}$), green light suffers near-complete destructive interference in reflection and transmits into the camera. At the two ends of the visible spectrum — blue/violet ($\sim 440\,\mathrm{nm}$, where $d > \lambda_2/4$) and red ($\sim 650\,\mathrm{nm}$, where $d < \lambda_2/4$) — the round-trip phase departs from $\pi$, so both blue and red reflect more strongly than green. Reflected blue + red looks **purple/magenta** to the eye! A **broadband anti-reflection coating** stacks **multiple** thin layers (typically ⁦3–7⁩ dielectric films) of graded indices and thicknesses so their interference minima overlap across the entire visible band (suppressing reflection below $0.2\%$ everywhere).
       - kind: units
         text: >-
-          $[2L\hat f_1] = \mathrm{m\,s^{-1}}$; $[c/f] = (\mathrm{m\,s^{-1}})/\mathrm{s^{-1}} = \mathrm{m}$.
+          $[d] = [\lambda_0/n_2] = \mathrm{nm}/1 = \mathrm{nm}$; $n_j$ and $R$ are dimensionless.
       - kind: result
         text: >-
-          (a) $\hat f_1 = 75.06\,\mathrm{Hz}$, $\hat v = 180.1\,\mathrm{m\,s^{-1}}$ (matching $v = 180.0\,\mathrm{m\,s^{-1}}$ to $0.08\%$); (b) hot-spot spacing $\lambda/2 = 6.12\,\mathrm{cm}$, requiring a turntable to average across fixed nodes and antinodes.
+          (a) $R_{13} = 4.0\%$; (b) ideal $n_2 = 1.225, d = 112\,\mathrm{nm}$; $\mathrm{MgF_2}$ ($n_2 = 1.38$) gives $d = 99.6\,\mathrm{nm}, R_{\min} = 1.41\%$; (c) green cancels while residual red and blue reflect together as purple/magenta; broadband coatings use multi-layer stacks.
 
 challenge:
   - id: W-11.1-c1
     stars: 1
-    objectives: [OBJ-11.1-2, OBJ-11.1-4]
+    objectives: [OBJ-11.1-2, OBJ-11.1-4, OBJ-11.1-5]
     prompt: >-
-      Boundaries do not have to be strictly rigid ($y = 0$) or strictly massless ($y_x = 0$). This problem investigates both the zero-frequency rigid mode of a free–free body and a **mass-loaded boundary** that smoothly interpolates between free and fixed ends.
-      (a) For a uniform free–free elastic rod (or string on two frictionless vertical posts) obeying $y_{tt} = v^2 y_{xx}$ with $y_x(0, t) = y_x(L, t) = 0$, solve the separable problem $y(x, t) = \phi(x)q(t)$ for **both** $k > 0$ and $k = 0$: derive the non-zero modes $\phi_n(x) = \cos(n\pi x/L)$ ($n \ge 1$) and show that the $n = 0$ mode ($\phi_0(x) = 1$, $k_0 = 0$) has time dependence $q_0(t) = Y_0 + V_{\mathrm{cm}} t$ — interpreting its physical meaning.
-      (b) Now clamp $x = 0$ rigidly ($y(0, t) = 0$) and attach a point bead of mass $M$ at $x = L$ sliding without friction on a vertical rod. Apply Newton's second law to the bead ($M y_{tt}(L, t) = -T y_x(L, t)$) with the standing ansatz $y(x, t) = A\sin(kx)\cos(\omega t)$ ($\omega = vk$, $v = \sqrt{T/\mu}$) to derive the exact transcendental eigenvalue equation
-      $$\cot(kL) = \frac{M}{\mu L}(kL) = \alpha(kL),$$
-      where $\alpha = M/(\mu L)$ is the dimensionless ratio of bead mass to total string mass.
-      (c) Verify **both** limiting regimes analytically: (1) the massless free-end limit $\alpha \to 0$ (including the first-order shift in $k_1 L$ for $\alpha \ll 1$), and (2) the heavy-mass fixed-end limit $\alpha \to \infty$ — proving that the $n = 1$ mode becomes a single mass-on-string oscillator with $\omega_1 \approx \sqrt{T/(ML)}$ while all higher modes ($n \ge 2$) approach the fixed–fixed ladder $k_n L \to (n - 1)\pi$! Finally, for an equal-mass bead ($\alpha = 1$), verify that the fundamental root is $k_1 L \approx 0.8603$ (giving $f_1/f_{1,\mathrm{free}} \approx 0.548$).
+      A finite uniform string section (or acoustic/optical slab) of impedance $Z_2$, wave speed $v_2$, and thickness $d$ occupies $0 \le x \le d$ between semi-infinite media $Z_1$ ($x \le 0$) and $Z_3$ ($x \ge d$). A monochromatic wave of angular frequency $\omega$ arrives from $x < 0$ ($y_1 = (e^{\ii k_1 x} + r e^{-\ii k_1 x})e^{-\ii\omega t}$, $y_2 = (B_+ e^{\ii k_2 x} + B_- e^{-\ii k_2 x})e^{-\ii\omega t}$, $y_3 = t\,e^{\ii k_3(x - d)}e^{-\ii\omega t}$).
+      (a) Impose continuity of displacement $y$ and transverse force $-T y_x$ (proportional to $Z_j(y_+ - y_-)$, where $y_+$ and $y_-$ are the right- and left-going wave components in medium $j$) at $x = 0$ and $x = d$ to derive the **exact** frequency-dependent complex reflection coefficient $r(\omega)$ and power reflectance
+      $$R(\omega) = \frac{(Z_1 - Z_3)^2\cos^2(k_2 d) + \left(\dfrac{Z_1 Z_3}{Z_2} - Z_2\right)^2\sin^2(k_2 d)}{(Z_1 + Z_3)^2\cos^2(k_2 d) + \left(\dfrac{Z_1 Z_3}{Z_2} + Z_2\right)^2\sin^2(k_2 d)}.$$
+      Verify algebraically that $R(\omega) + T(\omega) = 1$ at **every** frequency $\omega$.
+      (b) From $R(\omega)$, deduce **both** special thickness conditions: (1) the quarter-wave anti-reflection condition $d = (2m + 1)\lambda_2/4$ with $Z_2 = \sqrt{Z_1 Z_3}$, and (2) the half-wave **"absentee layer"** condition $d = m\lambda_2/2$ where $R(\omega)$ equals the bare reflectance $R_{13}$ regardless of $Z_2$.
+      (c) Expanding $R(\omega)$ around the quarter-wave design frequency $\omega_0$ ($\omega = \omega_0 + \Delta\omega$, $|\Delta\omega| \ll \omega_0$) when $Z_2 = \sqrt{Z_1 Z_3}$, prove that $R(\omega) \approx \dfrac{(Z_1 - Z_3)^2}{4 Z_1 Z_3}\left(\dfrac{\pi\Delta\omega}{2\omega_0}\right)^2$ (quadratic in detuning), and check the two limits $Z_1 = Z_3$ and $k_2 d \to 0$.
     answer: >-
-      (a) For $k > 0$: $\phi_n(x) = \cos(n\pi x/L)$, $k_n = n\pi/L$ ($n \ge 1$); for $k = 0$: $\phi_0(x) = 1$ with $\ddot q_0 = 0 \implies q_0(t) = Y_0 + V_{\mathrm{cm}} t$ (uniform rigid-body translation at constant centre-of-mass velocity, reflecting zero net external force). (b) $M(-\omega^2)\sin(kL) = -T k\cos(kL)$ with $\omega^2 = (T/\mu)k^2$ yields $\cot(kL) = (M/(\mu L))(kL) = \alpha(kL)$. (c) As $\alpha \to 0$, $k_n L \to (n - \tfrac12)\pi$ (free end, with $k_1 L \approx \tfrac{\pi}{2}(1 - \alpha)$); as $\alpha \to \infty$, $n = 1$ gives $k_1 L \approx 1/\sqrt{\alpha} \implies \omega_1 \approx \sqrt{T/(ML)}$ (heavy bead on massless taut string) while $n \ge 2$ approach $k_n L \to (n - 1)\pi$ (heavy bead freezes into a fixed wall!); for $\alpha = 1$, $\cot(0.8603) = 0.8603$, giving $f_1/f_{1,\mathrm{free}} = 0.8603/(\pi/2) = 0.548$.
+      (a) Matching $y$ and $Z_j(y_+ - y_-)$ at $x = d$ and $x = 0$ yields $r(\omega) = \dfrac{(Z_1 - Z_3)\cos\phi - \ii(Z_1 Z_3/Z_2 - Z_2)\sin\phi}{(Z_1 + Z_3)\cos\phi - \ii(Z_1 Z_3/Z_2 + Z_2)\sin\phi}$ ($\phi = k_2 d$), whose squared modulus gives the stated $R(\omega)$ while $T(\omega) = 4Z_1 Z_3/[(Z_1 + Z_3)^2\cos^2\phi + (Z_1 Z_3/Z_2 + Z_2)^2\sin^2\phi]$ satisfies $R(\omega) + T(\omega) = 1$ identically. (b) $k_2 d = (2m + 1)\pi/2 \implies R = [(Z_1 Z_3 - Z_2^2)/(Z_1 Z_3 + Z_2^2)]^2 = 0$ iff $Z_2 = \sqrt{Z_1 Z_3}$; $k_2 d = m\pi \implies R = [(Z_1 - Z_3)/(Z_1 + Z_3)]^2 = R_{13}$ for any $Z_2$. (c) Near $\phi = \pi/2$, $\cos\phi \approx -\tfrac{\pi}{2}(\Delta\omega/\omega_0)$ gives $R(\omega) \approx \dfrac{(Z_1 - Z_3)^2}{4Z_1 Z_3}\left(\dfrac{\pi\Delta\omega}{2\omega_0}\right)^2 \propto (\Delta\omega)^2$; $Z_1 = Z_3$ gives $R = 0$ identically when $Z_2 = Z_1$, and $k_2 d \to 0$ recovers $R_{13}$.
     solution:
       - kind: law
         text: >-
-          Separable modes $y(x, t) = \phi(x)q(t)$ satisfy $\phi'' + k^2\phi = 0$ and $\ddot q + v^2 k^2 q = 0$. At $x = L$, the string on $x \le L$ pulls the bead transversely with force $F_y = -T y_x(L, t)$, so Newton's second law is $M y_{tt}(L, t) = -T y_x(L, t)$.
+          At each interface ($x = 0$ and $x = d$), continuity of displacement $y$ and transverse force $-T y_x$ (proportional to $Z_j(y_+ - y_-)$ for $\Real[\cdot\,e^{-\ii\omega t}]$) give four linear equations linking $(r, B_+, B_-, t)$. Set $\phi = k_2 d = \omega d/v_2$.
       - kind: manipulation
         text: >-
-          (a) **Free–free rod ($y_x(0, t) = y_x(L, t) = 0$):**
-          - For $k > 0$: $\phi(x) = C_1\sin(kx) + C_2\cos(kx)$. $\phi'(0) = k C_1 = 0 \implies C_1 = 0$, and $\phi'(L) = -k C_2\sin(kL) = 0 \implies k_n = n\pi/L$, $\phi_n(x) = \cos(n\pi x/L)$ ($n = 1, 2, \dots$), with $q_n(t) = a_n\cos(\omega_n t) + b_n\sin(\omega_n t)$.
-          - For $k = 0$: $\phi''(x) = 0 \implies \phi_0(x) = C_1 + C_2 x$; $\phi_0'(0) = \phi_0'(L) = 0 \implies C_2 = 0$, leaving the constant mode $\phi_0(x) = 1$! Its time equation is $\ddot q_0(t) = 0$, integrating to $q_0(t) = Y_0 + V_{\mathrm{cm}} t$: uniform rigid translation of the whole unconstrained rod at constant centre-of-mass velocity $V_{\mathrm{cm}}$ (exact conservation of transverse momentum because both free ends exert zero external force!).
-          (b) **Mass-loaded end at $x = L$:**
-          Because $y(0, t) = 0$, set $y(x, t) = A\sin(kx)\cos(\omega t)$ with $\omega^2 = v^2 k^2 = (T/\mu)k^2$.
-          Differentiating at $x = L$:
-          $y_{tt}(L, t) = -\omega^2 A\sin(kL)\cos(\omega t) = -\dfrac{T}{\mu}k^2 A\sin(kL)\cos(\omega t)$,
-          $-T y_x(L, t) = -T k A\cos(kL)\cos(\omega t)$.
-          Equating $M y_{tt}(L, t) = -T y_x(L, t)$ and dividing by $-T k A\cos(\omega t)$:
-          $\dfrac{M}{\mu}k\sin(kL) = \cos(kL) \implies \cot(kL) = \dfrac{M}{\mu L}(kL) = \alpha(kL)$,
-          where $\alpha = M/(\mu L)$ is the bead-to-string mass ratio!
+          (a) **Matching at $x = d$:**
+          $B_+ e^{\ii\phi} + B_- e^{-\ii\phi} = t$ and $Z_2(B_+ e^{\ii\phi} - B_- e^{-\ii\phi}) = Z_3 t$.
+          Adding and subtracting yields:
+          $B_+ = \dfrac{t}{2}\left(1 + \dfrac{Z_3}{Z_2}\right)e^{-\ii\phi}, \qquad B_- = \dfrac{t}{2}\left(1 - \dfrac{Z_3}{Z_2}\right)e^{+\ii\phi}$.
+          **Matching at $x = 0$:** Using $e^{-\ii\phi} + e^{\ii\phi} = 2\cos\phi$ and $e^{-\ii\phi} - e^{\ii\phi} = -2\ii\sin\phi$:
+          $1 + r = B_+ + B_- = t\left(\cos\phi - \ii\dfrac{Z_3}{Z_2}\sin\phi\right)$,
+          $Z_1(1 - r) = Z_2(B_+ - B_-) = t\left(Z_3\cos\phi - \ii Z_2\sin\phi\right)$.
+          Multiplying the first equation by $Z_1$ and adding/subtracting the second:
+          $2Z_1 = t\left[(Z_1 + Z_3)\cos\phi - \ii\left(\dfrac{Z_1 Z_3}{Z_2} + Z_2\right)\sin\phi\right]$,
+          $2Z_1 r = t\left[(Z_1 - Z_3)\cos\phi - \ii\left(\dfrac{Z_1 Z_3}{Z_2} - Z_2\right)\sin\phi\right]$.
+          Dividing gives the exact complex reflection coefficient:
+          $r(\omega) = \dfrac{(Z_1 - Z_3)\cos\phi - \ii\left(\dfrac{Z_1 Z_3}{Z_2} - Z_2\right)\sin\phi}{(Z_1 + Z_3)\cos\phi - \ii\left(\dfrac{Z_1 Z_3}{Z_2} + Z_2\right)\sin\phi}$.
+          Taking $|r(\omega)|^2$ (real part squared plus imaginary part squared) produces $R(\omega)$ immediately!
+          Meanwhile $T(\omega) = \dfrac{Z_3}{Z_1}|t(\omega)|^2 = \dfrac{4Z_1 Z_3}{(Z_1 + Z_3)^2\cos^2\phi + (Z_1 Z_3/Z_2 + Z_2)^2\sin^2\phi}$.
+          Adding numerators of $R(\omega) + T(\omega)$ using $(a - b)^2 + 4ab = (a + b)^2$ on both $\cos^2\phi$ and $\sin^2\phi$ terms:
+          $\left[(Z_1 - Z_3)^2 + 4Z_1 Z_3\right]\cos^2\phi + \left[\left(\dfrac{Z_1 Z_3}{Z_2} - Z_2\right)^2 + 4Z_1 Z_3\right]\sin^2\phi = (Z_1 + Z_3)^2\cos^2\phi + \left(\dfrac{Z_1 Z_3}{Z_2} + Z_2\right)^2\sin^2\phi$,
+          matching the denominator identically so $R(\omega) + T(\omega) = 1$ at **every** $\omega$!
+          (b) **Two special thickness conditions:**
+          (1) When $d = (2m + 1)\lambda_2/4$, $\phi = (2m + 1)\pi/2 \implies \cos\phi = 0, \sin^2\phi = 1$, leaving $R = \left(\dfrac{Z_1 Z_3 - Z_2^2}{Z_1 Z_3 + Z_2^2}\right)^2$, which vanishes iff $Z_2 = \sqrt{Z_1 Z_3}$.
+          (2) When $d = m\lambda_2/2$, $\phi = m\pi \implies \sin\phi = 0, \cos^2\phi = 1$, leaving $R = \left(\dfrac{Z_1 - Z_3}{Z_1 + Z_3}\right)^2 = R_{13}$ — independent of $Z_2$ ("absentee layer")!
+          (c) **Detuning expansion:** With $Z_2 = \sqrt{Z_1 Z_3}$, set $\phi = \dfrac{\pi}{2}\left(1 + \dfrac{\Delta\omega}{\omega_0}\right)$ with $\delta = \Delta\omega/\omega_0 \ll 1$. Then $\cos\phi = -\sin(\pi\delta/2) \approx -\pi\delta/2$, $\sin\phi \approx 1$, the $\sin^2\phi$ numerator term is $0$, and the denominator is $4Z_1 Z_3 + O(\delta^2)$, yielding:
+          $R(\omega) \approx \dfrac{(Z_1 - Z_3)^2}{4Z_1 Z_3}\left(\dfrac{\pi\Delta\omega}{2\omega_0}\right)^2$.
+          Because $R \propto (\Delta\omega)^2$ (flat parabolic bottom!), a $10\%$ frequency detuning at $Z_3/Z_1 = 9$ still keeps $R \approx 4.2\%$ instead of bare $R_{13} = 64\%$!
       - kind: limit
         text: >-
-          (c) **Two limits of $\cot\theta = \alpha\theta$ ($\theta = kL$):**
-          - **Free-end limit $\alpha \to 0$ ($M \to 0$):** $\cot\theta \to 0 \implies \theta_n \to (n - \tfrac12)\pi$ ($n = 1, 2, \dots$), recovering the fixed–free odd-harmonic ladder! For small $\alpha \ll 1$, set $\theta_1 = \tfrac{\pi}{2} - \varepsilon$ ($\varepsilon \ll 1$): $\cot(\tfrac{\pi}{2} - \varepsilon) = \tan\varepsilon \approx \varepsilon \approx \alpha(\tfrac{\pi}{2})$, so $k_1 L \approx \dfrac{\pi}{2}(1 - \alpha)$ (adding mass $M$ lowers the resonant frequency).
-          - **Fixed-end limit $\alpha \to \infty$ ($M \to \infty$):**
-            (i) For the **lowest** mode ($n = 1$), $\theta_1 \to 0^+$ where $\cot\theta_1 \approx 1/\theta_1$, giving $1/\theta_1 \approx \alpha\theta_1 \implies \theta_1^2 \approx 1/\alpha = \mu L/M \implies k_1 \approx \sqrt{\mu/(ML)}$. Multiplying by $v = \sqrt{T/\mu}$ cancels $\mu$ completely: $\omega_1 = v k_1 \approx \sqrt{\dfrac{T}{ML}} = \sqrt{\dfrac{T/L}{M}}$ — a single heavy mass $M$ oscillating on a straight, nearly massless string of effective restoring stiffness $k_{\mathrm{eff}} = T/L$!
-            (ii) For all **higher** modes ($n \ge 2$), $\cot\theta_n = \alpha\theta_n \to +\infty$ forces $\theta_n \to (n - 1)\pi^+$ ($\pi, 2\pi, 3\pi, \dots$): inertia prevents the massive bead from following fast oscillations, freezing $x = L$ into a rigid **fixed end** (recovering the fixed–fixed ladder!).
-      - kind: substitution
-        text: >-
-          For equal mass ($\alpha = 1$, i.e. $M = \mu L$), solve $\cot\theta = \theta$: testing $\theta_1 = 0.8603\,\mathrm{rad}$ gives $\sin(0.8603) = 0.7580$, $\cos(0.8603) = 0.6522$, and $\cot(0.8603) = 0.6522/0.7580 = 0.8604 \approx 0.8603$ (exact root $0.86033$). Comparing with the unloaded free end ($\theta_{1,\mathrm{free}} = \pi/2 \approx 1.5708$): $f_1/f_{1,\mathrm{free}} = 0.8603/1.5708 = 0.548$ — loading the tip with a bead equal to the string's own mass nearly halves the fundamental frequency!
-      - kind: units
-        text: >-
-          $[\alpha] = [M/(\mu L)] = \mathrm{kg}/[(\mathrm{kg\,m^{-1}})(\mathrm{m})] = 1$ (dimensionless); $[\sqrt{T/(ML)}] = \sqrt{(\mathrm{kg\,m\,s^{-2}})/(\mathrm{kg\,m})} = \mathrm{s^{-1}} = \mathrm{rad\,s^{-1}}$.
+          Check (1) $Z_1 = Z_3$: setting $Z_2 = \sqrt{Z_1 Z_3} = Z_1$ makes both numerator terms vanish so $R(\omega) = 0$ identically at all $\omega$; even if $Z_2 \ne Z_1$, $R(\omega) = 0$ whenever $d = m\lambda_2/2$ (Fabry–Pérot transmission resonances!). Check (2) thin slab $k_2 d \to 0$: $\cos\phi \to 1, \sin\phi \to 0 \implies R(\omega) \to [(Z_1 - Z_3)/(Z_1 + Z_3)]^2 = R_{13}$, the slab disappears cleanly.
       - kind: result
         text: >-
-          (a) Free–free has $\cos(n\pi x/L)$ ($n \ge 1$) plus $n = 0$ rigid translation $q_0(t) = Y_0 + V_{\mathrm{cm}} t$; (b) mass-loaded end obeys $\cot(kL) = \alpha(kL)$ ($\alpha = M/(\mu L)$); (c) $\alpha \to 0$ recovers fixed–free ($(n-\tfrac12)\pi$), $\alpha \to \infty$ gives $\omega_1 \approx \sqrt{T/(ML)}$ for $n = 1$ and fixed–fixed $(n - 1)\pi$ for $n \ge 2$, and $\alpha = 1$ gives $k_1 L = 0.8603$ ($f_1/f_{1,\mathrm{free}} = 0.548$).
+          (a) Exact $r(\omega)$, $R(\omega)$, and $R(\omega) + T(\omega) = 1$ for all $\omega$; (b) $d = (2m+1)\lambda_2/4$ with $Z_2 = \sqrt{Z_1 Z_3}$ gives $R = 0$, while $d = m\lambda_2/2$ restores $R_{13}$ for any $Z_2$; (c) $R(\omega) \approx \dfrac{(Z_1 - Z_3)^2}{4Z_1 Z_3}\left(\dfrac{\pi\Delta\omega}{2\omega_0}\right)^2$ near $\omega_0$.
     source:
       name: 'MIT 8.03SC Physics III: Vibrations and Waves (OpenCourseWare)'
       year: 2016
-      problem: 'Unit II, Lecture 11 & Problem Set 6: Boundary Conditions, Free–Free Rigid Mode, and Mass-Loaded String Eigenvalues'
+      problem: 'Unit II, Lecture 10 & Problem Set 5: Reflection and Transmission Through a Finite Impedance Slab (Quarter-Wave and Half-Wave Layers)'
       url: 'https://ocw.mit.edu/courses/8-03sc-physics-iii-vibrations-and-waves-fall-2016/'
       verified: '2026-12-04'
       adapted: true
 
   - id: W-11.1-c2
     stars: 2
-    objectives: [OBJ-11.1-3, OBJ-11.1-4, OBJ-11.1-5]
+    objectives: [OBJ-11.1-1, OBJ-11.1-2, OBJ-11.1-4]
     prompt: >-
-      How fast do Fourier modes decay, how is energy distributed across harmonics in a struck vs plucked string, and how quickly does an $N$-mode numerical reconstruction converge for a shape with a sharp corner? Consider a fixed–fixed string of length $L$, tension $T$, mass density $\mu$, and wave speed $v = \sqrt{T/\mu}$.
-      (a) Compare three midpoint ($x_0 = L/2$) excitations: (i) a triangular pluck of height $h$ released from rest ($y_t(x, 0) = 0$), (ii) a **boxcar** hammer strike imparting uniform velocity $v_0(x) = V_0$ over $[L/2 - w/2, L/2 + w/2]$ with $y(x, 0) = 0$, and (iii) a continuous **triangular felt-hammer** velocity pulse peaking at $V_0$ at $x = L/2$ and falling linearly to $0$ at $L/2 \pm w/2$ (with $y(x, 0) = 0$). Derive the exact modal amplitudes and modal energies $E_n = \tfrac14\mu L\omega_n^2 A_n^2$ for (i) and (ii) (verifying Parseval's total energy for both!), and show the exact asymptotic power laws: squared displacement spectrum $|b_n|^2 \propto 1/n^2$ (narrow boxcar, $n \ll L/(\pi w)$) vs $|a_n|^2 \propto 1/n^4$ (triangular pluck), and high-mode energy decay $E_n^{\mathrm{boxcar}} \propto 1/n^2$ vs $E_n^{\mathrm{felt}} \propto 1/n^4$ for $n \gg L/(\pi w)$!
-      (b) For the midpoint triangular pluck truncated to $N$ modes, $y_N(x) = \sum_{n=1}^N a_n\sin(n\pi x/L)$, use Parseval's theorem in $L^2$ to derive the exact asymptotic $L^2$ truncation error $\|y_0 - y_N\|_{L^2}$ and prove that the **relative** $L^2$ error obeys
-      $$\frac{\|y_0 - y_N\|_{L^2}}{\|y_0\|_{L^2}} \approx \frac{4}{\pi^2}\,N^{-3/2} \propto N^{-3/2}$$
-      (the signature corner convergence rate!), while the relative **energy** truncation error $\Delta E_N/E_{\mathrm{tot}}$ decays more slowly as $\dfrac{4}{\pi^2}\,N^{-1} \propto N^{-1}$.
-      (c) Evaluate both relative truncation errors at $N = 10$, and check the limits $w \to 0$ (fixed impulse $J = \mu V_0 w$) and $w \to L$ on the boxcar strike energy spectrum.
+      A point bead of mass $M$ is clamped directly at the junction $x = 0$ between two semi-infinite strings of impedances $Z_1$ ($x < 0$) and $Z_2$ ($x > 0$) under common tension $T$. A harmonic wave at angular frequency $\omega$ arrives from the left in the course convention $e^{-\ii\omega t}$: $y_1(x, t) = \Real\!\left[(e^{\ii k_1 x} + r e^{-\ii k_1 x})e^{-\ii\omega t}\right]$ and $y_2(x, t) = \Real\!\left[t\,e^{\ii k_2 x}e^{-\ii\omega t}\right]$.
+      (a) Apply displacement continuity and Newton's second law for the bead ($M y_{tt}(0, t) = T y_{2,x}(0^+, t) - T y_{1,x}(0^-, t)$) to derive the exact frequency-dependent complex reflection and transmission coefficients
+      $$r(\omega) = \frac{Z_1 - Z_2 + \ii\omega M}{Z_1 + Z_2 - \ii\omega M}, \qquad t(\omega) = \frac{2Z_1}{Z_1 + Z_2 - \ii\omega M}$$
+      (note: in the opposite $e^{+\ii\omega t}$ convention the sign of $\ii$ flips to $(Z_1 - Z_2 - \ii\omega M)/(Z_1 + Z_2 + \ii\omega M)$, with identical physical phase lag and identical $|r|^2$).
+      (b) Compute the power fractions $R(\omega) = |r(\omega)|^2$ and $T(\omega) = (Z_2/Z_1)|t(\omega)|^2$, prove $R(\omega) + T(\omega) = 1$ at every frequency, and show that the loaded junction acts as a **first-order low-pass mechanical filter** with half-power ($-3\,\mathrm{dB}$) cutoff frequency $\omega_c = \dfrac{Z_1 + Z_2}{M}$ (where $T(\omega_c) = \tfrac12 T(0)$) and transmitted phase lag $\delta(\omega) = \arctan(\omega/\omega_c)$.
+      (c) Evaluate $R(\omega)$, $T(\omega)$, and $\delta(\omega)$ in three limits: (1) $\omega \ll \omega_c$ (or $M \to 0$), (2) $\omega \gg \omega_c$ (or $M \to \infty$), and (3) a bead of mass $M = 20\,\mathrm{g}$ clamped on a **uniform** string ($Z_1 = Z_2 = 1.0\,\mathrm{kg\,s^{-1}}$) driven at $\omega = \omega_c$.
     answer: >-
-      (a) Triangular pluck: $a_n = (8h/\pi^2)\sin(n\pi/2)/n^2$, $|a_n|^2 \propto 1/n^4$, $E_n^{\mathrm{pluck}} = (16 T h^2/(\pi^2 L))\sin^2(n\pi/2)/n^2 \propto 1/n^2$ (summing to $2Th^2/L$). Boxcar strike: $b_n = (2V_0 w/(\pi v))[\sin(n\pi/2)/n][\sin(n\pi w/(2L))/(n\pi w/(2L))]$, giving $|b_n|^2 \propto 1/n^2$ and flat $E_n \propto n^0$ for $n \ll L/(\pi w)$, rolling over to $E_n^{\mathrm{boxcar}} = (4\mu V_0^2 L/\pi^2)\sin^2(n\pi/2)\sin^2(n\pi w/(2L))/n^2 \propto 1/n^2$ for $n \gg L/(\pi w)$ (summing to $\tfrac12\mu V_0^2 w$); a continuous triangular felt velocity profile has $v_n \propto 1/n^2 \implies E_n^{\mathrm{felt}} = \tfrac14\mu L v_n^2 \propto 1/n^4$ for $n \gg L/(\pi w)$. (b) $\|y_0 - y_N\|_{L^2}/\|y_0\|_{L^2} \approx (4/\pi^2)N^{-3/2}$ and $\Delta E_N/E_{\mathrm{tot}} \approx (4/\pi^2)N^{-1}$. (c) At $N = 10$: $1.28\%$ ($L^2$ shape error) vs $4.05\%$ (energy error); $w \to 0$ at fixed $J$ gives flat $E_n = J^2/(\mu L)$ with divergent total energy, while $w \to L$ gives $E_n = (4\mu V_0^2 L/\pi^2)/n^2$ for odd $n$ summing to $\tfrac12\mu V_0^2 L$.
+      (a) $1 + r = t$ and $Z_1(1 - r) = (Z_2 - \ii\omega M)t$ give $r(\omega) = \dfrac{Z_1 - Z_2 + \ii\omega M}{Z_1 + Z_2 - \ii\omega M}$ and $t(\omega) = \dfrac{2Z_1}{Z_1 + Z_2 - \ii\omega M}$. (b) $R(\omega) = \dfrac{(Z_1 - Z_2)^2 + (\omega M)^2}{(Z_1 + Z_2)^2 + (\omega M)^2}$, $T(\omega) = \dfrac{4Z_1 Z_2}{(Z_1 + Z_2)^2 + (\omega M)^2} = \dfrac{T(0)}{1 + (\omega/\omega_c)^2}$ with $\omega_c = (Z_1 + Z_2)/M$, $R + T = 1$, and transmitted phase lag $\delta = \arctan(\omega/\omega_c)$. (c) $\omega \ll \omega_c$ recovers the massless junction ($T \to T(0), \delta \to 0$); $\omega \gg \omega_c$ freezes the bead into a fixed wall ($r \to -1, R \to 1, T \to 0, \delta \to \pi/2$); on a uniform string ($Z = 1.0\,\mathrm{kg\,s^{-1}}$, $M = 0.020\,\mathrm{kg}$), $\omega_c = 100\,\mathrm{rad\,s^{-1}}$ ($f_c = 15.9\,\mathrm{Hz}$) gives $R(\omega_c) = T(\omega_c) = 0.50$ and $\delta = 45^\circ$.
     solution:
       - kind: law
         text: >-
-          For fixed–fixed modes $\sin(k_n x)$ ($k_n = n\pi/L$, $\omega_n = n\pi v/L$), $L^2$ orthogonality gives $\|y_0 - y_N\|_{L^2}^2 = \dfrac{L}{2}\sum_{n=N+1}^\infty a_n^2$, while mechanical modal energies are $E_n = \tfrac14 T L k_n^2 a_n^2$ (pluck) and $E_n = \tfrac14\mu L\omega_n^2 b_n^2 = \tfrac14\mu L v_n^2$ (strike, where $v_n = \dfrac{2}{L}\int_0^L v_0(x)\sin(k_n x)\,\mathrm{d}x$).
+          At $x = 0$, the unbroken string enforces $y_1(0^-, t) = y_2(0^+, t)$, while Newton's second law on the bead of mass $M$ requires $M y_{tt}(0, t) = T y_{2,x}(0^+, t) - T y_{1,x}(0^-, t)$ (note that the slope $y_x$ is **no longer continuous** whenever $M y_{tt} \ne 0$!).
       - kind: manipulation
         text: >-
-          (a) **Exact amplitudes, Parseval energies, and spectral power laws:**
-          - **(i) Midpoint triangular pluck ($x_p = L/2$):** $a_n = \dfrac{8h}{\pi^2}\,\dfrac{\sin(n\pi/2)}{n^2}$ (zero for even $n$), so $|a_n|^2 \propto 1/n^4$, while weighting by $k_n^2 \propto n^2$ gives modal energy:
-            $E_n^{\mathrm{pluck}} = \dfrac{\pi^2 T}{4 L}n^2 a_n^2 = \dfrac{16 T h^2}{\pi^2 L}\,\dfrac{\sin^2(n\pi/2)}{n^2} \propto \dfrac{1}{n^2}$.
-            Parseval check: $\sum_{n=1}^\infty E_n^{\mathrm{pluck}} = \dfrac{16 T h^2}{\pi^2 L}\sum_{m=0}^\infty \dfrac{1}{(2m + 1)^2} = \dfrac{16 T h^2}{\pi^2 L}\cdot\dfrac{\pi^2}{8} = \dfrac{2 T h^2}{L} = \int_0^L \tfrac12 T [y_0'(x)]^2\,\mathrm{d}x$!
-          - **(ii) Midpoint boxcar hammer strike (width $w$):** Integrating $v_0(x) = V_0$ over $[L/2 - w/2, L/2 + w/2]$ gives velocity coefficients:
-            $v_n = \dfrac{4 V_0}{n\pi}\sin\!\left(\dfrac{n\pi}{2}\right)\sin\!\left(\dfrac{n\pi w}{2L}\right)$,
-            hence $b_n = \dfrac{v_n}{\omega_n} = \dfrac{2 V_0 w}{\pi v}\,\dfrac{\sin(n\pi/2)}{n}\,\dfrac{\sin(n\pi w/(2L))}{n\pi w/(2L)}$.
-            For $n \ll L/(\pi w)$, $|b_n| \propto 1/n \implies |b_n|^2 \propto 1/n^2$ (two powers shallower than the pluck's $|a_n|^2 \propto 1/n^4$!), while modal energy
-            $E_n^{\mathrm{boxcar}} = \dfrac{1}{4}\mu L v_n^2 = \dfrac{4\mu V_0^2 L}{\pi^2}\,\dfrac{\sin^2(n\pi/2)\sin^2(n\pi w/(2L))}{n^2}$
-            is flat ($E_n \approx (\mu V_0^2 w^2/L)\sin^2(n\pi/2) \propto n^0$) for $n \ll L/(\pi w)$ and rolls off as **$E_n^{\mathrm{boxcar}} \propto 1/n^2$** for $n \gg L/(\pi w)$ (due to the step discontinuities of the boxcar at $L/2 \pm w/2$!). By Parseval's theorem on $v_0(x)$, $\sum_{n=1}^\infty E_n^{\mathrm{boxcar}} = \tfrac12\mu\int_0^L v_0(x)^2\,\mathrm{d}x = \tfrac12\mu V_0^2 w$ identically!
-          - **(iii) Continuous triangular felt-hammer velocity pulse (width $w$):** Because $v_0(x)$ is continuous with corners at $L/2$ and $L/2 \pm w/2$, integrating by parts twice yields $v_n = \dfrac{16 V_0 L}{n^2\pi^2 w}\sin\!\left(\dfrac{n\pi}{2}\right)\sin^2\!\left(\dfrac{n\pi w}{4L}\right) \propto \dfrac{1}{n^2}$ for $n \gg L/(\pi w)$ — so its modal energy decays dramatically faster as **$E_n^{\mathrm{felt}} = \tfrac14\mu L v_n^2 \propto 1/n^4$** (explaining why soft felt hammers suppress harsh high overtones far better than sharp-edged hard hammers!).
-          (b) **Exact $L^2$ truncation convergence rate ($N^{-3/2}$) and energy truncation rate ($N^{-1}$):**
-          For the midpoint triangular pluck, $a_n^2 = 64h^2/(\pi^4 n^4)$ for odd $n$ and $0$ for even $n$. Approximating the tail sum over odd integers $n > N$ (spacing $\Delta n = 2$) by an integral:
-          $\sum_{2m+1 > N} \dfrac{1}{(2m + 1)^4} \approx \dfrac{1}{2}\int_N^\infty \dfrac{\mathrm{d}u}{u^4} = \dfrac{1}{6 N^3}$.
-          Hence:
-          $\|y_0 - y_N\|_{L^2} = \sqrt{\dfrac{L}{2}\cdot\dfrac{64 h^2}{\pi^4}\cdot\dfrac{1}{6 N^3}} = \dfrac{4 h\sqrt{L}}{\pi^2\sqrt{3}}\,N^{-3/2}$.
-          Meanwhile $\|y_0\|_{L^2}^2 = 2\int_0^{L/2}\left(\dfrac{2h x}{L}\right)^2\mathrm{d}x = \dfrac{h^2 L}{3} \implies \|y_0\|_{L^2} = \dfrac{h\sqrt{L}}{\sqrt{3}}$.
-          Dividing cancels $h$, $\sqrt{L}$, and $\sqrt{3}$ cleanly:
-          $\dfrac{\|y_0 - y_N\|_{L^2}}{\|y_0\|_{L^2}} \approx \dfrac{4}{\pi^2}\,N^{-3/2} \propto N^{-3/2}$!
-          For the **energy** truncation error $\Delta E_N = \sum_{n > N} E_n^{\mathrm{pluck}}$, the odd tail is $\sum_{2m+1 > N} \dfrac{1}{(2m+1)^2} \approx \dfrac{1}{2}\int_N^\infty \dfrac{\mathrm{d}u}{u^2} = \dfrac{1}{2N}$, so:
-          $\dfrac{\Delta E_N}{E_{\mathrm{tot}}} = \dfrac{8}{\pi^2}\sum_{2m+1 > N} \dfrac{1}{(2m + 1)^2} \approx \dfrac{4}{\pi^2}\,N^{-1} \propto N^{-1}$ (slower than the $N^{-3/2}$ displacement error because energy weights high modes by $k_n^2 \propto n^2$!).
+          (a) **Deriving $r(\omega)$ and $t(\omega)$:**
+          Displacement continuity at $x = 0$ gives $1 + r = t$.
+          Evaluating derivatives at $x = 0$ (dropping $e^{-\ii\omega t}$): $y_{tt}(0) = -\omega^2 t$, $y_{2,x}(0^+) = \ii k_2 t$, and $y_{1,x}(0^-) = \ii k_1(1 - r)$.
+          Substituting into $M y_{tt} = T y_{2,x} - T y_{1,x}$:
+          $-M\omega^2 t = \ii T k_2 t - \ii T k_1(1 - r)$.
+          Dividing both sides by $\ii\omega$ (using $-1/\ii = +\ii$ and $T k_j/\omega = T/v_j = Z_j$):
+          $+\ii\omega M t = Z_2 t - Z_1(1 - r) \implies Z_1(1 - r) = (Z_2 - \ii\omega M)t$.
+          (Notice the physical beauty: under $e^{-\ii\omega t}$, the bead's inertial impedance is $-\ii\omega M$, acting in parallel with $Z_2$ to form effective load $Z_{\mathrm{eff}} = Z_2 - \ii\omega M$!)
+          Substituting $t = 1 + r$:
+          $Z_1(1 - r) = (Z_2 - \ii\omega M)(1 + r) \implies Z_1 - Z_2 + \ii\omega M = (Z_1 + Z_2 - \ii\omega M)r$,
+          so $r(\omega) = \dfrac{Z_1 - Z_2 + \ii\omega M}{Z_1 + Z_2 - \ii\omega M}$ and $t(\omega) = 1 + r(\omega) = \dfrac{2Z_1}{Z_1 + Z_2 - \ii\omega M}$.
+          (Under $e^{+\ii\omega t}$, complex conjugation replaces $\ii \to -\ii$, giving $r = (Z_1 - Z_2 - \ii\omega M)/(Z_1 + Z_2 + \ii\omega M)$ with the exact same physical time response!)
+          (b) **Power fractions and low-pass filter response:**
+          $R(\omega) = |r(\omega)|^2 = \dfrac{(Z_1 - Z_2)^2 + (\omega M)^2}{(Z_1 + Z_2)^2 + (\omega M)^2}$,
+          $T(\omega) = \dfrac{Z_2}{Z_1}|t(\omega)|^2 = \dfrac{4Z_1 Z_2}{(Z_1 + Z_2)^2 + (\omega M)^2}$.
+          Check energy conservation:
+          $R(\omega) + T(\omega) = \dfrac{(Z_1 - Z_2)^2 + 4Z_1 Z_2 + (\omega M)^2}{(Z_1 + Z_2)^2 + (\omega M)^2} = \dfrac{(Z_1 + Z_2)^2 + (\omega M)^2}{(Z_1 + Z_2)^2 + (\omega M)^2} = 1$ identically (a point mass stores kinetic energy transiently during oscillation but dissipates zero average power!).
+          Defining $\omega_c = \dfrac{Z_1 + Z_2}{M}$ and $T(0) = \dfrac{4Z_1 Z_2}{(Z_1 + Z_2)^2}$, factoring $(Z_1 + Z_2)^2$ out of the denominator gives the classic first-order low-pass filter curve:
+          $T(\omega) = \dfrac{T(0)}{1 + (\omega/\omega_c)^2}$,
+          so at $\omega = \omega_c$, $T(\omega_c) = \tfrac12 T(0)$ ($-3\,\mathrm{dB}$)!
+          Writing $t(\omega) = \dfrac{2Z_1[(Z_1 + Z_2) + \ii\omega M]}{(Z_1 + Z_2)^2 + (\omega M)^2} = |t(\omega)|e^{+\ii\delta}$ gives $\tan\delta = \dfrac{\omega M}{Z_1 + Z_2} = \dfrac{\omega}{\omega_c}$; combined with $e^{-\ii\omega t}$, $y_2(0, t) = |t|\cos(\omega t - \delta)$ **lags** behind the incident wave by phase $\delta = \arctan(\omega/\omega_c) \in (0, \pi/2)$!
       - kind: limit
         text: >-
-          (c) **Limits of the boxcar strike energy spectrum:**
-          - **Point-impulse limit $w \to 0$ at fixed impulse $J = \mu V_0 w$:** $\sin(n\pi w/(2L)) \approx n\pi w/(2L)$ gives $E_n^{\mathrm{boxcar}} \to \dfrac{J^2}{\mu L}\sin^2(n\pi/2)$ (equal energy in **every** odd mode, never decaying!), so $\sum E_n = \tfrac12 J^2/(\mu w) \to \infty$.
-          - **Full-string kick $w \to L$:** $\sin^2(n\pi w/(2L)) = \sin^2(n\pi/2)$, so $E_n^{\mathrm{boxcar}} = \dfrac{4\mu V_0^2 L}{\pi^2 n^2}$ for odd $n$ and $0$ for even $n$, summing to $\dfrac{4\mu V_0^2 L}{\pi^2}\cdot\dfrac{\pi^2}{8} = \tfrac12\mu V_0^2 L$ (exact kinetic energy of the entire string moving at $V_0$!).
+          (c) **Three limits:**
+          (1) **Low frequency $\omega \ll \omega_c$ (or $M \to 0$):** $\omega M \ll Z_1 + Z_2$, so $r \to (Z_1 - Z_2)/(Z_1 + Z_2)$, $T \to T(0)$, $\delta \to 0$: low frequencies barely accelerate the bead ($M\omega^2 \to 0$) and pass freely as if the bead were absent!
+          (2) **High frequency $\omega \gg \omega_c$ (or $M \to \infty$):** $\omega M$ dominates both numerator and denominator, giving $r(\omega) \to \dfrac{+\ii\omega M}{-\ii\omega M} = -1$, $R \to 1$, $T(\omega) \approx T(0)(\omega_c/\omega)^2 \to 0$, and $\delta \to \pi/2$: inertia prevents the bead from keeping up with rapid oscillations, pinning $x = 0$ like a rigid fixed wall!
       - kind: substitution
         text: >-
-          At $N = 10$ (just $5$ non-zero odd modes!):
-          - Relative $L^2$ displacement error: $\dfrac{4}{\pi^2}(10)^{-3/2} = \dfrac{0.4053}{31.623} = 0.0128 = 1.28\%$.
-          - Relative energy truncation error: $\dfrac{4}{\pi^2}(10)^{-1} = 0.0405 = 4.05\%$ (over $3\times$ larger than the shape error, proving that accurate energy conservation needs more modes than visual shape matching!).
+          (3) **Bead on a uniform string ($Z_1 = Z_2 = 1.0\,\mathrm{kg\,s^{-1}}$, $M = 0.020\,\mathrm{kg}$):**
+          Here $T(0) = 1$, $R(\omega) = \dfrac{(\omega/\omega_c)^2}{1 + (\omega/\omega_c)^2}$, $T(\omega) = \dfrac{1}{1 + (\omega/\omega_c)^2}$, and the cutoff frequency is:
+          $\omega_c = \dfrac{2Z}{M} = \dfrac{2(1.0\,\mathrm{kg\,s^{-1}})}{0.020\,\mathrm{kg}} = 100\,\mathrm{rad\,s^{-1}}$ ($f_c = \dfrac{100}{2\pi} = 15.9\,\mathrm{Hz}$).
+          At $\omega = \omega_c$: $R(\omega_c) = 0.50$, $T(\omega_c) = 0.50$, and $\delta(\omega_c) = \arctan(1) = \pi/4 = 45^\circ$.
       - kind: units
         text: >-
-          $[\|y_0\|_{L^2}] = \sqrt{\mathrm{m^2\cdot m}} = \mathrm{m^{3/2}}$, so $\|y_0 - y_N\|_{L^2}/\|y_0\|_{L^2}$ is dimensionless; $[\mu V_0^2 w] = (\mathrm{kg\,m^{-1}})(\mathrm{m^2\,s^{-2}})(\mathrm{m}) = \mathrm{kg\,m^2\,s^{-2}} = \mathrm{J}$.
+          $[\omega_c] = [(Z_1 + Z_2)/M] = (\mathrm{kg\,s^{-1}})/\mathrm{kg} = \mathrm{s^{-1}} = \mathrm{rad\,s^{-1}}$, and $[\omega M] = \mathrm{kg\,s^{-1}} = [Z]$.
       - kind: result
         text: >-
-          (a) $|b_n|^2 \propto 1/n^2$ ($n \ll L/(\pi w)$) vs $|a_n|^2 \propto 1/n^4$, and $E_n^{\mathrm{boxcar}}, E_n^{\mathrm{pluck}} \propto 1/n^2$ vs $E_n^{\mathrm{felt}} \propto 1/n^4$ ($n \gg L/(\pi w)$), with exact Parseval totals $2Th^2/L$ and $\tfrac12\mu V_0^2 w$; (b) relative $L^2$ error $\approx (4/\pi^2)N^{-3/2}$ and energy error $\approx (4/\pi^2)N^{-1}$; (c) $1.28\%$ vs $4.05\%$ at $N = 10$, with exact $w \to 0$ and $w \to L$ limits.
+          (a) $r(\omega) = \dfrac{Z_1 - Z_2 + \ii\omega M}{Z_1 + Z_2 - \ii\omega M}$, $t(\omega) = \dfrac{2Z_1}{Z_1 + Z_2 - \ii\omega M}$; (b) $T(\omega) = \dfrac{T(0)}{1 + (\omega/\omega_c)^2}$ with $\omega_c = (Z_1 + Z_2)/M$, $R + T = 1$, lag $\delta = \arctan(\omega/\omega_c)$; (c) massless junction as $\omega \ll \omega_c$, fixed wall ($r \to -1$) as $\omega \gg \omega_c$, and $\omega_c = 100\,\mathrm{rad\,s^{-1}}$ ($R = T = 0.50, \delta = 45^\circ$) for $M = 20\,\mathrm{g}$ on $Z = 1.0\,\mathrm{kg\,s^{-1}}$.
     source:
       name: 'MIT 8.03SC Physics III: Vibrations and Waves (OpenCourseWare)'
       year: 2016
-      problem: 'Unit II, Lecture 11 & Problem Set 6: Fourier Analysis, Modal Energy Spectra, and Convergence of Plucked vs Struck Strings'
+      problem: 'Unit II, Lecture 10 & Problem Set 5: Scattering of Waves by a Point Mass Clamped at a String Junction'
       url: 'https://ocw.mit.edu/courses/8-03sc-physics-iii-vibrations-and-waves-fall-2016/'
       verified: '2026-12-04'
       adapted: true

@@ -1,51 +1,51 @@
-# Misconceptions lesson 13.1 is built to catch (from WaveLab part-04-fourier-waves.md).
-- id: MC-spreading-is-damping
+# Misconceptions lesson 13.1 is built to catch (claims WaveLab registry packet-at-phase-velocity).
+- id: MC-packet-at-phase-velocity
   title:
-    en: A spreading pulse is being damped; dispersion dissipates energy
-    he: פולס מתרחב עובר ריסון; נפיצה מאבדת אנרגיה
+    en: A wave packet and its energy travel at the phase velocity omega / k
+    he: חבילת גלים והאנרגיה שלה נעות במהירות הפאזה ⁦omega / k⁩
   belief:
-    en: Because the peak amplitude of a dispersive wave packet drops over time, the medium must be absorbing high-frequency components and dissipating the pulse's energy as heat.
-    he: מכיוון שמשרעת השיא של חבילת גלים בתווך נפיץ יורדת עם הזמן, התווך חייב לבלוע רכיבים בתדירות גבוהה ולאבד את אנרגיית הפולס כחום.
+    en: A pulse built around carrier frequency omega_0 and wavenumber k_0 arrives at a distant detector at speed v_p = omega_0 / k_0, the speed of its individual crests.
+    he: פולס הבנוי סביב תדירות גל נושא ⁦omega_0⁩ ומספר גל ⁦k_0⁩ מגיע לגלאי מרוחק במהירות ⁦v_p = omega_0 / k_0⁩, שהיא מהירות הפסגות הבודדות שלו.
   truth:
-    en: 'Pure dispersion (real omega(k)) multiplies each Fourier component by a unimodular phase factor e^(-i omega(k) t) of magnitude 1: the magnitude spectrum |A(k)| and total L^2 norm integral |psi|^2 dx stay strictly constant to machine precision. The peak falls only because the same conserved energy is stretched over a wider chirped footprint.'
-    he: 'נפיצה טהורה (⁦omega(k)⁩ ממשי) כופלת כל רכיב פורייה בגורם פאזה ⁦e^(−i omega(k) t)⁩ שגודלו ⁦1⁩: ספקטרום הגודל ⁦|A(k)|⁩ והנורמה הכוללת נשארים קבועים במדויק. השיא יורד רק מפני שאותה אנרגיה משומרת מתפרשת על פני פולס רחב ובעל צ׳ירפ.'
+    en: 'Individual carrier crests move at v_p = omega_0 / k_0, but the localized envelope — where the energy and information live — travels at the group velocity v_g = d omega / dk. On deep water (v_g = v_p / 2), crests visibly race through the packet at twice the group speed, born at the rear and dying at the front.'
+    he: 'פסגות הגל הנושא הבודדות נעות במהירות ⁦v_p = omega_0 / k_0⁩, אך המעטפת הממוקדת — שבה שוכנים האנרגיה והמידע — מתקדמת במהירות החבורה ⁦v_g = d omega / dk⁩. במים עמוקים (⁦v_g = v_p / 2⁩), הפסגות דוהרות דרך החבילה במהירות כפולה ממהירות החבורה, נולדות בזנב וגוועות בחזית.'
   remedy:
     lesson: '13.1'
-    anchor: norm-conserved-chirp
+    anchor: deep-water-crests
     label:
-      en: Watch the peak drop and chirp color fan out while the norm meter stays locked at 1.000
-      he: צפו בשיא יורד ובצבעי הצ׳ירפ נפרשים בעוד מד הנורמה נשאר נעול על ⁦1.000⁩
+      en: Track the orange crest dot overtaking the green centroid dot at exactly 2x speed on deep water
+      he: עקבו אחר נקודת הפסגה הכתומה העוקפת את מרכז הכובד הירוק במהירות כפולה בדיוק במים עמוקים
 
-- id: MC-short-pulse-resists-spreading
+- id: MC-superluminal-vp-breaks-relativity
   title:
-    en: A shorter, sharper pulse spreads less in a dispersive medium
-    he: פולס קצר וחד יותר מתרחב פחות בתווך נפיץ
+    en: Phase velocity exceeding c violates special relativity
+    he: מהירות פאזה הגבוהה מ-⁦c⁩ סותרת את תורת היחסות הפרטית
   belief:
-    en: Starting with a tighter pulse (smaller sigma_0) keeps the signal compact longer in an optical fiber or dispersive channel.
-    he: התחלה מפולס הדוק יותר (⁦sigma_0⁩ קטן יותר) שומרת על האות ממוקד לזמן ארוך יותר בסיב אופטי או בערוץ נפיץ.
+    en: Because relativity forbids anything from travelling faster than c, a waveguide or plasma dispersion relation with v_p = omega / k > c must be unphysical or transmit messages faster than light.
+    he: מכיוון שתורת היחסות אוסרת על כל דבר לנוע מהר מ-⁦c⁩, יחס נפיצה של מוביל גל או פלזמה שבו ⁦v_p = omega / k > c⁩ חייב להיות לא פיזיקלי או להעביר מסרים מהר מן האור.
   truth:
-    en: 'The spreading time is tau = 2 sigma_0^2 / |omega''''(k_0)|, quadratic in sigma_0! By the bandwidth theorem, a shorter pulse packs a wider wavenumber band Delta k ~ 1/(2 sigma_0), giving its components a wider spread of group velocities. Halving sigma_0 cuts tau by 4x and DOUBLES the late-time spreading rate.'
-    he: 'זמן הנפיצה הוא ⁦tau = 2 sigma_0^2 / |omega''''(k_0)|⁩ — ריבועי ב-⁦sigma_0⁩! לפי משפט רוחב הסרט, פולס קצר יותר מכיל סרט מספרי גל רחב יותר ⁦Delta k ~ 1/(2 sigma_0)⁩, ולכן רכיביו נעים בטווח רחב יותר של מהירויות חבורה. הקטנת ⁦sigma_0⁩ בחצי מקצרת את ⁦tau⁩ פי ⁦4⁩ ומכפילה את קצב ההתרחבות בזמנים ארוכים.'
+    en: 'In a plasma or hollow waveguide, omega^2 = omega_c^2 + c^2 k^2 gives v_p v_g = c^2: v_p > c ALWAYS, while the envelope and energy travel at v_g = c^2 / v_p < c. An infinite unmodulated sine wave carries zero new information; any mark you put on a crest is a modulation that rides at v_g < c.'
+    he: 'בפלזמה או במוביל גל חלול, ⁦omega^2 = omega_c^2 + c^2 k^2⁩ נותן ⁦v_p v_g = c^2⁩: תמיד מתקיים ⁦v_p > c⁩, ואילו המעטפת והאנרגיה נעות במהירות ⁦v_g = c^2 / v_p < c⁩. גל סינוס אינסופי בלתי מאופנן אינו נושא מידע חדש; כל סימון על פסגה הוא אפנון הנע במהירות ⁦v_g < c⁩.'
   remedy:
     lesson: '13.1'
-    anchor: half-width-four-times-faster
+    anchor: plasma-superluminal
     label:
-      en: Halve sigma_0 from 2.0 to 1.0 and watch the spreading time tau plummet by exactly 4x
-      he: הקטינו את ⁦sigma_0⁩ בחצי מ-⁦2.0⁩ ל-⁦1.0⁩ וצפו בזמן הנפיצה ⁦tau⁩ צונח בדיוק פי ⁦4⁩
+      en: Switch to plasma dispersion and verify v_p > c while the envelope centroid stays strictly below c
+      he: עברו לנפיצת פלזמה וודאו ש-⁦v_p > c⁩ בעוד מרכז הכובד של המעטפת נשאר קטן ממש מ-⁦c⁩
 
-- id: MC-vg-equals-vp-everywhere
+- id: MC-narrow-band-means-short-packet
   title:
-    en: Group velocity equals phase velocity whenever omega(k) is monotonic
-    he: מהירות החבורה שווה למהירות הפאזה בכל פעם ש-⁦omega(k)⁩ מונוטונית
+    en: A narrower wavenumber band produces a narrower wave packet in space
+    he: תחום מספרי גל צר יותר יוצר חבילת גלים צרה יותר במרחב
   belief:
-    en: As long as frequency omega increases smoothly with wavenumber k, all wavelengths travel together and v_g = v_p.
-    he: כל עוד התדירות ⁦omega⁩ עולה בצורה חלקה עם מספר הגל ⁦k⁩, כל אורכי הגל מתקדמים יחד ומתקיים ⁦v_g = v_p⁩.
+    en: Shrinking the wavenumber spread Delta k around k_0 makes the spatial beat envelope tighter and shorter in x.
+    he: הקטנת פיזור מספרי הגל ⁦Delta k⁩ סביב ⁦k_0⁩ הופכת את מעטפת הפעימה המרחבית לצרה וקצרה יותר ב-⁦x⁩.
   truth:
-    en: 'v_g = d omega / dk (tangent slope) equals v_p = omega / k (chord slope from the origin) for all k ONLY when omega(k) = v |k| is a straight line through the origin! Any curvature (water, lattice, glass) separates tangent from chord and sorts wavelengths.'
-    he: 'מהירות החבורה ⁦v_g = d omega / dk⁩ (שיפוע המשיק) שווה למהירות הפאזה ⁦v_p = omega / k⁩ (שיפוע המיתר מן הראשית) לכל ⁦k⁩ רק כאשר ⁦omega(k) = v |k|⁩ הוא קו ישר דרך הראשית! כל עקמומיות (מים, סריג, זכוכית) מפרידה בין המשיק למיתר וממיינת אורכי גל.'
+    en: 'By the Fourier bandwidth theorem (Delta x * Delta k >= 1/2), narrowing the wavenumber band Delta k STRETCHES the packet in space: in a two-wave beat, halving Delta k doubles the envelope length pi / Delta k.'
+    he: 'לפי משפט רוחב הסרט של פורייה (⁦Delta x * Delta k >= 1/2⁩), הצרת תחום מספרי הגל ⁦Delta k⁩ מותחת את החבילה במרחב: בפעימה של שני גלים, הקטנת ⁦Delta k⁩ בחצי מכפילה את אורך המעטפת ⁦pi / Delta k⁩.'
   remedy:
     lesson: '13.1'
-    anchor: museum-water
+    anchor: narrower-band-longer
     label:
-      en: Compare the straight nondispersive line against curved deep-water and lattice dispersion plots
-      he: השוו את הקו הישר חסר הנפיצה לעקומות הנפיצה המתעקמות של מים עמוקים וסריג
+      en: Halve Delta k from 0.4 to 0.2 and watch the spatial beat packet double in length
+      he: הקטינו את ⁦Delta k⁩ בחצי מ-⁦0.4⁩ ל-⁦0.2⁩ וצפו באורך חבילת הפעימה מוכפל

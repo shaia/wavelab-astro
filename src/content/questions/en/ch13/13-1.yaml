@@ -1,4 +1,4 @@
-# Lesson 13.1 question bank (Dispersion: how media sort waves).
+# Lesson 13.1 question bank (Wave packets: phase and group velocity).
 # Core items Q-13.1-01 … Q-13.1-05 are the in-lesson <Check> questions;
 # ids, answer keys and misconception indices are shared identically with the Hebrew bank.
 lang: en
@@ -8,106 +8,105 @@ questions:
     type: mc
     level: basic
     qualitative: true
-    objectives: [OBJ-13.1-1]
+    objectives: [OBJ-13.1-1, OBJ-13.1-4]
     prompt: >-
-      In the dispersion museum, four lossless 1-D media have dispersion curves $\omega(k)$ for $k > 0$: (1) an ideal taut string $\omega = v k$, (2) deep-water gravity waves $\omega = \sqrt{gk}$, (3) a 1-D mass-spring lattice $\omega = \omega_{\max}\sin(ka/2)$ ($0 < k \le \pi/a$), and (4) a lossless material sketch below resonance ($\omega < \omega_0$). In which medium does $v_{\mathrm{g}}(k) = v_{\mathrm{p}}(k)$ hold for **every** $k > 0$, and why?
+      You drop a pebble into a deep, still pond and film the expanding ring of gravity waves in slow motion ($\omega = \sqrt{gk}$, so $v_{\mathrm{g}} = \tfrac12 v_{\mathrm{p}}$). If you rivet an orange dot to one individual crest and a green dot to the centre (centroid) of the ring's envelope, what do you observe?
     choices:
       - text: >-
-          Only the ideal taut string ($\omega = v k$), because a straight line through the origin is the unique curve whose tangent slope ($v_{\mathrm{g}} = \mathrm{d}\omega/\mathrm{d}k$) equals its chord slope from the origin ($v_{\mathrm{p}} = \omega/k$) at every $k$, with zero curvature $\omega''(k) = 0$.
+          Individual crests advance at $v_{\mathrm{p}} = 2v_{\mathrm{g}}$ — twice as fast as the envelope — so crests are born at the trailing edge of the ring, march forward through the group, and die at the leading edge.
         correct: true
         feedback: >-
-          Right! Requiring $\mathrm{d}\omega/\mathrm{d}k = \omega/k$ integrates uniquely to $\omega(k) = v k$ for $k > 0$. Any curvature $\omega''(k) \ne 0$ (deep water, lattice, or glass) separates the tangent ($v_{\mathrm{g}}$) from the chord ($v_{\mathrm{p}}$) and causes the medium to sort wavelengths by speed.
+          Right! On deep water, $\omega = \sqrt{gk}$ gives $v_{\mathrm{p}} = \omega/k = \sqrt{g/k}$ and $v_{\mathrm{g}} = \mathrm{d}\omega/\mathrm{d}k = \tfrac12\sqrt{g/k} = \tfrac12 v_{\mathrm{p}}$. Because each crest moves twice as fast as the localized envelope, the orange crest dot overtakes the green centroid dot, emerges from the rear of the ring, and fades away at its leading edge.
       - text: >-
-          All four media satisfy $v_{\mathrm{g}}(k) = v_{\mathrm{p}}(k)$ everywhere, because $\omega(k)$ increases monotonically with $k$ along all four curves.
+          Individual crests and the ring's envelope move together at the same phase velocity $v_{\mathrm{p}} = \omega/k$, so the orange and green dots stay locked side by side.
         feedback: >-
-          Monotonicity alone **never** guarantees $v_{\mathrm{g}} = v_{\mathrm{p}}$! Deep water ($\omega = \sqrt{gk}$), the lattice ($\omega = \omega_{\max}\sin(ka/2)$), and transparent glass all rise monotonically with $k$, yet each bends away from a straight line through the origin so their tangent slope ($v_{\mathrm{g}}$) differs from their chord slope ($v_{\mathrm{p}}$).
-        misconception: MC-vg-equals-vp-everywhere
+          That happens **only** in a nondispersive medium ($\omega = v k$, where $v_{\mathrm{g}} = v_{\mathrm{p}}$). On deep water ($\omega = \sqrt{gk}$), $v_{\mathrm{g}} = \tfrac12 v_{\mathrm{p}}$: the envelope and its energy travel at half the crest speed, so the orange and green dots visibly separate right away!
+        misconception: MC-packet-at-phase-velocity
       - text: >-
-          Both the ideal string and deep-water waves satisfy $v_{\mathrm{g}} = v_{\mathrm{p}}$ everywhere, because both curves pass smoothly through the origin $(0, 0)$.
+          The ring's envelope overtakes the crests at $v_{\mathrm{g}} = 2v_{\mathrm{p}}$, so crests appear at the leading edge and disappear at the trailing edge.
         feedback: >-
-          Passing through $(0, 0)$ is not enough — the curve must be a **straight line** through $(0, 0)$! Deep water ($\omega = \sqrt{gk}$) is strongly concave downward, giving $v_{\mathrm{g}} = \tfrac12 v_{\mathrm{p}}$ at every $k > 0$.
+          The ratio is inverted! For $\omega = \sqrt{gk} = g^{1/2}k^{1/2}$, differentiating brings down the exponent $\tfrac12$, giving $v_{\mathrm{g}} = \tfrac12 v_{\mathrm{p}} < v_{\mathrm{p}}$ (not $2v_{\mathrm{p}}$). Crests overtake the envelope from rear to front.
       - text: >-
-          Only the 1-D mass-spring lattice at the Brillouin-zone edge $k = \pi/a$, where the curve becomes horizontal.
+          Individual crests stay fixed in space like a standing wave while only the ring's envelope expands outward.
         feedback: >-
-          At the zone edge $k = \pi/a$, the tangent is horizontal so $v_{\mathrm{g}} = 0$, whereas the chord slope is $v_{\mathrm{p}} = \omega_{\max}a/\pi > 0$ — that is where $v_{\mathrm{g}}$ and $v_{\mathrm{p}}$ disagree most dramatically!
+          Both velocities are positive and nonzero on deep water: $v_{\mathrm{p}} = \sqrt{g/k} > 0$ and $v_{\mathrm{g}} = \tfrac12 v_{\mathrm{p}} > 0$. Individual crests march outward at **twice** the speed of the ring, never standing still.
 
   - id: Q-13.1-02
     type: numeric
     level: basic
-    objectives: [OBJ-13.1-2]
+    objectives: [OBJ-13.1-1]
     prompt: >-
-      A transform-limited Gaussian wave packet with initial RMS intensity width $\sigma_0 = 2.0\,\mathrm{m}$ propagates in a lossless dispersive medium whose dispersion curvature at the carrier wavenumber is $|\omega''(k_0)| = 0.50\,\mathrm{m^2\,s^{-1}}$. What is its characteristic dispersion time $\tau = 2\sigma_0^2/|\omega''(k_0)|$ (in $\mathrm{s}$)?
-    answer: 16
-    unit: s
+      A narrowband deep-water gravity wave packet ($\omega = \sqrt{gk}$, with $g = 9.8\,\mathrm{m\,s^{-2}}$) has carrier wavenumber $k_0 = 0.20\,\mathrm{rad\,m^{-1}}$. What is its group velocity $v_{\mathrm{g}}$ (in $\mathrm{m\,s^{-1}}$)?
+    answer: 3.5
+    unit: m/s
     tolerance: 0.03
     correctFeedback: >-
-      Substituting $\sigma_0 = 2.0\,\mathrm{m}$ and $|\omega''(k_0)| = 0.50\,\mathrm{m^2\,s^{-1}}$ into $\tau = \dfrac{2\sigma_0^2}{|\omega''(k_0)|}$ yields $\tau = \dfrac{2(2.0\,\mathrm{m})^2}{0.50\,\mathrm{m^2\,s^{-1}}} = \dfrac{8.0}{0.50} = 16.0\,\mathrm{s}$ (the exact time at which $\sigma(\tau) = \sqrt{2}\,\sigma_0 \approx 2.83\,\mathrm{m}$).
+      From $\omega(k) = \sqrt{gk}$, the phase velocity is $v_{\mathrm{p}} = \sqrt{g/k_0} = \sqrt{9.8/0.20} = \sqrt{49} = 7.0\,\mathrm{m\,s^{-1}}$, and the group velocity is $v_{\mathrm{g}} = \dfrac{\mathrm{d}\omega}{\mathrm{d}k} = \dfrac{1}{2}\sqrt{\dfrac{g}{k_0}} = \dfrac{1}{2}v_{\mathrm{p}} = 3.5\,\mathrm{m\,s^{-1}}$. (Check: $\omega_0 = \sqrt{9.8 \times 0.20} = 1.4\,\mathrm{rad\,s^{-1}}$, so $\omega_0/k_0 = 7.0\,\mathrm{m\,s^{-1}}$.)
     wrongFeedback: >-
-      Use the Gaussian dispersion time formula $\tau = \dfrac{2\sigma_0^2}{|\omega''(k_0)|}$ — remember both the factor of $2$ and the square on $\sigma_0$.
+      Differentiate $\omega(k) = \sqrt{gk}$ with respect to $k$ to obtain $v_{\mathrm{g}} = \tfrac12\sqrt{g/k_0}$, then substitute $g = 9.8\,\mathrm{m\,s^{-2}}$ and $k_0 = 0.20\,\mathrm{rad\,m^{-1}}$.
     commonWrong:
-      - value: 8
+      - value: 7
         feedback: >-
-          $8.0\,\mathrm{s} = \sigma_0^2/|\omega''(k_0)|$ omits the factor of $2$ in the numerator! For RMS intensity width $\sigma_0$ (where $|\psi|^2 \propto e^{-x^2/(2\sigma_0^2)}$), $\tau = 2\sigma_0^2/|\omega''(k_0)| = 16.0\,\mathrm{s}$.
-      - value: 4
+          $7.0\,\mathrm{m\,s^{-1}} = \sqrt{g/k_0}$ is the **phase velocity** $v_{\mathrm{p}}$ of individual crests, not the group velocity! On deep water, $v_{\mathrm{g}} = \tfrac12 v_{\mathrm{p}} = 3.5\,\mathrm{m\,s^{-1}}$.
+        misconception: MC-packet-at-phase-velocity
+      - value: 14
         feedback: >-
-          $4.0\,\mathrm{s} = \sigma_0/|\omega''(k_0)|$ forgets to square $\sigma_0$ (which fails dimensional analysis too: $[\sigma_0/\omega''] = \mathrm{s\,m^{-1}}$!). Squaring $\sigma_0$ and multiplying by $2$ gives $\tau = 16.0\,\mathrm{s}$.
-      - value: 32
+          $14\,\mathrm{m\,s^{-1}} = 2v_{\mathrm{p}}$ multiplies by $2$ instead of dividing by $2$! Because $\omega \propto k^{1/2}$, $v_{\mathrm{g}} = \tfrac12 v_{\mathrm{p}} = 3.5\,\mathrm{m\,s^{-1}}$.
+      - value: 1.4
         feedback: >-
-          $32\,\mathrm{s}$ multiplies by $4$ instead of $2$! Check $\tau = 2(2.0)^2/0.50 = 8.0/0.50 = 16.0\,\mathrm{s}$.
+          $1.4\,\mathrm{rad\,s^{-1}} = \sqrt{g k_0}$ is the angular frequency $\omega_0$, not the group velocity! Divide by $2k_0$: $v_{\mathrm{g}} = \omega_0/(2k_0) = 1.4/0.40 = 3.5\,\mathrm{m\,s^{-1}}$.
 
   - id: Q-13.1-03
-    type: mc
+    type: numeric
     level: basic
-    qualitative: true
-    objectives: [OBJ-13.1-3]
+    objectives: [OBJ-13.1-2]
     prompt: >-
-      To evolve an arbitrary initial wave packet $\psi(x, 0)$ forward by time $t$ under an arbitrary real dispersion relation $\omega(k)$ using the **spectral propagator**, what is the exact sequence of three operations?
-    choices:
-      - text: >-
-          Take the forward FFT $\psi(x, 0) \to A(k)$, multiply each wavenumber component by the unimodular phase factor $e^{-\ii\omega(k)t}$, and apply the inverse FFT to recover $\psi(x, t)$.
-        correct: true
+      Two harmonic waves of equal amplitude are superposed in a dispersive medium: $k_1 = 3.8\,\mathrm{rad\,m^{-1}}$ at $\omega_1 = 23.4\,\mathrm{rad\,s^{-1}}$, and $k_2 = 4.2\,\mathrm{rad\,m^{-1}}$ at $\omega_2 = 24.6\,\mathrm{rad\,s^{-1}}$. What is the speed $v_{\mathrm{env}}$ of the spatial beat envelope (in $\mathrm{m\,s^{-1}}$)?
+    answer: 3
+    unit: m/s
+    tolerance: 0.03
+    correctFeedback: >-
+      Writing $\cos(k_1 x - \omega_1 t) + \cos(k_2 x - \omega_2 t) = 2\cos(\Delta k\,x - \Delta\omega\,t)\cos(k_0 x - \omega_0 t)$ with $\Delta k = (k_2 - k_1)/2 = 0.20\,\mathrm{rad\,m^{-1}}$ and $\Delta\omega = (\omega_2 - \omega_1)/2 = 0.60\,\mathrm{rad\,s^{-1}}$ gives the envelope speed $v_{\mathrm{env}} = \dfrac{\Delta\omega}{\Delta k} = \dfrac{\omega_2 - \omega_1}{k_2 - k_1} = \dfrac{24.6 - 23.4}{4.2 - 3.8} = \dfrac{1.20}{0.40} = 3.0\,\mathrm{m\,s^{-1}}$ (whereas the carrier crests move at $v_{\mathrm{p}} = \omega_0/k_0 = 24.0/4.0 = 6.0\,\mathrm{m\,s^{-1}}$!).
+    wrongFeedback: >-
+      The beat envelope $\cos(\Delta k\,x - \Delta\omega\,t)$ travels at $v_{\mathrm{env}} = \dfrac{\Delta\omega}{\Delta k} = \dfrac{\omega_2 - \omega_1}{k_2 - k_1}$.
+    commonWrong:
+      - value: 6
         feedback: >-
-          Right! Each plane wave $e^{\ii k x}$ is an exact eigenfunction of a uniform linear medium, advancing in time simply by multiplying its spectral amplitude $A(k)$ by $e^{-\ii\omega(k)t}$ (magnitude $1$ for real $\omega(k)$). The inverse FFT re-sums all components to give $\psi(x, t)$ directly for any $t$ in a single step!
-      - text: >-
-          Take the forward FFT $\psi(x, 0) \to A(k)$, multiply each component by the decaying damping factor $e^{-\omega(k)t}$, and apply the inverse FFT to recover $\psi(x, t)$.
+          $6.0\,\mathrm{m\,s^{-1}} = \omega_0/k_0 = 24.0/4.0$ is the **carrier phase velocity** $v_{\mathrm{p}}$, not the envelope speed! The beat envelope moves at the slope $\Delta\omega/\Delta k = (24.6 - 23.4)/(4.2 - 3.8) = 3.0\,\mathrm{m\,s^{-1}}$.
+        misconception: MC-packet-at-phase-velocity
+      - value: 1.5
         feedback: >-
-          Multiplying by real $e^{-\omega(k)t}$ would exponentially **damp** high frequencies and destroy the pulse's energy! Pure dispersion multiplies by the complex **phase factor** $e^{-\ii\omega(k)t}$ of magnitude $|e^{-\ii\omega(k)t}| = 1$, conserving $|A(k)|$ and the norm identically.
-        misconception: MC-spreading-is-damping
-      - text: >-
-          Multiply $\psi(x, 0)$ directly in space by $e^{-\ii\omega(k_0)t}$, take the forward FFT, and shift the spectrum horizontally by $v_{\mathrm{g}} t$.
+          $1.5\,\mathrm{m\,s^{-1}}$ divides the half-difference $\Delta\omega = 0.60$ by the full difference $k_2 - k_1 = 0.40$! Use consistent differences: either $(\omega_2 - \omega_1)/(k_2 - k_1) = 1.20/0.40 = 3.0\,\mathrm{m\,s^{-1}}$ or $\Delta\omega/\Delta k = 0.60/0.20 = 3.0\,\mathrm{m\,s^{-1}}$.
+      - value: 12
         feedback: >-
-          Multiplying in space by a single factor $e^{-\ii\omega(k_0)t}$ cannot assign different speeds to different wavenumbers $k$, and shifting $A(k)$ in $k$-space modulates the spatial wave rather than translating it! You must transform to $k$-space first, multiply by $e^{-\ii\omega(k)t}$, and transform back.
-      - text: >-
-          Apply the inverse FFT first, divide every component by $\omega(k)t$, and finish with the forward FFT.
-        feedback: >-
-          Linear wave evolution multiplies the forward spectrum by the phase factor $e^{-\ii\omega(k)t}$ (never dividing by $\omega(k)t$, which would blow up at $t = 0$ and $\omega = 0$!), then returns to $x$-space via the inverse FFT.
+          $12\,\mathrm{m\,s^{-1}}$ divides the full difference $\omega_2 - \omega_1$ by something too small (or doubles $v_{\mathrm{p}}$). Compute $(\omega_2 - \omega_1)/(k_2 - k_1) = 1.20/0.40 = 3.0\,\mathrm{m\,s^{-1}}$.
 
   - id: Q-13.1-04
     type: mc
     level: basic
     qualitative: true
-    objectives: [OBJ-13.1-4]
+    objectives: [OBJ-13.1-2, OBJ-13.1-3]
     prompt: >-
-      Two transform-limited Gaussian pulses are launched into the exact same lossless dispersive medium at the same carrier wavenumber $k_0$: Pulse B starts with **half** the spatial width of Pulse A ($\sigma_{0,\mathrm{B}} = \tfrac12\sigma_{0,\mathrm{A}}$). How do their characteristic dispersion times $\tau_{\mathrm{B}}$ and $\tau_{\mathrm{A}}$ compare?
+      In a two-wavenumber spatial beat $\psi(x, t) = 2A\cos(\Delta k\,x - \Delta\omega\,t)\cos(k_0 x - \omega_0 t)$ (or a narrowband Gaussian wave packet of spectral width $\Delta k$), you halve the wavenumber spread $\Delta k \to \Delta k/2$ around the same carrier wavenumber $k_0$. How does the spatial length of each envelope packet change?
     choices:
       - text: >-
-          $\tau_{\mathrm{B}} = \tfrac14\tau_{\mathrm{A}}$ — the shorter pulse packs twice the wavenumber bandwidth $\Delta k$, so it spreads **four times sooner** and expands twice as fast at late times.
+          It **doubles** in spatial length (each beat lobe has length $L_{\mathrm{env}} = \pi/\Delta k$, and a Gaussian packet has width $\sigma_0 = 1/(2\Delta k)$), because closer wavenumbers need twice the distance to drift out of phase and cancel.
         correct: true
         feedback: >-
-          Right! Since $\tau = 2\sigma_0^2/|\omega''(k_0)|$ scales as $\sigma_0^2$, halving $\sigma_0$ cuts $\tau$ to $(1/2)^2 = 1/4$! Physically, by the bandwidth theorem ($\Delta k = 1/(2\sigma_0)$), the shorter pulse contains twice the range of group velocities and only half the initial width to smear across — a combined factor of $4$ faster onset of spreading.
+          Right! This is the spatial Fourier bandwidth theorem ($\Delta x\,\Delta k \ge \tfrac12$). Two components separated by $2\Delta k$ take distance $L_{\mathrm{env}} = \pi/\Delta k$ to accumulate $\pi$ radians of relative phase and reach an envelope node; halving $\Delta k$ doubles the packet length!
       - text: >-
-          $\tau_{\mathrm{B}} = 4\tau_{\mathrm{A}}$ — starting with a tighter, sharper pulse keeps the wave packet compact four times longer in the medium.
+          It **halves** in spatial length, because shrinking the wavenumber spread $\Delta k$ confines the wave packet into a narrower, shorter envelope in $x$.
         feedback: >-
-          The bandwidth theorem produces the exact opposite! A tighter pulse in space ($\sigma_0$ smaller) requires a **broader** spectrum ($\Delta k = 1/(2\sigma_0)$ larger), giving its components a wider spread of speeds so it falls apart **$4\times$ faster** ($\tau_{\mathrm{B}} = \tfrac14\tau_{\mathrm{A}}$).
-        misconception: MC-short-pulse-resists-spreading
+          Space and wavenumber are **inversely** related by Fourier's bandwidth theorem ($\Delta x \propto 1/\Delta k$), never directly! Narrowing the wavenumber band $\Delta k$ makes the packet **more** monochromatic and therefore **longer** in space: halving $\Delta k$ doubles $L_{\mathrm{env}} = \pi/\Delta k$.
+        misconception: MC-narrow-band-means-short-packet
       - text: >-
-          $\tau_{\mathrm{B}} = \tfrac12\tau_{\mathrm{A}}$ — halving the initial width cuts the dispersion time in half.
+          It stays **unchanged**, because the carrier wavenumber $k_0$ — and hence the wavelength $\lambda_0 = 2\pi/k_0$ — did not change.
         feedback: >-
-          Check the exponent of $\sigma_0$ in $\tau = 2\sigma_0^2/|\omega''(k_0)|$! Dispersion time is **quadratic** in $\sigma_0$, so halving $\sigma_0$ reduces $\tau$ by $(1/2)^2 = 1/4$, not $1/2$.
+          The carrier wavenumber $k_0$ fixes the spacing $\lambda_0 = 2\pi/k_0$ between adjacent crests **inside** the packet, not the length of the envelope! The envelope length $L_{\mathrm{env}} = \pi/\Delta k$ is controlled entirely by $\Delta k$ and doubles when $\Delta k$ is halved.
       - text: >-
-          $\tau_{\mathrm{B}} = \tau_{\mathrm{A}}$ — both pulses experience the exact same curvature $|\omega''(k_0)|$, so they share the same dispersion time.
+          It **quadruples** in spatial length, because envelope length scales inversely with $(\Delta k)^2$.
         feedback: >-
-          $|\omega''(k_0)|$ is set by the medium, but $\tau = 2\sigma_0^2/|\omega''(k_0)|$ depends strongly on the pulse's own initial width $\sigma_0$! Halving $\sigma_0$ cuts $\tau$ by a factor of $4$.
+          The envelope length $L_{\mathrm{env}} = \pi/\Delta k$ scales as $1/\Delta k$ (first power, not squared!). Halving $\Delta k$ multiplies $L_{\mathrm{env}}$ by $2$, not $4$.
 
   - id: Q-13.1-05
     type: mc
@@ -115,437 +114,439 @@ questions:
     qualitative: true
     objectives: [OBJ-13.1-5]
     prompt: >-
-      A Gaussian wave packet propagates in a lossless dispersive medium (real $\omega(k)$). Over time its RMS width grows from $\sigma_0$ to $4\sigma_0$, and its peak intensity $|\psi_{\max}|^2$ drops to $1/4$ of its initial value. What happened to the pulse's total $L^2$ norm $\int_{-\infty}^{\infty} |\psi(x, t)|^2\,\mathrm{d}x$ and its magnitude spectrum $|A(k, t)|$?
+      Electromagnetic waves inside a hollow metallic waveguide or ionosphere plasma obey $\omega^2 = \omega_c^2 + c^2 k^2$ (for $\omega > \omega_c$), which yields phase velocity $v_{\mathrm{p}} = \omega/k > c$ at **every** propagating frequency. Does this violate special relativity?
     choices:
       - text: >-
-          Both the total norm $\int |\psi|^2\,\mathrm{d}x$ and every spectral magnitude $|A(k, t)|$ remain **strictly unchanged** — dispersion only rotates spectral phases by $e^{-\ii\omega(k)t}$, rearranging the same conserved energy over a wider, chirped pulse.
+          **No** — an infinite unmodulated sine wave carries zero new information; any localized pulse or mark on a crest is a modulation that propagates at the group velocity $v_{\mathrm{g}} = \mathrm{d}\omega/\mathrm{d}k = c^2/v_{\mathrm{p}} < c$.
         correct: true
         feedback: >-
-          Right! Because $A(k, t) = A(k, 0)\,e^{-\ii\omega(k)t}$ with real $\omega(k)$, we have $|A(k, t)| = |A(k, 0)|$ at every $k$, and Parseval's theorem locks $\int |\psi|^2\,\mathrm{d}x = \sqrt{2\pi}\,|\psi_{\max}|^2\sigma(t)$ constant! When $\sigma(t)$ quadruples, $|\psi_{\max}|^2$ drops to $1/4$ precisely **so that** their product stays conserved.
+          Right! Differentiating $\omega^2 = \omega_c^2 + c^2 k^2$ gives $2\omega\,\mathrm{d}\omega = 2c^2 k\,\mathrm{d}k$, so $v_{\mathrm{p}} v_{\mathrm{g}} = c^2$. Whenever $v_{\mathrm{p}} > c$, the group velocity satisfies $v_{\mathrm{g}} = c^2/v_{\mathrm{p}} < c$ strictly! Because energy and messages ride on the envelope rather than on an infinite unmodulated crest, causality is completely intact.
       - text: >-
-          Both decrease to $1/4$ of their initial values, because the dispersive medium absorbs high-frequency components and dissipates the pulse's energy as heat.
+          **Yes** — because special relativity forbids any wave velocity from exceeding $c$, this dispersion relation must be unphysical or break causality.
         feedback: >-
-          Pure dispersion (real $\omega(k)$) involves **zero absorption and zero dissipation**! The peak drops to $1/4$ only because the exact same conserved energy is stretched across a $4\times$ wider chirped footprint: $(1/4) \times 4 = 1$.
-        misconception: MC-spreading-is-damping
+          Special relativity forbids **energy, matter, and signals (information)** from outrunning $c$ — it does **not** forbid a geometric phase pattern $v_{\mathrm{p}} = \omega/k$ from exceeding $c$! Hollow radar waveguides and Earth's ionosphere obey $\omega^2 = \omega_c^2 + c^2 k^2$ every day with $v_{\mathrm{p}} > c$ and $v_{\mathrm{g}} = c^2/v_{\mathrm{p}} < c$.
+        misconception: MC-superluminal-vp-breaks-relativity
       - text: >-
-          The total norm stays constant, while $|A(k, t)|$ narrows by a factor of $4$ in $k$-space to match the $4\times$ wider pulse in space.
+          **Yes** — if you paint a mark onto one crest inside the waveguide, that crest carries your signal down the pipe faster than light at $v_{\mathrm{p}} > c$.
         feedback: >-
-          $|A(k, t)| = |A(k, 0)|$ **never narrows** during linear propagation! The spatial width $\sigma(t)$ exceeds $1/(2\Delta k)$ because the pulse acquires a quadratic **chirp phase**, lifting $\sigma(t)\,\Delta k = \tfrac12\sqrt{1 + (t/\tau)^2} > \tfrac12$ while $\Delta k$ remains constant.
+          You cannot mark a crest without turning the infinite sine wave into a localized wave packet! That localized modulation immediately detaches from the crest and travels at $v_{\mathrm{g}} = c^2/v_{\mathrm{p}} < c$, while individual unmarked crests rush through the packet at $v_{\mathrm{p}} > c$.
+        misconception: MC-packet-at-phase-velocity
       - text: >-
-          The total norm increases by a factor of $4$ because the wave packet now occupies four times as much space.
+          **No**, because electromagnetic waves confined inside metallic walls are exempt from special relativity's speed limit $c$.
         feedback: >-
-          The pulse occupies $4\times$ the width, **and** its peak intensity is $1/4$ as tall, so the area under $|\psi(x, t)|^2$ — proportional to $|\psi_{\max}|^2\sigma(t)$ — remains strictly constant!
+          Nothing in physics is exempt from special relativity! The waveguide obeys relativity precisely because every real signal and energy packet propagates at $v_{\mathrm{g}} < c$ (with any sharp front bounded by $c$).
 
   - id: Q-13.1-06
-    type: numeric
-    level: basic
-    objectives: [OBJ-13.1-2]
-    prompt: >-
-      A Gaussian wave packet starts with RMS intensity width $\sigma_0 = 3.0\,\mathrm{m}$ and has dispersion time $\tau = 4.0\,\mathrm{s}$ in a quadratically dispersive medium. Using $\sigma(t) = \sigma_0\sqrt{1 + (t/\tau)^2}$, what is its RMS width $\sigma(t)$ at $t = 3.0\,\mathrm{s}$ (in $\mathrm{m}$)?
-    answer: 3.75
-    unit: m
-    tolerance: 0.03
-    correctFeedback: >-
-      With $t/\tau = 3.0/4.0 = 0.75 = 3/4$, we have $\sqrt{1 + (3/4)^2} = \sqrt{25/16} = 5/4 = 1.25$, so $\sigma(3.0\,\mathrm{s}) = 3.0 \times 1.25 = 3.75\,\mathrm{m}$. Notice how gentle the spreading is for $t < \tau$ compared with linear growth!
-    wrongFeedback: >-
-      Substitute $\sigma_0 = 3.0\,\mathrm{m}$, $t = 3.0\,\mathrm{s}$, and $\tau = 4.0\,\mathrm{s}$ into $\sigma(t) = \sigma_0\sqrt{1 + (t/\tau)^2}$.
-    commonWrong:
-      - value: 5.25
-        feedback: >-
-          $5.25\,\mathrm{m} = 3.0(1 + 0.75)$ adds $1$ and $t/\tau$ linearly instead of in quadrature! Taking $\sqrt{1 + (t/\tau)^2} = 1.25$ gives $\sigma = 3.75\,\mathrm{m}$.
-      - value: 4.69
-        feedback: >-
-          $4.69\,\mathrm{m} = 3.0(1 + 0.75^2)$ omits the square root! Taking $\sqrt{1.5625} = 1.25$ gives $\sigma = 3.75\,\mathrm{m}$.
-      - value: 4.24
-        feedback: >-
-          $4.24\,\mathrm{m} = 3.0\sqrt{2}$ evaluates the width at $t = \tau = 4.0\,\mathrm{s}$ instead of $t = 3.0\,\mathrm{s}$! At $t = 3.0\,\mathrm{s}$, $\sigma = 3.75\,\mathrm{m}$.
-
-  - id: Q-13.1-07
     type: mc
     level: basic
     qualitative: true
-    objectives: [OBJ-13.1-5, OBJ-13.1-1]
+    objectives: [OBJ-13.1-1]
     prompt: >-
-      A lightning bolt launches a sharp broadband radio click into Earth's magnetosphere, where very-low-frequency (VLF) whistler waves obey $\omega(k) = \alpha k^2$ ($\alpha > 0$, so $v_{\mathrm{g}} = 2\alpha k = 2\sqrt{\alpha\omega}$ increases with frequency). What does a radio receiver in the opposite hemisphere hear?
+      Given a plot of a medium's dispersion curve $\omega(k)$ versus wavenumber $k$, how do you read the phase velocity $v_{\mathrm{p}}(k_0)$ and the group velocity $v_{\mathrm{g}}(k_0)$ geometrically at a chosen point $(k_0, \omega(k_0))$?
     choices:
       - text: >-
-          A **descending** whistle (glissando from high pitch down to low pitch), because higher-frequency components have a larger group velocity $v_{\mathrm{g}} = 2\sqrt{\alpha\omega}$ and arrive first, followed by progressively lower frequencies.
+          $v_{\mathrm{p}}(k_0) = \omega(k_0)/k_0$ is the slope of the **chord (secant)** from the origin $(0, 0)$ to $(k_0, \omega(k_0))$, whereas $v_{\mathrm{g}}(k_0) = \mathrm{d}\omega/\mathrm{d}k\big|_{k_0}$ is the slope of the **tangent line** to the curve at $k_0$.
         correct: true
         feedback: >-
-          Right! Because $\omega''(k) = 2\alpha > 0$, $v_{\mathrm{g}} = 2\sqrt{2\pi\alpha f}$ grows as $\sqrt{f}$, so the arrival time $t(f) = D/v_{\mathrm{g}}(f) \propto 1/\sqrt{f}$ is shortest for high frequencies and longest for low frequencies — turning an instantaneous click into a classic descending whistler!
+          Right! This chord-and-tangent picture lets you classify any dispersion curve at a glance: concave-down curves through the origin (deep water, lattice) have tangent flatter than chord ($v_{\mathrm{g}} < v_{\mathrm{p}}$), concave-up curves through the origin (capillary ripples) have tangent steeper than chord ($v_{\mathrm{g}} > v_{\mathrm{p}}$), and straight lines through the origin have identical chord and tangent ($v_{\mathrm{g}} = v_{\mathrm{p}}$).
       - text: >-
-          An **ascending** whistle (from low pitch up to high pitch), because longer wavelengths always outrun shorter wavelengths in every dispersive medium.
+          $v_{\mathrm{g}}(k_0)$ is the slope of the chord from the origin to $(k_0, \omega(k_0))$, and $v_{\mathrm{p}}(k_0)$ is the slope of the tangent line at $k_0$.
         feedback: >-
-          Long wavelengths outrun short ones on deep water ($\omega \propto k^{1/2}$, $\omega'' < 0$), **not** in every medium! For whistlers $\omega = \alpha k^2$ ($\omega'' > 0$), higher frequencies travel **faster**, producing a **descending** whistle.
+          The two geometric roles are swapped! The ratio $\omega_0/k_0$ is the rise-over-run from $(0, 0)$ to $(k_0, \omega_0)$ (**chord** = $v_{\mathrm{p}}$), while the derivative $\mathrm{d}\omega/\mathrm{d}k$ is the local slope (**tangent** = $v_{\mathrm{g}}$).
       - text: >-
-          The exact same sharp click delayed in time, because $\omega = \alpha k^2$ increases monotonically with $k$ so all frequency components travel together at one speed.
+          Both $v_{\mathrm{p}}(k_0)$ and $v_{\mathrm{g}}(k_0)$ equal the slope of the tangent line at $k_0$, differing only by a factor of $2\pi$.
         feedback: >-
-          Although $\omega = \alpha k^2$ rises monotonically with $k$, it curves upward ($\omega'' = 2\alpha > 0$), so $v_{\mathrm{g}}(k) = 2\alpha k$ varies strongly with frequency! The medium sorts the click into a descending glissando.
-        misconception: MC-vg-equals-vp-everywhere
+          Both $v_{\mathrm{p}} = \omega/k = f\lambda$ and $v_{\mathrm{g}} = \mathrm{d}\omega/\mathrm{d}k = \mathrm{d}f/\mathrm{d}(1/\lambda)$ have the exact same $2\pi$ factors cancelled out! They coincide only when $\omega(k) = v k$ is linear through the origin.
       - text: >-
-          Complete silence, because quadratic dispersion absorbs every frequency before the click can cross the magnetosphere.
+          $v_{\mathrm{p}}(k_0)$ is the vertical height $\omega(k_0)$ and $v_{\mathrm{g}}(k_0)$ is the area under the curve from $0$ to $k_0$.
         feedback: >-
-          Real $\omega(k) = \alpha k^2$ is lossless! Dispersion never absorbs the click — it stretches the conserved radio energy in time into an audible descending whistle.
-        misconception: MC-spreading-is-damping
+          Check dimensions! $[\omega] = \mathrm{s^{-1}}$ and $[\int\omega\,\mathrm{d}k] = \mathrm{m^{-1}\,s^{-1}}$, neither of which is a velocity ($\mathrm{m\,s^{-1}}$)! Only ratios $\omega/k$ (chord slope) and $\mathrm{d}\omega/\mathrm{d}k$ (tangent slope) have units of $\mathrm{m\,s^{-1}}$.
+
+  - id: Q-13.1-07
+    type: numeric
+    level: basic
+    objectives: [OBJ-13.1-4]
+    prompt: >-
+      In a wave-tank experiment, the envelope centroid $x_c(t)$ of a narrowband deep-water packet is recorded at four instants: $t = 0\,\mathrm{s}: x_c = 1.20\,\mathrm{m}$; $t = 2.0\,\mathrm{s}: x_c = 4.60\,\mathrm{m}$; $t = 4.0\,\mathrm{s}: x_c = 8.00\,\mathrm{m}$; $t = 6.0\,\mathrm{s}: x_c = 11.40\,\mathrm{m}$. What is the measured group velocity $v_{\mathrm{g}}$ (in $\mathrm{m\,s^{-1}}$)?
+    answer: 1.7
+    unit: m/s
+    tolerance: 0.03
+    correctFeedback: >-
+      Fitting the slope of $x_c(t)$ versus $t$: every $\Delta t = 2.0\,\mathrm{s}$ interval advances the centroid by $\Delta x_c = 3.40\,\mathrm{m}$, so $v_{\mathrm{g}} = \dfrac{\Delta x_c}{\Delta t} = \dfrac{11.40 - 1.20}{6.0 - 0} = \dfrac{10.20}{6.0} = 1.70\,\mathrm{m\,s^{-1}}$ (with $x_c(t) = 1.20 + 1.70\,t$, while individual crests advance at $v_{\mathrm{p}} = 2v_{\mathrm{g}} = 3.40\,\mathrm{m\,s^{-1}}$).
+    wrongFeedback: >-
+      The group velocity is the slope $\Delta x_c/\Delta t$ of the centroid position versus time — remember to subtract the initial position $x_c(0) = 1.20\,\mathrm{m}$!
+    commonWrong:
+      - value: 1.9
+        feedback: >-
+          $1.90\,\mathrm{m\,s^{-1}} = 11.40/6.0$ divides the final position $x_c(6.0)$ by $6.0\,\mathrm{s}$ without subtracting the initial position $x_c(0) = 1.20\,\mathrm{m}$! Subtracting gives $(11.40 - 1.20)/6.0 = 1.70\,\mathrm{m\,s^{-1}}$.
+      - value: 3.4
+        feedback: >-
+          $3.40\,\mathrm{m\,s^{-1}}$ is either $\Delta x_c$ per $2.0\,\mathrm{s}$ step (forgetting to divide by $\Delta t = 2.0\,\mathrm{s}$) or the deep-water **phase velocity** $v_{\mathrm{p}} = 2v_{\mathrm{g}}$! The centroid slope itself is $v_{\mathrm{g}} = 1.70\,\mathrm{m\,s^{-1}}$.
+      - value: 0.85
+        feedback: >-
+          $0.85\,\mathrm{m\,s^{-1}}$ divides the centroid slope by $2$ unnecessarily! The centroid **already** moves at $v_{\mathrm{g}} = 1.70\,\mathrm{m\,s^{-1}}$ (only a crest-tracking slope needs to be halved to get $v_{\mathrm{g}}$).
 
   - id: Q-13.1-08
     type: numeric
     level: basic
-    objectives: [OBJ-13.1-1]
+    objectives: [OBJ-13.1-2]
     prompt: >-
-      Deep-water gravity waves obey the dispersion relation $\omega(k) = \sqrt{gk}$ (with $g = 9.8\,\mathrm{m\,s^{-2}}$). What is the magnitude of the dispersion curvature $|\omega''(k_0)|$ (in $\mathrm{m^2\,s^{-1}}$) at carrier wavenumber $k_0 = 0.20\,\mathrm{rad\,m^{-1}}$?
-    answer: 8.75
-    unit: m^2/s
+      Two cosine waves of equal amplitude with wavenumbers $k_1 = 9.5\,\mathrm{rad\,m^{-1}}$ and $k_2 = 10.5\,\mathrm{rad\,m^{-1}}$ are superposed at $t = 0$. What is the distance $L_{\mathrm{env}}$ between consecutive zeros (nodes) of the spatial beat envelope $|\cos(\Delta k\,x)|$ (in $\mathrm{m}$)?
+    answer: 6.28
+    unit: m
     tolerance: 0.03
     correctFeedback: >-
-      Differentiating $\omega(k) = g^{1/2}k^{1/2}$ twice gives $\omega'(k) = \tfrac12 g^{1/2}k^{-1/2}$ and $\omega''(k) = -\tfrac14 g^{1/2}k^{-3/2} = -\tfrac14\sqrt{g/k^3}$. At $k_0 = 0.20\,\mathrm{rad\,m^{-1}}$ ($k_0^3 = 0.008\,\mathrm{m^{-3}}$), $\sqrt{g/k_0^3} = \sqrt{9.8/0.008} = \sqrt{1225} = 35.0\,\mathrm{m^2\,s^{-1}}$, so $|\omega''(k_0)| = 35.0/4 = 8.75\,\mathrm{m^2\,s^{-1}}$ (equivalently $v_{\mathrm{g}}/(2k_0) = 3.5/(0.40) = 8.75\,\mathrm{m^2\,s^{-1}}$).
+      Using $\cos(k_1 x) + \cos(k_2 x) = 2\cos(\Delta k\,x)\cos(k_0 x)$ with $k_0 = (k_1 + k_2)/2 = 10.0\,\mathrm{rad\,m^{-1}}$ and $\Delta k = (k_2 - k_1)/2 = 0.50\,\mathrm{rad\,m^{-1}}$: consecutive zeros of $\cos(\Delta k\,x)$ are separated by $\Delta k\,L_{\mathrm{env}} = \pi$, giving $L_{\mathrm{env}} = \dfrac{\pi}{\Delta k} = \dfrac{\pi}{0.50} = 2\pi \approx 6.28\,\mathrm{m}$ (containing $L_{\mathrm{env}}/\lambda_0 = 10$ carrier wavelengths!).
     wrongFeedback: >-
-      Differentiate $\omega(k) = g^{1/2}k^{1/2}$ twice to obtain $|\omega''(k_0)| = \tfrac14\sqrt{g/k_0^3}$, then substitute $g = 9.8\,\mathrm{m\,s^{-2}}$ and $k_0 = 0.20\,\mathrm{rad\,m^{-1}}$.
+      Find the half-difference $\Delta k = (k_2 - k_1)/2$, then note that $|\cos(\Delta k\,x)|$ vanishes whenever $\Delta k\,x$ advances by $\pi$: $L_{\mathrm{env}} = \pi/\Delta k = 2\pi/(k_2 - k_1)$.
     commonWrong:
-      - value: 17.5
+      - value: 3.14
         feedback: >-
-          $17.5\,\mathrm{m^2\,s^{-1}} = \tfrac12\sqrt{g/k_0^3}$ dropped one factor of $\tfrac12$! Differentiating $k^{1/2}$ gives $\tfrac12 k^{-1/2}$, and differentiating again brings down $-\tfrac12$, yielding $-\tfrac14 k^{-3/2}$ and $|\omega''| = 8.75\,\mathrm{m^2\,s^{-1}}$.
-      - value: 3.5
+          $3.14\,\mathrm{m} = \pi/(k_2 - k_1)$ plugs the **full** difference $k_2 - k_1 = 1.0\,\mathrm{rad\,m^{-1}}$ into $\pi/\Delta k$ instead of the **half**-difference $\Delta k = (k_2 - k_1)/2 = 0.50\,\mathrm{rad\,m^{-1}}$! Using $\Delta k = 0.50$ gives $L_{\mathrm{env}} = \pi/0.50 = 2\pi \approx 6.28\,\mathrm{m}$.
+      - value: 12.57
         feedback: >-
-          $3.5\,\mathrm{m\,s^{-1}} = \tfrac12\sqrt{g/k_0}$ is the first derivative $v_{\mathrm{g}} = \omega'(k_0)$, not the second derivative $|\omega''(k_0)|$! Differentiating once more gives $|\omega''| = v_{\mathrm{g}}/(2k_0) = 8.75\,\mathrm{m^2\,s^{-1}}$.
-      - value: 35
+          $12.57\,\mathrm{m} = 2\pi/\Delta k = 4\pi$ is one full period of $\cos(\Delta k\,x)$, which spans **two** identical envelope packets (a positive lobe and a negative lobe of equal height $|\cos(\Delta k\,x)|$)! One envelope packet between consecutive zeros has length $\pi/\Delta k = 6.28\,\mathrm{m}$.
+      - value: 0.628
         feedback: >-
-          $35.0\,\mathrm{m^2\,s^{-1}} = \sqrt{g/k_0^3}$ omitted the coefficient $1/4$ from differentiating $k^{1/2}$ twice! Dividing by $4$ gives $8.75\,\mathrm{m^2\,s^{-1}}$.
+          $0.628\,\mathrm{m} = 2\pi/k_0$ is the **carrier wavelength** $\lambda_0$, not the beat envelope length $L_{\mathrm{env}} = \pi/\Delta k = 6.28\,\mathrm{m}$!
 
   - id: Q-13.1-09
     type: twotier
     level: mid
     qualitative: true
-    objectives: [OBJ-13.1-4, OBJ-13.1-2]
+    objectives: [OBJ-13.1-3]
     prompt: >-
-      Two transform-limited Gaussian laser pulses at the same telecom wavelength ($\lambda_0 = 1550\,\mathrm{nm}$) are injected into the same single-mode optical fiber: Pulse 1 has initial duration $\sigma_t = 1\,\mathrm{ns}$, and Pulse 2 has initial duration $\sigma_t = 1\,\mathrm{ps}$ ($1000\times$ shorter). After propagating through $10\,\mathrm{km}$ of fiber, which pulse suffers dramatically greater relative temporal broadening?
+      A narrowband wave packet $\psi(x, t) = \dfrac{1}{2\pi}\int_{-\infty}^{\infty} A(k)\,e^{\ii(kx - \omega(k)t)}\,\mathrm{d}k$ has its spectrum $A(k)$ concentrated within a narrow band $\Delta k \ll k_0$ around $k_0$. Retaining only the linear Taylor expansion $\omega(k) \approx \omega_0 + v_{\mathrm{g}}(k - k_0)$, how does $\psi(x, t)$ evolve?
     choices:
       - text: >-
-          The $1\,\mathrm{ps}$ pulse — its dispersion length $L_D = 2\sigma_t^2/|\beta_2|$ is $10^6$ times shorter than that of the $1\,\mathrm{ns}$ pulse, so it spreads massively while the $1\,\mathrm{ns}$ pulse emerges virtually unchanged.
+          $\psi(x, t) \approx e^{\ii(k_0 x - \omega_0 t)}\,F(x - v_{\mathrm{g}} t)$: the carrier phase advances at $v_{\mathrm{p}} = \omega_0/k_0$ while the envelope $F$ translates rigidly without distortion at $v_{\mathrm{g}} = \mathrm{d}\omega/\mathrm{d}k\big|_{k_0}$.
         correct: true
         feedback: >-
-          Right! With $|\beta_2| = 20\,\mathrm{ps^2\,km^{-1}}$, the $1\,\mathrm{ps}$ pulse has $L_D = 100\,\mathrm{m}$ (broadening $100\times$ over $10\,\mathrm{km}$!), whereas the $1\,\mathrm{ns}$ pulse has $L_D = 10^5\,\mathrm{km}$ and broadens by less than one part in $10^8$!
+          Right! Replacing $\omega(k)$ by $\omega_0 + v_{\mathrm{g}}(k - k_0)$ pulls out the carrier factor $e^{\ii(k_0 x - \omega_0 t)}$ (moving at $v_{\mathrm{p}} = \omega_0/k_0$) multiplying $F(x - v_{\mathrm{g}} t) = \tfrac{1}{2\pi}\int A(k)\,e^{\ii(k - k_0)(x - v_{\mathrm{g}} t)}\,\mathrm{d}k$ (translating rigidly at $v_{\mathrm{g}}$).
       - text: >-
-          The $1\,\mathrm{ns}$ pulse — because it starts $1000\times$ wider, it spans a larger stretch of glass and spreads far faster, whereas the ultra-short $1\,\mathrm{ps}$ pulse resists dispersion.
+          $\psi(x, t) \approx e^{\ii(k_0 x - \omega_0 t)}\,F(x - v_{\mathrm{p}} t)$: both the carrier and the envelope translate rigidly together at the phase velocity $v_{\mathrm{p}} = \omega_0/k_0$.
         feedback: >-
-          Exactly backwards! Because dispersion length scales as $L_D = 2\sigma_t^2/|\beta_2|$, the $1\,\mathrm{ps}$ pulse has a $1000\times$ broader spectrum and a **$10^6\times$ shorter** dispersion length, so it falls apart dramatically faster than the $1\,\mathrm{ns}$ pulse.
-        misconception: MC-short-pulse-resists-spreading
+          Only the carrier factor $e^{\ii(k_0 x - \omega_0 t)}$ depends on $x - v_{\mathrm{p}} t$! Inside the integral, the $(k - k_0)$ phase collects $(k - k_0)x - v_{\mathrm{g}}(k - k_0)t = (k - k_0)(x - v_{\mathrm{g}} t)$, so the envelope moves at $v_{\mathrm{g}}$, **not** $v_{\mathrm{p}}$.
+        misconception: MC-packet-at-phase-velocity
       - text: >-
-          Both pulses undergo the exact same fractional broadening $\sigma_t(z)/\sigma_t$, because they travel through the same $10\,\mathrm{km}$ of fiber with the same dispersion parameter $|\beta_2|$.
+          $\psi(x, t) \approx e^{\ii(k_0 x - v_{\mathrm{g}} k_0 t)}\,F(x - v_{\mathrm{p}} t)$: the carrier advances at $v_{\mathrm{g}}$ while the envelope translates at $v_{\mathrm{p}}$.
         feedback: >-
-          The fractional broadening $\sqrt{1 + (z/L_D)^2}$ depends on $L_D = 2\sigma_t^2/|\beta_2|$, which varies by a factor of $10^6$ between the two pulses!
+          The two velocities are reversed! The constant term $\omega_0$ in $\omega(k) \approx \omega_0 + v_{\mathrm{g}}(k - k_0)$ stays with the carrier ($v_{\mathrm{p}} = \omega_0/k_0$), while the slope $v_{\mathrm{g}}$ multiplies $(k - k_0)$ to shift the envelope to $F(x - v_{\mathrm{g}} t)$.
     reasonPrompt: >-
-      Why does shortening a pulse by a factor of $1000$ shrink its dispersion length $L_D$ by a factor of $10^6$?
+      Why does the envelope translate rigidly at $v_{\mathrm{g}}$ in this approximation, and what neglected term causes the packet to spread at later times?
     reasons:
       - text: >-
-          By the Fourier bandwidth theorem ($\Delta\omega = 1/(2\sigma_t)$), a $1000\times$ shorter pulse carries a $1000\times$ broader frequency band (giving a $1000\times$ larger spread of group delays per kilometre), and that delay spread only has to reach a $1000\times$ smaller initial width $\sigma_t$ — combining to $1000 \times 1000 = 10^6$.
+          Factoring out $e^{\ii(k_0 x - \omega_0 t)}$ leaves the integrand phase $(k - k_0)(x - v_{\mathrm{g}} t)$, which depends on $(x, t)$ solely through $x - v_{\mathrm{g}} t$; the neglected quadratic term $\tfrac12\omega''(k_0)(k - k_0)^2 t$ makes different $k$-components drift out of phase and broadens the envelope once $\tfrac12|\omega''(k_0)|(\Delta k)^2 t \sim 1$.
         correct: true
         feedback: >-
-          Exactly! Both halves of the $\sigma_t^2$ scaling are physical: half comes from $\Delta\omega \propto 1/\sigma_t$ (wider band $\implies$ faster spreading rate), and the other half comes from the smaller target width $\sigma_t$ that counts as "doubled".
+          Exactly! Linear dispersion shifts all spectral components by the same displacement $v_{\mathrm{g}} t$ without altering their relative phases; curvature $\omega''(k_0) \ne 0$ introduces a $k$-dependent group velocity, causing spreading on the timescale $\tau = 2\sigma_0^2/|\omega''(k_0)|$.
       - text: >-
-          Because a $1\,\mathrm{ps}$ pulse carries $10^6$ times higher photon energy, triggering strong glass absorption that stretches the pulse.
+          Because every spectral component has the same phase velocity $v_{\mathrm{p}} = \omega_0/k_0$, and only viscous friction in the medium causes the envelope to spread at later times.
         feedback: >-
-          Photon energy $hf$ depends only on carrier wavelength $\lambda_0 = 1550\,\mathrm{nm}$, which is identical for both pulses! The $10^6$ factor comes purely from linear Fourier bandwidth and quadratic dispersion.
+          Different $k$-components have **different** phase velocities in a dispersive medium, and spreading happens even in a completely **lossless** medium due to the quadratic phase term $\tfrac12\omega''(k_0)(k - k_0)^2 t$!
       - text: >-
-          Because the refractive index of silica glass jumps by $10^6$ whenever pulse durations fall below $1\,\mathrm{ns}$.
+          Because the integral samples $A(k)$ only at $k = 0$, and the neglected cubic term $\tfrac16\omega'''(k_0)(k - k_0)^3 t$ is the first term that can change the envelope's width.
         feedback: >-
-          The glass dispersion parameter $|\beta_2|$ is identical for both pulses! What changes by $10^6$ is $\sigma_t^2$ in $L_D = 2\sigma_t^2/|\beta_2|$.
+          $A(k)$ is peaked around $k_0$ (not $0$), and the **quadratic** term $\tfrac12\omega''(k_0)(k - k_0)^2 t$ is already enough to spread a Gaussian packet symmetrically in time!
 
   - id: Q-13.1-10
     type: numeric
     level: mid
-    objectives: [OBJ-13.1-4]
+    objectives: [OBJ-13.1-1, OBJ-13.1-5]
     prompt: >-
-      A standard single-mode optical fiber at $\lambda_0 = 1550\,\mathrm{nm}$ has group-velocity dispersion parameter $|\beta_2| = 20\,\mathrm{ps^2\,km^{-1}}$ (where $\beta_2 = \mathrm{d}^2 k/\mathrm{d}\omega^2$). A transform-limited Gaussian laser pulse of initial RMS temporal intensity width $\sigma_t = 10\,\mathrm{ps}$ enters the fiber. What is its dispersion length $L_D = 2\sigma_t^2/|\beta_2|$ (in $\mathrm{km}$)?
-    answer: 10
-    unit: km
+      An electromagnetic wave packet propagates inside a hollow metallic waveguide obeying $\omega^2 = \omega_c^2 + c^2 k^2$ at carrier frequency $\omega = \tfrac{5}{3}\omega_c$ (so $ck = \tfrac{4}{3}\omega_c$ and $v_{\mathrm{p}} = 1.25\,c$). What is the dimensionless group velocity $v_{\mathrm{g}}/c$?
+    answer: 0.8
+    unit: ''
     tolerance: 0.03
     correctFeedback: >-
-      Substituting $\sigma_t = 10\,\mathrm{ps}$ and $|\beta_2| = 20\,\mathrm{ps^2\,km^{-1}}$ into $L_D = \dfrac{2\sigma_t^2}{|\beta_2|}$ gives $L_D = \dfrac{2(10\,\mathrm{ps})^2}{20\,\mathrm{ps^2\,km^{-1}}} = \dfrac{200\,\mathrm{ps^2}}{20\,\mathrm{ps^2\,km^{-1}}} = 10.0\,\mathrm{km}$ (at which the pulse broadens to $\sqrt{2}\times 10 \approx 14.1\,\mathrm{ps}$).
+      Differentiating $\omega^2 = \omega_c^2 + c^2 k^2$ gives $v_{\mathrm{g}} = \dfrac{c^2 k}{\omega} = \dfrac{c^2}{v_{\mathrm{p}}}$. With $\omega = \tfrac{5}{3}\omega_c$ and $ck = \tfrac{4}{3}\omega_c$, we obtain $\dfrac{v_{\mathrm{g}}}{c} = \dfrac{ck}{\omega} = \dfrac{4/3}{5/3} = \dfrac{4}{5} = 0.80$ (verifying $v_{\mathrm{p}} v_{\mathrm{g}} = (1.25\,c)(0.80\,c) = c^2$ and $v_{\mathrm{g}} < c$!).
     wrongFeedback: >-
-      Evaluate $L_D = \dfrac{2\sigma_t^2}{|\beta_2|}$ using $\sigma_t = 10\,\mathrm{ps}$ and $|\beta_2| = 20\,\mathrm{ps^2\,km^{-1}}$; notice that $\mathrm{ps^2}$ cancels cleanly to leave $\mathrm{km}$.
+      Use $v_{\mathrm{p}} v_{\mathrm{g}} = c^2$ (or $v_{\mathrm{g}}/c = ck/\omega = \sqrt{1 - (\omega_c/\omega)^2}$) with $\omega = \tfrac{5}{3}\omega_c$.
     commonWrong:
-      - value: 5
+      - value: 1.25
         feedback: >-
-          $5.0\,\mathrm{km} = \sigma_t^2/|\beta_2|$ omits the factor of $2$ in $L_D = 2\sigma_t^2/|\beta_2|$! Including the factor of $2$ gives $10.0\,\mathrm{km}$.
-      - value: 1
+          $1.25 = \omega/(ck)$ is the **phase** velocity $v_{\mathrm{p}}/c > 1$, not the group velocity! Using $v_{\mathrm{p}} v_{\mathrm{g}} = c^2$ gives $v_{\mathrm{g}}/c = 1/1.25 = 0.80 < 1$.
+        misconception: MC-packet-at-phase-velocity
+      - value: 0.6
         feedback: >-
-          $1.0\,\mathrm{km} = 2\sigma_t/|\beta_2|$ forgot to square $\sigma_t$! Squaring $\sigma_t = 10\,\mathrm{ps}$ gives $L_D = 2(100)/20 = 10.0\,\mathrm{km}$.
-      - value: 400
+          $0.60 = \omega_c/\omega$ is the frequency ratio, not $v_{\mathrm{g}}/c$! Evaluate $v_{\mathrm{g}}/c = \sqrt{1 - (\omega_c/\omega)^2} = \sqrt{1 - 0.36} = 0.80$.
+      - value: 0.64
         feedback: >-
-          $400$ multiplies $20 \times 20$ instead of dividing $2\sigma_t^2$ by $|\beta_2|$! Divide $200\,\mathrm{ps^2}$ by $20\,\mathrm{ps^2\,km^{-1}}$ to obtain $10.0\,\mathrm{km}$.
+          $0.64 = 1 - (\omega_c/\omega)^2$ omits the square root! Taking $\sqrt{0.64}$ gives $v_{\mathrm{g}}/c = 0.80$.
 
   - id: Q-13.1-11
+    type: mc
+    level: mid
+    qualitative: true
+    objectives: [OBJ-13.1-1, OBJ-13.1-3]
+    prompt: >-
+      Tiny surface-tension ripples (capillary waves) on water obey $\omega(k) = \sqrt{(\gamma/\rho)\,k^3} \propto k^{3/2}$. How does their group velocity $v_{\mathrm{g}}$ compare with their phase velocity $v_{\mathrm{p}}$, and how do individual crests move inside a capillary wave packet?
+    choices:
+      - text: >-
+          $v_{\mathrm{g}} = \tfrac32 v_{\mathrm{p}} > v_{\mathrm{p}}$: crests move **slower** than the packet, so they emerge at the **leading** edge (front), drift backward through the group, and vanish at the **trailing** edge (rear).
+        correct: true
+        feedback: >-
+          Right! Differentiating $\omega = (\gamma/\rho)^{1/2}k^{3/2}$ brings down the exponent $\tfrac32$, giving $v_{\mathrm{g}} = \tfrac32(\gamma/\rho)^{1/2}k^{1/2} = \tfrac32 v_{\mathrm{p}} > v_{\mathrm{p}}$. Because the envelope outruns the crests, crests slip backward relative to the packet — the exact opposite of deep-water gravity swells!
+      - text: >-
+          $v_{\mathrm{g}} = \tfrac12 v_{\mathrm{p}} < v_{\mathrm{p}}$: crests move faster than the packet, born at the rear and dying at the front just like deep-water gravity swells.
+        feedback: >-
+          That is the deep-water **gravity** wave result ($\omega \propto k^{1/2}$). For capillary ripples $\omega \propto k^{3/2}$, the power is $3/2 > 1$, so $v_{\mathrm{g}} = \tfrac32 v_{\mathrm{p}} > v_{\mathrm{p}}$ and crests drift backward from front to rear!
+      - text: >-
+          $v_{\mathrm{g}} = v_{\mathrm{p}}$: individual crests remain locked inside the ripple envelope at all times.
+        feedback: >-
+          Crests stay locked to the envelope **only** when $\omega \propto k^1$ (nondispersive). For $\omega \propto k^{3/2}$, $v_{\mathrm{g}} = \tfrac32 v_{\mathrm{p}} \ne v_{\mathrm{p}}$, so the envelope steadily outruns the individual crests!
+        misconception: MC-packet-at-phase-velocity
+      - text: >-
+          $v_{\mathrm{g}} = 3v_{\mathrm{p}}$: crests move at one-third the envelope speed because $k$ appears cubed inside the square root.
+        feedback: >-
+          The square root cuts the exponent in half: $\sqrt{k^3} = k^{3/2}$, so differentiating gives $\tfrac32 k^{1/2}$ — meaning $v_{\mathrm{g}} = \tfrac32 v_{\mathrm{p}}$, not $3v_{\mathrm{p}}$.
+
+  - id: Q-13.1-12
+    type: numeric
+    level: mid
+    objectives: [OBJ-13.1-1, OBJ-13.1-4]
+    prompt: >-
+      An offshore storm $d = 504\,\mathrm{km}$ from the coast generates deep-water gravity swells ($\omega = \sqrt{gk}$, $g = 9.8\,\mathrm{m\,s^{-2}}$) centred at carrier wavenumber $k_0 = 0.050\,\mathrm{rad\,m^{-1}}$ (wavelength $\lambda_0 \approx 126\,\mathrm{m}$). How many **hours** after the storm does the swell wave packet (energy) arrive at the coast?
+    answer: 20
+    unit: h
+    tolerance: 0.03
+    correctFeedback: >-
+      First find $v_{\mathrm{p}} = \sqrt{g/k_0} = \sqrt{9.8/0.050} = \sqrt{196} = 14.0\,\mathrm{m\,s^{-1}}$, so the swell energy travels at the group velocity $v_{\mathrm{g}} = \tfrac12 v_{\mathrm{p}} = 7.0\,\mathrm{m\,s^{-1}} = 25.2\,\mathrm{km\,h^{-1}}$. Crossing $d = 504\,\mathrm{km} = 5.04 \times 10^5\,\mathrm{m}$ therefore takes $t_{\mathrm{arr}} = \dfrac{d}{v_{\mathrm{g}}} = \dfrac{5.04 \times 10^5\,\mathrm{m}}{7.0\,\mathrm{m\,s^{-1}}} = 72{,}000\,\mathrm{s} = 20.0\,\mathrm{h}$.
+    wrongFeedback: >-
+      Compute $v_{\mathrm{g}} = \tfrac12\sqrt{g/k_0}$, then divide the distance $d = 504{,}000\,\mathrm{m}$ by $v_{\mathrm{g}}$ and convert seconds to hours ($\div 3600$).
+    commonWrong:
+      - value: 10
+        feedback: >-
+          $10.0\,\mathrm{h} = d/v_{\mathrm{p}}$ divides the storm distance by the **phase velocity** $v_{\mathrm{p}} = 14.0\,\mathrm{m\,s^{-1}}$! The storm swell's energy arrives at the **group velocity** $v_{\mathrm{g}} = \tfrac12 v_{\mathrm{p}} = 7.0\,\mathrm{m\,s^{-1}}$, taking twice as long: $20.0\,\mathrm{h}$.
+        misconception: MC-packet-at-phase-velocity
+      - value: 40
+        feedback: >-
+          $40.0\,\mathrm{h}$ divides $v_{\mathrm{p}}$ by $4$ instead of $2$! With $v_{\mathrm{g}} = \tfrac12 v_{\mathrm{p}} = 7.0\,\mathrm{m\,s^{-1}}$, the arrival time is $20.0\,\mathrm{h}$.
+      - value: 72
+        feedback: >-
+          $72$ divides $504\,\mathrm{km}$ by $7.0\,\mathrm{m\,s^{-1}}$ without matching units ($504{,}000\,\mathrm{m} / 7.0\,\mathrm{m\,s^{-1}} = 72{,}000\,\mathrm{s}$)! Dividing $72{,}000\,\mathrm{s}$ by $3600\,\mathrm{s\,h^{-1}}$ gives $20.0\,\mathrm{h}$.
+
+  - id: Q-13.1-13
     type: multi
     level: mid
     qualitative: true
-    objectives: [OBJ-13.1-3, OBJ-13.1-5]
+    objectives: [OBJ-13.1-1, OBJ-13.1-3, OBJ-13.1-5]
     prompt: >-
-      An arbitrary 1-D wave packet $\psi(x, 0)$ is evolved by the spectral propagator ($\mathrm{FFT} \to \times\,e^{-\ii\omega(k)t} \to \mathrm{IFFT}$), where $\omega(k)$ is strictly real for every $k$. Which of the following statements about this propagation are **true**?
+      Which of the following statements about narrowband 1-D wave packets in a linear, lossless medium with dispersion relation $\omega(k)$ are **true**?
     choices:
       - text: >-
-          The magnitude spectrum $|A(k, t)| = |A(k, 0)|$ is conserved identically at every wavenumber $k$ and every time $t$.
+          A medium is **nondispersive** ($v_{\mathrm{g}} = v_{\mathrm{p}} = \mathrm{const}$ for all $k$) if and only if $\omega(k) = v|k|$ is a straight line through the origin.
         correct: true
         feedback: >-
-          True! Because $\omega(k)$ is real, $|e^{-\ii\omega(k)t}| = 1$ identically, so multiplying $A(k, 0)$ by $e^{-\ii\omega(k)t}$ rotates its complex phase without changing its magnitude at all.
+          True. Setting $\mathrm{d}\omega/\mathrm{d}k = \omega/k$ integrates directly to $\omega(k) = v k$ (for $k > 0$), so chord and tangent coincide everywhere if and only if $\omega(k)$ is linear through the origin.
       - text: >-
-          By Parseval's theorem, the total spatial $L^2$ norm $\int |\psi(x, t)|^2\,\mathrm{d}x$ is conserved identically even while the packet broadens and its peak falls.
+          In the linear Taylor approximation $\omega(k) \approx \omega_0 + v_{\mathrm{g}}(k - k_0)$, the envelope translates rigidly at $v_{\mathrm{g}}$ while individual carrier crests advance at $v_{\mathrm{p}} = \omega_0/k_0$.
         correct: true
         feedback: >-
-          True! Parseval's theorem equates $\int |\psi(x, t)|^2\,\mathrm{d}x$ to $\tfrac{1}{2\pi}\int |A(k, t)|^2\,\mathrm{d}k$, which is strictly constant since $|A(k, t)|^2 = |A(k, 0)|^2$.
+          True. Writing $\psi(x, t) \approx e^{\ii(k_0 x - \omega_0 t)} F(x - v_{\mathrm{g}} t)$ cleanly separates the carrier motion ($v_{\mathrm{p}} = \omega_0/k_0$) from the envelope translation ($v_{\mathrm{g}}$).
       - text: >-
-          Because the discrete FFT enforces periodic boundary conditions across the simulation box, the spatial window must be wide enough that the spreading packet never wraps around from one boundary to the other.
+          At the Brillouin-zone edge $k = \pi/a$ of a 1-D mass-spring lattice ($\omega(k) = \omega_{\max}|\sin(ka/2)|$), the tangent is horizontal so $v_{\mathrm{g}} = 0$: the packet stays in place as a standing wave even though $v_{\mathrm{p}} = \omega/k > 0$.
         correct: true
         feedback: >-
-          True! Periodic wrap-around is the primary numerical failure mode of FFT spectral propagation; keeping the box wide and $\Delta x$ fine enough to resolve the chirped carrier avoids both wrap-around and Nyquist aliasing.
+          True! At $ka = \pi$, $\cos(ka/2) = 0 \implies v_{\mathrm{g}} = \tfrac12\omega_{\max}a\cos(\pi/2) = 0$ (zero energy transport, adjacent masses alternating out of phase like a standing wave!) even while $v_{\mathrm{p}} = \omega_{\max}a/\pi > 0$.
       - text: >-
-          When the packet's peak amplitude $|\psi_{\max}(t)|$ drops to half its initial value, half of the pulse's energy has been dissipated into the medium.
+          Narrowing a packet's wavenumber bandwidth $\Delta k$ makes the wave packet spatially shorter and sharper in $x$.
         correct: false
         feedback: >-
-          False! In lossless dispersion (real $\omega(k)$), zero energy is dissipated — $|\psi_{\max}|$ drops to half only when the pulse has widened by a factor of $4$, conserving $|\psi_{\max}|^2\sigma(t)$ identically.
-        misconception: MC-spreading-is-damping
+          False! By the Fourier bandwidth theorem ($\sigma_0\,\Delta k \ge \tfrac12$), narrowing $\Delta k$ **stretches** the packet in space, making it longer and containing more carrier cycles!
+        misconception: MC-narrow-band-means-short-packet
 
-  - id: Q-13.1-12
+  - id: Q-13.1-14
     type: rank
     level: mid
     qualitative: true
-    objectives: [OBJ-13.1-4, OBJ-13.1-2]
+    objectives: [OBJ-13.1-1]
     prompt: >-
-      Four transform-limited Gaussian wave packets are launched at $t = 0$ with the given initial RMS widths $\sigma_0$ and dispersion curvatures $|\omega''(k_0)|$. Rank the four packets by their characteristic dispersion time $\tau = 2\sigma_0^2/|\omega''(k_0)|$ from **longest** (slowest to spread) to **shortest** (fastest to spread), tying any packets with the exact same $\tau$.
+      Rank the following four 1-D wave media by their dimensionless velocity ratio $v_{\mathrm{g}}/v_{\mathrm{p}}$ from **largest** to **smallest**, tying any media that have the exact same ratio.
     items:
-      - id: p1
+      - id: m1
         label: >-
-          $\sigma_0 = 4.0\,\mathrm{m}$, $|\omega''(k_0)| = 2.0\,\mathrm{m^2\,s^{-1}}$
-      - id: p2
+          Capillary water ripples: $\omega(k) = \sqrt{(\gamma/\rho)\,k^3}$
+      - id: m2
         label: >-
-          $\sigma_0 = 2.0\,\mathrm{m}$, $|\omega''(k_0)| = 0.50\,\mathrm{m^2\,s^{-1}}$
-      - id: p3
+          Ideal taut string: $\omega(k) = \sqrt{T/\mu}\,k$
+      - id: m3
         label: >-
-          $\sigma_0 = 2.0\,\mathrm{m}$, $|\omega''(k_0)| = 2.0\,\mathrm{m^2\,s^{-1}}$
-      - id: p4
+          Shallow-water gravity waves ($kh \ll 1$): $\omega(k) = \sqrt{gh}\,k$
+      - id: m4
         label: >-
-          $\sigma_0 = 1.0\,\mathrm{m}$, $|\omega''(k_0)| = 1.0\,\mathrm{m^2\,s^{-1}}$
+          Deep-water gravity swells ($kh \gg 1$): $\omega(k) = \sqrt{gk}$
     order:
-      - [p1, p2]
-      - p3
-      - p4
+      - m1
+      - [m2, m3]
+      - m4
     correctFeedback: >-
-      Exact! Evaluating $\tau = 2\sigma_0^2/|\omega''(k_0)|$: `p1` gives $2(16)/2.0 = 16\,\mathrm{s}$ and `p2` gives $2(4)/0.50 = 16\,\mathrm{s}$ (exact tie at the top — doubling $\sigma_0$ offsets $4\times$ stronger curvature!), followed by `p3` ($2(4)/2.0 = 4\,\mathrm{s}$) and `p4` ($2(1)/1.0 = 2\,\mathrm{s}$).
+      Exact! For any power-law dispersion $\omega \propto k^p$, differentiating gives $v_{\mathrm{g}}/v_{\mathrm{p}} = p$ identically: capillary ripples ($p = 3/2 = 1.5$) come first, the ideal taut string and shallow-water waves tie at $p = 1.0$ (both nondispersive!), and deep-water swells ($p = 1/2 = 0.5$) come last.
     wrongFeedback: >-
-      Compute $\tau = 2\sigma_0^2/|\omega''(k_0)|$ for each packet — remember that $\sigma_0$ enters **squared**, so doubling $\sigma_0$ raises $\tau$ by $4\times$!
+      Notice that every medium here has a power law $\omega = C k^p$, for which $v_{\mathrm{p}} = C k^{p-1}$ and $v_{\mathrm{g}} = p C k^{p-1} = p\,v_{\mathrm{p}}$ — so $v_{\mathrm{g}}/v_{\mathrm{p}}$ simply equals the exponent $p$!
 
-  - id: Q-13.1-13
+  - id: Q-13.1-15
     type: twotier
     level: mid
     qualitative: true
-    objectives: [OBJ-13.1-5, OBJ-13.1-2]
+    objectives: [OBJ-13.1-5]
     prompt: >-
-      An initially unchirped Gaussian wave packet centred at $k_0$ propagates in a medium with **positive** dispersion curvature $\omega''(k_0) = \mathrm{d}v_{\mathrm{g}}/\mathrm{d}k > 0$ (such as a flexural rod $\omega = \alpha k^2$ or capillary ripples $\omega \propto k^{3/2}$). At late times ($t \gg \tau$), how are the local spatial wavenumbers $k_{\mathrm{loc}}(x)$ sorted across the broadened packet?
+      Inside a hollow metallic waveguide ($\omega^2 = \omega_c^2 + c^2 k^2$), a carrier wave operates at a frequency where $v_{\mathrm{p}} = 1.5\,c$. Alice tries to send Bob a superluminal message by riding this continuous sine wave and briefly brightening ("marking") one chosen crest at $t = 0$. At what speed does Alice's mark actually travel down the waveguide to Bob?
     choices:
       - text: >-
-          **Up-chirped in space:** higher wavenumbers (shorter wavelengths) lead at the **front** (leading edge), while lower wavenumbers (longer wavelengths) lag at the **rear** (trailing edge).
+          At $v_{\mathrm{g}} = c^2/v_{\mathrm{p}} = \tfrac{2}{3}c < c$ (with any sharp leading edge strictly bounded by $c$): the mark immediately detaches from the crest and lags behind it.
         correct: true
         feedback: >-
-          Right! From the chirped Gaussian phase, $k_{\mathrm{loc}}(x, t) = k_0 + \dfrac{\operatorname{sgn}(\omega'')(t/\tau)}{2\sigma(t)^2}(x - v_{\mathrm{g}} t)$. For $\omega'' > 0$, $k_{\mathrm{loc}} > k_0$ at the front ($x - v_{\mathrm{g}} t > 0$) and $k_{\mathrm{loc}} < k_0$ at the rear ($x - v_{\mathrm{g}} t < 0$).
+          Right! With $v_{\mathrm{p}} = \tfrac32 c$, $v_{\mathrm{p}} v_{\mathrm{g}} = c^2$ forces $v_{\mathrm{g}} = \tfrac23 c < c$. As soon as Alice alters one crest, the disturbance propagates as a wave packet at $v_{\mathrm{g}} = \tfrac23 c$, while unmarked carrier crests race right through the brightened hump at $1.5\,c$!
       - text: >-
-          **Down-chirped in space:** lower wavenumbers (longer wavelengths) lead at the front, while higher wavenumbers (shorter wavelengths) lag at the rear.
+          At $v_{\mathrm{p}} = 1.5\,c$, because the brightening sits on top of that specific crest and travels wherever the crest goes.
         feedback: >-
-          That is what happens when $\omega''(k_0) < 0$ (such as deep-water gravity waves or a mass-spring lattice)! Here $\omega''(k_0) > 0$, so shorter wavelengths travel **faster** and lead at the front.
+          A crest has no physical identity that can carry paint! Marking one crest changes the wave's envelope, and the envelope moves at $v_{\mathrm{g}} = c^2/v_{\mathrm{p}} = \tfrac23 c < c$, **not** at $v_{\mathrm{p}} = 1.5\,c$.
+        misconception: MC-packet-at-phase-velocity
       - text: >-
-          The local wavenumber stays fixed at $k_0$ everywhere inside the packet, because dispersion only damps the envelope amplitude without sorting wavelengths.
+          No electromagnetic wave can propagate at $v_{\mathrm{p}} = 1.5\,c$ in any real waveguide, because relativity forbids phase velocities above $c$.
         feedback: >-
-          Dispersion is a **wavelength-sorting machine**, not damping! Whenever $\omega''(k_0) \ne 0$, different $k$-components separate spatially to form a linear frequency chirp across the broadened pulse.
-        misconception: MC-spreading-is-damping
+          Real microwave waveguides operate routinely with $v_{\mathrm{p}} = 1.5\,c$ (at $\omega = \tfrac{3}{\sqrt{5}}\omega_c \approx 1.34\,\omega_c$)! Relativity constrains **signal and energy velocity** ($v_{\mathrm{g}} = \tfrac23 c < c$), never $v_{\mathrm{p}}$.
+        misconception: MC-superluminal-vp-breaks-relativity
     reasonPrompt: >-
-      Why does the sign of $\omega''(k_0)$ uniquely determine which wavelengths lead at the front of the dispersed packet?
+      Why does marking a single crest fail to travel at the phase velocity $v_{\mathrm{p}}$?
     reasons:
       - text: >-
-          Because $\omega''(k_0) = \mathrm{d}v_{\mathrm{g}}/\mathrm{d}k > 0$ means components with larger $k > k_0$ have a larger group velocity $v_{\mathrm{g}}(k) > v_{\mathrm{g}}(k_0)$ and pull ahead to the leading edge, while smaller $k < k_0$ travel slower and fall behind to the trailing edge.
+          Altering one crest turns a pure monochromatic wave into a localized modulation — a superposition of a band $\Delta k$ of wavenumbers around $k_0$ — and the constructive-interference peak of that band moves at $v_{\mathrm{g}} = \mathrm{d}\omega/\mathrm{d}k < c$.
         correct: true
         feedback: >-
-          Exactly! In the late-time limit, each spectral component $k$ arrives at $x - v_{\mathrm{g}}(k_0)t \approx \omega''(k_0)(k - k_0)t$, so the sign of $\omega''(k_0)$ directly dictates the spatial ordering of wavelengths.
+          Exactly! By Fourier's theorem, localizing a feature in space or time **requires** adding sideband wavenumbers around $k_0$; those components stay aligned in phase only along $x = v_{\mathrm{g}} t$ ($\partial(kx - \omega t)/\partial k = 0$), capping the signal well below $c$.
       - text: >-
-          Because $\omega''(k_0) > 0$ makes the phase velocity negative for $k < k_0$, sending long wavelengths backward.
+          Because electrical resistance in the copper waveguide walls slows the brightened crest down from $1.5\,c$ to $\tfrac23 c$.
         feedback: >-
-          Both $v_{\mathrm{p}}$ and $v_{\mathrm{g}}$ are positive here! Long wavelengths still travel forward — they simply move slightly **slower** than $v_{\mathrm{g}}(k_0)$ and lag behind the centre of the packet.
+          Even an ideally superconducting, zero-resistance hollow waveguide obeys $\omega^2 = \omega_c^2 + c^2 k^2$ and sends the mark at $v_{\mathrm{g}} = \tfrac23 c < c$ — it is pure linear dispersion, not resistance!
       - text: >-
-          Because shorter wavelengths carry more energy and therefore outrun longer wavelengths in every dispersive medium regardless of $\omega''(k_0)$.
+          Because relativistic Lorentz contraction shrinks Bob's waveguide by $4/9$, lowering the apparent crest speed from $1.5\,c$ to $\tfrac23 c$.
         feedback: >-
-          On deep water ($\omega = \sqrt{gk}$, $\omega'' < 0$), **longer** wavelengths outrun shorter ones! Only the sign of $\omega''(k_0) = \mathrm{d}v_{\mathrm{g}}/\mathrm{d}k$ decides who wins the race.
-
-  - id: Q-13.1-14
-    type: numeric
-    level: mid
-    objectives: [OBJ-13.1-2, OBJ-13.1-5]
-    prompt: >-
-      A Gaussian wave packet in a lossless dispersive medium starts at $t = 0$ with peak intensity $I_0 = 130\,\mathrm{W\,m^{-2}}$ and has dispersion time $\tau = 5.0\,\mathrm{s}$. Using norm conservation $I_{\max}(t)\,\sigma(t) = I_0\,\sigma_0$ together with $\sigma(t) = \sigma_0\sqrt{1 + (t/\tau)^2}$, what is its peak intensity $I_{\max}(t)$ at $t = 12.0\,\mathrm{s}$ (in $\mathrm{W\,m^{-2}}$)?
-    answer: 50
-    unit: W/m^2
-    tolerance: 0.03
-    correctFeedback: >-
-      At $t = 12.0\,\mathrm{s}$ with $\tau = 5.0\,\mathrm{s}$, the width factor is $\dfrac{\sigma(t)}{\sigma_0} = \sqrt{1 + \left(\dfrac{12}{5}\right)^2} = \sqrt{\dfrac{169}{25}} = \dfrac{13}{5} = 2.60$. By norm conservation $I_{\max}(t)\,\sigma(t) = I_0\,\sigma_0$, the peak intensity drops by that exact same factor: $I_{\max}(12\,\mathrm{s}) = \dfrac{130\,\mathrm{W\,m^{-2}}}{2.60} = 50.0\,\mathrm{W\,m^{-2}}$!
-    wrongFeedback: >-
-      First compute the broadening ratio $\sigma(t)/\sigma_0 = \sqrt{1 + (t/\tau)^2}$, then divide $I_0 = 130\,\mathrm{W\,m^{-2}}$ by $\sigma(t)/\sigma_0$ so that $I_{\max}(t)\,\sigma(t) = I_0\,\sigma_0$ is conserved.
-    commonWrong:
-      - value: 19.2
-        feedback: >-
-          $19.2\,\mathrm{W\,m^{-2}} = 130/(2.60)^2$ divides by $(\sigma/\sigma_0)^2$ instead of $\sigma/\sigma_0$! In 1-D, the area under the Gaussian intensity profile is $\sqrt{2\pi}\,I_{\max}\sigma$, so $I_{\max} \propto \sigma^{-1}$, giving $130/2.60 = 50.0\,\mathrm{W\,m^{-2}}$.
-      - value: 80.6
-        feedback: >-
-          $80.6 = 130/\sqrt{2.60}$ uses the scaling of the **field amplitude** $A_{\max} \propto \sigma^{-1/2}$ rather than the **intensity** $I_{\max} = A_{\max}^2 \propto \sigma^{-1}$! Dividing by $2.60$ gives $50.0\,\mathrm{W\,m^{-2}}$.
-      - value: 130
-        feedback: >-
-          If $I_{\max}$ stayed at $130\,\mathrm{W\,m^{-2}}$ while the pulse widened by $2.60\times$, the total energy would grow by $2.60\times$! Norm conservation requires $I_{\max} = 130/2.60 = 50.0\,\mathrm{W\,m^{-2}}$.
-
-  - id: Q-13.1-15
-    type: numeric
-    level: mid
-    objectives: [OBJ-13.1-1, OBJ-13.1-3]
-    prompt: >-
-      A 1-D monatomic mass-spring lattice with spacing $a = 0.25\,\mathrm{m}$ and maximum frequency $\omega_{\max} = 80\,\mathrm{rad\,s^{-1}}$ obeys $\omega(k) = \omega_{\max}\sin(ka/2)$ for $0 < k \le \pi/a$. What is the magnitude of its group-velocity dispersion $|\omega''(k_0)|$ (in $\mathrm{m^2\,s^{-1}}$) at the Brillouin-zone edge $k_0 = \pi/a$?
-    answer: 1.25
-    unit: m^2/s
-    tolerance: 0.03
-    correctFeedback: >-
-      Differentiating $\omega(k) = \omega_{\max}\sin(ka/2)$ twice gives $\omega'(k) = \tfrac12 a\omega_{\max}\cos(ka/2)$ and $\omega''(k) = -\tfrac14 a^2\omega_{\max}\sin(ka/2)$. At the zone edge $k_0 = \pi/a$, $\sin(\pi/2) = 1$, so $|\omega''(\pi/a)| = \dfrac{a^2\omega_{\max}}{4} = \dfrac{(0.25)^2(80)}{4} = 1.25\,\mathrm{m^2\,s^{-1}}$ — notice that even though $v_{\mathrm{g}}(\pi/a) = 0$ (the packet stands still), the curvature $|\omega''|$ is at its **maximum**, so the packet spreads in place!
-    wrongFeedback: >-
-      Differentiate $\omega(k) = \omega_{\max}\sin(ka/2)$ twice using the chain rule to obtain $|\omega''(k)| = \tfrac14 a^2\omega_{\max}|\sin(ka/2)|$, then evaluate at $k_0 = \pi/a$.
-    commonWrong:
-      - value: 0
-        feedback: >-
-          $0$ is the **group velocity** $v_{\mathrm{g}} = \omega'(\pi/a) = \tfrac12 a\omega_{\max}\cos(\pi/2) = 0$, not the second derivative $\omega''(\pi/a)$! At the top of the sine arch, the slope is zero while the curvature $|\omega''(\pi/a)| = \tfrac14 a^2\omega_{\max} = 1.25\,\mathrm{m^2\,s^{-1}}$ is maximal!
-      - value: 5
-        feedback: >-
-          $5.0\,\mathrm{m^2\,s^{-1}} = a^2\omega_{\max}$ forgot the factor $(1/2)^2 = 1/4$ from differentiating $ka/2$ twice! Dividing by $4$ gives $1.25\,\mathrm{m^2\,s^{-1}}$.
-      - value: 10
-        feedback: >-
-          $10\,\mathrm{m\,s^{-1}} = \tfrac12 a\omega_{\max}$ is the long-wavelength sound speed $v_0 = \omega'(0)$, not $|\omega''(\pi/a)|$! Differentiating twice gives $1.25\,\mathrm{m^2\,s^{-1}}$.
+          Alice and Bob are both at rest in the lab frame with the waveguide! The separation between $v_{\mathrm{p}} = 1.5\,c$ and $v_{\mathrm{g}} = \tfrac23 c$ comes directly from $\omega(k) = \sqrt{\omega_c^2 + c^2 k^2}$ in one single reference frame.
 
   - id: Q-13.1-16
     type: numeric
     level: bagrut
-    objectives: [OBJ-13.1-2, OBJ-13.1-4]
+    objectives: [OBJ-13.1-1, OBJ-13.1-4]
     prompt: >-
-      A transform-limited Gaussian wave packet propagates in a quadratically dispersive medium with curvature $|\omega''(k_0)| = 1.60\,\mathrm{m^2\,s^{-1}}$. At late times ($t \gg \tau$), its RMS width grows asymptotically linearly as $\sigma(t) \approx v_{\mathrm{spread}}\,t$. If the measured late-time spreading rate is $v_{\mathrm{spread}} = 0.80\,\mathrm{m\,s^{-1}}$, what was the packet's initial RMS width $\sigma_0$ (in $\mathrm{m}$)?
-    answer: 1
-    unit: m
+      A 1-D mass-spring lattice with spacing $a = 0.20\,\mathrm{m}$ and maximum frequency $\omega_{\max} = 40\,\mathrm{rad\,s^{-1}}$ obeys the dispersion relation $\omega(k) = \omega_{\max}\sin(ka/2)$ for $0 < k \le \pi/a$. What is the group velocity $v_{\mathrm{g}}$ of a narrowband packet centred at $k_0 = \dfrac{2\pi}{3a}$ (so $k_0 a/2 = \pi/3$) (in $\mathrm{m\,s^{-1}}$)?
+    answer: 2
+    unit: m/s
     tolerance: 0.03
     correctFeedback: >-
-      For $t \gg \tau$, $\sigma(t) = \sigma_0\sqrt{1 + (t/\tau)^2} \approx \dfrac{\sigma_0}{\tau}\,t$, where $\tau = \dfrac{2\sigma_0^2}{|\omega''(k_0)|}$. Therefore the asymptotic spreading rate is $v_{\mathrm{spread}} = \dfrac{\sigma_0}{\tau} = \dfrac{|\omega''(k_0)|}{2\sigma_0} = |\omega''(k_0)|\,\Delta k$ (inversely proportional to $\sigma_0$!). Solving for $\sigma_0$ gives $\sigma_0 = \dfrac{|\omega''(k_0)|}{2 v_{\mathrm{spread}}} = \dfrac{1.60}{2(0.80)} = 1.00\,\mathrm{m}$ (with $\tau = 1.25\,\mathrm{s}$).
+      Differentiating $\omega(k) = \omega_{\max}\sin(ka/2)$ yields $v_{\mathrm{g}}(k) = \dfrac{\mathrm{d}\omega}{\mathrm{d}k} = \dfrac{1}{2}\omega_{\max} a\cos\!\left(\dfrac{ka}{2}\right) = v_0\cos\!\left(\dfrac{ka}{2}\right)$, where the long-wavelength sound speed is $v_0 = \tfrac12(40)(0.20) = 4.0\,\mathrm{m\,s^{-1}}$. At $k_0 a/2 = \pi/3$, $\cos(\pi/3) = 0.50$, giving $v_{\mathrm{g}} = 4.0 \times 0.50 = 2.0\,\mathrm{m\,s^{-1}}$ (whereas $v_{\mathrm{p}} = \omega/k_0 = 4.0\,\dfrac{\sin(\pi/3)}{\pi/3} = 3.31\,\mathrm{m\,s^{-1}}$!).
     wrongFeedback: >-
-      Take the $t \gg \tau$ limit of $\sigma(t) = \sigma_0\sqrt{1 + (t/\tau)^2}$ with $\tau = 2\sigma_0^2/|\omega''(k_0)|$ to find $v_{\mathrm{spread}} = |\omega''(k_0)|/(2\sigma_0)$, then solve for $\sigma_0$.
+      Differentiate $\omega(k) = \omega_{\max}\sin(ka/2)$ using the chain rule to get $v_{\mathrm{g}} = \tfrac12\omega_{\max} a\cos(ka/2)$, then evaluate at $k_0 a/2 = \pi/3$.
     commonWrong:
-      - value: 2
+      - value: 3.31
         feedback: >-
-          $2.0\,\mathrm{m} = |\omega''|/v_{\mathrm{spread}}$ omits the factor of $2$ in the denominator! Since $\tau = 2\sigma_0^2/|\omega''|$, $v_{\mathrm{spread}} = |\omega''|/(2\sigma_0)$, giving $\sigma_0 = 1.00\,\mathrm{m}$.
-      - value: 0.5
+          $3.31\,\mathrm{m\,s^{-1}} = \omega(k_0)/k_0$ is the **phase velocity** $v_{\mathrm{p}}$, not the group velocity! Differentiating gives $v_{\mathrm{g}} = \tfrac12\omega_{\max}a\cos(\pi/3) = 2.0\,\mathrm{m\,s^{-1}}$.
+        misconception: MC-packet-at-phase-velocity
+      - value: 4
         feedback: >-
-          $0.50\,\mathrm{m}$ divides by $2$ twice! Solving $0.80 = 1.60/(2\sigma_0)$ gives $\sigma_0 = 1.60/1.60 = 1.00\,\mathrm{m}$.
-      - value: 1.25
+          $4.0\,\mathrm{m\,s^{-1}} = \tfrac12\omega_{\max}a$ is the long-wavelength ($k \to 0$) limit $v_0$, omitting the $\cos(k_0 a/2) = \cos(\pi/3) = 0.50$ dispersion factor! Multiplying by $0.50$ gives $2.0\,\mathrm{m\,s^{-1}}$.
+      - value: 3.46
         feedback: >-
-          $1.25\,\mathrm{s}$ is the dispersion time $\tau = 2\sigma_0^2/|\omega''|$, not the initial width $\sigma_0 = 1.00\,\mathrm{m}$!
+          $3.46\,\mathrm{m\,s^{-1}} = 4.0\sin(\pi/3)$ used $\sin(ka/2)$ instead of its derivative $\cos(ka/2)$! Since $\mathrm{d}[\sin(ka/2)]/\mathrm{d}k = (a/2)\cos(ka/2)$, $v_{\mathrm{g}} = 4.0\cos(\pi/3) = 2.0\,\mathrm{m\,s^{-1}}$.
 
   - id: Q-13.1-17
     type: numeric
     level: bagrut
-    objectives: [OBJ-13.1-1, OBJ-13.1-5]
+    objectives: [OBJ-13.1-3]
     prompt: >-
-      A lightning discharge launches a broadband radio whistler obeying $\omega(k) = \alpha k^2$ ($\alpha > 0$) along a geomagnetic field line of fixed length $D$, so that $v_{\mathrm{g}}(f) = 2\sqrt{2\pi\alpha f}$ and the arrival time scales as $t(f) = D/v_{\mathrm{g}}(f) \propto f^{-1/2}$. If the $f_1 = 9.0\,\mathrm{kHz}$ component arrives $t_1 = 0.40\,\mathrm{s}$ after the lightning stroke, how many seconds after the stroke does the $f_2 = 1.0\,\mathrm{kHz}$ component arrive (in $\mathrm{s}$)?
-    answer: 1.2
-    unit: s
+      A narrowband Gaussian wave packet has carrier wavenumber $k_0 = 20\,\mathrm{rad\,m^{-1}}$ and RMS spatial intensity width $\sigma_0 = 2.5\,\mathrm{m}$ (saturating the Fourier bandwidth relation $\sigma_0\,\Delta k = \tfrac12$). What is its fractional wavenumber bandwidth $\Delta k / k_0$, expressed as a **percentage** (in $\%$)?
+    answer: 1
+    unit: '%'
     tolerance: 0.03
     correctFeedback: >-
-      Because $t(f) \propto f^{-1/2}$, taking the ratio between the two frequencies gives $\dfrac{t_2}{t_1} = \sqrt{\dfrac{f_1}{f_2}} = \sqrt{\dfrac{9.0\,\mathrm{kHz}}{1.0\,\mathrm{kHz}}} = 3.0$, so $t_2 = 3.0(0.40\,\mathrm{s}) = 1.20\,\mathrm{s}$ ($0.80\,\mathrm{s}$ after the $9.0\,\mathrm{kHz}$ component — producing the audible descending whistle!).
+      From $\sigma_0\,\Delta k = \tfrac12$, the RMS wavenumber bandwidth is $\Delta k = \dfrac{1}{2\sigma_0} = \dfrac{1}{2(2.5\,\mathrm{m})} = 0.20\,\mathrm{rad\,m^{-1}}$. Dividing by $k_0 = 20\,\mathrm{rad\,m^{-1}}$ gives $\dfrac{\Delta k}{k_0} = \dfrac{0.20}{20} = 0.010 = 1.0\% \ll 1$, confirming the packet is strictly narrowband.
     wrongFeedback: >-
-      Use the whistler scaling $t(f) \propto f^{-1/2}$, so $\dfrac{t_2}{t_1} = \sqrt{\dfrac{f_1}{f_2}}$.
+      Compute $\Delta k = 1/(2\sigma_0)$, divide by $k_0 = 20\,\mathrm{rad\,m^{-1}}$, and multiply by $100$ to express as a percentage.
     commonWrong:
-      - value: 3.6
+      - value: 2
         feedback: >-
-          $3.6\,\mathrm{s} = 0.40 \times (9.0/1.0)$ assumed $t \propto 1/f$ instead of $t \propto 1/\sqrt{f}$! Because $v_{\mathrm{g}} \propto \sqrt{f}$, taking the square root gives $t_2 = 3(0.40) = 1.20\,\mathrm{s}$.
-      - value: 0.133
+          $2.0\%$ uses $\Delta k = 1/\sigma_0 = 0.40\,\mathrm{rad\,m^{-1}}$ instead of the exact Gaussian intensity relation $\Delta k = 1/(2\sigma_0) = 0.20\,\mathrm{rad\,m^{-1}}$! With $\Delta k = 0.20$, $\Delta k/k_0 = 1.0\%$.
+      - value: 0.01
         feedback: >-
-          $0.133\,\mathrm{s} = 0.40/3$ inverted the ratio! Under $\omega = \alpha k^2$, **higher** frequencies travel faster, so the lower frequency $1.0\,\mathrm{kHz}$ arrives **later** at $t_2 = 1.20\,\mathrm{s}$.
-      - value: 0.4
+          $0.010$ is the dimensionless ratio $\Delta k/k_0$, not a percentage! Multiply by $100$ to get $1.0\%$.
+      - value: 0.2
         feedback: >-
-          $0.40\,\mathrm{s}$ assumes all frequencies travel at the same speed (nondispersive)! Under $\omega = \alpha k^2$, $v_{\mathrm{g}} \propto \sqrt{f}$ sorts frequencies strongly, delaying $1.0\,\mathrm{kHz}$ to $1.20\,\mathrm{s}$.
-        misconception: MC-vg-equals-vp-everywhere
+          $0.20\,\mathrm{rad\,m^{-1}}$ is $\Delta k$ itself! Divide by $k_0 = 20\,\mathrm{rad\,m^{-1}}$ and multiply by $100$ to get $1.0\%$.
 
   - id: Q-13.1-18
+    type: numeric
+    level: bagrut
+    objectives: [OBJ-13.1-1, OBJ-13.1-4]
+    prompt: >-
+      Deep-water surface waves driven by both gravity ($g = 9.8\,\mathrm{m\,s^{-2}}$) and surface tension ($\gamma/\rho = 7.2 \times 10^{-5}\,\mathrm{m^3\,s^{-2}}$) obey $\omega^2 = gk + (\gamma/\rho)k^3$. At the critical wavenumber $k_* = \sqrt{\rho g/\gamma}$ where $v_{\mathrm{p}}(k)$ is minimized (and $v_{\mathrm{g}} = v_{\mathrm{p}}$), what is the minimum phase velocity $v_{\min} = (4 g\gamma/\rho)^{1/4}$ (in $\mathrm{cm\,s^{-1}}$)?
+    answer: 23.05
+    unit: cm/s
+    tolerance: 0.03
+    correctFeedback: >-
+      Evaluating $v_{\min} = \left(\dfrac{4g\gamma}{\rho}\right)^{1/4}$: $4 g(\gamma/\rho) = 4(9.8)(7.2 \times 10^{-5}) = 2.8224 \times 10^{-3}\,\mathrm{m^4\,s^{-4}}$, whose square root is $0.05313\,\mathrm{m^2\,s^{-2}}$, and taking the square root once more gives $v_{\min} = 0.2305\,\mathrm{m\,s^{-1}} = 23.05\,\mathrm{cm\,s^{-1}}$ (at $\lambda_* = 2\pi/k_* = 1.70\,\mathrm{cm}$)! No steady water wave of any wavelength can travel slower than $\approx 23\,\mathrm{cm\,s^{-1}}$.
+    wrongFeedback: >-
+      Compute $4 g(\gamma/\rho)$, take the fourth root (two consecutive square roots) to get $v_{\min}$ in $\mathrm{m\,s^{-1}}$, and multiply by $100$ to convert to $\mathrm{cm\,s^{-1}}$.
+    commonWrong:
+      - value: 0.23
+        feedback: >-
+          $0.2305$ is in $\mathrm{m\,s^{-1}}$, not $\mathrm{cm\,s^{-1}}$! Multiply by $100$ to get $23.05\,\mathrm{cm\,s^{-1}}$.
+      - value: 16.3
+        feedback: >-
+          $16.3\,\mathrm{cm\,s^{-1}} = (g\gamma/\rho)^{1/4}$ omits the factor of $4$ inside $(4 g\gamma/\rho)^{1/4}$ (coming from $v_{\mathrm{p}}^2(k_*) = g/k_* + (\gamma/\rho)k_* = 2\sqrt{g\gamma/\rho}$, whose square root multiplies by $\sqrt{2}$!). Multiplying by $\sqrt{2}$ gives $23.05\,\mathrm{cm\,s^{-1}}$.
+      - value: 11.5
+        feedback: >-
+          $11.5\,\mathrm{cm\,s^{-1}}$ divides $v_{\min}$ by $2$! At the minimum of $v_{\mathrm{p}}(k)$, gravity and surface tension balance so that $v_{\mathrm{g}}(k_*) = v_{\mathrm{p}}(k_*) = 23.05\,\mathrm{cm\,s^{-1}}$ (not half!).
+
+  - id: Q-13.1-19
     type: mc
     level: bagrut
     qualitative: true
-    objectives: [OBJ-13.1-3, OBJ-13.1-1]
+    objectives: [OBJ-13.1-4, OBJ-13.1-3]
     prompt: >-
-      Using the FFT spectral propagator ($\mathrm{FFT} \to \times\,e^{-\ii\omega(k)t} \to \mathrm{IFFT}$), a student evolves a Gaussian packet under the exact lattice dispersion relation $\omega(k) = \omega_{\max}|\sin(ka/2)|$ and compares the exact numerical shape with the analytic Gaussian law $\sigma(t) = \sigma_0\sqrt{1 + (t/\tau)^2}$ (which truncates $\omega(k)$ at quadratic order $\omega''(k_0)$). Under what condition does the exact numerical packet visibly deviate from the symmetric Gaussian law — even with zero wrap-around and zero aliasing?
+      In a wave-tank simulation of a narrowband deep-water packet ($\omega = \sqrt{gk}$), a student tracks the packet in two ways: (1) fitting the intensity-weighted envelope centroid $x_c(t) = \int x|\psi|^2\,\mathrm{d}x / \int |\psi|^2\,\mathrm{d}x$, and (2) recording the position $x_{\mathrm{peak}}(t)$ of the single tallest crest in each frame. Why does $x_{\mathrm{peak}}(t)$ advance at $v_{\mathrm{p}} = 2v_{\mathrm{g}}$ for a short while and then **jump backward abruptly by $\lambda_0$** every few frames, whereas $x_c(t)$ advances smoothly at $v_{\mathrm{g}}$?
     choices:
       - text: >-
-          When the packet is broadband enough (small $\sigma_0$, large $\Delta k$) or operates where $\omega''(k_0)$ is small so that the neglected **cubic** term $\tfrac16\omega'''(k_0)(k - k_0)^3 t$ reaches $\sim 1$ across the band, creating an asymmetric trailing oscillation (Airy tail) that the quadratic approximation misses.
+          Each crest moves at $v_{\mathrm{p}} = 2v_{\mathrm{g}}$, climbing past the envelope peak and shrinking toward the leading edge until the **next** crest rising from behind surpasses it as the new global maximum, causing $x_{\mathrm{peak}}(t)$ to sawtooth backward by $\lambda_0$ around the smooth line $x_c(t) = x_0 + v_{\mathrm{g}} t$.
         correct: true
         feedback: >-
-          Right! The spectral propagator retains **all** Taylor orders of $\omega(k)$ exactly, whereas the Gaussian $\sigma(t)$ law keeps only up to $\tfrac12\omega''(k_0)(k - k_0)^2 t$. Whenever the cubic phase $\tfrac16|\omega'''(k_0)|(\Delta k)^3 t \gtrsim 1$, the packet loses its Gaussian symmetry and develops an asymmetric oscillatory tail!
+          Right! Because individual crests move faster than the envelope ($v_{\mathrm{p}} = 2v_{\mathrm{g}}$), any single crest stays the tallest one only while crossing the central $\lambda_0$ around the envelope maximum; then the trailing crest one wavelength behind takes over, creating a classic sawtooth curve whose average slope is $v_{\mathrm{g}}$ and whose teeth have slope $v_{\mathrm{p}}$!
       - text: >-
-          Always after $t = \tau$, because the FFT propagator loses norm exponentially for $t > \tau$ while the analytic formula assumes energy conservation.
+          Periodic FFT boundary wrap-around bounces the tallest crest backward every few frames whenever the packet approaches the edge of the grid.
         feedback: >-
-          The FFT spectral propagator conserves the $L^2$ norm to machine precision at **every** $t$ (even $t \gg \tau$), because $|e^{-\ii\omega(k)t}| = 1$ identically! Deviations arise only from higher-order dispersion ($\omega'''$, etc.), never from energy loss.
-        misconception: MC-spreading-is-damping
+          The sawtooth jump by $\lambda_0$ occurs right in the middle of an infinite pond with zero boundaries! It is a purely physical consequence of $v_{\mathrm{p}} = 2v_{\mathrm{g}}$ causing crests to hand off the "tallest crest" title every $\lambda_0/(v_{\mathrm{p}} - v_{\mathrm{g}}) = 2T_0$.
       - text: >-
-          Only when the initial packet is made very wide (large $\sigma_0$), because wide packets sample a broader range of $k$ values where cubic curvature is strongest.
+          The packet's energy really moves at $v_{\mathrm{p}}$, and only random measurement noise makes the tallest crest appear to slip backward relative to $x_c(t)$.
         feedback: >-
-          A wider packet in space has a **narrower** bandwidth $\Delta k = 1/(2\sigma_0)$ in $k$-space, making the quadratic Taylor expansion **more** accurate (not less)! It is a **narrow** spatial pulse (large $\Delta k$) that feels higher-order dispersion $\omega'''(k_0)$.
-        misconception: MC-short-pulse-resists-spreading
+          Even in a completely noiseless analytic simulation, $x_{\mathrm{peak}}(t)$ jumps backward periodically by $\lambda_0$ while $x_c(t)$ tracks the true energy velocity $v_{\mathrm{g}} = \tfrac12 v_{\mathrm{p}}$ smoothly!
+        misconception: MC-packet-at-phase-velocity
       - text: >-
-          Never — the Gaussian spreading law $\sigma(t) = \sigma_0\sqrt{1 + (t/\tau)^2}$ is an exact mathematical identity for every dispersion relation $\omega(k)$ and every initial width $\sigma_0$.
+          The water oscillates between deep and shallow regimes every half-wavelength, switching the wave speed back and forth between $v_{\mathrm{p}}$ and $v_{\mathrm{g}}$.
         feedback: >-
-          The Gaussian law is exact **only** when $\omega(k)$ is purely quadratic (such as $\omega = \alpha k^2$ or free-particle Schrödinger waves)! For $\omega(k) = \omega_{\max}\sin(ka/2)$, nonzero $\omega'''$ and higher derivatives eventually skew the packet when $\Delta k$ is not tiny.
-
-  - id: Q-13.1-19
-    type: numeric
-    level: bagrut
-    objectives: [OBJ-13.1-4, OBJ-13.1-2]
-    prompt: >-
-      An optical communication engineer launches transform-limited Gaussian pulses of initial RMS temporal width $\sigma_t = 6.0\,\mathrm{ps}$ into a fiber with group-velocity dispersion $|\beta_2| = 24\,\mathrm{ps^2\,km^{-1}}$ over a span of $z = 4.0\,\mathrm{km}$. What is the output RMS temporal width $\sigma_t(z) = \sigma_t\sqrt{1 + (z/L_D)^2}$ (in $\mathrm{ps}$)?
-    answer: 10
-    unit: ps
-    tolerance: 0.03
-    correctFeedback: >-
-      First find the dispersion length: $L_D = \dfrac{2\sigma_t^2}{|\beta_2|} = \dfrac{2(6.0\,\mathrm{ps})^2}{24\,\mathrm{ps^2\,km^{-1}}} = \dfrac{72}{24} = 3.0\,\mathrm{km}$. At $z = 4.0\,\mathrm{km}$, $z/L_D = 4/3$, giving a clean $3$–$4$–$5$ quadrature factor $\sqrt{1 + (4/3)^2} = 5/3$ and output width $\sigma_t(4.0\,\mathrm{km}) = 6.0 \times \dfrac{5}{3} = 10.0\,\mathrm{ps}$!
-    wrongFeedback: >-
-      Compute $L_D = 2\sigma_t^2/|\beta_2|$ (in $\mathrm{km}$), form the ratio $z/L_D$, and substitute into $\sigma_t(z) = \sigma_t\sqrt{1 + (z/L_D)^2}$.
-    commonWrong:
-      - value: 17.1
-        feedback: >-
-          $17.1\,\mathrm{ps}$ omitted the factor of $2$ in $L_D = 2\sigma_t^2/|\beta_2|$, obtaining $L_D = 1.5\,\mathrm{km}$ instead of $3.0\,\mathrm{km}$! Using $L_D = 3.0\,\mathrm{km}$ gives $\sigma_t(4.0\,\mathrm{km}) = 10.0\,\mathrm{ps}$.
-      - value: 14
-        feedback: >-
-          $14.0\,\mathrm{ps} = 6.0(1 + 4/3)$ adds $1$ and $z/L_D$ linearly instead of in quadrature! Taking $\sqrt{1 + (4/3)^2} = 5/3$ gives $10.0\,\mathrm{ps}$.
-      - value: 8
-        feedback: >-
-          $8.0\,\mathrm{ps} = 6.0(4/3)$ dropped the $1+$ inside $\sqrt{1 + (z/L_D)^2}$! Keeping the $1+$ yields $6.0 \times (5/3) = 10.0\,\mathrm{ps}$.
+          The water depth $h$ is constant and deep everywhere! The handoff happens purely because carrier crests ($v_{\mathrm{p}}$) travel through a slower-moving envelope ($v_{\mathrm{g}}$).
 
   - id: Q-13.1-20
     type: mc
     level: bagrut
     qualitative: true
-    objectives: [OBJ-13.1-1, OBJ-13.1-5]
+    objectives: [OBJ-13.1-2, OBJ-13.1-3, OBJ-13.1-5]
     prompt: >-
-      In the lossless Lorentz material-dispersion sketch (preview of Chapter 16), light in transparent glass obeys $k(\omega) = n(\omega)\,\omega/c$ with $n^2(\omega) = 1 + \dfrac{\omega_p^2}{\omega_0^2 - \omega^2}$. How does the dispersion curve $\omega(k)$ behave in the transparent region below the atomic resonance ($\omega < \omega_0$)?
+      Differentiating $\omega(k) = k\,v_{\mathrm{p}}(k)$ with respect to $k$ yields the universal identity $v_{\mathrm{g}}(k) = v_{\mathrm{p}}(k) + k\,\dfrac{\mathrm{d}v_{\mathrm{p}}}{\mathrm{d}k}$. What does this identity guarantee at any wavenumber $k_*$ where $v_{\mathrm{p}}(k)$ attains a local **minimum** (such as $k_* = \sqrt{\rho g/\gamma}$ for gravity–capillary water waves)?
     choices:
       - text: >-
-          $n(\omega) > 1$ rises steeply as $\omega \to \omega_0^-$, bending the $\omega(k)$ curve downward below the vacuum light line $\omega = ck$ so that it flattens toward $\omega = \omega_0$, producing normal dispersion with $v_{\mathrm{g}} < v_{\mathrm{p}} < c$ and $v_{\mathrm{g}} \to 0$ as $\omega \to \omega_0^-$.
+          At $k = k_*$, $\mathrm{d}v_{\mathrm{p}}/\mathrm{d}k = 0$ forces **$v_{\mathrm{g}}(k_*) = v_{\mathrm{p}}(k_*)$ exactly**, separating the regime $v_{\mathrm{g}} < v_{\mathrm{p}}$ ($k < k_*$, where $\mathrm{d}v_{\mathrm{p}}/\mathrm{d}k < 0$) from the regime $v_{\mathrm{g}} > v_{\mathrm{p}}$ ($k > k_*$, where $\mathrm{d}v_{\mathrm{p}}/\mathrm{d}k > 0$).
         correct: true
         feedback: >-
-          Right! For $0 < \omega < \omega_0$, $\omega_0^2 - \omega^2 > 0$ shrinks as $\omega$ approaches $\omega_0$, making $n(\omega) > 1$ grow steeply (blue light has higher $n$ and bends more in a prism than red light!). Hence $\omega(k)$ curves concave downward below $\omega = ck$, giving $v_{\mathrm{g}} < v_{\mathrm{p}} < c$ throughout the transparent band.
+          Right! Whenever $\mathrm{d}v_{\mathrm{p}}/\mathrm{d}k = 0$, the term $k\,\mathrm{d}v_{\mathrm{p}}/\mathrm{d}k$ vanishes, forcing $v_{\mathrm{g}}(k_*) = v_{\mathrm{p}}(k_*)$ identically — crests neither overtake nor lag the envelope at $k_*$! Note carefully that $\omega''(k_*) = k_*\,\mathrm{d}^2 v_{\mathrm{p}}/\mathrm{d}k^2\big|_{k_*} > 0$, so a packet at $k_*$ still spreads over time!
       - text: >-
-          Because $\omega(k)$ rises monotonically with $k$ below $\omega_0$, the glass is nondispersive with $v_{\mathrm{g}} = v_{\mathrm{p}} = c/n$ identical for all visible colours.
+          At $k = k_*$, the group velocity vanishes ($v_{\mathrm{g}}(k_*) = 0$) because $\mathrm{d}v_{\mathrm{p}}/\mathrm{d}k = 0$ makes the dispersion curve flat.
         feedback: >-
-          Monotonic rise does **not** imply $v_{\mathrm{g}} = v_{\mathrm{p}}$! Because $n(\omega)$ depends on $\omega$, $\omega(k)$ is curved rather than linear through the origin, separating $v_{\mathrm{g}}$ from $v_{\mathrm{p}}$ and splitting white light into a rainbow.
-        misconception: MC-vg-equals-vp-everywhere
+          $\mathrm{d}v_{\mathrm{p}}/\mathrm{d}k = 0$ sets the slope of $v_{\mathrm{p}}(k)$ to zero, **not** the slope $\mathrm{d}\omega/\mathrm{d}k$ of $\omega(k)$! Substituting $\mathrm{d}v_{\mathrm{p}}/\mathrm{d}k = 0$ into $v_{\mathrm{g}} = v_{\mathrm{p}} + k\,\mathrm{d}v_{\mathrm{p}}/\mathrm{d}k$ leaves $v_{\mathrm{g}}(k_*) = v_{\mathrm{p}}(k_*) > 0$.
       - text: >-
-          $n(\omega) < 1$ below $\omega_0$, bending the $\omega(k)$ curve upward above the vacuum light line $\omega = ck$ so that blue light travels faster than red light.
+          At $k = k_*$, $v_{\mathrm{g}}(k_*) = \tfrac12 v_{\mathrm{p}}(k_*)$ because gravity and surface tension contribute equally to $\omega^2$.
         feedback: >-
-          Check the sign of $\omega_p^2/(\omega_0^2 - \omega^2)$ for $\omega < \omega_0$! The denominator is **positive**, so $n^2(\omega) > 1$ and $v_{\mathrm{p}} = c/n < c$ (blue light travels **slower** than red light in visible glass).
+          Equal gravity and capillary terms mean $g/k_* = (\gamma/\rho)k_*$, which puts the ratio $\tfrac12(1 + 3)/(1 + 1) = 1$, giving $v_{\mathrm{g}}(k_*) = v_{\mathrm{p}}(k_*)$ — not $\tfrac12 v_{\mathrm{p}}$!
       - text: >-
-          The lossless Lorentz formula $n^2(\omega) = 1 + \omega_p^2/(\omega_0^2 - \omega^2)$ already includes absorption damping, so any pulse below $\omega_0$ dissipates its energy exponentially as it spreads.
+          Because $v_{\mathrm{g}}(k_*) = v_{\mathrm{p}}(k_*)$, the curvature $\omega''(k_*)$ also vanishes and a narrowband packet centred at $k_*$ never spreads.
         feedback: >-
-          For $\omega < \omega_0$, $n(\omega)$ and $k(\omega)$ are purely **real** — this sketch intentionally omits absorption damping (which enters near $\omega \approx \omega_0$ in Chapter 16), so pulses below $\omega_0$ disperse without energy loss.
-        misconception: MC-spreading-is-damping
+          Careful! Differentiating $v_{\mathrm{g}} = v_{\mathrm{p}} + k\,\mathrm{d}v_{\mathrm{p}}/\mathrm{d}k$ once more gives $\omega''(k) = \mathrm{d}v_{\mathrm{g}}/\mathrm{d}k = 2\,\mathrm{d}v_{\mathrm{p}}/\mathrm{d}k + k\,\mathrm{d}^2 v_{\mathrm{p}}/\mathrm{d}k^2$. At a minimum of $v_{\mathrm{p}}$, $\mathrm{d}^2 v_{\mathrm{p}}/\mathrm{d}k^2 > 0$, so $\omega''(k_*) > 0$ and the packet **does** spread!

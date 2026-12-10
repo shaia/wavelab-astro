@@ -1,77 +1,39 @@
-# Terms introduced in lesson 9.1 (wave energy and flux).
-# Hebrew spellings and reject lists follow WaveLab's canonical glossary (glossary/terms.yml).
-- id: energy-density
-  term: { en: energy density, he: צפיפות אנרגיה }
-  symbol: 'u'
+# Terms introduced in lesson 9.1 (standing waves and cavities).
+- id: standing-wave
+  term: { en: standing wave, he: גל עומד }
   definition:
-    en: 'Mechanical energy per unit length of a string, $u = u_K + u_P = \tfrac12\mu y_t^2 + \tfrac12 T y_x^2$, measured in $\mathrm{J\,m^{-1}}$.'
-    he: 'אנרגיה מכנית ליחידת אורך של מיתר, $u = u_K + u_P = \tfrac12\mu y_t^2 + \tfrac12 T y_x^2$, הנמדדת ביחידות $\mathrm{J\,m^{-1}}$.'
+    en: 'A stationary oscillation pattern $y(x,t) = 2A\sin(kx)\sin(\omega t)$ formed by superposing two equal counter-propagating travelling waves; its nodes stay fixed and its time-averaged energy flux is zero everywhere.'
+    he: 'תבנית תנודה נייחת $y(x,t) = 2A\sin(kx)\sin(\omega t)$ הנוצרת מסופרפוזיציה של שני גלים מתקדמים שווים בכיוונים מנוגדים; נקודות הצומת שלה נייחות ושטף האנרגיה הממוצע בזמן שלה הוא אפס בכל מקום.'
   lesson: '9.1'
-- id: energy-flux
-  term: { en: energy flux, he: שטף אנרגיה }
-  symbol: 'P'
+- id: node
+  term: { en: node, he: נקודת צומת }
   definition:
-    en: 'The rate at which wave energy crosses a point $x$ toward $+x$: $P = -T y_x y_t$ (in $\mathrm{W}$), positive for a right-mover and negative for a left-mover.'
-    he: 'קצב מעבר אנרגיית הגל דרך נקודה $x$ בכיוון $+x$: $P = -T y_x y_t$ (ביחידות $\mathrm{W}$), חיובי עבור גל הנע ימינה ושלילי עבור גל הנע שמאלה.'
+    en: 'A fixed position along a standing wave where destructive interference holds displacement identically zero ($y(x_0,t) = 0$ for all $t$); adjacent nodes are spaced by $\lambda/2$ and block energy flow across them.'
+    he: 'מיקום קבוע לאורך גל עומד שבו התאבכות הורסת מקבעת את ההעתק לאפס זהותית ($y(x_0,t) = 0$ לכל $t$); נקודות צומת סמוכות מרוחקות $\lambda/2$ זו מזו וחוסמות מעבר אנרגיה דרכן.'
   lesson: '9.1'
-- id: instantaneous-power
-  term: { en: instantaneous power, he: הספק רגעי }
-  symbol: 'P(x,t)'
+- id: antinode
+  term: { en: antinode, he: בטן }
   definition:
-    en: 'The work per unit time $-T y_x y_t$ done by the string to the left of $x$ on the string to the right at instant $t$; on a travelling sine it oscillates at $2\omega$ and averages to $\tfrac12 \mu v \omega^2 |A|^2$.'
-    he: 'העבודה ליחידת זמן $-T y_x y_t$ שמבצע קטע המיתר משמאל ל-$x$ על הקטע מימין לו ברגע $t$; בגל סינוסואידלי מתקדם ההספק מתנודד בתדירות $2\omega$ וממוצעו $\tfrac12 \mu v \omega^2 |A|^2$.'
+    en: 'A position halfway between adjacent nodes of a standing wave where the oscillation amplitude reaches its spatial maximum ($2A$) and the spatial slope $y_x$ vanishes identically.'
+    he: 'מיקום באמצע הדרך בין שתי נקודות צומת סמוכות של גל עומד, שבו משרעת התנודה מגיעה למקסימום המרחבי שלה ($2A$) והשיפוע המרחבי $y_x$ מתאפס זהותית.'
   lesson: '9.1'
-- id: transverse-velocity
-  term: { en: transverse velocity, he: מהירות רוחבית }
-  symbol: 'y_t'
+- id: boundary-condition
+  term: { en: boundary condition, he: תנאי שפה }
   definition:
-    en: 'The sideways velocity $\partial y/\partial t$ of a piece of the medium itself; for a right-moving wave $y_t = -v y_x$, set by the source and much smaller than $v$ whenever $|y_x| \ll 1$.'
-    he: 'המהירות הצדדית $\partial y/\partial t$ של חלקיק התווך עצמו; עבור גל הנע ימינה מתקיים $y_t = -v y_x$, והיא נקבעת על ידי המקור וקטנה בהרבה מ-$v$ כל עוד $|y_x| \ll 1$.'
+    en: 'A physical constraint imposed at the ends of a finite domain — such as $y = 0$ (fixed) or $y_x = 0$ (free) — that selects a discrete ladder of allowed wavenumbers $k_n$ and eigenfunctions.'
+    he: 'אילוץ פיזיקלי המוכתב בקצות תחום סופי — כגון $y = 0$ (קצה קבוע) או $y_x = 0$ (קצה חופשי) — הבורר סולם בדיד של מספרי גל מותרים $k_n$ ופונקציות עצמיות.'
   lesson: '9.1'
-- id: conservation-law
-  term: { en: conservation law, he: חוק שימור }
+- id: overtone
+  term: { en: overtone, he: צליל עילי }
+  reject: ['אוברטון']
   definition:
-    en: 'A statement that a physical quantity cannot be created or destroyed; locally, $\partial u/\partial t + \partial P/\partial x = 0$ requires energy to flow continuously rather than teleport.'
-    he: 'קביעה שגודל פיזיקלי אינו נוצר יש מאין ואינו נעלם; בצורתו המקומית, המשוואה $\partial u/\partial t + \partial P/\partial x = 0$ מחייבת את האנרגיה לזרום ברציפות ולא להיעלם במקום אחד ולהופיע באחר.'
+    en: 'Any standing mode above the fundamental frequency $f_1$; on a fixed–fixed string the overtones are all integer harmonics $2f_1, 3f_1, \dots$, whereas a fixed–free cavity supports only odd harmonics $3f_1, 5f_1, \dots$.'
+    he: 'כל אופן עומד מעל תדירות היסוד $f_1$; במיתר קבוע–קבוע הצלילים העיליים הם כל ההרמוניות השלמות $2f_1, 3f_1, \dots$, ואילו בחלל קבוע–חופשי מתקיימות רק הרמוניות אי-זוגיות $3f_1, 5f_1, \dots$.'
   lesson: '9.1'
-- id: continuity-equation
-  term: { en: continuity equation, he: משוואת רציפות }
+- id: eigenfunction
+  term: { en: eigenfunction, he: פונקציה עצמית }
+  symbol: '\phi_n(x)'
   definition:
-    en: 'The local balance law $\partial u/\partial t + \partial P/\partial x = 0$ relating the rate of change of energy density to the spatial gradient of energy flux, implying $\mathrm{d}/\mathrm{d}t\int_a^b u\,\mathrm{d}x = P(a) - P(b)$.'
-    he: 'חוק המאזן המקומי $\partial u/\partial t + \partial P/\partial x = 0$ הקושר את קצב השינוי של צפיפות האנרגיה לנגזרת המרחבית של שטף האנרגיה, וגורר $\mathrm{d}/\mathrm{d}t\int_a^b u\,\mathrm{d}x = P(a) - P(b)$.'
-  lesson: '9.1'
-- id: equipartition
-  term: { en: equipartition, he: חלוקה שווה של אנרגיה }
-  definition:
-    en: 'In a pure one-way travelling wave, $u_K(x,t) = u_P(x,t)$ holds pointwise at every position and every instant without averaging — unlike a standing wave or single oscillator, which matches only on cycle average.'
-    he: 'בגל מתקדם חד-כיווני טהור מתקיים $u_K(x,t) = u_P(x,t)$ נקודתית בכל מיקום ורגע ללא מיצוע — בשונה מגל עומד או מתנד יחיד שבהם השוויון מתקיים רק בממוצע מחזורי.'
-  lesson: '9.1'
-- id: impedance
-  term: { en: impedance, he: עכבה }
-  symbol: 'Z'
-  reject: ['אימפדנס']
-  definition:
-    en: 'The medium property $Z = \sqrt{T\mu} = \mu v = T/v$ (in $\mathrm{kg\,s^{-1}}$) equal to the transverse force per unit transverse velocity $-T y_x / y_t$ presented by a semi-infinite string to a driver.'
-    he: 'תכונת התווך $Z = \sqrt{T\mu} = \mu v = T/v$ (ביחידות $\mathrm{kg\,s^{-1}}$) השווה לכוח הרוחבי ליחידת מהירות רוחבית $-T y_x / y_t$ שמציב מיתר חצי-אינסופי בפני מניע.'
-  lesson: '9.1'
-- id: phase-velocity
-  term: { en: phase velocity, he: מהירות פאזה }
-  symbol: 'v_{\mathrm{p}}'
-  definition:
-    en: 'The speed $\omega/k$ at which crests of a single sinusoidal frequency travel; on an ideal non-dispersive string it equals both $v$ and the energy velocity $P/u$.'
-    he: 'המהירות $\omega/k$ שבה מתקדמות פסגות של גל סינוסואידלי בעל תדירות יחידה; במיתר אידיאלי חסר נפיצה היא שווה הן ל-$v$ והן למהירות האנרגיה $P/u$.'
-  lesson: '9.1'
-- id: group-velocity
-  term: { en: group velocity, he: מהירות חבורה }
-  symbol: 'v_{\mathrm{g}}'
-  definition:
-    en: 'The slope $\mathrm{d}\omega/\mathrm{d}k$ of the dispersion relation, governing the speed of a wave packet''s envelope and of energy transport in dispersive media; equals $v$ on an ideal string.'
-    he: 'השיפוע $\mathrm{d}\omega/\mathrm{d}k$ של יחס הנפיצה, הקובע את מהירות המעטפת של חבילת גלים ואת מהירות הסעת האנרגיה בתווכים נפיצים; שווה ל-$v$ במיתר אידיאלי.'
-  lesson: '9.1'
-- id: poynting-vector
-  term: { en: Poynting vector, he: וקטור פוינטינג }
-  symbol: '\mathbf{S}'
-  definition:
-    en: 'The electromagnetic energy flux $\mathbf{S} = \mathbf{E}\times\mathbf{H}$ (in $\mathrm{W\,m^{-2}}$), the 3D optical analogue of the string''s power flux $P = -T y_x y_t$.'
-    he: 'שטף האנרגיה האלקטרומגנטי $\mathbf{S} = \mathbf{E}\times\mathbf{H}$ (ביחידות $\mathrm{W\,m^{-2}}$), המקבילה האופטית התלת-ממדית של שטף ההספק במיתר $P = -T y_x y_t$.'
+    en: 'A spatial mode shape $\phi_n(x)$ satisfying the boundary-value problem $\phi_n'''' = -k_n^2\phi_n$ and the endpoint constraints, forming an orthonormal basis for expanding any initial string profile.'
+    he: 'צורת אופן מרחבית $\phi_n(x)$ המקיימת את בעיית השפה $\phi_n'''' = -k_n^2\phi_n$ ואת אילוצי הקצוות, ומהווה בסיס אורתונורמלי לפיתוח כל צורה התחלתית של המיתר.'
   lesson: '9.1'

@@ -234,7 +234,7 @@ questions:
               (1) Differentiating $\dfrac{n_1 x}{(h_1^2 + x^2)^{1/2}}$ gives:
               $\dfrac{\mathrm{d}}{\mathrm{d}x}\left(\dfrac{n_1 x}{L_1}\right) = n_1\,\dfrac{L_1 - x(x/L_1)}{L_1^2} = n_1\,\dfrac{L_1^2 - x^2}{L_1^3} = \dfrac{n_1 h_1^2}{L_1^3}$.
               By the same rule on the second term (note two minus signs cancel), $\dfrac{\mathrm{d}}{\mathrm{d}x}\left(-\dfrac{n_2(d - x)}{L_2}\right) = +\dfrac{n_2 h_2^2}{L_2^3}$.
-              Therefore $\dfrac{\mathrm{d}^2(c T)}{\mathrm{d}x^2} = \dfrac{n_1 h_1^2}{L_1^3} + \dfrac{n_2 h_2^2}{L_2^3} > 0$ everywhere on $[0, d]$ — $c T(x)$ is strictly convex with a unique global minimum! On **curved** mirrors (Module 33), however, the surface curvature can make $\mathrm{d}^2 T/\mathrm{d}x^2 < 0$ (a local maximum), yet neighbouring wavelets still arrive in phase wherever $\mathrm{d}T/\mathrm{d}x = 0$, which is why Fermat's general law specifies **stationary** time.
+              Therefore $\dfrac{\mathrm{d}^2(c T)}{\mathrm{d}x^2} = \dfrac{n_1 h_1^2}{L_1^3} + \dfrac{n_2 h_2^2}{L_2^3} > 0$ everywhere on $[0, d]$ — $c T(x)$ is strictly convex with a unique global minimum! On **curved** mirrors (Module 18), however, the surface curvature can make $\mathrm{d}^2 T/\mathrm{d}x^2 < 0$ (a local maximum), yet neighbouring wavelets still arrive in phase wherever $\mathrm{d}T/\mathrm{d}x = 0$, which is why Fermat's general law specifies **stationary** time.
           - kind: limit
             text: >-
               (2) **Three physical limits:**
@@ -268,7 +268,7 @@ questions:
           At the ungrooved flat interface $z = 0$, incident, reflected, and transmitted plane waves satisfy a linear boundary condition for all $(x, y, t)$. Which statement correctly identifies the conserved quantities and the consequence if $\omega_{\mathrm{t}} \ne \omega_{\mathrm{i}}$?
         choices:
           - text: >-
-              $\omega$, $k_x$, and $k_y$ are strictly identical for all three waves; if $\omega_{\mathrm{t}} \ne \omega_{\mathrm{i}}$, the fields on $z = 0$ would drift out of phase in time and violate Maxwell's boundary conditions immediately.
+              $\omega$, $k_x$, and $k_y$ are strictly identical for all three waves; if $\omega_{\mathrm{t}} \ne \omega_{\mathrm{i}}$, the fields on $z = 0$ would drift out of phase in time and could not satisfy any junction condition at the boundary.
             correct: true
             feedback: >-
               Right! Functional identity across all $(x, y, t)$ on $z = 0$ locks $\omega$, $k_x$, and $k_y$ across incident, reflected, and transmitted waves simultaneously!
@@ -282,9 +282,9 @@ questions:
             feedback: >-
               If $k_{\mathrm{t},x} \ne k_{\mathrm{i},x}$, the air and glass wavefronts would fail to meet along $z = 0$! Setting $k_{\mathrm{t},x} = k_{\mathrm{i},x}$ is literally what produces Snell's law $n_1\sin\theta_1 = n_2\sin\theta_2$!
           - text: >-
-              Phase matching determines the reflected and transmitted amplitudes $r, t$ directly without needing Maxwell's field continuity equations.
+              Phase matching determines the reflected and transmitted amplitudes $r, t$ directly, without needing the junction (continuity) conditions at the boundary.
             feedback: >-
-              Phase matching fixes the **kinematics** ($\omega$, $\theta_r$, $\theta_2$); computing the **amplitudes** $r, t$ requires the dynamic tangential $E, H$ ratios of Module 18!
+              Phase matching fixes the **kinematics** ($\omega$, $\theta_r$, $\theta_2$); computing the **amplitudes** $r, t$ requires the dynamic junction conditions themselves — continuity of displacement and transverse force on a string (Module 11), or, for light, the tangential $E, H$ continuity of Module 34, ahead!
 
       - label: b
         type: numeric
@@ -313,7 +313,7 @@ questions:
         objectives: [OBJ-17.1-2, OBJ-17.1-3, OBJ-17.1-5]
         prompt: >-
           (1) **Route 1 (Huygens):** Using the shared crest footprint $L$ along $z = 0$ and wavelength compression $\lambda_j = \lambda_0 / n_j$, derive Snell's law and compute $\lambda_2$ and $\theta_2$ inside the glass ($n_2 = 1.50$).
-          (2) **Route 2 (Phase matching):** Starting from $\mathbf{E}_j \propto e^{\ii(k_{j,x} x + k_{j,y} y + k_{j,z} z - \omega_j t)}$ evaluated on $z = 0$, derive $\omega_{\mathrm{i}} = \omega_{\mathrm{r}} = \omega_{\mathrm{t}}$, coplanarity ($k_{j,y} = 0$), the law of reflection ($\theta_r = \theta_1$), and Snell's law ($n_1\sin\theta_1 = n_2\sin\theta_2$) in one unified argument.
+          (2) **Route 2 (Phase matching):** Starting from $\psi_j \propto e^{\ii(k_{j,x} x + k_{j,y} y + k_{j,z} z - \omega_j t)}$ evaluated on $z = 0$, derive $\omega_{\mathrm{i}} = \omega_{\mathrm{r}} = \omega_{\mathrm{t}}$, coplanarity ($k_{j,y} = 0$), the law of reflection ($\theta_r = \theta_1$), and Snell's law ($n_1\sin\theta_1 = n_2\sin\theta_2$) in one unified argument.
         solution:
           - kind: law
             text: >-
@@ -351,7 +351,7 @@ questions:
         prompt: >-
           Now periodic grooves of spacing $d = 2.00\,\mu\mathrm{m}$ are etched along $y$ on $z = 0$. Because the interface repeats every distance $d$ along $x$, boundary phase matching generalizes to $k_{\mathrm{t},x} = k_{\mathrm{i},x} + m\,(2\pi / d)$ for integer diffraction orders $m = 0, \pm 1, \pm 2, \dots$.
           (1) Derive the grating-refraction law $n_2\sin\theta_{2,m} = n_1\sin\theta_1 + m\lambda_0 / d$ and compute the transmitted angles $\theta_{2,m}$ inside the glass ($n_2 = 1.50$) for orders $m = -1, 0, +1$ (with $\lambda_0 = 500\,\mathrm{nm}$, $\theta_1 = 30.0^\circ$).
-          (2) **Limit checks:** Show how this law reduces to ordinary Snell's law when $m = 0$ or $d \to \infty$, and explain what happens when an integer $m$ pushes $|n_1\sin\theta_1 + m\lambda_0/d| > n_2$ (previewing Module 19 and Module 31!).
+          (2) **Limit checks:** Show how this law reduces to ordinary Snell's law when $m = 0$ or $d \to \infty$, and explain what happens when an integer $m$ pushes $|n_1\sin\theta_1 + m\lambda_0/d| > n_2$ (previewing the gratings of Module 28 and the evanescent waves of Module 35, both ahead!).
         solution:
           - kind: law
             text: >-
@@ -370,7 +370,7 @@ questions:
             text: >-
               **Limit checks:**
               - **$m = 0$ or $d \to \infty$ (flat ungrooved boundary):** The grating term $m\lambda_0/d \to 0$, collapsing identically to ordinary Snell's law $n_2\sin\theta_2 = n_1\sin\theta_1$!
-              - **Cutoff ($|n_1\sin\theta_1 + m\lambda_0/d| > n_2$):** Then $|\sin\theta_{2,m}| > 1$, so $k_z = \sqrt{n_2^2 k_0^2 - k_{\mathrm{t},x}^2}$ turns purely imaginary — that higher diffraction order cannot propagate into the glass and becomes a surface-clinging **evanescent wave** (Module 19 & Module 31)!
+              - **Cutoff ($|n_1\sin\theta_1 + m\lambda_0/d| > n_2$):** Then $|\sin\theta_{2,m}| > 1$, so $k_z = \sqrt{n_2^2 k_0^2 - k_{\mathrm{t},x}^2}$ turns purely imaginary — that higher diffraction order cannot propagate into the glass and becomes a surface-clinging **evanescent wave** (Modules 28 and 35, ahead)!
           - kind: result
             text: >-
               (1) $n_2\sin\theta_{2,m} = n_1\sin\theta_1 + m\lambda_0/d$, giving $\theta_{2,-1} = 9.59^\circ$, $\theta_{2,0} = 19.47^\circ$, $\theta_{2,+1} = 30.00^\circ$; (2) $m = 0$ or $d \to \infty$ recovers Snell's law, and $|\sin\theta_{2,m}| > 1$ turns higher orders evanescent.
@@ -442,7 +442,7 @@ questions:
         points: 8
         objectives: [OBJ-17.1-1]
         prompt: >-
-          (1) Derive the exact prism refractometer equation $n = \dfrac{\sin\!\big((A + D_{\min})/2\big)}{\sin(A/2)}$ from Snell's law and symmetric ray geometry inside a prism of apex angle $A$. Compute how much $D_{\min}$ increases if a blue wavelength sees $n = 1.52$ instead of $n = 1.50$ (connecting back to Chapter 16 dispersion!).
+          (1) Derive the exact prism refractometer equation $n = \dfrac{\sin\!\big((A + D_{\min})/2\big)}{\sin(A/2)}$ from Snell's law and symmetric ray geometry inside a prism of apex angle $A$. Compute how much $D_{\min}$ increases if a blue wavelength sees $n = 1.52$ instead of $n = 1.50$ (connecting back to Module 14's dispersion — Chapter 33 later derives its microscopic origin!).
           (2) Derive the paraxial apparent depth formula $d_{\mathrm{app}} = d\,(n_1 / n_{\mathrm{w}})$ for the coin at $d = 1.20\,\mathrm{m}$ in water ($n_{\mathrm{w}} = 1.333$) and evaluate $d_{\mathrm{app}}$.
         solution:
           - kind: law

@@ -1,4 +1,4 @@
-# Lesson 14.1 question bank (Maxwell's equations and the electromagnetic wave).
+# Lesson 14.1 question bank (Dispersion: how media sort waves).
 # Core items Q-14.1-01 … Q-14.1-05 are the in-lesson <Check> questions;
 # ids, answer keys and misconception indices are shared identically with the Hebrew bank.
 lang: en
@@ -10,50 +10,50 @@ questions:
     qualitative: true
     objectives: [OBJ-14.1-1]
     prompt: >-
-      Starting from Maxwell's four equations in charge-free, current-free vacuum, which derivation steps produce the 3-D wave equation $\nabla^2\mathbf{E} = \mu_0\varepsilon_0\,\partial_t^2\mathbf{E}$ and identify the propagation speed $c = 1/\sqrt{\mu_0\varepsilon_0}$?
+      In the dispersion museum, four lossless 1-D media have dispersion curves $\omega(k)$ for $k > 0$: (1) an ideal taut string $\omega = v k$, (2) deep-water gravity waves $\omega = \sqrt{gk}$, (3) a 1-D mass-spring lattice $\omega = \omega_{\max}\sin(ka/2)$ ($0 < k \le \pi/a$), and (4) a lossless material sketch below resonance ($\omega < \omega_0$). In which medium does $v_{\mathrm{g}}(k) = v_{\mathrm{p}}(k)$ hold for **every** $k > 0$, and why?
     choices:
       - text: >-
-          Take the curl of Faraday's law ($\nabla\times\mathbf{E} = -\partial_t\mathbf{B}$), simplify $\nabla\times(\nabla\times\mathbf{E}) = \nabla(\nabla\cdot\mathbf{E}) - \nabla^2\mathbf{E}$ using Gauss's law $\nabla\cdot\mathbf{E} = 0$, and substitute Ampère–Maxwell's displacement-current law $\nabla\times\mathbf{B} = \mu_0\varepsilon_0\,\partial_t\mathbf{E}$.
+          Only the ideal taut string ($\omega = v k$), because a straight line through the origin is the unique curve whose tangent slope ($v_{\mathrm{g}} = \mathrm{d}\omega/\mathrm{d}k$) equals its chord slope from the origin ($v_{\mathrm{p}} = \omega/k$) at every $k$, with zero curvature $\omega''(k) = 0$.
         correct: true
         feedback: >-
-          Right! Combining $\nabla\times(\nabla\times\mathbf{E}) = -\nabla^2\mathbf{E}$ (since $\nabla\cdot\mathbf{E} = 0$) with $-\partial_t(\nabla\times\mathbf{B}) = -\mu_0\varepsilon_0\,\partial_t^2\mathbf{E}$ gives $\nabla^2\mathbf{E} = \mu_0\varepsilon_0\,\partial_t^2\mathbf{E}$ directly, with $1/c^2 = \mu_0\varepsilon_0 \implies c = 1/\sqrt{\mu_0\varepsilon_0}$!
+          Right! Requiring $\mathrm{d}\omega/\mathrm{d}k = \omega/k$ integrates uniquely to $\omega(k) = v k$ for $k > 0$. Any curvature $\omega''(k) \ne 0$ (deep water, lattice, or glass) separates the tangent ($v_{\mathrm{g}}$) from the chord ($v_{\mathrm{p}}$) and causes the medium to sort wavelengths by speed.
       - text: >-
-          Take the curl of Faraday's law and substitute the steady-state Ampère law $\nabla\times\mathbf{B} = \mathbf{0}$ (omitting Maxwell's displacement-current term $\mu_0\varepsilon_0\,\partial_t\mathbf{E}$).
+          All four media satisfy $v_{\mathrm{g}}(k) = v_{\mathrm{p}}(k)$ everywhere, because $\omega(k)$ increases monotonically with $k$ along all four curves.
         feedback: >-
-          Without Maxwell's displacement current $\mu_0\varepsilon_0\,\partial_t\mathbf{E}$, you get $\nabla^2\mathbf{E} = \mathbf{0}$ (Laplace's static equation) — zero time derivative and zero electromagnetic waves! The displacement current is the exact term that closes the self-sustaining loop between $\mathbf{E}$ and $\mathbf{B}$.
+          Monotonicity alone **never** guarantees $v_{\mathrm{g}} = v_{\mathrm{p}}$! Deep water ($\omega = \sqrt{gk}$), the lattice ($\omega = \omega_{\max}\sin(ka/2)$), and transparent glass all rise monotonically with $k$, yet each bends away from a straight line through the origin so their tangent slope ($v_{\mathrm{g}}$) differs from their chord slope ($v_{\mathrm{p}}$).
+        misconception: MC-vg-equals-vp-everywhere
       - text: >-
-          Drop Gauss's law $\nabla\cdot\mathbf{E} = 0$ so that the $\nabla(\nabla\cdot\mathbf{E})$ term drives longitudinal electric compression waves along $\mathbf{k}$, just like sound in air.
+          Both the ideal string and deep-water waves satisfy $v_{\mathrm{g}} = v_{\mathrm{p}}$ everywhere, because both curves pass smoothly through the origin $(0, 0)$.
         feedback: >-
-          In charge-free vacuum, $\nabla\cdot\mathbf{E} = 0$ holds identically and kills $\nabla(\nabla\cdot\mathbf{E})$, forbidding longitudinal compression waves and leaving purely transverse waves!
-        misconception: MC-em-waves-are-longitudinal
+          Passing through $(0, 0)$ is not enough — the curve must be a **straight line** through $(0, 0)$! Deep water ($\omega = \sqrt{gk}$) is strongly concave downward, giving $v_{\mathrm{g}} = \tfrac12 v_{\mathrm{p}}$ at every $k > 0$.
       - text: >-
-          Combine only the two divergence laws $\nabla\cdot\mathbf{E} = 0$ and $\nabla\cdot\mathbf{B} = 0$ to obtain a wave equation with speed $c = \sqrt{\mu_0\varepsilon_0}$.
+          Only the 1-D mass-spring lattice at the Brillouin-zone edge $k = \pi/a$, where the curve becomes horizontal.
         feedback: >-
-          The two Gauss laws contain no time derivatives at all (so they cannot produce wave propagation), and $\sqrt{\mu_0\varepsilon_0}$ has units of $\mathrm{s\,m^{-1}} = 1/c$, the reciprocal of speed!
+          At the zone edge $k = \pi/a$, the tangent is horizontal so $v_{\mathrm{g}} = 0$, whereas the chord slope is $v_{\mathrm{p}} = \omega_{\max}a/\pi > 0$ — that is where $v_{\mathrm{g}}$ and $v_{\mathrm{p}}$ disagree most dramatically!
 
   - id: Q-14.1-02
     type: numeric
     level: basic
-    objectives: [OBJ-14.1-2, OBJ-14.1-1]
+    objectives: [OBJ-14.1-2]
     prompt: >-
-      From benchtop electrical experiments in a dark laboratory (a parallel-plate capacitor and current-carrying coils), a student obtains $\varepsilon_0 = 8.854 \times 10^{-12}\,\mathrm{F\,m^{-1}}$ and $\mu_0 = 1.257 \times 10^{-6}\,\mathrm{N\,A^{-2}}$. Compute the predicted electromagnetic wave speed $c = 1/\sqrt{\mu_0\varepsilon_0}$ (in units of $10^8\,\mathrm{m\,s^{-1}}$).
-    answer: 2.998
-    unit: 10^8 m/s
+      A transform-limited Gaussian wave packet with initial RMS intensity width $\sigma_0 = 2.0\,\mathrm{m}$ propagates in a lossless dispersive medium whose dispersion curvature at the carrier wavenumber is $|\omega''(k_0)| = 0.50\,\mathrm{m^2\,s^{-1}}$. What is its characteristic dispersion time $\tau = 2\sigma_0^2/|\omega''(k_0)|$ (in $\mathrm{s}$)?
+    answer: 16
+    unit: s
     tolerance: 0.03
     correctFeedback: >-
-      Multiplying $\mu_0\varepsilon_0 = (1.257 \times 10^{-6})(8.854 \times 10^{-12}) = 1.1129 \times 10^{-17}\,\mathrm{s^2\,m^{-2}}$ and taking $1/\sqrt{\mu_0\varepsilon_0}$ yields $c = 2.998 \times 10^8\,\mathrm{m\,s^{-1}}$ — matching Fizeau's optical speed of light straight from static electricity and magnetism!
+      Substituting $\sigma_0 = 2.0\,\mathrm{m}$ and $|\omega''(k_0)| = 0.50\,\mathrm{m^2\,s^{-1}}$ into $\tau = \dfrac{2\sigma_0^2}{|\omega''(k_0)|}$ yields $\tau = \dfrac{2(2.0\,\mathrm{m})^2}{0.50\,\mathrm{m^2\,s^{-1}}} = \dfrac{8.0}{0.50} = 16.0\,\mathrm{s}$ (the exact time at which $\sigma(\tau) = \sqrt{2}\,\sigma_0 \approx 2.83\,\mathrm{m}$).
     wrongFeedback: >-
-      Multiply $\mu_0$ and $\varepsilon_0$ first, take the square root, and invert ($c = 1/\sqrt{\mu_0\varepsilon_0}$), then express the result in units of $10^8\,\mathrm{m\,s^{-1}}$.
+      Use the Gaussian dispersion time formula $\tau = \dfrac{2\sigma_0^2}{|\omega''(k_0)|}$ — remember both the factor of $2$ and the square on $\sigma_0$.
     commonWrong:
-      - value: 8.99
+      - value: 8
         feedback: >-
-          $8.99$ comes from $1/(\mu_0\varepsilon_0) = 8.99 \times 10^{16}\,\mathrm{m^2\,s^{-2}} = c^2$, forgetting the square root! Taking $\sqrt{8.99 \times 10^{16}}$ gives $2.998 \times 10^8\,\mathrm{m\,s^{-1}}$.
-      - value: 3.34
+          $8.0\,\mathrm{s} = \sigma_0^2/|\omega''(k_0)|$ omits the factor of $2$ in the numerator! For RMS intensity width $\sigma_0$ (where $|\psi|^2 \propto e^{-x^2/(2\sigma_0^2)}$), $\tau = 2\sigma_0^2/|\omega''(k_0)| = 16.0\,\mathrm{s}$.
+      - value: 4
         feedback: >-
-          $3.34 \times 10^{-9}\,\mathrm{s\,m^{-1}} = \sqrt{\mu_0\varepsilon_0}$ is the reciprocal $1/c$! Inverting gives $c = 2.998 \times 10^8\,\mathrm{m\,s^{-1}}$.
-      - value: 377
+          $4.0\,\mathrm{s} = \sigma_0/|\omega''(k_0)|$ forgets to square $\sigma_0$ (which fails dimensional analysis too: $[\sigma_0/\omega''] = \mathrm{s\,m^{-1}}$!). Squaring $\sigma_0$ and multiplying by $2$ gives $\tau = 16.0\,\mathrm{s}$.
+      - value: 32
         feedback: >-
-          $377\,\Omega = \sqrt{\mu_0/\varepsilon_0}$ is the vacuum wave impedance (dividing $\mu_0$ by $\varepsilon_0$ instead of multiplying them)! Computing $1/\sqrt{\mu_0\varepsilon_0}$ gives $2.998 \times 10^8\,\mathrm{m\,s^{-1}}$.
+          $32\,\mathrm{s}$ multiplies by $4$ instead of $2$! Check $\tau = 2(2.0)^2/0.50 = 8.0/0.50 = 16.0\,\mathrm{s}$.
 
   - id: Q-14.1-03
     type: mc
@@ -61,26 +61,26 @@ questions:
     qualitative: true
     objectives: [OBJ-14.1-3]
     prompt: >-
-      A vacuum plane electromagnetic wave travels in the $+\hat{\mathbf{z}}$ direction ($\hat{\mathbf{k}} = +\hat{\mathbf{z}}$). At a given point and instant, its electric field points in the $+\hat{\mathbf{y}}$ direction ($\mathbf{E} = E\,\hat{\mathbf{y}}$, $E > 0$). Which direction does $\mathbf{B}$ point, and which Maxwell equation forbids any $E_z$ component?
+      To evolve an arbitrary initial wave packet $\psi(x, 0)$ forward by time $t$ under an arbitrary real dispersion relation $\omega(k)$ using the **spectral propagator**, what is the exact sequence of three operations?
     choices:
       - text: >-
-          $\mathbf{B}$ points along $-\hat{\mathbf{x}}$ (from $\mathbf{B} = (\hat{\mathbf{k}}\times\mathbf{E})/c$ with $\hat{\mathbf{z}}\times\hat{\mathbf{y}} = -\hat{\mathbf{x}}$), and Gauss's law $\nabla\cdot\mathbf{E} = 0$ forbids any longitudinal $E_z$ component.
+          Take the forward FFT $\psi(x, 0) \to A(k)$, multiply each wavenumber component by the unimodular phase factor $e^{-\ii\omega(k)t}$, and apply the inverse FFT to recover $\psi(x, t)$.
         correct: true
         feedback: >-
-          Right! By Faraday's law, $\mathbf{B} = (\hat{\mathbf{k}}\times\mathbf{E})/c = (\hat{\mathbf{z}}\times\hat{\mathbf{y}})(E/c) = -(E/c)\,\hat{\mathbf{x}}$, checking right-handedness via $\hat{\mathbf{y}}\times(-\hat{\mathbf{x}}) = +\hat{\mathbf{z}} = \hat{\mathbf{k}}$. And $\nabla\cdot\mathbf{E} = 0 \implies \ii\mathbf{k}\cdot\mathbf{E}_0 = 0$ forces $E_z = 0$ identically!
+          Right! Each plane wave $e^{\ii k x}$ is an exact eigenfunction of a uniform linear medium, advancing in time simply by multiplying its spectral amplitude $A(k)$ by $e^{-\ii\omega(k)t}$ (magnitude $1$ for real $\omega(k)$). The inverse FFT re-sums all components to give $\psi(x, t)$ directly for any $t$ in a single step!
       - text: >-
-          $\mathbf{B}$ points along $+\hat{\mathbf{x}}$ (from $\mathbf{E}\times\hat{\mathbf{k}}$), and Gauss's law $\nabla\cdot\mathbf{E} = 0$ forbids any longitudinal $E_z$ component.
+          Take the forward FFT $\psi(x, 0) \to A(k)$, multiply each component by the decaying damping factor $e^{-\omega(k)t}$, and apply the inverse FFT to recover $\psi(x, t)$.
         feedback: >-
-          Watch the cross-product order! Faraday's law gives $\mathbf{B} = (\hat{\mathbf{k}}\times\mathbf{E})/c$, **not** $(\mathbf{E}\times\hat{\mathbf{k}})/c$. With $\hat{\mathbf{k}} = +\hat{\mathbf{z}}$ and $\mathbf{E} \parallel +\hat{\mathbf{y}}$, $\hat{\mathbf{z}}\times\hat{\mathbf{y}} = -\hat{\mathbf{x}}$ (so $\mathbf{E}\times\mathbf{B} \parallel +\hat{\mathbf{z}}$).
+          Multiplying by real $e^{-\omega(k)t}$ would exponentially **damp** high frequencies and destroy the pulse's energy! Pure dispersion multiplies by the complex **phase factor** $e^{-\ii\omega(k)t}$ of magnitude $|e^{-\ii\omega(k)t}| = 1$, conserving $|A(k)|$ and the norm identically.
+        misconception: MC-spreading-is-damping
       - text: >-
-          $\mathbf{B}$ points along $+\hat{\mathbf{z}}$ (parallel to $\hat{\mathbf{k}}$), and a vacuum plane wave can also carry a longitudinal $E_z$ component like sound.
+          Multiply $\psi(x, 0)$ directly in space by $e^{-\ii\omega(k_0)t}$, take the forward FFT, and shift the spectrum horizontally by $v_{\mathrm{g}} t$.
         feedback: >-
-          Neither $\mathbf{E}$ nor $\mathbf{B}$ can have any component along $\hat{\mathbf{k}}$! Both $\nabla\cdot\mathbf{E} = 0$ and $\nabla\cdot\mathbf{B} = 0$ force $\mathbf{k}\cdot\mathbf{E}_0 = \mathbf{k}\cdot\mathbf{B}_0 = 0$, locking $(\mathbf{E}, \mathbf{B}, \mathbf{k})$ into a strictly transverse right-handed triad ($\mathbf{B} \parallel -\hat{\mathbf{x}}$).
-        misconception: MC-em-waves-are-longitudinal
+          Multiplying in space by a single factor $e^{-\ii\omega(k_0)t}$ cannot assign different speeds to different wavenumbers $k$, and shifting $A(k)$ in $k$-space modulates the spatial wave rather than translating it! You must transform to $k$-space first, multiply by $e^{-\ii\omega(k)t}$, and transform back.
       - text: >-
-          $\mathbf{B}$ points along $-\hat{\mathbf{y}}$ (antiparallel to $\mathbf{E}$), and Faraday's law alone forbids $E_z$.
+          Apply the inverse FFT first, divide every component by $\omega(k)t$, and finish with the forward FFT.
         feedback: >-
-          $\mathbf{B} = (\hat{\mathbf{k}}\times\mathbf{E})/c$ is strictly **perpendicular** to $\mathbf{E}$ (here along $-\hat{\mathbf{x}}$, not $-\hat{\mathbf{y}}$), and it is Gauss's law $\nabla\cdot\mathbf{E} = 0$ that forbids any longitudinal $E_z$!
+          Linear wave evolution multiplies the forward spectrum by the phase factor $e^{-\ii\omega(k)t}$ (never dividing by $\omega(k)t$, which would blow up at $t = 0$ and $\omega = 0$!), then returns to $x$-space via the inverse FFT.
 
   - id: Q-14.1-04
     type: mc
@@ -88,26 +88,26 @@ questions:
     qualitative: true
     objectives: [OBJ-14.1-4]
     prompt: >-
-      A textbook diagram illustrates the vacuum plane wave $\mathbf{E}(\mathbf{r}, t) = E_0\cos(kz - \omega t)\,\hat{\mathbf{x}}$ by drawing electric-field arrows along the $z$-axis ($x = y = 0$). Probe A sits on-axis at $(0, 0, z_0)$, while Probe B sits $1.0\,\mathrm{m}$ off-axis on the same transverse plane at $(1.0\,\mathrm{m}, 0, z_0)$. How does Probe B's reading $E_{\mathrm{B}}(t)$ compare with Probe A's reading $E_{\mathrm{A}}(t)$?
+      Two transform-limited Gaussian pulses are launched into the exact same lossless dispersive medium at the same carrier wavenumber $k_0$: Pulse B starts with **half** the spatial width of Pulse A ($\sigma_{0,\mathrm{B}} = \tfrac12\sigma_{0,\mathrm{A}}$). How do their characteristic dispersion times $\tau_{\mathrm{B}}$ and $\tau_{\mathrm{A}}$ compare?
     choices:
       - text: >-
-          $E_{\mathrm{B}}(t) = E_{\mathrm{A}}(t)$ identically at every instant ($E_{\mathrm{B}}/E_{\mathrm{A}} = 1.000$), because the phase $kz_0 - \omega t$ is independent of $x$ and $y$ across the entire infinite phase plane $z = z_0$.
+          $\tau_{\mathrm{B}} = \tfrac14\tau_{\mathrm{A}}$ — the shorter pulse packs twice the wavenumber bandwidth $\Delta k$, so it spreads **four times sooner** and expands twice as fast at late times.
         correct: true
         feedback: >-
-          Right! The drawn arrows represent **field values** ($\mathrm{V\,m^{-1}}$), not sideways spatial displacements along a thin wire. Every point on the infinite phase plane $z = z_0$ experiences the exact same $\mathbf{E}(t)$ and $\mathbf{B}(t)$ simultaneously!
+          Right! Since $\tau = 2\sigma_0^2/|\omega''(k_0)|$ scales as $\sigma_0^2$, halving $\sigma_0$ cuts $\tau$ to $(1/2)^2 = 1/4$! Physically, by the bandwidth theorem ($\Delta k = 1/(2\sigma_0)$), the shorter pulse contains twice the range of group velocities and only half the initial width to smear across — a combined factor of $4$ faster onset of spreading.
       - text: >-
-          $E_{\mathrm{B}}(t) = 0$ at all times, because the electromagnetic wave exists only along the line of arrows drawn on the $z$-axis.
+          $\tau_{\mathrm{B}} = 4\tau_{\mathrm{A}}$ — starting with a tighter, sharper pulse keeps the wave packet compact four times longer in the medium.
         feedback: >-
-          A plane wave fills **all of space**, not a 1-D line! Textbook diagrams sample only one axis for visual clarity; moving a probe $1.0\,\mathrm{m}$ off-axis on the same plane $z = z_0$ leaves its reading completely unchanged ($E_{\mathrm{B}}/E_{\mathrm{A}} = 1.000$).
-        misconception: MC-em-wave-on-a-line
+          The bandwidth theorem produces the exact opposite! A tighter pulse in space ($\sigma_0$ smaller) requires a **broader** spectrum ($\Delta k = 1/(2\sigma_0)$ larger), giving its components a wider spread of speeds so it falls apart **$4\times$ faster** ($\tau_{\mathrm{B}} = \tfrac14\tau_{\mathrm{A}}$).
+        misconception: MC-short-pulse-resists-spreading
       - text: >-
-          $E_{\mathrm{B}}(t)$ has the same amplitude $E_0$ as Probe A, but lags Probe A in time by $\Delta t = 1.0\,\mathrm{m}/c \approx 3.3\,\mathrm{ns}$.
+          $\tau_{\mathrm{B}} = \tfrac12\tau_{\mathrm{A}}$ — halving the initial width cuts the dispersion time in half.
         feedback: >-
-          Because $\mathbf{k} = k\,\hat{\mathbf{z}}$ has zero $x$-component, $\mathbf{k}\cdot\mathbf{r}_{\mathrm{B}} = kz_0 = \mathbf{k}\cdot\mathbf{r}_{\mathrm{A}}$ — both probes lie on the exact same wavefront and oscillate with **zero** time lag!
+          Check the exponent of $\sigma_0$ in $\tau = 2\sigma_0^2/|\omega''(k_0)|$! Dispersion time is **quadratic** in $\sigma_0$, so halving $\sigma_0$ reduces $\tau$ by $(1/2)^2 = 1/4$, not $1/2$.
       - text: >-
-          $E_{\mathrm{B}}(t)$ is much weaker than $E_{\mathrm{A}}(t)$ because the field drops off as $1/r^2$ with perpendicular distance $r$ from the drawn $z$-axis.
+          $\tau_{\mathrm{B}} = \tau_{\mathrm{A}}$ — both pulses experience the exact same curvature $|\omega''(k_0)|$, so they share the same dispersion time.
         feedback: >-
-          An ideal plane wave has uniform amplitude $E_0$ everywhere across every transverse plane $z = \mathrm{const}$ — it does not decay away from an arbitrary coordinate axis!
+          $|\omega''(k_0)|$ is set by the medium, but $\tau = 2\sigma_0^2/|\omega''(k_0)|$ depends strongly on the pulse's own initial width $\sigma_0$! Halving $\sigma_0$ cuts $\tau$ by a factor of $4$.
 
   - id: Q-14.1-05
     type: mc
@@ -115,440 +115,437 @@ questions:
     qualitative: true
     objectives: [OBJ-14.1-5]
     prompt: >-
-      Compare an FM radio wave ($f = 100\,\mathrm{MHz}$, $\lambda = 3.0\,\mathrm{m}$) and a medical X-ray ($f = 3.0 \times 10^{18}\,\mathrm{Hz}$, $\lambda = 0.10\,\mathrm{nm}$), both travelling through vacuum. What varies across these ten decades of the electromagnetic spectrum, and what stays strictly identical?
+      A Gaussian wave packet propagates in a lossless dispersive medium (real $\omega(k)$). Over time its RMS width grows from $\sigma_0$ to $4\sigma_0$, and its peak intensity $|\psi_{\max}|^2$ drops to $1/4$ of its initial value. What happened to the pulse's total $L^2$ norm $\int_{-\infty}^{\infty} |\psi(x, t)|^2\,\mathrm{d}x$ and its magnitude spectrum $|A(k, t)|$?
     choices:
       - text: >-
-          Only frequency $f$, wavelength $\lambda = c/f$, and wavenumber $k = 2\pi/\lambda$ vary; both waves obey the single nondispersive relation $\omega = c|\mathbf{k}|$, travel at the exact same vacuum speed $c = 2.998 \times 10^8\,\mathrm{m\,s^{-1}}$, and share the transverse triad lock $B_0 = E_0/c$.
+          Both the total norm $\int |\psi|^2\,\mathrm{d}x$ and every spectral magnitude $|A(k, t)|$ remain **strictly unchanged** — dispersion only rotates spectral phases by $e^{-\ii\omega(k)t}$, rearranging the same conserved energy over a wider, chirped pulse.
         correct: true
         feedback: >-
-          Right! Radio, microwave, visible light, and X-rays are literally the exact same Maxwell wave evaluated at different values of $k$ along the single straight line $\omega = c|\mathbf{k}|$ — vacuum speed $c$ and the transverse lock $B_0 = E_0/c$ never change!
+          Right! Because $A(k, t) = A(k, 0)\,e^{-\ii\omega(k)t}$ with real $\omega(k)$, we have $|A(k, t)| = |A(k, 0)|$ at every $k$, and Parseval's theorem locks $\int |\psi|^2\,\mathrm{d}x = \sqrt{2\pi}\,|\psi_{\max}|^2\sigma(t)$ constant! When $\sigma(t)$ quadruples, $|\psi_{\max}|^2$ drops to $1/4$ precisely **so that** their product stays conserved.
       - text: >-
-          X-rays travel far faster through vacuum than FM radio waves because their frequency and energy are $3 \times 10^{10}$ times higher.
+          Both decrease to $1/4$ of their initial values, because the dispersive medium absorbs high-frequency components and dissipates the pulse's energy as heat.
         feedback: >-
-          Higher frequency never makes light faster in vacuum! Every electromagnetic band travels at the exact same speed $c = 1/\sqrt{\mu_0\varepsilon_0} = 2.998 \times 10^8\,\mathrm{m\,s^{-1}}$ in empty space.
-        misconception: MC-spectrum-changes-speed
+          Pure dispersion (real $\omega(k)$) involves **zero absorption and zero dissipation**! The peak drops to $1/4$ only because the exact same conserved energy is stretched across a $4\times$ wider chirped footprint: $(1/4) \times 4 = 1$.
+        misconception: MC-spreading-is-damping
       - text: >-
-          FM radio waves are longitudinal oscillations along $\mathbf{k}$, whereas X-rays are transverse oscillations perpendicular to $\mathbf{k}$.
+          The total norm stays constant, while $|A(k, t)|$ narrows by a factor of $4$ in $k$-space to match the $4\times$ wider pulse in space.
         feedback: >-
-          Gauss's law $\nabla\cdot\mathbf{E} = 0$ applies equally at **every** frequency from DC radio to gamma rays — every vacuum plane electromagnetic wave is strictly transverse!
-        misconception: MC-em-waves-are-longitudinal
+          $|A(k, t)| = |A(k, 0)|$ **never narrows** during linear propagation! The spatial width $\sigma(t)$ exceeds $1/(2\Delta k)$ because the pulse acquires a quadratic **chirp phase**, lifting $\sigma(t)\,\Delta k = \tfrac12\sqrt{1 + (t/\tau)^2} > \tfrac12$ while $\Delta k$ remains constant.
       - text: >-
-          Both travel at $c$, but the field amplitude ratio $B_0/E_0$ is $3 \times 10^{10}$ times smaller for X-rays than for FM radio waves.
+          The total norm increases by a factor of $4$ because the wave packet now occupies four times as much space.
         feedback: >-
-          From Faraday's law, $B_0/E_0 = |\mathbf{k}|/\omega = 1/c$ — the ratio $B_0/E_0$ is completely independent of frequency across the entire spectrum!
+          The pulse occupies $4\times$ the width, **and** its peak intensity is $1/4$ as tall, so the area under $|\psi(x, t)|^2$ — proportional to $|\psi_{\max}|^2\sigma(t)$ — remains strictly constant!
 
   - id: Q-14.1-06
     type: numeric
     level: basic
-    objectives: [OBJ-14.1-3]
+    objectives: [OBJ-14.1-2]
     prompt: >-
-      Direct midday sunlight reaching Earth's surface has an electric-field amplitude of $E_0 = 870\,\mathrm{V\,m^{-1}}$ (modelled locally as a vacuum plane wave with $c = 3.00 \times 10^8\,\mathrm{m\,s^{-1}}$). What is its magnetic-field amplitude $B_0 = E_0/c$ (in $\mu\mathrm{T}$)?
-    answer: 2.9
-    unit: μT
+      A Gaussian wave packet starts with RMS intensity width $\sigma_0 = 3.0\,\mathrm{m}$ and has dispersion time $\tau = 4.0\,\mathrm{s}$ in a quadratically dispersive medium. Using $\sigma(t) = \sigma_0\sqrt{1 + (t/\tau)^2}$, what is its RMS width $\sigma(t)$ at $t = 3.0\,\mathrm{s}$ (in $\mathrm{m}$)?
+    answer: 3.75
+    unit: m
     tolerance: 0.03
     correctFeedback: >-
-      From the Faraday amplitude lock $B_0 = \dfrac{E_0}{c} = \dfrac{870\,\mathrm{V\,m^{-1}}}{3.00 \times 10^8\,\mathrm{m\,s^{-1}}} = 2.90 \times 10^{-6}\,\mathrm{T} = 2.90\,\mu\mathrm{T}$ — roughly $6\%$ of Earth's static magnetic field ($\sim 50\,\mu\mathrm{T}$)!
+      With $t/\tau = 3.0/4.0 = 0.75 = 3/4$, we have $\sqrt{1 + (3/4)^2} = \sqrt{25/16} = 5/4 = 1.25$, so $\sigma(3.0\,\mathrm{s}) = 3.0 \times 1.25 = 3.75\,\mathrm{m}$. Notice how gentle the spreading is for $t < \tau$ compared with linear growth!
     wrongFeedback: >-
-      Apply the vacuum plane-wave amplitude lock $B_0 = E_0/c$ with $E_0 = 870\,\mathrm{V\,m^{-1}}$ and $c = 3.00 \times 10^8\,\mathrm{m\,s^{-1}}$, then convert tesla to microtesla ($1\,\mathrm{T} = 10^6\,\mu\mathrm{T}$).
+      Substitute $\sigma_0 = 3.0\,\mathrm{m}$, $t = 3.0\,\mathrm{s}$, and $\tau = 4.0\,\mathrm{s}$ into $\sigma(t) = \sigma_0\sqrt{1 + (t/\tau)^2}$.
     commonWrong:
-      - value: 2900
+      - value: 5.25
         feedback: >-
-          $2900$ is in **nanotesla** ($2900\,\mathrm{nT}$), not microtesla! Since $1\,\mu\mathrm{T} = 10^{-6}\,\mathrm{T}$, $2.90 \times 10^{-6}\,\mathrm{T} = 2.90\,\mu\mathrm{T}$.
-      - value: 0.0029
+          $5.25\,\mathrm{m} = 3.0(1 + 0.75)$ adds $1$ and $t/\tau$ linearly instead of in quadrature! Taking $\sqrt{1 + (t/\tau)^2} = 1.25$ gives $\sigma = 3.75\,\mathrm{m}$.
+      - value: 4.69
         feedback: >-
-          $0.0029$ is in **millitesla** ($0.0029\,\mathrm{mT}$), not microtesla! Multiplying $2.90 \times 10^{-6}\,\mathrm{T}$ by $10^6$ gives $2.90\,\mu\mathrm{T}$.
-      - value: 2610
+          $4.69\,\mathrm{m} = 3.0(1 + 0.75^2)$ omits the square root! Taking $\sqrt{1.5625} = 1.25$ gives $\sigma = 3.75\,\mathrm{m}$.
+      - value: 4.24
         feedback: >-
-          $2610$ multiplied $870 \times 3.00$ instead of dividing $E_0$ by $c$! Dividing $870\,\mathrm{V\,m^{-1}}$ by $3.00 \times 10^8\,\mathrm{m\,s^{-1}}$ yields $2.90\,\mu\mathrm{T}$.
+          $4.24\,\mathrm{m} = 3.0\sqrt{2}$ evaluates the width at $t = \tau = 4.0\,\mathrm{s}$ instead of $t = 3.0\,\mathrm{s}$! At $t = 3.0\,\mathrm{s}$, $\sigma = 3.75\,\mathrm{m}$.
 
   - id: Q-14.1-07
     type: mc
     level: basic
     qualitative: true
-    objectives: [OBJ-14.1-2]
+    objectives: [OBJ-14.1-5, OBJ-14.1-1]
     prompt: >-
-      In 1856 Weber and Kohlrausch measured the electrical constant combination $1/\sqrt{\mu_0\varepsilon_0} \approx 3.1 \times 10^8\,\mathrm{m\,s^{-1}}$ using capacitors and coils, and in 1865 Maxwell noticed it matched Fizeau's optical speed of light. Why is "light is an electromagnetic wave" classified as an **empirical identification** rather than pure mathematics, and how did the 2019 SI redefinition invert the roles in $c = 1/\sqrt{\mu_0\varepsilon_0}$?
+      A lightning bolt launches a sharp broadband radio click into Earth's magnetosphere, where very-low-frequency (VLF) whistler waves obey $\omega(k) = \alpha k^2$ ($\alpha > 0$, so $v_{\mathrm{g}} = 2\alpha k = 2\sqrt{\alpha\omega}$ increases with frequency). What does a radio receiver in the opposite hemisphere hear?
     choices:
       - text: >-
-          Maxwell's equations proved mathematically only that electromagnetic waves travel at $1/\sqrt{\mu_0\varepsilon_0}$; identifying **light** as that wave rested on experimental agreement with Fizeau (and later Hertz's 1887 radio standing waves). Since 2019, $c = 299\,792\,458\,\mathrm{m\,s^{-1}}$ is exact by definition while $\mu_0$ and $\varepsilon_0$ carry experimental uncertainty.
+          A **descending** whistle (glissando from high pitch down to low pitch), because higher-frequency components have a larger group velocity $v_{\mathrm{g}} = 2\sqrt{\alpha\omega}$ and arrive first, followed by progressively lower frequencies.
         correct: true
         feedback: >-
-          Right! Mathematics predicts $v_{\mathrm{EM}} = 1/\sqrt{\mu_0\varepsilon_0}$; experiment (Weber–Kohlrausch, Fizeau, Hertz) closes the identification that light **is** an EM wave. Today the exact same equation runs in reverse: $c$ defines the metre exactly, and $\mu_0$ (with $\varepsilon_0 = 1/(\mu_0 c^2)$) is measured!
+          Right! Because $\omega''(k) = 2\alpha > 0$, $v_{\mathrm{g}} = 2\sqrt{2\pi\alpha f}$ grows as $\sqrt{f}$, so the arrival time $t(f) = D/v_{\mathrm{g}}(f) \propto 1/\sqrt{f}$ is shortest for high frequencies and longest for low frequencies — turning an instantaneous click into a classic descending whistler!
       - text: >-
-          Pure mathematics alone proved light is an electromagnetic wave without needing any optical speed measurement, and in the 2019 SI system $\mu_0$ remains exact while $c$ is experimentally measured.
+          An **ascending** whistle (from low pitch up to high pitch), because longer wavelengths always outrun shorter wavelengths in every dispersive medium.
         feedback: >-
-          Without measuring light's speed (Fizeau) or generating EM waves directly (Hertz), Maxwell's math could never know that visible light belonged to the same phenomenon! And in the 2019 SI, $c$ is exact while $\mu_0$ is measured (not the other way around).
+          Long wavelengths outrun short ones on deep water ($\omega \propto k^{1/2}$, $\omega'' < 0$), **not** in every medium! For whistlers $\omega = \alpha k^2$ ($\omega'' > 0$), higher frequencies travel **faster**, producing a **descending** whistle.
       - text: >-
-          The match worked only for yellow visible light because $\mu_0$ and $\varepsilon_0$ vary with frequency, giving radio waves and X-rays different speeds in vacuum.
+          The exact same sharp click delayed in time, because $\omega = \alpha k^2$ increases monotonically with $k$ so all frequency components travel together at one speed.
         feedback: >-
-          $\mu_0$ and $\varepsilon_0$ are fundamental constants of empty space, completely independent of frequency — every band from radio to gamma rays travels at the exact same $c = 1/\sqrt{\mu_0\varepsilon_0}$!
-        misconception: MC-spectrum-changes-speed
+          Although $\omega = \alpha k^2$ rises monotonically with $k$, it curves upward ($\omega'' = 2\alpha > 0$), so $v_{\mathrm{g}}(k) = 2\alpha k$ varies strongly with frequency! The medium sorts the click into a descending glissando.
+        misconception: MC-vg-equals-vp-everywhere
       - text: >-
-          Weber and Kohlrausch's coils launched a thin line of visible light along the wire axis, so only detectors directly on that axis could confirm Maxwell's speed.
+          Complete silence, because quadratic dispersion absorbs every frequency before the click can cross the magnetosphere.
         feedback: >-
-          Weber and Kohlrausch never generated light at all — they measured static/quasistatic charge and current ratios — and electromagnetic waves fill 3-D space rather than living on a single line!
-        misconception: MC-em-wave-on-a-line
+          Real $\omega(k) = \alpha k^2$ is lossless! Dispersion never absorbs the click — it stretches the conserved radio energy in time into an audible descending whistle.
+        misconception: MC-spreading-is-damping
 
   - id: Q-14.1-08
     type: numeric
     level: basic
-    objectives: [OBJ-14.1-5]
+    objectives: [OBJ-14.1-1]
     prompt: >-
-      A kitchen microwave oven and a Wi-Fi router both radiate electromagnetic waves in air ($v \approx c = 3.00 \times 10^8\,\mathrm{m\,s^{-1}}$) at frequency $f = 2.45\,\mathrm{GHz}$. What is the wavelength $\lambda = c/f$ of this radiation (in $\mathrm{cm}$)?
-    answer: 12.2
-    unit: cm
+      Deep-water gravity waves obey the dispersion relation $\omega(k) = \sqrt{gk}$ (with $g = 9.8\,\mathrm{m\,s^{-2}}$). What is the magnitude of the dispersion curvature $|\omega''(k_0)|$ (in $\mathrm{m^2\,s^{-1}}$) at carrier wavenumber $k_0 = 0.20\,\mathrm{rad\,m^{-1}}$?
+    answer: 8.75
+    unit: m^2/s
     tolerance: 0.03
     correctFeedback: >-
-      From $\lambda = \dfrac{c}{f} = \dfrac{3.00 \times 10^8\,\mathrm{m\,s^{-1}}}{2.45 \times 10^9\,\mathrm{s^{-1}}} = 0.1224\,\mathrm{m} = 12.2\,\mathrm{cm}$ (which is why melted hot spots inside a microwave oven sit half a wavelength apart, at $\lambda/2 \approx 6.1\,\mathrm{cm}$!).
+      Differentiating $\omega(k) = g^{1/2}k^{1/2}$ twice gives $\omega'(k) = \tfrac12 g^{1/2}k^{-1/2}$ and $\omega''(k) = -\tfrac14 g^{1/2}k^{-3/2} = -\tfrac14\sqrt{g/k^3}$. At $k_0 = 0.20\,\mathrm{rad\,m^{-1}}$ ($k_0^3 = 0.008\,\mathrm{m^{-3}}$), $\sqrt{g/k_0^3} = \sqrt{9.8/0.008} = \sqrt{1225} = 35.0\,\mathrm{m^2\,s^{-1}}$, so $|\omega''(k_0)| = 35.0/4 = 8.75\,\mathrm{m^2\,s^{-1}}$ (equivalently $v_{\mathrm{g}}/(2k_0) = 3.5/(0.40) = 8.75\,\mathrm{m^2\,s^{-1}}$).
     wrongFeedback: >-
-      Use $\lambda = c/f$ with $c = 3.00 \times 10^8\,\mathrm{m\,s^{-1}}$ and $f = 2.45 \times 10^9\,\mathrm{Hz}$, then convert metres to centimetres.
+      Differentiate $\omega(k) = g^{1/2}k^{1/2}$ twice to obtain $|\omega''(k_0)| = \tfrac14\sqrt{g/k_0^3}$, then substitute $g = 9.8\,\mathrm{m\,s^{-2}}$ and $k_0 = 0.20\,\mathrm{rad\,m^{-1}}$.
     commonWrong:
-      - value: 0.122
+      - value: 17.5
         feedback: >-
-          $0.122$ is the wavelength in **metres** ($0.122\,\mathrm{m}$), not centimetres! Multiplying by $100$ gives $12.2\,\mathrm{cm}$.
-      - value: 6.12
+          $17.5\,\mathrm{m^2\,s^{-1}} = \tfrac12\sqrt{g/k_0^3}$ dropped one factor of $\tfrac12$! Differentiating $k^{1/2}$ gives $\tfrac12 k^{-1/2}$, and differentiating again brings down $-\tfrac12$, yielding $-\tfrac14 k^{-3/2}$ and $|\omega''| = 8.75\,\mathrm{m^2\,s^{-1}}$.
+      - value: 3.5
         feedback: >-
-          $6.12\,\mathrm{cm}$ is **half** a wavelength ($\lambda/2$, the hot-spot spacing in a standing wave), not the full wavelength $\lambda = 12.2\,\mathrm{cm}$!
-      - value: 8.17
+          $3.5\,\mathrm{m\,s^{-1}} = \tfrac12\sqrt{g/k_0}$ is the first derivative $v_{\mathrm{g}} = \omega'(k_0)$, not the second derivative $|\omega''(k_0)|$! Differentiating once more gives $|\omega''| = v_{\mathrm{g}}/(2k_0) = 8.75\,\mathrm{m^2\,s^{-1}}$.
+      - value: 35
         feedback: >-
-          $8.17\,\mathrm{m^{-1}} = f/c$ inverted the formula (computing $1/\lambda$ instead of $\lambda$)! Dividing $c$ by $f$ gives $0.122\,\mathrm{m} = 12.2\,\mathrm{cm}$.
+          $35.0\,\mathrm{m^2\,s^{-1}} = \sqrt{g/k_0^3}$ omitted the coefficient $1/4$ from differentiating $k^{1/2}$ twice! Dividing by $4$ gives $8.75\,\mathrm{m^2\,s^{-1}}$.
 
   - id: Q-14.1-09
     type: twotier
     level: mid
     qualitative: true
-    objectives: [OBJ-14.1-3, OBJ-14.1-1]
+    objectives: [OBJ-14.1-4, OBJ-14.1-2]
     prompt: >-
-      Can a monochromatic plane electromagnetic wave $\mathbf{E}(\mathbf{r}, t) = \mathbf{E}_0\cos(\mathbf{k}\cdot\mathbf{r} - \omega t)$ propagating through charge-free vacuum possess a nonzero electric-field component parallel to $\mathbf{k}$ (a longitudinal component, like acoustic pressure waves in air)?
+      Two transform-limited Gaussian laser pulses at the same telecom wavelength ($\lambda_0 = 1550\,\mathrm{nm}$) are injected into the same single-mode optical fiber: Pulse 1 has initial duration $\sigma_t = 1\,\mathrm{ns}$, and Pulse 2 has initial duration $\sigma_t = 1\,\mathrm{ps}$ ($1000\times$ shorter). After propagating through $10\,\mathrm{km}$ of fiber, which pulse suffers dramatically greater relative temporal broadening?
     choices:
       - text: >-
-          No — a vacuum plane electromagnetic wave is strictly **transverse** ($\mathbf{k}\cdot\mathbf{E}_0 = 0$ and $\mathbf{k}\cdot\mathbf{B}_0 = 0$); neither $\mathbf{E}$ nor $\mathbf{B}$ can have any component along $\mathbf{k}$.
+          The $1\,\mathrm{ps}$ pulse — its dispersion length $L_D = 2\sigma_t^2/|\beta_2|$ is $10^6$ times shorter than that of the $1\,\mathrm{ns}$ pulse, so it spreads massively while the $1\,\mathrm{ns}$ pulse emerges virtually unchanged.
         correct: true
         feedback: >-
-          Right! Both $\mathbf{E}_0$ and $\mathbf{B}_0$ lie strictly in the 2-D plane perpendicular to $\mathbf{k}$ (leaving exactly two independent polarization directions, explored in Part VII!).
+          Right! With $|\beta_2| = 20\,\mathrm{ps^2\,km^{-1}}$, the $1\,\mathrm{ps}$ pulse has $L_D = 100\,\mathrm{m}$ (broadening $100\times$ over $10\,\mathrm{km}$!), whereas the $1\,\mathrm{ns}$ pulse has $L_D = 10^5\,\mathrm{km}$ and broadens by less than one part in $10^8$!
       - text: >-
-          Yes — just like sound waves in air, $\mathbf{E}$ can oscillate forward and backward along $\mathbf{k}$ while $\mathbf{B}$ oscillates perpendicularly.
+          The $1\,\mathrm{ns}$ pulse — because it starts $1000\times$ wider, it spans a larger stretch of glass and spreads far faster, whereas the ultra-short $1\,\mathrm{ps}$ pulse resists dispersion.
         feedback: >-
-          Acoustic waves in air have no divergence-free constraint on fluid velocity, whereas vacuum electromagnetic waves obey $\nabla\cdot\mathbf{E} = 0$, which strictly forbids any longitudinal component!
-        misconception: MC-em-waves-are-longitudinal
+          Exactly backwards! Because dispersion length scales as $L_D = 2\sigma_t^2/|\beta_2|$, the $1\,\mathrm{ps}$ pulse has a $1000\times$ broader spectrum and a **$10^6\times$ shorter** dispersion length, so it falls apart dramatically faster than the $1\,\mathrm{ns}$ pulse.
+        misconception: MC-short-pulse-resists-spreading
       - text: >-
-          Only at low radio frequencies; high-frequency visible light and X-rays become strictly transverse.
+          Both pulses undergo the exact same fractional broadening $\sigma_t(z)/\sigma_t$, because they travel through the same $10\,\mathrm{km}$ of fiber with the same dispersion parameter $|\beta_2|$.
         feedback: >-
-          Transversality ($\mathbf{k}\cdot\mathbf{E}_0 = 0$) holds identically at **every** nonzero wavenumber $|\mathbf{k}| > 0$, from long radio waves to gamma rays!
-        misconception: MC-em-waves-are-longitudinal
+          The fractional broadening $\sqrt{1 + (z/L_D)^2}$ depends on $L_D = 2\sigma_t^2/|\beta_2|$, which varies by a factor of $10^6$ between the two pulses!
     reasonPrompt: >-
-      Which vacuum Maxwell equation directly forbids any longitudinal electric-field component, and how?
+      Why does shortening a pulse by a factor of $1000$ shrink its dispersion length $L_D$ by a factor of $10^6$?
     reasons:
       - text: >-
-          Gauss's law in charge-free vacuum, $\nabla\cdot\mathbf{E} = 0$: replacing $\nabla \to \ii\mathbf{k}$ on the plane-wave ansatz yields $\ii(\mathbf{k}\cdot\mathbf{E}_0) = 0$, immediately forcing $\mathbf{E}_0 \perp \mathbf{k}$ (and $\nabla\cdot\mathbf{B} = 0$ identically forces $\mathbf{B}_0 \perp \mathbf{k}$).
+          By the Fourier bandwidth theorem ($\Delta\omega = 1/(2\sigma_t)$), a $1000\times$ shorter pulse carries a $1000\times$ broader frequency band (giving a $1000\times$ larger spread of group delays per kilometre), and that delay spread only has to reach a $1000\times$ smaller initial width $\sigma_t$ — combining to $1000 \times 1000 = 10^6$.
         correct: true
         feedback: >-
-          Exactly! In one line, $\nabla\cdot\mathbf{E} = 0$ kills the longitudinal component $\hat{\mathbf{k}}\cdot\mathbf{E}_0$, while Faraday's law locks $\mathbf{B}_0 = (\hat{\mathbf{k}}\times\mathbf{E}_0)/c$ perpendicular to both $\mathbf{k}$ and $\mathbf{E}_0$.
+          Exactly! Both halves of the $\sigma_t^2$ scaling are physical: half comes from $\Delta\omega \propto 1/\sigma_t$ (wider band $\implies$ faster spreading rate), and the other half comes from the smaller target width $\sigma_t$ that counts as "doubled".
       - text: >-
-          Only steady-state Ampère's law without displacement current forbids it, because static currents cannot flow along $\mathbf{k}$.
+          Because a $1\,\mathrm{ps}$ pulse carries $10^6$ times higher photon energy, triggering strong glass absorption that stretches the pulse.
         feedback: >-
-          Without displacement current there are no vacuum EM waves at all! It is Gauss's law $\nabla\cdot\mathbf{E} = 0$ that enforces $\mathbf{k}\cdot\mathbf{E}_0 = 0$.
+          Photon energy $hf$ depends only on carrier wavelength $\lambda_0 = 1550\,\mathrm{nm}$, which is identical for both pulses! The $10^6$ factor comes purely from linear Fourier bandwidth and quadratic dispersion.
       - text: >-
-          Because electric-field arrows are mechanical springs sticking sideways off a single ray line, so they cannot stretch forward along the ray.
+          Because the refractive index of silica glass jumps by $10^6$ whenever pulse durations fall below $1\,\mathrm{ns}$.
         feedback: >-
-          Electric-field arrows are not mechanical springs and do not live on a single line — transversality is a rigorous mathematical consequence of $\nabla\cdot\mathbf{E} = 0$ in charge-free space!
+          The glass dispersion parameter $|\beta_2|$ is identical for both pulses! What changes by $10^6$ is $\sigma_t^2$ in $L_D = 2\sigma_t^2/|\beta_2|$.
 
   - id: Q-14.1-10
     type: numeric
     level: mid
     objectives: [OBJ-14.1-4]
     prompt: >-
-      A vacuum plane electromagnetic wave has electric field
-      $$\mathbf{E}(\mathbf{r}, t) = E_0\,\hat{\mathbf{y}}\,\cos\!\left(3.0\,x + 4.0\,z - \omega t\right),$$
-      where $x$ and $z$ are in metres (so $k_x = 3.0\,\mathrm{rad\,m^{-1}}$ and $k_z = 4.0\,\mathrm{rad\,m^{-1}}$). Taking $c = 3.00 \times 10^8\,\mathrm{m\,s^{-1}}$, what angular frequency $\omega$ (in units of $10^9\,\mathrm{rad\,s^{-1}}$) is required by Maxwell's equations?
-    answer: 1.5
-    unit: 10^9 rad/s
+      A standard single-mode optical fiber at $\lambda_0 = 1550\,\mathrm{nm}$ has group-velocity dispersion parameter $|\beta_2| = 20\,\mathrm{ps^2\,km^{-1}}$ (where $\beta_2 = \mathrm{d}^2 k/\mathrm{d}\omega^2$). A transform-limited Gaussian laser pulse of initial RMS temporal intensity width $\sigma_t = 10\,\mathrm{ps}$ enters the fiber. What is its dispersion length $L_D = 2\sigma_t^2/|\beta_2|$ (in $\mathrm{km}$)?
+    answer: 10
+    unit: km
     tolerance: 0.03
     correctFeedback: >-
-      The 3-D wavevector $\mathbf{k} = (3.0\,\hat{\mathbf{x}} + 4.0\,\hat{\mathbf{z}})\,\mathrm{rad\,m^{-1}}$ has magnitude $|\mathbf{k}| = \sqrt{3.0^2 + 4.0^2} = 5.0\,\mathrm{rad\,m^{-1}}$. By the vacuum dispersion relation $\omega = c|\mathbf{k}|$, we get $\omega = (3.00 \times 10^8\,\mathrm{m\,s^{-1}})(5.0\,\mathrm{rad\,m^{-1}}) = 1.50 \times 10^9\,\mathrm{rad\,s^{-1}}$!
+      Substituting $\sigma_t = 10\,\mathrm{ps}$ and $|\beta_2| = 20\,\mathrm{ps^2\,km^{-1}}$ into $L_D = \dfrac{2\sigma_t^2}{|\beta_2|}$ gives $L_D = \dfrac{2(10\,\mathrm{ps})^2}{20\,\mathrm{ps^2\,km^{-1}}} = \dfrac{200\,\mathrm{ps^2}}{20\,\mathrm{ps^2\,km^{-1}}} = 10.0\,\mathrm{km}$ (at which the pulse broadens to $\sqrt{2}\times 10 \approx 14.1\,\mathrm{ps}$).
     wrongFeedback: >-
-      First find the magnitude of the 3-D wavevector $|\mathbf{k}| = \sqrt{k_x^2 + k_y^2 + k_z^2}$, then multiply by $c = 3.00 \times 10^8\,\mathrm{m\,s^{-1}}$ to get $\omega = c|\mathbf{k}|$ in units of $10^9\,\mathrm{rad\,s^{-1}}$.
+      Evaluate $L_D = \dfrac{2\sigma_t^2}{|\beta_2|}$ using $\sigma_t = 10\,\mathrm{ps}$ and $|\beta_2| = 20\,\mathrm{ps^2\,km^{-1}}$; notice that $\mathrm{ps^2}$ cancels cleanly to leave $\mathrm{km}$.
     commonWrong:
-      - value: 2.1
+      - value: 5
         feedback: >-
-          $2.1 \times 10^9\,\mathrm{rad\,s^{-1}}$ added $k_x + k_z = 7.0\,\mathrm{rad\,m^{-1}}$ linearly instead of computing the vector norm $|\mathbf{k}| = \sqrt{3.0^2 + 4.0^2} = 5.0\,\mathrm{rad\,m^{-1}}$! Multiplying $5.0$ by $c$ gives $1.50 \times 10^9\,\mathrm{rad\,s^{-1}}$.
-      - value: 1.2
+          $5.0\,\mathrm{km} = \sigma_t^2/|\beta_2|$ omits the factor of $2$ in $L_D = 2\sigma_t^2/|\beta_2|$! Including the factor of $2$ gives $10.0\,\mathrm{km}$.
+      - value: 1
         feedback: >-
-          $1.2 \times 10^9\,\mathrm{rad\,s^{-1}}$ used only $k_z = 4.0\,\mathrm{rad\,m^{-1}}$ and ignored $k_x = 3.0\,\mathrm{rad\,m^{-1}}$! With $|\mathbf{k}| = 5.0\,\mathrm{rad\,m^{-1}}$, $\omega = 1.50 \times 10^9\,\mathrm{rad\,s^{-1}}$.
-      - value: 0.239
+          $1.0\,\mathrm{km} = 2\sigma_t/|\beta_2|$ forgot to square $\sigma_t$! Squaring $\sigma_t = 10\,\mathrm{ps}$ gives $L_D = 2(100)/20 = 10.0\,\mathrm{km}$.
+      - value: 400
         feedback: >-
-          $0.239 \times 10^9\,\mathrm{Hz}$ ($239\,\mathrm{MHz}$) is the cyclic frequency $f = \omega/(2\pi)$, not the angular frequency $\omega = c|\mathbf{k}| = 1.50 \times 10^9\,\mathrm{rad\,s^{-1}}$!
+          $400$ multiplies $20 \times 20$ instead of dividing $2\sigma_t^2$ by $|\beta_2|$! Divide $200\,\mathrm{ps^2}$ by $20\,\mathrm{ps^2\,km^{-1}}$ to obtain $10.0\,\mathrm{km}$.
 
   - id: Q-14.1-11
     type: multi
     level: mid
     qualitative: true
-    objectives: [OBJ-14.1-3, OBJ-14.1-4]
+    objectives: [OBJ-14.1-3, OBJ-14.1-5]
     prompt: >-
-      Consider a monochromatic vacuum plane electromagnetic wave $\mathbf{E}(\mathbf{r}, t) = \mathbf{E}_0\cos(\mathbf{k}\cdot\mathbf{r} - \omega t)$ and $\mathbf{B}(\mathbf{r}, t) = \mathbf{B}_0\cos(\mathbf{k}\cdot\mathbf{r} - \omega t)$ with real, nonzero $\mathbf{E}_0$ and $\mathbf{B}_0$. Which of the following statements are **true**?
+      An arbitrary 1-D wave packet $\psi(x, 0)$ is evolved by the spectral propagator ($\mathrm{FFT} \to \times\,e^{-\ii\omega(k)t} \to \mathrm{IFFT}$), where $\omega(k)$ is strictly real for every $k$. Which of the following statements about this propagation are **true**?
     choices:
       - text: >-
-          $\mathbf{E}$ and $\mathbf{B}$ oscillate **in phase** everywhere (reaching their maxima and zeros simultaneously) with locked amplitudes $|\mathbf{B}_0| = |\mathbf{E}_0|/c$.
+          The magnitude spectrum $|A(k, t)| = |A(k, 0)|$ is conserved identically at every wavenumber $k$ and every time $t$.
         correct: true
         feedback: >-
-          True! Because $\mathbf{B}_0 = (\hat{\mathbf{k}}\times\mathbf{E}_0)/c$ has a strictly real, positive proportionality constant $1/c$, $\mathbf{E}$ and $\mathbf{B}$ oscillate together in phase with $|\mathbf{B}_0| = |\mathbf{E}_0|/c$.
+          True! Because $\omega(k)$ is real, $|e^{-\ii\omega(k)t}| = 1$ identically, so multiplying $A(k, 0)$ by $e^{-\ii\omega(k)t}$ rotates its complex phase without changing its magnitude at all.
       - text: >-
-          The triad $(\mathbf{E}, \mathbf{B}, \mathbf{k})$ is mutually orthogonal and strictly right-handed: $\mathbf{k}\cdot\mathbf{E}_0 = \mathbf{k}\cdot\mathbf{B}_0 = \mathbf{E}_0\cdot\mathbf{B}_0 = 0$ and $\mathbf{E}_0\times\mathbf{B}_0 \parallel +\hat{\mathbf{k}}$.
+          By Parseval's theorem, the total spatial $L^2$ norm $\int |\psi(x, t)|^2\,\mathrm{d}x$ is conserved identically even while the packet broadens and its peak falls.
         correct: true
         feedback: >-
-          True! Gauss's laws enforce transversality and Faraday's law enforces $\mathbf{B}_0 = (\hat{\mathbf{k}}\times\mathbf{E}_0)/c$, locking all three vectors into a rigid right-handed triad.
+          True! Parseval's theorem equates $\int |\psi(x, t)|^2\,\mathrm{d}x$ to $\tfrac{1}{2\pi}\int |A(k, t)|^2\,\mathrm{d}k$, which is strictly constant since $|A(k, t)|^2 = |A(k, 0)|^2$.
       - text: >-
-          Every point lying on a phase front $\mathbf{k}\cdot\mathbf{r} = \mathrm{const}$ experiences the exact same $\mathbf{E}(t)$ and $\mathbf{B}(t)$, and these infinite planes advance along $\hat{\mathbf{k}}$ at speed $c = \omega/|\mathbf{k}|$.
+          Because the discrete FFT enforces periodic boundary conditions across the simulation box, the spatial window must be wide enough that the spreading packet never wraps around from one boundary to the other.
         correct: true
         feedback: >-
-          True! Setting $\mathrm{d}(\mathbf{k}\cdot\mathbf{r} - \omega t) = 0$ along $\hat{\mathbf{k}}$ gives $\mathrm{d}r_\parallel/\mathrm{d}t = \omega/|\mathbf{k}| = c$, while moving perpendicular to $\mathbf{k}$ leaves $\mathbf{k}\cdot\mathbf{r}$ unchanged.
+          True! Periodic wrap-around is the primary numerical failure mode of FFT spectral propagation; keeping the box wide and $\Delta x$ fine enough to resolve the chirped carrier avoids both wrap-around and Nyquist aliasing.
       - text: >-
-          The arrows drawn for $\mathbf{E}$ represent physical sideways displacements of ether particles along a single ray line, so the wave vanishes off that line.
+          When the packet's peak amplitude $|\psi_{\max}(t)|$ drops to half its initial value, half of the pulse's energy has been dissipated into the medium.
         correct: false
         feedback: >-
-          False! Nothing material displaces sideways, there is no ether, and the arrows represent field values ($\mathrm{V\,m^{-1}}$) occupying every point of 3-D space uniformly across each phase plane!
-        misconception: MC-em-wave-on-a-line
+          False! In lossless dispersion (real $\omega(k)$), zero energy is dissipated — $|\psi_{\max}|$ drops to half only when the pulse has widened by a factor of $4$, conserving $|\psi_{\max}|^2\sigma(t)$ identically.
+        misconception: MC-spreading-is-damping
 
   - id: Q-14.1-12
     type: rank
     level: mid
     qualitative: true
-    objectives: [OBJ-14.1-5]
+    objectives: [OBJ-14.1-4, OBJ-14.1-2]
     prompt: >-
-      Four monochromatic electromagnetic waves propagate through vacuum ($c = 3.00 \times 10^8\,\mathrm{m\,s^{-1}}$), each specified by a different parameter along $\omega = c|\mathbf{k}|$. Rank the four waves by their **wavelength $\lambda$** from **longest** to **shortest**, tying any waves with the exact same wavelength.
+      Four transform-limited Gaussian wave packets are launched at $t = 0$ with the given initial RMS widths $\sigma_0$ and dispersion curvatures $|\omega''(k_0)|$. Rank the four packets by their characteristic dispersion time $\tau = 2\sigma_0^2/|\omega''(k_0)|$ from **longest** (slowest to spread) to **shortest** (fastest to spread), tying any packets with the exact same $\tau$.
     items:
-      - id: w1
+      - id: p1
         label: >-
-          FM radio wave with cyclic frequency $f = 100\,\mathrm{MHz}$
-      - id: w2
+          $\sigma_0 = 4.0\,\mathrm{m}$, $|\omega''(k_0)| = 2.0\,\mathrm{m^2\,s^{-1}}$
+      - id: p2
         label: >-
-          Green laser beam with wavenumber $k = 4\pi \times 10^6\,\mathrm{rad\,m^{-1}}$
-      - id: w3
+          $\sigma_0 = 2.0\,\mathrm{m}$, $|\omega''(k_0)| = 0.50\,\mathrm{m^2\,s^{-1}}$
+      - id: p3
         label: >-
-          Visible wave with angular frequency $\omega = 1.2\pi \times 10^{15}\,\mathrm{rad\,s^{-1}}$
-      - id: w4
+          $\sigma_0 = 2.0\,\mathrm{m}$, $|\omega''(k_0)| = 2.0\,\mathrm{m^2\,s^{-1}}$
+      - id: p4
         label: >-
-          Medical X-ray with cyclic frequency $f = 3.0 \times 10^{18}\,\mathrm{Hz}$
+          $\sigma_0 = 1.0\,\mathrm{m}$, $|\omega''(k_0)| = 1.0\,\mathrm{m^2\,s^{-1}}$
     order:
-      - w1
-      - [w2, w3]
-      - w4
+      - [p1, p2]
+      - p3
+      - p4
     correctFeedback: >-
-      Exact! Converting all four to wavelength via $\omega = ck$ and $\lambda = 2\pi/k = c/f$: `w1` gives $\lambda = 3.00\,\mathrm{m}$; `w2` gives $\lambda = 2\pi/(4\pi\times 10^6) = 500\,\mathrm{nm}$ and `w3` gives $k = \omega/c = 4\pi\times 10^6\,\mathrm{rad\,m^{-1}} \implies \lambda = 500\,\mathrm{nm}$ (exact tie!); and `w4` gives $\lambda = 0.10\,\mathrm{nm}$ — spanning over 10 decades while all four share the exact same vacuum speed $c$!
+      Exact! Evaluating $\tau = 2\sigma_0^2/|\omega''(k_0)|$: `p1` gives $2(16)/2.0 = 16\,\mathrm{s}$ and `p2` gives $2(4)/0.50 = 16\,\mathrm{s}$ (exact tie at the top — doubling $\sigma_0$ offsets $4\times$ stronger curvature!), followed by `p3` ($2(4)/2.0 = 4\,\mathrm{s}$) and `p4` ($2(1)/1.0 = 2\,\mathrm{s}$).
     wrongFeedback: >-
-      Convert every wave to its wavelength $\lambda$ using $\lambda = c/f = 2\pi/k = 2\pi c/\omega$ (with $c = 3.00 \times 10^8\,\mathrm{m\,s^{-1}}$), and check carefully for a tie in the visible band!
+      Compute $\tau = 2\sigma_0^2/|\omega''(k_0)|$ for each packet — remember that $\sigma_0$ enters **squared**, so doubling $\sigma_0$ raises $\tau$ by $4\times$!
 
   - id: Q-14.1-13
     type: twotier
     level: mid
     qualitative: true
-    objectives: [OBJ-14.1-5, OBJ-14.1-4]
+    objectives: [OBJ-14.1-5, OBJ-14.1-2]
     prompt: >-
-      A distant cosmic explosion $10{,}000$ light-years away simultaneously emits a flash of hard X-rays ($\lambda = 0.05\,\mathrm{nm}$), green visible light ($\lambda = 500\,\mathrm{nm}$), and radio waves ($\lambda = 21\,\mathrm{cm}$) across intergalactic vacuum toward Earth. Ignoring any sparse intervening matter, which signal reaches Earth first?
+      An initially unchirped Gaussian wave packet centred at $k_0$ propagates in a medium with **positive** dispersion curvature $\omega''(k_0) = \mathrm{d}v_{\mathrm{g}}/\mathrm{d}k > 0$ (such as a flexural rod $\omega = \alpha k^2$ or capillary ripples $\omega \propto k^{3/2}$). At late times ($t \gg \tau$), how are the local spatial wavenumbers $k_{\mathrm{loc}}(x)$ sorted across the broadened packet?
     choices:
       - text: >-
-          All three bands arrive **simultaneously**, because every electromagnetic wave travels through vacuum at the exact same speed $c = 1/\sqrt{\mu_0\varepsilon_0}$.
+          **Up-chirped in space:** higher wavenumbers (shorter wavelengths) lead at the **front** (leading edge), while lower wavenumbers (longer wavelengths) lag at the **rear** (trailing edge).
         correct: true
         feedback: >-
-          Right! Across 20+ decades of frequency, empty space is strictly nondispersive: X-rays, visible light, and radio waves cross $10{,}000$ light-years in lockstep at speed $c$!
+          Right! From the chirped Gaussian phase, $k_{\mathrm{loc}}(x, t) = k_0 + \dfrac{\operatorname{sgn}(\omega'')(t/\tau)}{2\sigma(t)^2}(x - v_{\mathrm{g}} t)$. For $\omega'' > 0$, $k_{\mathrm{loc}} > k_0$ at the front ($x - v_{\mathrm{g}} t > 0$) and $k_{\mathrm{loc}} < k_0$ at the rear ($x - v_{\mathrm{g}} t < 0$).
       - text: >-
-          Hard X-rays arrive first, visible light second, and radio waves last, because higher-frequency waves travel faster through vacuum.
+          **Down-chirped in space:** lower wavenumbers (longer wavelengths) lead at the front, while higher wavenumbers (shorter wavelengths) lag at the rear.
         feedback: >-
-          Higher frequency changes photon energy and wavelength, **never** vacuum speed! All three bands obey $\omega = c|\mathbf{k}|$ with the exact same constant speed $c$.
-        misconception: MC-spectrum-changes-speed
+          That is what happens when $\omega''(k_0) < 0$ (such as deep-water gravity waves or a mass-spring lattice)! Here $\omega''(k_0) > 0$, so shorter wavelengths travel **faster** and lead at the front.
       - text: >-
-          Radio waves arrive first and hard X-rays arrive last, because longer wavelengths glide through empty space faster than short wavelengths.
+          The local wavenumber stays fixed at $k_0$ everywhere inside the packet, because dispersion only damps the envelope amplitude without sorting wavelengths.
         feedback: >-
-          Longer wavelengths outrun shorter ones on deep water ($\omega = \sqrt{gk}$), **not** in vacuum! Empty space obeys $\omega = c|\mathbf{k}|$, giving identical speed $c$ for every wavelength.
-        misconception: MC-spectrum-changes-speed
+          Dispersion is a **wavelength-sorting machine**, not damping! Whenever $\omega''(k_0) \ne 0$, different $k$-components separate spatially to form a linear frequency chirp across the broadened pulse.
+        misconception: MC-spreading-is-damping
     reasonPrompt: >-
-      Why does the vacuum wave equation guarantee the exact same propagation speed for radio, visible, and X-ray radiation?
+      Why does the sign of $\omega''(k_0)$ uniquely determine which wavelengths lead at the front of the dispersed packet?
     reasons:
       - text: >-
-          Substituting plane waves into $\nabla^2\mathbf{E} = \mu_0\varepsilon_0\,\partial_t^2\mathbf{E}$ forces the strictly linear, nondispersive relation $\omega = c|\mathbf{k}|$, so $v_{\mathrm{p}} = \omega/|\mathbf{k}| = v_{\mathrm{g}} = \mathrm{d}\omega/\mathrm{d}|\mathbf{k}| = c = 1/\sqrt{\mu_0\varepsilon_0}$ is identical at every frequency.
+          Because $\omega''(k_0) = \mathrm{d}v_{\mathrm{g}}/\mathrm{d}k > 0$ means components with larger $k > k_0$ have a larger group velocity $v_{\mathrm{g}}(k) > v_{\mathrm{g}}(k_0)$ and pull ahead to the leading edge, while smaller $k < k_0$ travel slower and fall behind to the trailing edge.
         correct: true
         feedback: >-
-          Exactly! Because $\omega(k) = ck$ is a straight line through the origin ($\omega''(k) = 0$), phase velocity and group velocity both equal $c$ across the entire electromagnetic spectrum.
+          Exactly! In the late-time limit, each spectral component $k$ arrives at $x - v_{\mathrm{g}}(k_0)t \approx \omega''(k_0)(k - k_0)t$, so the sign of $\omega''(k_0)$ directly dictates the spatial ordering of wavelengths.
       - text: >-
-          Because gravity pulls X-rays back to match the speed of radio waves across intergalactic space.
+          Because $\omega''(k_0) > 0$ makes the phase velocity negative for $k < k_0$, sending long wavelengths backward.
         feedback: >-
-          No gravity is needed — vacuum Maxwell's equations alone fix $\omega = c|\mathbf{k}|$ identically for every frequency!
+          Both $v_{\mathrm{p}}$ and $v_{\mathrm{g}}$ are positive here! Long wavelengths still travel forward — they simply move slightly **slower** than $v_{\mathrm{g}}(k_0)$ and lag behind the centre of the packet.
       - text: >-
-          Because once any electromagnetic wave leaves its source, its wavelength stretches to one universal vacuum wavelength.
+          Because shorter wavelengths carry more energy and therefore outrun longer wavelengths in every dispersive medium regardless of $\omega''(k_0)$.
         feedback: >-
-          Radio ($\sim 21\,\mathrm{cm}$), visible ($\sim 500\,\mathrm{nm}$), and X-ray ($\sim 0.05\,\mathrm{nm}$) keep their vastly different wavelengths throughout flight — what they share is speed $c$!
+          On deep water ($\omega = \sqrt{gk}$, $\omega'' < 0$), **longer** wavelengths outrun shorter ones! Only the sign of $\omega''(k_0) = \mathrm{d}v_{\mathrm{g}}/\mathrm{d}k$ decides who wins the race.
 
   - id: Q-14.1-14
     type: numeric
     level: mid
-    objectives: [OBJ-14.1-2]
+    objectives: [OBJ-14.1-2, OBJ-14.1-5]
     prompt: >-
-      In a modern tabletop Weber–Kohlrausch laboratory, students independently measure $\varepsilon_0$ to a fractional uncertainty of $\sigma_{\varepsilon}/\varepsilon_0 = 2.4\%$ (from a parallel-plate capacitor) and $\mu_0$ to $\sigma_{\mu}/\mu_0 = 1.8\%$ (from parallel current-carrying coils). Using $c = (\mu_0\varepsilon_0)^{-1/2}$ and quadrature propagation of independent uncertainties, what is the resulting fractional uncertainty $\sigma_c/c$ in the inferred speed of light (in $\%$)?
-    answer: 1.5
-    unit: '%'
+      A Gaussian wave packet in a lossless dispersive medium starts at $t = 0$ with peak intensity $I_0 = 130\,\mathrm{W\,m^{-2}}$ and has dispersion time $\tau = 5.0\,\mathrm{s}$. Using norm conservation $I_{\max}(t)\,\sigma(t) = I_0\,\sigma_0$ together with $\sigma(t) = \sigma_0\sqrt{1 + (t/\tau)^2}$, what is its peak intensity $I_{\max}(t)$ at $t = 12.0\,\mathrm{s}$ (in $\mathrm{W\,m^{-2}}$)?
+    answer: 50
+    unit: W/m^2
     tolerance: 0.03
     correctFeedback: >-
-      From $c = \mu_0^{-1/2}\varepsilon_0^{-1/2}$, independent fractional uncertainties propagate as $\dfrac{\sigma_c}{c} = \dfrac{1}{2}\sqrt{\left(\dfrac{\sigma_{\mu}}{\mu_0}\right)^2 + \left(\dfrac{\sigma_{\varepsilon}}{\varepsilon_0}\right)^2} = \dfrac{1}{2}\sqrt{(1.8\%)^2 + (2.4\%)^2} = \dfrac{3.0\%}{2} = 1.5\%$ — the square root cuts the combined fractional error in half!
+      At $t = 12.0\,\mathrm{s}$ with $\tau = 5.0\,\mathrm{s}$, the width factor is $\dfrac{\sigma(t)}{\sigma_0} = \sqrt{1 + \left(\dfrac{12}{5}\right)^2} = \sqrt{\dfrac{169}{25}} = \dfrac{13}{5} = 2.60$. By norm conservation $I_{\max}(t)\,\sigma(t) = I_0\,\sigma_0$, the peak intensity drops by that exact same factor: $I_{\max}(12\,\mathrm{s}) = \dfrac{130\,\mathrm{W\,m^{-2}}}{2.60} = 50.0\,\mathrm{W\,m^{-2}}$!
     wrongFeedback: >-
-      For $c = (\mu_0\varepsilon_0)^{-1/2}$, apply $\dfrac{\sigma_c}{c} = \dfrac{1}{2}\sqrt{(\sigma_\mu/\mu_0)^2 + (\sigma_\varepsilon/\varepsilon_0)^2}$ (remembering both quadrature addition and the factor of $1/2$ from the exponent $-1/2$).
+      First compute the broadening ratio $\sigma(t)/\sigma_0 = \sqrt{1 + (t/\tau)^2}$, then divide $I_0 = 130\,\mathrm{W\,m^{-2}}$ by $\sigma(t)/\sigma_0$ so that $I_{\max}(t)\,\sigma(t) = I_0\,\sigma_0$ is conserved.
     commonWrong:
-      - value: 3
+      - value: 19.2
         feedback: >-
-          $3.0\% = \sqrt{(1.8\%)^2 + (2.4\%)^2}$ omitted the factor of $1/2$ from the exponent $-1/2$ in $c = (\mu_0\varepsilon_0)^{-1/2}$! Dividing by $2$ gives $1.5\%$.
-      - value: 2.1
+          $19.2\,\mathrm{W\,m^{-2}} = 130/(2.60)^2$ divides by $(\sigma/\sigma_0)^2$ instead of $\sigma/\sigma_0$! In 1-D, the area under the Gaussian intensity profile is $\sqrt{2\pi}\,I_{\max}\sigma$, so $I_{\max} \propto \sigma^{-1}$, giving $130/2.60 = 50.0\,\mathrm{W\,m^{-2}}$.
+      - value: 80.6
         feedback: >-
-          $2.1\% = \tfrac12(2.4\% + 1.8\%)$ added the two independent uncertainties linearly instead of in quadrature! Combining $\sqrt{1.8^2 + 2.4^2} = 3.0\%$ and dividing by $2$ gives $1.5\%$.
-      - value: 4.2
+          $80.6 = 130/\sqrt{2.60}$ uses the scaling of the **field amplitude** $A_{\max} \propto \sigma^{-1/2}$ rather than the **intensity** $I_{\max} = A_{\max}^2 \propto \sigma^{-1}$! Dividing by $2.60$ gives $50.0\,\mathrm{W\,m^{-2}}$.
+      - value: 130
         feedback: >-
-          $4.2\% = 2.4\% + 1.8\%$ added the uncertainties linearly **and** forgot the factor of $1/2$! Quadrature propagation with the $1/2$ factor gives $1.5\%$.
+          If $I_{\max}$ stayed at $130\,\mathrm{W\,m^{-2}}$ while the pulse widened by $2.60\times$, the total energy would grow by $2.60\times$! Norm conservation requires $I_{\max} = 130/2.60 = 50.0\,\mathrm{W\,m^{-2}}$.
 
   - id: Q-14.1-15
     type: numeric
     level: mid
-    objectives: [OBJ-14.1-3]
+    objectives: [OBJ-14.1-1, OBJ-14.1-3]
     prompt: >-
-      A monochromatic vacuum plane electromagnetic wave propagates along the oblique unit vector $\hat{\mathbf{k}} = \tfrac{3}{5}\hat{\mathbf{x}} + \tfrac{4}{5}\hat{\mathbf{z}}$ with real electric-field amplitude $\mathbf{E}_0 = (600\,\mathrm{V\,m^{-1}})\,\hat{\mathbf{y}}$ (take $c = 3.00 \times 10^8\,\mathrm{m\,s^{-1}}$). Using $\mathbf{B}_0 = (\hat{\mathbf{k}}\times\mathbf{E}_0)/c$, compute the $x$-component $B_{0x}$ of the magnetic-field amplitude (in $\mu\mathrm{T}$, including its sign).
-    answer: -1.6
-    unit: μT
+      A 1-D monatomic mass-spring lattice with spacing $a = 0.25\,\mathrm{m}$ and maximum frequency $\omega_{\max} = 80\,\mathrm{rad\,s^{-1}}$ obeys $\omega(k) = \omega_{\max}\sin(ka/2)$ for $0 < k \le \pi/a$. What is the magnitude of its group-velocity dispersion $|\omega''(k_0)|$ (in $\mathrm{m^2\,s^{-1}}$) at the Brillouin-zone edge $k_0 = \pi/a$?
+    answer: 1.25
+    unit: m^2/s
     tolerance: 0.03
     correctFeedback: >-
-      Evaluating the cross product: $\hat{\mathbf{k}}\times\hat{\mathbf{y}} = \tfrac{3}{5}(\hat{\mathbf{x}}\times\hat{\mathbf{y}}) + \tfrac{4}{5}(\hat{\mathbf{z}}\times\hat{\mathbf{y}}) = -\tfrac{4}{5}\hat{\mathbf{x}} + \tfrac{3}{5}\hat{\mathbf{z}}$. With $E_0/c = 600/(3.00 \times 10^8) = 2.00\,\mu\mathrm{T}$, we get $\mathbf{B}_0 = (-1.60\,\hat{\mathbf{x}} + 1.20\,\hat{\mathbf{z}})\,\mu\mathrm{T}$, so $B_{0x} = -1.60\,\mu\mathrm{T}$!
+      Differentiating $\omega(k) = \omega_{\max}\sin(ka/2)$ twice gives $\omega'(k) = \tfrac12 a\omega_{\max}\cos(ka/2)$ and $\omega''(k) = -\tfrac14 a^2\omega_{\max}\sin(ka/2)$. At the zone edge $k_0 = \pi/a$, $\sin(\pi/2) = 1$, so $|\omega''(\pi/a)| = \dfrac{a^2\omega_{\max}}{4} = \dfrac{(0.25)^2(80)}{4} = 1.25\,\mathrm{m^2\,s^{-1}}$ — notice that even though $v_{\mathrm{g}}(\pi/a) = 0$ (the packet stands still), the curvature $|\omega''|$ is at its **maximum**, so the packet spreads in place!
     wrongFeedback: >-
-      Compute $\hat{\mathbf{k}}\times\mathbf{E}_0$ using $\hat{\mathbf{x}}\times\hat{\mathbf{y}} = +\hat{\mathbf{z}}$ and $\hat{\mathbf{z}}\times\hat{\mathbf{y}} = -\hat{\mathbf{x}}$, divide by $c = 3.00 \times 10^8\,\mathrm{m\,s^{-1}}$, and read off the $x$-component in $\mu\mathrm{T}$ (including its minus sign!).
+      Differentiate $\omega(k) = \omega_{\max}\sin(ka/2)$ twice using the chain rule to obtain $|\omega''(k)| = \tfrac14 a^2\omega_{\max}|\sin(ka/2)|$, then evaluate at $k_0 = \pi/a$.
     commonWrong:
-      - value: 1.6
+      - value: 0
         feedback: >-
-          $+1.60\,\mu\mathrm{T}$ has the opposite sign (from computing $\mathbf{E}_0\times\hat{\mathbf{k}}$ instead of $\hat{\mathbf{k}}\times\mathbf{E}_0$)! Since $\hat{\mathbf{z}}\times\hat{\mathbf{y}} = -\hat{\mathbf{x}}$, $B_{0x} = -1.60\,\mu\mathrm{T}$.
-      - value: 1.2
+          $0$ is the **group velocity** $v_{\mathrm{g}} = \omega'(\pi/a) = \tfrac12 a\omega_{\max}\cos(\pi/2) = 0$, not the second derivative $\omega''(\pi/a)$! At the top of the sine arch, the slope is zero while the curvature $|\omega''(\pi/a)| = \tfrac14 a^2\omega_{\max} = 1.25\,\mathrm{m^2\,s^{-1}}$ is maximal!
+      - value: 5
         feedback: >-
-          $+1.20\,\mu\mathrm{T}$ is the **$z$-component** $B_{0z} = \tfrac{3}{5}(2.00\,\mu\mathrm{T})$, not the $x$-component $B_{0x} = -\tfrac{4}{5}(2.00\,\mu\mathrm{T}) = -1.60\,\mu\mathrm{T}$!
-      - value: 2
+          $5.0\,\mathrm{m^2\,s^{-1}} = a^2\omega_{\max}$ forgot the factor $(1/2)^2 = 1/4$ from differentiating $ka/2$ twice! Dividing by $4$ gives $1.25\,\mathrm{m^2\,s^{-1}}$.
+      - value: 10
         feedback: >-
-          $2.00\,\mu\mathrm{T}$ is the total magnitude $|\mathbf{B}_0| = E_0/c$! Projecting onto the $x$-axis via $\hat{\mathbf{k}}\times\hat{\mathbf{y}} = -\tfrac{4}{5}\hat{\mathbf{x}} + \tfrac{3}{5}\hat{\mathbf{z}}$ gives $B_{0x} = -1.60\,\mu\mathrm{T}$.
+          $10\,\mathrm{m\,s^{-1}} = \tfrac12 a\omega_{\max}$ is the long-wavelength sound speed $v_0 = \omega'(0)$, not $|\omega''(\pi/a)|$! Differentiating twice gives $1.25\,\mathrm{m^2\,s^{-1}}$.
 
   - id: Q-14.1-16
     type: numeric
     level: bagrut
-    objectives: [OBJ-14.1-4, OBJ-14.1-5]
+    objectives: [OBJ-14.1-2, OBJ-14.1-4]
     prompt: >-
-      In a kitchen replication of Hertz's 1887 standing-wave experiment, a student removes the turntable from a $f = 2.45\,\mathrm{GHz}$ microwave oven and heats a chocolate bar until melted hot spots appear at adjacent electric-field antinodes, measured to be $d = 6.10\,\mathrm{cm}$ apart. What speed of light $c_{\mathrm{exp}}$ (in units of $10^8\,\mathrm{m\,s^{-1}}$) does this experiment measure?
-    answer: 2.99
-    unit: 10^8 m/s
+      A transform-limited Gaussian wave packet propagates in a quadratically dispersive medium with curvature $|\omega''(k_0)| = 1.60\,\mathrm{m^2\,s^{-1}}$. At late times ($t \gg \tau$), its RMS width grows asymptotically linearly as $\sigma(t) \approx v_{\mathrm{spread}}\,t$. If the measured late-time spreading rate is $v_{\mathrm{spread}} = 0.80\,\mathrm{m\,s^{-1}}$, what was the packet's initial RMS width $\sigma_0$ (in $\mathrm{m}$)?
+    answer: 1
+    unit: m
     tolerance: 0.03
     correctFeedback: >-
-      Adjacent standing-wave antinodes sit half a wavelength apart ($d = \lambda/2$), so $\lambda = 2d = 2(0.0610\,\mathrm{m}) = 0.1220\,\mathrm{m}$. Multiplying by $f = 2.45 \times 10^9\,\mathrm{Hz}$ yields $c_{\mathrm{exp}} = f\lambda = 2fd = 2.989 \times 10^8 \approx 2.99 \times 10^8\,\mathrm{m\,s^{-1}}$ — within $0.3\%$ of $c$!
+      For $t \gg \tau$, $\sigma(t) = \sigma_0\sqrt{1 + (t/\tau)^2} \approx \dfrac{\sigma_0}{\tau}\,t$, where $\tau = \dfrac{2\sigma_0^2}{|\omega''(k_0)|}$. Therefore the asymptotic spreading rate is $v_{\mathrm{spread}} = \dfrac{\sigma_0}{\tau} = \dfrac{|\omega''(k_0)|}{2\sigma_0} = |\omega''(k_0)|\,\Delta k$ (inversely proportional to $\sigma_0$!). Solving for $\sigma_0$ gives $\sigma_0 = \dfrac{|\omega''(k_0)|}{2 v_{\mathrm{spread}}} = \dfrac{1.60}{2(0.80)} = 1.00\,\mathrm{m}$ (with $\tau = 1.25\,\mathrm{s}$).
     wrongFeedback: >-
-      Remember that adjacent standing-wave antinodes are separated by $d = \lambda/2$ (not $\lambda$), so $c_{\mathrm{exp}} = 2fd$ with $d$ converted to metres.
+      Take the $t \gg \tau$ limit of $\sigma(t) = \sigma_0\sqrt{1 + (t/\tau)^2}$ with $\tau = 2\sigma_0^2/|\omega''(k_0)|$ to find $v_{\mathrm{spread}} = |\omega''(k_0)|/(2\sigma_0)$, then solve for $\sigma_0$.
     commonWrong:
-      - value: 1.49
+      - value: 2
         feedback: >-
-          $1.49 \times 10^8\,\mathrm{m\,s^{-1}} = f d$ mistook the hot-spot spacing $d = \lambda/2$ for a full wavelength $\lambda$! Doubling gives $c_{\mathrm{exp}} = 2fd = 2.99 \times 10^8\,\mathrm{m\,s^{-1}}$.
-      - value: 5.98
+          $2.0\,\mathrm{m} = |\omega''|/v_{\mathrm{spread}}$ omits the factor of $2$ in the denominator! Since $\tau = 2\sigma_0^2/|\omega''|$, $v_{\mathrm{spread}} = |\omega''|/(2\sigma_0)$, giving $\sigma_0 = 1.00\,\mathrm{m}$.
+      - value: 0.5
         feedback: >-
-          $5.98 \times 10^8\,\mathrm{m\,s^{-1}} = 4fd$ multiplied $d$ by $4$ instead of $2$! Since adjacent antinodes are $\lambda/2$ apart, $\lambda = 2d$ and $c_{\mathrm{exp}} = 2.99 \times 10^8\,\mathrm{m\,s^{-1}}$.
-      - value: 299
+          $0.50\,\mathrm{m}$ divides by $2$ twice! Solving $0.80 = 1.60/(2\sigma_0)$ gives $\sigma_0 = 1.60/1.60 = 1.00\,\mathrm{m}$.
+      - value: 1.25
         feedback: >-
-          $299$ forgot to convert $d = 6.10\,\mathrm{cm}$ to metres ($0.0610\,\mathrm{m}$)! Converting to metres gives $2.99 \times 10^8\,\mathrm{m\,s^{-1}}$.
+          $1.25\,\mathrm{s}$ is the dispersion time $\tau = 2\sigma_0^2/|\omega''|$, not the initial width $\sigma_0 = 1.00\,\mathrm{m}$!
 
   - id: Q-14.1-17
     type: numeric
     level: bagrut
-    objectives: [OBJ-14.1-4]
+    objectives: [OBJ-14.1-1, OBJ-14.1-5]
     prompt: >-
-      A vacuum plane electromagnetic wave has 3-D wavevector $\mathbf{k} = (3.0\,\hat{\mathbf{x}} + 4.0\,\hat{\mathbf{z}})\,\mathrm{rad\,m^{-1}}$. Probe 1 sits at the origin $\mathbf{r}_1 = (0, 0, 0)$, and Probe 2 sits at $\mathbf{r}_2 = (0.80\,\mathrm{m}, 2.00\,\mathrm{m}, 0.15\,\mathrm{m})$. What is the magnitude of the spatial phase difference $|\Delta\phi| = |\mathbf{k}\cdot(\mathbf{r}_2 - \mathbf{r}_1)|$ between the two probes (in $\mathrm{rad}$)?
-    answer: 3
-    unit: rad
+      A lightning discharge launches a broadband radio whistler obeying $\omega(k) = \alpha k^2$ ($\alpha > 0$) along a geomagnetic field line of fixed length $D$, so that $v_{\mathrm{g}}(f) = 2\sqrt{2\pi\alpha f}$ and the arrival time scales as $t(f) = D/v_{\mathrm{g}}(f) \propto f^{-1/2}$. If the $f_1 = 9.0\,\mathrm{kHz}$ component arrives $t_1 = 0.40\,\mathrm{s}$ after the lightning stroke, how many seconds after the stroke does the $f_2 = 1.0\,\mathrm{kHz}$ component arrive (in $\mathrm{s}$)?
+    answer: 1.2
+    unit: s
     tolerance: 0.03
     correctFeedback: >-
-      Evaluating the dot product directly: $\Delta\phi = \mathbf{k}\cdot\mathbf{r}_2 = (3.0)(0.80) + (0)(2.00) + (4.0)(0.15) = 2.40 + 0 + 0.60 = 3.00\,\mathrm{rad}$! Notice that the $2.00\,\mathrm{m}$ shift along $y$ lies completely within a phase front ($k_y = 0$) and contributes zero phase difference.
+      Because $t(f) \propto f^{-1/2}$, taking the ratio between the two frequencies gives $\dfrac{t_2}{t_1} = \sqrt{\dfrac{f_1}{f_2}} = \sqrt{\dfrac{9.0\,\mathrm{kHz}}{1.0\,\mathrm{kHz}}} = 3.0$, so $t_2 = 3.0(0.40\,\mathrm{s}) = 1.20\,\mathrm{s}$ ($0.80\,\mathrm{s}$ after the $9.0\,\mathrm{kHz}$ component — producing the audible descending whistle!).
     wrongFeedback: >-
-      Take the 3-D dot product $\Delta\phi = \mathbf{k}\cdot(\mathbf{r}_2 - \mathbf{r}_1) = k_x x_2 + k_y y_2 + k_z z_2$ — remember that displacement perpendicular to $\mathbf{k}$ adds zero phase!
+      Use the whistler scaling $t(f) \propto f^{-1/2}$, so $\dfrac{t_2}{t_1} = \sqrt{\dfrac{f_1}{f_2}}$.
     commonWrong:
-      - value: 10.8
+      - value: 3.6
         feedback: >-
-          $10.8\,\mathrm{rad} = |\mathbf{k}|\,|\mathbf{r}_2|$ multiplied the full lengths instead of taking the dot product $\mathbf{k}\cdot\mathbf{r}_2$! Displacement along $y$ (perpendicular to $\mathbf{k}$) contributes zero phase, leaving $\Delta\phi = 3.00\,\mathrm{rad}$.
-      - value: 4.07
+          $3.6\,\mathrm{s} = 0.40 \times (9.0/1.0)$ assumed $t \propto 1/f$ instead of $t \propto 1/\sqrt{f}$! Because $v_{\mathrm{g}} \propto \sqrt{f}$, taking the square root gives $t_2 = 3(0.40) = 1.20\,\mathrm{s}$.
+      - value: 0.133
         feedback: >-
-          $4.07\,\mathrm{rad} = |\mathbf{k}|\sqrt{x_2^2 + z_2^2}$ ignored the angle between $(x_2, z_2)$ and $(k_x, k_z)$! Taking the exact dot product $k_x x_2 + k_z z_2$ gives $2.40 + 0.60 = 3.00\,\mathrm{rad}$.
-      - value: 2.4
+          $0.133\,\mathrm{s} = 0.40/3$ inverted the ratio! Under $\omega = \alpha k^2$, **higher** frequencies travel faster, so the lower frequency $1.0\,\mathrm{kHz}$ arrives **later** at $t_2 = 1.20\,\mathrm{s}$.
+      - value: 0.4
         feedback: >-
-          $2.40\,\mathrm{rad} = k_x x_2$ omitted the $z$-contribution $k_z z_2 = (4.0)(0.15) = 0.60\,\mathrm{rad}$! Adding both gives $3.00\,\mathrm{rad}$.
+          $0.40\,\mathrm{s}$ assumes all frequencies travel at the same speed (nondispersive)! Under $\omega = \alpha k^2$, $v_{\mathrm{g}} \propto \sqrt{f}$ sorts frequencies strongly, delaying $1.0\,\mathrm{kHz}$ to $1.20\,\mathrm{s}$.
+        misconception: MC-vg-equals-vp-everywhere
 
   - id: Q-14.1-18
     type: mc
     level: bagrut
     qualitative: true
-    objectives: [OBJ-14.1-1, OBJ-14.1-3]
+    objectives: [OBJ-14.1-3, OBJ-14.1-1]
     prompt: >-
-      Starting from a transverse monochromatic plane wave ($\mathbf{k}\cdot\mathbf{E}_0 = 0$) whose magnetic amplitude is fixed by Faraday's law as $\mathbf{B}_0 = (\mathbf{k}\times\mathbf{E}_0)/\omega$, you substitute $\mathbf{B}_0$ into the vacuum Ampère–Maxwell law $\nabla\times\mathbf{B} = \mu_0\varepsilon_0\,\partial_t\mathbf{E}$ ($\ii\mathbf{k}\times\mathbf{B}_0 = -\ii\omega\mu_0\varepsilon_0\mathbf{E}_0$). What vector simplification closes the loop, and what relation does it force?
+      Using the FFT spectral propagator ($\mathrm{FFT} \to \times\,e^{-\ii\omega(k)t} \to \mathrm{IFFT}$), a student evolves a Gaussian packet under the exact lattice dispersion relation $\omega(k) = \omega_{\max}|\sin(ka/2)|$ and compares the exact numerical shape with the analytic Gaussian law $\sigma(t) = \sigma_0\sqrt{1 + (t/\tau)^2}$ (which truncates $\omega(k)$ at quadratic order $\omega''(k_0)$). Under what condition does the exact numerical packet visibly deviate from the symmetric Gaussian law — even with zero wrap-around and zero aliasing?
     choices:
       - text: >-
-          Using $\mathbf{k}\times(\mathbf{k}\times\mathbf{E}_0) = \mathbf{k}(\mathbf{k}\cdot\mathbf{E}_0) - |\mathbf{k}|^2\mathbf{E}_0 = -|\mathbf{k}|^2\mathbf{E}_0$ (since $\mathbf{k}\cdot\mathbf{E}_0 = 0$), both sides become proportional to $\mathbf{E}_0$ and force $|\mathbf{k}|^2 = \omega^2\mu_0\varepsilon_0 \iff \omega = c|\mathbf{k}|$ (locking $|\mathbf{B}_0| = |\mathbf{E}_0|/c$).
+          When the packet is broadband enough (small $\sigma_0$, large $\Delta k$) or operates where $\omega''(k_0)$ is small so that the neglected **cubic** term $\tfrac16\omega'''(k_0)(k - k_0)^3 t$ reaches $\sim 1$ across the band, creating an asymmetric trailing oscillation (Airy tail) that the quadratic approximation misses.
         correct: true
         feedback: >-
-          Right! Ampère–Maxwell closes the self-consistent algebraic loop: substituting $\mathbf{B}_0 = (\mathbf{k}\times\mathbf{E}_0)/\omega$ yields $-|\mathbf{k}|^2\mathbf{E}_0/\omega = -\omega\mu_0\varepsilon_0\mathbf{E}_0$, which for any nonzero $\mathbf{E}_0$ uniquely forces $\omega = c|\mathbf{k}|$!
+          Right! The spectral propagator retains **all** Taylor orders of $\omega(k)$ exactly, whereas the Gaussian $\sigma(t)$ law keeps only up to $\tfrac12\omega''(k_0)(k - k_0)^2 t$. Whenever the cubic phase $\tfrac16|\omega'''(k_0)|(\Delta k)^3 t \gtrsim 1$, the packet loses its Gaussian symmetry and develops an asymmetric oscillatory tail!
       - text: >-
-          The double cross product simplifies to $\omega = c|\mathbf{k}|^2$, making vacuum quadratically dispersive so that higher frequencies travel faster.
+          Always after $t = \tau$, because the FFT propagator loses norm exponentially for $t > \tau$ while the analytic formula assumes energy conservation.
         feedback: >-
-          Check the powers of $\mathbf{k}$ and $\omega$: LHS has $|\mathbf{k}|^2/\omega$ and RHS has $\omega\mu_0\varepsilon_0$, giving $\omega^2 = c^2|\mathbf{k}|^2 \implies \omega = c|\mathbf{k}|$ (strictly linear and nondispersive!).
-        misconception: MC-spectrum-changes-speed
+          The FFT spectral propagator conserves the $L^2$ norm to machine precision at **every** $t$ (even $t \gg \tau$), because $|e^{-\ii\omega(k)t}| = 1$ identically! Deviations arise only from higher-order dispersion ($\omega'''$, etc.), never from energy loss.
+        misconception: MC-spreading-is-damping
       - text: >-
-          Ampère–Maxwell forces $\mathbf{k}\cdot\mathbf{E}_0 \ne 0$, requiring a longitudinal electric-field component to sustain the wave.
+          Only when the initial packet is made very wide (large $\sigma_0$), because wide packets sample a broader range of $k$ values where cubic curvature is strongest.
         feedback: >-
-          Just the opposite: $\mathbf{k}\cdot\mathbf{E}_0 = 0$ (from Gauss's law) is what makes $\mathbf{k}\times(\mathbf{k}\times\mathbf{E}_0) = -|\mathbf{k}|^2\mathbf{E}_0$ point cleanly along $\mathbf{E}_0$!
-        misconception: MC-em-waves-are-longitudinal
+          A wider packet in space has a **narrower** bandwidth $\Delta k = 1/(2\sigma_0)$ in $k$-space, making the quadratic Taylor expansion **more** accurate (not less)! It is a **narrow** spatial pulse (large $\Delta k$) that feels higher-order dispersion $\omega'''(k_0)$.
+        misconception: MC-short-pulse-resists-spreading
       - text: >-
-          Both sides vanish identically for all $(\omega, \mathbf{k})$, leaving $\omega$ and $|\mathbf{k}|$ completely independent in vacuum.
+          Never — the Gaussian spreading law $\sigma(t) = \sigma_0\sqrt{1 + (t/\tau)^2}$ is an exact mathematical identity for every dispersion relation $\omega(k)$ and every initial width $\sigma_0$.
         feedback: >-
-          Neither side vanishes for $\mathbf{E}_0 \ne \mathbf{0}$! Equating their nonzero coefficients locks $\omega$ to $c|\mathbf{k}|$ with zero freedom to choose a different wave speed.
+          The Gaussian law is exact **only** when $\omega(k)$ is purely quadratic (such as $\omega = \alpha k^2$ or free-particle Schrödinger waves)! For $\omega(k) = \omega_{\max}\sin(ka/2)$, nonzero $\omega'''$ and higher derivatives eventually skew the packet when $\Delta k$ is not tiny.
 
   - id: Q-14.1-19
     type: numeric
     level: bagrut
-    objectives: [OBJ-14.1-1, OBJ-14.1-2]
+    objectives: [OBJ-14.1-4, OBJ-14.1-2]
     prompt: >-
-      Suppose a plane electromagnetic wave propagates through a lossless, non-magnetic ($\mu = \mu_0$) transparent medium whose effective electric permittivity is $\varepsilon = 2.25\,\varepsilon_0$, so the wave speed in the medium drops to $v = 1/\sqrt{\mu_0\varepsilon}$ and Faraday's law locks $B_0 = E_0/v$ (take $c = 3.00 \times 10^8\,\mathrm{m\,s^{-1}}$). If the wave's electric-field amplitude is $E_0 = 600\,\mathrm{V\,m^{-1}}$, what is its magnetic-field amplitude $B_0$ (in $\mu\mathrm{T}$)?
-    answer: 3
-    unit: μT
+      An optical communication engineer launches transform-limited Gaussian pulses of initial RMS temporal width $\sigma_t = 6.0\,\mathrm{ps}$ into a fiber with group-velocity dispersion $|\beta_2| = 24\,\mathrm{ps^2\,km^{-1}}$ over a span of $z = 4.0\,\mathrm{km}$. What is the output RMS temporal width $\sigma_t(z) = \sigma_t\sqrt{1 + (z/L_D)^2}$ (in $\mathrm{ps}$)?
+    answer: 10
+    unit: ps
     tolerance: 0.03
     correctFeedback: >-
-      The wave speed drops to $v = \dfrac{1}{\sqrt{\mu_0(2.25\varepsilon_0)}} = \dfrac{c}{\sqrt{2.25}} = \dfrac{c}{1.50} = 2.00 \times 10^8\,\mathrm{m\,s^{-1}}$ (a refractive index $n = 1.50$, previewing Chapter 16!). Therefore $B_0 = \dfrac{E_0}{v} = \dfrac{600\,\mathrm{V\,m^{-1}}}{2.00 \times 10^8\,\mathrm{m\,s^{-1}}} = 3.00 \times 10^{-6}\,\mathrm{T} = 3.00\,\mu\mathrm{T}$!
+      First find the dispersion length: $L_D = \dfrac{2\sigma_t^2}{|\beta_2|} = \dfrac{2(6.0\,\mathrm{ps})^2}{24\,\mathrm{ps^2\,km^{-1}}} = \dfrac{72}{24} = 3.0\,\mathrm{km}$. At $z = 4.0\,\mathrm{km}$, $z/L_D = 4/3$, giving a clean $3$–$4$–$5$ quadrature factor $\sqrt{1 + (4/3)^2} = 5/3$ and output width $\sigma_t(4.0\,\mathrm{km}) = 6.0 \times \dfrac{5}{3} = 10.0\,\mathrm{ps}$!
     wrongFeedback: >-
-      Compute $v = c/\sqrt{2.25}$ first, then apply $B_0 = E_0/v$ and convert tesla to microtesla.
+      Compute $L_D = 2\sigma_t^2/|\beta_2|$ (in $\mathrm{km}$), form the ratio $z/L_D$, and substitute into $\sigma_t(z) = \sigma_t\sqrt{1 + (z/L_D)^2}$.
     commonWrong:
-      - value: 2
+      - value: 17.1
         feedback: >-
-          $2.00\,\mu\mathrm{T} = E_0/c$ used the vacuum speed $c$ instead of the slowed speed $v = c/\sqrt{2.25} = 2.00 \times 10^8\,\mathrm{m\,s^{-1}}$! Dividing $600$ by $v$ gives $3.00\,\mu\mathrm{T}$.
-      - value: 4.5
+          $17.1\,\mathrm{ps}$ omitted the factor of $2$ in $L_D = 2\sigma_t^2/|\beta_2|$, obtaining $L_D = 1.5\,\mathrm{km}$ instead of $3.0\,\mathrm{km}$! Using $L_D = 3.0\,\mathrm{km}$ gives $\sigma_t(4.0\,\mathrm{km}) = 10.0\,\mathrm{ps}$.
+      - value: 14
         feedback: >-
-          $4.50\,\mu\mathrm{T}$ forgot the square root in $v = 1/\sqrt{\mu_0\varepsilon}$, dividing $c$ by $2.25$ instead of $\sqrt{2.25} = 1.50$! Using $v = c/1.50$ gives $B_0 = 3.00\,\mu\mathrm{T}$.
-      - value: 1.33
+          $14.0\,\mathrm{ps} = 6.0(1 + 4/3)$ adds $1$ and $z/L_D$ linearly instead of in quadrature! Taking $\sqrt{1 + (4/3)^2} = 5/3$ gives $10.0\,\mathrm{ps}$.
+      - value: 8
         feedback: >-
-          $1.33\,\mu\mathrm{T}$ divided $2.00\,\mu\mathrm{T}$ by $1.50$ instead of multiplying by $1.50$! Because $v$ is **smaller** than $c$, $B_0 = E_0/v = n E_0/c$ is **larger**, giving $3.00\,\mu\mathrm{T}$.
+          $8.0\,\mathrm{ps} = 6.0(4/3)$ dropped the $1+$ inside $\sqrt{1 + (z/L_D)^2}$! Keeping the $1+$ yields $6.0 \times (5/3) = 10.0\,\mathrm{ps}$.
 
   - id: Q-14.1-20
     type: mc
     level: bagrut
     qualitative: true
-    objectives: [OBJ-14.1-1, OBJ-14.1-4]
+    objectives: [OBJ-14.1-1, OBJ-14.1-5]
     prompt: >-
-      A laser emits a single non-sinusoidal, ultra-short localized pulse travelling in the $+\hat{\mathbf{z}}$ direction in vacuum with electric field $\mathbf{E}(\mathbf{r}, t) = \hat{\mathbf{x}}\,f(z - ct)$, where $f(u)$ is any smooth localized pulse shape. What magnetic field $\mathbf{B}(\mathbf{r}, t)$ satisfies **all four** vacuum Maxwell equations everywhere?
+      In the lossless Lorentz material-dispersion sketch (preview of Chapter 33), light in transparent glass obeys $k(\omega) = n(\omega)\,\omega/c$ with $n^2(\omega) = 1 + \dfrac{\omega_p^2}{\omega_0^2 - \omega^2}$. How does the dispersion curve $\omega(k)$ behave in the transparent region below the atomic resonance ($\omega < \omega_0$)?
     choices:
       - text: >-
-          $\mathbf{B}(\mathbf{r}, t) = \dfrac{1}{c}\,\hat{\mathbf{y}}\,f(z - ct)$ — the exact same pulse profile $f(z - ct)$, strictly transverse, right-handed ($\hat{\mathbf{z}}\times\hat{\mathbf{x}} = +\hat{\mathbf{y}}$), and locked to $|\mathbf{B}| = |\mathbf{E}|/c$ at every instant because every Fourier component travels at $c$.
+          $n(\omega) > 1$ rises steeply as $\omega \to \omega_0^-$, bending the $\omega(k)$ curve downward below the vacuum light line $\omega = ck$ so that it flattens toward $\omega = \omega_0$, producing normal dispersion with $v_{\mathrm{g}} < v_{\mathrm{p}} < c$ and $v_{\mathrm{g}} \to 0$ as $\omega \to \omega_0^-$.
         correct: true
         feedback: >-
-          Right! Direct substitution confirms $\nabla\cdot\mathbf{E} = \nabla\cdot\mathbf{B} = 0$, $\partial_z E_x = f' = -\partial_t B_y$, and $-\partial_z B_y = -f'/c = \mu_0\varepsilon_0(-c f') = \mu_0\varepsilon_0\partial_t E_x$ identically for **any** smooth profile $f(z - ct)$!
+          Right! For $0 < \omega < \omega_0$, $\omega_0^2 - \omega^2 > 0$ shrinks as $\omega$ approaches $\omega_0$, making $n(\omega) > 1$ grow steeply (blue light has higher $n$ and bends more in a prism than red light!). Hence $\omega(k)$ curves concave downward below $\omega = ck$, giving $v_{\mathrm{g}} < v_{\mathrm{p}} < c$ throughout the transparent band.
       - text: >-
-          No non-sinusoidal pulse can solve Maxwell's equations in vacuum; only infinite monochromatic cosine waves are exact solutions.
+          Because $\omega(k)$ rises monotonically with $k$ below $\omega_0$, the glass is nondispersive with $v_{\mathrm{g}} = v_{\mathrm{p}} = c/n$ identical for all visible colours.
         feedback: >-
-          Because Maxwell's vacuum equations are linear and strictly nondispersive ($\omega = c|\mathbf{k}|$), any Fourier superposition of monochromatic waves travelling along $+\hat{\mathbf{z}}$ forms an exact distortion-free pulse $f(z - ct)$!
+          Monotonic rise does **not** imply $v_{\mathrm{g}} = v_{\mathrm{p}}$! Because $n(\omega)$ depends on $\omega$, $\omega(k)$ is curved rather than linear through the origin, separating $v_{\mathrm{g}}$ from $v_{\mathrm{p}}$ and splitting white light into a rainbow.
+        misconception: MC-vg-equals-vp-everywhere
       - text: >-
-          $\mathbf{B}(\mathbf{r}, t) = -\dfrac{1}{c}\,\hat{\mathbf{y}}\,f(z - ct)$ — opposite in sign so that $\mathbf{E}\times\mathbf{B}$ points back toward the laser.
+          $n(\omega) < 1$ below $\omega_0$, bending the $\omega(k)$ curve upward above the vacuum light line $\omega = ck$ so that blue light travels faster than red light.
         feedback: >-
-          Check Faraday's law: $\partial_z E_x = f'(z - ct)$ must equal $-\partial_t B_y$. With $B_y = +f(z - ct)/c$, $-\partial_t B_y = -(-c f'/c) = +f'$ matches! The minus sign would correspond to a wave travelling in the $-\hat{\mathbf{z}}$ direction ($f(z + ct)$).
+          Check the sign of $\omega_p^2/(\omega_0^2 - \omega^2)$ for $\omega < \omega_0$! The denominator is **positive**, so $n^2(\omega) > 1$ and $v_{\mathrm{p}} = c/n < c$ (blue light travels **slower** than red light in visible glass).
       - text: >-
-          No rigid waveform $f(z - ct)$ exists in vacuum, because the pulse's high-frequency Fourier components outrun its low-frequency components and shred it into a chirp.
+          The lossless Lorentz formula $n^2(\omega) = 1 + \omega_p^2/(\omega_0^2 - \omega^2)$ already includes absorption damping, so any pulse below $\omega_0$ dissipates its energy exponentially as it spreads.
         feedback: >-
-          Vacuum has **zero dispersion** ($\omega = c|\mathbf{k}|$, $\omega'' = 0$): every frequency component travels at the exact same speed $c$, so a pulse $f(z - ct)$ translates rigidly without chirping or spreading!
-        misconception: MC-spectrum-changes-speed
+          For $\omega < \omega_0$, $n(\omega)$ and $k(\omega)$ are purely **real** — this sketch intentionally omits absorption damping (which enters near $\omega \approx \omega_0$ in Chapter 33), so pulses below $\omega_0$ disperse without energy loss.
+        misconception: MC-spreading-is-damping

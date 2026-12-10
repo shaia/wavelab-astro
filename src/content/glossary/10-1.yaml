@@ -1,40 +1,77 @@
-# Terms introduced in lesson 10.1 (impedance and boundaries).
-# Hebrew spellings follow WaveLab's canonical glossary (glossary/terms.yml).
-- id: reflection-coefficient
-  term: { en: reflection coefficient, he: מקדם החזרה }
-  symbol: 'r'
+# Terms introduced in lesson 10.1 (wave energy and flux).
+# Hebrew spellings and reject lists follow WaveLab's canonical glossary (glossary/terms.yml).
+- id: energy-density
+  term: { en: energy density, he: צפיפות אנרגיה }
+  symbol: 'u'
   definition:
-    en: 'The ratio of reflected to incident displacement amplitude at a junction, $r = (Z_1 - Z_2)/(Z_1 + Z_2)$, negative (inverted echo) when $Z_2 > Z_1$ and positive (upright echo) when $Z_2 < Z_1$.'
-    he: 'היחס בין משרעת ההעתק המוחזרת למשרעת הפוגעת בצומת, $r = (Z_1 - Z_2)/(Z_1 + Z_2)$, שלילי (הד הפוך) כאשר $Z_2 > Z_1$ וחיובי (הד זקוף) כאשר $Z_2 < Z_1$.'
+    en: 'Mechanical energy per unit length of a string, $u = u_K + u_P = \tfrac12\mu y_t^2 + \tfrac12 T y_x^2$, measured in $\mathrm{J\,m^{-1}}$.'
+    he: 'אנרגיה מכנית ליחידת אורך של מיתר, $u = u_K + u_P = \tfrac12\mu y_t^2 + \tfrac12 T y_x^2$, הנמדדת ביחידות $\mathrm{J\,m^{-1}}$.'
   lesson: '10.1'
-- id: transmission-coefficient
-  term: { en: transmission coefficient, he: מקדם העברה }
-  symbol: 't'
+- id: energy-flux
+  term: { en: energy flux, he: שטף אנרגיה }
+  symbol: 'P'
   definition:
-    en: 'The ratio of transmitted to incident displacement amplitude at a junction, $t = 2Z_1/(Z_1 + Z_2) = 1 + r \in (0, 2)$, always positive and exceeding $1$ whenever $Z_2 < Z_1$.'
-    he: 'היחס בין משרעת ההעתק המועברת למשרעת הפוגעת בצומת, $t = 2Z_1/(Z_1 + Z_2) = 1 + r \in (0, 2)$, תמיד חיובי וגדול מ-$1$ בכל פעם ש-$Z_2 < Z_1$.'
+    en: 'The rate at which wave energy crosses a point $x$ toward $+x$: $P = -T y_x y_t$ (in $\mathrm{W}$), positive for a right-mover and negative for a left-mover.'
+    he: 'קצב מעבר אנרגיית הגל דרך נקודה $x$ בכיוון $+x$: $P = -T y_x y_t$ (ביחידות $\mathrm{W}$), חיובי עבור גל הנע ימינה ושלילי עבור גל הנע שמאלה.'
   lesson: '10.1'
-- id: junction
-  term: { en: junction, he: צומת }
+- id: instantaneous-power
+  term: { en: instantaneous power, he: הספק רגעי }
+  symbol: 'P(x,t)'
   definition:
-    en: 'A point where two media of impedances $Z_1$ and $Z_2$ meet, governed by continuity of displacement ($1 + r = t$) and continuity of transverse force ($Z_1(1 - r) = Z_2 t$).'
-    he: 'נקודת המפגש בין שני תווכים בעלי עכבות $Z_1$ ו-$Z_2$, שבה מתקיימות רציפות ההעתק ($1 + r = t$) ורציפות הכוח הרוחבי ($Z_1(1 - r) = Z_2 t$).'
+    en: 'The work per unit time $-T y_x y_t$ done by the string to the left of $x$ on the string to the right at instant $t$; on a travelling sine it oscillates at $2\omega$ and averages to $\tfrac12 \mu v \omega^2 |A|^2$.'
+    he: 'העבודה ליחידת זמן $-T y_x y_t$ שמבצע קטע המיתר משמאל ל-$x$ על הקטע מימין לו ברגע $t$; בגל סינוסואידלי מתקדם ההספק מתנודד בתדירות $2\omega$ וממוצעו $\tfrac12 \mu v \omega^2 |A|^2$.'
   lesson: '10.1'
-- id: impedance-matching
-  term: { en: impedance matching, he: תיאום עכבות }
+- id: transverse-velocity
+  term: { en: transverse velocity, he: מהירות רוחבית }
+  symbol: 'y_t'
   definition:
-    en: 'Eliminating reflections ($r = 0$, $R = 0$) by equating impedances $Z_1 = Z_2$ or inserting a quarter-wave intermediate layer of impedance $Z_2 = \sqrt{Z_1 Z_3}$ between two mismatched media.'
-    he: 'ביטול החזרות ($r = 0$, $R = 0$) באמצעות השוואת עכבות $Z_1 = Z_2$ או הכנסת שכבת ביניים בעובי רבע אורך גל בעלת עכבה $Z_2 = \sqrt{Z_1 Z_3}$ בין שני תווכים לא-מתואמים.'
+    en: 'The sideways velocity $\partial y/\partial t$ of a piece of the medium itself; for a right-moving wave $y_t = -v y_x$, set by the source and much smaller than $v$ whenever $|y_x| \ll 1$.'
+    he: 'המהירות הצדדית $\partial y/\partial t$ של חלקיק התווך עצמו; עבור גל הנע ימינה מתקיים $y_t = -v y_x$, והיא נקבעת על ידי המקור וקטנה בהרבה מ-$v$ כל עוד $|y_x| \ll 1$.'
   lesson: '10.1'
-- id: fixed-end
-  term: { en: fixed end, he: קצה קבוע }
+- id: conservation-law
+  term: { en: conservation law, he: חוק שימור }
   definition:
-    en: 'A rigid wall holding $y = 0$ at all times, corresponding to the $Z_2 \to \infty$ limit with $r = -1$, $t = 0$, $R = 1$: complete inverted reflection with zero energy absorbed.'
-    he: 'קיר קשיח המקבע $y = 0$ בכל עת, המתאים לגבול $Z_2 \to \infty$ שבו $r = -1$, $t = 0$, $R = 1$: החזרה מלאה והפוכה ללא בליעת אנרגיה.'
+    en: 'A statement that a physical quantity cannot be created or destroyed; locally, $\partial u/\partial t + \partial P/\partial x = 0$ requires energy to flow continuously rather than teleport.'
+    he: 'קביעה שגודל פיזיקלי אינו נוצר יש מאין ואינו נעלם; בצורתו המקומית, המשוואה $\partial u/\partial t + \partial P/\partial x = 0$ מחייבת את האנרגיה לזרום ברציפות ולא להיעלם במקום אחד ולהופיע באחר.'
   lesson: '10.1'
-- id: free-end
-  term: { en: free end, he: קצה חופשי }
+- id: continuity-equation
+  term: { en: continuity equation, he: משוואת רציפות }
   definition:
-    en: 'A massless sliding ring enforcing zero slope $y_x = 0$, corresponding to the $Z_2 \to 0$ limit with $r = +1$, $t = 2$, $R = 1$: complete upright reflection with the end momentarily reaching $2A$.'
-    he: 'טבעת חסרת מסה המחליקה בחופשיות ומכתיבה שיפוע אפס $y_x = 0$, המתאימה לגבול $Z_2 \to 0$ שבו $r = +1$, $t = 2$, $R = 1$: החזרה מלאה וזקופה שבה הקצה מגיע רגעית ל-$2A$.'
+    en: 'The local balance law $\partial u/\partial t + \partial P/\partial x = 0$ relating the rate of change of energy density to the spatial gradient of energy flux, implying $\mathrm{d}/\mathrm{d}t\int_a^b u\,\mathrm{d}x = P(a) - P(b)$.'
+    he: 'חוק המאזן המקומי $\partial u/\partial t + \partial P/\partial x = 0$ הקושר את קצב השינוי של צפיפות האנרגיה לנגזרת המרחבית של שטף האנרגיה, וגורר $\mathrm{d}/\mathrm{d}t\int_a^b u\,\mathrm{d}x = P(a) - P(b)$.'
+  lesson: '10.1'
+- id: equipartition
+  term: { en: equipartition, he: חלוקה שווה של אנרגיה }
+  definition:
+    en: 'In a pure one-way travelling wave, $u_K(x,t) = u_P(x,t)$ holds pointwise at every position and every instant without averaging — unlike a standing wave or single oscillator, which matches only on cycle average.'
+    he: 'בגל מתקדם חד-כיווני טהור מתקיים $u_K(x,t) = u_P(x,t)$ נקודתית בכל מיקום ורגע ללא מיצוע — בשונה מגל עומד או מתנד יחיד שבהם השוויון מתקיים רק בממוצע מחזורי.'
+  lesson: '10.1'
+- id: impedance
+  term: { en: impedance, he: עכבה }
+  symbol: 'Z'
+  reject: ['אימפדנס']
+  definition:
+    en: 'The medium property $Z = \sqrt{T\mu} = \mu v = T/v$ (in $\mathrm{kg\,s^{-1}}$) equal to the transverse force per unit transverse velocity $-T y_x / y_t$ presented by a semi-infinite string to a driver.'
+    he: 'תכונת התווך $Z = \sqrt{T\mu} = \mu v = T/v$ (ביחידות $\mathrm{kg\,s^{-1}}$) השווה לכוח הרוחבי ליחידת מהירות רוחבית $-T y_x / y_t$ שמציב מיתר חצי-אינסופי בפני מניע.'
+  lesson: '10.1'
+- id: phase-velocity
+  term: { en: phase velocity, he: מהירות פאזה }
+  symbol: 'v_{\mathrm{p}}'
+  definition:
+    en: 'The speed $\omega/k$ at which crests of a single sinusoidal frequency travel; on an ideal non-dispersive string it equals both $v$ and the energy velocity $P/u$.'
+    he: 'המהירות $\omega/k$ שבה מתקדמות פסגות של גל סינוסואידלי בעל תדירות יחידה; במיתר אידיאלי חסר נפיצה היא שווה הן ל-$v$ והן למהירות האנרגיה $P/u$.'
+  lesson: '10.1'
+- id: group-velocity
+  term: { en: group velocity, he: מהירות חבורה }
+  symbol: 'v_{\mathrm{g}}'
+  definition:
+    en: 'The slope $\mathrm{d}\omega/\mathrm{d}k$ of the dispersion relation, governing the speed of a wave packet''s envelope and of energy transport in dispersive media; equals $v$ on an ideal string.'
+    he: 'השיפוע $\mathrm{d}\omega/\mathrm{d}k$ של יחס הנפיצה, הקובע את מהירות המעטפת של חבילת גלים ואת מהירות הסעת האנרגיה בתווכים נפיצים; שווה ל-$v$ במיתר אידיאלי.'
+  lesson: '10.1'
+- id: poynting-vector
+  term: { en: Poynting vector, he: וקטור פוינטינג }
+  symbol: '\mathbf{S}'
+  definition:
+    en: 'The electromagnetic energy flux $\mathbf{S} = \mathbf{E}\times\mathbf{H}$ (in $\mathrm{W\,m^{-2}}$), the 3D optical analogue of the string''s power flux $P = -T y_x y_t$.'
+    he: 'שטף האנרגיה האלקטרומגנטי $\mathbf{S} = \mathbf{E}\times\mathbf{H}$ (ביחידות $\mathrm{W\,m^{-2}}$), המקבילה האופטית התלת-ממדית של שטף ההספק במיתר $P = -T y_x y_t$.'
   lesson: '10.1'

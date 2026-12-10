@@ -1,0 +1,49 @@
+---
+lang: en
+chapter: 31
+title: "Module 31 in one page: Maxwell's equations and electromagnetic waves"
+---
+
+## The big idea
+
+Maxwell’s four vacuum equations turn benchtop electricity and magnetism into optics: taking the curl of Faraday’s law and substituting Gauss’s law ($\nabla\cdot\mathbf{E} = 0$) and Maxwell’s displacement current ($\nabla\times\mathbf{B} = \mu_0\varepsilon_0\,\partial_t\mathbf{E}$) produces the 3-D wave equation for both $\mathbf{E}$ and $\mathbf{B}$ with speed $c = 1/\sqrt{\mu_0\varepsilon_0} = 2.998 \times 10^8\,\mathrm{m\,s^{-1}}$. Because that purely electrical number matches the measured speed of light — confirmed by Weber–Kohlrausch (1856) and Heinrich Hertz’s standing-wave measurement (1887) — light is recognized as an electromagnetic wave requiring no material medium. Every monochromatic plane wave fills all 3-D space with infinite moving wavefronts $\mathbf{k}\cdot\mathbf{r} - \omega t = \mathrm{const}$, is strictly transverse ($\mathbf{k}\cdot\mathbf{E}_0 = \mathbf{k}\cdot\mathbf{B}_0 = 0$), obeys the rigid right-handed triad and amplitude lock $\mathbf{B}_0 = (\hat{\mathbf{k}}\times\mathbf{E}_0)/c$, and lies on one nondispersive vacuum dispersion line $\omega = c\lvert\mathbf{k}\rvert$ spanning more than 20 decades from radio to gamma rays.
+
+## What to remember
+
+<Formula tex="\nabla\cdot\mathbf{E} = 0, \quad \nabla\cdot\mathbf{B} = 0, \quad \nabla\times\mathbf{E} = -\frac{\partial\mathbf{B}}{\partial t}, \quad \nabla\times\mathbf{B} = \mu_0\varepsilon_0\,\frac{\partial\mathbf{E}}{\partial t}" label="Maxwell's four equations in source-free vacuum (empirical law)" />
+
+<Formula tex="\nabla^2\mathbf{E} = \mu_0\varepsilon_0\,\frac{\partial^2\mathbf{E}}{\partial t^2}, \qquad \nabla^2\mathbf{B} = \mu_0\varepsilon_0\,\frac{\partial^2\mathbf{B}}{\partial t^2}, \qquad c = \frac{1}{\sqrt{\mu_0\varepsilon_0}}" label="Vacuum electromagnetic wave equations and wave speed from electrical constants" />
+
+<Formula tex="\mathbf{k}\cdot\mathbf{E}_0 = 0, \qquad \mathbf{k}\cdot\mathbf{B}_0 = 0, \qquad \mathbf{B}_0 = \frac{\hat{\mathbf{k}}\times\mathbf{E}_0}{c} \;\Longrightarrow\; B_0 = \frac{E_0}{c}" label="Transversality, right-handed (E, B, k) triad, and exact amplitude lock" />
+
+<Formula tex="\mathbf{E}(\mathbf{r}, t) = \Real\!\left[\mathbf{E}_0\,e^{\ii(\mathbf{k}\cdot\mathbf{r} - \omega t)}\right], \qquad \mathbf{k}\cdot\mathbf{r} - \omega t = \mathrm{const}" label="Monochromatic 3-D plane wave (course sign convention) and moving wavefront planes" />
+
+<Formula tex="\omega = c\lvert\mathbf{k}\rvert, \qquad \lambda f = c, \qquad v_{\mathrm{p}} = v_{\mathrm{g}} = c" label="Nondispersive vacuum dispersion relation across all 20 decades of the spectrum" />
+
+- **Curl-of-curl builds the wave operator:** Using $\nabla\times(\nabla\times\mathbf{E}) = \nabla(\nabla\cdot\mathbf{E}) - \nabla^2\mathbf{E}$ with $\nabla\cdot\mathbf{E} = 0$ immediately gives $\nabla^2\mathbf{E} = \mu_0\varepsilon_0\,\partial_t^2\mathbf{E}$ (and identically for $\mathbf{B}$). See <LessonLink id="31.1" anchor="derive">deriving the wave equation and triad</LessonLink>.
+- **Same equation, 2019 SI role inversion:** In 1865, benchtop $\mu_0$ and $\varepsilon_0$ predicted the measured speed of light; today’s SI defines $c = 299{,}792{,}458\,\mathrm{m\,s^{-1}}$ exactly and measures $\mu_0$ and $\varepsilon_0$ via $\alpha$. See <LessonLink id="31.1" anchor="codata-vacuum">CODATA vacuum constants</LessonLink>.
+- **Hertz and kitchen standing waves:** Adjacent antinodes (melted spots in a $2.45\,\mathrm{GHz}$ microwave oven) are spaced by $d = \lambda/2 \approx 6.12\,\mathrm{cm}$, yielding $c = 2fd \approx 3.00 \times 10^8\,\mathrm{m\,s^{-1}}$. See <LessonLink id="31.1" anchor="constants-and-spectrum">benchtop constants, Hertz, and the spectrum</LessonLink>.
+
+## Common mistakes
+
+- **"An electromagnetic wave exists only along the single axis where textbook arrows are drawn, so a detector 1 m off-axis reads zero."** Drawn arrows show field *values* ($\mathrm{V\,m^{-1}}$ and $\mathrm{T}$), not sideways spatial displacements. Every point on a phase plane $\mathbf{k}\cdot\mathbf{r} = \mathrm{const}$ has the identical field ($E_{\mathrm{off}}/E_{\mathrm{on}} = 1.000$). See <LessonLink id="31.1" anchor="off-axis-probe">off-axis probe check</LessonLink>.
+- **"Light and radio waves can have a longitudinal electric-field component like sound."** Gauss’s law in charge-free vacuum ($\nabla\cdot\mathbf{E} = 0$) immediately enforces $\mathbf{k}\cdot\mathbf{E}_0 = 0$, forbidding any longitudinal plane electromagnetic wave. See <LessonLink id="31.1" anchor="sunlight-triad">sunlight-scale right-handed triad</LessonLink>.
+- **"High-frequency X-rays travel faster through empty space than low-frequency radio waves."** Every electromagnetic band obeys the single nondispersive relation $\omega = c\lvert\mathbf{k}\rvert$: only $f$ and $\lambda = c/f$ vary across 20 decades, while $v_{\mathrm{p}} = v_{\mathrm{g}} = c$ never changes in vacuum. See <LessonLink id="31.1" anchor="visible-band">visible band speed check</LessonLink>.
+- **Forgetting the sign of $\hat{\mathbf{k}}\times\mathbf{E}_0$ or putting $\mathbf{E}$ and $\mathbf{B}$ out of phase.** Always check right-handedness with $\mathbf{E}\times\mathbf{B} \parallel +\hat{\mathbf{k}}$ (for example, $\hat{\mathbf{k}} = +\hat{\mathbf{z}}$ and $\mathbf{E} \parallel +\hat{\mathbf{y}}$ forces $\mathbf{B} \parallel -\hat{\mathbf{x}}$), and remember $\mathbf{E}$ and $\mathbf{B}$ oscillate strictly *in phase* with $B_0 = E_0/c$.
+- **Dividing wave speed by $\varepsilon_r$ instead of $\sqrt{\varepsilon_r}$ when scaling electrical constants.** Because $v = 1/\sqrt{\mu\varepsilon} = c/\sqrt{\mu_r\varepsilon_r}$, quadrupling permittivity halves wave speed ($v/c = 0.500$), rather than dividing it by four. See <LessonLink id="31.1" anchor="quadruple-permittivity">quadrupling permittivity</LessonLink>.
+
+## How to solve
+
+1. **Test transversality first ($\mathbf{k}\cdot\mathbf{E}_0 = 0$):** Before computing anything for a 3-D plane wave, normalize $\hat{\mathbf{k}} = \mathbf{k}/\lvert\mathbf{k}\rvert$ and confirm $\mathbf{k}\cdot\mathbf{E}_0 = 0$.
+2. **Use one vector formula for $\mathbf{B}$:** Evaluate $\mathbf{B}(\mathbf{r},t) = (\hat{\mathbf{k}}\times\mathbf{E}(\mathbf{r},t))/c$ directly, then double-check that $\mathbf{E}\cdot\mathbf{B} = 0$, $\mathbf{E}\times\mathbf{B} \parallel +\hat{\mathbf{k}}$, and $B_0 = E_0/c$.
+3. **Read phase differences from $\mathbf{k}\cdot\Delta\mathbf{r}$:** For two detectors separated by $\Delta\mathbf{r}$, perpendicular offsets ($\Delta\mathbf{r}\perp\mathbf{k}$) contribute zero phase change, while axial offsets give $\Delta\phi = \mathbf{k}\cdot\Delta\mathbf{r}$ and arrival delay $\Delta t = (\hat{\mathbf{k}}\cdot\Delta\mathbf{r})/c$.
+4. **Extract wavelength from standing-wave antinodes carefully:** Adjacent antinodes or nodes are spaced by $d = \lambda/2$ (not $\lambda$), so $\lambda = 2d$ and $c = 2fd$.
+5. **Convert across the spectrum and check limits/units:** Use $\lambda = c/f$, $k = 2\pi/\lambda$, $\omega = 2\pi f = ck$; check $[\mu_0\varepsilon_0]^{-1/2} = \mathrm{m\,s^{-1}}$, $[E_0/c] = \mathrm{T}$, and verify power-law uncertainty propagation $\sigma_c/c = \frac{1}{2}\sqrt{(\sigma_{\mu_0}/\mu_0)^2 + (\sigma_{\varepsilon_0}/\varepsilon_0)^2}$.
+
+## Checklist before an exam
+
+- I can derive $\nabla^2\mathbf{E} = \mu_0\varepsilon_0\,\partial_t^2\mathbf{E}$ and $\nabla^2\mathbf{B} = \mu_0\varepsilon_0\,\partial_t^2\mathbf{B}$ from Maxwell’s vacuum equations via the curl-of-curl identity and identify $c = 1/\sqrt{\mu_0\varepsilon_0}$.
+- I can compute $c$ and its units from $\mu_0$ and $\varepsilon_0$, propagate benchtop uncertainties into $\sigma_c$, and explain both the Weber–Kohlrausch / Hertz empirical argument and the 2019 SI role inversion.
+- I can substitute the plane-wave ansatz into all four Maxwell equations to prove $\mathbf{k}\cdot\mathbf{E}_0 = \mathbf{k}\cdot\mathbf{B}_0 = 0$, $\mathbf{B}_0 = (\hat{\mathbf{k}}\times\mathbf{E}_0)/c$, and $\omega = c\lvert\mathbf{k}\rvert$.
+- I can describe 3-D wavefronts $\mathbf{k}\cdot\mathbf{r} - \omega t = \mathrm{const}$ for axial or tilted $\mathbf{k}$, prove off-axis equivalence on a phase plane, and compute axial phase shifts and delays.
+- I can compute $\lambda$, $f$, $\omega$, and $k$ from FM radio to hard X-rays on $\omega = c\lvert\mathbf{k}\rvert$, extract $c = 2fd$ from standing-wave antinodes, and state what varies across the spectrum versus what never does.

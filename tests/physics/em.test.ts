@@ -27,7 +27,7 @@ import {
 } from '~/physics/em';
 import { omegaMaterialSketch } from '~/physics/waves';
 
-describe('em physics (Part V: modules 14, 15, 16)', () => {
+describe('em physics (modules 31, 32, 33)', () => {
   it('reproduces c = 1/sqrt(mu0 eps0), vacuum impedance Z0, and exact plane-wave triad', () => {
     expect(speedFromConstants(MU_0, EPS_0)).toBeCloseTo(C_LIGHT, 6);
     expect(Z_0).toBeCloseTo(376.7303, 3);
@@ -84,7 +84,7 @@ describe('em physics (Part V: modules 14, 15, 16)', () => {
     expect(radiationPressure(1361, 1)).toBeCloseTo((2 * 1361) / C_LIGHT, 12);
   });
 
-  it('matches lossless Lorentz index to Part IV omegaMaterialSketch, Sellmeier glass values, and group index', () => {
+  it('matches lossless Lorentz index to Module 14 omegaMaterialSketch, Sellmeier glass values, and group index', () => {
     const w0 = 8.0;
     const wp = 6.0;
     const wp2 = wp * wp;

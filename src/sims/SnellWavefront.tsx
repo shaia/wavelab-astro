@@ -85,11 +85,11 @@ const TEXT = {
     med2Tag: (n: number) => `Medium 2  (n₂ = ${n.toFixed(2)})`,
     med1Short: (n: number) => `n₁ = ${n.toFixed(2)}`,
     med2Short: (n: number) => `n₂ = ${n.toFixed(2)}`,
-    tirBadge: (tcDeg: number) => `TIR (θ₁ > θ_c = ${tcDeg.toFixed(1)}°) — Module 19`,
-    tirBadgeNarrow: (tcDeg: number) => `TIR (θ_c=${tcDeg.toFixed(1)}°) — Mod. 19`,
+    tirBadge: (tcDeg: number) => `TIR (θ₁ > θ_c = ${tcDeg.toFixed(1)}°) — Module 35`,
+    tirBadgeNarrow: (tcDeg: number) => `TIR (θ_c=${tcDeg.toFixed(1)}°) — Mod. 35`,
     stripTitle: (kPar: number, isTir: boolean) =>
       isTir
-        ? `Interface phase along z = 0: k_∥/k₀ = ${kPar.toFixed(3)} > n₂ (no real θ₂ — Module 19)`
+        ? `Interface phase along z = 0: k_∥/k₀ = ${kPar.toFixed(3)} > n₂ (no real θ₂ — Module 35)`
         : `Phase matching along z = 0: k_∥/k₀ = n₁ sin θ₁ = n₂ sin θ₂ = ${kPar.toFixed(3)}`,
     stripTitleNarrow: (kPar: number, isTir: boolean) =>
       isTir ? `z = 0: k_∥/k₀ = ${kPar.toFixed(3)} > n₂ (TIR)` : `z = 0 phase match: k_∥/k₀ = ${kPar.toFixed(3)}`,
@@ -122,11 +122,11 @@ const TEXT = {
     med2Tag: (n: number) => `תווך 2 (${iso(`n₂ = ${n.toFixed(2)}`)})`,
     med1Short: (n: number) => iso(`n₁ = ${n.toFixed(2)}`),
     med2Short: (n: number) => iso(`n₂ = ${n.toFixed(2)}`),
-    tirBadge: (tcDeg: number) => `החזרה פנימית מלאה (${iso(`θ₁ > θ_c = ${tcDeg.toFixed(1)}°`)}) — מודול 19`,
-    tirBadgeNarrow: (tcDeg: number) => `החזרה מלאה (${iso(`θ_c=${tcDeg.toFixed(1)}°`)}) — מודול 19`,
+    tirBadge: (tcDeg: number) => `החזרה פנימית מלאה (${iso(`θ₁ > θ_c = ${tcDeg.toFixed(1)}°`)}) — מודול 35`,
+    tirBadgeNarrow: (tcDeg: number) => `החזרה מלאה (${iso(`θ_c=${tcDeg.toFixed(1)}°`)}) — מודול 35`,
     stripTitle: (kPar: number, isTir: boolean) =>
       isTir
-        ? `פאזה על הגבול ${iso('z = 0')}: ${iso(`k_∥/k₀ = ${kPar.toFixed(3)} > n₂`)} (אין ${iso('θ₂')} ממשית — מודול 19)`
+        ? `פאזה על הגבול ${iso('z = 0')}: ${iso(`k_∥/k₀ = ${kPar.toFixed(3)} > n₂`)} (אין ${iso('θ₂')} ממשית — מודול 35)`
         : `התאמת פאזה לאורך ${iso('z = 0')}: ${iso(`k_∥/k₀ = n₁ sin θ₁ = n₂ sin θ₂ = ${kPar.toFixed(3)}`)}`,
     stripTitleNarrow: (kPar: number, isTir: boolean) =>
       isTir

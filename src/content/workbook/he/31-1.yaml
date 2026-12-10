@@ -1,0 +1,449 @@
+# חוברת התרגול של שיעור 31.1 (משוואות מקסוול והגל האלקטרומגנטי).
+# שאלות התרגול מבוססות על דף הבעיות של WaveLab (plans/part-05-em-waves.md §5.1);
+# שאלות האתגר מבוססות על MIT 8.03SC Physics III: Vibrations and Waves (OCW, סתיו 2016).
+# המזהים, הרמות, הדגלים האיכותיים, היעדים וסוגי שלבי הפתרון זהים במדויק לחוברת באנגלית.
+lang: he
+lesson: '31.1'
+practice:
+  - id: W-31.1-01
+    level: basic
+    qualitative: true
+    objectives: [OBJ-31.1-1]
+    prompt: >-
+      בשיעור גזרנו את משוואת הגלים בריק עבור $\mathbf{E}$ באמצעות לקיחת רוטור של חוק פאראדיי. כעת בצעו את הגזירה התאומה עבור השדה המגנטי $\mathbf{B}$:
+      (א) קחו רוטור של חוק אמפר–מקסוול בריק $\nabla\times\mathbf{B} = \mu_0\varepsilon_0\,\partial_t\mathbf{E}$, הפעילו את הזהות הווקטורית $\nabla\times(\nabla\times\mathbf{B}) = \nabla(\nabla\cdot\mathbf{B}) - \nabla^2\mathbf{B}$, ושלבו עם $\nabla\cdot\mathbf{B} = 0$ ועם חוק פאראדיי $\nabla\times\mathbf{E} = -\partial_t\mathbf{B}$ כדי להוכיח $\nabla^2\mathbf{B} = \mu_0\varepsilon_0\,\partial_t^2\mathbf{B}$ במהירות $c = 1/\sqrt{\mu_0\varepsilon_0}$.
+      (ב) הסבירו בשפה פיזיקלית בהירה מה מתנודד בגל אלקטרומגנטי בריק מבלי להשתמש בשום תווך מכני (״אתר״), וציינו מה היה קורה לשתי משוואות הגלים אילו איבר זרם ההעתקה של מקסוול $+\mu_0\varepsilon_0\,\partial_t\mathbf{E}$ היה מושמט.
+    answer: >-
+      (א) $\nabla\times(\nabla\times\mathbf{B}) = -\nabla^2\mathbf{B}$ (דרך $\nabla\cdot\mathbf{B} = 0$) ו-$\mu_0\varepsilon_0\,\partial_t(\nabla\times\mathbf{E}) = -\mu_0\varepsilon_0\,\partial_t^2\mathbf{B}$, הנותנים $\nabla^2\mathbf{B} = \mu_0\varepsilon_0\,\partial_t^2\mathbf{B}$ עם $c = 1/\sqrt{\mu_0\varepsilon_0}$. (ב) ערכי השדה החשמלי והשדה המגנטי המקומיים עצמם מתנודדים בכל נקודה בחלל הריק ומחדשים זה את זה באמצעות השראת פאראדיי וזרם ההעתקה; השמטת $\mu_0\varepsilon_0\,\partial_t\mathbf{E}$ מפילה את שתי המשוואות אל $\nabla^2\mathbf{E} = \nabla^2\mathbf{B} = \mathbf{0}$ הסטטיות ללא כל גלים מתקדמים.
+    solution:
+      - kind: law
+        text: >-
+          משוואות מקסוול בריק: $\nabla\cdot\mathbf{B} = 0$, $\nabla\times\mathbf{E} = -\partial_t\mathbf{B}$ ו-$\nabla\times\mathbf{B} = \mu_0\varepsilon_0\,\partial_t\mathbf{E}$; זהות וקטורית $\nabla\times(\nabla\times\mathbf{B}) = \nabla(\nabla\cdot\mathbf{B}) - \nabla^2\mathbf{B}$.
+      - kind: manipulation
+        text: >-
+          (א) לקיחת רוטור של חוק אמפר–מקסוול בריק והחלפת סדר גזירה מרחבית וזמנית ($\nabla\times\partial_t = \partial_t\nabla\times$):
+          $\nabla\times(\nabla\times\mathbf{B}) = \mu_0\varepsilon_0\,\partial_t(\nabla\times\mathbf{E})$.
+          באגף שמאל, חוק גאוס למגנטיות ($\nabla\cdot\mathbf{B} = 0$) מאפס את גרדיאנט הדיברגנץ:
+          $\nabla\times(\nabla\times\mathbf{B}) = \nabla(\nabla\cdot\mathbf{B}) - \nabla^2\mathbf{B} = -\nabla^2\mathbf{B}$.
+          באגף ימין, הצבת חוק פאראדיי ($\nabla\times\mathbf{E} = -\partial_t\mathbf{B}$) מניבה:
+          $-\nabla^2\mathbf{B} = -\mu_0\varepsilon_0\,\partial_t^2\mathbf{B} \implies \nabla^2\mathbf{B} = \mu_0\varepsilon_0\,\partial_t^2\mathbf{B}$.
+          השוואת כל רכיב קרטזי $(B_x, B_y, B_z)$ למשוואת הגלים התלת-ממדית $\nabla^2\psi = (1/c^2)\,\partial_t^2\psi$ מזהה $1/c^2 = \mu_0\varepsilon_0 \implies c = 1/\sqrt{\mu_0\varepsilon_0}$ — בדיוק אותה מהירות גל כמו של $\mathbf{E}$!
+      - kind: reasoning
+        text: >-
+          (ב) **מה מתנודד בלי אתר?** שום דבר חומרי אינו נע או נמתח! בכל נקודה $\mathbf{r}$ בחלל הריק, **וקטורי השדה** המקומיים $\mathbf{E}(\mathbf{r}, t)$ (ב-$\mathrm{V\,m^{-1}}$) ו-$\mathbf{B}(\mathbf{r}, t)$ (ב-$\mathrm{T}$) מתנודדים בזמן — וממלאים בדיוק את התפקיד המתמטי שמילא העתק המיתר $y(x, t)$ בפרק 8. חוק פאראדיי הופך $\mathbf{B}$ משתנה לרוטור של $\mathbf{E}$, וזרם ההעתקה של מקסוול הופך $\mathbf{E}$ משתנה לרוטור של $\mathbf{B}$, כך שההפרעה מקיימת את עצמה ללא גבול דרך החלל הריק. אילו איבר זרם ההעתקה $\mu_0\varepsilon_0\,\partial_t\mathbf{E}$ היה מושמט, $\nabla\times\mathbf{B} = \mathbf{0}$ היה מפיל את שתי משוואות הגלים למשוואות לפלס סטטיות ($\nabla^2\mathbf{E} = \mathbf{0}$, $\nabla^2\mathbf{B} = \mathbf{0}$) ללא גלים מתקדמים כלל!
+      - kind: result
+        text: >-
+          (א) $\nabla^2\mathbf{B} = \mu_0\varepsilon_0\,\partial_t^2\mathbf{B}$ עם $c = 1/\sqrt{\mu_0\varepsilon_0}$; (ב) ערכי השדה המקומיים $(\mathbf{E}, \mathbf{B})$ מתנודדים דרך השראה הדדית ללא אתר, והשמטת $\mu_0\varepsilon_0\,\partial_t\mathbf{E}$ מבטלת כל התפשטות גלים בריק.
+
+  - id: W-31.1-02
+    level: basic
+    objectives: [OBJ-31.1-2]
+    prompt: >-
+      **התכנסות ובר–קולראוש שולחנית בחדר חשוך:** מבלי להאיר כל מקור אור, מבצעים שתי מדידות חשמליות שולחניות: (1) קבל לוחות מקבילים בריק ששטח לוחותיו $A = 0.250\,\mathrm{m^2}$ והמרחק ביניהם $d = 2.00\,\mathrm{mm}$, הטעון למתח $V = 100\,\mathrm{V}$, אוגר מטען $Q = 1.107 \times 10^{-7}\,\mathrm{C}$; (2) שני תילים ארוכים ומקבילים במרחק $r = 0.050\,\mathrm{m}$ הנושאים זרמים קבועים $I_1 = I_2 = 10.0\,\mathrm{A}$ חווים כוח מגנטי ליחידת אורך $F/L = 4.00 \times 10^{-4}\,\mathrm{N\,m^{-1}}$.
+      (א) חלצו את מקדם החדירות החשמלית של הריק $\varepsilon_0 = Q d/(A V)$ ואת מקדם החדירות המגנטית של הריק $\mu_0 = 2\pi r (F/L)/(I_1 I_2)$ כולל יחידות ⁦SI⁩, ואמתו בניתוח ממדי כי $[1/\sqrt{\mu_0\varepsilon_0}] = \mathrm{m\,s^{-1}}$.
+      (ב) חשבו את $c_{\mathrm{lab}} = 1/\sqrt{\mu_0\varepsilon_0}$ ואת הסטייה היחסית שלה ממהירות האור המדויקת ב-⁦SI⁩, $c_0 = 2.99792458 \times 10^8\,\mathrm{m\,s^{-1}}$.
+    answer: >-
+      (א) $\varepsilon_0 = 8.856 \times 10^{-12}\,\mathrm{F\,m^{-1}}$ ($\mathrm{C^2\,N^{-1}\,m^{-2}}$) ו-$\mu_0 = 4\pi \times 10^{-7} = 1.2566 \times 10^{-6}\,\mathrm{N\,A^{-2}}$; $[1/\sqrt{\mu_0\varepsilon_0}] = \mathrm{m\,s^{-1}}$. (ב) $c_{\mathrm{lab}} = 2.9976 \times 10^8\,\mathrm{m\,s^{-1}}$, בהתאמה אל $c_0$ עד כדי $0.010\%$ (חלק אחד ב-$10^4$)!
+    solution:
+      - kind: law
+        text: >-
+          קיבול קבל לוחות מקבילים $C = Q/V = \varepsilon_0 A/d \implies \varepsilon_0 = Q d/(A V)$; כוח מגנטי ליחידת אורך בין תילים מקבילים $F/L = \mu_0 I_1 I_2/(2\pi r) \implies \mu_0 = 2\pi r (F/L)/(I_1 I_2)$; מהירות גל אלקטרומגנטי $c = 1/\sqrt{\mu_0\varepsilon_0}$.
+      - kind: units
+        text: >-
+          $[\varepsilon_0] = \mathrm{C^2\,N^{-1}\,m^{-2}}$ (באופן שקול $\mathrm{F\,m^{-1}}$) ו-$[\mu_0] = \mathrm{N\,A^{-2}} = \mathrm{N\,C^{-2}\,s^2}$, ולכן
+          $[\mu_0\varepsilon_0] = (\mathrm{N\,C^{-2}\,s^2})(\mathrm{C^2\,N^{-1}\,m^{-2}}) = \mathrm{s^2\,m^{-2}} \implies [1/\sqrt{\mu_0\varepsilon_0}] = \mathrm{m\,s^{-1}}$.
+      - kind: substitution
+        text: >-
+          (א) **חילוץ שני הקבועים החשמליים:**
+          - $\varepsilon_0 = \dfrac{(1.107 \times 10^{-7}\,\mathrm{C})(2.00 \times 10^{-3}\,\mathrm{m})}{(0.250\,\mathrm{m^2})(100\,\mathrm{V})} = \dfrac{2.214 \times 10^{-10}}{25.0} = 8.856 \times 10^{-12}\,\mathrm{F\,m^{-1}}$;
+          - $\mu_0 = \dfrac{2\pi(0.050\,\mathrm{m})(4.00 \times 10^{-4}\,\mathrm{N\,m^{-1}})}{(10.0\,\mathrm{A})^2} = 4\pi \times 10^{-7} = 1.2566 \times 10^{-6}\,\mathrm{N\,A^{-2}}$.
+          (ב) **חישוב $c_{\mathrm{lab}}$:**
+          - $\mu_0\varepsilon_0 = (1.25664 \times 10^{-6})(8.856 \times 10^{-12}) = 1.11288 \times 10^{-17}\,\mathrm{s^2\,m^{-2}}$;
+          - $\sqrt{\mu_0\varepsilon_0} = 3.33598 \times 10^{-9}\,\mathrm{s\,m^{-1}}$;
+          - $c_{\mathrm{lab}} = \dfrac{1}{3.33598 \times 10^{-9}\,\mathrm{s\,m^{-1}}} = 2.9976 \times 10^8\,\mathrm{m\,s^{-1}}$!
+          - **סטייה יחסית מול $c_0 = 2.99792 \times 10^8\,\mathrm{m\,s^{-1}}$:**
+            $\dfrac{|c_{\mathrm{lab}} - c_0|}{c_0} = \dfrac{0.00031 \times 10^8}{2.99792 \times 10^8} = 1.0 \times 10^{-4} = 0.010\%$!
+      - kind: result
+        text: >-
+          (א) $\varepsilon_0 = 8.856 \times 10^{-12}\,\mathrm{F\,m^{-1}}$, $\mu_0 = 1.2566 \times 10^{-6}\,\mathrm{N\,A^{-2}}$, $[1/\sqrt{\mu_0\varepsilon_0}] = \mathrm{m\,s^{-1}}$; (ב) $c_{\mathrm{lab}} = 2.9976 \times 10^8\,\mathrm{m\,s^{-1}}$ ($0.010\%$ מ-$c_0$).
+
+  - id: W-31.1-03
+    level: basic
+    qualitative: true
+    objectives: [OBJ-31.1-3]
+    prompt: >-
+      **נעילת הסימנים ותרגול השלשה הימנית:**
+      (א) הציבו את ניחוש הגל המישורי המרוכב $\mathbf{E}(\mathbf{r}, t) = \operatorname{Re}[\mathbf{E}_0 e^{\ii(\mathbf{k}\cdot\mathbf{r} - \omega t)}]$ ו-$\mathbf{B}(\mathbf{r}, t) = \operatorname{Re}[\mathbf{B}_0 e^{\ii(\mathbf{k}\cdot\mathbf{r} - \omega t)}]$ בחוק פאראדיי $\nabla\times\mathbf{E} = -\partial_t\mathbf{B}$ כדי להוכיח $\mathbf{B}_0 = (\hat{\mathbf{k}}\times\mathbf{E}_0)/c$, והסבירו במפורש כיצד סימן המינוס בחוק פאראדיי וסימן המינוס ב-$e^{-\ii\omega t}$ מצטרפים יחד לנעילת שלשה **ימנית** $(\mathbf{E}, \mathbf{B}, \mathbf{k})$ באפס פיגור פאזה!
+      (ב) מצאו את כיוון היחידה החסר בכל אחד משלושה תצלומי בזק של גל מישורי בריק: (1) $\hat{\mathbf{k}} = +\hat{\mathbf{x}}, \;\hat{\mathbf{E}} = +\hat{\mathbf{z}} \implies \hat{\mathbf{B}} = ?$; (2) $\hat{\mathbf{k}} = -\hat{\mathbf{y}}, \;\hat{\mathbf{B}} = +\hat{\mathbf{x}} \implies \hat{\mathbf{E}} = ?$; (3) $\hat{\mathbf{E}} = -\hat{\mathbf{x}}, \;\hat{\mathbf{B}} = +\hat{\mathbf{z}} \implies \hat{\mathbf{k}} = ?$.
+    answer: >-
+      (א) $\nabla\times\mathbf{E} \to \ii\mathbf{k}\times\mathbf{E}_0$ ו-$-\partial_t\mathbf{B} \to -(-\ii\omega)\mathbf{B}_0 = +\ii\omega\mathbf{B}_0$; צמצום $+\ii$ נותן $\mathbf{B}_0 = (\mathbf{k}\times\mathbf{E}_0)/\omega = (\hat{\mathbf{k}}\times\mathbf{E}_0)/c$ — גורם ממשי חיובי $1/c$ (אפס פיגור פאזה!) וסדר מחזורי ימני $\mathbf{E}\times\mathbf{B} \parallel +\hat{\mathbf{k}}$. (ב) (1) $\hat{\mathbf{B}} = -\hat{\mathbf{y}}$; (2) $\hat{\mathbf{E}} = -\hat{\mathbf{z}}$; (3) $\hat{\mathbf{k}} = +\hat{\mathbf{y}}$.
+    solution:
+      - kind: law
+        text: >-
+          במוסכמת הקורס $e^{\ii(\mathbf{k}\cdot\mathbf{r} - \omega t)}$, אופרטורי הגזירה פועלים אלגברית כ-$\nabla \to \ii\mathbf{k}$ וכ-$\partial_t \to -\ii\omega$. כללי השלשה הימנית המחזוריים: $\hat{\mathbf{B}} = \hat{\mathbf{k}}\times\hat{\mathbf{E}}$, $\hat{\mathbf{E}} = \hat{\mathbf{B}}\times\hat{\mathbf{k}}$, $\hat{\mathbf{k}} = \hat{\mathbf{E}}\times\hat{\mathbf{B}}$.
+      - kind: manipulation
+        text: >-
+          (א) הצבה בחוק פאראדיי $\nabla\times\mathbf{E} = -\partial_t\mathbf{B}$:
+          $\ii\mathbf{k}\times\mathbf{E}_0 = -(-\ii\omega)\mathbf{B}_0 = +\ii\omega\mathbf{B}_0$.
+          שימו לב למינוס הכפול המכריע באגף ימין: המינוס שבחוק פאראדיי נכפל במינוס הנובע מ-$\partial_t(e^{-\ii\omega t}) = -\ii\omega e^{-\ii\omega t}$ ונותן $+\ii\omega$! חלוקת שני האגפים ב-$\ii\omega$ ושימוש ב-$|\mathbf{k}|/\omega = 1/c$:
+          $\mathbf{B}_0 = \dfrac{\mathbf{k}\times\mathbf{E}_0}{\omega} = \dfrac{\hat{\mathbf{k}}\times\mathbf{E}_0}{c}$.
+          מכיוון ש-$1/c$ ממשי וחיובי במדויק, ל-$\mathbf{B}_0$ יש **אפס הסטת פאזה** ביחס ל-$\mathbf{E}_0$, והזהות $\hat{\mathbf{E}}\times\hat{\mathbf{B}} = \hat{\mathbf{E}}\times(\hat{\mathbf{k}}\times\hat{\mathbf{E}}) = \hat{\mathbf{k}}$ מוכיחה ש-$(\mathbf{E}, \mathbf{B}, \mathbf{k})$ ימנית במדויק!
+          (ב) **יישום הכללים המחזוריים לשלושת התצלומים:**
+          - (1) $\hat{\mathbf{B}} = \hat{\mathbf{k}}\times\hat{\mathbf{E}} = \hat{\mathbf{x}}\times\hat{\mathbf{z}} = -\hat{\mathbf{y}}$ (בדיקה: $\hat{\mathbf{z}}\times(-\hat{\mathbf{y}}) = +\hat{\mathbf{x}} = \hat{\mathbf{k}}$!).
+          - (2) $\hat{\mathbf{E}} = \hat{\mathbf{B}}\times\hat{\mathbf{k}} = \hat{\mathbf{x}}\times(-\hat{\mathbf{y}}) = -\hat{\mathbf{z}}$ (בדיקה: $(-\hat{\mathbf{y}})\times(-\hat{\mathbf{z}}) = +\hat{\mathbf{x}} = \hat{\mathbf{B}}$!).
+          - (3) $\hat{\mathbf{k}} = \hat{\mathbf{E}}\times\hat{\mathbf{B}} = (-\hat{\mathbf{x}})\times\hat{\mathbf{z}} = +\hat{\mathbf{y}}$ (בדיקה: $\hat{\mathbf{y}}\times(-\hat{\mathbf{x}}) = +\hat{\mathbf{z}} = \hat{\mathbf{B}}$!).
+      - kind: result
+        text: >-
+          (א) $\mathbf{B}_0 = (\hat{\mathbf{k}}\times\mathbf{E}_0)/c$ (אפס פיגור פאזה, שלשה ימנית); (ב) (1) $-\hat{\mathbf{y}}$, (2) $-\hat{\mathbf{z}}$, (3) $+\hat{\mathbf{y}}$.
+
+  - id: W-31.1-04
+    level: basic
+    qualitative: true
+    objectives: [OBJ-31.1-4]
+    prompt: >-
+      **הפרכת הטענה ״הגל חי על קו״:** חבר לכיתה מצביע על תרשים בספר לימוד של הגל המישורי בריק $\mathbf{E}(\mathbf{r}, t) = E_0\cos(kz - \omega t)\,\hat{\mathbf{x}}$ המצויר כחצים לאורך ציר $z$ וטוען: ״הגל הוא סרט גלי לאורך $z$; גלאי ב-$(x, y, z) = (2.0\,\mathrm{m}, -3.0\,\mathrm{m}, z_0)$ נמצא רחוק מן הציר ומודד שדה אפס, והחצים מראים משהו הנע הצדה לאורך $x$.״
+      (א) חשבו במפורש את $\mathbf{E}(\mathbf{r}, t)$ ואת $\mathbf{B}(\mathbf{r}, t)$ בנקודה על הציר $\mathbf{r}_{\mathrm{on}} = (0, 0, z_0)$ ובנקודה שמחוץ לציר $\mathbf{r}_{\mathrm{off}} = (2.0\,\mathrm{m}, -3.0\,\mathrm{m}, z_0)$, והוכיחו ש-$E_{\mathrm{off}}(t)/E_{\mathrm{on}}(t) = 1.000$ בכל רגע.
+      (ב) הסבירו בבהירות לחבר: (1) מה מייצגים החצים בפועל (כולל יחידותיהם!), (2) מהי **חזית גל**, ו-(3) מה מתקדם באמת במהירות $c$.
+    answer: >-
+      (א) מכיוון ש-$\mathbf{k}\cdot\mathbf{r} = k z_0$ אינה תלויה ב-$x$ וב-$y$, מתקיים $\mathbf{E}(\mathbf{r}_{\mathrm{off}}, t) = \mathbf{E}(\mathbf{r}_{\mathrm{on}}, t) = E_0\cos(kz_0 - \omega t)\,\hat{\mathbf{x}}$ ו-$\mathbf{B}(\mathbf{r}_{\mathrm{off}}, t) = \mathbf{B}(\mathbf{r}_{\mathrm{on}}, t) = (E_0/c)\cos(kz_0 - \omega t)\,\hat{\mathbf{y}}$, הנותנים $E_{\mathrm{off}}/E_{\mathrm{on}} = 1.000$ זהותית. (ב) החצים מייצגים **ערכי שדה** ($\mathrm{V\,m^{-1}}$ ו-$\mathrm{T}$) בכל נקודה — שום דבר אינו מוסט הצדה במרחב; חזית גל היא מישור דו-ממדי אינסופי שווה-פאזה $kz - \omega t = \mathrm{const}$ הממלא את כל המרחב; מה שמתקדם ב-$c$ הוא תבנית הפאזה הקבועה (מישורי חזיתות הגל) הנעה לאורך $+\hat{\mathbf{z}}$.
+    solution:
+      - kind: law
+        text: >-
+          גל מישורי בריק לאורך $+\hat{\mathbf{z}}$ הוא $\mathbf{E}(\mathbf{r}, t) = E_0\cos(\mathbf{k}\cdot\mathbf{r} - \omega t)\,\hat{\mathbf{x}}$ ו-$\mathbf{B}(\mathbf{r}, t) = (E_0/c)\cos(\mathbf{k}\cdot\mathbf{r} - \omega t)\,\hat{\mathbf{y}}$ עם $\mathbf{k} = k\,\hat{\mathbf{z}}$.
+      - kind: manipulation
+        text: >-
+          (א) חישוב $\mathbf{k}\cdot\mathbf{r} = (k\,\hat{\mathbf{z}})\cdot(x\hat{\mathbf{x}} + y\hat{\mathbf{y}} + z\hat{\mathbf{z}}) = k z$ בשני מיקומי הגלאים:
+          - ב-$\mathbf{r}_{\mathrm{on}} = (0, 0, z_0)$: $\mathbf{k}\cdot\mathbf{r}_{\mathrm{on}} = k z_0$;
+          - ב-$\mathbf{r}_{\mathrm{off}} = (2.0\,\mathrm{m}, -3.0\,\mathrm{m}, z_0)$: $\mathbf{k}\cdot\mathbf{r}_{\mathrm{off}} = k z_0$!
+          לכן $\mathbf{E}(\mathbf{r}_{\mathrm{off}}, t) = \mathbf{E}(\mathbf{r}_{\mathrm{on}}, t) = E_0\cos(kz_0 - \omega t)\,\hat{\mathbf{x}}$ ו-$\mathbf{B}(\mathbf{r}_{\mathrm{off}}, t) = \mathbf{B}(\mathbf{r}_{\mathrm{on}}, t) = (E_0/c)\cos(kz_0 - \omega t)\,\hat{\mathbf{y}}$ בכל רגע $t$, הנותנים $E_{\mathrm{off}}(t)/E_{\mathrm{on}}(t) = 1.000$ זהותית!
+      - kind: reasoning
+        text: >-
+          (ב) **שלוש הבהרות לחבר:**
+          - **(1) מה מייצגים החצים:** חץ שדה חשמלי המצויר בנקודה $\mathbf{r}$ **אינו** נמתח אל המרחב השכן במטרים — הוא גרף של **ערך השדה** ($\mathrm{V\,m^{-1}}$ עבור $\mathbf{E}$, $\mathrm{T}$ עבור $\mathbf{B}$) המחושב ממש בזנבו $\mathbf{r}$. שום דבר חומרי אינו נע הצדה לאורך $x$!
+          - **(2) מהי חזית גל:** הדרישה $\mathbf{k}\cdot\mathbf{r} - \omega t = \phi_0$ מגדירה מישור דו-ממדי אינסופי $z = (\omega t + \phi_0)/k$ המאונך ל-$\hat{\mathbf{k}}$, שלרוחבו השדה מקבל את אותו ערך בדיוק בכל נקודה. תרשימי ספרים מציירים חצים לאורך ציר אחד בלבד כדי למנוע עומס חזותי.
+          - **(3) מה נע במהירות $c$:** **חזיתות הגל** (משטחי $\phi_0$ קבועה) מחליקות בקצב קבוע קדימה לאורך $+\hat{\mathbf{z}}$ במהירות $\mathrm{d}z/\mathrm{d}t = \omega/k = c$, ומסיעות אנרגיה אלקטרומגנטית (פרק 32) דרך החלל הריק!
+      - kind: result
+        text: >-
+          (א) $\mathbf{k}\cdot\mathbf{r}_{\mathrm{off}} = \mathbf{k}\cdot\mathbf{r}_{\mathrm{on}} = k z_0 \implies E_{\mathrm{off}}/E_{\mathrm{on}} = 1.000$ זהותית; (ב) החצים מראים ערכי שדה ($\mathrm{V\,m^{-1}}, \mathrm{T}$) בזנבם, חזיתות הגל הן מישורים ממלאי-מרחב $z = \mathrm{const}$, ומישורי פאזה אלה מתקדמים לאורך $+\hat{\mathbf{z}}$ במהירות $c$.
+
+  - id: W-31.1-05
+    level: basic
+    objectives: [OBJ-31.1-3, OBJ-31.1-5]
+    prompt: >-
+      **סדרי גודל לרוחב הספקטרום האלקטרומגנטי וכיול יחס השדות:** קחו $c = 3.00 \times 10^8\,\mathrm{m\,s^{-1}}$.
+      (א) חשבו את $\lambda$, $f$, $k = 2\pi/\lambda$, $\omega = 2\pi f$ ו-$v_{\mathrm{p}} = \omega/k$ עבור ארבעה גלים בריק על היחס היחיד $\omega = c|\mathbf{k}|$: (1) רדיו ⁦FM⁩ ($f = 100\,\mathrm{MHz}$), (2) תנור מיקרוגל ($f = 2.45\,\mathrm{GHz}$), (3) לייזר הליום–ניאון אדום ($\lambda = 633\,\mathrm{nm}$), ו-(4) קרינת ⁦X⁩ קשה ($\lambda = 0.050\,\mathrm{nm}$).
+      (ב) לאור שמש ישיר יש $E_0 = 870\,\mathrm{V\,m^{-1}}$, בעוד לאות רדיו ⁦FM⁩ חלש באנטנת גג יש $E_0 = 1.50\,\mathrm{mV\,m^{-1}}$. חשבו את משרעת השדה המגנטי $B_0 = E_0/c$ עבור שניהם, והשוו את $B_0$ של אור השמש לשדה הגאומגנטי הסטטי של כדור הארץ ($B_\oplus \approx 50\,\mu\mathrm{T}$).
+    answer: >-
+      (א) (1) ⁦FM⁩: $\lambda = 3.00\,\mathrm{m}$, $k = 2.09\,\mathrm{m^{-1}}$, $\omega = 6.28 \times 10^8\,\mathrm{rad\,s^{-1}}$; (2) מיקרוגל: $\lambda = 12.2\,\mathrm{cm}$, $k = 51.3\,\mathrm{m^{-1}}$, $\omega = 1.54 \times 10^{10}\,\mathrm{rad\,s^{-1}}$; (3) הליום–ניאון: $f = 4.74 \times 10^{14}\,\mathrm{Hz}$, $k = 9.93 \times 10^6\,\mathrm{m^{-1}}$, $\omega = 2.98 \times 10^{15}\,\mathrm{rad\,s^{-1}}$; (4) קרינת ⁦X⁩ קשה: $f = 6.00 \times 10^{18}\,\mathrm{Hz}$, $k = 1.26 \times 10^{11}\,\mathrm{m^{-1}}$, $\omega = 3.77 \times 10^{19}\,\mathrm{rad\,s^{-1}}$; לכולם $v_{\mathrm{p}} = c = 3.00 \times 10^8\,\mathrm{m\,s^{-1}}$. (ב) אור שמש: $B_0 = 2.90\,\mu\mathrm{T}$ ($\approx 5.8\%$ משדה כדור הארץ $50\,\mu\mathrm{T}$); רדיו ⁦FM⁩: $B_0 = 5.00\,\mathrm{pT}$.
+    solution:
+      - kind: law
+        text: >-
+          יחס הנפיצה בריק $\omega = c k$ ($f\lambda = c$, $k = 2\pi/\lambda$, $\omega = 2\pi f$, $v_{\mathrm{p}} = \omega/k = c$) ונעילת המשרעת של פאראדיי $B_0 = E_0/c$.
+      - kind: substitution
+        text: >-
+          (א) **ארבעה תחומים על $\omega = c|\mathbf{k}|$:**
+          - **(1) רדיו ⁦FM⁩ ($f = 1.00 \times 10^8\,\mathrm{Hz}$):**
+            $\lambda = c/f = 3.00\,\mathrm{m}$, $\;k = 2\pi/3.00 = 2.09\,\mathrm{rad\,m^{-1}}$, $\;\omega = 2\pi f = 6.28 \times 10^8\,\mathrm{rad\,s^{-1}}$, $\;v_{\mathrm{p}} = c$.
+          - **(2) תנור מיקרוגל ($f = 2.45 \times 10^9\,\mathrm{Hz}$):**
+            $\lambda = 3.00\times 10^8 / (2.45\times 10^9) = 0.1224\,\mathrm{m} = 12.2\,\mathrm{cm}$, $\;k = 2\pi/0.1224 = 51.3\,\mathrm{rad\,m^{-1}}$, $\;\omega = 1.54 \times 10^{10}\,\mathrm{rad\,s^{-1}}$, $\;v_{\mathrm{p}} = c$.
+          - **(3) לייזר הליום–ניאון אדום ($\lambda = 6.33 \times 10^{-7}\,\mathrm{m}$):**
+            $f = c/\lambda = 4.74 \times 10^{14}\,\mathrm{Hz}$, $\;k = 2\pi/(6.33\times 10^{-7}) = 9.93 \times 10^6\,\mathrm{rad\,m^{-1}}$, $\;\omega = 2.98 \times 10^{15}\,\mathrm{rad\,s^{-1}}$, $\;v_{\mathrm{p}} = c$.
+          - **(4) קרינת ⁦X⁩ קשה ($\lambda = 5.0 \times 10^{-11}\,\mathrm{m}$):**
+            $f = c/\lambda = 6.00 \times 10^{18}\,\mathrm{Hz}$, $\;k = 2\pi/(5.0\times 10^{-11}) = 1.26 \times 10^{11}\,\mathrm{rad\,m^{-1}}$, $\;\omega = 3.77 \times 10^{19}\,\mathrm{rad\,s^{-1}}$, $\;v_{\mathrm{p}} = c$.
+          (ב) **כיול השדה המגנטי ($B_0 = E_0/c$):**
+          - **אור שמש ישיר ($E_0 = 870\,\mathrm{V\,m^{-1}}$):**
+            $B_0 = \dfrac{870}{3.00 \times 10^8} = 2.90 \times 10^{-6}\,\mathrm{T} = 2.90\,\mu\mathrm{T}$, שהם $\dfrac{2.90}{50} = 5.8\%$ (בערך $1/17$) מן השדה המגנטי הסטטי של כדור הארץ — מספר קטן בטסלה רק מפני ש-$c$ עצומה, אך בפרק 32 הוא נושא **בדיוק מחצית** מאנרגיית אור השמש!
+          - **אות ⁦FM⁩ באנטנת גג ($E_0 = 1.50 \times 10^{-3}\,\mathrm{V\,m^{-1}}$):**
+            $B_0 = \dfrac{1.50 \times 10^{-3}}{3.00 \times 10^8} = 5.00 \times 10^{-12}\,\mathrm{T} = 5.00\,\mathrm{pT}$!
+      - kind: result
+        text: >-
+          (א) על פני $11$ סדרי גודל בתדירות ($100\,\mathrm{MHz}$ עד $6.00 \times 10^{18}\,\mathrm{Hz}$), $\lambda$ מתכווץ מ-$3.00\,\mathrm{m}$ ל-$0.050\,\mathrm{nm}$ בעוד $v_{\mathrm{p}} = c$ אינה משתנה לעולם; (ב) אור שמש $B_0 = 2.90\,\mu\mathrm{T}$ ($5.8\%$ מ-$B_\oplus$), רדיו ⁦FM⁩ $B_0 = 5.00\,\mathrm{pT}$.
+
+  - id: W-31.1-06
+    level: mid
+    objectives: [OBJ-31.1-3, OBJ-31.1-4]
+    prompt: >-
+      **גל מישורי תלת-ממדי נטוי בעל קיטוב חשמלי אלכסוני:** לגל מישורי חד-צבעי בריק יש וקטור גל $\mathbf{k} = (2.0\,\hat{\mathbf{x}} + 2.0\,\hat{\mathbf{z}}) \times 10^6\,\mathrm{rad\,m^{-1}}$ (כך ש-$\hat{\mathbf{k}} = \dfrac{1}{\sqrt{2}}(\hat{\mathbf{x}} + \hat{\mathbf{z}})$) ומשרעת שדה חשמלי ממשית
+      $$\mathbf{E}_0 = E_x\,\hat{\mathbf{x}} + (300\,\mathrm{V\,m^{-1}})\,\hat{\mathbf{y}} + (600\,\mathrm{V\,m^{-1}})\,\hat{\mathbf{z}}.$$
+      קחו $c = 3.00 \times 10^8\,\mathrm{m\,s^{-1}}$.
+      (א) השתמשו בחוק גאוס $\nabla\cdot\mathbf{E} = 0$ ($\mathbf{k}\cdot\mathbf{E}_0 = 0$) כדי למצוא את הערך היחיד של $E_x$ הנדרש על ידי משוואות מקסוול, וחשבו את הגודל המדויק $|\mathbf{E}_0|$.
+      (ב) חשבו את וקטור משרעת השדה המגנטי המלא $\mathbf{B}_0 = (\hat{\mathbf{k}}\times\mathbf{E}_0)/c$ (ב-$\mu\mathrm{T}$), אמתו במפורש כי $|\mathbf{B}_0| = |\mathbf{E}_0|/c$, $\mathbf{k}\cdot\mathbf{B}_0 = 0$ ו-$\mathbf{E}_0\cdot\mathbf{B}_0 = 0$, ומצאו את אורך הגל $\lambda$ ואת התדירות המחזורית $f$ של הגל.
+    answer: >-
+      (א) $\mathbf{k}\cdot\mathbf{E}_0 = 0 \implies E_x = -600\,\mathrm{V\,m^{-1}}$; $|\mathbf{E}_0| = \sqrt{(-600)^2 + 300^2 + 600^2} = 900\,\mathrm{V\,m^{-1}}$. (ב) $\mathbf{B}_0 = \dfrac{1}{\sqrt{2}}(-\hat{\mathbf{x}} - 4\hat{\mathbf{y}} + \hat{\mathbf{z}})\,\mu\mathrm{T} = (-0.707\,\hat{\mathbf{x}} - 2.83\,\hat{\mathbf{y}} + 0.707\,\hat{\mathbf{z}})\,\mu\mathrm{T}$, עם $|\mathbf{B}_0| = 3.00\,\mu\mathrm{T} = |\mathbf{E}_0|/c$, $\mathbf{k}\cdot\mathbf{B}_0 = \mathbf{E}_0\cdot\mathbf{B}_0 = 0$; $\lambda = 2.22\,\mu\mathrm{m}$ ו-$f = 1.35 \times 10^{14}\,\mathrm{Hz}$.
+    solution:
+      - kind: law
+        text: >-
+          רוחביות $\mathbf{k}\cdot\mathbf{E}_0 = 0$, נעילת השלשה של פאראדיי $\mathbf{B}_0 = (\hat{\mathbf{k}}\times\mathbf{E}_0)/c$, ויחס הנפיצה בריק $\omega = c|\mathbf{k}|$ עם $\lambda = 2\pi/|\mathbf{k}|$ ו-$f = \omega/(2\pi)$.
+      - kind: manipulation
+        text: >-
+          (א) הצבת $\mathbf{k}\cdot\mathbf{E}_0 = 0$:
+          $(2.0 \times 10^6)(E_x) + (0)(300) + (2.0 \times 10^6)(600) = 0 \implies E_x = -600\,\mathrm{V\,m^{-1}}$.
+          לכן $\mathbf{E}_0 = (-600\,\hat{\mathbf{x}} + 300\,\hat{\mathbf{y}} + 600\,\hat{\mathbf{z}})\,\mathrm{V\,m^{-1}}$, המניבה רביעייה פיתגורית נקייה $(2, 1, 2) \to 3$:
+          $|\mathbf{E}_0| = \sqrt{(-600)^2 + 300^2 + 600^2} = 300\sqrt{4 + 1 + 4} = 900\,\mathrm{V\,m^{-1}}$!
+          (ב) חישוב $\mathbf{B}_0 = (\hat{\mathbf{k}}\times\mathbf{E}_0)/c$ עם $\hat{\mathbf{k}} = \tfrac{1}{\sqrt{2}}(1, 0, 1)$ ו-$\mathbf{E}_0/c = (-2.00, +1.00, +2.00)\,\mu\mathrm{T}$:
+          $\mathbf{B}_0 = \dfrac{1}{\sqrt{2}}\left[(0\cdot 2 - 1\cdot 1)\,\hat{\mathbf{x}} - (1\cdot 2 - 1\cdot(-2))\,\hat{\mathbf{y}} + (1\cdot 1 - 0\cdot(-2))\,\hat{\mathbf{z}}\right]\mu\mathrm{T} = \dfrac{1}{\sqrt{2}}(-\hat{\mathbf{x}} - 4\hat{\mathbf{y}} + \hat{\mathbf{z}})\,\mu\mathrm{T}$.
+          **בדיקות אימות מדויקות:**
+          - $|\mathbf{B}_0| = \sqrt{\dfrac{(-1)^2 + (-4)^2 + 1^2}{2}}\,\mu\mathrm{T} = \sqrt{\dfrac{18}{2}}\,\mu\mathrm{T} = 3.00\,\mu\mathrm{T} = \dfrac{900\,\mathrm{V\,m^{-1}}}{3.00 \times 10^8\,\mathrm{m\,s^{-1}}} = \dfrac{|\mathbf{E}_0|}{c}$;
+          - $\mathbf{k}\cdot\mathbf{B}_0 \propto (1)(-1) + (0)(-4) + (1)(1) = 0$;
+          - $\mathbf{E}_0\cdot\mathbf{B}_0 \propto (-2)(-1) + (1)(-4) + (2)(1) = 2 - 4 + 2 = 0$!
+      - kind: substitution
+        text: >-
+          נומרית, $\mathbf{B}_0 = (-0.707\,\hat{\mathbf{x}} - 2.83\,\hat{\mathbf{y}} + 0.707\,\hat{\mathbf{z}})\,\mu\mathrm{T}$.
+          עבור מספר הגל והתדירות:
+          - $|\mathbf{k}| = \sqrt{2.0^2 + 2.0^2} \times 10^6 = 2\sqrt{2} \times 10^6 = 2.828 \times 10^6\,\mathrm{rad\,m^{-1}}$;
+          - $\lambda = \dfrac{2\pi}{|\mathbf{k}|} = \dfrac{2\pi}{2.828 \times 10^6} = 2.22 \times 10^{-6}\,\mathrm{m} = 2.22\,\mu\mathrm{m}$ (תת-אדום קצר-גל);
+          - $\omega = c|\mathbf{k}| = 8.49 \times 10^{14}\,\mathrm{rad\,s^{-1}} \implies f = \dfrac{\omega}{2\pi} = \dfrac{c}{\lambda} = 1.35 \times 10^{14}\,\mathrm{Hz}$.
+      - kind: result
+        text: >-
+          (א) $E_x = -600\,\mathrm{V\,m^{-1}}$, $|\mathbf{E}_0| = 900\,\mathrm{V\,m^{-1}}$; (ב) $\mathbf{B}_0 = (-0.707\,\hat{\mathbf{x}} - 2.83\,\hat{\mathbf{y}} + 0.707\,\hat{\mathbf{z}})\,\mu\mathrm{T}$ ($|\mathbf{B}_0| = 3.00\,\mu\mathrm{T}$, מאונך הן ל-$\mathbf{k}$ והן ל-$\mathbf{E}_0$), $\lambda = 2.22\,\mu\mathrm{m}$, $f = 1.35 \times 10^{14}\,\mathrm{Hz}$.
+
+  - id: W-31.1-07
+    level: mid
+    objectives: [OBJ-31.1-1, OBJ-31.1-4]
+    prompt: >-
+      **משפט פולס ד׳אלמבר התלת-ממדי ופולס לייזר גאוסי:** יהיו $\mathbf{E}(\mathbf{r}, t) = \mathbf{f}(\hat{\mathbf{k}}\cdot\mathbf{r} - vt)$ ו-$\mathbf{B}(\mathbf{r}, t) = \dfrac{1}{v}\hat{\mathbf{k}}\times\mathbf{f}(\hat{\mathbf{k}}\cdot\mathbf{r} - vt)$, כאשר $\mathbf{f}(u)$ הוא כל פרופיל וקטורי רוחבי גזיר פעמיים ($\hat{\mathbf{k}}\cdot\mathbf{f}(u) = 0$ לכל $u$) ו-$v > 0$.
+      (א) הוכיחו בגזירה ישירה ש-$(\mathbf{E}, \mathbf{B})$ פותר את כל ארבע משוואות מקסוול בריק אם ורק אם $v = c = 1/\sqrt{\mu_0\varepsilon_0}$.
+      (ב) יישמו תוצאה זו לפולס אופטי גאוסי מקומי המתקדם לאורך $+\hat{\mathbf{z}}$: $\mathbf{E}(z, t) = E_0\exp\!\left[-\dfrac{(z - ct)^2}{2w^2}\right]\hat{\mathbf{x}}$ עם $E_0 = 1.20 \times 10^4\,\mathrm{V\,m^{-1}}$ ו-$w = 15.0\,\mu\mathrm{m}$ ($c = 3.00 \times 10^8\,\mathrm{m\,s^{-1}}$). רשמו את $\mathbf{B}(z, t)$ במפורש, וחשבו הן את שיא השדה המגנטי $B_{\max}$ והן את קצב השינוי הזמני המרבי $|\partial_t E_x|_{\max}$!
+    answer: >-
+      (א) עם $u = \hat{\mathbf{k}}\cdot\mathbf{r} - vt$, מתקיים $\nabla\cdot\mathbf{E} = \hat{\mathbf{k}}\cdot\mathbf{f}' = 0$, $\nabla\cdot\mathbf{B} = 0$, חוק פאראדיי מתקיים זהותית ($\hat{\mathbf{k}}\times\mathbf{f}' = \hat{\mathbf{k}}\times\mathbf{f}'$), וחוק אמפר–מקסוול נותן $-\mathbf{f}'/v = -\mu_0\varepsilon_0 v\mathbf{f}' \iff v = 1/\sqrt{\mu_0\varepsilon_0} = c$. (ב) $\mathbf{B}(z, t) = (E_0/c)\exp[-(z - ct)^2/(2w^2)]\,\hat{\mathbf{y}}$; $B_{\max} = 40.0\,\mu\mathrm{T}$; $|\partial_t E_x|_{\max} = (c E_0/w)e^{-1/2} = 1.46 \times 10^{17}\,\mathrm{V\,m^{-1}\,s^{-1}}$ (ב-$z - ct = \pm w$).
+    solution:
+      - kind: law
+        text: >-
+          כלל השרשרת עבור $u = \hat{\mathbf{k}}\cdot\mathbf{r} - vt$: $\nabla\cdot\mathbf{f}(u) = \hat{\mathbf{k}}\cdot\mathbf{f}'(u)$, $\nabla\times\mathbf{f}(u) = \hat{\mathbf{k}}\times\mathbf{f}'(u)$ ו-$\partial_t\mathbf{f}(u) = -v\mathbf{f}'(u)$; משוואות מקסוול בריק.
+      - kind: manipulation
+        text: >-
+          (א) **בדיקת ארבע משוואות מקסוול על $(\mathbf{E}, \mathbf{B})$:**
+          - $\nabla\cdot\mathbf{E} = \hat{\mathbf{k}}\cdot\mathbf{f}'(u) = \dfrac{\mathrm{d}}{\mathrm{d}u}(\hat{\mathbf{k}}\cdot\mathbf{f}(u)) = 0$ (מתקיים כי $\hat{\mathbf{k}}\cdot\mathbf{f} \equiv 0$).
+          - $\nabla\cdot\mathbf{B} = \dfrac{1}{v}\,\hat{\mathbf{k}}\cdot(\hat{\mathbf{k}}\times\mathbf{f}'(u)) = 0$ זהותית.
+          - פאראדיי: $\nabla\times\mathbf{E} = \hat{\mathbf{k}}\times\mathbf{f}'(u)$, בעוד $-\partial_t\mathbf{B} = -(-v)\dfrac{1}{v}\hat{\mathbf{k}}\times\mathbf{f}'(u) = \hat{\mathbf{k}}\times\mathbf{f}'(u)$ — זהה לכל $v$!
+          - אמפר–מקסוול: $\nabla\times\mathbf{B} = \dfrac{1}{v}\,\hat{\mathbf{k}}\times(\hat{\mathbf{k}}\times\mathbf{f}'(u)) = \dfrac{1}{v}\left[\hat{\mathbf{k}}(\hat{\mathbf{k}}\cdot\mathbf{f}'(u)) - \mathbf{f}'(u)\right] = -\dfrac{1}{v}\mathbf{f}'(u)$, בעוד $\mu_0\varepsilon_0\,\partial_t\mathbf{E} = -\mu_0\varepsilon_0 v\,\mathbf{f}'(u)$. השוואת שני האגפים לכל $\mathbf{f}$ שאינה קבועה דורשת $1/v = \mu_0\varepsilon_0 v \iff v = c = 1/\sqrt{\mu_0\varepsilon_0}$!
+          (ב) **פולס אופטי גאוסי:** עם $\hat{\mathbf{k}} = +\hat{\mathbf{z}}$ ו-$\hat{\mathbf{z}}\times\hat{\mathbf{x}} = +\hat{\mathbf{y}}$:
+          $\mathbf{B}(z, t) = \dfrac{E_0}{c}\exp\!\left[-\dfrac{(z - ct)^2}{2w^2}\right]\hat{\mathbf{y}}$.
+          גזירת $E_x(z, t)$ לפי $t$ (בהגדרת $s \equiv (z - ct)/w$):
+          $\partial_t E_x = E_0\,\dfrac{c(z - ct)}{w^2}\exp\!\left[-\dfrac{(z - ct)^2}{2w^2}\right] = \dfrac{c E_0}{w}\,s e^{-s^2/2}$.
+          מציאת מקסימום של $g(s) = s e^{-s^2/2}$: $g'(s) = (1 - s^2)e^{-s^2/2} = 0 \implies s = \pm 1$, שבו $|g(\pm 1)| = e^{-1/2} = 0.6065$.
+      - kind: substitution
+        text: >-
+          עם $E_0 = 1.20 \times 10^4\,\mathrm{V\,m^{-1}}$, $w = 15.0 \times 10^{-6}\,\mathrm{m}$ ו-$c = 3.00 \times 10^8\,\mathrm{m\,s^{-1}}$:
+          - $B_{\max} = \dfrac{E_0}{c} = \dfrac{1.20 \times 10^4}{3.00 \times 10^8} = 4.00 \times 10^{-5}\,\mathrm{T} = 40.0\,\mu\mathrm{T}$;
+          - $|\partial_t E_x|_{\max} = \dfrac{(3.00 \times 10^8)(1.20 \times 10^4)}{15.0 \times 10^{-6}}\,e^{-1/2} = (2.40 \times 10^{17})(0.6065) = 1.46 \times 10^{17}\,\mathrm{V\,m^{-1}\,s^{-1}}$!
+      - kind: result
+        text: >-
+          (א) פתרון מדויק של ארבע משוואות מקסוול בריק אם ורק אם $v = c = 1/\sqrt{\mu_0\varepsilon_0}$; (ב) $\mathbf{B} = (E_0/c)\exp[-(z - ct)^2/(2w^2)]\,\hat{\mathbf{y}}$, $B_{\max} = 40.0\,\mu\mathrm{T}$, $|\partial_t E_x|_{\max} = 1.46 \times 10^{17}\,\mathrm{V\,m^{-1}\,s^{-1}}$.
+
+  - id: W-31.1-08
+    level: mid
+    qualitative: true
+    objectives: [OBJ-31.1-1, OBJ-31.1-3]
+    prompt: >-
+      **אימות חישובי — שאריות מקסוול בהפרשים סופיים והתכנסות מסדר שני:** במחברת האימות של ⁦WaveLab⁩, הפונקציה `plane_wave_fields` מחשבת את $\mathbf{E}(z, t) = E_0\cos(kz - \omega t)\,\hat{\mathbf{x}}$ ואת $\mathbf{B}(z, t) = (E_0/c)\cos(kz - \omega t)\,\hat{\mathbf{y}}$ על רשת מרחבית בצעד $h$, ומשווה את רוטור ההפרשים המרכזיים $D_h E_x \equiv \dfrac{E_x(z + h, t) - E_x(z - h, t)}{2h}$ אל הנגזרת המדויקת $-\partial_t B_y = -\omega B_0\sin(kz - \omega t)$.
+      (א) פתחו את $D_h f(z)$ בטור טיילור כדי להוכיח ששגיאת הקטימה המובילה היא $\dfrac{h^2}{6}f'''(z)$, והסיקו שעבור גל חד-צבעי השארית היחסית של פאראדיי היא $r(h) = \dfrac{|D_h E_x - \partial_z E_x|}{|\partial_z E_x|} \approx \dfrac{1}{6}(kh)^2 = \dfrac{2\pi^2}{3}\left(\dfrac{h}{\lambda}\right)^2 \propto h^2$ (שיפוע $+2$ בגרף לוג–לוג!).
+      (ב) חשבו את המספר המזערי של נקודות רשת לאורך גל ($\lambda/h$) הנדרש כדי להוריד את השארית היחסית מתחת ל-$1.0 \times 10^{-3}$, והסבירו מדוע שארית **קבועה** מסדר $O(1)$ (שיפוע $0$ כאשר $h \to 0$) מאבחנת מיד תקלה בפיזיקה (כגון סימן שגוי ב-$\mathbf{B}_0$ או $\omega \ne ck$) ולא שגיאת דיסקרטיזציה!
+    answer: >-
+      (א) $D_h f = f' + \tfrac{1}{6}h^2 f''' + O(h^4)$; מכיוון ש-$E_x''' = -k^2 E_x'$, מתקיים $r(h) \approx \tfrac{1}{6}(kh)^2 = \tfrac{2\pi^2}{3}(h/\lambda)^2 \propto h^2$ (שיפוע $+2$ בלוג–לוג). (ב) $\lambda/h > \sqrt{2\pi^2 / (3 \times 10^{-3})} = 81.1 \implies$ לפחות $82$ נקודות רשת לאורך גל; שארית קבועה שונה מאפס ב-$h \to 0$ מוכיחה שהשדות האנליטיים עצמם מפרים את משוואות מקסוול (למשל היפוך הסימן של $\mathbf{B}_0$ מותיר שארית קבועה של $200\%$!).
+    solution:
+      - kind: law
+        text: >-
+          פיתוח טיילור סביב $z$: $f(z \pm h) = f(z) \pm h f'(z) + \tfrac12 h^2 f''(z) \pm \tfrac16 h^3 f'''(z) + O(h^4)$; הפרש מרכזי $D_h f = [f(z + h) - f(z - h)]/(2h)$.
+      - kind: manipulation
+        text: >-
+          (א) חיסור $f(z - h)$ מ-$f(z + h)$ מבטל זהותית את כל החזקות הזוגיות ($f, f'', f^{(4)}, \dots$):
+          $f(z + h) - f(z - h) = 2h f'(z) + \dfrac{2h^3}{6}f'''(z) + O(h^5) \implies D_h f(z) = f'(z) + \dfrac{h^2}{6}f'''(z) + O(h^4)$.
+          עבור $E_x(z, t) = E_0\cos(kz - \omega t)$, גזירה שלוש פעמים נותנת $E_x''' = -k^2 E_x'$, כך שהשארית היחסית המדויקת היא $1 - \dfrac{\sin(kh)}{kh} \approx \dfrac{1}{6}(kh)^2$. הצבת $k = 2\pi/\lambda$:
+          $r(h) \approx \dfrac{1}{6}\left(\dfrac{2\pi h}{\lambda}\right)^2 = \dfrac{2\pi^2}{3}\left(\dfrac{h}{\lambda}\right)^2 \propto h^2$.
+          לקיחת לוגריתם נותנת $\ln r(h) = 2\ln h + \mathrm{const}$ — שיפוע מדויק של $+2$ המאמת התכנסות מסדר שני!
+      - kind: substitution
+        text: >-
+          (ב) דרישת $\dfrac{2\pi^2}{3}\left(\dfrac{h}{\lambda}\right)^2 < 1.0 \times 10^{-3}$ (עם $2\pi^2/3 = 6.580$):
+          $\left(\dfrac{\lambda}{h}\right)^2 > \dfrac{6.580}{1.0 \times 10^{-3}} = 6580 \implies \dfrac{\lambda}{h} > \sqrt{6580} = 81.1$,
+          ולכן נדרשות לפחות **$82$ נקודות רשת לאורך גל**!
+      - kind: reasoning
+        text: >-
+          **אבחון תקלות פיזיקליות באמצעות סדר ההתכנסות:** אם $(\mathbf{E}, \mathbf{B})$ אכן מקיימים את חוק פאראדיי, הקטנת $h$ בחצי מקטינה את השארית פי $4$ (שיפוע $+2$) עד לרצפת העיגול של נקודה צפה ($\sim 10^{-15}$). לעומת זאת, אם שגיאת קוד הופכת את הסימן של $\mathbf{B}_0$ (ומפנה את $\mathbf{E}\times\mathbf{B}$ לאחור!) או משתמשת ב-$\omega \ne ck$, אז $\partial_z E_x + \partial_t B_y \ne 0$ אפילו בגבול הרצף $h \to 0$ — כך שהשארית נעצרת על מישור קבוע מסדר $O(1)$ (שיפוע $0$), וחושפת מיד תקלה בפיזיקה ולא ברשת!
+      - kind: result
+        text: >-
+          (א) $r(h) \approx \tfrac{2\pi^2}{3}(h/\lambda)^2 \propto h^2$ (שיפוע $+2$ בלוג–לוג); (ב) $\lambda/h \ge 82$ נקודות לאורך גל עבור $r < 10^{-3}$, ומישור בשיפוע $0$ ב-$h \to 0$ מאבחן תקלה פיזיקלית ב-$(\mathbf{E}, \mathbf{B})$.
+
+  - id: W-31.1-09
+    level: bagrut
+    objectives: [OBJ-31.1-2, OBJ-31.1-4, OBJ-31.1-5]
+    prompt: >-
+      **הגל העומד של הרץ מ-1887 ופרדוקס אנטנת הלולאה:** בשחזור מעבדתי של ניסוי הרץ מ-1887, משדר דיפול בתדירות $f = (450.0 \pm 1.5)\,\mathrm{MHz}$ פונה אל לוח מחזיר מתכתי שטוח ב-$z = 0$, ויוצר את הגל האלקטרומגנטי העומד
+      $$\mathbf{E}_{\mathrm{tot}}(z, t) = 2E_0\sin(kz)\sin(\omega t)\,\hat{\mathbf{x}}, \qquad \mathbf{B}_{\mathrm{tot}}(z, t) = \frac{2E_0}{c}\cos(kz)\cos(\omega t)\,\hat{\mathbf{y}}.$$
+      גשוש תהודה מאתר $6$ נקודות צומת עוקבות של $\mathbf{E}_{\mathrm{tot}}$ ומודד מפתח כולל של $L_5 = (1.660 \pm 0.015)\,\mathrm{m}$ מנקודת הצומת ה-1 אל נקודת הצומת ה-6 ($5$ מרווחים של חצי אורך גל).
+      (א) חשבו את אורך הגל הניסויי $\lambda$, את מהירות הגל המוסקת $c_{\mathrm{exp}} = f\lambda$ ואת אי-הוודאות הנגררת (בחיבור ריבועי) $\sigma_c$, ובדקו עקביות מול $c = 2.998 \times 10^8\,\mathrm{m\,s^{-1}}$.
+      (ב) הרץ גילה את הגל באמצעות **לולאת** תיל פתוחה קטנה (המגיבה לשטף המגנטי המשתנה $\Phi_B = \mathbf{B}\cdot\mathbf{A}$ דרך הלולאה לפי חוק פאראדיי). הסבירו מדוע הניצוץ באנטנת הלולאה של הרץ הוא ה**חזק ביותר** דווקא ב**נקודות הצומת** של $\mathbf{E}_{\mathrm{tot}}$ (כולל ממש בסמוך ללוח המתכת ב-$z = 0$)!
+    answer: >-
+      (א) $d = L_5/5 = 0.3320\,\mathrm{m} \implies \lambda = 2d = 0.6640\,\mathrm{m}$, הנותן $c_{\mathrm{exp}} = (2.988 \pm 0.029) \times 10^8\,\mathrm{m\,s^{-1}}$ ($0.96\%$ אי-ודאות, תואם ל-$c$ המדויקת בטווח $0.35\,\sigma_c$). (ב) בגל אלקטרומגנטי עומד, $\mathbf{B}_{\mathrm{tot}} \propto \cos(kz)$ מוזז מרחבית ב-$\lambda/4$ ($90^\circ$) מ-$\mathbf{E}_{\mathrm{tot}} \propto \sin(kz)$, כך שכל נקודת צומת חשמלית ($\sin kz = 0$, כולל $z = 0$) היא **בטן מגנטית** ($|\cos kz| = 1$) שבה $|\partial_t\Phi_B|$ והכא״מ המושרה בלולאה מרביים!
+    solution:
+      - kind: law
+        text: >-
+          מרווח צמתים בגל עומד $d = \lambda/2$, מפתח על פני $N = 5$ מרווחים $L_5 = 5(\lambda/2) \implies \lambda = 2L_5/5$, מהירות גל $c_{\mathrm{exp}} = f\lambda$, אי-ודאות בריבוע $\sigma_c/c_{\mathrm{exp}} = \sqrt{(\sigma_f/f)^2 + (\sigma_L/L_5)^2}$, וחוק ההשראה של פאראדיי $\mathcal{E} = -\mathrm{d}\Phi_B/\mathrm{d}t$.
+      - kind: substitution
+        text: >-
+          (א) **חילוץ $\lambda$ ו-$c_{\mathrm{exp}} \pm \sigma_c$:**
+          - מרווח חצי אורך גל: $d = \dfrac{L_5}{5} = \dfrac{1.660\,\mathrm{m}}{5} = 0.3320\,\mathrm{m} \implies \lambda = 2d = 0.6640\,\mathrm{m}$.
+          - מהירות מדודה: $c_{\mathrm{exp}} = f\lambda = (450.0 \times 10^6\,\mathrm{Hz})(0.6640\,\mathrm{m}) = 2.988 \times 10^8\,\mathrm{m\,s^{-1}}$.
+          - אי-ודאויות יחסיות: $\dfrac{\sigma_f}{f} = \dfrac{1.5}{450.0} = 0.333\%$ ו-$\dfrac{\sigma_\lambda}{\lambda} = \dfrac{\sigma_L}{L_5} = \dfrac{0.015}{1.660} = 0.904\%$.
+          - אי-ודאות יחסית משולבת: $\dfrac{\sigma_c}{c_{\mathrm{exp}}} = \sqrt{(0.333\%)^2 + (0.904\%)^2} = \sqrt{0.111 + 0.817}\% = 0.963\%$.
+          - אי-ודאות מוחלטת: $\sigma_c = (0.00963)(2.988 \times 10^8\,\mathrm{m\,s^{-1}}) = 0.0288 \times 10^8 \approx 0.029 \times 10^8\,\mathrm{m\,s^{-1}}$.
+          - תוצאה: $c_{\mathrm{exp}} = (2.988 \pm 0.029) \times 10^8\,\mathrm{m\,s^{-1}}$ — סטייה $|2.988 - 2.998|/0.029 = 0.35\,\sigma_c \ll 1$, עקבית לחלוטין עם $c$ המדויקת!
+      - kind: reasoning
+        text: >-
+          (ב) **מדוע הלולאה של הרץ מגיעה לשיא בצמתי $\mathbf{E}$:** לולאת תיל קטנה המכוונת במאונך ל-$\hat{\mathbf{y}}$ מודדת $\mathcal{E}(t) = -A\,\partial_t B_y = \dfrac{2E_0 \omega A}{c}\cos(kz)\sin(\omega t)$. בכל מקום שבו $\mathbf{E}_{\mathrm{tot}} \propto \sin(kz)$ מתאפס (ב-$z = 0, \lambda/2, \lambda, \dots$), הגודל $|\cos(kz)| = 1$ מגיע ל**מקסימום**! בפרט, ממש בצמוד ללוח האבץ המוליך ($z = 0$), השדה החשמלי המשיקי חייב להתאפס ($\sin 0 = 0$), ואילו זרמי המשטח המושרים מייצרים שדה מגנטי מתנודד **מרבי** ($|\cos 0| = 1$) — מה שגורם ללולאת הרץ לייצר את הניצוץ העז ביותר דווקא היכן ש-$\mathbf{E}_{\mathrm{tot}} = \mathbf{0}$!
+      - kind: result
+        text: >-
+          (א) $\lambda = 0.6640\,\mathrm{m}$, $c_{\mathrm{exp}} = (2.988 \pm 0.029) \times 10^8\,\mathrm{m\,s^{-1}}$ ($0.35\,\sigma_c$ מ-$c$ המדויקת); (ב) הלולאה חשה ב-$-\partial_t B_y \propto \cos(kz)$, שבטניו נמצאות בדיוק על נקודות הצומת החשמליות $\sin(kz) = 0$ (כולל $z = 0$).
+
+  - id: W-31.1-10
+    level: bagrut
+    objectives: [OBJ-31.1-1, OBJ-31.1-2, OBJ-31.1-3, OBJ-31.1-4, OBJ-31.1-5]
+    prompt: >-
+      **גשר מהנפיצה אל האלקטרומגנטיות — היעדר נפיצה בריק מול פלזמה בין-כוכבית:** פולסר מרוחק במרחק $D = 3.00 \times 10^{19}\,\mathrm{m}$ ($\approx 3170$ שנות אור) פולט בו בזמן הבזק רחב-סרט של קרינת ⁦X⁩ וגלי רדיו ($c = 3.00 \times 10^8\,\mathrm{m\,s^{-1}}$).
+      (א) בריק טהור ($\omega = c|\mathbf{k}|$), חשבו את $v_{\mathrm{p}}$, את $v_{\mathrm{g}}$ ואת עקמומיות הנפיצה $\omega''(k)$, מצאו את זמן המסע המשותף $t_0 = D/c$, והסבירו מדוע לפולס מקומי בריק יש זמן נפיצה אינסופי ($\tau \to \infty$) כך שקרינת ⁦X⁩ וגלי רדיו מגיעים בו בזמן ללא צ׳ירפ.
+      (ב) בחלל הבין-כוכבי בפועל, אלקטרונים חופשיים דלילים משנים במעט את יחס הנפיצה אל $\omega^2 = \omega_p^2 + c^2 k^2$ (עם תדירות פלזמה $f_p = \omega_p/(2\pi) = 1.50\,\mathrm{kHz}$), קדימון לפרק 33! הוכיחו בגזירה סתומה ש-$v_{\mathrm{g}}(f) = c\sqrt{1 - (f_p/f)^2}$, פתחו עבור $f \gg f_p$ כדי לגזור את עיכוב ההגעה $\Delta t = t(f) - D/c \approx \dfrac{D}{2c}\left(\dfrac{f_p}{f}\right)^2$, וחשבו את $\Delta t$ עבור פולס רדיו של $f = 150\,\mathrm{MHz}$ המפגר אחר קרינת ה-⁦X⁩ — תוך אישור שעיכוב זה מתאפס זהותית בגבול הריק $f_p \to 0$!
+    answer: >-
+      (א) בריק, $v_{\mathrm{p}} = v_{\mathrm{g}} = c$, $\omega''(k) = 0 \implies \tau \to \infty$ (אפס התרחבות), ושני התחומים מגיעים יחד ב-$t_0 = D/c = 1.00 \times 10^{11}\,\mathrm{s}$ ($\approx 3170$ שנה). (ב) גזירת $\omega^2 = \omega_p^2 + c^2 k^2$ נותנת $v_{\mathrm{g}} = c^2 k/\omega = c\sqrt{1 - (f_p/f)^2} < c$; פיתוח $D/v_{\mathrm{g}}$ נותן $\Delta t \approx \dfrac{D}{2c}(f_p/f)^2 = 5.00\,\mathrm{s}$ ב-$f = 150\,\mathrm{MHz}$, המתאפס כאשר $f_p \to 0$ (הריק אינו מאט לעולם גלי רדיו — רק חומר עושה זאת!).
+    solution:
+      - kind: law
+        text: >-
+          כלי אבחון הנפיצה מפרק 14 ($v_{\mathrm{p}} = \omega/k$, $v_{\mathrm{g}} = \mathrm{d}\omega/\mathrm{d}k$, $\omega'' = \mathrm{d}^2\omega/\mathrm{d}k^2$, $\tau = 2\sigma_0^2/|\omega''|$) מיושמים לריק ($\omega = ck$) ולפלזמה דלילה ($\omega^2 = \omega_p^2 + c^2 k^2$).
+      - kind: manipulation
+        text: >-
+          (א) **ריק טהור ($\omega = c k$):**
+          $v_{\mathrm{p}} = \omega/k = c$, $\;v_{\mathrm{g}} = \mathrm{d}\omega/\mathrm{d}k = c$ ו-$\omega''(k) = 0$ זהותית! לכן $\tau = 2\sigma_0^2/|\omega''| \to \infty$: אפס התרחבות מנפיצה, אפס צ׳ירפ, וקרינת ⁦X⁩ וגלי רדיו מגיעים בסנכרון מדויק ב-$t_0 = D/c$.
+          (ב) **פלזמת אלקטרונים בין-כוכבית ($\omega^2 = \omega_p^2 + c^2 k^2$):**
+          גזירה סתומה לפי $k$ ($2\omega\,v_{\mathrm{g}} = 2c^2 k$):
+          $v_{\mathrm{g}} = \dfrac{c^2 k}{\omega} = c\,\dfrac{\sqrt{\omega^2 - \omega_p^2}}{\omega} = c\sqrt{1 - \left(\dfrac{\omega_p}{\omega}\right)^2} = c\sqrt{1 - \left(\dfrac{f_p}{f}\right)^2} < c$.
+          פיתוח $t(f) = \dfrac{D}{v_{\mathrm{g}}(f)} = \dfrac{D}{c}\left[1 - \left(\dfrac{f_p}{f}\right)^2\right]^{-1/2} \approx \dfrac{D}{c}\left[1 + \dfrac{1}{2}\left(\dfrac{f_p}{f}\right)^2\right]$ עבור $f \gg f_p$:
+          $\Delta t \equiv t(f) - \dfrac{D}{c} \approx \dfrac{D}{2c}\left(\dfrac{f_p}{f}\right)^2$!
+      - kind: substitution
+        text: >-
+          עם $D = 3.00 \times 10^{19}\,\mathrm{m}$, $c = 3.00 \times 10^8\,\mathrm{m\,s^{-1}}$, $f_p = 1.50 \times 10^3\,\mathrm{Hz}$ ו-$f = 1.50 \times 10^8\,\mathrm{Hz}$:
+          - זמן מסע בריק: $t_0 = \dfrac{3.00 \times 10^{19}}{3.00 \times 10^8} = 1.00 \times 10^{11}\,\mathrm{s} \approx 3170$ שנה.
+          - יחס התדירויות: $\dfrac{f_p}{f} = \dfrac{1.50 \times 10^3}{1.50 \times 10^8} = 1.00 \times 10^{-5} \implies \left(\dfrac{f_p}{f}\right)^2 = 1.00 \times 10^{-10}$.
+          - עיכוב הפלזמה ב-$150\,\mathrm{MHz}$: $\Delta t = \dfrac{1.00 \times 10^{11}\,\mathrm{s}}{2}(1.00 \times 10^{-10}) = 5.00\,\mathrm{s}$!
+          (עבור קרינת ⁦X⁩ ב-$f = 3 \times 10^{18}\,\mathrm{Hz}$, מתקיים $\Delta t \sim 10^{-20}\,\mathrm{s}$ — זניח לחלוטין!)
+      - kind: reasoning
+        text: >-
+          אסטרונומים מודדים בדיוק את עיכוב ה-$1/f^2$ הזה של פולסרים (צ׳ירפ רדיו יורד!) כדי לשקול את האלקטרונים החופשיים שבין כדור הארץ לפולסר — ולקיחת גבול הריק $f_p \to 0$ (אפס צפיפות אלקטרונים) מאפסת מיד את $\Delta t \to 0$, ומאשרת ש**חומר** גורם לנפיצה (פרק 33) בעוד ריק טהור מסיע תמיד כל תדירות במהירות $c$!
+      - kind: result
+        text: >-
+          (א) ריק: $v_{\mathrm{p}} = v_{\mathrm{g}} = c$, $\omega'' = 0$, $\tau \to \infty$, $t_0 = 1.00 \times 10^{11}\,\mathrm{s}$; (ב) פלזמה: $v_{\mathrm{g}} = c\sqrt{1 - (f_p/f)^2}$, $\Delta t \approx \dfrac{D}{2c}(f_p/f)^2 = 5.00\,\mathrm{s}$ ב-$150\,\mathrm{MHz}$, מתאפס זהותית כאשר $f_p \to 0$.
+
+challenge:
+  - id: W-31.1-c1
+    stars: 1
+    objectives: [OBJ-31.1-3, OBJ-31.1-4, OBJ-31.1-5]
+    prompt: >-
+      **שני גלים מישוריים מצטלבים בריק — התאבכות במבט חוזר וקדימון לאופני מוביל גל מתכתי:** שני גלים מישוריים חד-צבעיים בריק שווי משרעת בעלי תדירות $\omega$ ומספר גל $k = \omega/c$ מתקדמים בסימטריה במישור $xz$ בזוויות $+\theta$ ו-$-\theta$ מציר $+z$ ($0 < \theta < \pi/2$):
+      $$\mathbf{k}_1 = k(\sin\theta\,\hat{\mathbf{x}} + \cos\theta\,\hat{\mathbf{z}}), \qquad \mathbf{k}_2 = k(-\sin\theta\,\hat{\mathbf{x}} + \cos\theta\,\hat{\mathbf{z}}),$$
+      עם שדות חשמליים זהים המקוטבים לאורך $\hat{\mathbf{y}}$: $\mathbf{E}_1(\mathbf{r}, t) = E_0\cos(\mathbf{k}_1\cdot\mathbf{r} - \omega t)\,\hat{\mathbf{y}}$ ו-$\mathbf{E}_2(\mathbf{r}, t) = E_0\cos(\mathbf{k}_2\cdot\mathbf{r} - \omega t)\,\hat{\mathbf{y}}$.
+      (א) בהגדרת $k_x \equiv k\sin\theta$ ו-$k_z \equiv k\cos\theta$, חברו בסופרפוזיציה את $\mathbf{E}_1 + \mathbf{E}_2$ ואת השדות המגנטיים הנעולים לפי פאראדיי $\mathbf{B}_1 + \mathbf{B}_2$ כדי לגזור את השדות הכוללים המדויקים — והראו ש-$\mathbf{E}_{\mathrm{tot}}$ הוא **עומד לאורך $x$** (עם מישורי צומת במרווח $\Delta x = \dfrac{\lambda}{2\sin\theta}$, הד להתאבכות שתי האלומות של מודול 20 וקדימון למובילי הגל של מודול 48!) ו**מתקדם לאורך $+z$**, בעוד $\mathbf{B}_{\mathrm{tot}}$ רוכש רכיב אורכי שונה מאפס $B_z$! אמתו במפורש כי $\nabla\cdot\mathbf{B}_{\mathrm{tot}} = 0$.
+      (ב) חשבו את מהירות הפאזה לאורך $z$, $v_{\mathrm{p},z} = \omega/k_z$, והוכיחו ש-$v_{\mathrm{p},z} = \dfrac{c}{\cos\theta} > c$! כעת הציבו דפנות מוליכות מושלמות על שני מישורי צומת סמוכים של $E_y$ ב-$x = \pm a/2$ (המקבעות $k_x = \pi/a$ ותדירות סף $\omega_c \equiv c\pi/a$) כדי לקבל את יחס הנפיצה של מוביל הגל $\omega(k_z) = \sqrt{\omega_c^2 + c^2 k_z^2}$, הוכיחו שמהירות החבורה/האנרגיה לאורך $z$ היא $v_{\mathrm{g},z} = \dfrac{\mathrm{d}\omega}{\mathrm{d}k_z} = c\cos\theta < c$ עם $v_{\mathrm{p},z}\,v_{\mathrm{g},z} = c^2$, והסבירו מדוע $v_{\mathrm{p},z} > c$ אינה מפרה לעולם את תורת היחסות!
+      (ג) בדקו את שני גבולות הזווית $\theta \to 0$ ו-$\theta \to \pi/2$, וחשבו את $v_{\mathrm{p},z}$, את $v_{\mathrm{g},z}$ ואת מרווח מישורי הצומת $\Delta x$ עבור $\theta = 60^\circ$ ו-$\lambda = 600\,\mathrm{nm}$ ($c = 3.00 \times 10^8\,\mathrm{m\,s^{-1}}$).
+    answer: >-
+      (א) $\mathbf{E}_{\mathrm{tot}} = 2E_0\cos(k_x x)\cos(k_z z - \omega t)\,\hat{\mathbf{y}}$ (מישורי צומת במרווח $\Delta x = \lambda/(2\sin\theta)$) ו-$\mathbf{B}_{\mathrm{tot}} = -\dfrac{2E_0\cos\theta}{c}\cos(k_x x)\cos(k_z z - \omega t)\,\hat{\mathbf{x}} - \dfrac{2E_0\sin\theta}{c}\sin(k_x x)\sin(k_z z - \omega t)\,\hat{\mathbf{z}}$ (עם $\partial_x B_x + \partial_z B_z = 0$ זהותית!). (ב) $v_{\mathrm{p},z} = c/\cos\theta > c$ בעוד $v_{\mathrm{g},z} = c\cos\theta < c$ ($v_{\mathrm{p},z}v_{\mathrm{g},z} = c^2$); האנרגיה נעה בזיגזג לאורך $\hat{\mathbf{k}}_{1,2}$ במהירות $c$ (והיטלה לאורך $z$ הוא $c\cos\theta < c$), ואילו $v_{\mathrm{p},z}$ היא רק מהירות נקודת החיתוך של חזיתות נטויות לאורך $z$. (ג) $\theta \to 0$: גל מישורי יחיד ב-$c$; $\theta \to \pi/2$: גל עומד טהור לאורך $x$ ($v_{\mathrm{g},z} \to 0$, $v_{\mathrm{p},z} \to \infty$, סף $\omega = \omega_c$); ב-$\theta = 60^\circ$, $\lambda = 600\,\mathrm{nm}$: $v_{\mathrm{p},z} = 2.00\,c$, $v_{\mathrm{g},z} = 0.500\,c$, $\Delta x = 346\,\mathrm{nm}$.
+    solution:
+      - kind: law
+        text: >-
+          סופרפוזיציה של גלים מישוריים בריק עם $\mathbf{B}_j = (\hat{\mathbf{k}}_j\times\mathbf{E}_j)/c$, הזהויות $\cos(A + B) + \cos(A - B) = 2\cos A\cos B$ ו-$\cos(A + B) - \cos(A - B) = -2\sin A\sin B$, מהירות פאזה $v_{\mathrm{p},z} = \omega/k_z$ ומהירות חבורה $v_{\mathrm{g},z} = \mathrm{d}\omega/\mathrm{d}k_z$.
+      - kind: manipulation
+        text: >-
+          (א) **סופרפוזיציית השדה החשמלי:** בהגדרת $A \equiv k_z z - \omega t$ ו-$B \equiv k_x x$:
+          $\mathbf{E}_{\mathrm{tot}} = E_0\left[\cos(A + B) + \cos(A - B)\right]\hat{\mathbf{y}} = 2E_0\cos(k_x x)\cos(k_z z - \omega t)\,\hat{\mathbf{y}}$!
+          צמתים מתקבלים כאשר $\cos(k_x x) = 0$, כלומר $k_x x = (m + \tfrac12)\pi$, במרווח $\Delta x = \dfrac{\pi}{k_x} = \dfrac{\pi}{(2\pi/\lambda)\sin\theta} = \dfrac{\lambda}{2\sin\theta}$ (פסי התאבכות נייחים לאורך $x$!).
+          **סופרפוזיציית השדה המגנטי:**
+          בעזרת $\hat{\mathbf{k}}_1\times\hat{\mathbf{y}} = -\cos\theta\,\hat{\mathbf{x}} + \sin\theta\,\hat{\mathbf{z}}$ ו-$\hat{\mathbf{k}}_2\times\hat{\mathbf{y}} = -\cos\theta\,\hat{\mathbf{x}} - \sin\theta\,\hat{\mathbf{z}}$:
+          - $B_x = -\dfrac{E_0\cos\theta}{c}\left[\cos(A + B) + \cos(A - B)\right] = -\dfrac{2E_0\cos\theta}{c}\cos(k_x x)\cos(k_z z - \omega t)$;
+          - $B_z = \dfrac{E_0\sin\theta}{c}\left[\cos(A + B) - \cos(A - B)\right] = -\dfrac{2E_0\sin\theta}{c}\sin(k_x x)\sin(k_z z - \omega t)$!
+          **בדיקת $\nabla\cdot\mathbf{B}_{\mathrm{tot}} = 0$:**
+          $\partial_x B_x + \partial_z B_z = \dfrac{2E_0}{c}\left[k_x\cos\theta - k_z\sin\theta\right]\sin(k_x x)\cos(k_z z - \omega t) = 0$ זהותית, משום ש-$k_x\cos\theta = k\sin\theta\cos\theta = k_z\sin\theta$!
+          (ב) **מהירות פאזה מול מהירות חבורה לאורך $z$:**
+          $v_{\mathrm{p},z} = \dfrac{\omega}{k_z} = \dfrac{\omega}{k\cos\theta} = \dfrac{c}{\cos\theta} > c$ (מהירה מ-$c$ לכל $0 < \theta < \pi/2$!).
+          הצבת לוחות מוליכים ב-$x = \pm a/2$ שבהם $E_y = 0$ (ו-$B_x = 0$) משאירה את משוואות מקסוול ואת תנאי השפה מקוימים זהותית עבור $k_x = \pi/a$! אז $k_x^2 + k_z^2 = \omega^2/c^2$ מניב את יחס הנפיצה של מוביל הגל המתכתי (אופן $\mathrm{TE}_{10}$, פרק 48):
+          $\omega(k_z) = \sqrt{\omega_c^2 + c^2 k_z^2}, \qquad \omega_c \equiv c k_x = \dfrac{\pi c}{a}$.
+          גזירה סתומה ($2\omega\,\mathrm{d}\omega = 2c^2 k_z\,\mathrm{d}k_z$):
+          $v_{\mathrm{g},z} = \dfrac{\mathrm{d}\omega}{\mathrm{d}k_z} = \dfrac{c^2 k_z}{\omega} = c\,\dfrac{k_z}{k} = c\cos\theta < c$,
+          המקיימת את הזהות האוניברסלית של מובילי גל $v_{\mathrm{p},z}\,v_{\mathrm{g},z} = \left(\dfrac{c}{\cos\theta}\right)(c\cos\theta) = c^2$!
+      - kind: limit
+        text: >-
+          (ג) **גבולות הזווית:**
+          - **גבול ההתלכדות ($\theta \to 0$):** $k_x \to 0$, $B_z \to 0$, $\Delta x \to \infty$ ו-$v_{\mathrm{p},z}, v_{\mathrm{g},z} \to c$ — שתי האלומות מתמזגות לגל מישורי רוחבי רגיל אחד לאורך $+\hat{\mathbf{z}}$.
+          - **גבול הסף החזיתי ($\theta \to \pi/2$):** $k_z \to 0$, $B_x \to 0$, $v_{\mathrm{p},z} \to \infty$ ו-$v_{\mathrm{g},z} \to 0$ ($\omega \to \omega_c$, $\Delta x \to \lambda/2$) — הגלים מקפצים ישר הלוך ושוב בין הדפנות כגל עומד טהור לאורך $x$ ללא כל הסעת אנרגיה נטו לאורך $z$!
+      - kind: substitution
+        text: >-
+          עבור $\theta = 60^\circ$ ($\cos 60^\circ = 0.500$, $\sin 60^\circ = \sqrt{3}/2 = 0.866$) ו-$\lambda = 600\,\mathrm{nm}$:
+          - $v_{\mathrm{p},z} = \dfrac{c}{0.500} = 2.00\,c = 6.00 \times 10^8\,\mathrm{m\,s^{-1}}$;
+          - $v_{\mathrm{g},z} = (0.500)c = 0.500\,c = 1.50 \times 10^8\,\mathrm{m\,s^{-1}}$ (בדיקה: $v_{\mathrm{p},z}\,v_{\mathrm{g},z} = (2.00\,c)(0.500\,c) = c^2$!);
+          - $\Delta x = \dfrac{600\,\mathrm{nm}}{2(\sqrt{3}/2)} = \dfrac{600}{\sqrt{3}}\,\mathrm{nm} = 346\,\mathrm{nm}$!
+      - kind: reasoning
+        text: >-
+          **מדוע $v_{\mathrm{p},z} = 2c$ אינה סותרת לעולם את תורת היחסות:** כל פיסת אנרגיה ומידע אלקטרומגנטי רוכבת לאורך שני הגלים המישוריים הנטויים במהירות $c$, ומתקדמת בזיגזג לאורך $z$ במהירות ההיטל $v_{\mathrm{g},z} = c\cos\theta = 0.50\,c < c$! המהירות העל-אורית $v_{\mathrm{p},z} = c/\cos\theta = 2c$ היא רק המהירות שבה **נקודת החיתוך** של שיא נטוי חולפת לאורך ציר $z$ — ממש כמו נקודת ההתנפצות של גל ים נטוי הדוהרת לאורך חוף ישר מהר יותר מן הגל עצמו!
+      - kind: result
+        text: >-
+          (א) $\mathbf{E}_{\mathrm{tot}} = 2E_0\cos(k_x x)\cos(k_z z - \omega t)\,\hat{\mathbf{y}}$ ($\Delta x = \lambda/(2\sin\theta)$) ו-$\mathbf{B}_{\mathrm{tot}} = -(2E_0/c)[\cos\theta\cos(k_x x)\cos(k_z z - \omega t)\,\hat{\mathbf{x}} + \sin\theta\sin(k_x x)\sin(k_z z - \omega t)\,\hat{\mathbf{z}}]$; (ב) $v_{\mathrm{p},z} = c/\cos\theta > c$, $v_{\mathrm{g},z} = c\cos\theta < c$, $v_{\mathrm{p},z}v_{\mathrm{g},z} = c^2$; (ג) ב-$\theta = 60^\circ, \lambda = 600\,\mathrm{nm}$: $v_{\mathrm{p},z} = 2.00\,c$, $v_{\mathrm{g},z} = 0.500\,c$, $\Delta x = 346\,\mathrm{nm}$.
+    source:
+      name: 'MIT 8.03SC Physics III: Vibrations and Waves (OpenCourseWare)'
+      year: 2016
+      problem: 'Unit III, Lectures 13–14 & Problem Set 7: Crossed Plane EM Waves, Phase vs Group Velocity, and Rectangular Waveguides'
+      url: 'https://ocw.mit.edu/courses/8-03sc-physics-iii-vibrations-and-waves-fall-2016/'
+      verified: '2026-12-05'
+      adapted: true
+
+  - id: W-31.1-c2
+    stars: 2
+    objectives: [OBJ-31.1-1, OBJ-31.1-3, OBJ-31.1-4]
+    prompt: >-
+      **קרינת שדה רחוק של דיפול חשמלי מתנודד מתוך סיבתיות, רוחביות וניתוח ממדי:** כיצד משוגרים גלים אלקטרומגנטיים בפועל, והיכן מתארת שלשת הגל המישורי של פרק 31 בנאמנות אנטנה קורנת אמיתית? נתבונן במטען נקודתי $q$ המתנודד הרמונית לאורך ציר $z$ במשרעת קטנה $d_0 \ll \lambda$, $z(t) = d_0\cos(\omega t)$ (כך ש-$\mathbf{a}(t) = a(t)\,\hat{\mathbf{z}}$ עם $a(t) = -\omega^2 d_0\cos(\omega t)$), הנצפה בקואורדינטות כדוריות $(r, \theta, \phi)$ באזור הקרינה הרחוק ($r \gg \lambda \gg d_0$), כאשר $\theta$ היא הזווית הקוטבית מציר הדיפול $\hat{\mathbf{z}}$.
+      (א) **סיבתיות ורוחביות:** הסבירו מדוע השדה הרחוק תלוי בתאוצה המושהית $\mathbf{a}(t_{\mathrm{ret}})$ בזמן $t_{\mathrm{ret}} = t - r/c$, הטילו את $\mathbf{a} = a\,\hat{\mathbf{z}}$ במאונך לקו הראייה הרדיאלי $\hat{\mathbf{r}}$ (בעזרת $\hat{\mathbf{z}} = \cos\theta\,\hat{\mathbf{r}} - \sin\theta\,\hat{\boldsymbol{\theta}}$) כדי להראות ש-$E_\theta \propto \sin\theta$, והסבירו פיזיקלית מדוע הקרינה מתאפסת לחלוטין לאורך ציר הדיפול ($\theta = 0$ ו-$\theta = \pi$).
+      (ב) **ניתוח ממדי מקבע את $1/(c^2 r)$:** בהנחת ליניאריות במטען ובתאוצתו הרוחבית, רשמו $E_\theta = C\,\dfrac{q}{4\pi\varepsilon_0}\,a^\alpha\,c^\beta\,r^\gamma\,\sin\theta$ עם $\alpha = 1$. התאימו ממדים מול חוק קולון $[E] = [q/(4\pi\varepsilon_0)]\,\mathrm{L}^{-2}$ כדי להוכיח **באופן יחיד** כי $\beta = -2$ ו-$\gamma = -1$:
+      $$\mathbf{E}_{\mathrm{rad}}(r, \theta, t) = C\,\frac{q\,a(t - r/c)\sin\theta}{4\pi\varepsilon_0\,c^2 r}\,\hat{\boldsymbol{\theta}}, \qquad \mathbf{B}_{\mathrm{rad}} = \frac{\hat{\mathbf{r}}\times\mathbf{E}_{\mathrm{rad}}}{c} = \frac{E_\theta}{c}\,\hat{\boldsymbol{\phi}}$$
+      (האלקטרודינמיקה המדויקת נותנת $C = 1$), והסבירו מדוע הדעיכה האיטית יותר כ-**$1/r$** — לעומת שדה קולון הסטטי ($1/r^2$) ושדה הדיפול הסטטי ($1/r^3$) — חיונית כדי שאנרגיה תברח אל אינסוף!
+      (ג) **המעבר משדה קרוב לשדה רחוק ומספרי שידור:** השוו את שיא שדה הקרינה $E_{\mathrm{rad}} \sim \dfrac{q d_0 \omega^2}{4\pi\varepsilon_0 c^2 r}$ לשדה הדיפול הסטטי $E_{\mathrm{stat}} \sim \dfrac{q d_0}{4\pi\varepsilon_0 r^3}$ כדי למצוא את רדיוס המעבר $r_c$ במונחי $\lambda$. לאחר מכן, עבור אנטנת דיפול ⁦FM⁩ ($f = 100\,\mathrm{MHz}$, $\lambda = 3.00\,\mathrm{m}$) היוצרת $E_{\mathrm{rad}} = 1.50\,\mathrm{V\,m^{-1}}$ במרחק $r_1 = 200\,\mathrm{m}$ במישור קו המשווה ($\theta = 90^\circ$), ודאו ש-$r_1 \gg r_c$ וחשבו את $E_{\mathrm{rad}}$ ואת $B_{\mathrm{rad}}$ ב-$r_2 = 1.00\,\mathrm{km}$ וב-$\theta = 30^\circ$ ($c = 3.00 \times 10^8\,\mathrm{m\,s^{-1}}$).
+    answer: >-
+      (א) סיבתיות משהה את הידיעה על תאוצת המטען ב-$r/c$ ($t_{\mathrm{ret}} = t - r/c$); רוחביות ($\mathbf{E}_{\mathrm{rad}} \perp \hat{\mathbf{r}}$) מטילה $\mathbf{a}_\perp = -a\sin\theta\,\hat{\boldsymbol{\theta}}$, המתאפסת זהותית ב-$\theta = 0, \pi$ (אפס תאוצה רוחבית נראית לאורך הציר!). (ב) התאמת $[a^1 c^\beta r^\gamma] = \mathrm{L}^{-2}$ כופה באופן יחיד $\beta = -2, \gamma = -1$, ונותנת $E_\theta = \dfrac{q\,a(t_{\mathrm{ret}})\sin\theta}{4\pi\varepsilon_0 c^2 r}$ (דעיכת $1/r$ כך שהעוצמה $\propto E^2 \propto 1/r^2$ על פני כדור בשטח $4\pi r^2$ מסיעה הספק סופי שונה מאפס לאינסוף!). (ג) $E_{\mathrm{rad}}/E_{\mathrm{stat}} \sim (kr)^2 \implies$ מעבר ב-$r_c = \lambda/(2\pi)$; ב-$r_1 = 200\,\mathrm{m}$, $kr_1 = 419 \gg 1$ (עמוק בשדה הרחוק); ב-$r_2 = 1.00\,\mathrm{km}, \theta = 30^\circ$: $E_{\mathrm{rad}} = 0.150\,\mathrm{V\,m^{-1}}$ ו-$B_{\mathrm{rad}} = 0.500\,\mathrm{nT}$.
+    solution:
+      - kind: law
+        text: >-
+          זמן מושהה $t_{\mathrm{ret}} = t - r/c$, שלשת גל מישורי מקומית בשדה הרחוק ($\mathbf{E}_{\mathrm{rad}} \perp \hat{\mathbf{r}}$, $\mathbf{B}_{\mathrm{rad}} = (\hat{\mathbf{r}}\times\mathbf{E}_{\mathrm{rad}})/c$, $\hat{\mathbf{r}}\times\hat{\boldsymbol{\theta}} = +\hat{\boldsymbol{\phi}}$), ושקילות ממדית $[E] = [q/(4\pi\varepsilon_0)]\,\mathrm{L}^{-2}$.
+      - kind: manipulation
+        text: >-
+          (א) **סיבתיות ורוחביות:** כל שינוי שדה שמשגר המטען המאיץ מתפשט רדיאלית החוצה במהירות $c$, ומגיע למרחק $r$ ברגע $t$ כשהוא נושא את תאוצת המטען בזמן המושהה $t_{\mathrm{ret}} = t - r/c$. מכיוון שגל שדה רחוק מישורי מקומית המתקדם לאורך $\hat{\mathbf{r}}$ חייב לקיים $\nabla\cdot\mathbf{E} = 0 \implies \mathbf{E}_{\mathrm{rad}} \perp \hat{\mathbf{r}}$, רק ההיטל הרוחבי של $\mathbf{a}(t_{\mathrm{ret}}) = a(t_{\mathrm{ret}})\,\hat{\mathbf{z}}$ המאונך ל-$\hat{\mathbf{r}}$ קורן:
+          $\mathbf{a}_\perp = \mathbf{a} - (\mathbf{a}\cdot\hat{\mathbf{r}})\hat{\mathbf{r}} = a(t_{\mathrm{ret}})(\hat{\mathbf{z}} - \cos\theta\,\hat{\mathbf{r}}) = -a(t_{\mathrm{ret}})\sin\theta\,\hat{\boldsymbol{\theta}}$.
+          מכיוון שקו השדה המכופף של מטען חיובי מאיץ מצביע בכיוון מנוגד ל-$\mathbf{a}_\perp$, השדה $\mathbf{E}_{\mathrm{rad}}$ מצביע לאורך $+\hat{\boldsymbol{\theta}}$ עם הגורם הזוויתי $\sin\theta$. לאורך ציר הדיפול ($\theta = 0$ או $\theta = \pi$), מתקיים $\sin\theta = 0$: צופה המביט ישר לאורך ציר התנודה רואה את המטען נע אך ורק אליו וממנו באפס תאוצה רוחבית (ובשל סימטריה סיבובית סביב $\hat{\mathbf{z}}$, אף כיוון רוחבי אינו יכול להיבחר!), ולכן הקרינה מתאפסת זהותית!
+          (ב) **ניתוח ממדי:** השוואת $E_\theta = C\,\dfrac{q}{4\pi\varepsilon_0}\,a^1 c^\beta r^\gamma \sin\theta$ לחוק קולון $[E] = \left[\dfrac{q}{4\pi\varepsilon_0}\right]\mathrm{L}^{-2}$ דורשת:
+          $[a^1 c^\beta r^\gamma] = (\mathrm{L}\,\mathrm{T}^{-2})(\mathrm{L}\,\mathrm{T}^{-1})^\beta\,\mathrm{L}^\gamma = \mathrm{L}^{1 + \beta + \gamma}\,\mathrm{T}^{-2 - \beta} = \mathrm{L}^{-2}\,\mathrm{T}^0$.
+          השוואת המעריכים פותרת את המערכת באופן יחיד:
+          - זמן $\mathrm{T}$: $-2 - \beta = 0 \implies \beta = -2$;
+          - אורך $\mathrm{L}$: $1 + (-2) + \gamma = -2 \implies \gamma = -1$!
+          לכן **באופן יחיד** (עם $C = 1$ מתורת מקסוול המדויקת, ו-$\hat{\mathbf{r}}\times\hat{\boldsymbol{\theta}} = +\hat{\boldsymbol{\phi}}$):
+          $\mathbf{E}_{\mathrm{rad}}(r, \theta, t) = \dfrac{q\,a(t - r/c)\sin\theta}{4\pi\varepsilon_0\,c^2 r}\,\hat{\boldsymbol{\theta}}, \qquad \mathbf{B}_{\mathrm{rad}}(r, \theta, t) = \dfrac{q\,a(t - r/c)\sin\theta}{4\pi\varepsilon_0\,c^3 r}\,\hat{\boldsymbol{\phi}}$.
+      - kind: limit
+        text: >-
+          (ג) **המעבר משדה קרוב לשדה רחוק:** יחס שיא שדה הקרינה ($|a| = \omega^2 d_0$) לשיא שדה הדיפול הסטטי ב-$\theta = \pi/2$:
+          $\dfrac{E_{\mathrm{rad}}}{E_{\mathrm{stat}}} \sim \dfrac{q d_0 \omega^2 / (4\pi\varepsilon_0 c^2 r)}{q d_0 / (4\pi\varepsilon_0 r^3)} = \dfrac{\omega^2 r^2}{c^2} = (kr)^2 = \left(\dfrac{2\pi r}{\lambda}\right)^2$.
+          הדרישה $kr_c = 1$ ממקמת את המעבר בדיוק ב-$r_c = \dfrac{\lambda}{2\pi}$:
+          - **שדה קרוב ($r \ll \lambda/(2\pi)$):** שדה הדיפול הכמעט-סטטי ($1/r^3$) שולט לחלוטין — השדות אינם רוחביים ושלשת הגל המישורי של פרק 31 אינה תקפה!
+          - **שדה רחוק ($r \gg \lambda/(2\pi)$):** שדה הקרינה ($1/r$) גובר על כל רכיב סטטי ($1/r^2, 1/r^3$), ומקומית כל טלאי של המעטפת הכדורית המתרחבת מתנהג זהותית לגל מישורי רוחבי של פרק 31 $(\mathbf{E}, \mathbf{B}, \hat{\mathbf{r}})$!
+      - kind: substitution
+        text: >-
+          עבור מגדל שידור דיפול ⁦FM⁩ ב-$f = 100\,\mathrm{MHz}$ ($\lambda = 3.00\,\mathrm{m}$):
+          - רדיוס המעבר: $r_c = \dfrac{\lambda}{2\pi} = \dfrac{3.00\,\mathrm{m}}{2\pi} = 0.477\,\mathrm{m}$. ב-$r_1 = 200\,\mathrm{m}$, מתקיים $k r_1 = r_1/r_c = 419 \gg 1$ ($E_{\mathrm{rad}}/E_{\mathrm{stat}} \approx 1.75 \times 10^5$ — עמוק בשדה הרחוק!).
+          - סקאלת $E_{\mathrm{rad}} \propto \dfrac{\sin\theta}{r}$ אל $r_2 = 1000\,\mathrm{m}$ ו-$\theta = 30^\circ$ ($\sin 30^\circ = 0.500$):
+            $E_{\mathrm{rad}}(r_2, 30^\circ) = (1.50\,\mathrm{V\,m^{-1}})\left(\dfrac{200\,\mathrm{m}}{1000\,\mathrm{m}}\right)\left(\dfrac{\sin 30^\circ}{\sin 90^\circ}\right) = (1.50)(0.200)(0.500) = 0.150\,\mathrm{V\,m^{-1}}$!
+          - משרעת השדה המגנטי הנלווה בשדה הרחוק:
+            $B_{\mathrm{rad}}(r_2, 30^\circ) = \dfrac{E_{\mathrm{rad}}}{c} = \dfrac{0.150\,\mathrm{V\,m^{-1}}}{3.00 \times 10^8\,\mathrm{m\,s^{-1}}} = 5.00 \times 10^{-10}\,\mathrm{T} = 0.500\,\mathrm{nT}$!
+      - kind: reasoning
+        text: >-
+          **מדוע $1/r$ היא טביעת האצבע של קרינה:** שטף האנרגיה (פרק 32) יחסי ל-$|\mathbf{E}|^2$. לשדה קולון סטטי ($E \propto 1/r^2$) יש $E^2 \propto 1/r^4$, כך שהאינטגרל שלו על פני כדור בשטח $4\pi r^2$ דועך כ-$1/r^2 \to 0$ (לא בורחת אנרגיה!). רק שדה קרינה של **$1/r$** נותן $E^2 \propto 1/r^2$, המצמצם את שטח הכדור $4\pi r^2$ ומסיע הספק סופי ושונה מאפס אל אינסוף לנצח!
+      - kind: result
+        text: >-
+          (א) $t_{\mathrm{ret}} = t - r/c$, $\mathbf{a}_\perp = -a\sin\theta\,\hat{\boldsymbol{\theta}}$ (מתאפסת ב-$\theta = 0, \pi$); (ב) ניתוח ממדי מקבע באופן יחיד $E_\theta = \dfrac{q\,a(t_{\mathrm{ret}})\sin\theta}{4\pi\varepsilon_0 c^2 r}$ (דעיכת $1/r$ מסיעה הספק סופי לאינסוף) ו-$B_\phi = E_\theta/c$; (ג) $r_c = \lambda/(2\pi) = 0.477\,\mathrm{m}$ ($kr_1 = 419 \gg 1$), הנותן $E_{\mathrm{rad}}(1\,\mathrm{km}, 30^\circ) = 0.150\,\mathrm{V\,m^{-1}}$ ו-$B_{\mathrm{rad}} = 0.500\,\mathrm{nT}$.
+    source:
+      name: 'MIT 8.03SC Physics III: Vibrations and Waves (OpenCourseWare)'
+      year: 2016
+      problem: 'Unit III, Lecture 16 & Problem Set 8: Electric Dipole Radiation, Dimensional Scaling, and the Far-Field Triad'
+      url: 'https://ocw.mit.edu/courses/8-03sc-physics-iii-vibrations-and-waves-fall-2016/'
+      verified: '2026-12-05'
+      adapted: true

@@ -1,0 +1,536 @@
+# Module 35 review problems (Total internal reflection and evanescent waves).
+# Ids, points, objectives, answer keys, solution step kinds and rubric weights match the Hebrew file identically.
+lang: en
+chapter: 35
+questions:
+  - id: Q-35-bagrut-1
+    type: bagrut
+    level: bagrut
+    title: >-
+      Snell's window beneath calm seawater, a floating oil slick, and evanescent penetration into air
+    prompt: >-
+      A marine biologist hovers at depth $h = 4.00\,\mathrm{m}$ beneath the flat, calm surface of clear seawater ($n_1 = 1.34$) under air ($n_2 = 1.00$). Later, a thin, uniform horizontal slick of transparent oil ($n_{\mathrm{oil}} = 1.45$, thickness much larger than $\lambda_0$ so there is no optical tunneling across the slick) spreads smoothly over the water surface.
+    parts:
+      - label: a
+        type: mc
+        points: 4
+        objectives: [OBJ-35.1-1]
+        prompt: >-
+          Before the oil slick arrives, why does the biologist see the entire $180^\circ$ sky compressed into a bright circular overhead disk (Snell's window), ringed outside by a bright silver mirror reflecting the seabed?
+        choices:
+          - text: >-
+              Rays entering seawater from air ($n_{\mathrm{air}} < n_1$) can never undergo TIR and all bend inward inside $|\theta| \le \theta_c = \arcsin(1/1.34) = 48.3^\circ$, whereas rays from the seabed striking the surface from below at $\theta_1 > 48.3^\circ$ undergo $100\%$ total internal reflection.
+            correct: true
+            feedback: >-
+              Right! Rare-to-dense incidence from the sky packs the entire $180^\circ$ hemisphere into the cone $|\theta| < \theta_c$, while dense-to-rare rays from the seabed past $\theta_c$ reflect completely back down to the diver's eye!
+          - text: >-
+              Sunlight from the sky undergoes total internal reflection at steep angles in air before entering the water, blocking all rays beyond $48.3^\circ$.
+            feedback: >-
+              Light travelling from **air into seawater** ($n_1 = 1.00 < n_2 = 1.34$) can **never** undergo total internal reflection! Even grazing sky rays at $89.9^\circ$ enter water at $48.3^\circ$.
+            misconception: MC-tir-works-either-direction
+          - text: >-
+              Outside Snell's window, the seabed is dark because seawater absorbs $100\%$ of light travelling at angles steeper than $48.3^\circ$.
+            feedback: >-
+              Outside Snell's window the surface looks like a bright **mirror** ($R = 100\%$ lossless TIR of the seabed), not an absorber!
+          - text: >-
+              Snell's window is caused by Brewster's angle polarizing the sky light into a circular disk.
+            feedback: >-
+              Brewster's angle affects only $p$-polarization reflection; the sharp circular edge of Snell's window is strictly the **critical angle** $\theta_c = \arcsin(n_2/n_1)$.
+
+      - label: b
+        type: numeric
+        points: 5
+        objectives: [OBJ-35.1-1]
+        prompt: >-
+          Before the oil slick arrives, compute the **radius $R_{\mathrm{window}}$** (in metres) of the bright circular Snell's window seen by the biologist at depth $h = 4.00\,\mathrm{m}$ in seawater ($n_1 = 1.34$, air $n_2 = 1.00$).
+        answer: 4.48
+        unit: 'm'
+        tolerance: 0.02
+        correctFeedback: >-
+          $\sin\theta_c = 1.00 / 1.34 = 0.7463 \implies \theta_c = 48.27^\circ$, so $R_{\mathrm{window}} = h\tan\theta_c = (4.00\,\mathrm{m})\tan(48.27^\circ) = 4.484 \approx 4.48\,\mathrm{m}$!
+        wrongFeedback: >-
+          Compute $\theta_c = \arcsin(1.00/1.34)$ first, then evaluate $R_{\mathrm{window}} = h\tan\theta_c = h / \sqrt{n_1^2 - 1}$ with $h = 4.00\,\mathrm{m}$.
+        commonWrong:
+          - value: 8.97
+            feedback: >-
+              $8.97\,\mathrm{m} = 2 R_{\mathrm{window}}$ is the **diameter**! The question asks for the **radius** $R_{\mathrm{window}} = 4.48\,\mathrm{m}$.
+          - value: 3.57
+            feedback: >-
+              $3.57\,\mathrm{m} = h\cot\theta_c$ inverted $\tan\theta_c$! Because $\theta_c$ is measured from the vertical normal, $R_{\mathrm{window}} = h\tan\theta_c = 4.48\,\mathrm{m}$.
+
+      - label: c
+        type: open
+        points: 8
+        objectives: [OBJ-35.1-1]
+        prompt: >-
+          Now the thick horizontal oil slick ($n_{\mathrm{oil}} = 1.45$) covers the seawater ($n_1 = 1.34$) beneath air ($n_2 = 1.00$).
+          (1) Can a ray travelling upward from seawater into the oil undergo TIR at the water–oil boundary? Explain via Snell's law.
+          (2) Apply phase matching ($n\sin\theta = \mathrm{const}$) across **both** parallel interfaces (seawater $\to$ oil $\to$ air) to find the critical angle $\theta_c^{(\mathrm{oil-air})}$ at the upper oil–air interface AND the critical angle $\theta_c^{(\mathrm{sea})}$ inside seawater at which rays fail to escape into air. Does the angular size of the biologist's Snell's window change?
+        solution:
+          - kind: law
+            text: >-
+              Phase matching across parallel planar interfaces conserves $k_\parallel/k_0 = n\sin\theta$ identically: $n_1\sin\theta_1 = n_{\mathrm{oil}}\sin\theta_{\mathrm{oil}} = n_2\sin\theta_2$.
+          - kind: manipulation
+            text: >-
+              (1) **Water–oil interface ($n_1 = 1.34 \to n_{\mathrm{oil}} = 1.45$):** Because light travels from rarer to denser ($n_1 < n_{\mathrm{oil}}$), $\sin\theta_{\mathrm{oil}} = (1.34/1.45)\sin\theta_1 \le 0.924 < 1$ for every $\theta_1 \in [0^\circ, 90^\circ]$. Therefore, **no TIR can ever occur** at the lower seawater–oil boundary — every upward ray enters the oil!
+              (2) **Chaining both parallel interfaces:** At the upper oil–air boundary ($n_{\mathrm{oil}} = 1.45 > n_2 = 1.00$), TIR sets in when $\theta_2 = 90^\circ$ ($\sin\theta_2 = 1$):
+              $n_{\mathrm{oil}}\sin\theta_c^{(\mathrm{oil-air})} = n_2 \implies \theta_c^{(\mathrm{oil-air})} = \arcsin\!\left(\dfrac{n_2}{n_{\mathrm{oil}}}\right)$.
+              Substituting into the parallel-layer invariant $n_1\sin\theta_c^{(\mathrm{sea})} = n_{\mathrm{oil}}\sin\theta_c^{(\mathrm{oil-air})} = n_2$ cancels $n_{\mathrm{oil}}$ identically:
+              $\sin\theta_c^{(\mathrm{sea})} = \dfrac{n_2}{n_1} \implies \theta_c^{(\mathrm{sea})} = \arcsin\!\left(\dfrac{n_2}{n_1}\right)$!
+          - kind: substitution
+            text: >-
+              - Upper oil–air critical angle: $\theta_c^{(\mathrm{oil-air})} = \arcsin(1.00/1.45) = 43.60^\circ$.
+              - Seawater escape critical angle: $\theta_c^{(\mathrm{sea})} = \arcsin(1.00/1.34) = 48.27^\circ$ — **strictly identical** to the clean seawater–air value! Because $n_{\mathrm{oil}}$ cancels out of the parallel-slab Snell chain, the angular half-width of Snell's window is completely unchanged (rays beyond $48.27^\circ$ simply cross into the oil, bounce by TIR off the top oil–air surface at $> 43.60^\circ$, and re-enter the water!).
+          - kind: result
+            text: >-
+              (1) No TIR at seawater–oil ($n_1 < n_{\mathrm{oil}}$); (2) $\theta_c^{(\mathrm{oil-air})} = 43.60^\circ$, $\theta_c^{(\mathrm{sea})} = 48.27^\circ$ — the angular radius of Snell's window is strictly unchanged by any thick parallel intermediate layer with $n_{\mathrm{oil}} > n_2$!
+        rubric:
+          - text: >-
+              Correctly proves no TIR occurs at the seawater–oil interface because $n_1 = 1.34 < n_{\mathrm{oil}} = 1.45$.
+            weight: 2
+          - text: >-
+              Chains $n_1\sin\theta_1 = n_{\mathrm{oil}}\sin\theta_{\mathrm{oil}} = n_2\sin\theta_2$ to compute $\theta_c^{(\mathrm{oil-air})} = 43.60^\circ$ and prove $n_{\mathrm{oil}}$ cancels for $\theta_c^{(\mathrm{sea})} = 48.27^\circ$.
+            weight: 4
+          - text: >-
+              Concludes cleanly that Snell's window angular size is unchanged (TIR shifts to the oil–air interface).
+            weight: 2
+
+      - label: d
+        type: open
+        points: 8
+        objectives: [OBJ-35.1-2]
+        prompt: >-
+          A green underwater beacon ($\lambda_0 = 500\,\mathrm{nm}$) below clean seawater ($n_1 = 1.34$, air $n_2 = 1.00$) sends a plane wave upward at $\theta_1 = 55.0^\circ > \theta_c$.
+          (1) Derive $k_{2z} = +\ii/\delta$ from $k_x^2 + k_{2z}^2 = n_2^2 k_0^2$, explain why the $+\ii$ sign is mandatory under $e^{-\ii\omega t}$, and compute the $1/e$ amplitude penetration depth $\delta$ into air.
+          (2) Explain qualitatively and via explicit limits what happens to $\delta$ as $\theta_1 \to \theta_c^+$, as $\theta_1 \to 90^\circ$, and if the thick oil slick ($n_{\mathrm{oil}} = 1.45$) is placed on top.
+        solution:
+          - kind: law
+            text: >-
+              Phase matching $k_x = n_1 k_0\sin\theta_1$ ($k_0 = 2\pi/\lambda_0$) and medium-2 dispersion relation $k_x^2 + k_{2z}^2 = n_2^2 k_0^2$ under $e^{\ii(k_x x + k_{2z} z - \omega t)}$.
+          - kind: manipulation
+            text: >-
+              (1) Solving for $k_{2z}$ beyond $\theta_c$ ($n_1\sin\theta_1 > n_2$):
+              $k_{2z} = \pm\ii k_0\sqrt{n_1^2\sin^2\theta_1 - n_2^2} = \pm\dfrac{\ii}{\delta}$, with $\delta = \dfrac{\lambda_0}{2\pi\sqrt{n_1^2\sin^2\theta_1 - n_2^2}}$.
+              Substituting into $e^{\ii k_{2z} z}$ gives $e^{\mp z/\delta}$: finite field energy as $z \to +\infty$ forbids the exponentially diverging branch $e^{+z/\delta}$, uniquely selecting $k_{2z} = +\ii/\delta$ ($|E(z)| = |E(0^+)|e^{-z/\delta}$).
+          - kind: substitution
+            text: >-
+              At $n_1 = 1.34$, $n_2 = 1.00$, $\theta_1 = 55.0^\circ$ ($\sin 55^\circ = 0.81915$, $\sin^2 55^\circ = 0.67101$), $\lambda_0 = 500\,\mathrm{nm}$:
+              $a = \sqrt{1.34^2(0.67101) - 1.00^2} = \sqrt{1.2049 - 1} = \sqrt{0.2049} = 0.4526$,
+              $\delta = \dfrac{500\,\mathrm{nm}}{2\pi(0.4526)} = 175.8\,\mathrm{nm}$ ($0.352\,\lambda_0$).
+          - kind: limit
+            text: >-
+              (2) **Limits and oil-slick invariance:**
+              - As $\theta_1 \to \theta_c^+$: $n_1\sin\theta_1 \to n_2^+ \implies a \to 0^+ \implies \delta \to \infty$ (the evanescent sheet expands smoothly into the grazing refracted wave!).
+              - As $\theta_1 \to 90^\circ$: $a \to \sqrt{n_1^2 - n_2^2} = \sqrt{1.34^2 - 1} = 0.8920 \implies \delta \to 500/(2\pi \times 0.8920) = 89.2\,\mathrm{nm}$ (tightest possible decay!).
+              - With the oil slick on top: because $k_x = n_{\mathrm{oil}} k_0\sin\theta_{\mathrm{oil}} = n_1 k_0\sin\theta_1$ is **identical** in air, $k_{2z} = \ii\sqrt{k_x^2 - n_2^2 k_0^2}$ and $\delta = 175.8\,\mathrm{nm}$ in air remain **completely unchanged**!
+          - kind: result
+            text: >-
+              (1) $k_{2z} = +\ii/\delta$ (finite field as $z \to \infty$), $\delta = 175.8\,\mathrm{nm}$; (2) $\delta \to \infty$ as $\theta_1 \to \theta_c^+$, $\delta \to 89.2\,\mathrm{nm}$ as $\theta_1 \to 90^\circ$, and $\delta$ in air is invariant under adding the parallel oil layer.
+        rubric:
+          - text: >-
+              Derives $k_{2z} = +\ii/\delta$ from $k_x^2 + k_{2z}^2 = n_2^2 k_0^2$ and justifies choosing the $+\ii$ branch from boundedness as $z \to +\infty$.
+            weight: 3
+          - text: >-
+              Computes $\delta = 175.8\,\mathrm{nm}$ accurately at $\theta_1 = 55^\circ$ and $\lambda_0 = 500\,\mathrm{nm}$.
+            weight: 2
+          - text: >-
+              Evaluates both angle limits ($\theta_1 \to \theta_c^+$ giving $\delta \to \infty$, $\theta_1 \to 90^\circ$ giving $89.2\,\mathrm{nm}$) and proves $k_x$ invariance keeps $\delta$ unchanged with the oil slick.
+            weight: 3
+
+  - id: Q-35-bagrut-2
+    type: bagrut
+    level: bagrut
+    title: >-
+      Analytic continuation at 60 deg: exact unit reflectance, TIR phase shifts, and lossless Poynting audit
+    prompt: >-
+      A monochromatic green laser beam ($\lambda_0 = 532\,\mathrm{nm}$) propagates inside lossless crown glass ($n_1 = 1.50$, $\kappa = 0$) and strikes a clean glass–air interface ($n_2 = 1.00$, $\kappa = 0$) at angle of incidence $\theta_1 = 60.0^\circ$. Use WaveLab's time convention $e^{-\ii\omega t}$ and Hecht's Fresnel sign convention.
+    parts:
+      - label: a
+        type: mc
+        points: 4
+        objectives: [OBJ-35.1-3]
+        prompt: >-
+          Which statement accurately describes the electromagnetic field and energy flow on the air side ($z > 0$) at $\theta_1 = 60.0^\circ$?
+        choices:
+          - text: >-
+              A nonzero evanescent field clings to the air side ($|E(z)| = |E(0^+)|e^{-z/\delta}$) with zero cycle-averaged normal energy flux ($\langle S_z\rangle = 0$), nonzero tangential flux ($\langle S_x\rangle > 0$), zero absorption, and exact $R_s = R_p = 1.000$.
+            correct: true
+            feedback: >-
+              Right! Lossless TIR combines exact $100\%$ reflection with a real nonzero air-side field whose normal Poynting flux sloshes in quadrature ($\langle S_z\rangle = 0$) while tangential energy streams along $+x$!
+          - text: >-
+              Because $R = 100\%$, the electric and magnetic fields in air ($z > 0$) are identically zero everywhere.
+            feedback: >-
+              Tangential $\mathbf{E}$ continuity gives $|t_s| = |1 + r_s| = 1.34$ at $60^\circ$ — the boundary field on the air side is actually **larger** than the incident wave amplitude!
+            misconception: MC-tir-zero-field
+          - text: >-
+              The exponential decay $e^{-z/\delta}$ proves that air absorbs energy into heat just like Beer–Lambert attenuation in Module 33.
+            feedback: >-
+              Both media have $\kappa = 0$ (zero loss!), $R = 1.000$ exactly, and $\langle S_z\rangle = 0$ — evanescent decay is purely geometric, never dissipative!
+            misconception: MC-evanescent-is-absorption
+          - text: >-
+              $s$-polarized light undergoes $100\%$ TIR at $60.0^\circ$, whereas $p$-polarized light still refracts into air with $R_p < 1$.
+            feedback: >-
+              The critical angle $\theta_c = \arcsin(n_2/n_1) = 41.8^\circ$ is purely kinematic and **identical** for both polarizations; both $R_s = 1$ and $R_p = 1$ identically for all $\theta_1 \ge \theta_c$!
+
+      - label: b
+        type: numeric
+        points: 5
+        objectives: [OBJ-35.1-2]
+        prompt: >-
+          Compute the $1/e$ **amplitude penetration depth $\delta$** (in $\mathrm{nm}$) of the $\lambda_0 = 532\,\mathrm{nm}$ evanescent wave into air at $\theta_1 = 60.0^\circ$ ($n_1 = 1.50$, $n_2 = 1.00$).
+        answer: 102.1
+        unit: 'nm'
+        tolerance: 0.02
+        correctFeedback: >-
+          $a = \sqrt{1.50^2\sin^2 60^\circ - 1.00^2} = \sqrt{2.25(0.75) - 1} = \sqrt{0.6875} = 0.8292$, so $\delta = \dfrac{532\,\mathrm{nm}}{2\pi(0.8292)} = 102.1\,\mathrm{nm}$ ($0.192\,\lambda_0$)!
+        wrongFeedback: >-
+          Compute $a = \sqrt{1.50^2(0.75) - 1}$ and then $\delta = \lambda_0 / (2\pi a)$ with $\lambda_0 = 532\,\mathrm{nm}$.
+        commonWrong:
+          - value: 51.1
+            feedback: >-
+              $51.1\,\mathrm{nm} = \delta/2$ is the $1/e$ **intensity** decay length, not the amplitude penetration depth $\delta = 102.1\,\mathrm{nm}$!
+          - value: 641.6
+            feedback: >-
+              $641.6\,\mathrm{nm}$ omitted the $2\pi$ factor in $\delta = \lambda_0/(2\pi a)$! Dividing by $2\pi$ yields $102.1\,\mathrm{nm}$.
+
+      - label: c
+        type: open
+        points: 8
+        objectives: [OBJ-35.1-3, OBJ-35.1-5]
+        prompt: >-
+          At $\theta_1 = 60.0^\circ$ ($n_1 = 1.50 \to n_2 = 1.00$):
+          (1) Substitute $q_1 = n_1\cos\theta_1$ and $q_2 = +\ii a$ ($a = \sqrt{n_1^2\sin^2\theta_1 - n_2^2}$) into Hecht's Fresnel formulas for $r_s$ and $r_p$ to prove algebraically that $|r_s| = |r_p| = 1$ identically.
+          (2) Compute the exact reflected phases $\varphi_s = \arg(r_s)$ and $\varphi_p = \arg(r_p)$, the boundary transmitted magnitude $|t_s| = |1 + r_s|$, and the air-side amplitude and intensity fractions $|E(z)|/|E(0^+)|$ and $|E(z)|^2/|E(0^+)|^2$ at depth $z = 200\,\mathrm{nm}$.
+        solution:
+          - kind: law
+            text: >-
+              Analytic continuation of Fresnel coefficients $r_s = (q_1 - q_2)/(q_1 + q_2)$, $r_p = (n_2^2 q_1 - n_1^2 q_2)/(n_2^2 q_1 + n_1^2 q_2)$, and $t_s = 1 + r_s$ with $q_2 = +\ii a$.
+          - kind: manipulation
+            text: >-
+              (1) Substituting $q_2 = +\ii a$ yields:
+              $r_s = \dfrac{q_1 - \ii a}{q_1 + \ii a}, \qquad r_p = \dfrac{n_2^2 q_1 - \ii n_1^2 a}{n_2^2 q_1 + \ii n_1^2 a}$.
+              In each quotient, numerator and denominator are complex conjugates $u - \ii v$ and $u + \ii v$, so $|r_s| = \dfrac{\sqrt{q_1^2 + a^2}}{\sqrt{q_1^2 + a^2}} = 1$ and $|r_p| = \dfrac{\sqrt{n_2^4 q_1^2 + n_1^4 a^2}}{\sqrt{n_2^4 q_1^2 + n_1^4 a^2}} = 1$ identically, giving $R_s = R_p = 1.000$!
+              Their phases are $\varphi_s = -2\arctan(a/q_1)$ and $\varphi_p = -2\arctan(n_1^2 a / (n_2^2 q_1))$, and $|t_s| = |1 + e^{\ii\varphi_s}| = 2\cos(\varphi_s/2)$.
+          - kind: substitution
+            text: >-
+              (2) At $\theta_1 = 60.0^\circ$: $q_1 = 1.50\cos 60^\circ = 0.7500$, $a = \sqrt{2.25(0.75) - 1} = 0.8292$, $\delta = 102.1\,\mathrm{nm}$:
+              - $a/q_1 = 0.8292 / 0.7500 = 1.1055 \implies \varphi_s = -2\arctan(1.1055) = -95.74^\circ$;
+              - $(n_1^2/n_2^2)(a/q_1) = 2.25(1.1055) = 2.4875 \implies \varphi_p = -2\arctan(2.4875) = -136.20^\circ$;
+              - Boundary amplitude: $|t_s| = 2\cos(-47.87^\circ) = 1.342$ (proving the air-side field is $34\%$ larger than $E_{0i}$ at $z = 0^+$!);
+              - At $z = 200\,\mathrm{nm}$ ($z/\delta = 200/102.12 = 1.9585$): $|E|/|E(0^+)| = e^{-1.9585} = 0.141$ ($14.1\%$) and intensity ratio $|E|^2/|E(0^+)|^2 = e^{-3.917} = 0.0199$ ($1.99\%$).
+          - kind: result
+            text: >-
+              (1) $|r_s| = |r_p| = 1$ via complex-conjugate ratios; (2) $\varphi_s = -95.74^\circ$, $\varphi_p = -136.20^\circ$, $|t_s| = 1.342$, and at $z = 200\,\mathrm{nm}$: $|E|/|E(0^+)| = 14.1\%$, $|E|^2/|E(0^+)|^2 = 1.99\%$.
+        rubric:
+          - text: >-
+              Proves $|r_s| = |r_p| = 1$ explicitly from the complex-conjugate structure $(u - \ii v)/(u + \ii v)$.
+            weight: 3
+          - text: >-
+              Computes $\varphi_s = -95.74^\circ$, $\varphi_p = -136.20^\circ$, and $|t_s| = 1.342$ cleanly.
+            weight: 3
+          - text: >-
+              Evaluates both amplitude ($14.1\%$) and intensity ($1.99\%$) decay at $z = 200\,\mathrm{nm}$.
+            weight: 2
+
+      - label: d
+        type: open
+        points: 8
+        objectives: [OBJ-35.1-3]
+        prompt: >-
+          For the $s$-polarized evanescent wave $\hat{\mathbf{E}}_t(x, z) = E_0 e^{-z/\delta}e^{\ii k_x x}\hat{\mathbf{y}}$ in air ($z > 0$):
+          (1) Use Faraday's law $\hat{\mathbf{H}}_t = (\mathbf{k}_t \times \hat{\mathbf{E}}_t)/(\omega\mu_0)$ with $\mathbf{k}_t = k_x\hat{\mathbf{x}} + (\ii/\delta)\hat{\mathbf{z}}$ to find $\hat{H}_x$ and $\hat{H}_z$, and prove from $\langle\mathbf{S}\rangle = \tfrac{1}{2}\Real[\hat{\mathbf{E}}_t \times \hat{\mathbf{H}}_t^*]$ that $\langle S_z\rangle = 0$ while $\langle S_x\rangle > 0$.
+          (2) Contrast this lossless energy picture with Module 33's Beer–Lambert absorption, and check the two angular limits $\theta_1 \to \theta_c^+$ and $\theta_1 \to 90^\circ$ for $\varphi_s, \varphi_p, |t_s|$, and $\langle S_x\rangle$.
+        solution:
+          - kind: law
+            text: >-
+              Faraday's law in phasor form $\hat{\mathbf{H}} = (\mathbf{k}\times\hat{\mathbf{E}})/(\omega\mu_0)$ and time-averaged Poynting vector $\langle\mathbf{S}\rangle = \tfrac{1}{2}\Real[\hat{\mathbf{E}}\times\hat{\mathbf{H}}^*]$.
+          - kind: manipulation
+            text: >-
+              (1) With $\mathbf{k}_t = k_x\hat{\mathbf{x}} + (\ii/\delta)\hat{\mathbf{z}}$ and $\hat{\mathbf{E}}_t = \hat{E}_y\hat{\mathbf{y}}$:
+              $\mathbf{k}_t \times \hat{\mathbf{E}}_t = -\dfrac{\ii}{\delta}\hat{E}_y\hat{\mathbf{x}} + k_x\hat{E}_y\hat{\mathbf{z}} \implies \hat{H}_x = -\dfrac{\ii}{\omega\mu_0\delta}\hat{E}_y, \quad \hat{H}_z = \dfrac{k_x}{\omega\mu_0}\hat{E}_y$.
+              Computing $\hat{\mathbf{E}}_t \times \hat{\mathbf{H}}_t^* = (\hat{E}_y\hat{H}_z^*)\hat{\mathbf{x}} - (\hat{E}_y\hat{H}_x^*)\hat{\mathbf{z}}$:
+              - **Normal component:** $\langle S_z\rangle = -\tfrac{1}{2}\Real[\hat{E}_y\hat{H}_x^*] = -\tfrac{1}{2}\Real\!\left[\dfrac{+\ii}{\omega\mu_0\delta}|E_0|^2 e^{-2z/\delta}\right] = 0$ identically! Because $\hat{H}_x$ sits $\pi/2$ out of phase with $\hat{E}_y$, instantaneous $S_z(t)$ sloshes into air and back into glass every quarter cycle with zero net export.
+              - **Tangential component:** $\langle S_x\rangle = \tfrac{1}{2}\Real[\hat{E}_y\hat{H}_z^*] = \dfrac{k_x}{2\omega\mu_0}|E_0|^2 e^{-2z/\delta} > 0$ — steady energy streams parallel to the boundary inside a hugging sheet of thickness $\delta/2$!
+              (2) **Contrast with Beer–Lambert (Module 33):** Beer–Lambert decay $e^{-\alpha z}$ requires material loss ($\kappa > 0$) and converts wave energy irreversibly into heat; evanescent decay occurs with $\kappa = 0$, $R = 1.000$, and zero heating ($\langle S_z\rangle = 0$).
+          - kind: limit
+            text: >-
+              **Angular limits of TIR:**
+              - As $\theta_1 \to \theta_c^+$: $a \to 0 \implies \varphi_s, \varphi_p \to 0^\circ$, $|t_s| \to 2$, $\delta \to \infty$, $\hat{H}_x \to 0$, and $\langle S_x\rangle$ becomes a uniform grazing plane wave skimming the entire half-space $z > 0$ at $k_x = n_2 k_0$!
+              - As $\theta_1 \to 90^\circ$: $q_1 \to 0^+ \implies \varphi_s, \varphi_p \to -180^\circ$ ($r_s, r_p \to -1$), so $|t_s| = |1 + r_s| \to 0$: incident and inverted reflected waves cancel at $z = 0$, driving $E_0 \to 0$ and $\langle S_x\rangle \to 0$!
+          - kind: result
+            text: >-
+              (1) $\hat{H}_x = -\ii\hat{E}_y/(\omega\mu_0\delta)$ ($\pi/2$ quadrature $\implies \langle S_z\rangle = 0$), $\hat{H}_z = k_x\hat{E}_y/(\omega\mu_0)$ (in phase $\implies \langle S_x\rangle = \frac{k_x}{2\omega\mu_0}|E_0|^2 e^{-2z/\delta} > 0$); (2) purely geometric lossless decay ($\kappa = 0$), recovering the grazing wave at $\theta_c^+$ ($|t_s| \to 2$) and vanishing field at $90^\circ$ ($|t_s| \to 0$).
+        rubric:
+          - text: >-
+              Derives $\hat{H}_x = -\ii\hat{E}_y/(\omega\mu_0\delta)$ and $\hat{H}_z = k_x\hat{E}_y/(\omega\mu_0)$ and proves $\langle S_z\rangle = 0$ and $\langle S_x\rangle > 0$ explicitly.
+            weight: 3
+          - text: >-
+              Clearly contrasts geometric lossless evanescent decay ($\kappa = 0$, zero heating) with Beer–Lambert absorption ($\kappa > 0$).
+            weight: 2
+          - text: >-
+              Checks both $\theta_1 \to \theta_c^+$ ($\varphi \to 0, |t_s| \to 2, \delta \to \infty$) and $\theta_1 \to 90^\circ$ ($\varphi \to -180^\circ, |t_s| \to 0, \langle S_x\rangle \to 0$) cleanly.
+            weight: 3
+
+  - id: Q-35-bagrut-3
+    type: bagrut
+    level: bagrut
+    title: >-
+      Frustrated TIR variable beam-splitter cube: exact tunneling, polarization contrast, and quantum analogy
+    prompt: >-
+      An optical engineer constructs a lossless variable beam splitter by placing two identical $45^\circ$ crown-glass prisms ($n_1 = n_3 = 1.50$) face to face across a piezo-controlled air gap ($n_2 = 1.00$) of width $d$. A monochromatic laser ($\lambda_0 = 600\,\mathrm{nm}$) strikes the gap from Prism 1 at $\theta_1 = 45.0^\circ$.
+    parts:
+      - label: a
+        type: mc
+        points: 4
+        objectives: [OBJ-35.1-4]
+        prompt: >-
+          As the piezo actuator increases the air gap smoothly from $d = 0$ to $d = 2.0\,\lambda_0$, how do the power transmittance $T_{\mathrm{FTIR}}$ and reflectance $R_{\mathrm{FTIR}}$ behave?
+        choices:
+          - text: >-
+              At $d = 0$, $T = 100\%$ and $R = 0\%$ (seamless glass); as $d$ grows, $T$ drops monotonically (approaching $(4/\alpha_{\mathrm{pol}})e^{-2d/\delta}$ for $d \gg \delta$) while $R = 1 - T$ rises toward $100\%$, with $R + T = 1.000$ at every gap width.
+            correct: true
+            feedback: >-
+              Right! Lossless three-layer optical tunneling smoothly converts $100\%$ transmission at optical contact ($d = 0$) into $100\%$ TIR at $d \gg \delta$ with exact power conservation $R + T = 1$ throughout!
+          - text: >-
+              $T$ drops abruptly to $0\%$ the instant $d$ exceeds zero (even at $d = 1\,\mathrm{nm}$), because no field exists in the air gap.
+            feedback: >-
+              Because the evanescent field decays smoothly over $\delta = 270\,\mathrm{nm}$, a $1\,\mathrm{nm}$ gap transmits $99.996\%$ of the beam — $T$ drops continuously, never discontinuously!
+            misconception: MC-tir-zero-field
+          - text: >-
+              $T$ oscillates periodically between $0\%$ and $100\%$ with period $\lambda_0/2$ like a Fabry–Pérot cavity below the critical angle.
+            feedback: >-
+              Above $\theta_c$, the phase factor $e^{\ii\beta}$ becomes a **real decaying exponential** $e^{-d/\delta}$ (hyperbolic $\sinh^2$, not oscillating $\sin^2$!), so $T(d)$ decreases monotonically without Fabry–Pérot fringes!
+          - text: >-
+              $R + T$ drops below $1$ whenever $d \sim \delta$ because the evanescent bridge dissipates energy inside the air gap.
+            feedback: >-
+              The air gap is lossless ($\kappa = 0$), so $R_{\mathrm{FTIR}} + T_{\mathrm{FTIR}} = 1.000$ identically for all $d$!
+            misconception: MC-evanescent-is-absorption
+
+      - label: b
+        type: numeric
+        points: 5
+        objectives: [OBJ-35.1-4]
+        prompt: >-
+          At $\theta_1 = 45.0^\circ$ ($\lambda_0 = 600\,\mathrm{nm}$, $n_1 = n_3 = 1.50$, $n_2 = 1.00$), the evanescent penetration depth is $\delta = 270.1\,\mathrm{nm}$ and the $s$-polarization coupling factor is $\alpha_s = 25/9 = 2.778$. Using $T_s = [1 + \alpha_s\sinh^2(d/\delta)]^{-1}$, compute the exact **air-gap width $d_{50}$** (in $\mathrm{nm}$) needed to make an exact **$50/50$ beam splitter** ($T_s = R_s = 50.0\%$) for $s$-polarized light.
+        answer: 153.6
+        unit: 'nm'
+        tolerance: 0.02
+        correctFeedback: >-
+          Setting $T_s = 1/2$ requires $\alpha_s\sinh^2(d_{50}/\delta) = 1 \implies \sinh(d_{50}/\delta) = 1/\sqrt{25/9} = 3/5 = 0.600$. Taking $\operatorname{arsinh}(0.600) = \ln(0.600 + \sqrt{1.36}) = 0.5688$ yields $d_{50} = (0.5688)(270.1\,\mathrm{nm}) = 153.6\,\mathrm{nm}$ ($0.256\,\lambda_0$ — right next to Figure 35.1b Preset 2)!
+        wrongFeedback: >-
+          Set $1 + \alpha_s\sinh^2(d_{50}/\delta) = 2 \implies \sinh(d_{50}/\delta) = 1/\sqrt{\alpha_s} = 3/5 = 0.600$, solve $d_{50}/\delta = \ln(0.600 + \sqrt{1 + 0.600^2})$, and multiply by $\delta = 270.1\,\mathrm{nm}$.
+        commonWrong:
+          - value: 93.6
+            feedback: >-
+              $93.6\,\mathrm{nm} = \tfrac{1}{2}\delta\ln 2$ used the bare exponential $e^{-2d/\delta} = 1/2$ instead of the exact $\sinh^2$ formula! At small $d < \delta$, exact matching gives $d_{50} = 153.6\,\mathrm{nm}$.
+          - value: 162.1
+            feedback: >-
+              $162.1\,\mathrm{nm} = 0.600\,\delta$ approximated $\sinh(u) \approx u$ instead of taking $\operatorname{arsinh}(0.600) = 0.5688$! Exact evaluation gives $153.6\,\mathrm{nm}$.
+
+      - label: c
+        type: open
+        points: 8
+        objectives: [OBJ-35.1-4]
+        prompt: >-
+          (1) Using $\alpha_p = (n_2^4 q_1^2 + n_1^4 a^2)^2 / (4 n_1^4 n_2^4 q_1^2 a^2)$ (with $q_1 = 1.50/\sqrt{2}$, $a = 1/(2\sqrt{2})$ at $45.0^\circ$), compute $\alpha_p$ and evaluate the exact $p$-polarized transmittance $T_p$ at the exact same gap $d = 150\,\mathrm{nm}$ ($0.25\,\lambda_0$) where $T_s = 51.3\%$. Explain why $T_p > T_s$ even though both share the **exact same** penetration depth $\delta = 270.1\,\mathrm{nm}$.
+          (2) At wide gaps ($d = 600\,\mathrm{nm}$ and $d = 1200\,\mathrm{nm}$), show how a lab student plotting $\ln T(d)$ versus $d$ extracts $\delta$ directly from the slope **independently of polarization**, and compute the slope $\mathrm{d}(\ln T)/\mathrm{d}d$ (in $\mu\mathrm{m}^{-1}$).
+        solution:
+          - kind: law
+            text: >-
+              Exact symmetric FTIR transmittance $T_{\mathrm{pol}} = [1 + \alpha_{\mathrm{pol}}\sinh^2(d/\delta)]^{-1}$ and large-gap asymptote $\ln T_{\mathrm{pol}}(d) \approx \ln(4/\alpha_{\mathrm{pol}}) - (2/\delta)d$.
+          - kind: manipulation
+            text: >-
+              (1) At $n_1 = 3/2, n_2 = 1, \theta_1 = 45.0^\circ$, recall $a/q_1 = 1/3$, so $n_1^2 a / (n_2^2 q_1) = (9/4)(1/3) = 3/4$. Calling $r \equiv n_1^2 a / (n_2^2 q_1) = 3/4$:
+              $\alpha_p = \dfrac{(1 + r^2)^2}{4 r^2} = \dfrac{(1 + 9/16)^2}{4(9/16)} = \dfrac{(25/16)^2}{9/4} = \dfrac{625}{576} = 1.0851$.
+              Compare $\alpha_p = 1.0851$ against $\alpha_s = 25/9 = 2.7778$: because $r = 3/4$ sits much closer to $1$ than $a/q_1 = 1/3$, the $p$-polarization impedance mismatch factor $\alpha_p$ is over $2.5\times$ smaller than $\alpha_s$, giving stronger coupling across the gap ($T_p > T_s$) at identical $\delta$!
+              (2) For $d \gg \delta$, $\sinh(d/\delta) \approx \tfrac{1}{2}e^{d/\delta}$, so:
+              $T_{\mathrm{pol}}(d) \approx \dfrac{4}{\alpha_{\mathrm{pol}}}e^{-2d/\delta} \;\Longrightarrow\; \ln T_{\mathrm{pol}}(d) \approx \ln\!\left(\dfrac{4}{\alpha_{\mathrm{pol}}}\right) - \dfrac{2}{\delta}\,d$.
+              The polarization-dependent prefactor shifts only the **vertical intercept** $\ln(4/\alpha_{\mathrm{pol}})$, while the **slope** $\mathrm{d}(\ln T)/\mathrm{d}d = -2/\delta$ is strictly identical for $s$ and $p$ polarizations!
+          - kind: substitution
+            text: >-
+              - At $d = 150\,\mathrm{nm}$ ($d/\delta = 0.5554$, $\sinh^2(d/\delta) = 0.3415$):
+                $T_p = \dfrac{1}{1 + 1.0851(0.3415)} = \dfrac{1}{1.3705} = 0.7297 = 73.0\%$ (versus $T_s = 51.3\%$ — matching Figure 35.1b!).
+              - Log slope with $\delta = 0.2701\,\mu\mathrm{m}$:
+                $\dfrac{\mathrm{d}(\ln T)}{\mathrm{d}d} = -\dfrac{2}{0.2701\,\mu\mathrm{m}} = -7.405\,\mu\mathrm{m}^{-1}$.
+              - Cross-check between $d = 0.600\,\mu\mathrm{m}$ ($T_s = 1.705\%$) and $d = 1.200\,\mu\mathrm{m}$ ($T_s = 0.01992\%$): $\dfrac{\ln(0.01992/1.705)}{0.600\,\mu\mathrm{m}} = \dfrac{-4.449}{0.600} = -7.415\,\mu\mathrm{m}^{-1}$ (within $0.14\%$ of $-2/\delta$!).
+          - kind: result
+            text: >-
+              (1) $\alpha_p = 1.085$, $T_p(150\,\mathrm{nm}) = 73.0\% > T_s = 51.3\%$ (smaller impedance mismatch $\alpha_p < \alpha_s$ at identical $\delta$); (2) large-gap slope $\mathrm{d}(\ln T)/\mathrm{d}d = -2/\delta = -7.41\,\mu\mathrm{m}^{-1}$, identical for both polarizations.
+        rubric:
+          - text: >-
+              Computes $\alpha_p = 1.085$ and $T_p(150\,\mathrm{nm}) = 73.0\%$ accurately, explaining $T_p > T_s$ via $\alpha_p < \alpha_s$.
+            weight: 4
+          - text: >-
+              Derives $\ln T \approx \ln(4/\alpha_{\mathrm{pol}}) - (2/\delta)d$, proving polarization shifts only the intercept while slope $-2/\delta = -7.41\,\mu\mathrm{m}^{-1}$ is universal.
+            weight: 4
+
+      - label: d
+        type: open
+        points: 8
+        objectives: [OBJ-35.1-4, OBJ-35.1-2]
+        prompt: >-
+          (1) Write out the exact mathematical dictionary mapping our $s$-polarized FTIR formula $T_s = [1 + \frac{(n_1^2 - n_2^2)^2}{4 n_1^2\cos^2\theta_1(n_1^2\sin^2\theta_1 - n_2^2)}\sinh^2(d/\delta)]^{-1}$ onto 1D quantum-mechanical square-barrier tunneling $T_{\mathrm{QM}} = [1 + \frac{V_0^2}{4 E(V_0 - E)}\sinh^2(\kappa d)]^{-1}$, and state clearly where the physical analogy ends.
+          (2) Perform complete **limit checks** on $T_s$ as $d \to 0$, as $d \to \infty$, as $\theta_1 \to \theta_c^+$, and as $\theta_1 \to 90^\circ$.
+        solution:
+          - kind: law
+            text: >-
+              Helmholtz wave equation in the forbidden gap $\mathrm{d}^2 E_y/\mathrm{d}z^2 = (1/\delta^2)E_y$ versus 1D time-independent Schrödinger equation $\mathrm{d}^2\psi/\mathrm{d}z^2 = \kappa^2\psi$ with $\kappa = \sqrt{2m(V_0 - E)}/\hbar$.
+          - kind: manipulation
+            text: >-
+              (1) **Exact one-to-one dictionary ($s$-pol FTIR $\longleftrightarrow$ quantum barrier):**
+              - Kinetic/normal energy parameter: $n_1^2\cos^2\theta_1 \longleftrightarrow E$;
+              - Barrier height: $n_1^2 - n_2^2 \longleftrightarrow V_0$;
+              - Forbidden-zone deficit: $a^2 = n_1^2\sin^2\theta_1 - n_2^2 = (n_1^2 - n_2^2) - n_1^2\cos^2\theta_1 \longleftrightarrow V_0 - E$;
+              - Spatial decay constant: $1/\delta = k_0 a \longleftrightarrow \kappa = \sqrt{2m(V_0 - E)}/\hbar$;
+              - Barrier width: air gap $d \longleftrightarrow$ potential barrier width $d$.
+              **Scope of the analogy:** Both obey identical boundary-value linear ODEs (same mathematics!), yet FTIR is purely **classical Maxwell electromagnetism** (zero $\hbar$, continuous energy flux), whereas quantum tunneling governs probability amplitudes of massive quantum particles!
+          - kind: limit
+            text: >-
+              (2) **Four physical limit checks on $T_s$:**
+              - **$d \to 0$ (touching prisms):** $\sinh(d/\delta) \to 0 \implies T_s \to 1$ ($100\%$ transmission, no interface!).
+              - **$d \to \infty$ (wide gap):** $\sinh^2(d/\delta) \approx \tfrac{1}{4}e^{2d/\delta} \implies T_s \to (4/\alpha_s)e^{-2d/\delta} \to 0$ (recovers isolated single-prism TIR!).
+              - **$\theta_1 \to \theta_c^+$ ($a \to 0, \delta \to \infty$):** Careful! Here $\alpha_s \propto 1/a^2 \to \infty$ while $\sinh^2(d/\delta) \approx (k_0 a d)^2 \to 0$, so their product stays **finite**: $\alpha_s\sinh^2(d/\delta) \to \dfrac{(n_1^2 - n_2^2)^2}{4 n_1^2\cos^2\theta_c}(k_0 d)^2 = \dfrac{n_1^2 - n_2^2}{4}(k_0 d)^2$, giving a smooth finite nonzero transmission $T_s(\theta_c) = [1 + \tfrac{1}{4}(n_1^2 - n_2^2)(k_0 d)^2]^{-1}$ — no singularity at $\theta_c$!
+              - **$\theta_1 \to 90^\circ$ ($\cos\theta_1 \to 0$):** $\alpha_s \propto 1/\cos^2\theta_1 \to \infty$ while $d/\delta$ stays finite ($> 0$ for $d > 0$), so $T_s \to 0$ ($100\%$ grazing reflection!).
+          - kind: result
+            text: >-
+              (1) $n_1^2\cos^2\theta_1 \leftrightarrow E$, $n_1^2 - n_2^2 \leftrightarrow V_0$, $1/\delta \leftrightarrow \kappa$ (classical Maxwell, no $\hbar$); (2) $T_s \to 1$ ($d \to 0$), $T_s \to 0$ ($d \to \infty$ and $\theta_1 \to 90^\circ$), and finite algebraic limit $[1 + \tfrac{1}{4}(n_1^2 - n_2^2)(k_0 d)^2]^{-1}$ right at $\theta_c$!
+        rubric:
+          - text: >-
+              Constructs the exact 4-quantity dictionary between FTIR and quantum tunneling and states clearly that FTIR is classical (no $\hbar$).
+            weight: 4
+          - text: >-
+              Verifies $d \to 0$, $d \to \infty$, $\theta_1 \to 90^\circ$, and resolves the $0 \cdot \infty$ limit at $\theta_1 \to \theta_c^+$ cleanly!
+            weight: 4
+
+  - id: Q-35-bagrut-4
+    type: bagrut
+    level: bagrut
+    title: >-
+      TIR engineering synthesis: the broadband Fresnel rhomb and a step-index telecom optical fiber
+    prompt: >-
+      Two precision optical instruments harness total internal reflection in completely different ways:
+      **Device 1 (Fresnel rhomb):** A crown-glass ($n_1 = 1.51$) parallelogram prism in air ($n_2 = 1.00$) designed for two internal reflections at $\theta_1 = 54.6^\circ$.
+      **Device 2 (Step-index optical fiber):** A cylindrical glass fiber in air ($n_0 = 1.00$) with core index $n_{\mathrm{core}} = 1.50$ and cladding index $n_{\mathrm{clad}} = 1.47$, carrying telecom infrared light at $\lambda_0 = 1310\,\mathrm{nm}$.
+    parts:
+      - label: a
+        type: mc
+        points: 4
+        objectives: [OBJ-35.1-5]
+        prompt: >-
+          Why does a Fresnel rhomb maintain a nearly constant $90^\circ$ ($\lambda/4$) phase retardance between $s$ and $p$ polarizations across the entire visible spectrum, unlike a birefringent crystal quarter-wave plate?
+        choices:
+          - text: >-
+              Its TIR phase shift $\Delta\varphi = \varphi_s - \varphi_p$ depends only on $\theta_1$ and the ratio $n_1(\lambda)/n_2$ (which varies weakly across visible light), never on $L/\lambda_0$ — and two $45.0^\circ$ bounces add up to $90.0^\circ$ with $100\%$ transmission.
+            correct: true
+            feedback: >-
+              Right! Because $\Delta\varphi = 2\arctan(n_1^2 a/q_1) - 2\arctan(a/q_1)$ contains no explicit $1/\lambda_0$ factor, a Fresnel rhomb is inherently broadband (achromatic) and lossless!
+          - text: >-
+              Total internal reflection shifts $s$ and $p$ by the exact same phase at all wavelengths, cancelling dispersion.
+            feedback: >-
+              If $\varphi_s = \varphi_p$, the relative retardance $\Delta\varphi = \varphi_s - \varphi_p$ would be $0^\circ$! The rhomb works specifically because $\varphi_p \neq \varphi_s$ ($\Delta\varphi = 45.0^\circ$ per bounce)!
+          - text: >-
+              The rhomb absorbs $s$-polarized light inside its evanescent layer so only $p$-polarized light exits.
+            feedback: >-
+              Both $s$ and $p$ reflect with $R_s = R_p = 1.000$ and zero absorption; the rhomb shifts their relative **phase** by $90^\circ$, turning $45^\circ$ linear light into circularly polarized light!
+            misconception: MC-evanescent-is-absorption
+          - text: >-
+              Light enters the rhomb from air at $54.6^\circ$ and undergoes TIR on the air-to-glass entrance face.
+            feedback: >-
+              TIR can never occur from air into glass ($n_1 < n_2$)! Light enters the rhomb normally ($0^\circ$) and undergoes its two TIR bounces **inside** the glass against air at $54.6^\circ$!
+            misconception: MC-tir-works-either-direction
+
+      - label: b
+        type: numeric
+        points: 5
+        objectives: [OBJ-35.1-1, OBJ-35.1-5]
+        prompt: >-
+          For the step-index optical fiber ($n_{\mathrm{core}} = 1.50$, $n_{\mathrm{clad}} = 1.47$) in air ($n_0 = 1.00$), compute the **maximum external acceptance angle $\theta_{\mathrm{acc}}$** (in degrees) from the fiber axis in air for rays to be guided by TIR inside the core.
+        answer: 17.4
+        unit: 'deg'
+        tolerance: 0.02
+        correctFeedback: >-
+          $\mathrm{NA} = \sqrt{n_{\mathrm{core}}^2 - n_{\mathrm{clad}}^2} = \sqrt{1.50^2 - 1.47^2} = \sqrt{2.2500 - 2.1609} = \sqrt{0.0891} = 0.2985 \implies \theta_{\mathrm{acc}} = \arcsin(0.2985) = 17.37^\circ \approx 17.4^\circ$!
+        wrongFeedback: >-
+          Use $\sin\theta_{\mathrm{acc}} = \mathrm{NA} = \sqrt{n_{\mathrm{core}}^2 - n_{\mathrm{clad}}^2}$ with $n_{\mathrm{core}} = 1.50$ and $n_{\mathrm{clad}} = 1.47$, then take $\arcsin$ in degrees.
+        commonWrong:
+          - value: 78.5
+            feedback: >-
+              $78.5^\circ = \arcsin(1.47/1.50)$ is the internal core–cladding critical angle $\theta_c$, not the external acceptance angle $\theta_{\mathrm{acc}} = 17.4^\circ$!
+          - value: 11.5
+            feedback: >-
+              $11.5^\circ = 90^\circ - 78.5^\circ$ is the internal maximum ray angle inside the core before refracting at the air–core entrance face! Applying Snell's law $\sin\theta_{\mathrm{acc}} = n_{\mathrm{core}}\sin(11.48^\circ)$ gives $17.4^\circ$.
+
+      - label: c
+        type: open
+        points: 8
+        objectives: [OBJ-35.1-5, OBJ-35.1-1]
+        prompt: >-
+          (1) **Device 1 (Fresnel rhomb):** For $n_1 = 1.51$, $n_2 = 1.00$, and $\theta_1 = 54.6^\circ$, compute $q_1$, $a$, $\varphi_s$, $\varphi_p$, the single-bounce retardance $\Delta\varphi = \varphi_s - \varphi_p$, and the total two-bounce retardance $2\Delta\varphi$.
+          (2) **Device 2 (Optical fiber):** Starting from Snell's law at the flat air–core entrance face and the core–cladding TIR threshold $\sin\theta_c = n_{\mathrm{clad}}/n_{\mathrm{core}}$, derive $\sin\theta_{\mathrm{acc}} = \sqrt{n_{\mathrm{core}}^2 - n_{\mathrm{clad}}^2}$ symbolically, and evaluate $\theta_c$, $\mathrm{NA}$, and $\theta_{\mathrm{acc}}$ for $n_{\mathrm{core}} = 1.50, n_{\mathrm{clad}} = 1.47$.
+        solution:
+          - kind: law
+            text: >-
+              TIR phases $\varphi_s = -2\arctan(a/q_1)$, $\varphi_p = -2\arctan(n_1^2 a / (n_2^2 q_1))$; fiber end-face Snell's law $\sin\theta_{\mathrm{acc}} = n_{\mathrm{core}}\sin\theta_{\mathrm{in}}$ and core–cladding TIR $\sin\theta_c = n_{\mathrm{clad}}/n_{\mathrm{core}}$.
+          - kind: manipulation
+            text: >-
+              (2) **Fiber acceptance cone derivation:** A ray entering the flat end face at external angle $\theta_{\mathrm{acc}}$ refracts to internal angle $\theta_{\mathrm{in}}$ relative to the fiber axis ($\sin\theta_{\mathrm{acc}} = n_{\mathrm{core}}\sin\theta_{\mathrm{in}}$). Because the cylindrical core wall is perpendicular to the entrance face, this ray hits the core–cladding wall at angle $\theta_1 = 90^\circ - \theta_{\mathrm{in}}$ from the wall normal. Requiring $\theta_1 \ge \theta_c$ sets $\theta_{\mathrm{in,max}} = 90^\circ - \theta_c$, so:
+              $\sin\theta_{\mathrm{in,max}} = \cos\theta_c = \sqrt{1 - \sin^2\theta_c} = \sqrt{1 - \dfrac{n_{\mathrm{clad}}^2}{n_{\mathrm{core}}^2}}$.
+              Multiplying by $n_{\mathrm{core}}$ gives the numerical aperture:
+              $\sin\theta_{\mathrm{acc}} = \mathrm{NA} = n_{\mathrm{core}}\sqrt{1 - \dfrac{n_{\mathrm{clad}}^2}{n_{\mathrm{core}}^2}} = \sqrt{n_{\mathrm{core}}^2 - n_{\mathrm{clad}}^2}$.
+          - kind: substitution
+            text: >-
+              (1) **Fresnel rhomb ($n_1 = 1.51$, $\theta_1 = 54.6^\circ$, $\sin 54.6^\circ = 0.8151$, $\cos 54.6^\circ = 0.5793$):**
+              - $q_1 = (1.51)(0.5793) = 0.8747$, $\;a = \sqrt{1.51^2(0.8151)^2 - 1} = 0.7176$;
+              - $\varphi_s = -2\arctan(0.7176/0.8747) = -78.73^\circ$;
+              - $\varphi_p = -2\arctan(1.51^2 \times 0.7176/0.8747) = -2\arctan(1.8706) = -123.74^\circ$;
+              - Single bounce: $\Delta\varphi = -78.73^\circ - (-123.74^\circ) = +45.01^\circ \approx 45.0^\circ$; two bounces: $2\Delta\varphi = 90.0^\circ$!
+              (2) **Step-index fiber ($n_{\mathrm{core}} = 1.50$, $n_{\mathrm{clad}} = 1.47$):**
+              - $\theta_c = \arcsin(1.47/1.50) = 78.52^\circ$;
+              - $\mathrm{NA} = \sqrt{1.50^2 - 1.47^2} = \sqrt{0.0891} = 0.2985 \implies \theta_{\mathrm{acc}} = 17.37^\circ$.
+          - kind: result
+            text: >-
+              (1) $\varphi_s = -78.73^\circ$, $\varphi_p = -123.74^\circ$, $\Delta\varphi = 45.0^\circ$ per bounce ($90.0^\circ$ total); (2) $\sin\theta_{\mathrm{acc}} = \sqrt{n_{\mathrm{core}}^2 - n_{\mathrm{clad}}^2}$ giving $\theta_c = 78.52^\circ$, $\mathrm{NA} = 0.2985$, $\theta_{\mathrm{acc}} = 17.37^\circ$.
+        rubric:
+          - text: >-
+              Computes $q_1, a, \varphi_s = -78.73^\circ, \varphi_p = -123.74^\circ$, and $2\Delta\varphi = 90.0^\circ$ for the Fresnel rhomb.
+            weight: 4
+          - text: >-
+              Derives $\mathrm{NA} = \sqrt{n_{\mathrm{core}}^2 - n_{\mathrm{clad}}^2}$ cleanly from end-face Snell's law + core–cladding TIR and evaluates $\theta_c = 78.52^\circ$, $\theta_{\mathrm{acc}} = 17.37^\circ$.
+            weight: 4
+
+      - label: d
+        type: open
+        points: 8
+        objectives: [OBJ-35.1-2, OBJ-35.1-4, OBJ-35.1-5]
+        prompt: >-
+          A guided ray at $\lambda_0 = 1310\,\mathrm{nm}$ bounces along the step-index fiber ($n_{\mathrm{core}} = 1.50$, $n_{\mathrm{clad}} = 1.47$) at internal wall angle $\theta_1 = 82.0^\circ > \theta_c = 78.52^\circ$.
+          (1) Compute the evanescent $1/e$ amplitude penetration depth $\delta$ into the cladding, and explain using FTIR why optical fibers require a thick outer cladding (typically $> 50\,\mu\mathrm{m}$) and why peeling two fibers' claddings to within $\sim 2\,\mu\mathrm{m}$ creates a directional fiber-optic coupler!
+          (2) Check the physical limits $n_{\mathrm{clad}} \to n_{\mathrm{core}}^-$ (weakly guiding limit) and $n_{\mathrm{clad}} \to 1.00$ (unclad bare fiber in air) for $\theta_c$, $\mathrm{NA}$, and $\delta$.
+        solution:
+          - kind: law
+            text: >-
+              Evanescent penetration depth $\delta = \lambda_0 / \big(2\pi\sqrt{n_{\mathrm{core}}^2\sin^2\theta_1 - n_{\mathrm{clad}}^2}\big)$ and frustrated-TIR optical tunneling $T \propto e^{-2d/\delta}$.
+          - kind: substitution
+            text: >-
+              (1) At $n_{\mathrm{core}} = 1.50$, $n_{\mathrm{clad}} = 1.47$, $\theta_1 = 82.0^\circ$ ($\sin 82^\circ = 0.99027$, $\sin^2 82^\circ = 0.98063$), $\lambda_0 = 1.310\,\mu\mathrm{m}$:
+              - $a = \sqrt{1.50^2(0.98063) - 1.47^2} = \sqrt{2.2064 - 2.1609} = \sqrt{0.04552} = 0.2134$;
+              - $\delta = \dfrac{1.310\,\mu\mathrm{m}}{2\pi(0.2134)} = 0.977\,\mu\mathrm{m} \approx 0.98\,\mu\mathrm{m}$!
+              **Cladding & coupler design:** Because the evanescent tail extends $\sim 1\,\mu\mathrm{m}$ into the cladding, any absorbing jacket, dust, or finger touching within a few microns frustrates TIR and leaks signal out! A $> 50\,\mu\mathrm{m}$ cladding ($> 50\,\delta$) guarantees $e^{-100} \approx 0$ leakage. Conversely, bringing a second glass core within $d \approx 2\,\mu\mathrm{m} \approx 2\,\delta$ deliberately frustrates TIR, coupling a controlled fraction of light across the cladding gap into the neighbouring fiber!
+          - kind: limit
+            text: >-
+              (2) **Index-contrast limits:**
+              - **Weakly guiding limit ($n_{\mathrm{clad}} \to n_{\mathrm{core}}^-$):** $\theta_c \to 90^\circ$, $\mathrm{NA} \to 0$ (tiny acceptance cone — only near-axial rays are guided), and $\delta \to \infty$ (the evanescent tail spreads far out into the cladding!).
+              - **Bare unclad fiber in air ($n_{\mathrm{clad}} \to 1.00$):** $\theta_c = \arcsin(1/1.50) = 41.81^\circ$, $\mathrm{NA} = \sqrt{1.50^2 - 1} = 1.118 > 1$ (meaning **every** ray from air up to $90^\circ$ is captured!), and at $82^\circ$ $\delta$ shrinks to $1.31/(2\pi\sqrt{1.206}) = 0.190\,\mu\mathrm{m}$ — yet without cladding any surface scratch or finger touch immediately frustrates TIR and destroys transmission!
+          - kind: result
+            text: >-
+              (1) $\delta = 0.977\,\mu\mathrm{m}$: thick cladding prevents accidental FTIR loss while a $\sim 2\,\mu\mathrm{m}$ core-to-core spacing creates an FTIR fiber coupler; (2) $n_{\mathrm{clad}} \to n_{\mathrm{core}}^- \implies \theta_c \to 90^\circ, \mathrm{NA} \to 0, \delta \to \infty$; bare fiber ($n_{\mathrm{clad}} = 1$) gives $\theta_c = 41.8^\circ, \delta = 0.190\,\mu\mathrm{m}$, vulnerable to surface FTIR.
+        rubric:
+          - text: >-
+              Computes $\delta = 0.977\,\mu\mathrm{m}$ accurately at $\theta_1 = 82.0^\circ$ and $\lambda_0 = 1310\,\mathrm{nm}$.
+            weight: 3
+          - text: >-
+              Connects $\delta \sim 1\,\mu\mathrm{m}$ via FTIR to both the need for thick protective cladding and the operating principle of fiber-optic couplers.
+            weight: 2
+          - text: >-
+              Evaluates both limits ($n_{\mathrm{clad}} \to n_{\mathrm{core}}^-$ and $n_{\mathrm{clad}} \to 1.00$) cleanly for $\theta_c$, $\mathrm{NA}$, and $\delta$.
+            weight: 3

@@ -7,6 +7,7 @@
  */
 
 import { signal } from '@preact/signals';
+import { migrateV1 } from './migrate';
 import { readItem, storageAvailable, writeItem } from './safe-storage';
 
 export type AttemptKind = 'check' | 'practice' | 'test' | 'review';
@@ -33,7 +34,8 @@ export interface LessonRecord {
 }
 
 export interface ProgressState {
-  version: 1;
+  /** 2 since the HUJI 77305 renumbering; version-1 data is migrated on read (./migrate.ts) */
+  version: 2;
   createdAt: number;
   predictions: Record<string, { choice: string; at: number }>;
   attempts: Attempt[];
@@ -41,17 +43,20 @@ export interface ProgressState {
   tasks: Record<string, number>;
 }
 
-const KEY = 'wavelab:v1';
+const KEY = 'wavelab:v2';
+/** Progress saved before the renumbering. Read once, migrated, and left in place. */
+const KEY_V1 = 'wavelab:v1';
 
 export function emptyProgress(): ProgressState {
-  return { version: 1, createdAt: Date.now(), predictions: {}, attempts: [], lessons: {}, tasks: {} };
+  return { version: 2, createdAt: Date.now(), predictions: {}, attempts: [], lessons: {}, tasks: {} };
 }
 
 /** Structural validation for anything read from storage or an imported file. */
 export function parseProgress(raw: unknown): ProgressState | null {
   if (!raw || typeof raw !== 'object') return null;
-  const o = raw as Record<string, unknown>;
-  if (o.version !== 1) return null;
+  let o = raw as Record<string, unknown>;
+  if (o.version === 1) o = migrateV1(o); // old module numbers -> new
+  if (o.version !== 2) return null;
   const isRecord = (v: unknown) => !!v && typeof v === 'object' && !Array.isArray(v);
   if (!isRecord(o.predictions) || !Array.isArray(o.attempts) || !isRecord(o.lessons)) return null;
   // files written by older releases may lack the later fields; only these three are required
@@ -74,7 +79,7 @@ export function parseProgress(raw: unknown): ProgressState | null {
     at: 0,
   };
   return {
-    version: 1,
+    version: 2,
     createdAt: typeof o.createdAt === 'number' ? o.createdAt : Date.now(),
     predictions: o.predictions as ProgressState['predictions'],
     attempts: attempts.map((a) => ({ ...defaults, ...a })),
@@ -87,7 +92,11 @@ function load(): ProgressState {
   if (typeof window === 'undefined') return emptyProgress();
   try {
     const raw = readItem(KEY);
-    return (raw && parseProgress(JSON.parse(raw))) || emptyProgress();
+    if (raw) return parseProgress(JSON.parse(raw)) || emptyProgress();
+    const old = readItem(KEY_V1);
+    const migrated = old ? parseProgress(JSON.parse(old)) : null;
+    if (migrated) writeItem(KEY, JSON.stringify(migrated));
+    return migrated || emptyProgress();
   } catch {
     return emptyProgress();
   }
@@ -154,7 +163,7 @@ export function importProgress(text: string, lang: 'en' | 'he' = 'he'): { ok: tr
   const lessons: ProgressState['lessons'] = { ...parsed.lessons };
   for (const [id, rec] of Object.entries(cur.lessons)) lessons[id] = { ...lessons[id], ...rec };
   commit({
-    version: 1,
+    version: 2,
     createdAt: Math.min(cur.createdAt, parsed.createdAt),
     predictions: { ...parsed.predictions, ...cur.predictions },
     attempts,

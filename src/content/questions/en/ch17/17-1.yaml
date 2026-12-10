@@ -65,7 +65,7 @@ questions:
     qualitative: true
     objectives: [OBJ-17.1-3]
     prompt: >-
-      When incident, reflected, and transmitted plane waves $e^{\ii(\mathbf{k}\cdot\mathbf{r} - \omega t)}$ meet a flat stationary interface at $z = 0$, Maxwell's linear boundary conditions must hold at **every** point $(x, y, 0)$ and **every** instant $t$. Which quantities are forced to be identical for all three waves by this single phase-matching requirement?
+      When incident, reflected, and transmitted plane waves $e^{\ii(\mathbf{k}\cdot\mathbf{r} - \omega t)}$ meet a flat stationary interface at $z = 0$, the linear junction conditions joining the waves on the two sides must hold at **every** point $(x, y, 0)$ and **every** instant $t$. Which quantities are forced to be identical for all three waves by this single phase-matching requirement?
     choices:
       - text: >-
           Both the angular frequency $\omega$ and the tangential wavevector component $k_\parallel$ along the interface ($k_x, k_y$) — simultaneously yielding $\omega_{\mathrm{i}} = \omega_{\mathrm{r}} = \omega_{\mathrm{t}}$, the law of reflection $\theta_r = \theta_1$, and Snell's law $n_1\sin\theta_1 = n_2\sin\theta_2$.
@@ -81,7 +81,7 @@ questions:
         feedback: >-
           Total magnitude changes from $n_1 k_0$ to $n_2 k_0$ because the wavelength compresses, whereas the **tangential** component $k_\parallel = n k_0\sin\theta$ stays strictly invariant along $z = 0$!
       - text: >-
-          Only the electric field amplitudes $|\mathbf{E}_0|$ must be equal at $z = 0$; the phases of the three waves can oscillate at independent frequencies.
+          Only the wave amplitudes $|A|$ must be equal at $z = 0$; the phases of the three waves can oscillate at independent frequencies.
         feedback: >-
           If two sinusoids oscillate at different frequencies or spatial rates along $z = 0$, they drift out of step immediately and can never satisfy a linear boundary condition for all $(x, t)$!
 
@@ -128,7 +128,7 @@ questions:
       - text: >-
           Wavelength stays unchanged ($\lambda_2 = \lambda_1$) while frequency drops to $f_2 = f_1 / 1.33$ so that $v_2 = \lambda_2 f_2 = c / 1.33$.
         feedback: >-
-          If $\omega_2 \ne \omega_1$, the incident and transmitted fields on $z = 0$ would drift out of phase within femtoseconds and violate Maxwell's boundary conditions! Frequency is untouchable; **wavelength** pays the factor $n_1/n_2$.
+          If $\omega_2 \ne \omega_1$, the incident and transmitted fields on $z = 0$ would drift out of phase within femtoseconds and could no longer satisfy any junction condition at the boundary! Frequency is untouchable; **wavelength** pays the factor $n_1/n_2$.
         misconception: MC-frequency-changes-in-medium
       - text: >-
           Both frequency and wavelength drop by $\sqrt{1.33}$ so their product equals $c / 1.33$.
@@ -439,7 +439,7 @@ questions:
     level: bagrut
     objectives: [OBJ-17.1-3]
     prompt: >-
-      **Forward link to Module 31 (gratings):** Suppose we etch periodic parallel grooves of spacing $d = 2.00\,\mu\mathrm{m}$ onto a flat air–glass interface ($n_1 = 1.00$, $n_2 = 1.50$). Because the surface now repeats every distance $d$, boundary phase matching allows the tangential wavenumber to shift by integer multiples of $2\pi / d$: $k_{\parallel,\mathrm{t}} = k_{\parallel,\mathrm{i}} + 2\pi m / d$ ($m = 0, \pm 1, \pm 2, \dots$), giving $n_2\sin\theta_{2,m} = n_1\sin\theta_1 + m\lambda_0 / d$. For $\lambda_0 = 500\,\mathrm{nm}$ ($0.500\,\mu\mathrm{m}$) incident at $\theta_1 = 30.0^\circ$, compute the refracted angles of the $m = 0$ (unshifted Snell) and $m = +1$ diffracted orders inside the glass!
+      **Forward link to Module 28 (gratings):** Suppose we etch periodic parallel grooves of spacing $d = 2.00\,\mu\mathrm{m}$ onto a flat air–glass interface ($n_1 = 1.00$, $n_2 = 1.50$). Because the surface now repeats every distance $d$, boundary phase matching allows the tangential wavenumber to shift by integer multiples of $2\pi / d$: $k_{\parallel,\mathrm{t}} = k_{\parallel,\mathrm{i}} + 2\pi m / d$ ($m = 0, \pm 1, \pm 2, \dots$), giving $n_2\sin\theta_{2,m} = n_1\sin\theta_1 + m\lambda_0 / d$. For $\lambda_0 = 500\,\mathrm{nm}$ ($0.500\,\mu\mathrm{m}$) incident at $\theta_1 = 30.0^\circ$, compute the refracted angles of the $m = 0$ (unshifted Snell) and $m = +1$ diffracted orders inside the glass!
     choices:
       - text: >-
           $m = 0$: $\theta_{2,0} = 19.5^\circ$ (ordinary Snell's law); $m = +1$: $n_2\sin\theta_{2,+1} = 0.500 + 0.250 = 0.750 \implies \theta_{2,+1} = 30.0^\circ$!
@@ -453,7 +453,7 @@ questions:
       - text: >-
           All orders exit at the single Snell angle $19.5^\circ$ because grooves cannot change tangential wavevector conservation.
         feedback: >-
-          Continuous translational symmetry conserves $k_\parallel$ strictly; breaking it into periodic symmetry of period $d$ conserves $k_\parallel$ **modulo $2\pi/d$**, spawning discrete diffraction orders (Module 31)!
+          Continuous translational symmetry conserves $k_\parallel$ strictly; breaking it into periodic symmetry of period $d$ conserves $k_\parallel$ **modulo $2\pi/d$**, spawning discrete diffraction orders (Module 28)!
       - text: >-
           $m = 0$: $\theta_{2,0} = 19.5^\circ$; $m = +1$: $\theta_{2,+1} = 9.6^\circ$.
         feedback: >-
@@ -480,7 +480,7 @@ questions:
       - text: >-
           Because in a denser medium $n_2 > n_1$, the flat interface gives a maximum of $T(x)$ rather than a minimum.
         feedback: >-
-          At a **flat** interface, $\mathrm{d}^2(c T)/\mathrm{d}x^2 = n_1 h_1^2 / L_1^3 + n_2 h_2^2 / L_2^3$ is strictly **positive**, so a flat interface is always a true minimum; maxima occur on sufficiently curved reflecting surfaces (Module 33)!
+          At a **flat** interface, $\mathrm{d}^2(c T)/\mathrm{d}x^2 = n_1 h_1^2 / L_1^3 + n_2 h_2^2 / L_2^3$ is strictly **positive**, so a flat interface is always a true minimum; maxima occur on sufficiently curved reflecting surfaces (the mirrors of Module 18)!
       - text: >-
           Because Fermat's principle only holds approximately when $n_1 \approx n_2$, so $\delta T = 0$ is weaker than Snell's law.
         feedback: >-

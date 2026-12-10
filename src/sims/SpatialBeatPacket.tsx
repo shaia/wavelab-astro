@@ -1,5 +1,5 @@
 /**
- * Two-wavenumber spatial beat wave packet and space-time worldlines (lesson 12.1, figure fig-12-1b).
+ * Two-wavenumber spatial beat wave packet and space-time worldlines (lesson 13.1, figure fig-13-1b).
  *
  * Exact superposition centered at x0 = 8.0 m:
  *   psi(x, t) = cos[(k0 + dk)(x - x0) - (w0 + dw) t] + cos[(k0 - dk)(x - x0) - (w0 - dw) t]
@@ -38,7 +38,7 @@ export interface SpatialBeatPacketProps {
   tasks?: SpatialBeatPacketTaskId[];
 }
 
-const DEFAULT_FIG_ID = 'fig-12-1b';
+const DEFAULT_FIG_ID = 'fig-13-1b';
 
 // Fixed carrier parameters
 const K0 = 4.0; // rad/m

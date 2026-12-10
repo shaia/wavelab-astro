@@ -1,51 +1,68 @@
-# Misconceptions lesson 11.1 is built to catch (from WaveLab part-04-fourier-waves.md).
-- id: MC-pluck-single-frequency
+# Misconceptions lesson 11.1 is built to catch. Preserves WaveLab's MC-reflection-always-inverts.
+- id: MC-reflection-always-inverts
   title:
-    en: A plucked string vibrates at a single frequency, its fundamental
-    he: מיתר שנפרט מתנודד בתדירות יחידה — תדירות היסוד שלו
+    en: Reflection at a boundary always inverts a pulse
+    he: החזרה מגבול תמיד הופכת את הפולס
   belief:
-    en: Plucking a guitar string excites only the fundamental mode f_1; higher harmonics require touching the string or playing a different fret.
-    he: פריטה על מיתר גיטרה מעוררת רק את אופן היסוד ⁦f_1⁩; הרמוניות גבוהות יותר דורשות נגיעה במיתר או לחיצה על שריג אחר.
+    en: Whenever a wave pulse hits any boundary or junction between two media, the reflected echo returns upside down.
+    he: בכל פעם שפולס גל פוגע בגבול או בצומת בין שני תווכים, ההד המוחזר חוזר הפוך.
   truth:
-    en: 'A triangular pluck has a sharp corner whose Fourier series a_n ~ sin(n pi x_p / L) / n^2 excites an entire ladder of harmonics simultaneously. Moving the pluck point acts as a graphic equalizer: any mode with a node at x_p vanishes (e.g., plucking at L/2 silences all even harmonics).'
-    he: 'לפריטה משולשת יש פינה חדה שטור פורייה שלה ⁦a_n ~ sin(n pi x_p / L) / n^2⁩ מעורר בו-זמנית סולם שלם של הרמוניות. הזזת נקודת הפריטה פועלת כמסנן תדרים: כל אופן שיש לו נקודת צומת ב-⁦x_p⁩ נעלם (למשל פריטה ב-⁦L/2⁩ משתיקה את כל ההרמוניות הזוגיות).'
+    en: 'The reflection amplitude r = (Z1 - Z2)/(Z1 + Z2) is negative (inverted) ONLY when the far medium is harder (Z2 > Z1, including a fixed wall Z2 -> infinity). When crossing onto a softer medium (Z2 < Z1, or a free end Z2 -> 0), r > 0 and the echo returns strictly upright.'
+    he: 'מקדם ההחזרה ⁦r = (Z1 − Z2)/(Z1 + Z2)⁩ שלילי (הד הפוך) רק כשהתווך הרחוק קשיח יותר (⁦Z2 > Z1⁩, כולל קיר קבוע ⁦Z2 → ∞⁩). במעבר לתווך רך יותר (⁦Z2 < Z1⁩, או קצה חופשי ⁦Z2 → 0⁩) מתקיים ⁦r > 0⁩ וההד חוזר זקוף לגמרי.'
   remedy:
     lesson: '11.1'
-    anchor: midpoint-pluck
+    anchor: heavy-to-light
     label:
-      en: Slide the pluck position from L/2 to L/4 and watch silent harmonics appear in the modal bar chart
-      he: הזיזו את נקודת הפריטה מ-⁦L/2⁩ אל ⁦L/4⁩ וצפו בהרמוניות המושתקות מופיעות בגרף האופנים
+      en: Fire a pulse from a heavy string onto a light string and watch the upright +1/3 echo
+      he: שגרו פולס ממיתר כבד למיתר קל וצפו בהד הזקוף בשיעור ⁦+1/3⁩
 
-- id: MC-flat-string-no-energy
+- id: MC-tall-transmitted-gains-energy
   title:
-    en: When a vibrating string passes through flat, its energy momentarily vanishes
-    he: כשהמיתר המתנודד עובר דרך מצב ישר, האנרגיה שלו מתאפסת רגעית
+    en: A transmitted pulse taller than the incident pulse creates energy
+    he: פולס מועבר גבוה יותר מן הפולס הפוגע יוצר אנרגיה
   belief:
-    en: At the instant a standing wave becomes completely flat (y = 0 everywhere), the string is unstretched so its mechanical energy drops to zero twice per period.
-    he: ברגע שגל עומד הופך ישר לחלוטין (⁦y = 0⁩ בכל מקום), המיתר אינו מתוח ולכן האנרגיה המכנית שלו יורדת לאפס פעמיים בכל מחזור.
+    en: Because t = 2 Z1/(Z1 + Z2) exceeds 1 when moving from a heavy string to a light string (reaching 2 at a free end), the transmitted wave must carry more energy than the incident wave.
+    he: מכיוון ש-⁦t = 2 Z1/(Z1 + Z2)⁩ גדול מ-1 במעבר ממיתר כבד לקל (ומגיע ל-2 בקצה חופשי), הגל המועבר חייב לשאת יותר אנרגיה מן הגל הפוגע.
   truth:
-    en: 'At the flat instant potential energy u_P = (1/2) T y_x^2 is indeed zero, but every non-node element is whipping through equilibrium at peak transverse speed y_t: 100% of the standing wave''s energy has converted into kinetic energy, keeping E_K + E_P strictly constant.'
-    he: 'ברגע הישר האנרגיה הפוטנציאלית ⁦u_P = (1/2) T y_x^2⁩ אכן אפס, אך כל אלמנט שאינו נקודת צומת חוצה את שיווי המשקל במהירות רוחבית מרבית ⁦y_t⁩: 100% מאנרגיית הגל העומד הומרו לאנרגיה קינטית, כך ש-⁦E_K + E_P⁩ נשאר קבוע במדויק.'
+    en: 'Power is (1/2) Z (omega A)^2, so transmitted power fraction is T = (Z2/Z1) t^2, not t^2. A light string has a much smaller impedance Z2 (it is cheap to move): at Z2/Z1 = 0.1, t = 1.818 yet T = 0.331 and R = 0.669, summing strictly to R + T = 1.'
+    he: 'ההספק הוא ⁦(1/2) Z (omega A)^2⁩, ולכן שבר ההספק המועבר הוא ⁦T = (Z2/Z1) t^2⁩ ולא ⁦t^2⁩. למיתר קל יש עכבה ⁦Z2⁩ קטנה בהרבה (קל להניע אותו): עבור ⁦Z2/Z1 = 0.1⁩ מתקיים ⁦t = 1.818⁩ ועדיין ⁦T = 0.331⁩ ו-⁦R = 0.669⁩, בסכום מדויק ⁦R + T = 1⁩.'
   remedy:
     lesson: '11.1'
-    anchor: flat-instant-energy
+    anchor: energy-bookkeeping
     label:
-      en: Watch the kinetic and potential energy bars swap 100% at the flat instant while their sum stays constant
-      he: צפו בעמודות האנרגיה הקינטית והפוטנציאלית מתחלפות במלואן ברגע הישר בעוד סכומן נשאר קבוע
+      en: Inspect Z2/Z1 = 0.10 where t = 1.82 > 1 while transmitted power is only T = 0.33
+      he: בחנו ⁦Z2/Z1 = 0.10⁩ שבו ⁦t = 1.82 > 1⁩ בעוד ההספק המועבר הוא רק ⁦T = 0.33⁩
 
-- id: MC-fixed-free-has-all-harmonics
+- id: MC-amplitude-squared-is-transmitted-power
   title:
-    en: A fixed-free cavity supports all integer multiples of its fundamental
-    he: חלל בעל קצה קבוע וקצה חופשי תומך בכל הכפולות השלמות של תדירות היסוד
+    en: Transmitted power fraction equals t^2 (forgetting the Z2/Z1 flux factor)
+    he: שבר ההספק המועבר שווה ל-⁦t^2⁩ (תוך השמטת גורם השטף ⁦Z2/Z1⁩)
   belief:
-    en: Just like a guitar string fixed at both ends, a pipe closed at one end and open at the other resonates at f_1, 2f_1, 3f_1, 4f_1, and so on.
-    he: בדיוק כמו מיתר גיטרה הקבוע בשני קצותיו, צינור הסגור בקצה אחד ופתוח בקצהו האחר מהדהד בתדירויות ⁦f_1, 2f_1, 3f_1, 4f_1⁩ וכן הלאה.
+    en: Since reflected power is R = r^2, the transmitted power fraction must simply be t^2 (or 1 - t).
+    he: מכיוון שההספק המוחזר הוא ⁦R = r^2⁩, שבר ההספק המועבר חייב להיות פשוט ⁦t^2⁩ (או ⁦1 − t⁩).
   truth:
-    en: 'Requiring a node at x = 0 and an antinode (y_x = 0) at x = L forces cos(k L) = 0, so k_n = (n - 1/2) pi / L and f_n = (2n - 1) f_1: only ODD harmonics (f_1, 3f_1, 5f_1, ...) fit — the reason a clarinet sounds hollow compared with a flute.'
-    he: 'הדרישה לנקודת צומת ב-⁦x = 0⁩ ולבטן (⁦y_x = 0⁩) ב-⁦x = L⁩ מאלצת ⁦cos(k L) = 0⁩, ולכן ⁦k_n = (n − 1/2) pi / L⁩ ו-⁦f_n = (2n − 1) f_1⁩: רק הרמוניות אי-זוגיות (⁦f_1, 3f_1, 5f_1, ...⁩) מתאפשרות — הסיבה לצליל החלול של קלרינט לעומת חליל.'
+    en: 'Reflected and incident waves share medium 1, so Z1 cancels in R = r^2. The transmitted wave travels in medium 2, so the ratio of powers carries the impedance ratio: T = (Z2/Z1) t^2, guaranteeing R + T = 1 identically.'
+    he: 'הגל המוחזר והגל הפוגע חולקים את תווך 1, ולכן ⁦Z1⁩ מצטמצם ב-⁦R = r^2⁩. הגל המועבר נע בתווך 2, ולכן יחס ההספקים נושא את יחס העכבות: ⁦T = (Z2/Z1) t^2⁩, המבטיח ⁦R + T = 1⁩ זהותית.'
   remedy:
     lesson: '11.1'
-    anchor: fixed-free-ladder
+    anchor: energy-bookkeeping
     label:
-      en: Switch to fixed-free boundaries and check the odd-integer ladder k_n = 0.5 pi, 1.5 pi, 2.5 pi
-      he: עברו לתנאי שפה קבוע–חופשי ובדקו את סולם הכפולות האי-זוגיות ⁦k_n = 0.5 pi, 1.5 pi, 2.5 pi⁩
+      en: Compare the t^2 amplitude curve against T = (Z2/Z1) t^2 and R + T = 1
+      he: השוו בין ⁦t^2⁩ לבין ⁦T = (Z2/Z1) t^2⁩ וודאו שמתקיים ⁦R + T = 1⁩
+
+- id: MC-equal-speed-means-no-reflection
+  title:
+    en: Two media with equal wave speeds produce no reflection
+    he: שני תווכים בעלי אותה מהירות גל אינם יוצרים החזרה
+  belief:
+    en: Reflection happens only when the wave speed v changes across a boundary; if v1 = v2, the wave crosses with r = 0.
+    he: החזרה מתרחשת רק כשמהירות הגל ⁦v⁩ משתנה במעבר הגבול; אם ⁦v1 = v2⁩, הגל חוצה עם ⁦r = 0⁩.
+  truth:
+    en: 'Zero reflection requires equal IMPEDANCES Z1 = Z2, not equal speeds v1 = v2. Because Z = sqrt(T mu) (or rho c in fluids) and v = sqrt(T/mu) are independent combinations, two media can share v while differing in Z and still reflect strongly.'
+    he: 'אפס החזרה דורש עכבות שוות ⁦Z1 = Z2⁩, לא מהירויות שוות ⁦v1 = v2⁩. מכיוון ש-⁦Z = sqrt(T mu)⁩ (או ⁦rho c⁩ בנוזלים) ו-⁦v = sqrt(T/mu)⁩ הם צירופים בלתי תלויים, שני תווכים יכולים לחלוק ⁦v⁩ אך להיבדל ב-⁦Z⁩ ועדיין להחזיר בחוזקה.'
+  remedy:
+    lesson: '11.1'
+    anchor: matched-junction
+    label:
+      en: Check the exact matching condition Z2/Z1 = 1 where r = 0 and T = 1
+      he: בדקו את תנאי התיאום המדויק ⁦Z2/Z1 = 1⁩ שבו ⁦r = 0⁩ ו-⁦T = 1⁩

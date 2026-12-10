@@ -1,68 +1,68 @@
-# Misconceptions lesson 10.1 is built to catch. Preserves WaveLab's MC-reflection-always-inverts.
-- id: MC-reflection-always-inverts
+# Misconceptions lesson 10.1 is built to catch. Preserves WaveLab's MC-energy-peaks-at-crests.
+- id: MC-energy-peaks-at-crests
   title:
-    en: Reflection at a boundary always inverts a pulse
-    he: החזרה מגבול תמיד הופכת את הפולס
+    en: Wave energy is concentrated at the crests and troughs
+    he: אנרגיית הגל מרוכזת בפסגות ובעמקים
   belief:
-    en: Whenever a wave pulse hits any boundary or junction between two media, the reflected echo returns upside down.
-    he: בכל פעם שפולס גל פוגע בגבול או בצומת בין שני תווכים, ההד המוחזר חוזר הפוך.
+    en: Because crests and troughs have the largest displacement y, the energy density u on a travelling wave must be largest at the crests and zero at the zero crossings.
+    he: מכיוון שבפסגות ובעמקים ההעתק ⁦y⁩ הוא הגדול ביותר, צפיפות האנרגיה ⁦u⁩ בגל מתקדם חייבת להיות מרבית בפסגות ואפס בנקודות החצייה של האפס.
   truth:
-    en: 'The reflection amplitude r = (Z1 - Z2)/(Z1 + Z2) is negative (inverted) ONLY when the far medium is harder (Z2 > Z1, including a fixed wall Z2 -> infinity). When crossing onto a softer medium (Z2 < Z1, or a free end Z2 -> 0), r > 0 and the echo returns strictly upright.'
-    he: 'מקדם ההחזרה ⁦r = (Z1 − Z2)/(Z1 + Z2)⁩ שלילי (הד הפוך) רק כשהתווך הרחוק קשיח יותר (⁦Z2 > Z1⁩, כולל קיר קבוע ⁦Z2 → ∞⁩). במעבר לתווך רך יותר (⁦Z2 < Z1⁩, או קצה חופשי ⁦Z2 → 0⁩) מתקיים ⁦r > 0⁩ וההד חוזר זקוף לגמרי.'
+    en: 'Displacement itself stores zero energy: u_P = (1/2) T y_x^2 needs slope and u_K = (1/2) mu y_t^2 needs transverse velocity. At a crest of a travelling sine, the string is momentarily flat and at rest (u = 0); both densities peak together at the zero crossings!'
+    he: 'ההעתק עצמו אינו אוגר אנרגיה כלל: ⁦u_P = (1/2) T y_x^2⁩ דורש שיפוע ו-⁦u_K = (1/2) mu y_t^2⁩ דורש מהירות רוחבית. בפסגת גל סינוס מתקדם המיתר שטוח ונייח רגעית (⁦u = 0⁩); שתי הצפיפויות מגיעות לשיא יחד דווקא בנקודות החצייה של האפס!'
   remedy:
     lesson: '10.1'
-    anchor: heavy-to-light
+    anchor: crest-is-empty
     label:
-      en: Fire a pulse from a heavy string onto a light string and watch the upright +1/3 echo
-      he: שגרו פולס ממיתר כבד למיתר קל וצפו בהד הזקוף בשיעור ⁦+1/3⁩
+      en: Track the orange crest marker sitting in the energy trough while the green zero crossing rides the peak
+      he: עקבו אחר סמן הפסגה הכתום היושב בשקע האנרגיה בעוד סמן חציית האפס הירוק רוכב על השיא
 
-- id: MC-tall-transmitted-gains-energy
+- id: MC-transverse-equals-wave-speed
   title:
-    en: A transmitted pulse taller than the incident pulse creates energy
-    he: פולס מועבר גבוה יותר מן הפולס הפוגע יוצר אנרגיה
+    en: Pieces of the string move at the wave speed v
+    he: חלקיקי המיתר נעים במהירות הגל ⁦v⁩
   belief:
-    en: Because t = 2 Z1/(Z1 + Z2) exceeds 1 when moving from a heavy string to a light string (reaching 2 at a free end), the transmitted wave must carry more energy than the incident wave.
-    he: מכיוון ש-⁦t = 2 Z1/(Z1 + Z2)⁩ גדול מ-1 במעבר ממיתר כבד לקל (ומגיע ל-2 בקצה חופשי), הגל המועבר חייב לשאת יותר אנרגיה מן הגל הפוגע.
+    en: Because the wave has one speed v = sqrt(T/mu), the pieces of string themselves must move up and down at speed v as the pulse goes by.
+    he: מכיוון שלגל יש מהירות אחת ⁦v = sqrt(T/mu)⁩, חלקיקי המיתר עצמם חייבים לנוע מעלה ומטה במהירות ⁦v⁩ כשהפולס חולף.
   truth:
-    en: 'Power is (1/2) Z (omega A)^2, so transmitted power fraction is T = (Z2/Z1) t^2, not t^2. A light string has a much smaller impedance Z2 (it is cheap to move): at Z2/Z1 = 0.1, t = 1.818 yet T = 0.331 and R = 0.669, summing strictly to R + T = 1.'
-    he: 'ההספק הוא ⁦(1/2) Z (omega A)^2⁩, ולכן שבר ההספק המועבר הוא ⁦T = (Z2/Z1) t^2⁩ ולא ⁦t^2⁩. למיתר קל יש עכבה ⁦Z2⁩ קטנה בהרבה (קל להניע אותו): עבור ⁦Z2/Z1 = 0.1⁩ מתקיים ⁦t = 1.818⁩ ועדיין ⁦T = 0.331⁩ ו-⁦R = 0.669⁩, בסכום מדויק ⁦R + T = 1⁩.'
+    en: 'The pattern and energy both move along x at v = sqrt(T/mu) (fixed by the medium), whereas each string element moves sideways at y_t = -v y_x (chosen by the source). Since |y_x| << 1, the string crawls compared with its own wave.'
+    he: 'התבנית והאנרגיה נעות יחד לאורך ⁦x⁩ במהירות ⁦v = sqrt(T/mu)⁩ (שקובע התווך), בעוד כל אלמנט מיתר נע לרוחב במהירות ⁦y_t = −v y_x⁩ (שבוחר המקור). מכיוון ש-⁦|y_x| << 1⁩, המיתר זוחל בהשוואה לגל שלו עצמו.'
   remedy:
     lesson: '10.1'
-    anchor: energy-bookkeeping
+    anchor: pulse-equipartition
     label:
-      en: Inspect Z2/Z1 = 0.10 where t = 1.82 > 1 while transmitted power is only T = 0.33
-      he: בחנו ⁦Z2/Z1 = 0.10⁩ שבו ⁦t = 1.82 > 1⁩ בעוד ההספק המועבר הוא רק ⁦T = 0.33⁩
+      en: Compare P/u = 20 m/s against the peak transverse speed |y_t|_max on a pulse
+      he: השוו בין ⁦P/u = 20 m/s⁩ לבין המהירות הרוחבית המרבית ⁦|y_t|_max⁩ של פולס
 
-- id: MC-amplitude-squared-is-transmitted-power
+- id: MC-standing-wave-transports-energy
   title:
-    en: Transmitted power fraction equals t^2 (forgetting the Z2/Z1 flux factor)
-    he: שבר ההספק המועבר שווה ל-⁦t^2⁩ (תוך השמטת גורם השטף ⁦Z2/Z1⁩)
+    en: A standing wave transports energy at the same rate as a travelling wave
+    he: גל עומד מסיע אנרגיה באותו קצב כמו גל מתקדם
   belief:
-    en: Since reflected power is R = r^2, the transmitted power fraction must simply be t^2 (or 1 - t).
-    he: מכיוון שההספק המוחזר הוא ⁦R = r^2⁩, שבר ההספק המועבר חייב להיות פשוט ⁦t^2⁩ (או ⁦1 − t⁩).
+    en: A standing wave and a travelling wave of the same amplitude and frequency have comparable stored energy on the string, so they must deliver comparable average power past a point.
+    he: לגל עומד ולגל מתקדם בעלי אותה משרעת ותדירות יש אנרגיה אגורה דומה על המיתר, ולכן הם חייבים להעביר הספק ממוצע דומה דרך נקודה.
   truth:
-    en: 'Reflected and incident waves share medium 1, so Z1 cancels in R = r^2. The transmitted wave travels in medium 2, so the ratio of powers carries the impedance ratio: T = (Z2/Z1) t^2, guaranteeing R + T = 1 identically.'
-    he: 'הגל המוחזר והגל הפוגע חולקים את תווך 1, ולכן ⁦Z1⁩ מצטמצם ב-⁦R = r^2⁩. הגל המועבר נע בתווך 2, ולכן יחס ההספקים נושא את יחס העכבות: ⁦T = (Z2/Z1) t^2⁩, המבטיח ⁦R + T = 1⁩ זהותית.'
+    en: 'A standing wave''s instantaneous flux P(x,t) is nonzero (up to 1/4 of a travelling wave''s peak), sloshing energy back and forth across each quarter-wavelength twice a cycle, but it reverses sign symmetrically and averages to strictly zero everywhere.'
+    he: 'השטף הרגעי ⁦P(x,t)⁩ של גל עומד אינו אפס (עד רבע משיא השטף של גל מתקדם), והוא מניע אנרגיה הלוך ושוב בין רבעי אורך גל פעמיים במחזור, אך הוא הופך סימן בסימטריה וממוצעו אפס מדויק בכל מקום.'
   remedy:
     lesson: '10.1'
-    anchor: energy-bookkeeping
+    anchor: standing-vs-travelling
     label:
-      en: Compare the t^2 amplitude curve against T = (Z2/Z1) t^2 and R + T = 1
-      he: השוו בין ⁦t^2⁩ לבין ⁦T = (Z2/Z1) t^2⁩ וודאו שמתקיים ⁦R + T = 1⁩
+      en: Compare the always-positive travelling flux against the symmetric zero-mean standing flux
+      he: השוו את השטף החיובי תמיד של גל מתקדם לשטף הסימטרי בעל הממוצע האפסי של גל עומד
 
-- id: MC-equal-speed-means-no-reflection
+- id: MC-power-linear-in-amplitude
   title:
-    en: Two media with equal wave speeds produce no reflection
-    he: שני תווכים בעלי אותה מהירות גל אינם יוצרים החזרה
+    en: Doubling a wave's amplitude doubles the power it carries
+    he: הכפלת משרעת הגל מכפילה פי שניים את ההספק שהוא נושא
   belief:
-    en: Reflection happens only when the wave speed v changes across a boundary; if v1 = v2, the wave crosses with r = 0.
-    he: החזרה מתרחשת רק כשמהירות הגל ⁦v⁩ משתנה במעבר הגבול; אם ⁦v1 = v2⁩, הגל חוצה עם ⁦r = 0⁩.
+    en: Sending a wave twice as tall or at twice the frequency delivers twice the average power along the string.
+    he: שליחת גל גבוה פי שניים או בתדירות כפולה מעבירה הספק ממוצע כפול לאורך המיתר.
   truth:
-    en: 'Zero reflection requires equal IMPEDANCES Z1 = Z2, not equal speeds v1 = v2. Because Z = sqrt(T mu) (or rho c in fluids) and v = sqrt(T/mu) are independent combinations, two media can share v while differing in Z and still reflect strongly.'
-    he: 'אפס החזרה דורש עכבות שוות ⁦Z1 = Z2⁩, לא מהירויות שוות ⁦v1 = v2⁩. מכיוון ש-⁦Z = sqrt(T mu)⁩ (או ⁦rho c⁩ בנוזלים) ו-⁦v = sqrt(T/mu)⁩ הם צירופים בלתי תלויים, שני תווכים יכולים לחלוק ⁦v⁩ אך להיבדל ב-⁦Z⁩ ועדיין להחזיר בחוזקה.'
+    en: 'Mean power is <P> = (1/2) mu v omega^2 A^2 = (1/2) Z (A omega)^2, quadratic in the transverse velocity A omega. Doubling either A or omega quadruples the delivered power.'
+    he: 'ההספק הממוצע הוא ⁦<P> = (1/2) mu v omega^2 A^2 = (1/2) Z (A omega)^2⁩ — ריבועי במהירות הרוחבית ⁦A omega⁩. הכפלת ⁦A⁩ או הכפלת ⁦omega⁩ מגדילה את ההספק פי ארבעה.'
   remedy:
     lesson: '10.1'
-    anchor: matched-junction
+    anchor: power-scaling
     label:
-      en: Check the exact matching condition Z2/Z1 = 1 where r = 0 and T = 1
-      he: בדקו את תנאי התיאום המדויק ⁦Z2/Z1 = 1⁩ שבו ⁦r = 0⁩ ו-⁦T = 1⁩
+      en: Double A from 2 mm to 4 mm and watch the mean power jump by exactly 4x
+      he: הכפילו את ⁦A⁩ מ-⁦2 mm⁩ ל-⁦4 mm⁩ וצפו בהספק הממוצע קופץ בדיוק פי 4

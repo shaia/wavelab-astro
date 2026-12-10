@@ -1,0 +1,40 @@
+# Terms introduced in lesson 31.1 (Maxwell's equations and electromagnetic waves).
+- id: electromagnetic-wave
+  term: { en: electromagnetic wave, he: גל אלקטרומגנטי }
+  definition:
+    en: 'A self-sustaining oscillation of coupled electric and magnetic fields $\mathbf{E}$ and $\mathbf{B}$ solving Maxwell''s vacuum wave equation at $c = 1/\sqrt{\mu_0\varepsilon_0}$ with no material medium required.'
+    he: 'תנודה מתמשכת מאליה של שדות חשמלי ומגנטי מצומדים $\mathbf{E}$ ו-$\mathbf{B}$ הפותרת את משוואת הגלים של מקסוול בריק במהירות $c = 1/\sqrt{\mu_0\varepsilon_0}$ ללא צורך בתווך חומרי.'
+  lesson: '31.1'
+- id: plane-wave
+  term: { en: plane wave, he: גל מישורי }
+  definition:
+    en: 'An idealized 3-D wave $\mathbf{E}(\mathbf{r},t) = \Real[\mathbf{E}_0 e^{\ii(\mathbf{k}\cdot\mathbf{r} - \omega t)}]$ whose field values are uniform across every infinite plane perpendicular to $\mathbf{k}$ — filling all space, never confined to one line.'
+    he: 'גל תלת-ממדי אידיאלי $\mathbf{E}(\mathbf{r},t) = \Real[\mathbf{E}_0 e^{\ii(\mathbf{k}\cdot\mathbf{r} - \omega t)}]$ שערכי השדה שלו אחידים בכל מישור אינסופי המאונך ל-$\mathbf{k}$ — ממלא את כל המרחב ואינו מוגבל לקו אחד.'
+  lesson: '31.1'
+- id: wavefront
+  term: { en: wavefront, he: חזית גל }
+  definition:
+    en: 'A surface of constant wave phase ($\mathbf{k}\cdot\mathbf{r} - \omega t = \mathrm{const}$ for a plane wave), everywhere perpendicular to the propagation direction $\hat{\mathbf{k}}$ in an isotropic medium and advancing at the phase velocity.'
+    he: 'משטח שווה-פאזה של גל ($\mathbf{k}\cdot\mathbf{r} - \omega t = \mathrm{const}$ בגל מישורי), המאונך בכל נקודה לכיוון ההתקדמות $\hat{\mathbf{k}}$ בתווך איזוטרופי ומתקדם במהירות הפאזה.'
+  lesson: '31.1'
+- id: transversality
+  term: { en: transversality, he: רוחביות }
+  definition:
+    en: 'The geometric property $\mathbf{k}\cdot\mathbf{E}_0 = 0$ and $\mathbf{k}\cdot\mathbf{B}_0 = 0$ forced by Gauss''s laws in source-free vacuum, forbidding longitudinal plane electromagnetic waves.'
+    he: 'התכונה הגאומטרית $\mathbf{k}\cdot\mathbf{E}_0 = 0$ ו-$\mathbf{k}\cdot\mathbf{B}_0 = 0$ המוכתבת על ידי חוקי גאוס בריק חופשי ממקורות, האוסרת על קיומם של גלים אלקטרומגנטיים מישוריים אורכיים.'
+  lesson: '31.1'
+- id: vacuum-permittivity
+  term: { en: vacuum permittivity, he: מקדם החדירות החשמלית של הריק }
+  symbol: '\varepsilon_0'
+  reject: ['מקדם דיאלקטרי']
+  definition:
+    en: 'The fundamental electrostatic constant $\varepsilon_0 \approx 8.854 \times 10^{-12}\,\mathrm{F\,m^{-1}}$ setting the scale of electric forces and capacitance in vacuum, entering $c = 1/\sqrt{\mu_0\varepsilon_0}$.'
+    he: 'קבוע האלקטרוסטטיקה היסודי $\varepsilon_0 \approx 8.854 \times 10^{-12}\,\mathrm{F\,m^{-1}}$ הקובע את קנה המידה של כוחות חשמליים וקיבול בריק, ונכנס לביטוי $c = 1/\sqrt{\mu_0\varepsilon_0}$.'
+  lesson: '31.1'
+- id: vacuum-permeability
+  term: { en: vacuum permeability, he: מקדם החדירות המגנטית של הריק }
+  symbol: '\mu_0'
+  definition:
+    en: 'The fundamental magnetostatic constant $\mu_0 \approx 4\pi \times 10^{-7}\,\mathrm{N\,A^{-2}}$ setting the scale of magnetic forces between currents in vacuum, combining with $\varepsilon_0$ to yield $c = 1/\sqrt{\mu_0\varepsilon_0}$.'
+    he: 'קבוע המגנטוסטטיקה היסודי $\mu_0 \approx 4\pi \times 10^{-7}\,\mathrm{N\,A^{-2}}$ הקובע את קנה המידה של כוחות מגנטיים בין זרמים בריק, ומתחבר עם $\varepsilon_0$ כדי לתת $c = 1/\sqrt{\mu_0\varepsilon_0}$.'
+  lesson: '31.1'

@@ -37,27 +37,27 @@ const PAGE_GROUPS: Array<{ name: string; pages: string[] }> = [
     ],
   },
   {
-    name: 'chapters 11–13',
+    name: 'chapters 11, 13 and 14',
     pages: [
       'practice/ch11/', 'test/ch11/', 'summary/ch11/', 'workbook/11-1/',
-      'practice/ch12/', 'test/ch12/', 'summary/ch12/', 'workbook/12-1/',
       'practice/ch13/', 'test/ch13/', 'summary/ch13/', 'workbook/13-1/',
-    ],
-  },
-  {
-    name: 'chapters 14–16',
-    pages: [
       'practice/ch14/', 'test/ch14/', 'summary/ch14/', 'workbook/14-1/',
-      'practice/ch15/', 'test/ch15/', 'summary/ch15/', 'workbook/15-1/',
-      'practice/ch16/', 'test/ch16/', 'summary/ch16/', 'workbook/16-1/',
     ],
   },
   {
-    name: 'chapters 17–19',
+    name: 'chapters 17, 31 and 32',
     pages: [
       'practice/ch17/', 'test/ch17/', 'summary/ch17/', 'workbook/17-1/',
-      'practice/ch18/', 'test/ch18/', 'summary/ch18/', 'workbook/18-1/',
-      'practice/ch19/', 'test/ch19/', 'summary/ch19/', 'workbook/19-1/',
+      'practice/ch31/', 'test/ch31/', 'summary/ch31/', 'workbook/31-1/',
+      'practice/ch32/', 'test/ch32/', 'summary/ch32/', 'workbook/32-1/',
+    ],
+  },
+  {
+    name: 'chapters 33–35',
+    pages: [
+      'practice/ch33/', 'test/ch33/', 'summary/ch33/', 'workbook/33-1/',
+      'practice/ch34/', 'test/ch34/', 'summary/ch34/', 'workbook/34-1/',
+      'practice/ch35/', 'test/ch35/', 'summary/ch35/', 'workbook/35-1/',
     ],
   },
 ];

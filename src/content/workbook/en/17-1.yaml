@@ -69,14 +69,14 @@ practice:
       (a) Suppose a student claims that when green light ($\lambda_0 = 532\,\mathrm{nm}$) enters glass ($n = 1.52$), its wavelength stays fixed at $532\,\mathrm{nm}$ while its frequency drops to $f / 1.52$. Refute this claim using **boundary phase matching** on $z = 0$ for all times $t$.
       (b) Explain in two sentences what *actually* happens to frequency, phase speed, and wavelength across the boundary, and state what kind of physical boundary (moving or nonlinear) *would* be required to shift optical frequency.
     answer: >-
-      (a) On $z = 0$, Maxwell's linear boundary condition balances $e^{-\ii\omega_1 t}$ against $e^{-\ii\omega_2 t}$ for all $t$, which is impossible unless $\omega_2 = \omega_1$ identically (otherwise crests would pile up or vanish at the stationary surface). (b) Frequency stays invariant ($f_2 = f_1$) while speed drops to $v_2 = c/n$ and wavelength compresses to $\lambda_2 = \lambda_1/n = 350\,\mathrm{nm}$; shifting frequency requires either a **moving** boundary (Doppler effect) or a **nonlinear** crystal under intense laser light.
+      (a) On $z = 0$, the linear junction condition joining the two sides balances $e^{-\ii\omega_1 t}$ against $e^{-\ii\omega_2 t}$ for all $t$, which is impossible unless $\omega_2 = \omega_1$ identically (otherwise crests would pile up or vanish at the stationary surface). (b) Frequency stays invariant ($f_2 = f_1$) while speed drops to $v_2 = c/n$ and wavelength compresses to $\lambda_2 = \lambda_1/n = 350\,\mathrm{nm}$; shifting frequency requires either a **moving** boundary (Doppler effect) or a **nonlinear** crystal under intense laser light.
     solution:
       - kind: law
         text: >-
           Boundary phase matching on stationary $z = 0$: $c_{\mathrm{i}} e^{\ii(k_{\mathrm{i},x} x - \omega_1 t)} + c_{\mathrm{r}} e^{\ii(k_{\mathrm{r},x} x - \omega_{\mathrm{r}} t)} = c_{\mathrm{t}} e^{\ii(k_{\mathrm{t},x} x - \omega_2 t)}$ for all $x, t$.
       - kind: reasoning
         text: >-
-          (a) Fix $x = 0$ on the interface and test the identity as time $t$ runs. If $\omega_2 = \omega_1 / 1.52 \ne \omega_1$, the left side oscillates $1.52$ times faster than the right side — within a single femtosecond, incident and transmitted electric fields point in opposite directions and violate tangential field continuity! Equivalently, crests arriving at rate $f_1$ cannot accumulate endlessly on a stationary surface.
+          (a) Fix $x = 0$ on the interface and test the identity as time $t$ runs. If $\omega_2 = \omega_1 / 1.52 \ne \omega_1$, the left side oscillates $1.52$ times faster than the right side — within a single femtosecond, the incident and transmitted waves swing in opposite directions at the boundary, so the two sides can no longer join up! Equivalently, crests arriving at rate $f_1$ cannot accumulate endlessly on a stationary surface.
           (b) Hence $f_2 = f_1$ strictly, forcing the entire speed drop $v_2 = c/n$ into wavelength compression $\lambda_2 = v_2/f_2 = \lambda_0 / n = 532/1.52 = 350\,\mathrm{nm}$. Only a **moving** boundary ($z = v_b t$, mixing $k_z z$ into $\omega t$ to produce a Doppler shift) or a **nonlinear** optical medium (generating harmonics like $2\omega$) can alter frequency!
       - kind: result
         text: >-
@@ -127,7 +127,7 @@ practice:
           Wave superposition over paths with optical phase $\phi(x) = \omega T(x) = k_0[c T(x)]$ and stationary-phase condition $\mathrm{d}T/\mathrm{d}x = 0$.
       - kind: reasoning
         text: >-
-          (a) Notice what makes the original sentence wrong: attributing "knowing" and "choosing" to an electromagnetic wave. Replacing it with superposition: (1) Secondary wavelets explore every crossing point $x$ along the interface simultaneously. (2) Where $T(x)$ slopes ($\mathrm{d}T/\mathrm{d}x \ne 0$), huge optical frequencies ($\omega \sim 10^{15}\,\mathrm{rad\,s^{-1}}$) rotate adjacent path phasors around the unit circle so they sum to zero. (3) Only right where $\mathrm{d}T/\mathrm{d}x = 0$ do neighbouring wavelets share the same phase to first order and interfere constructively, creating the macroscopic ray!
+          (a) Notice what makes the original sentence wrong: attributing "knowing" and "choosing" to a light wave. Replacing it with superposition: (1) Secondary wavelets explore every crossing point $x$ along the interface simultaneously. (2) Where $T(x)$ slopes ($\mathrm{d}T/\mathrm{d}x \ne 0$), huge optical frequencies ($\omega \sim 10^{15}\,\mathrm{rad\,s^{-1}}$) rotate adjacent path phasors around the unit circle so they sum to zero. (3) Only right where $\mathrm{d}T/\mathrm{d}x = 0$ do neighbouring wavelets share the same phase to first order and interfere constructively, creating the macroscopic ray!
           (b) Because first-order phase agreement needs only a horizontal tangent $\mathrm{d}T/\mathrm{d}x = 0$ (regardless of the sign of $\mathrm{d}^2 T/\mathrm{d}x^2$), curved mirrors can exhibit physical rays at local **maxima** or **saddle points** of $T(x)$ — proving "stationary time" is physically more exact than "least time".
       - kind: result
         text: >-
@@ -195,7 +195,7 @@ practice:
     prompt: >-
       **Boundary phase matching — four kinematic theorems in one stroke (and why $k_z$ is NOT conserved):**
       (a) Write the incident, reflected, and transmitted plane-wave phase factors on the stationary interface $z = 0$ and prove step by step how a single linear boundary condition holding for all $(x, y, t)$ enforces (1) frequency invariance, (2) coplanarity, (3) the law of reflection $\theta_r = \theta_1$, and (4) Snell's law $n_1\sin\theta_1 = n_2\sin\theta_2$.
-      (b) Explain why the normal wavevector component $k_z$ is **not** conserved across $z = 0$, compute its exact formula $k_{2,z} = \sqrt{n_2^2 k_0^2 - k_\parallel^2}$ inside medium 2, and state qualitatively what happens to $k_{2,z}$ when $n_1 > n_2$ and $k_\parallel > n_2 k_0$ (foreshadowing Module 19!).
+      (b) Explain why the normal wavevector component $k_z$ is **not** conserved across $z = 0$, compute its exact formula $k_{2,z} = \sqrt{n_2^2 k_0^2 - k_\parallel^2}$ inside medium 2, and state qualitatively what happens to $k_{2,z}$ when $n_1 > n_2$ and $k_\parallel > n_2 k_0$ (foreshadowing Module 35!).
     answer: >-
       (a) Matching $k_x x + k_y y - \omega t$ identically for all $(x, y, t)$ on $z = 0$ equates the coefficients of $t$ ($\omega_{\mathrm{i}} = \omega_{\mathrm{r}} = \omega_{\mathrm{t}}$), $y$ ($k_y = 0 \implies$ coplanarity), and $x$ ($k_\parallel = n_1 k_0\sin\theta_1 = n_1 k_0\sin\theta_r = n_2 k_0\sin\theta_2 \implies \theta_r = \theta_1$ and Snell's law). (b) On $z = 0$, $k_z z = 0$ drops out of the boundary phase, so $k_{2,z} = \sqrt{n_2^2 k_0^2 - k_\parallel^2}$ jumps to satisfy medium 2's dispersion relation; when $k_\parallel > n_2 k_0$, the radicand turns negative and $k_{2,z}$ becomes purely imaginary ($\ii/\delta$), turning the transmitted wave into a decaying evanescent wave!
     solution:
@@ -211,7 +211,7 @@ practice:
           4. $x$-coefficient (transmitted): $n_2 k_0\sin\theta_2 = n_1 k_0\sin\theta_1 \implies n_1\sin\theta_1 = n_2\sin\theta_2$.
       - kind: reasoning
         text: >-
-          (b) Translational symmetry holds along $x$ and $y$ (conserving $k_x, k_y$), whereas the interface **breaks** translational symmetry along $z$ (so $k_z$ is NOT conserved!). Inside medium 2, dispersion fixes $k_{2,z} = \sqrt{n_2^2 k_0^2 - k_\parallel^2} = k_0\sqrt{n_2^2 - n_1^2\sin^2\theta_1}$. Whenever $n_1 > n_2$ and $n_1\sin\theta_1 > n_2$, $k_{2,z} = +\ii k_0\sqrt{n_1^2\sin^2\theta_1 - n_2^2}$ turns purely imaginary, replacing oscillatory $e^{\ii k_{2,z} z}$ with exponential decay $e^{-z/\delta}$ (total internal reflection and evanescent waves, Module 19!).
+          (b) Translational symmetry holds along $x$ and $y$ (conserving $k_x, k_y$), whereas the interface **breaks** translational symmetry along $z$ (so $k_z$ is NOT conserved!). Inside medium 2, dispersion fixes $k_{2,z} = \sqrt{n_2^2 k_0^2 - k_\parallel^2} = k_0\sqrt{n_2^2 - n_1^2\sin^2\theta_1}$. Whenever $n_1 > n_2$ and $n_1\sin\theta_1 > n_2$, $k_{2,z} = +\ii k_0\sqrt{n_1^2\sin^2\theta_1 - n_2^2}$ turns purely imaginary, replacing oscillatory $e^{\ii k_{2,z} z}$ with exponential decay $e^{-z/\delta}$ (total internal reflection and evanescent waves, Module 35!).
       - kind: result
         text: >-
           (a) All four kinematic laws emerge from matching $(x, y, t)$ phase on $z = 0$; (b) $k_{2,z} = \sqrt{n_2^2 k_0^2 - k_\parallel^2}$ jumps across $z = 0$ and turns purely imaginary for $k_\parallel > n_2 k_0$.
@@ -220,7 +220,7 @@ practice:
     level: bagrut
     objectives: [OBJ-17.1-1]
     prompt: >-
-      **Prism minimum deviation meets Chapter 16 Sellmeier dispersion (BK7 versus SF11):** An equilateral glass prism ($A = 60.0^\circ$) sits in air ($n_1 = 1.000$). From Chapter 16's verified Sellmeier table, blue ($450\,\mathrm{nm}$) and red ($650\,\mathrm{nm}$) indices are:
+      **Prism minimum deviation meets measured glass dispersion (BK7 versus SF11):** An equilateral glass prism ($A = 60.0^\circ$) sits in air ($n_1 = 1.000$). From verified Sellmeier fits to measured data (the dispersion formula whose microscopic origin Chapter 33 derives later), blue ($450\,\mathrm{nm}$) and red ($650\,\mathrm{nm}$) indices are:
       - Schott BK7: $n(450\,\mathrm{nm}) = 1.5253$, $n(650\,\mathrm{nm}) = 1.5145$;
       - Schott SF11: $n(450\,\mathrm{nm}) = 1.8192$, $n(650\,\mathrm{nm}) = 1.7766$.
       (a) Using the minimum-deviation relation $\sin\!\big((A + D_{\min})/2\big) = n\sin(A/2)$, compute $D_{\min}$ at $450\,\mathrm{nm}$ and $650\,\mathrm{nm}$ and the angular rainbow spread $\Delta D = D_{\min}(450\,\mathrm{nm}) - D_{\min}(650\,\mathrm{nm})$ for both BK7 and SF11!
@@ -330,7 +330,7 @@ challenge:
     stars: 2
     objectives: [OBJ-17.1-3, OBJ-17.1-5]
     prompt: >-
-      **From Snell's Law to the Diffraction Grating — Generalized Phase Matching (Bridging Modules 17, 19, and 31):** A flat air–glass interface ($n_1 = 1.00$, $n_2 = 1.50$) at $z = 0$ is ruled with periodic parallel grooves of period $d = 2.00\,\mu\mathrm{m}$ running along $y$. A monochromatic green plane wave ($\lambda_0 = 500\,\mathrm{nm}$) strikes the grating from air at $\theta_1 = 30.0^\circ$.
+      **From Snell's Law to the Diffraction Grating — Generalized Phase Matching (Bridging Module 17 to Modules 28 and 35):** A flat air–glass interface ($n_1 = 1.00$, $n_2 = 1.50$) at $z = 0$ is ruled with periodic parallel grooves of period $d = 2.00\,\mu\mathrm{m}$ running along $y$. A monochromatic green plane wave ($\lambda_0 = 500\,\mathrm{nm}$) strikes the grating from air at $\theta_1 = 30.0^\circ$.
       (a) Explain from discrete translational symmetry ($x \to x + d$) why any periodic boundary modulation multiplies the transmitted field by a Fourier series $\sum_m A_m e^{\ii (2\pi m / d) x}$, generalizing boundary phase matching to $k_{\mathrm{t},x}^{(m)} = k_{\mathrm{i},x} + 2\pi m / d$, and derive the generalized Snell–grating equation $n_2\sin\theta_{2,m} = n_1\sin\theta_1 + m\lambda_0 / d$ (while showing that frequency $\omega$ stays strictly invariant across every diffraction order $m$!).
       (b) Find **every** integer order $m$ that propagates into the glass ($|\sin\theta_{2,m}| < 1$), compute the angles of orders $m = -2, -1, 0, +1, +2$, and identify the two exact grazing cutoff orders where $|\sin\theta_{2,m}| = 1$.
       (c) Evaluate the limits $d \to \infty$ (flat interface) and $d \ll \lambda_0$ (sub-wavelength metasurface / antireflection moth-eye texture), explaining what happens physically to every $|m| \ge 1$ order when $d \ll \lambda_0$!
@@ -362,7 +362,7 @@ challenge:
         text: >-
           (c) **Two extreme period limits:**
           - **$d \to \infty$ (flat ungrooved boundary):** $m\lambda_0/d \to 0$, so the grating collapses back to ordinary Snell's law $n_2\sin\theta_2 = n_1\sin\theta_1$.
-          - **Sub-wavelength texture ($d \ll \lambda_0$, e.g. $d = 100\,\mathrm{nm}$ for visible light — moth-eye antireflection nanostructures!):** Now $\lambda_0/d \gg n_2$, so for **every** nonzero order $|m| \ge 1$, $|n_1\sin\theta_1 + m\lambda_0/d| > n_2$! All diffracted orders $m \ne 0$ have purely imaginary $k_z$ (evanescent — dying within tens of nanometres of the surface, Module 19), leaving **only** the unshifted $m = 0$ Snell beam propagating cleanly with zero stray diffraction!
+          - **Sub-wavelength texture ($d \ll \lambda_0$, e.g. $d = 100\,\mathrm{nm}$ for visible light — moth-eye antireflection nanostructures!):** Now $\lambda_0/d \gg n_2$, so for **every** nonzero order $|m| \ge 1$, $|n_1\sin\theta_1 + m\lambda_0/d| > n_2$! All diffracted orders $m \ne 0$ have purely imaginary $k_z$ (evanescent — dying within tens of nanometres of the surface, Module 35 ahead), leaving **only** the unshifted $m = 0$ Snell beam propagating cleanly with zero stray diffraction!
       - kind: result
         text: >-
           (a) $n_2\sin\theta_{2,m} = n_1\sin\theta_1 + m\lambda_0/d$ with invariant $\omega$; (b) $11$ strictly propagating orders ($m = -7 \dots +3$), grazing cutoffs at $m = -8, +4$, sample angles $0.00^\circ, 9.59^\circ, 19.47^\circ, 30.00^\circ, 41.81^\circ$; (c) $d \to \infty$ recovers Snell's law, while $d \ll \lambda_0$ makes every $m \ne 0$ order evanescent.

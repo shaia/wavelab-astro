@@ -1,6 +1,6 @@
-# Lesson 10.1 question bank (Impedance: what decides how much comes back).
-# Core items Q-10.1-01 … Q-10.1-08 adapt WaveLab's assessment/quizzes/10-impedance.en.yml;
-# ids, answer keys and misconception indices are shared identically with the Hebrew bank.
+# Lesson 10.1 question bank (Wave energy: what actually travels).
+# Core items Q-10.1-01 … Q-10.1-06 adapt WaveLab's assessment/quizzes/09-wave-energy.en.yml
+# (with Q-10.1-04 corrected to 2.45 W); ids, answer keys and misconception indices match Hebrew identically.
 lang: en
 chapter: 10
 questions:
@@ -8,544 +8,543 @@ questions:
     type: mc
     level: basic
     qualitative: true
-    objectives: [OBJ-10.1-3]
-    prompt: >-
-      A transverse pulse travels along a heavy rope and reaches a knot where the rope becomes a light thread under the same tension. A second, identical pulse travels along the same heavy rope toward a rigid wall. Which pair of reflections do you see?
-    choices:
-      - text: >-
-          Upright off the light thread ($r > 0$), inverted off the rigid wall ($r = -1$).
-        correct: true
-        feedback: >-
-          Right — one formula covers both. The reflection coefficient is $r = (Z_1 - Z_2)/(Z_1 + Z_2)$ with $Z = \sqrt{T\mu}$, so the sign of $r$ is the sign of $Z_1 - Z_2$: the echo inverts **only** when the far side is harder ($Z_2 > Z_1$). A light thread has smaller $Z_2 < Z_1$, giving $r > 0$ (upright echo); a rigid wall is the $Z_2 \to \infty$ limit, giving $r = -1$ (inverted echo).
-      - text: >-
-          Inverted in both cases, since reflection at any boundary always flips a pulse upside down.
-        feedback: >-
-          This is the classic misconception from meeting fixed-wall reflection first. In $r = (Z_1 - Z_2)/(Z_1 + Z_2)$, the echo is negative **only** for $Z_2 > Z_1$. Crossing onto a softer medium ($Z_2 < Z_1$) gives $r > 0$ — an **upright** echo (for example, $r = +1/3$ for a $4:1$ density drop and $r = +2/3$ for a $25:1$ drop).
-        misconception: MC-reflection-always-inverts
-      - text: >-
-          Upright in both cases, since the rope is continuous through every boundary and cannot flip.
-        feedback: >-
-          Continuity of displacement ($1 + r = t$) is only one of the two junction conditions and does not fix the sign of $r$. At a rigid wall, $y(0, t) = 0$ at all times forces $t = 0$, hence $1 + r = 0 \implies r = -1$: the returning pulse cancels the incoming one point by point as an inverted copy.
-      - text: >-
-          Inverted off the light thread, upright off the rigid wall.
-        feedback: >-
-          The two cases are swapped! A rigid wall cannot move ($Z_2 \to \infty$), so it pulls back hard enough to keep $y = 0$, launching an inverted echo ($r = -1$). A light thread offers almost no resistance ($Z_2 \ll Z_1$), so the knot swings upward past $A$ (nearly to $2A$) and launches an upright echo ($r > 0$).
-
-  - id: Q-10.1-02
-    type: numeric
-    level: basic
     objectives: [OBJ-10.1-2]
     prompt: >-
-      A string with linear mass density $\mu_1 = 4.0\,\mathrm{g\,m^{-1}}$ is joined to one with $\mu_2 = 36\,\mathrm{g\,m^{-1}}$ under a common tension $T$. A wave arrives from the light side ($\mu_1 \to \mu_2$). What is the transmitted displacement amplitude coefficient $t$?
-    answer: 0.5
-    unit: ''
-    tolerance: 0.03
-    correctFeedback: >-
-      Since $Z = \sqrt{T\mu}$ and the tension $T$ is shared by both strings, $Z_2/Z_1 = \sqrt{\mu_2/\mu_1} = \sqrt{36/4.0} = 3$ regardless of $T$. Hence $t = \dfrac{2Z_1}{Z_1 + Z_2} = \dfrac{2}{1 + 3} = 0.50$ (and $r = \dfrac{1 - 3}{1 + 3} = -0.50$, checking $1 + r = 1 - 0.50 = 0.50 = t$).
-    wrongFeedback: >-
-      First find the impedance ratio $Z_2/Z_1 = \sqrt{\mu_2/\mu_1}$ (tension cancels!), then evaluate $t = \dfrac{2Z_1}{Z_1 + Z_2} = \dfrac{2}{1 + Z_2/Z_1}$.
-    commonWrong:
-      - value: 0.2
+      A sinusoidal wave travels along a taut string, and a high-speed photograph freezes it at one instant. Where along the string, in that photograph, is the total energy per unit length $u = u_K + u_P$ largest?
+    choices:
+      - text: >-
+          At the zero crossings, where the string is steepest and moving fastest.
+        correct: true
         feedback: >-
-          $0.20 = 2/(1 + 9)$ uses the density ratio $\mu_2/\mu_1 = 9$ directly instead of the impedance ratio $Z_2/Z_1 = \sqrt{\mu_2/\mu_1} = 3$. Using $Z_2/Z_1 = 3$ gives $t = 2/(1 + 3) = 0.50$.
-      - value: 1.5
+          Right. A string stores energy in two ways and neither is displacement $y$: elastic stretch requires slope ($u_P = \tfrac12 T y_x^2$) and motion requires transverse speed ($u_K = \tfrac12 \mu y_t^2$). At a zero crossing of a travelling sine both peak together, while at a crest both vanish simultaneously — the string there is momentarily flat and momentarily at rest, so the energy humps repeat twice per wavelength.
+      - text: >-
+          At the crests and troughs, where the displacement $|y|$ is largest.
         feedback: >-
-          $1.5 = 2(3)/(3 + 1)$ puts $Z_2$ in the numerator (which is $t$ for a wave arriving from the **heavy** side!). Arriving from the light side puts $Z_1$ in the numerator: $t = 2Z_1/(Z_1 + Z_2) = 0.50$.
-      - value: -0.5
+          This is the classic trap of treating displacement as stored energy. Lifting a straight section of string bodily to one side displaces every point yet stores **zero** energy because nothing is stretched ($y_x = 0$) and nothing moves ($y_t = 0$). At a crest of a travelling sine, both slope and velocity are zero, so $u = 0$.
+        misconception: MC-energy-peaks-at-crests
+      - text: >-
+          Uniformly along the string — a travelling wave carries its energy evenly everywhere.
         feedback: >-
-          $-0.50$ is the **reflection** coefficient $r = (Z_1 - Z_2)/(Z_1 + Z_2)$, not the transmission coefficient $t$. The transmission coefficient $t = 2Z_1/(Z_1 + Z_2) = 0.50$ is always positive!
+          The energy density of a travelling sine goes as $\cos^2(kx - \omega t)$ (or $\sin^2$), falling all the way to zero twice per wavelength. What is uniform is only the **average** over a wavelength, not the instantaneous distribution in a photograph.
+      - text: >-
+          A quarter wavelength ahead of each crest in the direction of travel only.
+        feedback: >-
+          The energy maxima do sit a quarter wavelength from every crest, **but** they occur symmetrically on **both** sides of every crest and trough — twice per wavelength. Nothing in $u = T y_x^2$ distinguishes forward from backward; the travel direction appears in the sign of the flux $P$, not in $u$.
+
+  - id: Q-10.1-02
+    type: mc
+    level: basic
+    qualitative: true
+    objectives: [OBJ-10.1-1]
+    prompt: >-
+      On a taut string with wave speed $v = 20\,\mathrm{m\,s^{-1}}$, a sinusoidal travelling wave has amplitude $A = 2.0\,\mathrm{mm}$ and frequency $f = 50\,\mathrm{Hz}$. Which statement about its three velocities — pattern velocity, energy transport velocity $P/u$, and peak transverse velocity $|y_t|_{\max}$ — is correct?
+    choices:
+      - text: >-
+          The pattern and the energy both move along the string at $20\,\mathrm{m\,s^{-1}}$; the string's pieces move sideways at up to $0.63\,\mathrm{m\,s^{-1}}$.
+        correct: true
+        feedback: >-
+          Right. The pattern moves at $v = \sqrt{T/\mu} = 20\,\mathrm{m\,s^{-1}}$ fixed by the medium, and for any one-way travelling wave $P = v(u_K + u_P)$ so the energy velocity $P/u = v = 20\,\mathrm{m\,s^{-1}}$ too. Meanwhile, the peak transverse speed is $|y_t|_{\max} = A\omega = (0.0020\,\mathrm{m})(2\pi \times 50\,\mathrm{s^{-1}}) = 0.628 \approx 0.63\,\mathrm{m\,s^{-1}}$, set by the source and directed sideways.
+      - text: >-
+          All three velocities equal $20\,\mathrm{m\,s^{-1}}$ — it is one wave, so everything moves at one speed.
+        feedback: >-
+          Pattern and energy share $v = 20\,\mathrm{m\,s^{-1}}$, **but** the string pieces themselves crawl sideways at $|y_t|_{\max} = A\omega = 0.63\,\mathrm{m\,s^{-1}}$. Since $y_t = -v y_x$ and the steepest slope is only $|y_x|_{\max} = 0.031 \ll 1$, the medium moves over $30$ times slower than its own wave.
+        misconception: MC-transverse-equals-wave-speed
+      - text: >-
+          The energy moves at $10\,\mathrm{m\,s^{-1}}$ (half the pattern speed), because only half of the energy is kinetic.
+        feedback: >-
+          Each density ($u_K$ and $u_P$) is indeed half the total $u$, **but** the flux $P = T v y_x^2 = v(u_K + u_P)$ transports the **entire** energy density at full speed $v = 20\,\mathrm{m\,s^{-1}}$. Both halves travel together at $v$.
+      - text: >-
+          The transverse speed of the string is $20\,\mathrm{m\,s^{-1}}$, while the energy advances at $0.63\,\mathrm{m\,s^{-1}}$.
+        feedback: >-
+          This has the two velocities backwards: the string pieces oscillate gently sideways at up to $0.63\,\mathrm{m\,s^{-1}}$ and go nowhere on average, while the wave's energy races down the string at the full wave speed $v = 20\,\mathrm{m\,s^{-1}}$.
 
   - id: Q-10.1-03
     type: mc
     level: basic
     qualitative: true
-    objectives: [OBJ-10.1-4]
+    objectives: [OBJ-10.1-5]
     prompt: >-
-      A pulse crosses from a heavy string onto a string $100$ times lighter ($\mu_2/\mu_1 = 0.01$, so $Z_2/Z_1 = 0.10$). The transmitted pulse is $t = 20/11 \approx 1.82$ times taller than the incident pulse. What happened to the wave energy?
+      A travelling sinusoidal wave and a standing sinusoidal wave have the same amplitude $A$ and frequency $f$ on identical taut strings. Over one full period, which delivers more net energy past a point halfway along the string?
     choices:
       - text: >-
-          Most of it reflected ($R = 81/121 \approx 0.67$, $T = 40/121 \approx 0.33$): the light string has tiny impedance $Z_2$, so even a tall wave on it carries less power than the incident wave.
+          The travelling wave. The standing wave delivers strictly zero net energy, even though its instantaneous flux is nonzero.
         correct: true
         feedback: >-
-          Right. Mean power is $\bar P = \tfrac12 Z(\omega A)^2$, so the transmitted power fraction carries the impedance ratio: $T = (Z_2/Z_1)t^2 = 0.10 \times (20/11)^2 = 40/121 \approx 0.331$, while $R = r^2 = (9/11)^2 = 81/121 \approx 0.669$. They sum strictly to $R + T = 1$: a large swing on a cheap-to-move medium carries little power.
+          Right. For the standing wave $y = A\sin(kx)\cos(\omega t)$, the instantaneous flux $P = \tfrac14 T k\omega A^2 \sin(2kx)\sin(2\omega t)$ reaches a quarter of the travelling wave's peak flux, **but** it reverses sign twice per cycle and averages to strictly zero at every $x$. A standing wave sloshes energy back and forth and returns every joule.
       - text: >-
-          Energy was gained at the junction, because $t = 1.82 > 1$ means the far string adds its own motion to the wave.
+          The standing wave, because its energy is concentrated at the antinodes rather than spread out.
         feedback: >-
-          A massless, lossless knot has no energy store and cannot create energy! Energy conservation $R + T = 1$ holds identically because $(Z_1 - Z_2)^2 + 4Z_1 Z_2 = (Z_1 + Z_2)^2$. What dropped across the junction is the **impedance cost** $Z_2$ of moving the string, not total energy.
-        misconception: MC-tall-transmitted-gains-energy
+          Where energy sits is not the same as net transport! Crossing any point on a standing wave, equal amounts of energy flow rightward during one quarter-cycle and leftward during the next, so the net delivery over a period is strictly zero.
+        misconception: MC-standing-wave-transports-energy
       - text: >-
-          The transmitted wave carries $t^2 \approx 3.31$ times the incident power, because wave energy is always proportional to amplitude squared.
+          They deliver the same net energy, because they store comparable amounts of energy on the string.
         feedback: >-
-          Wave power is $\tfrac12 Z(\omega A)^2$ — proportional to $Z A^2$, **not** $A^2$ alone! Because the transmitted wave travels in medium $2$ while the incident wave travels in medium $1$, you must include the flux ratio $Z_2/Z_1$: $T = (Z_2/Z_1)t^2 = 0.10 \times 3.31 = 0.331$.
-        misconception: MC-amplitude-squared-is-transmitted-power
+          Stored energy and transported power are distinct quantities: a standing wave stores substantial energy on the string while maintaining zero time-averaged flux $\langle P \rangle = 0$ everywhere.
+        misconception: MC-standing-wave-transports-energy
       - text: >-
-          About two-thirds of the energy is stored at the knot and leaked out slowly afterward.
+          Neither delivers energy — a wave transports only a disturbance, never energy.
         feedback: >-
-          A massless knot has zero inertia and zero spring storage, so it can store no energy and has no time constant. All incident energy splits immediately into reflected ($R = 0.669$) and transmitted ($T = 0.331$) pulses with $R + T = 1$.
+          What a wave does not transport is the **medium**; a travelling wave definitely transports **energy** at speed $v = P/u$, delivering steady mean power $\langle P \rangle = \tfrac12\mu v\omega^2 A^2 > 0$.
 
   - id: Q-10.1-04
     type: numeric
     level: basic
     objectives: [OBJ-10.1-4]
     prompt: >-
-      Two strings under a common tension have linear mass densities in the ratio $\mu_2/\mu_1 = 9$. What fraction of an incident wave's power is **transmitted** across the junction? Give $T$ as a decimal.
-    answer: 0.75
-    unit: ''
-    tolerance: 0.03
+      A stretched rope with linear mass density $\mu = 0.080\,\mathrm{kg\,m^{-1}}$ is held under tension $T = 120\,\mathrm{N}$. A shaker drives one end sinusoidally at frequency $f = 8.0\,\mathrm{Hz}$ with amplitude $A = 25\,\mathrm{mm}$. What average power $\langle P \rangle$ (in $\mathrm{W}$) does the shaker supply?
+    answer: 2.45
+    unit: W
+    tolerance: 0.05
     correctFeedback: >-
-      With $Z_2/Z_1 = \sqrt{\mu_2/\mu_1} = \sqrt{9} = 3$, we get $r = (1 - 3)/(1 + 3) = -0.50$ and $t = 2/(1 + 3) = 0.50$. Thus $R = r^2 = 0.25$ and $T = (Z_2/Z_1)t^2 = 3 \times (0.50)^2 = 0.75$ (checking $R + T = 0.25 + 0.75 = 1$). Notice $T = 0.75$ is the exact same value whether the wave arrives from the light side or the heavy side!
+      The wave speed is $v = \sqrt{T/\mu} = \sqrt{120/0.080} = \sqrt{1500} = 38.73\,\mathrm{m\,s^{-1}}$ and the angular frequency is $\omega = 2\pi f = 16\pi = 50.27\,\mathrm{rad\,s^{-1}}$. Converting $A = 0.025\,\mathrm{m}$ gives $\langle P \rangle = \tfrac12\mu v\omega^2 A^2 = 0.5 \times 0.080 \times 38.73 \times (50.27)^2 \times (0.025)^2 = 2.45\,\mathrm{W}$. Check dimensions: $(\mathrm{kg\,m^{-1}})(\mathrm{m\,s^{-1}})(\mathrm{s^{-2}})(\mathrm{m^2}) = \mathrm{kg\,m^2\,s^{-3}} = \mathrm{W}$.
     wrongFeedback: >-
-      Compute $Z_2/Z_1 = \sqrt{\mu_2/\mu_1}$, find $t = 2Z_1/(Z_1 + Z_2)$, and evaluate $T = (Z_2/Z_1)t^2$ (or $1 - r^2$).
+      Compute $v = \sqrt{T/\mu}$ and $\omega = 2\pi f$, convert $A$ from $\mathrm{mm}$ to $\mathrm{m}$, and evaluate $\langle P \rangle = \tfrac12\mu v\omega^2 A^2$.
     commonWrong:
-      - value: 0.25
+      - value: 4.89
         feedback: >-
-          $0.25$ is either $t^2$ (omitting the impedance flux factor $Z_2/Z_1 = 3$!) or the **reflected** power fraction $R = r^2$. Including the flux ratio gives $T = (Z_2/Z_1)t^2 = 3 \times 0.25 = 0.75$.
-        misconception: MC-amplitude-squared-is-transmitted-power
-      - value: 0.5
+          $4.89\,\mathrm{W}$ is the **peak** instantaneous power $\mu v\omega^2 A^2$, omitting the factor of $\tfrac12$ from averaging $\sin^2$ over a cycle. Dividing by $2$ gives $\langle P \rangle = 2.45\,\mathrm{W}$.
+      - value: 0.062
         feedback: >-
-          $0.50$ is the **amplitude** transmission coefficient $t$ (or $1 - t$), not the transmitted **power** fraction! Power depends on squared amplitude weighted by impedance: $T = (Z_2/Z_1)t^2 = 0.75$.
-      - value: 0.36
+          $0.062\,\mathrm{W}$ uses cyclic frequency $f^2 = (8.0)^2$ instead of angular frequency $\omega^2 = (2\pi f)^2$, missing a factor of $4\pi^2 \approx 39.5$. Using $\omega = 50.27\,\mathrm{rad\,s^{-1}}$ gives $2.45\,\mathrm{W}$.
+      - value: 97.9
         feedback: >-
-          $0.36 = 4(9)/(1 + 9)^2$ plugs the density ratio $\mu_2/\mu_1 = 9$ directly into $4Z_1 Z_2/(Z_1 + Z_2)^2$ instead of the impedance ratio $Z_2/Z_1 = \sqrt{9} = 3$. Using $Z_2/Z_1 = 3$ gives $T = 4(3)/16 = 0.75$.
+          $97.9\,\mathrm{W}$ uses $A$ linearly instead of $A^2$! Because energy flux is quadratic in transverse velocity $A\omega$, you must square $A = 0.025\,\mathrm{m}$ to obtain $\langle P \rangle = 2.45\,\mathrm{W}$.
+        misconception: MC-power-linear-in-amplitude
 
   - id: Q-10.1-05
-    type: mc
+    type: numeric
     level: basic
-    qualitative: true
-    objectives: [OBJ-10.1-5]
+    objectives: [OBJ-10.1-3]
     prompt: >-
-      Which sharp junction between two uniform media produces **no reflection at all** ($r = 0$)?
-    choices:
-      - text: >-
-          One where the two wave impedances are equal ($Z_1 = Z_2$), even if the individual material constants (density, stiffness, wave speed) differ.
-        correct: true
+      At one point on a stretched string with tension $T = 20\,\mathrm{N}$, a snapshot shows slope $y_x = +0.015$ and transverse velocity $y_t = -0.40\,\mathrm{m\,s^{-1}}$. What is the instantaneous energy flux $P$ (in $\mathrm{W}$) at that point?
+    answer: 0.12
+    unit: W
+    tolerance: 0.03
+    correctFeedback: >-
+      Using $P = -T y_x y_t = -(20\,\mathrm{N})(+0.015)(-0.40\,\mathrm{m\,s^{-1}}) = +0.12\,\mathrm{W}$. Physically, the string slopes up to the right ($y_x > 0$) so the left piece pulls the right piece downward ($F_y = -T y_x < 0$) while the right piece moves downward ($y_t < 0$), doing positive work and sending energy toward $+x$.
+    wrongFeedback: >-
+      Evaluate the instantaneous power flux $P = -T(\partial y/\partial x)(\partial y/\partial t)$, watching the minus sign carefully.
+    commonWrong:
+      - value: -0.12
         feedback: >-
-          Right: $r = (Z_1 - Z_2)/(Z_1 + Z_2) = 0$ requires $Z_1 = Z_2$ and nothing else. Individual constants (such as fluid density $\rho$ and sound speed $c$ in $Z = \rho c$, or cable inductance and capacitance per metre in $Z = \sqrt{L'/C'}$) can both change as long as their combination $Z$ stays equal.
-      - text: >-
-          One where the two wave speeds are equal ($v_1 = v_2$), regardless of other medium constants.
+          $-0.12\,\mathrm{W}$ drops the leading minus sign in $P = -T y_x y_t$. Because the left piece pulls down ($F_y = -T y_x < 0$) while the cut moves down ($y_t < 0$), work done on the right is **positive**: $+0.12\,\mathrm{W}$.
+      - value: 0.06
         feedback: >-
-          Equal wave speeds are neither necessary nor sufficient! Because $Z = \sqrt{T\mu}$ (or $\rho c$ in fluids) and $v = \sqrt{T/\mu}$ are independent combinations of two medium parameters, two media can share the same speed $v$ while differing in $Z$ — and the wave still reflects strongly without changing wavelength.
-        misconception: MC-equal-speed-means-no-reflection
-      - text: >-
-          One where the two densities are equal ($\rho_1 = \rho_2$), regardless of wave speed or stiffness.
+          $0.06\,\mathrm{W}$ inserts a spurious factor of $\tfrac12$ into the **instantaneous** flux! The $\tfrac12$ belongs in the cycle average of a sinusoid, never in $P = -T y_x y_t = +0.12\,\mathrm{W}$.
+      - value: 0.24
         feedback: >-
-          Equal density guarantees $Z_1 = Z_2$ only on a single string with one shared tension $T$. In general (for sound in fluids with $Z = \rho c$, or cables, or optics), the universal criterion is $Z_1 = Z_2$, not equal density.
-      - text: >-
-          Any mismatched junction, provided the wave frequency $\omega$ is low enough that the second medium has time to respond.
-        feedback: >-
-          At a sharp point junction, $r = (Z_1 - Z_2)/(Z_1 + Z_2)$ contains **no** frequency $\omega$ at all: a sharp step reflects the exact same fraction at every frequency! Only a spatially gradual ramp (or a finite-thickness layer) becomes frequency-dependent.
+          $0.24\,\mathrm{W}$ doubles the product $T|y_x y_t| = 20 \times 0.015 \times 0.40 = 0.12\,\mathrm{W}$.
 
   - id: Q-10.1-06
     type: mc
     level: basic
     qualitative: true
-    objectives: [OBJ-10.1-1]
+    objectives: [OBJ-10.1-4]
     prompt: >-
-      You hold the end of a very long taut string ($x \ge 0$) and move your hand smoothly up and down, launching a pure right-moving wave. The transverse force your hand must supply is $F(t) = Z\,y_t(0, t)$ with $Z = \sqrt{T\mu}$. What kind of physical quantity is the string's impedance $Z$?
+      At one instant, a right-moving pulse on a taut string is measured and found to satisfy $u_K(x) = u_P(x)$ at every point along the string. What does this measurement tell you?
     choices:
       - text: >-
-          A medium property (force per unit transverse velocity, in $\mathrm{kg\,s^{-1}}$) that feels like a dashpot to your hand — yet exports your work as travelling wave energy rather than dissipating it as heat.
+          Nothing beyond what every pure one-way travelling wave must do — it follows identically from $y_t = -v y_x$ and $\mu v^2 = T$.
         correct: true
         feedback: >-
-          Right. Because $F = -T y_x = (T/v) y_t = Z y_t$, your hand's force is strictly in phase with its velocity $y_t$, just like pushing a viscous damper. Unlike a real dashpot, an ideal string is lossless: the positive power $P = F y_t = Z y_t^2 \ge 0$ leaves down the string as a travelling wave and never returns.
+          Right. For any right-mover $f(x - vt)$, $y_t = -v y_x$, so $u_K = \tfrac12\mu v^2 y_x^2 = \tfrac12 T y_x^2 = u_P$ at every point and every instant with no averaging required. Pointwise equipartition is the exact signature of pure one-way travel.
       - text: >-
-          A measure of internal friction in the string that converts your hand's work into heat at rate $Z y_t^2$.
+          The pulse happened to be caught at the special instant in its cycle when kinetic and potential energies cross.
         feedback: >-
-          The ideal wave equation $\mu y_{tt} = T y_{xx}$ has **zero** friction and converts zero energy into heat! The string feels resistive ($F = Z y_t$) only because the energy you inject radiates away to $x \to +\infty$ and never bounces back to push your hand.
+          That is the picture of a single harmonic oscillator or a standing wave, **not** a travelling pulse! On a pure travelling wave, $u_K = u_P$ holds at **every** instant, never merely at special crossing moments.
       - text: >-
-          A property of the wave you launch, increasing with both the wave's amplitude $A$ and frequency $\omega$.
+          The pulse must be strictly sinusoidal, because arbitrary pulse shapes do not satisfy $u_K = u_P$.
         feedback: >-
-          Look at $Z = \sqrt{T\mu}$: neither amplitude $A$, nor frequency $\omega$, nor pulse shape appears anywhere in it. Just like $v = \sqrt{T/\mu}$, $Z$ is purely a property of the **medium**, completely independent of the wave.
+          The proof uses only $y_t = -v y_x$ and $\mu v^2 = T$, which hold for **any** twice-differentiable travelling shape $f(x - vt)$ — Gaussian, triangular, or sinusoidal alike.
       - text: >-
-          A spring-like restoring stiffness, meaning your hand's force is proportional to its displacement $y(0, t)$ and does zero average work per cycle.
+          The measurement must contain a double-counting error, since the total energy density would then be twice as big as expected.
         feedback: >-
-          A spring gives $F \propto y$, which is $90^\circ$ out of phase with velocity $y_t$ and averages to zero work per cycle. On a semi-infinite string, $y_t = -v y_x$ puts $F = -T y_x = Z y_t$ strictly **in phase** with velocity, so your hand does positive average work $\bar P = \tfrac12 Z \omega^2 A^2$ every cycle.
+          Nothing is double-counted: $u_K$ (energy of motion) and $u_P$ (energy of stretch) are distinct forms of energy coexisting at the same point. Each equals $\tfrac12 T y_x^2$, their sum is $u = T y_x^2$, and the flux $P = T v y_x^2 = v u$ carries both halves at speed $v$.
 
   - id: Q-10.1-07
-    type: numeric
-    level: basic
-    objectives: [OBJ-10.1-1]
-    prompt: >-
-      A stretched rope has tension $T = 36\,\mathrm{N}$ and linear mass density $\mu = 40\,\mathrm{g\,m^{-1}}$. What is its wave impedance $Z$ (in $\mathrm{kg\,s^{-1}}$)?
-    answer: 1.2
-    unit: kg/s
-    tolerance: 0.03
-    correctFeedback: >-
-      Converting to SI units: $\mu = 40\,\mathrm{g\,m^{-1}} = 0.040\,\mathrm{kg\,m^{-1}}$. Thus $Z = \sqrt{T\mu} = \sqrt{(36\,\mathrm{N})(0.040\,\mathrm{kg\,m^{-1}})} = \sqrt{1.44} = 1.20\,\mathrm{kg\,s^{-1}}$ (equivalently $v = \sqrt{36/0.040} = 30\,\mathrm{m\,s^{-1}}$, so $Z = \mu v = 0.040 \times 30 = 1.20\,\mathrm{kg\,s^{-1}}$ and $T/v = 36/30 = 1.20\,\mathrm{kg\,s^{-1}}$).
-    wrongFeedback: >-
-      Convert $\mu$ from $\mathrm{g\,m^{-1}}$ to $\mathrm{kg\,m^{-1}}$ and compute $Z = \sqrt{T\mu}$.
-    commonWrong:
-      - value: 30
-        feedback: >-
-          $30\,\mathrm{m\,s^{-1}} = \sqrt{T/\mu}$ is the **wave speed** $v$, not the impedance $Z$! Multiply $T$ and $\mu$ under the square root: $Z = \sqrt{T\mu} = 1.20\,\mathrm{kg\,s^{-1}}$.
-      - value: 1.44
-        feedback: >-
-          $1.44 = T\mu$ omits the square root! Taking $\sqrt{1.44}$ gives $Z = 1.20\,\mathrm{kg\,s^{-1}}$.
-      - value: 37.9
-        feedback: >-
-          $37.9 = \sqrt{36 \times 40}$ omits converting $\mu$ from $\mathrm{g\,m^{-1}}$ to $\mathrm{kg\,m^{-1}}$ ($0.040\,\mathrm{kg\,m^{-1}}$). With SI units, $Z = \sqrt{36 \times 0.040} = 1.20\,\mathrm{kg\,s^{-1}}$.
-
-  - id: Q-10.1-08
     type: mc
     level: basic
     qualitative: true
-    objectives: [OBJ-10.1-5]
+    objectives: [OBJ-10.1-4]
     prompt: >-
-      Medical ultrasound gel has acoustic impedance $Z_{\mathrm{gel}} \approx 1.6 \times 10^6\,\mathrm{kg\,m^{-2}\,s^{-1}}$, very close to soft tissue ($Z_{\mathrm{tissue}} \approx 1.5 \times 10^6$), whereas air has $Z_{\mathrm{air}} \approx 430$. What is the primary physical role of the gel?
+      A shaker drives a long stretched string with sinusoidal waves of amplitude $A$ and frequency $f$, supplying an average power $\langle P \rangle = 1.5\,\mathrm{W}$. If the shaker doubles the amplitude ($A \to 2A$) while keeping $f$, $T$, and $\mu$ unchanged, what average power must it now supply?
     choices:
       - text: >-
-          It displaces the thin air gap, whose enormous impedance mismatch with tissue would reflect $\approx 99.9\%$ of the ultrasound power before it ever enters the body.
+          $6.0\,\mathrm{W}$ — average power scales as $A^2$, so doubling $A$ quadruples $\langle P \rangle$.
         correct: true
         feedback: >-
-          Right. At a tissue–air interface, $R = \left(\dfrac{1.5\times 10^6 - 430}{1.5\times 10^6 + 430}\right)^2 = 0.9989$ ($99.9\%$ reflected — the image would be black!). Replacing air with gel drops the reflectance to $R = (0.1/3.1)^2 = 0.0010$ ($0.1\%$ reflected, $99.9\%$ transmitted).
+          Right. Mean power is $\langle P \rangle = \tfrac12\mu v\omega^2 A^2 = \tfrac12 Z(A\omega)^2$, quadratic in amplitude $A$. Doubling $A$ doubles both the transverse force ($-T y_x$) and the transverse velocity ($y_t$), multiplying power by $2 \times 2 = 4$ to $6.0\,\mathrm{W}$.
       - text: >-
-          It lubricates the probe so that friction does not distort the acoustic wave.
+          $3.0\,\mathrm{W}$ — doubling the amplitude doubles the energy delivered per second.
         feedback: >-
-          Smooth sliding is a handy side benefit, **not** why the image vanishes without gel. Even a stationary dry probe pressed tightly against skin traps a microscopic air film whose impedance mismatch reflects $99.9\%$ of the sound.
+          Power is **quadratic**, not linear, in amplitude! Doubling $A$ doubles both the slope (driving force) and the sideways velocity, so their product $P = -T y_x y_t$ increases by a factor of $4$ (to $6.0\,\mathrm{W}$), not $2$.
+        misconception: MC-power-linear-in-amplitude
       - text: >-
-          It slows the sound down to match the wave speed inside soft tissue, because equal wave speed guarantees zero reflection.
+          $1.5\,\mathrm{W}$ — the medium sets $v = \sqrt{T/\mu}$, so the power does not depend on amplitude.
         feedback: >-
-          Reflection depends on the **impedance** $Z = \rho c$, not on wave speed $c$ alone! Two materials with the same sound speed $c$ still reflect strongly if their densities $\rho$ differ; gel works by matching the product $\rho c$.
-        misconception: MC-equal-speed-means-no-reflection
+          The medium fixes the **speed** $v = \sqrt{T/\mu}$, **not** the power! The source controls both $A$ and $\omega$, and doubling $A$ packs $4$ times as much energy into every metre of the wave, quadrupling $\langle P \rangle$ to $6.0\,\mathrm{W}$.
       - text: >-
-          It absorbs unwanted echoes in the gel so they cannot bounce back into the probe and blur the image.
+          $12\,\mathrm{W}$ — doubling $A$ multiplies the delivered power by $2^3 = 8$.
         feedback: >-
-          Ultrasound gel is nearly lossless over a fraction of a millimetre — and absorbing the beam would throw away the very energy needed to image the organ! Matching prevents the reflection from being created in the first place.
+          Both $u_K \propto y_t^2 \propto A^2$ and $u_P \propto y_x^2 \propto A^2$ scale as the **second** power of $A$, never the third. Doubling $A$ multiplies power by $2^2 = 4$, giving $6.0\,\mathrm{W}$.
+
+  - id: Q-10.1-08
+    type: numeric
+    level: basic
+    objectives: [OBJ-10.1-2]
+    prompt: >-
+      At one point and instant on a stretched string ($\mu = 0.050\,\mathrm{kg\,m^{-1}}$, $T = 45\,\mathrm{N}$), the string has slope $y_x = -0.020$ and transverse velocity $y_t = +0.60\,\mathrm{m\,s^{-1}}$. What is the total mechanical energy density $u = u_K + u_P$ at that point (in $\mathrm{mJ\,m^{-1}}$)?
+    answer: 18
+    unit: mJ/m
+    tolerance: 0.03
+    correctFeedback: >-
+      We compute each piece: $u_K = \tfrac12\mu y_t^2 = 0.5(0.050)(0.60)^2 = 0.0090\,\mathrm{J\,m^{-1}} = 9.0\,\mathrm{mJ\,m^{-1}}$ and $u_P = \tfrac12 T y_x^2 = 0.5(45)(-0.020)^2 = 0.0090\,\mathrm{J\,m^{-1}} = 9.0\,\mathrm{mJ\,m^{-1}}$ (equal because $v = \sqrt{45/0.050} = 30\,\mathrm{m\,s^{-1}}$ and $y_t = -v y_x$!). Adding them gives $u = u_K + u_P = 18.0\,\mathrm{mJ\,m^{-1}}$.
+    wrongFeedback: >-
+      Evaluate both $u_K = \tfrac12\mu y_t^2$ and $u_P = \tfrac12 T y_x^2$, sum them to get $u$ in $\mathrm{J\,m^{-1}}$, and multiply by $1000$ to convert to $\mathrm{mJ\,m^{-1}}$.
+    commonWrong:
+      - value: 9
+        feedback: >-
+          $9.0\,\mathrm{mJ\,m^{-1}}$ is only **half** the total energy density ($u_K$ alone or $u_P$ alone). Adding both forms gives $u = u_K + u_P = 18.0\,\mathrm{mJ\,m^{-1}}$.
+      - value: 36
+        feedback: >-
+          $36\,\mathrm{mJ\,m^{-1}}$ omits the factor of $\tfrac12$ in both $u_K = \tfrac12\mu y_t^2$ and $u_P = \tfrac12 T y_x^2$. Including $\tfrac12$ gives $18.0\,\mathrm{mJ\,m^{-1}}$.
+      - value: 0.018
+        feedback: >-
+          $0.018\,\mathrm{J\,m^{-1}}$ is in joules per metre, not millijoules per metre! Multiply by $1000$ to get $18.0\,\mathrm{mJ\,m^{-1}}$.
 
   - id: Q-10.1-09
     type: twotier
     level: mid
     qualitative: true
-    objectives: [OBJ-10.1-3]
+    objectives: [OBJ-10.1-2]
     prompt: >-
-      A positive hump-shaped pulse of peak height $A$ travels rightward along a taut string toward a **free end** at $x = L$ (a massless ring sliding on a frictionless vertical rod, corresponding to $Z_2 \to 0$). What peak height does the ring momentarily reach, and what is the sign of the reflected pulse?
+      A snapshot at $t = 0$ captures a travelling sinusoidal wave $y(x, t) = A\sin(kx - \omega t)$ along a taut string. Compare the total energy density $u(x, 0)$ at a **crest** ($kx = \pi/2$) with that at a **zero crossing** ($kx = \pi$).
     choices:
       - text: >-
-          The ring momentarily reaches height $2A$, and the reflected pulse returns **upright** with peak height $+A$ ($r = +1$).
+          $u = 0$ at the crest, while $u$ reaches its peak value $T k^2 A^2 = \mu\omega^2 A^2$ at the zero crossing.
         correct: true
         feedback: >-
-          Right. Taking $Z_2 \to 0$ in $r = (Z_1 - Z_2)/(Z_1 + Z_2)$ and $t = 2Z_1/(Z_1 + Z_2)$ gives $r = +1$ and $t = 2$: the echo returns upright and overlaps constructively with the incoming pulse right at the ring to reach $y(L) = (1 + r)A = 2A$.
+          Right. Both $y_x = kA\cos(kx - \omega t)$ and $y_t = -\omega A\cos(kx - \omega t)$ vanish at the crest ($kx = \pi/2$) and peak together at the zero crossing ($kx = \pi$).
       - text: >-
-          The ring stays at height $0$, and the reflected pulse returns **inverted** with peak height $-A$ ($r = -1$).
+          $u$ reaches its peak value at the crest, while $u = 0$ at the zero crossing.
         feedback: >-
-          That describes a **fixed wall** ($Z_2 \to \infty$), not a free ring! Because the ring is free to slide vertically, nothing holds it at $y = 0$, and the echo off $Z_2 \to 0$ is strictly **upright** ($r = +1$).
-        misconception: MC-reflection-always-inverts
+          Maximum displacement does **not** mean maximum energy on a travelling string wave! At the crest the string is flat ($y_x = 0$) and momentarily stationary ($y_t = 0$), so $u = 0$.
+        misconception: MC-energy-peaks-at-crests
       - text: >-
-          The ring momentarily reaches height $A$, and the reflected pulse returns upright with peak height $+A$.
+          $u$ is purely potential at the crest and purely kinetic at the zero crossing, with the same total value at both points.
         feedback: >-
-          When the incoming pulse $+A$ and its upright reflection $+A$ overlap at the free end, superposition adds their displacements: $y(L) = A + A = 2A$, twice the incident height!
+          That describes a single mass on a spring, **not** a travelling string wave! On a travelling wave, $u_K = u_P$ at every point — so where $u_K$ vanishes (at the crest), $u_P$ vanishes right alongside it!
     reasonPrompt: >-
-      Why does the free-end boundary condition force $r = +1$ and $y_{\max}(L) = 2A$ while still conserving energy?
+      Why does the crest of a travelling sine hold zero energy while the zero crossing holds the maximum?
     reasons:
       - text: >-
-          Zero transverse force on the massless ring forces zero slope $y_x(L, t) = 0$ at all times, which requires an upright mirror image ($r = +1$, summing to $2A$ at the ring); because $F_y = 0$, the rod does zero work ($P = F_y y_t = 0$) and $R = (+1)^2 = 1$.
+          String energy depends only on slope ($u_P = \tfrac12 T y_x^2$) and transverse speed ($u_K = \tfrac12\mu y_t^2$), never on displacement $y$; at a crest of a travelling sine both $y_x = 0$ and $y_t = -v y_x = 0$ vanish together, while both peak at the zero crossing.
         correct: true
         feedback: >-
-          Exactly! With $y(x, t) = f(x - vt) + f(2L - x - vt)$, the slopes cancel at $x = L$ ($y_x(L, t) = 0$) while the displacements add to $2A$, and zero force on the frictionless rod guarantees $100\%$ of the energy reflects ($R = 1$).
+          Exactly. Because $y_x$ and $y_t$ are strictly proportional ($y_t = -v y_x$) in a one-way wave, their squares rise and fall in lockstep as $\cos^2(kx - \omega t)$ — zero at crests and troughs, maximal at every zero crossing.
       - text: >-
-          The vertical rod pushes upward on the ring during reflection, doubling both the amplitude and the energy of the pulse momentarily.
+          A string behaves like a single spring-mass oscillator whose elastic potential energy peaks at maximum displacement $y = A$ and turns into kinetic energy at $y = 0$.
         feedback: >-
-          A frictionless vertical rod exerts zero vertical force on the ring! No energy is added: for a symmetric pulse, at the instant the ring reaches $2A$, the string's vertical velocity $y_t$ is zero everywhere in the overlap, so all the pulse energy sits briefly as potential energy before re-launching with $R = 1$.
+          Unlike a spring anchored to a fixed wall ($U = \tfrac12 k y^2$), a string element has no wall below it — it feels only its **neighbours**, so its elastic energy depends on **slope** $y_x^2$, never on height $y^2$!
       - text: >-
-          Because the ring has no mass, continuity of displacement forces $t = 1$ and $r = 0$, so the pulse leaves the string into the air.
+          The crest moves horizontally at speed $v$ so its kinetic energy is maximal, while the zero crossing is stationary.
         feedback: >-
-          The string ends at $x = L$ (no medium carries wave power beyond it, $Z_2 = 0$), so $T = (Z_2/Z_1)t^2 = 0$ and $R = 1$: none of the energy leaves into the air, and $t = 1 + r = 2$.
+          The crest is a geometric shape, not a moving chunk of string! At the instant the crest passes, the actual piece of string sitting at the crest has $y_t = 0$ and $y_x = 0$.
 
   - id: Q-10.1-10
     type: numeric
     level: mid
-    objectives: [OBJ-10.1-2, OBJ-10.1-4]
+    objectives: [OBJ-10.1-1]
     prompt: >-
-      A sinusoidal wave of amplitude $A_{\mathrm{inc}} = 6.0\,\mathrm{mm}$ travels from a heavy string onto a lighter string whose impedance is half as large ($Z_2/Z_1 = 0.50$). What is the transmitted wave amplitude $A_{\mathrm{tr}}$ (in $\mathrm{mm}$)?
-    answer: 8
-    unit: mm
+      A sinusoidal wave of amplitude $A = 4.0\,\mathrm{mm}$ and frequency $f = 25\,\mathrm{Hz}$ travels along a string of tension $T = 64\,\mathrm{N}$ and linear mass density $\mu = 0.040\,\mathrm{kg\,m^{-1}}$. Compute the dimensionless ratio $|y_t|_{\max}/v$ of the string's peak transverse speed to the wave speed (which also equals the steepest slope $|y_x|_{\max}$).
+    answer: 0.0157
+    unit: ''
     tolerance: 0.03
     correctFeedback: >-
-      With $Z_2/Z_1 = 0.50$, the transmission coefficient is $t = \dfrac{2Z_1}{Z_1 + Z_2} = \dfrac{2}{1 + 0.50} = \dfrac{4}{3}$, so $A_{\mathrm{tr}} = t A_{\mathrm{inc}} = \dfrac{4}{3}(6.0\,\mathrm{mm}) = 8.0\,\mathrm{mm}$. (Meanwhile $r = \dfrac{1 - 0.50}{1 + 0.50} = +\dfrac{1}{3}$ gives an upright echo $A_{\mathrm{ref}} = +2.0\,\mathrm{mm}$, verifying $A_{\mathrm{inc}} + A_{\mathrm{ref}} = 6.0 + 2.0 = 8.0\,\mathrm{mm} = A_{\mathrm{tr}}$, with $R = 1/9$ and $T = 8/9$!)
+      The wave speed is $v = \sqrt{T/\mu} = \sqrt{64/0.040} = 40.0\,\mathrm{m\,s^{-1}}$, and the angular frequency is $\omega = 2\pi(25) = 50\pi = 157.1\,\mathrm{rad\,s^{-1}}$. Thus $|y_t|_{\max} = A\omega = (0.0040\,\mathrm{m})(50\pi\,\mathrm{s^{-1}}) = 0.6283\,\mathrm{m\,s^{-1}}$, giving $|y_t|_{\max}/v = 0.6283/40.0 = 0.0157$ — confirming both $|y_x|_{\max} \ll 1$ and $|y_t|_{\max} \ll v$.
     wrongFeedback: >-
-      Compute $t = \dfrac{2Z_1}{Z_1 + Z_2} = \dfrac{2}{1 + Z_2/Z_1}$ and multiply by $A_{\mathrm{inc}} = 6.0\,\mathrm{mm}$.
+      Compute $v = \sqrt{T/\mu}$ and $|y_t|_{\max} = A(2\pi f)$ in $\mathrm{m\,s^{-1}}$, then take their ratio $|y_t|_{\max}/v$.
     commonWrong:
-      - value: 4
+      - value: 1
         feedback: >-
-          $4.0\,\mathrm{mm} = (2/3)A_{\mathrm{inc}}$ swaps $Z_1$ and $Z_2$ (evaluating $2Z_2/(Z_1 + Z_2)$ instead of $2Z_1/(Z_1 + Z_2)$). Crossing onto a lighter string makes the transmitted amplitude **larger** than $A_{\mathrm{inc}}$: $t = 4/3 \implies A_{\mathrm{tr}} = 8.0\,\mathrm{mm}$.
-      - value: 2
+          A ratio of $1$ would mean the string pieces move transversely at the full wave speed $v = 40\,\mathrm{m\,s^{-1}}$, violating small slopes! Here $|y_t|_{\max} = A\omega = 0.628\,\mathrm{m\,s^{-1}}$, giving $|y_t|_{\max}/v = 0.0157$.
+        misconception: MC-transverse-equals-wave-speed
+      - value: 0.628
         feedback: >-
-          $2.0\,\mathrm{mm} = (1/3)A_{\mathrm{inc}}$ is the **reflected** amplitude $A_{\mathrm{ref}} = r A_{\mathrm{inc}}$, not the transmitted amplitude! By continuity $A_{\mathrm{tr}} = A_{\mathrm{inc}} + A_{\mathrm{ref}} = 6.0 + 2.0 = 8.0\,\mathrm{mm}$.
-      - value: 5.33
+          $0.628\,\mathrm{m\,s^{-1}}$ is the peak transverse speed $|y_t|_{\max} = A\omega$ itself! Divide by the wave speed $v = 40.0\,\mathrm{m\,s^{-1}}$ to get the dimensionless ratio $0.0157$.
+      - value: 0.0025
         feedback: >-
-          $5.33\,\mathrm{mm} = (8/9)A_{\mathrm{inc}}$ multiplies $A_{\mathrm{inc}}$ by the **power** fraction $T = 8/9$ instead of the **amplitude** coefficient $t = 4/3$. Use $A_{\mathrm{tr}} = t A_{\mathrm{inc}} = 8.0\,\mathrm{mm}$.
+          $0.0025 = Af/v$ omits the factor of $2\pi$ in $\omega = 2\pi f$. Multiplying by $2\pi$ gives $|y_t|_{\max}/v = 0.0157$.
 
   - id: Q-10.1-11
     type: mc
     level: mid
     qualitative: true
-    objectives: [OBJ-10.1-1, OBJ-10.1-5]
+    objectives: [OBJ-10.1-3]
     prompt: >-
-      A plane acoustic wave passes normally from Liquid $1$ into Liquid $2$. The two liquids happen to have the **exact same sound speed** ($c_1 = c_2$), but Liquid $2$ is four times denser ($\rho_2 = 4\rho_1$, with four times the bulk modulus so $c = \sqrt{B/\rho}$ is unchanged). What happens to the wave at the boundary?
+      What physical constraint does the local continuity equation $\dfrac{\partial u}{\partial t} + \dfrac{\partial P}{\partial x} = 0$ impose on any string segment $[a, b]$ that a global statement ("the total energy of the string is constant") alone does **not** enforce?
     choices:
       - text: >-
-          Its wavelength $\lambda = c/f$ stays unchanged, **yet** $36\%$ of the wave power reflects (displacement reflection $r = -0.60$, $R = 0.36$) because the acoustic impedances differ by a factor of $4$ ($Z_2 = 4Z_1$).
+          The rate of change of energy inside $[a, b]$ must equal $P(a) - P(b)$ (inflow minus outflow at the boundaries), forbidding energy from teleporting between distant regions without flowing continuously through every point in between.
         correct: true
         feedback: >-
-          Right! Acoustic impedance is $Z = \rho c$, so $c_1 = c_2$ with $\rho_2 = 4\rho_1$ gives $Z_2/Z_1 = 4$. Thus $r = (1 - 4)/(1 + 4) = -0.60$ and $R = (-0.60)^2 = 0.36$ ($36\%$ reflected) even though neither the speed nor the wavelength changes across the interface!
+          Right. Integrating $\partial_t u + \partial_x P = 0$ over $[a, b]$ yields $\dfrac{\mathrm{d}}{\mathrm{d}t}\int_a^b u\,\mathrm{d}x = P(a) - P(b)$. Global conservation alone would allow energy to vanish at $x = 0$ and reappear simultaneously at $x = 10\,\mathrm{m}$; the local law forces energy to travel continuously past every intermediate coordinate.
       - text: >-
-          Zero reflection occurs ($R = 0$) because the wave speed $c$ and wavelength $\lambda$ do not change across the boundary.
+          The energy density $u(x, t)$ must stay strictly constant in time at every single point $x$ along the string.
         feedback: >-
-          Equal wave speed does **not** eliminate reflection! Reflection is governed by the impedance ratio $Z_2/Z_1 = (\rho_2 c_2)/(\rho_1 c_1) = 4$, which gives $r = -0.60$ and $R = 36\%$ reflection despite $c_1 = c_2$.
-        misconception: MC-equal-speed-means-no-reflection
+          Not at all! As a pulse passes a point $x$, $u(x, t)$ rises sharply and falls back to zero ($\partial u/\partial t \ne 0$); the continuity equation simply demands that any local rise $\partial u/\partial t > 0$ be supplied by converging flux $-\partial P/\partial x > 0$.
       - text: >-
-          Zero reflection occurs because the bulk modulus increased in exact proportion to the density, cancelling the density jump.
+          The energy flux $P(x, t)$ must be non-negative everywhere, forbidding left-moving waves and standing waves.
         feedback: >-
-          Raising both $B$ and $\rho$ by $4$ keeps $c = \sqrt{B/\rho}$ constant, **but** it multiplies the impedance $Z = \sqrt{B\rho} = \rho c$ by $4$! That $4:1$ impedance jump causes $R = ((1 - 4)/(1 + 4))^2 = 36\%$ reflection.
+          $P$ can freely be positive, negative, or oscillating: for a left-mover $P = -v u \le 0$, and for a standing wave $P$ alternates sign — both satisfy $\partial_t u + \partial_x P = 0$ identically!
       - text: >-
-          $64\%$ of the power reflects and the wavelength shrinks by a factor of $4$ inside Liquid $2$.
+          The energy inside $[a, b]$ can change only if an external driver pushes directly on the interior of $(a, b)$.
         feedback: >-
-          Two errors: $\lambda = c/f$ stays unchanged because $c_1 = c_2$ and frequency $f$ is continuous, and $0.64$ is the **transmitted** power fraction $T = 1 - R = 0.64$, while $R = 0.36$.
+          Even on an undriven string, waves entering at $x = a$ ($P(a) > 0$) or leaving at $x = b$ ($P(b) > 0$) continuously change the energy inside $[a, b]$ according to $\mathrm{d}E_{[a,b]}/\mathrm{d}t = P(a) - P(b)$.
 
   - id: Q-10.1-12
     type: numeric
     level: mid
-    objectives: [OBJ-10.1-4]
+    objectives: [OBJ-10.1-2, OBJ-10.1-4]
     prompt: >-
-      A transverse wave travels from string $1$ onto a much lighter string $2$ with impedance ratio $Z_2/Z_1 = 0.10$. Compute the **transmitted power fraction** $T$ (give your answer as a decimal to three significant figures).
-    answer: 0.331
-    unit: ''
+      A guitar string of length $L = 650\,\mathrm{mm}$ under tension $T = 75\,\mathrm{N}$ is pulled sideways by $h = 3.0\,\mathrm{mm}$ at its exact midpoint ($x = L/2$) into a symmetric triangle and held at rest. What is the total mechanical energy $E$ stored in the plucked string (in $\mathrm{mJ}$)?
+    answer: 2.08
+    unit: mJ
     tolerance: 0.03
     correctFeedback: >-
-      With $Z_2/Z_1 = 0.10$, $r = \dfrac{1 - 0.10}{1 + 0.10} = \dfrac{9}{11} \approx 0.818$ and $t = \dfrac{2}{1 + 0.10} = \dfrac{20}{11} \approx 1.818$. Therefore $R = r^2 = \dfrac{81}{121} \approx 0.669$ and $T = \dfrac{Z_2}{Z_1}t^2 = 0.10\left(\dfrac{20}{11}\right)^2 = \dfrac{40}{121} \approx 0.331$ (checking $R + T = 81/121 + 40/121 = 1$).
+      Each half of the triangle spans $L/2 = 0.325\,\mathrm{m}$ with uniform slope $|y_x| = \dfrac{h}{L/2} = \dfrac{2h}{L}$. Since the string is at rest ($u_K = 0$), the uniform energy density is $u_P = \tfrac12 T(2h/L)^2 = \dfrac{2Th^2}{L^2}$, giving total energy $E = L u_P = \dfrac{2Th^2}{L} = \dfrac{2(75\,\mathrm{N})(3.0 \times 10^{-3}\,\mathrm{m})^2}{0.650\,\mathrm{m}} = 2.08 \times 10^{-3}\,\mathrm{J} = 2.08\,\mathrm{mJ}$.
     wrongFeedback: >-
-      Compute $t = \dfrac{2}{1 + Z_2/Z_1}$ and remember the impedance ratio in $T = (Z_2/Z_1)t^2 = \dfrac{4Z_1 Z_2}{(Z_1 + Z_2)^2}$.
+      Find the constant slope $|y_x| = h/(L/2)$ on each half of the triangle, compute $u_P = \tfrac12 T y_x^2$, integrate over the full length $L$ (yielding $E = 2Th^2/L$), and convert joules to millijoules.
     commonWrong:
-      - value: 3.31
+      - value: 0.519
         feedback: >-
-          $3.31 = t^2 = (20/11)^2$ omits the flux ratio $Z_2/Z_1 = 0.10$ — which would unphysically exceed $100\%$ power! Multiplying by $Z_2/Z_1 = 0.10$ gives $T = 40/121 = 0.331$.
-        misconception: MC-amplitude-squared-is-transmitted-power
-      - value: 0.669
+          $0.519\,\mathrm{mJ}$ uses $|y_x| = h/L$ instead of $h/(L/2) = 2h/L$, halving the slope and cutting the stored energy by a factor of $4$. Using $L/2$ gives $E = 2Th^2/L = 2.08\,\mathrm{mJ}$.
+      - value: 1.04
         feedback: >-
-          $0.669 = 81/121$ is the **reflected** power fraction $R = r^2$, not the transmitted power fraction! Subtract from $1$ (or compute $(Z_2/Z_1)t^2$) to get $T = 40/121 = 0.331$.
-      - value: 1.82
+          $1.04\,\mathrm{mJ}$ integrates $u_P$ over only **one** half of the triangle ($L/2$) instead of both halves ($L$). Including both halves gives $2.08\,\mathrm{mJ}$.
+      - value: 4.15
         feedback: >-
-          $1.82 = 20/11$ is the displacement **amplitude** transmission coefficient $t$, not the power fraction $T = (Z_2/Z_1)t^2 = 0.331$.
+          $4.15\,\mathrm{mJ}$ drops the factor of $\tfrac12$ in $u_P = \tfrac12 T y_x^2$. Including $\tfrac12$ gives $2.08\,\mathrm{mJ}$.
 
   - id: Q-10.1-13
     type: multi
     level: mid
     qualitative: true
-    objectives: [OBJ-10.1-2, OBJ-10.1-4]
+    objectives: [OBJ-10.1-3, OBJ-10.1-4]
     prompt: >-
-      Which of the following statements about a sharp, massless, lossless junction between two strings of impedances $Z_1$ and $Z_2$ ($Z_1 \ne Z_2$) are **true**?
+      Which of the following statements about energy density $u = u_K + u_P$ and energy flux $P = -T y_x y_t$ on an ideal taut string are **true**?
     choices:
       - text: >-
-          The identity $1 + r = t$ is the exact statement of displacement continuity $y(0^-, t) = y(0^+, t)$ at the knot.
+          For any pure left-moving pulse $y(x, t) = g(x + vt)$, pointwise equipartition $u_K = u_P$ holds and $P = -v u \le 0$ everywhere.
         correct: true
         feedback: >-
-          True. On the left side of the knot the total displacement amplitude is $(1 + r)A$, and on the right side it is $t A$; an unbroken string demands $1 + r = t$.
+          True. For $g(x + vt)$, $y_t = +v y_x$, so $u_K = \tfrac12\mu v^2 y_x^2 = \tfrac12 T y_x^2 = u_P$ and $P = -T y_x(v y_x) = -v(T y_x^2) = -v u \le 0$ (energy flows toward $-x$ at speed $v$).
       - text: >-
-          Reversing the wave's direction of incidence ($Z_1 \leftrightarrow Z_2$) reverses the sign of $r$ ($r \to -r$) while leaving the power fractions $R$ and $T$ completely unchanged.
+          At a fixed wall ($y(0, t) = 0$ for all $t$), the transverse velocity $y_t(0, t) = 0$ forces $P(0, t) = 0$ at every instant, so no energy ever crosses the wall.
         correct: true
         feedback: >-
-          True. Swapping $Z_1 \leftrightarrow Z_2$ flips $(Z_1 - Z_2)/(Z_1 + Z_2)$ to its negative, leaving $R = r^2$ and $T = 4Z_1 Z_2/(Z_1 + Z_2)^2$ strictly symmetric!
+          True. Since $P = -T y_x y_t$, either a fixed end ($y_t = 0$) or a frictionless free ring ($y_x = 0$) forces $P = 0$ identically, trapping all energy inside the string.
       - text: >-
-          Every frequency $\omega$ and every pulse shape experiences the exact same real coefficients $r, t, R, T$ at a sharp point junction.
+          For a superposition $y = f(x - vt) + g(x + vt)$ of opposite-going waves, pointwise equipartition $u_K = u_P$ generally fails, yet the continuity equation $\partial u/\partial t + \partial P/\partial x = 0$ still holds identically.
         correct: true
         feedback: >-
-          True. Because $r$ and $t$ depend solely on $Z_2/Z_1$ (no $\omega$ enters), a sharp massless junction is non-dispersive and splits every Fourier component in the exact same ratio.
+          True. The continuity equation follows directly from $\mu y_{tt} = T y_{xx}$ for **every** solution — travelling, standing, or colliding — whereas $u_K = u_P$ requires pure one-way propagation.
       - text: >-
-          Whenever $Z_2 < Z_1$, the transmitted wave carries more power than the incident wave because $t = 2Z_1/(Z_1 + Z_2) > 1$.
+          Halving the frequency $f$ while doubling the amplitude $A$ of a travelling sinusoidal wave doubles its average power $\langle P \rangle$.
         correct: false
         feedback: >-
-          False! Although $t > 1$ for $Z_2 < Z_1$, the transmitted power fraction is $T = (Z_2/Z_1)t^2 = 4Z_1 Z_2/(Z_1 + Z_2)^2 < 1$, strictly less than $1$ whenever $Z_1 \ne Z_2$.
-        misconception: MC-tall-transmitted-gains-energy
+          False! Because $\langle P \rangle = \tfrac12\mu v(\omega A)^2$ depends only on the product $\omega A$, halving $f$ (so $\omega \to \omega/2$) while doubling $A$ ($A \to 2A$) leaves $\omega A$ — and therefore $\langle P \rangle$ — **strictly unchanged**!
+        misconception: MC-power-linear-in-amplitude
 
   - id: Q-10.1-14
     type: rank
     level: mid
     qualitative: true
-    objectives: [OBJ-10.1-4, OBJ-10.1-5]
+    objectives: [OBJ-10.1-4]
     prompt: >-
-      Four sharp string boundaries have the listed impedance ratios $Z_2/Z_1$. Rank them by their **reflected power fraction** $R$ from **largest** to **smallest**, tying any boundaries that reflect the exact same fraction of power.
+      Four travelling sinusoidal waves propagate along the **same** taut string (same $T$, $\mu$, and $v$) with the listed amplitudes and frequencies. Rank them by average power $\langle P \rangle$ from **largest** to **smallest**, tying any waves that carry the exact same average power.
     items:
-      - id: j1
+      - id: w1
         label: >-
-          Boundary 1: $Z_2/Z_1 = 1$ (matched junction)
-      - id: j2
+          Wave 1: amplitude $A$, frequency $f$
+      - id: w2
         label: >-
-          Boundary 2: $Z_2/Z_1 = 3$ (light-to-heavy)
-      - id: j3
+          Wave 2: amplitude $2A$, frequency $f$
+      - id: w3
         label: >-
-          Boundary 3: $Z_2/Z_1 = 1/3$ (heavy-to-light)
-      - id: j4
+          Wave 3: amplitude $A/2$, frequency $2f$
+      - id: w4
         label: >-
-          Boundary 4: $Z_2/Z_1 \to \infty$ (rigid fixed wall)
+          Wave 4: amplitude $2A$, frequency $2f$
     order:
-      - j4
-      - [j2, j3]
-      - j1
+      - w4
+      - w2
+      - [w1, w3]
     correctFeedback: >-
-      Exact! Boundary 4 ($Z_2 \to \infty$) reflects $R = (-1)^2 = 1.00$; Boundaries 2 ($Z_2/Z_1 = 3 \implies r = -1/2$) and 3 ($Z_2/Z_1 = 1/3 \implies r = +1/2$) tie at $R = 1/4 = 0.25$ by $Z_1 \leftrightarrow Z_2$ symmetry; and Boundary 1 ($Z_2/Z_1 = 1$) reflects $R = 0$.
+      Exact! Since $\langle P \rangle = \tfrac12 Z(\omega A)^2 \propto (fA)^2$ on a fixed string, letting $P_0$ be Wave 1's power gives: Wave 4 has $(2 \times 2)^2 P_0 = 16 P_0$; Wave 2 has $(2 \times 1)^2 P_0 = 4 P_0$; and Waves 1 and 3 tie at $P_0$ because $(\tfrac12 \times 2)^2 = 1^2 = 1$!
     wrongFeedback: >-
-      Evaluate $R = \left(\dfrac{1 - Z_2/Z_1}{1 + Z_2/Z_1}\right)^2$ for each boundary, recalling that replacing $Z_2/Z_1$ by its reciprocal $Z_1/Z_2$ flips the sign of $r$ while leaving $R = r^2$ unchanged!
+      Compare the factor $(fA)^2$ for each wave using $\langle P \rangle = \tfrac12\mu v(2\pi f A)^2 \propto (fA)^2$, remembering that both $f$ and $A$ enter squared.
 
   - id: Q-10.1-15
     type: twotier
     level: mid
     qualitative: true
-    objectives: [OBJ-10.1-4]
+    objectives: [OBJ-10.1-5]
     prompt: >-
-      A finite pulse of height $A$ and spatial width $w_1$ travels along a heavy string ($Z_1$) and crosses onto a lighter string under the same tension with $Z_2/Z_1 = 0.25$ ($\mu_2 = \mu_1/16$, $v_2 = 4v_1$). How do the transmitted pulse's height $A_{\mathrm{tr}}$, spatial width $w_2$, and total mechanical energy $E_{\mathrm{tr}}$ compare with the incident pulse?
+      A taut string carries a pure standing wave $y(x, t) = A\sin(kx)\cos(\omega t)$. Consider the point $x = \lambda/8$ ($kx = \pi/4$), halfway between a node and the adjacent antinode. What is true about the instantaneous energy flux $P(\lambda/8, t)$ and the cycle-averaged flux $\langle P(\lambda/8, t) \rangle$ there?
     choices:
       - text: >-
-          Taller ($A_{\mathrm{tr}} = 1.60\,A$), four times wider ($w_2 = 4w_1$), yet carrying **less** total energy ($E_{\mathrm{tr}} = 0.64\,E_{\mathrm{inc}}$).
+          $P(\lambda/8, t) = \tfrac14 T k\omega A^2\sin(2\omega t)$ oscillates with nonzero amplitude at frequency $2\omega$, while its cycle average is strictly $\langle P \rangle = 0$.
         correct: true
         feedback: >-
-          Right. With $Z_2/Z_1 = 0.25$, $t = 2/(1 + 0.25) = 1.60$, $w_2/w_1 = v_2/v_1 = Z_1/Z_2 = 4$, and $E_{\mathrm{tr}}/E_{\mathrm{inc}} = T = (Z_2/Z_1)t^2 = 0.25 \times 2.56 = 0.64$ (with $R = 0.36$ reflected).
+          Right. At $kx = \pi/4$, $\sin(2kx) = 1$, so $P(\lambda/8, t)$ attains the standing wave's maximum sloshing amplitude $\tfrac14 T k\omega A^2$, yet $\langle \sin(2\omega t) \rangle = 0$ over every cycle.
       - text: >-
-          Taller ($A_{\mathrm{tr}} = 1.60\,A$), four times wider ($w_2 = 4w_1$), and therefore carrying **more** energy than the incident pulse.
+          Both $P(\lambda/8, t) = 0$ at every instant and $\langle P \rangle = 0$, because a standing wave never moves energy anywhere.
         feedback: >-
-          A taller AND wider pulse on a string sounds like more energy, **until** you check its slope! Because $w_2 = 4w_1$ stretched the pulse horizontally by $4$ while height grew only by $1.60$, its slope $y_x \sim A_{\mathrm{tr}}/w_2$ is only $0.40$ as steep — making $E_{\mathrm{tr}} = 0.64\,E_{\mathrm{inc}} < E_{\mathrm{inc}}$.
-        misconception: MC-tall-transmitted-gains-energy
+          $P(x, t)$ vanishes identically at the **nodes** and **antinodes**, **not** at $x = \lambda/8$! Between each node and adjacent antinode, substantial instantaneous power sloshes back and forth twice per cycle.
       - text: >-
-          Shorter ($A_{\mathrm{tr}} = 0.40\,A$), four times narrower ($w_2 = w_1/4$), and carrying $E_{\mathrm{tr}} = 0.64\,E_{\mathrm{inc}}$.
+          Both $P(\lambda/8, t)$ and $\langle P \rangle$ are positive, carrying steady net power from the node toward the antinode.
         feedback: >-
-          That describes the **reverse** direction (light-to-heavy, $Z_2/Z_1 = 4$)! Crossing onto a lighter string makes the wave move faster ($v_2 = 4v_1 \implies w_2 = 4w_1$) and swing higher ($t = 1.60$).
+          If $\langle P \rangle$ were steadily positive toward the antinode, energy would pile up at the antinode forever! In reality $P(\lambda/8, t) \propto \sin(2\omega t)$ reverses sign every quarter-period so $\langle P \rangle = 0$.
+        misconception: MC-standing-wave-transports-energy
     reasonPrompt: >-
-      How can a pulse that is both $1.60\times$ taller and $4\times$ wider hold only $64\%$ of the incident energy?
+      Why does nonzero instantaneous power flow past $x = \lambda/8$ without producing any net transport over a full period?
     reasons:
       - text: >-
-          Total pulse energy scales as $E \sim T(A/w)^2 w = T A^2/w$: stretching the width by $v_2/v_1 = Z_1/Z_2 = 4$ reduces the slope squared by $1/16$, so $E_{\mathrm{tr}}/E_{\mathrm{inc}} = t^2/(w_2/w_1) = (Z_2/Z_1)t^2 = 2.56/4 = 0.64$.
+          At maximum deflection ($y_t = 0$) energy is purely potential and sits near the **nodes** (steepest slope); a quarter-period later ($y = 0$) it is purely kinetic and sits near the **antinodes** (fastest speed) — so energy shuttles symmetrically back and forth across $x = \lambda/8$ every quarter-cycle.
         correct: true
         feedback: >-
-          Exactly! On a pure travelling wave $u = u_K + u_P = T y_x^2$, so wider pulses of the same height have gentler slopes and store **less** elastic energy ($E \propto A^2/w$). Dividing $t^2 = 2.56$ by the width factor $w_2/w_1 = 4$ gives $T = 0.64$ directly!
+          Exactly. Because neither a node ($y_t = 0$) nor an antinode ($y_x = 0$) ever lets energy cross, each quarter-wavelength cell $[0, \lambda/4]$ is sealed at both ends, and energy sloshes back and forth across its midpoint $x = \lambda/8$.
       - text: >-
-          Half of the pulse energy is dissipated by stretching the knot as the pulse speeds up from $v_1$ to $4v_1$.
+          At $x = \lambda/8$, the product $y_x y_t$ vanishes identically for all $t$ because $\sin(\pi/4) = \cos(\pi/4)$.
         feedback: >-
-          The knot is completely lossless ($R + T = 0.36 + 0.64 = 1.00$): zero energy is dissipated! The remaining $36\%$ travels back on string $1$ as an upright reflected pulse ($r = +0.60$).
+          $\sin(\pi/4)\cos(\pi/4) = \tfrac12$, which is the **maximum** possible value of $\sin(kx)\cos(kx)$, not zero!
       - text: >-
-          On the lighter string the tension $T$ drops by a factor of $4$, reducing the elastic energy density by $4$.
+          A standing wave is made of two travelling waves of unequal amplitude, so the stronger one sends a small net positive flux past $x = \lambda/8$.
         feedback: >-
-          Tension $T$ is **uniform** across both strings! What changed is $\mu_2 = \mu_1/16$, which speeds the wave up by $4$ and stretches the pulse width $w_2 = 4w_1$, cutting the squared slope $(A_{\mathrm{tr}}/w_2)^2$ to $0.16$ of the incident squared slope.
+          A pure standing wave $A\sin(kx)\cos(\omega t) = \tfrac{A}{2}[\sin(kx - \omega t) + \sin(kx + \omega t)]$ combines two travelling waves of **strictly equal** amplitude $A/2$, whose mean fluxes cancel to zero identically.
 
   - id: Q-10.1-16
     type: numeric
     level: bagrut
-    objectives: [OBJ-10.1-5]
+    objectives: [OBJ-10.1-4]
     prompt: >-
-      An ultrasound beam inside soft tissue ($Z_1 = 1.6 \times 10^6\,\mathrm{kg\,m^{-2}\,s^{-1}}$) hits a dry air pocket ($Z_2 = 410\,\mathrm{kg\,m^{-2}\,s^{-1}}$). What **percentage** of the incident acoustic power is **transmitted** into the air ($100 \times T$, in $\%$)?
-    answer: 0.102
-    unit: '%'
+      A sinusoidal wave of fixed frequency $f = 20\,\mathrm{Hz}$ and fixed amplitude $A = 5.0\,\mathrm{mm}$ travels on a string of linear mass density $\mu = 0.025\,\mathrm{kg\,m^{-1}}$ initially under tension $T_1 = 40\,\mathrm{N}$. The tension is then quadrupled to $T_2 = 160\,\mathrm{N}$ while keeping $\mu$, $f$, and $A$ unchanged. What is the new average power $\langle P_2 \rangle$ (in $\mathrm{W}$)?
+    answer: 0.395
+    unit: W
     tolerance: 0.03
     correctFeedback: >-
-      Using $T = \dfrac{4Z_1 Z_2}{(Z_1 + Z_2)^2}$ with $Z_1 = 1.6 \times 10^6$ and $Z_2 = 410$:
-      $T = \dfrac{4(1.6 \times 10^6)(410)}{(1.60041 \times 10^6)^2} = \dfrac{2.624 \times 10^9}{2.5613 \times 10^{12}} = 1.024 \times 10^{-3} = 0.102\%$ (so $R = 1 - T = 0.9990$, i.e. $99.9\%$ of the acoustic power reflects straight back!). For extreme mismatches $Z_2 \ll Z_1$, note the handy approximation $T \approx 4Z_2/Z_1 = 4(410)/(1.6\times 10^6) = 0.1025\%$.
+      At $T_2 = 160\,\mathrm{N}$, the impedance is $Z_2 = \sqrt{T_2\mu} = \sqrt{160 \times 0.025} = \sqrt{4.0} = 2.00\,\mathrm{kg\,s^{-1}}$ (equivalently $v_2 = \sqrt{160/0.025} = 80\,\mathrm{m\,s^{-1}}$ and $\mu v_2 = 2.00\,\mathrm{kg\,s^{-1}}$). With $\omega = 2\pi(20) = 40\pi = 125.7\,\mathrm{rad\,s^{-1}}$ and $A = 5.0 \times 10^{-3}\,\mathrm{m}$, $A\omega = 0.20\pi = 0.6283\,\mathrm{m\,s^{-1}}$, giving $\langle P_2 \rangle = \tfrac12 Z_2 (A\omega)^2 = 0.5(2.00)(0.6283)^2 = 0.395\,\mathrm{W}$ — double the initial power ($0.197\,\mathrm{W}$), because $\langle P \rangle \propto \sqrt{T}$ at fixed $f$ and $A$.
     wrongFeedback: >-
-      Evaluate $T = \dfrac{4Z_1 Z_2}{(Z_1 + Z_2)^2}$ (which is $\approx 4Z_2/Z_1$ when $Z_2 \ll Z_1$) and multiply by $100$ to express as a percentage.
+      Compute $Z_2 = \sqrt{T_2\mu}$ (or $v_2 = \sqrt{T_2/\mu}$), find $\omega = 2\pi f$, convert $A$ to metres, and evaluate $\langle P_2 \rangle = \tfrac12 Z_2\omega^2 A^2$.
     commonWrong:
-      - value: 0.0256
+      - value: 0.79
         feedback: >-
-          $0.0256\%$ is $100(Z_2/Z_1)$, omitting the factor of $4$ in $T = 4Z_1 Z_2/(Z_1 + Z_2)^2 \approx 4Z_2/Z_1$ (because $t \approx 2$ gives $t^2 \approx 4$!). Multiplying by $4$ gives $0.102\%$.
-      - value: 99.9
+          $0.790\,\mathrm{W}$ either omits the factor of $\tfrac12$ in $\langle P \rangle = \tfrac12 Z_2\omega^2 A^2$ or assumes $\langle P \rangle \propto T$ (quadrupling $0.197\,\mathrm{W}$) instead of $\langle P \rangle \propto \sqrt{T}$ (doubling it to $0.395\,\mathrm{W}$).
+      - value: 0.197
         feedback: >-
-          $99.9\%$ is the **reflected** power percentage $100 \times R$, not the transmitted percentage! Subtracting from $100\%$ gives $100 \times T = 0.102\%$.
-      - value: 0.00102
+          $0.197\,\mathrm{W}$ is the initial power at $T_1 = 40\,\mathrm{N}$! Quadrupling the tension to $T_2 = 160\,\mathrm{N}$ doubles $v$ and $Z = \sqrt{T\mu}$, doubling the power to $0.395\,\mathrm{W}$.
+      - value: 0.01
         feedback: >-
-          $0.00102$ is the dimensionless **fraction** $T$, not the percentage! Multiply by $100$ to express in $\%$: $0.102\%$.
+          $0.010\,\mathrm{W}$ uses $f^2$ instead of $\omega^2 = (2\pi f)^2$, missing a factor of $4\pi^2$. Using $\omega = 40\pi\,\mathrm{rad\,s^{-1}}$ gives $0.395\,\mathrm{W}$.
 
   - id: Q-10.1-17
-    type: numeric
+    type: mc
     level: bagrut
-    objectives: [OBJ-10.1-5]
+    qualitative: true
+    objectives: [OBJ-10.1-2, OBJ-10.1-4]
     prompt: >-
-      You want to join a light string ($\mu_1 = 4.0\,\mathrm{g\,m^{-1}}$) to a heavy string ($\mu_3 = 36\,\mathrm{g\,m^{-1}}$) under a common tension $T$ with **zero reflection** at a target frequency $f_0$, by inserting a quarter-wave intermediate string section ($\ell = \lambda_2/4$) whose impedance satisfies $Z_2 = \sqrt{Z_1 Z_3}$. What linear mass density $\mu_2$ (in $\mathrm{g\,m^{-1}}$) must the intermediate string have?
-    answer: 12
-    unit: g/m
-    tolerance: 0.03
-    correctFeedback: >-
-      With common tension $T$, $Z_j = \sqrt{T\mu_j}$, so $Z_2 = \sqrt{Z_1 Z_3} \implies Z_2^2 = Z_1 Z_3 \implies T\mu_2 = T\sqrt{\mu_1\mu_3} \implies \mu_2 = \sqrt{\mu_1\mu_3} = \sqrt{4.0 \times 36} = \sqrt{144} = 12.0\,\mathrm{g\,m^{-1}}$. (Check: both jumps now share the exact same impedance ratio $Z_2/Z_1 = Z_3/Z_2 = \sqrt{3}$, so the two face reflections have equal magnitude and cancel completely after the $\lambda_2/2$ round trip!)
-    wrongFeedback: >-
-      Substitute $Z_j = \sqrt{T\mu_j}$ into $Z_2 = \sqrt{Z_1 Z_3}$ and solve for $\mu_2$ in terms of $\mu_1$ and $\mu_3$.
-    commonWrong:
-      - value: 20
+      A long taut string is plucked from rest into a symmetric hump of height $h$ and initial elastic energy $E_0$, then released. By d'Alembert's solution it splits into two separated outgoing pulses of height $h/2$ moving left and right. A student argues: "Each outgoing pulse has half the height, so $\tfrac14$ of the initial potential energy — together they hold only $\tfrac14 E_0 + \tfrac14 E_0 = \tfrac12 E_0$, so half the energy vanished!" What resolves this apparent paradox?
+    choices:
+      - text: >-
+          Each outgoing pulse carries $\tfrac14 E_0$ as **potential** energy plus an equal $\tfrac14 E_0$ as **kinetic** energy ($u_K = u_P$ for every travelling wave), so each holds $\tfrac12 E_0$ and the two together conserve the full $E_0$.
+        correct: true
         feedback: >-
-          $20\,\mathrm{g\,m^{-1}} = (\mu_1 + \mu_3)/2$ is the **arithmetic** mean, not the **geometric** mean! Equal impedance ratios $Z_2/Z_1 = Z_3/Z_2$ require $\mu_2 = \sqrt{\mu_1\mu_3} = 12.0\,\mathrm{g\,m^{-1}}$.
-      - value: 16
+          Right. At $t = 0$ the pluck is at rest ($100\%$ potential, $0\%$ kinetic). Once the two half-height travelling pulses separate, each obeys $u_K = u_P = \tfrac14 u_{P,0}$, so the four quarters ($\tfrac14 E_0$ potential and $\tfrac14 E_0$ kinetic in each pulse) add to the exact initial energy $E_0$.
+      - text: >-
+          Each outgoing pulse actually has height $h/\sqrt{2}$, not $h/2$, so each carries $\tfrac12 E_0$ of potential energy.
         feedback: >-
-          $16\,\mathrm{g\,m^{-1}} = \left(\dfrac{\sqrt{\mu_1} + \sqrt{\mu_3}}{2}\right)^2$ sets $Z_2 = (Z_1 + Z_3)/2$ (arithmetic mean of impedances) instead of the geometric mean $Z_2 = \sqrt{Z_1 Z_3}$, which gives $\mu_2 = \sqrt{\mu_1\mu_3} = 12.0\,\mathrm{g\,m^{-1}}$.
-      - value: 3.46
+          By d'Alembert's formula $y(x, t) = \tfrac12[y_0(x - vt) + y_0(x + vt)]$, the outgoing heights are strictly $h/2$ — never $h/\sqrt{2}$! The missing half is the **kinetic** energy of the moving pulses.
+      - text: >-
+          Half of the energy stays trapped as a stationary standing oscillation at the original pluck location.
         feedback: >-
-          $3.46 = \sqrt{12}$ takes an extra square root! Because $Z_2^2 = T\mu_2$ and $Z_1 Z_3 = T\sqrt{\mu_1\mu_3}$, $\mu_2$ equals $\sqrt{\mu_1\mu_3} = 12.0\,\mathrm{g\,m^{-1}}$ (not $(\mu_1\mu_3)^{1/4}$).
+          On an infinite string with no boundaries, once $vt$ exceeds the pluck width the middle returns completely to $y = 0$ and $y_t = 0$ (zero energy left behind). All $100\%$ of $E_0$ rides away on the two pulses.
+      - text: >-
+          Energy is not conserved on an infinite string because the pulses radiate energy away toward infinity.
+        feedback: >-
+          Total energy $\int_{-\infty}^{\infty} (u_K + u_P)\,\mathrm{d}x$ is **strictly conserved** at every instant! The student simply forgot to include the kinetic energy $u_K$ of the two moving pulses.
 
   - id: Q-10.1-18
     type: numeric
     level: bagrut
-    objectives: [OBJ-10.1-1, OBJ-10.1-2]
+    objectives: [OBJ-10.1-3, OBJ-10.1-1]
     prompt: >-
-      A semi-infinite string ($x \le 0$) of wave impedance $Z = 2.0\,\mathrm{kg\,s^{-1}}$ terminates at $x = 0$ on a massless ring attached to a viscous dashpot that exerts a transverse drag force $F_y = -b\,y_t(0, t)$ with $b = 6.0\,\mathrm{kg\,s^{-1}}$. Balancing forces at the massless ring gives $r = (Z - b)/(Z + b)$. What fraction of an incident wave's power is **absorbed** (dissipated as heat) by the dashpot?
-    answer: 0.75
-    unit: ''
+      At one point on a taut string with $\mu = 0.040\,\mathrm{kg\,m^{-1}}$ and $T = 16\,\mathrm{N}$ ($v = 20\,\mathrm{m\,s^{-1}}$), a snapshot shows slope $y_x = +0.020$ and transverse velocity $y_t = -0.10\,\mathrm{m\,s^{-1}}$ (indicating that both right- and left-moving waves overlap there). What is the local **energy transport velocity** $v_E = P/u$ at that point (in $\mathrm{m\,s^{-1}}$)?
+    answer: 9.41
+    unit: m/s
     tolerance: 0.03
     correctFeedback: >-
-      Evaluating the reflection coefficient: $r = \dfrac{Z - b}{Z + b} = \dfrac{2.0 - 6.0}{2.0 + 6.0} = -0.50$. The reflected power fraction is $R = r^2 = 0.25$, so the absorbed fraction is $D = 1 - R = 1 - 0.25 = 0.75$ (equivalently $\dfrac{4Zb}{(Z + b)^2} = \dfrac{4(2.0)(6.0)}{8.0^2} = \dfrac{48}{64} = 0.75$). Notice that a dashpot tuned to $b = Z = 2.0\,\mathrm{kg\,s^{-1}}$ absorbs $100\%$ of every incoming pulse!
+      The local flux is $P = -T y_x y_t = -(16)(+0.020)(-0.10) = +0.032\,\mathrm{W}$. The two energy densities are $u_P = \tfrac12 T y_x^2 = 0.5(16)(0.020)^2 = 0.0032\,\mathrm{J\,m^{-1}}$ and $u_K = \tfrac12\mu y_t^2 = 0.5(0.040)(-0.10)^2 = 0.00020\,\mathrm{J\,m^{-1}}$, giving $u = u_K + u_P = 0.0034\,\mathrm{J\,m^{-1}}$. Hence $v_E = P/u = 0.032/0.0034 = 9.41\,\mathrm{m\,s^{-1}}$ — strictly slower than $v = 20\,\mathrm{m\,s^{-1}}$ because opposite-moving waves partially cancel the net flux!
     wrongFeedback: >-
-      Compute $r = (Z - b)/(Z + b)$, find the reflected power fraction $R = r^2$, and subtract from $1$ to get the absorbed power fraction $1 - R$.
+      Compute $P = -T y_x y_t$, $u_P = \tfrac12 T y_x^2$, and $u_K = \tfrac12\mu y_t^2$, then evaluate $v_E = P/(u_K + u_P)$.
     commonWrong:
-      - value: 0.25
+      - value: 20
         feedback: >-
-          $0.25 = r^2$ is the **reflected** power fraction $R$, not the absorbed fraction! Subtract from $1$: $D = 1 - R = 0.75$.
-      - value: 0.5
+          $v_E = v = 20\,\mathrm{m\,s^{-1}}$ holds **only** for a pure one-way travelling wave ($y_t = -v y_x$). Here $-v y_x = -0.40 \ne -0.10\,\mathrm{m\,s^{-1}}$, so both directions are present and $v_E = P/u = 9.41\,\mathrm{m\,s^{-1}} < v$.
+      - value: 10
         feedback: >-
-          $0.50 = |r|$ is the magnitude of the amplitude reflection coefficient, not the absorbed power fraction! Power goes as $r^2$, giving $D = 1 - r^2 = 0.75$.
-      - value: 1
+          $10\,\mathrm{m\,s^{-1}} = P/u_P$ divides by the potential energy density alone, omitting $u_K = 0.00020\,\mathrm{J\,m^{-1}}$. Including both $u_K + u_P = 0.0034\,\mathrm{J\,m^{-1}}$ gives $v_E = 9.41\,\mathrm{m\,s^{-1}}$.
+      - value: 5
         feedback: >-
-          A dashpot absorbs $100\%$ ($D = 1$) **only** when matched ($b = Z = 2.0\,\mathrm{kg\,s^{-1}}$). When $b = 6.0 > Z$, the over-stiff damper reflects $R = 0.25$ back as an inverted echo and absorbs $D = 0.75$.
+          $5.0\,\mathrm{m\,s^{-1}} = -y_t/y_x$ is not the energy transport velocity! Compute $P = -T y_x y_t$ and divide by $u = u_K + u_P$ to obtain $v_E = 9.41\,\mathrm{m\,s^{-1}}$.
 
   - id: Q-10.1-19
     type: mc
     level: bagrut
     qualitative: true
-    objectives: [OBJ-10.1-2, OBJ-10.1-3]
+    objectives: [OBJ-10.1-5]
     prompt: >-
-      When deriving $r$ and $t$ at a knot between two strings, a student writes the second boundary condition as "continuity of slope: $y_x(0^-, t) = y_x(0^+, t)$" instead of "continuity of transverse force: $T_1 y_x(0^-, t) = T_2 y_x(0^+, t)$". When does this shortcut give the right answer, and when does it fail?
+      For the pure standing wave $y(x, t) = A\sin(kx)\cos(\omega t)$ on a string of tension $T$ and speed $v = \omega/k$, evaluate the instantaneous energy flux $P(x, t) = -T y_x y_t$. At which positions $x$ is $P(x, t)$ **identically zero for all $t$**, and where does its sloshing amplitude peak?
     choices:
       - text: >-
-          It works **only** when both sides share the same tension ($T_1 = T_2$, so $T$ cancels); it fails whenever the tension changes across the boundary (e.g. a pulley or lever changing tension) or at a point mass $M$ where $T\Delta y_x = M y_{tt} \ne 0$.
+          $P(x, t) = \tfrac14 T k\omega A^2\sin(2kx)\sin(2\omega t)$ vanishes identically at **both nodes and antinodes** ($x = n\lambda/4$) and peaks halfway between them ($x = (2n + 1)\lambda/8$).
         correct: true
         feedback: >-
-          Right! Newton's second law on a massless knot demands continuity of the **transverse force** $T y_x$, never slope by itself. On a single stretched string $T_1 = T_2$ lets you cancel $T$ and equate $y_x$, but a tension jump ($T_1 \ne T_2$) or a finite mass $M$ at the knot immediately breaks $y_x(0^-) = y_x(0^+)$ — while force balance still holds!
+          Right. With $y_x = kA\cos(kx)\cos(\omega t)$ and $y_t = -\omega A\sin(kx)\sin(\omega t)$, the product gives $P = T k\omega A^2 [\sin(kx)\cos(kx)][\sin(\omega t)\cos(\omega t)] = \tfrac14 T k\omega A^2\sin(2kx)\sin(2\omega t)$. It is zero at every node ($\sin kx = 0$) **and** every antinode ($\cos kx = 0$), peaking midway between them at $x = (2n + 1)\lambda/8$.
       - text: >-
-          It always works on every 1D wave system, because any kink ($y_x(0^-) \ne y_x(0^+)$) would tear the string apart.
+          $P(x, t)$ vanishes only at the nodes ($x = n\lambda/2$) and reaches its largest sloshing amplitude at the antinodes.
         feedback: >-
-          A sharp kink (discontinuous slope $y_x$) does **not** tear a string — in fact a finite mass bead $M$ clamped at $x = 0$ creates a real kink $\Delta y_x = (M/T)y_{tt}$ whenever the bead accelerates, and a fixed wall has $y_x \ne 0$ on one side and $0$ on the other! What cannot break without infinite acceleration is a massless knot with nonzero net force.
+          At an antinode, the string is always horizontal ($y_x = 0$ for all $t$), so $P = -T y_x y_t = 0$ identically there too! Maximum sloshing occurs halfway between each node and antinode ($x = (2n + 1)\lambda/8$).
       - text: >-
-          It fails even on a single uniform-tension string, because the change in density $\mu_1 \ne \mu_2$ makes $y_x$ jump across a massless knot.
+          $P(x, t) = T k\omega A^2\cos^2(kx)\sin^2(\omega t) \ge 0$, which never reverses sign and peaks at the nodes.
         feedback: >-
-          On a single string with uniform tension $T_1 = T_2 = T$, a massless knot obeys $T y_x(0^+) - T y_x(0^-) = 0$, so $y_x(0^-) = y_x(0^+)$ **does** hold despite $\mu_1 \ne \mu_2$! (Only the **second** derivative $y_{xx} = (\mu/T)y_{tt}$ jumps with $\mu$.)
+          Check the trig factors: $y_x \propto \cos(kx)\cos(\omega t)$ while $y_t \propto -\sin(kx)\sin(\omega t)$, so their product is $\sin(2kx)\sin(2\omega t)$, which alternates sign in both $x$ and $t$ and has zero cycle average everywhere.
+        misconception: MC-standing-wave-transports-energy
       - text: >-
-          It works only at a rigid fixed wall ($Z_2 \to \infty$), where both displacement and slope vanish.
+          $P(x, t) = 0$ identically at every $x$ and every $t$, because a standing wave has zero flux everywhere.
         feedback: >-
-          At a rigid fixed wall, displacement vanishes ($y = 0$) while the **slope** $y_x(0^-, t) = 2 y_{i,x} \ne 0$ is **doubled**, because the wall supplies whatever reaction force $-T y_x$ is needed! Slope continuity fails completely at a rigid wall.
+          Only the **time average** $\langle P \rangle$ vanishes everywhere! Instantaneously, $P(x, t) = \tfrac14 T k\omega A^2\sin(2kx)\sin(2\omega t)$ is nonzero everywhere except nodes and antinodes, shuttling energy back and forth within each quarter-wavelength cell.
 
   - id: Q-10.1-20
-    type: mc
+    type: numeric
     level: bagrut
-    qualitative: true
-    objectives: [OBJ-10.1-4, OBJ-10.1-5]
+    objectives: [OBJ-10.1-4, OBJ-10.1-2]
     prompt: >-
-      A sharp step in string density from $\mu_1$ to $\mu_2 = 9\mu_1$ reflects $R = 0.25$ at every frequency. Now replace the sharp step by a smooth linear ramp of width $w$ rising from $\mu_1$ to $9\mu_1$. How does the reflected power fraction $R$ behave for a sinusoidal wave of wavelength $\lambda_1$ (measured on the $\mu_1$ side)?
-    choices:
-      - text: >-
-          $R \to 0.25$ when $w \ll \lambda_1$ (the wave sees a sharp step), and $R$ drops smoothly toward $0$ when $w \gtrsim \lambda_1$ (**adiabatic matching**: $Z$ changes little over one wavelength).
-        correct: true
+      A symmetric **triangular** wave of peak height $A$ and wavelength $\lambda$ (straight segments of constant slope $|y_x| = 4A/\lambda$) travels at speed $v$ along a taut string. What is the exact dimensionless ratio $\langle P_{\mathrm{tri}} \rangle / \langle P_{\mathrm{sin}} \rangle$ of its average power to that of a **sinusoidal** travelling wave of the same peak height $A$ and wavelength $\lambda$ on the same string?
+    answer: 0.811
+    unit: ''
+    tolerance: 0.03
+    correctFeedback: >-
+      For a right-mover $P = T v y_x^2$. The triangular wave has constant slope $|y_x| = A/(\lambda/4) = 4A/\lambda$ everywhere except the sharp corners, so $\langle P_{\mathrm{tri}} \rangle = T v (4A/\lambda)^2 = \dfrac{16 T v A^2}{\lambda^2}$. For the sinusoid with $k = 2\pi/\lambda$, $\langle P_{\mathrm{sin}} \rangle = \tfrac12 T v k^2 A^2 = \dfrac{2\pi^2 T v A^2}{\lambda^2}$. Taking the ratio gives $\dfrac{\langle P_{\mathrm{tri}} \rangle}{\langle P_{\mathrm{sin}} \rangle} = \dfrac{16}{2\pi^2} = \dfrac{8}{\pi^2} = 0.811$ — straight segments minimize $\int y_x^2\,\mathrm{d}x$, so the triangle carries **less** power than the sinusoid!
+    wrongFeedback: >-
+      Use $P = T v y_x^2$ for both right-moving waves: find the constant squared slope $(4A/\lambda)^2$ of the triangle and divide by the mean squared slope $\tfrac12 k^2 A^2 = 2\pi^2 A^2/\lambda^2$ of the sinusoid.
+    commonWrong:
+      - value: 1.23
         feedback: >-
-          Right! A wave resolves impedance changes only on the scale of its own wavelength $\lambda$. When $w \ll \lambda_1$, the ramp looks like an abrupt step ($R \approx 0.25$); when $w \gtrsim \lambda_1$, partial reflections from across the ramp arrive with spread-out phases and cancel, dropping $R \to 0$ — the principle behind acoustic horns, tapered optical fibres, and shoaling tsunamis.
-      - text: >-
-          $R = 0.25$ for every width $w$, because reflection depends solely on the endpoint impedances $Z_1$ and $Z_2$.
+          $1.23 = \pi^2/8$ is the **inverse** ratio $\langle P_{\mathrm{sin}} \rangle / \langle P_{\mathrm{tri}} \rangle$! Because straight segments minimize mean-square slope, the triangular wave carries **less** power: $8/\pi^2 = 0.811$.
+      - value: 0.405
         feedback: >-
-          Endpoint impedances fix $R = ((Z_1 - Z_2)/(Z_1 + Z_2))^2$ **only** for a sharp junction ($w \ll \lambda$). Spreading the transition over one or more wavelengths causes partial echoes from different points along the ramp to interfere destructively, driving $R$ dramatically below $0.25$.
-      - text: >-
-          $R$ increases toward $1$ as $w$ grows, because the wave encounters a longer region of changing impedance that reflects more energy.
+          $0.405 = 4/\pi^2$ inserts a spurious factor of $\tfrac12$ into the triangular wave's power! Because $|y_x| = 4A/\lambda$ is constant (not sinusoidal), its mean-square slope is $(4A/\lambda)^2$ with no $\tfrac12$, giving $8/\pi^2 = 0.811$.
+      - value: 1
         feedback: >-
-          The opposite happens! Widening the transition makes the impedance gradient $\mathrm{d}Z/\mathrm{d}x$ gentler per wavelength, allowing the wave to adjust smoothly (**adiabatically**) so reflection **falls** toward $0$ instead of rising.
-      - text: >-
-          $R = 0$ identically for every $w > 0$, because a continuous density profile has no discontinuity to reflect from.
-        feedback: >-
-          A continuous ramp with $w = 0.01\,\lambda_1$ reflects almost the full $25\%$! Continuity of $\mu(x)$ does not make $R = 0$; reflection disappears only in the adiabatic limit $w \gg \lambda_1$, where $\mathrm{d}Z/\mathrm{d}x$ is small across a full wavelength.
+          Same peak height $A$ and wavelength $\lambda$ do **not** give equal power! Power depends on the mean-square **slope** $\langle y_x^2 \rangle$, which is smaller for straight segments than for a curved sine by the factor $8/\pi^2 = 0.811$.

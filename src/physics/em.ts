@@ -1,5 +1,5 @@
 /**
- * Electromagnetic waves in vacuum and linear isotropic media (Part V: Modules 14, 15, and 16).
+ * Electromagnetic waves in vacuum and linear isotropic media (electromagnetic-waves part: Modules 31, 32, and 33).
  *
  * Model specification:
  * - System: monochromatic plane EM waves (E, B) in vacuum and linear, homogeneous, isotropic
@@ -43,7 +43,7 @@ export function vecUnit(a: Vec3): [number, number, number] {
   return [a[0] / n, a[1] / n, a[2] / n];
 }
 
-/* ------------------------------------------- Module 14: Maxwell & vacuum plane waves */
+/* ------------------------------------------- Module 31: Maxwell & vacuum plane waves */
 
 /** Electromagnetic wave speed c = 1 / sqrt(mu0 * eps0) [m/s]. */
 export function speedFromConstants(mu0 = MU_0, eps0 = EPS_0): number {
@@ -85,7 +85,7 @@ export function planeWaveFields(
   return { E, B };
 }
 
-/* ------------------------------------------- Module 15: Energy, Poynting & irradiance */
+/* ------------------------------------------- Module 32: Energy, Poynting & irradiance */
 
 /** Instantaneous Poynting vector S = (E x B) / mu0 [W/m^2]. */
 export function poynting(E: Vec3, B: Vec3): [number, number, number] {
@@ -134,7 +134,7 @@ export function momentumDensity(S: Vec3): [number, number, number] {
   return [S[0] * invC2, S[1] * invC2, S[2] * invC2];
 }
 
-/* ------------------------------------------- Module 16: Light in matter & Lorentz index */
+/* ------------------------------------------- Module 33: Light in matter & Lorentz index */
 
 /** Squared plasma frequency omega_p^2 = N e^2 / (eps0 m_e) [(rad/s)^2] from electron number density N [m^-3]. */
 export function plasmaFrequencySq(nDensity: number): number {

@@ -1,7 +1,6 @@
 /**
- * Lesson 14.1 (Maxwell's Equations and the Electromagnetic Wave) in both languages:
- * both live figures draw, every step runs, sunlight triad gives E0=870 V/m, B0=2.90 uT,
- * off-axis ratio 1.000, and CODATA vacuum gives c=2.998e8 m/s and 12.24 cm at 2.45 GHz.
+ * Lesson 14.1 (Dispersion: How Media Sort Waves) in both languages: both live figures draw,
+ * every step runs, nondispersive curvature is 0.000, and Gaussian spreading gives tau=8.00 s, sigma/sigma0=1.414, norm=1.000.
  */
 
 import { expect, test, type Page } from '@playwright/test';
@@ -13,7 +12,7 @@ const LANGS = [
   { lang: 'he', dir: 'rtl', other: 'en', commit: 'זה החיזוי שלי' },
 ] as const;
 
-const STEPS = (readFileSync('src/content/lessons/en/ch14/14-1-em-waves.mdx', 'utf8').match(/<Step\b/g) ?? []).length;
+const STEPS = (readFileSync('src/content/lessons/en/ch14/14-1-dispersion.mdx', 'utf8').match(/<Step\b/g) ?? []).length;
 
 const errorsOf = (page: Page) => {
   const errors: string[] = [];
@@ -60,20 +59,20 @@ for (const L of LANGS) {
       expect(errors).toEqual([]);
     });
 
-    test('triad and CODATA readouts match B0=2.90 uT, E_off/E_on=1.000, and c=2.998e8 m/s', async ({ page }) => {
+    test('dispersion museum and Gaussian spreading readouts match curvature=0 and tau=8.00, sqrt(2), norm=1', async ({ page }) => {
       await page.goto(`/${L.lang}/lessons/14-1/`);
-      const fig1 = await setByStep(page, '#fig-14-1a', '#sunlight-triad');
+      const fig1 = await setByStep(page, '#fig-14-1a', '#museum-nondispersive');
       const v1 = await readouts(fig1);
-      expect(v1[0]).toBeCloseTo(870, 0);
-      expect(v1[1]).toBeCloseTo(2.9, 1);
-      expect(v1[2]).toBeCloseTo(1.0, 3);
+      expect(v1[0]).toBeCloseTo(2.0, 2);
+      expect(v1[1]).toBeCloseTo(2.0, 2);
+      expect(v1[2]).toBeCloseTo(0.0, 2);
 
       await page.goto(`/${L.lang}/lessons/14-1/`);
-      const fig2 = await setByStep(page, '#fig-14-1b', '#codata-vacuum');
+      const fig2 = await setByStep(page, '#fig-14-1b', '#one-spreading-time');
       const v2 = await readouts(fig2);
-      expect(v2[0]).toBeCloseTo(2.998, 2);
-      expect(v2[1]).toBeCloseTo(1.0, 3);
-      expect(v2[2]).toBeCloseTo(12.24, 1);
+      expect(v2[0]).toBeCloseTo(8.0, 1);
+      expect(v2[1]).toBeCloseTo(1.414, 2);
+      expect(v2[2]).toBeCloseTo(1.0, 3);
     });
 
     test('a prediction opens its flap and comes back in the summary', async ({ page }) => {

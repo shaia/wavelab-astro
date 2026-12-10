@@ -1,5 +1,5 @@
 /**
- * Electromagnetic Poynting flux, equipartition (u_E = u_B), and I ∝ E_0^2 scaling (lesson 15.1, figure fig-15-1a).
+ * Electromagnetic Poynting flux, equipartition (u_E = u_B), and I ∝ E_0^2 scaling (lesson 32.1, figure fig-32-1a).
  *
  * Plane wave in a transparent non-magnetic medium of real refractive index n (mu = mu_0, eps = n^2 eps_0):
  *   - E(z, t) = E_0 cos(k z - omega t),  B(z, t) = B_0 cos(k z - omega t) with B_0 = n E_0 / c (strictly in phase).
@@ -37,7 +37,7 @@ export interface PoyntingFluxProps {
   tasks?: PoyntingFluxTaskId[];
 }
 
-const DEFAULT_FIG_ID = 'fig-15-1a';
+const DEFAULT_FIG_ID = 'fig-32-1a';
 
 const PRESETS: Record<PoyntingPresetId, { e0: number; nIndex: number }> = {
   sunlight: { e0: 868, nIndex: 1.0 },

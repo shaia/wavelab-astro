@@ -1,5 +1,5 @@
 /**
- * Wave energy density and point-by-point equipartition on a taut string (lesson 9.1, figure fig-9-1a).
+ * Wave energy density and point-by-point equipartition on a taut string (lesson 10.1, figure fig-10-1a).
  *
  * Fixed string parameters: T = 4.0 N, mu = 0.01 kg/m => v = sqrt(T/mu) = 20.0 m/s, Z = sqrt(T*mu) = 0.20 kg/s.
  * Modes:
@@ -201,7 +201,7 @@ const TEXT = {
 } satisfies Record<Lang, unknown>;
 
 export default function WaveEnergyPaint(props: WaveEnergyPaintProps) {
-  const figId = props.figureId ?? props.id ?? 'fig-9-1a';
+  const figId = props.figureId ?? props.id ?? 'fig-10-1a';
   const L = TEXT[props.lang];
   const dir = props.lang === 'he' ? 'rtl' : 'ltr';
   const narrow = useNarrow();

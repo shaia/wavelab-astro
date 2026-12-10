@@ -1,0 +1,606 @@
+# שאלות החזרה של מודול 32 (אנרגיה, עוצמת קרינה ווקטור פוינטינג).
+# המזהים, הניקוד, היעדים, מפתחות התשובה, סוגי שלבי הפתרון ומשקלי המחוונים זהים במדויק לקובץ באנגלית.
+lang: he
+chapter: 32
+questions:
+  - id: Q-32-bagrut-1
+    type: bagrut
+    level: bagrut
+    title: >-
+      משפט פוינטינג עם חום ג׳ול, חלוקה שווה נקודתית וגבולות שטף האנרגיה
+    prompt: >-
+      באזור שבו שוררים שדה חשמלי $\mathbf{E}(\mathbf{r}, t)$, שדה מגנטי $\mathbf{B}(\mathbf{r}, t)$ וצפיפות זרם חופשי $\mathbf{J}(\mathbf{r}, t)$, שתי משוואות הרוטור של מקסוול הן $\nabla\times\mathbf{E} = -\partial_t\mathbf{B}$ ו-$\nabla\times\mathbf{B} = \mu_0\mathbf{J} + \mu_0\varepsilon_0\,\partial_t\mathbf{E}$. ניתן להשתמש בזהות האנליזה הווקטורית $\nabla\cdot(\mathbf{E}\times\mathbf{B}) = \mathbf{B}\cdot(\nabla\times\mathbf{E}) - \mathbf{E}\cdot(\nabla\times\mathbf{B})$. לבדיקות נומריות על גל מישורי בריק חסר מקורות ($\mathbf{J} = \mathbf{0}$), $\mathbf{E}(z, t) = E_0\cos(kz - \omega t)\,\hat{\mathbf{x}}$ ו-$\mathbf{B}(z, t) = (E_0/c)\cos(kz - \omega t)\,\hat{\mathbf{y}}$ ($\omega = ck$), קחו אור שמש בצוהריים ב-$E_0 = 868\,\mathrm{V\,m^{-1}}$ ($\varepsilon_0 = 8.854 \times 10^{-12}\,\mathrm{F\,m^{-1}}$, $\mu_0 = 4\pi \times 10^{-7}\,\mathrm{H\,m^{-1}}$, $c = 2.998 \times 10^8\,\mathrm{m\,s^{-1}}$).
+    parts:
+      - label: א
+        type: mc
+        points: 4
+        objectives: [OBJ-32.1-2]
+        prompt: >-
+          ברגע שבו גל אור השמש בריק מגיע ל-$E(z_0, t_0) = 868\,\mathrm{V\,m^{-1}}$ ול-$B(z_0, t_0) = 2.90\,\mu\mathrm{T}$, כיצד משתוות צפיפות האנרגיה החשמלית $u_E = \tfrac12\varepsilon_0 E^2$ וצפיפות האנרגיה המגנטית $u_B = B^2/(2\mu_0)$ ב-$(z_0, t_0)$?
+        choices:
+          - text: >-
+              הן **שוות זהותית** ($u_E = u_B = 3.34\,\mu\mathrm{J\,m^{-3}}$) — נעילת המשרעות $B = E/c$ יחד עם $c^2 = 1/(\mu_0\varepsilon_0)$ מבטיחה חלוקה מדויקת של ⁦50–50⁩ בכל נקודה ורגע.
+            correct: true
+            feedback: >-
+              נכון! הצבת $B = E/c$ ב-$u_B = B^2/(2\mu_0)$ מניבה $u_B = E^2/(2\mu_0 c^2) = \tfrac12\varepsilon_0 E^2 = u_E = 3.34\,\mu\mathrm{J\,m^{-3}}$ זהותית!
+          - text: >-
+              $u_E$ מהווה מעל $99.9\%$ מן האנרגיה ואילו $u_B$ זניחה, משום ש-$B_0 = 2.90 \times 10^{-6}\,\mathrm{T}$ קטן מספרית פי $3 \times 10^8$ מ-$E_0 = 868\,\mathrm{V\,m^{-1}}$.
+            feedback: >-
+              השוואת $\mathrm{V\,m^{-1}}$ ל-$\mathrm{T}$ משווה יחידות ⁦SI⁩ שונות! חלוקת $B^2$ ב-$2\mu_0$ מצמצמת את $1/c^2 = \mu_0\varepsilon_0$ זהותית ומשאירה $u_B = u_E$ ($50\%$ לכל שדה!).
+            misconception: MC-magnetic-energy-negligible
+          - text: >-
+              $u_E = 6.67\,\mu\mathrm{J\,m^{-3}}$ בעוד $u_B = 0$, משום שאנרגיה חשמלית ומגנטית מתחלפות בהפרש מופע של $90^\circ$ בגל מישורי מתקדם.
+            feedback: >-
+              בגל מישורי **מתקדם**, $\mathbf{E}$ ו-$\mathbf{B}$ מתנודדים **במופע זהה במדויק**, ולכן $u_E$ ו-$u_B$ מגיעות לשיא יחד ($3.34\,\mu\mathrm{J\,m^{-3}}$ כל אחת) ומתאפסות יחד!
+          - text: >-
+              $u_B$ גדולה בהרבה מ-$u_E$, משום ש-$\mu_0 = 4\pi \times 10^{-7}\,\mathrm{H\,m^{-1}}$ נמצא במכנה של $u_B$.
+            feedback: >-
+              ה-$\mu_0$ הזעיר במכנה מצמצם את הגורם $\mu_0$ שבתוך $B^2 = \mu_0\varepsilon_0 E^2$, ומניב חלוקה שווה נקודתית מדויקת $u_B = u_E$!
+
+      - label: ב
+        type: numeric
+        points: 5
+        objectives: [OBJ-32.1-2, OBJ-32.1-1]
+        prompt: >-
+          חשבו את צפיפות האנרגיה האלקטרומגנטית הכוללת **המרבית הרגעית** $u_{\max} = u_{E,\max} + u_{B,\max}$ (ב-$\mu\mathrm{J\,m^{-3}}$) של הגל המישורי בריק עם $E_0 = 868\,\mathrm{V\,m^{-1}}$ ($\varepsilon_0 = 8.854 \times 10^{-12}\,\mathrm{F\,m^{-1}}$).
+        answer: 6.67
+        unit: μJ/m^3
+        tolerance: 0.03
+        correctFeedback: >-
+          מחלוקה שווה נקודתית $u_E = u_B$, צפיפות האנרגיה המרבית הכוללת היא $u_{\max} = 2u_{E,\max} = \varepsilon_0 E_0^2 = (8.854 \times 10^{-12}\,\mathrm{F\,m^{-1}})(868\,\mathrm{V\,m^{-1}})^2 = 6.67 \times 10^{-6}\,\mathrm{J\,m^{-3}} = 6.67\,\mu\mathrm{J\,m^{-3}}$ ($3.34\,\mu\mathrm{J\,m^{-3}}$ חשמלית ועוד $3.34\,\mu\mathrm{J\,m^{-3}}$ מגנטית!).
+        wrongFeedback: >-
+          כללו את **שני** החצאים — החשמלי והמגנטי: $u_{\max} = \tfrac12\varepsilon_0 E_0^2 + \tfrac{1}{2\mu_0}B_0^2 = \varepsilon_0 E_0^2$, והמירו מ-$\mathrm{J\,m^{-3}}$ ל-$\mu\mathrm{J\,m^{-3}}$.
+        commonWrong:
+          - value: 3.34
+            feedback: >-
+              $3.34\,\mu\mathrm{J\,m^{-3}} = \tfrac12\varepsilon_0 E_0^2$ הוא רק החצי ה**חשמלי** $u_{E,\max}$ (או הממוצע בזמן הכולל $\langle u\rangle$)! הוספת החצי המגנטי השווה $u_{B,\max} = 3.34\,\mu\mathrm{J\,m^{-3}}$ נותנת שיא כולל $u_{\max} = 6.67\,\mu\mathrm{J\,m^{-3}}$.
+            misconception: MC-magnetic-energy-negligible
+          - value: 13.3
+            feedback: >-
+              $13.3\,\mu\mathrm{J\,m^{-3}} = 2\varepsilon_0 E_0^2$ הכפיל את $u_{\max}$! מכיוון ש-$u_E = \tfrac12\varepsilon_0 E_0^2$ ו-$u_B = \tfrac12\varepsilon_0 E_0^2$, סכומן הוא $u_{\max} = \varepsilon_0 E_0^2 = 6.67\,\mu\mathrm{J\,m^{-3}}$.
+          - value: 1.67
+            feedback: >-
+              $1.67\,\mu\mathrm{J\,m^{-3}} = \tfrac14\varepsilon_0 E_0^2$ היא צפיפות האנרגיה החשמלית הממוצעת בזמן $\langle u_E\rangle$! השיא הרגעי הכולל הוא $u_{\max} = \varepsilon_0 E_0^2 = 6.67\,\mu\mathrm{J\,m^{-3}}$.
+
+      - label: ג
+        type: open
+        points: 8
+        objectives: [OBJ-32.1-1, OBJ-32.1-2]
+        prompt: >-
+          (1) החל מחוק פאראדיי, מחוק אמפר–מקסוול **עם** צפיפות הזרם החופשי $\mathbf{J}$ ומהזהות הווקטורית $\nabla\cdot(\mathbf{E}\times\mathbf{B}) = \mathbf{B}\cdot(\nabla\times\mathbf{E}) - \mathbf{E}\cdot(\nabla\times\mathbf{B})$, גזרו את משפט פוינטינג
+          $$\frac{\partial u}{\partial t} + \nabla\cdot\mathbf{S} = -\mathbf{J}\cdot\mathbf{E},$$
+          זהו את הביטויים המפורשים ל-$u$ ול-$\mathbf{S}$ ונסחו את המשמעות הפיזיקלית של איבר המקור $-\mathbf{J}\cdot\mathbf{E}$.
+          (2) עבור הגל המישורי בריק חסר מקורות ($\mathbf{B} = (\hat{\mathbf{k}}\times\mathbf{E})/c$, $\hat{\mathbf{k}} = +\hat{\mathbf{z}}$), הוכיחו חלוקה שווה של אנרגיה נקודתית $u_E(z, t) = u_B(z, t)$ והוכיחו $\mathbf{S}(z, t) = c u(z, t)\,\hat{\mathbf{k}}$ זהותית בכל $(z, t)$.
+          (3) אמתו נומרית עבור $E_0 = 868\,\mathrm{V\,m^{-1}}$ ש-$u_{E,\max} = u_{B,\max} = 3.34\,\mu\mathrm{J\,m^{-3}}$ וש-$S_{\max} = c u_{\max} = 2000\,\mathrm{W\,m^{-2}}$ (הנותן עוצמת קרינה ממוצעת בזמן $I = 1000\,\mathrm{W\,m^{-2}}$).
+        solution:
+          - kind: law
+            text: >-
+              משוואות הרוטור של מקסוול עם זרם חופשי $\mathbf{J}$: $\nabla\times\mathbf{E} = -\partial_t\mathbf{B}$ ו-$\nabla\times\mathbf{B} = \mu_0\mathbf{J} + \mu_0\varepsilon_0\,\partial_t\mathbf{E}$, המשולבות דרך $\nabla\cdot(\mathbf{E}\times\mathbf{B}) = \mathbf{B}\cdot(\nabla\times\mathbf{E}) - \mathbf{E}\cdot(\nabla\times\mathbf{B})$.
+          - kind: manipulation
+            text: >-
+              (1) **גזירת משפט פוינטינג עם חום ג׳ול:**
+              הצבת שתי משוואות הרוטור בזהות הווקטורית:
+              $\nabla\cdot(\mathbf{E}\times\mathbf{B}) = \mathbf{B}\cdot(-\partial_t\mathbf{B}) - \mathbf{E}\cdot(\mu_0\mathbf{J} + \mu_0\varepsilon_0\,\partial_t\mathbf{E}) = -\dfrac{1}{2}\partial_t(B^2) - \dfrac{1}{2}\mu_0\varepsilon_0\,\partial_t(E^2) - \mu_0\mathbf{J}\cdot\mathbf{E}$.
+              חלוקה ב-$\mu_0$ והעברת נגזרות הזמן לאגף שמאל:
+              $\dfrac{\partial}{\partial t}\!\left(\dfrac{1}{2}\varepsilon_0 E^2 + \dfrac{1}{2\mu_0}B^2\right) + \nabla\cdot\!\left(\dfrac{\mathbf{E}\times\mathbf{B}}{\mu_0}\right) = -\mathbf{J}\cdot\mathbf{E}$.
+              מתקבל $\dfrac{\partial u}{\partial t} + \nabla\cdot\mathbf{S} = -\mathbf{J}\cdot\mathbf{E}$, כאשר $u \equiv \dfrac{1}{2}\varepsilon_0 E^2 + \dfrac{B^2}{2\mu_0}$ היא צפיפות האנרגיה האלקטרומגנטית, $\mathbf{S} \equiv \dfrac{\mathbf{E}\times\mathbf{B}}{\mu_0}$ הוא וקטור פוינטינג (שטף האנרגיה), ו-$-\mathbf{J}\cdot\mathbf{E}$ הוא מינוס קצב העבודה ליחידת נפח שמבצע השדה החשמלי על מטענים חופשיים (חימום ג׳ול כאשר $\mathbf{J}\cdot\mathbf{E} > 0$, הממיר אנרגיית שדה לאנרגיה תרמית/מכנית!).
+              (2) **חלוקה שווה נקודתית ו-$\mathbf{S} = c u\hat{\mathbf{k}}$:**
+              בגל המישורי בריק, $\mathbf{E} \perp \hat{\mathbf{k}}$ ו-$\mathbf{B} = (\hat{\mathbf{k}}\times\mathbf{E})/c$, ולכן $B = E/c$ בכל $(z, t)$. באמצעות $c^2 = 1/(\mu_0\varepsilon_0)$:
+              $u_B = \dfrac{B^2}{2\mu_0} = \dfrac{E^2}{2\mu_0 c^2} = \dfrac{1}{2}\varepsilon_0 E^2 = u_E \implies u = u_E + u_B = 2u_E = \varepsilon_0 E^2$.
+              עבור וקטור פוינטינג (בעזרת $\mathbf{E}\times(\hat{\mathbf{k}}\times\mathbf{E}) = E^2\hat{\mathbf{k}} - (\mathbf{E}\cdot\hat{\mathbf{k}})\mathbf{E} = E^2\hat{\mathbf{k}}$ כי $\mathbf{E}\cdot\hat{\mathbf{k}} = 0$):
+              $\mathbf{S} = \dfrac{\mathbf{E}\times\mathbf{B}}{\mu_0} = \dfrac{\mathbf{E}\times(\hat{\mathbf{k}}\times\mathbf{E})}{\mu_0 c} = \dfrac{E^2}{\mu_0 c}\,\hat{\mathbf{k}} = c\varepsilon_0 E^2\,\hat{\mathbf{k}} = c u\,\hat{\mathbf{k}}$ זהותית!
+          - kind: substitution
+            text: >-
+              (3) עבור $E_0 = 868\,\mathrm{V\,m^{-1}}$ ו-$B_0 = E_0/c = 2.895 \times 10^{-6}\,\mathrm{T}$:
+              - $u_{E,\max} = \tfrac12(8.854 \times 10^{-12})(868)^2 = 3.336 \times 10^{-6}\,\mathrm{J\,m^{-3}} = 3.34\,\mu\mathrm{J\,m^{-3}}$;
+              - $u_{B,\max} = \dfrac{(2.895 \times 10^{-6})^2}{2(4\pi \times 10^{-7})} = 3.336 \times 10^{-6}\,\mathrm{J\,m^{-3}} = 3.34\,\mu\mathrm{J\,m^{-3}}$ (התאמה מדויקת!);
+              - $u_{\max} = u_{E,\max} + u_{B,\max} = 6.671 \times 10^{-6}\,\mathrm{J\,m^{-3}} = 6.67\,\mu\mathrm{J\,m^{-3}}$;
+              - $S_{\max} = c u_{\max} = (2.998 \times 10^8)(6.671 \times 10^{-6}) = 2000\,\mathrm{W\,m^{-2}} \implies I = \tfrac12 S_{\max} = 1000\,\mathrm{W\,m^{-2}}$!
+          - kind: result
+            text: >-
+              (1) $\partial_t u + \nabla\cdot\mathbf{S} = -\mathbf{J}\cdot\mathbf{E}$ עם $u = \tfrac12\varepsilon_0 E^2 + B^2/(2\mu_0)$, $\mathbf{S} = (\mathbf{E}\times\mathbf{B})/\mu_0$ ו-$-\mathbf{J}\cdot\mathbf{E}$ כצפיפות הספק חום ג׳ול; (2) $u_E = u_B$ ו-$\mathbf{S} = c u\hat{\mathbf{k}}$ נקודתית; (3) $u_{E,\max} = u_{B,\max} = 3.34\,\mu\mathrm{J\,m^{-3}}$, $S_{\max} = c u_{\max} = 2000\,\mathrm{W\,m^{-2}}$ ($I = 1000\,\mathrm{W\,m^{-2}}$).
+        rubric:
+          - text: >-
+              גוזר את משפט פוינטינג $\partial_t u + \nabla\cdot\mathbf{S} = -\mathbf{J}\cdot\mathbf{E}$ בצורה מסודרת משתי משוואות הרוטור, מזהה את $u$ ואת $\mathbf{S}$ ומפרש את $-\mathbf{J}\cdot\mathbf{E}$ כחימום ג׳ול/עבודה על מטענים.
+            weight: 3
+          - text: >-
+              מוכיח חלוקה שווה נקודתית $u_E = u_B$ ו-$\mathbf{S} = c u\hat{\mathbf{k}}$ מתוך $\mathbf{B} = (\hat{\mathbf{k}}\times\mathbf{E})/c$ ו-$c^2 = 1/(\mu_0\varepsilon_0)$.
+            weight: 3
+          - text: >-
+              מאמת נומרית $u_{E,\max} = u_{B,\max} = 3.34\,\mu\mathrm{J\,m^{-3}}$ ו-$S_{\max} = c u_{\max} = 2000\,\mathrm{W\,m^{-2}}$.
+            weight: 2
+
+      - label: ד
+        type: open
+        points: 8
+        objectives: [OBJ-32.1-1, OBJ-32.1-2]
+        prompt: >-
+          (1) אמתו באמצעות ניתוח ממדי ש-$[u] = \mathrm{J\,m^{-3}}$, $[\mathbf{S}] = \mathrm{W\,m^{-2}}$, $[\mathbf{J}\cdot\mathbf{E}] = \mathrm{W\,m^{-3}}$ ו-$[|\mathbf{S}|/u] = \mathrm{m\,s^{-1}}$, ואמתו ישירות בגזירה חלקית ש-$\partial_t u + \partial_z S_z = 0$ מתקיימת זהותית עבור $u = \varepsilon_0 E_0^2\cos^2(kz - \omega t)$ ו-$S_z = c\varepsilon_0 E_0^2\cos^2(kz - \omega t)$ כאשר $\omega = ck$.
+          (2) **שתי בדיקות גבולות:** בחנו את משפט פוינטינג ואת חלוקת האנרגיה ב-(1) **הגבול האוהמי המתמיד** ($\partial_t\mathbf{E} = \mathbf{0}$, $\partial_t\mathbf{B} = \mathbf{0}$, $\mathbf{J} = \sigma\mathbf{E}$) וב-(2) **גבול הגל האלקטרומגנטי העומד** ($\mathbf{E} = 2E_0\cos(kz)\cos(\omega t)\,\hat{\mathbf{x}}$, $\mathbf{B} = (2E_0/c)\sin(kz)\sin(\omega t)\,\hat{\mathbf{y}}$), והנגידו את שניהם לגל מישורי מתקדם.
+        solution:
+          - kind: law
+            text: >-
+              חוק שימור האנרגיה המקומי $\partial_t u + \nabla\cdot\mathbf{S} = -\mathbf{J}\cdot\mathbf{E}$ חייב להיות עקבי ממדית איבר-אחר-איבר (ב-$\mathrm{W\,m^{-3}}$) ולהצטמצם במדויק הן בגבול הסטטי והן בגבול הגל העומד.
+          - kind: units
+            text: >-
+              (1) **בדיקות ממדיות:**
+              - $[\varepsilon_0 E^2] = (\mathrm{C^2\,N^{-1}\,m^{-2}})(\mathrm{N^2\,C^{-2}}) = \mathrm{N\,m^{-2}} = \mathrm{J\,m^{-3}} = [u]$;
+              - $[\mathbf{S}] = [c u] = (\mathrm{m\,s^{-1}})(\mathrm{J\,m^{-3}}) = \mathrm{J\,s^{-1}\,m^{-2}} = \mathrm{W\,m^{-2}}$;
+              - $[\mathbf{J}\cdot\mathbf{E}] = (\mathrm{A\,m^{-2}})(\mathrm{V\,m^{-1}}) = (\mathrm{V\,A})\,\mathrm{m^{-3}} = \mathrm{W\,m^{-3}}$ (תואם ל-$[\partial_t u] = \mathrm{J\,m^{-3}\,s^{-1}} = \mathrm{W\,m^{-3}}$ ול-$[\nabla\cdot\mathbf{S}] = \mathrm{m^{-1}\,W\,m^{-2}} = \mathrm{W\,m^{-3}}$!);
+              - $[|\mathbf{S}|/u] = \dfrac{\mathrm{W\,m^{-2}}}{\mathrm{J\,m^{-3}}} = \mathrm{m\,s^{-1}}$ (מהירות הסעת האנרגיה!).
+          - kind: manipulation
+            text: >-
+              **אימות ישיר בגזירה חלקית עבור $u = \varepsilon_0 E_0^2\cos^2\phi$ ו-$S_z = c\varepsilon_0 E_0^2\cos^2\phi$ ($\phi \equiv kz - \omega t$):**
+              - $\dfrac{\partial u}{\partial t} = \varepsilon_0 E_0^2\,[2\cos\phi(-\sin\phi)(-\omega)] = +\omega\varepsilon_0 E_0^2\sin(2\phi)$;
+              - $\dfrac{\partial S_z}{\partial z} = c\varepsilon_0 E_0^2\,[2\cos\phi(-\sin\phi)(+k)] = -ck\varepsilon_0 E_0^2\sin(2\phi)$.
+              מכיוון ש-$\omega = ck$ בריק, מתקיים $\dfrac{\partial u}{\partial t} + \dfrac{\partial S_z}{\partial z} = (\omega - ck)\varepsilon_0 E_0^2\sin(2\phi) = 0$ זהותית!
+          - kind: limit
+            text: >-
+              (2) **גבול (1) הגבול האוהמי המתמיד ($\partial_t u = 0$, $\mathbf{J} = \sigma\mathbf{E}$):**
+              משפט פוינטינג מצטמצם ל-$\nabla\cdot\mathbf{S} = -\mathbf{J}\cdot\mathbf{E} = -\sigma E^2 < 0$. לפי משפט הדיברגנץ, $-\oint_{\partial V} \mathbf{S}\cdot\mathrm{d}\mathbf{A} = \int_V \sigma E^2\,\mathrm{d}V = I^2 R$: אפילו במעגלי ⁦DC⁩ מתמידים ללא קרינה, שטף פוינטינג נכנס שונה מאפס זורם מן הצד מן השדות שסביב הנגד פנימה כדי לספק את כל חום ג׳ול!
+              **גבול (2) גבול הגל העומד ($\mathbf{E} = 2E_0\cos(kz)\cos(\omega t)\,\hat{\mathbf{x}}$, $\mathbf{B} = (2E_0/c)\sin(kz)\sin(\omega t)\,\hat{\mathbf{y}}$):**
+              - צפיפויות האנרגיה: $u_E = 2\varepsilon_0 E_0^2\cos^2(kz)\cos^2(\omega t)$ ו-$u_B = 2\varepsilon_0 E_0^2\sin^2(kz)\sin^2(\omega t)$, כך ש-$u_E \ne u_B$ נקודתית! ב-$\omega t = 0$, כל האנרגיה חשמלית ($u_B = 0$); רבע מחזור מאוחר יותר ($\omega t = \pi/2$), כל האנרגיה מגנטית ($u_E = 0$) — האנרגיה מתנדנדת הלוך ושוב בין $\mathbf{E}$ ל-$\mathbf{B}$ בתוך תאים באורך $\lambda/4$!
+              - וקטור פוינטינג הרגעי: $\mathbf{S} = \dfrac{\mathbf{E}\times\mathbf{B}}{\mu_0} = c\varepsilon_0 E_0^2\sin(2kz)\sin(2\omega t)\,\hat{\mathbf{z}}$. מכיוון ש-$\langle\sin(2\omega t)\rangle = 0$, השטף הממוצע בזמן מתאפס זהותית: $\langle\mathbf{S}\rangle = \mathbf{0}$ בכל מקום (אפס הסעת אנרגיה נטו — שדרוג תוצאת הגל העומד המכני משיעור 9.1!).
+          - kind: result
+            text: >-
+              (1) כל יחידות ה-⁦SI⁩ מתאימות ($[u] = \mathrm{J\,m^{-3}}$, $[\mathbf{S}] = \mathrm{W\,m^{-2}}$, $[\mathbf{J}\cdot\mathbf{E}] = \mathrm{W\,m^{-3}}$, $[|\mathbf{S}|/u] = \mathrm{m\,s^{-1}}$) ו-$\partial_t u + \partial_z S_z = (\omega - ck)\varepsilon_0 E_0^2\sin(2\phi) = 0$; (2) הגבול האוהמי המתמיד נותן $\nabla\cdot\mathbf{S} = -\sigma E^2$ (שטף שדה נכנס המספק $I^2 R$); גבול הגל העומד שובר חלוקה שווה נקודתית ($u_E \ne u_B$) ונותן $\langle\mathbf{S}\rangle = \mathbf{0}$ בכל מקום.
+        rubric:
+          - text: >-
+              מאמת בניתוח ממדי את כל ארבע היחידות ב-⁦SI⁩ ומוכיח ישירות בגזירה חלקית $\partial_t u + \partial_z S_z = 0$ בעזרת $\omega = ck$.
+            weight: 3
+          - text: >-
+              מחשב את הגבול האוהמי המתמיד ($\partial_t u = 0 \implies \nabla\cdot\mathbf{S} = -\sigma E^2$) ומסביר כיצד שטף פוינטינג נכנס מספק את חום ג׳ול $I^2 R$.
+            weight: 2
+          - text: >-
+              מחשב במפורש את גבול הגל העומד, ומוכיח ש-$u_E \ne u_B$ נקודתית (חילופין ב-$90^\circ$) וש-$\mathbf{S} \propto \sin(2kz)\sin(2\omega t) \implies \langle\mathbf{S}\rangle = \mathbf{0}$.
+            weight: 3
+
+  - id: Q-32-bagrut-2
+    type: bagrut
+    level: bagrut
+    title: >-
+      זהות המיצוע המרכזית, כיול מצביע לייזר, חיבור קוהרנטי מול לא-קוהרנטי וחלונות גלאי
+    prompt: >-
+      מעבדת אופטיקה משווה אור שמש בצוהריים ($I_{\mathrm{sun}} = 1000\,\mathrm{W\,m^{-2}}$) למצביע לייזר ירוק בהספק $P_{\mathrm{laser}} = 5.0\,\mathrm{mW}$ ($\lambda = 532\,\mathrm{nm}$, $f = c/\lambda = 5.64 \times 10^{14}\,\mathrm{Hz}$) הממוקד באופן אחיד לכתם עגול בקוטר $d = 1.00\,\mathrm{mm}$ (רדיוס $a = 0.50\,\mathrm{mm}$) באוויר ($n \approx 1$). המעבדה ממדלת גם כיצד פוטודיודה ממצעת את $\cos^2(\omega t)$ על פני חלון זמן סופי $T_w$, וכיצד $N$ גלים שווי-משרעת מתחברים באופן קוהרנטי לעומת לא-קוהרנטי. קחו $c = 2.998 \times 10^8\,\mathrm{m\,s^{-1}}$ ו-$\varepsilon_0 = 8.854 \times 10^{-12}\,\mathrm{F\,m^{-1}}$.
+    parts:
+      - label: א
+        type: mc
+        points: 4
+        objectives: [OBJ-32.1-3]
+        prompt: >-
+          נניח ש-$N = 5$ אלומות מונוכרומטיות זהות שעוצמת הקרינה של כל אחת מהן לבדה היא $I_1$ חופפות על מטרה. איזו עוצמת קרינה כוללת נמדדת כאשר כל $5$ האלומות **קוהרנטיות ובמופע זהה במדויק**, לעומת המצב שבו הן מגיעות מ-$5$ מקורות **לא-קוהרנטיים** בלתי תלויים?
+        choices:
+          - text: >-
+              **$25\,I_1$** כאשר הן קוהרנטיות ובמופע זהה ($N^2 I_1$), לעומת **$5\,I_1$** כאשר הן לא-קוהרנטיות ($N I_1$).
+            correct: true
+            feedback: >-
+              נכון! שדות קוהרנטיים במופע זהה מתחברים ליניארית ($E_{\mathrm{tot}} = 5E_1$), כך ש-$I_{\mathrm{coh}} \propto (5E_1)^2 = 25\,I_1$; מופעים אקראיים בלתי תלויים מאפסים כל איבר צולב ומשאירים $I_{\mathrm{incoh}} = 5\,I_1$!
+          - text: >-
+              **$5\,I_1$** בשני המקרים, משום שהכפלת משרעת השדה החשמלי פי $5$ מכפילה תמיד פי $5$ את עוצמת הקרינה.
+            feedback: >-
+              עוצמת הקרינה יחסית ל-$E_0^2$, **לא** ליניארית ב-$E_0$! הכפלת משרעת שדה קוהרנטי פי $5$ מגדילה את עוצמת הקרינה פי $5^2 = 25$ (לא פי $5$); רק אלומות לא-קוהרנטיות נותנות $5\,I_1$.
+            misconception: MC-amplitude-doubles-intensity
+          - text: >-
+              **$5\,I_1$** כשהן קוהרנטיות ו-**$\sqrt{5}\,I_1$** כשהן לא-קוהרנטיות.
+            feedback: >-
+              אלו יחסי ה**משרעת** ($N$ לעומת $\sqrt{N}$), לא יחסי **עוצמת הקרינה**! העלאת שניהם בריבוע נותנת $N^2 I_1 = 25\,I_1$ (קוהרנטי) ו-$N I_1 = 5\,I_1$ (לא-קוהרנטי).
+          - text: >-
+              **$10\,I_1$** כשהן קוהרנטיות ו-**$5\,I_1$** כשהן לא-קוהרנטיות.
+            feedback: >-
+              עבור $N = 5$ גלים קוהרנטיים במופע זהה, המשרעת היא $5E_1$, ולכן ריבוע המשרעת גדל פי $5^2 = 25$ (לא $2 \times 5 = 10$), מה שנותן $25\,I_1$!
+
+      - label: ב
+        type: numeric
+        points: 5
+        objectives: [OBJ-32.1-4, OBJ-32.1-3]
+        prompt: >-
+          חשבו את משרעת השדה החשמלי המרבית $E_{0,\mathrm{laser}}$ (ב-$\mathrm{V\,m^{-1}}$) בתוך הכתם העגול בקוטר $d = 1.00\,\mathrm{mm}$ של מצביע הלייזר בהספק $5.0\,\mathrm{mW}$.
+        answer: 2190
+        unit: V/m
+        tolerance: 0.03
+        correctFeedback: >-
+          תחילה מחשבים את שטח הכתם $A = \pi(5.00 \times 10^{-4}\,\mathrm{m})^2 = 7.854 \times 10^{-7}\,\mathrm{m^2}$ ואת עוצמת הקרינה $I_{\mathrm{laser}} = \dfrac{5.0 \times 10^{-3}\,\mathrm{W}}{7.854 \times 10^{-7}\,\mathrm{m^2}} = 6366\,\mathrm{W\,m^{-2}}$. אז $E_{0,\mathrm{laser}} = \sqrt{\dfrac{2I_{\mathrm{laser}}}{c\varepsilon_0}} = \sqrt{\dfrac{2(6366)}{2.654 \times 10^{-3}}} = 2190\,\mathrm{V\,m^{-1}}$ — חזק יותר מפי $2.5$ מ-$868\,\mathrm{V\,m^{-1}}$ של אור השמש בצוהריים!
+        wrongFeedback: >-
+          מצאו את שטח העיגול $A = \pi(d/2)^2$, חשבו $I_{\mathrm{laser}} = P_{\mathrm{laser}}/A$, והפכו את $I = \tfrac12 c\varepsilon_0 E_0^2$ לקבלת $E_0 = \sqrt{2I/(c\varepsilon_0)}$.
+        commonWrong:
+          - value: 1549
+            feedback: >-
+              $1549\,\mathrm{V\,m^{-1}} = \sqrt{I_{\mathrm{laser}}/(c\varepsilon_0)}$ השמיט את הגורם $2$ מ-$\langle\cos^2\rangle = \tfrac12$ (ונתן את $E_{\mathrm{rms}}$ ולא את השיא $E_0 = 2190\,\mathrm{V\,m^{-1}}$)!
+          - value: 1095
+            feedback: >-
+              $1095\,\mathrm{V\,m^{-1}}$ השתמש ב**קוטר** $d = 1.00\,\mathrm{mm}$ כרדיוס ב-$A = \pi r^2$, ניפח את $A$ פי $4$ והקטין את $E_0$ בחצי! שימוש ברדיוס $a = 0.50\,\mathrm{mm}$ נותן $2190\,\mathrm{V\,m^{-1}}$.
+          - value: 5526
+            feedback: >-
+              $5526\,\mathrm{V\,m^{-1}}$ הכפיל את $868\,\mathrm{V\,m^{-1}}$ של השמש ליניארית ביחס $I_{\mathrm{laser}}/I_{\mathrm{sun}} = 6.366$ במקום ב-$\sqrt{6.366} = 2.523$! הוצאת השורש נותנת $2190\,\mathrm{V\,m^{-1}}$.
+            misconception: MC-amplitude-doubles-intensity
+
+      - label: ג
+        type: open
+        points: 8
+        objectives: [OBJ-32.1-3, OBJ-32.1-4]
+        prompt: >-
+          (1) גזרו במפורש את **זהות העבודה המרכזית** $\langle\cos^2(kz - \omega t)\rangle_T = \dfrac{1}{T}\int_0^T \cos^2(kz - \omega t)\,\mathrm{d}t = \dfrac{1}{2}$, והסיקו את נוסחת עוצמת הקרינה בריק $I = \langle |\mathbf{S}|\rangle = \dfrac{1}{2} c\varepsilon_0 E_0^2$.
+          (2) כיילו את מצביע הלייזר ($5.0\,\mathrm{mW}$, $d = 1.00\,\mathrm{mm}$) מול אור השמש בצוהריים ($I_{\mathrm{sun}} = 1000\,\mathrm{W\,m^{-2}}$, $E_{0,\mathrm{sun}} = 868\,\mathrm{V\,m^{-1}}$): חשבו את $I_{\mathrm{laser}}$, את היחס $I_{\mathrm{laser}}/I_{\mathrm{sun}}$, את $E_{0,\mathrm{laser}}$ ואת $B_{0,\mathrm{laser}} = E_{0,\mathrm{laser}}/c$, והסבירו כיצד אלומה זעירה של $5.0\,\mathrm{mW}$ עולה בעוצמתה למטר רבוע על השמש.
+          (3) התבוננו ב-$N$ גלים מישוריים שווי-משרעת בעלי עוצמת קרינה אינדיבידואלית $I_1$ החולקים אותו קיטוב ותדירות: $\mathbf{E}_{\mathrm{tot}}(t) = \sum_{j=1}^{N} E_1\cos(\omega t - \phi_j)\,\hat{\mathbf{x}}$. הוכיחו מתוך $I = c\varepsilon_0 \langle E_{\mathrm{tot}}^2(t)\rangle$ שחיבור קוהרנטי במופע זהה ($\phi_j = 0$) נותן $I_{\mathrm{coh}} = N^2 I_1$, בעוד מופעים אקראיים בלתי תלויים ($\langle\cos(\phi_j - \phi_m)\rangle = 0$ לכל $j \ne m$) נותנים $I_{\mathrm{incoh}} = N I_1$.
+        solution:
+          - kind: law
+            text: >-
+              גודל שטף פוינטינג הרגעי של גל מישורי בריק $|\mathbf{S}(z, t)| = c\varepsilon_0 E_0^2\cos^2(kz - \omega t)$, זהות הזווית הכפולה $\cos^2\theta = \tfrac12[1 + \cos(2\theta)]$, וממוצע בזמן $\langle f\rangle_T = \dfrac{1}{T}\int_0^T f(t)\,\mathrm{d}t$ ($T = 2\pi/\omega$).
+          - kind: manipulation
+            text: >-
+              (1) **זהות העבודה המרכזית ועוצמת הקרינה:**
+              $\langle\cos^2(kz - \omega t)\rangle_T = \dfrac{1}{T}\int_0^T \dfrac{1 + \cos(2kz - 2\omega t)}{2}\,\mathrm{d}t = \dfrac{1}{2} + \dfrac{1}{2T}\left[-\dfrac{\sin(2kz - 2\omega t)}{2\omega}\right]_0^T = \dfrac{1}{2} + 0 = \dfrac{1}{2}$,
+              משום ש-$\sin(2kz - 4\pi) = \sin(2kz)$ על פני מחזור שלם $T = 2\pi/\omega$! כפל ב-$S_{\max} = c\varepsilon_0 E_0^2$ נותן:
+              $I = \langle |\mathbf{S}|\rangle_T = \dfrac{1}{2} c\varepsilon_0 E_0^2$.
+              (3) **חיבור קוהרנטי ($N^2$) מול לא-קוהרנטי ($N$):**
+              באמצעות $\mathbf{E}_{\mathrm{tot}}(t) = \sum_{j=1}^N E_1\cos(\omega t - \phi_j)\,\hat{\mathbf{x}}$ ו-$I = c\varepsilon_0\langle E_{\mathrm{tot}}^2(t)\rangle$:
+              $E_{\mathrm{tot}}^2(t) = E_1^2\sum_{j=1}^N \cos^2(\omega t - \phi_j) + E_1^2\sum_{j \ne m}\cos(\omega t - \phi_j)\cos(\omega t - \phi_m)$.
+              מיצוע בזמן של כל איבר על פני מחזורים אופטיים (בעזרת $\langle\cos^2\rangle = \tfrac12$ ו-$\cos\alpha\cos\beta = \tfrac12[\cos(\alpha - \beta) + \cos(\alpha + \beta)] \implies \langle\cos(\omega t - \phi_j)\cos(\omega t - \phi_m)\rangle = \tfrac12\cos(\phi_j - \phi_m)$):
+              $I = I_1\left[N + \sum_{j \ne m}\cos(\phi_j - \phi_m)\right]$ (עם $I_1 \equiv \tfrac12 c\varepsilon_0 E_1^2$).
+              - **קוהרנטי במופע זהה ($\phi_j = \phi_m$):** כל $N(N - 1)$ האיברים הצולבים שווים ל-$+1$, והסכום נותן $I_{\mathrm{coh}} = I_1[N + N(N - 1)] = N^2 I_1$!
+              - **לא-קוהרנטי (מופעים אקראיים בלתי תלויים):** כל איבר צולב מתמצע ל-$\langle\cos(\phi_j - \phi_m)\rangle = 0$, מאפס את כל $N(N - 1)$ איברי ההתאבכות ומשאיר $I_{\mathrm{incoh}} = N I_1$!
+          - kind: substitution
+            text: >-
+              (2) **מצביע לייזר מול אור שמש בצוהריים ($P_{\mathrm{laser}} = 5.0 \times 10^{-3}\,\mathrm{W}$, $a = 5.00 \times 10^{-4}\,\mathrm{m}$):**
+              - שטח הכתם: $A = \pi a^2 = \pi(5.00 \times 10^{-4}\,\mathrm{m})^2 = 7.854 \times 10^{-7}\,\mathrm{m^2}$;
+              - עוצמת הקרינה: $I_{\mathrm{laser}} = \dfrac{5.0 \times 10^{-3}\,\mathrm{W}}{7.854 \times 10^{-7}\,\mathrm{m^2}} = 6366\,\mathrm{W\,m^{-2}} = 6.37\,\mathrm{kW\,m^{-2}}$;
+              - יחס לאור שמש בצוהריים: $\dfrac{I_{\mathrm{laser}}}{I_{\mathrm{sun}}} = \dfrac{6366}{1000} = 6.37$ (בהיר פי $6.4$ למטר רבוע משום שכל $5\,\mathrm{mW}$ נדחסים לפחות ממילימטר רבוע אחד!);
+              - שדה חשמלי מרבי: $E_{0,\mathrm{laser}} = \sqrt{\dfrac{2I_{\mathrm{laser}}}{c\varepsilon_0}} = 2190\,\mathrm{V\,m^{-1}}$ (פי $2.52$ מ-$868\,\mathrm{V\,m^{-1}}$ של השמש);
+              - שדה מגנטי מרבי: $B_{0,\mathrm{laser}} = \dfrac{E_{0,\mathrm{laser}}}{c} = \dfrac{2190}{2.998 \times 10^8} = 7.31 \times 10^{-6}\,\mathrm{T} = 7.31\,\mu\mathrm{T}$.
+          - kind: result
+            text: >-
+              (1) $\langle\cos^2\rangle_T = \tfrac12 \implies I = \tfrac12 c\varepsilon_0 E_0^2$; (2) $I_{\mathrm{laser}} = 6.37\,\mathrm{kW\,m^{-2}}$ (פי $6.37$ מהשמש), $E_{0,\mathrm{laser}} = 2190\,\mathrm{V\,m^{-1}}$, $B_{0,\mathrm{laser}} = 7.31\,\mu\mathrm{T}$; (3) $I_{\mathrm{coh}} = N^2 I_1$ לעומת $I_{\mathrm{incoh}} = N I_1$.
+        rubric:
+          - text: >-
+              גוזר בצורה מסודרת $\langle\cos^2(kz - \omega t)\rangle_T = \tfrac12$ באמצעות $\cos^2\theta = \tfrac12[1 + \cos(2\theta)]$ ומקבל $I = \tfrac12 c\varepsilon_0 E_0^2$.
+            weight: 2
+          - text: >-
+              מחשב במדויק $I_{\mathrm{laser}} = 6.37\,\mathrm{kW\,m^{-2}}$ (פי $6.37$ מהשמש), $E_{0,\mathrm{laser}} = 2190\,\mathrm{V\,m^{-1}}$ ו-$B_{0,\mathrm{laser}} = 7.31\,\mu\mathrm{T}$ ומסביר את ריכוז השטח.
+            weight: 3
+          - text: >-
+              מוכיח בצורה נקייה הן $I_{\mathrm{coh}} = N^2 I_1$ והן $I_{\mathrm{incoh}} = N I_1$ מתוך $N(N - 1)$ איברי ההתאבכות הצולבים.
+            weight: 3
+
+      - label: ד
+        type: open
+        points: 8
+        objectives: [OBJ-32.1-3]
+        prompt: >-
+          (1) גלאי אור מהיר מבצע אינטגרציה של $\cos^2(\omega t)$ על פני חלון סופי שרירותי $T_w = N_{\mathrm{cyc}} T$ (כאשר $N_{\mathrm{cyc}}$ אינו חייב להיות שלם). חשבו אנליטית בצורה סגורה את הממוצע הרץ $M(T_w) \equiv \dfrac{1}{T_w}\int_0^{T_w} \cos^2(\omega t)\,\mathrm{d}t$, הוכיחו את חסם השגיאה $\left|M(T_w) - \dfrac{1}{2}\right| \le \dfrac{1}{8\pi N_{\mathrm{cyc}}}$, וזהו את כל ערכי $N_{\mathrm{cyc}}$ שבהם $M(T_w)$ שווה ל-$\tfrac12$ זהותית.
+          (2) **שתי בדיקות גבולות:** חשבו את $M(T_w)$ ב-(1) **גבול החלון הקצרצר** $\omega T_w \to 0^+$ (בעזרת $\sin u \approx u$) וב-(2) **גבול הגלאי האופטי** $N_{\mathrm{cyc}} \to \infty$, וחשבו את $N_{\mathrm{cyc}}$ ואת הסטייה המרבית האפשרית $|M - \tfrac12|$ עבור פוטודיודה של $T_w = 1.0\,\mathrm{ns}$ המוארת בלייזר הירוק שלנו ($\lambda = 532\,\mathrm{nm}$, $f = 5.64 \times 10^{14}\,\mathrm{Hz}$).
+        solution:
+          - kind: law
+            text: >-
+              הממוצע הרץ על חלון סופי $M(T_w) = \dfrac{1}{T_w}\int_0^{T_w} \cos^2(\omega t)\,\mathrm{d}t$ עם $\cos^2(\omega t) = \tfrac12[1 + \cos(2\omega t)]$ ו-$\omega T_w = 2\pi N_{\mathrm{cyc}}$.
+          - kind: manipulation
+            text: >-
+              (1) אינטגרציה ישירה מ-$0$ עד $T_w$:
+              $M(T_w) = \dfrac{1}{T_w}\int_0^{T_w} \dfrac{1 + \cos(2\omega t)}{2}\,\mathrm{d}t = \dfrac{1}{2} + \dfrac{1}{2T_w}\left[\dfrac{\sin(2\omega t)}{2\omega}\right]_0^{T_w} = \dfrac{1}{2} + \dfrac{\sin(2\omega T_w)}{4\omega T_w}$.
+              הצבת $\omega T_w = 2\pi N_{\mathrm{cyc}}$ ($2\omega T_w = 4\pi N_{\mathrm{cyc}}$):
+              $M(N_{\mathrm{cyc}}) = \dfrac{1}{2} + \dfrac{\sin(4\pi N_{\mathrm{cyc}})}{8\pi N_{\mathrm{cyc}}}$.
+              מכיוון ש-$|\sin(4\pi N_{\mathrm{cyc}})| \le 1$, הסטייה מ-$\tfrac12$ מקיימת את מעטפת ה-$1/N_{\mathrm{cyc}}$ המדויקת:
+              $\left|M(N_{\mathrm{cyc}}) - \dfrac{1}{2}\right| = \dfrac{|\sin(4\pi N_{\mathrm{cyc}})|}{8\pi N_{\mathrm{cyc}}} \le \dfrac{1}{8\pi N_{\mathrm{cyc}}}$.
+              אפסים מדויקים של $\sin(4\pi N_{\mathrm{cyc}}) = 0$ מתקבלים בכל פעם ש-$4\pi N_{\mathrm{cyc}} = m\pi \implies N_{\mathrm{cyc}} = m/4$ ($m = 1, 2, 3, \dots$ — כל כפולה של רבע מחזור עבור $\cos^2(\omega t)$ המתחיל ב-$t = 0$, וכל כפולה של חצי מחזור $m/2$ עבור מופע התחלתי שרירותי $\phi_0$!).
+          - kind: limit
+            text: >-
+              (2) **גבול (1) גבול החלון הקצרצר ($\omega T_w \to 0^+$):**
+              באמצעות $\sin(2\omega T_w) \approx 2\omega T_w$:
+              $M(T_w) \approx \dfrac{1}{2} + \dfrac{2\omega T_w}{4\omega T_w} = \dfrac{1}{2} + \dfrac{1}{2} = 1$,
+              המשחזר את הערך הרגעי המדויק $\cos^2(0) = 1$ (גשש אטו-שניות קצר ממחזור אופטי רואה את הגל קפוא בשיאו ולא ממוצע!).
+              **גבול (2) גבול הגלאי האופטי ($N_{\mathrm{cyc}} \to \infty$):**
+              מכיוון ש-$\dfrac{1}{8\pi N_{\mathrm{cyc}}} \to 0$ בקצב $1/N_{\mathrm{cyc}}$, מתקיים $M(T_w) \to \dfrac{1}{2}$ בלי קשר לשאלה האם $T_w$ מכיל מספר שלם מדויק של מחזורים!
+          - kind: substitution
+            text: >-
+              עבור פוטודיודה מהירה של $T_w = 1.0\,\mathrm{ns} = 1.0 \times 10^{-9}\,\mathrm{s}$ הקולטת $\lambda = 532\,\mathrm{nm}$ ($f = 5.635 \times 10^{14}\,\mathrm{Hz}$):
+              - מספר המחזורים האופטיים הממוצעים: $N_{\mathrm{cyc}} = f T_w = (5.635 \times 10^{14}\,\mathrm{s^{-1}})(1.0 \times 10^{-9}\,\mathrm{s}) = 5.64 \times 10^5$ מחזורים;
+              - סטייה מרבית מ-$\tfrac12$: $\left|M - \dfrac{1}{2}\right| \le \dfrac{1}{8\pi(5.635 \times 10^5)} = 7.06 \times 10^{-8} \approx 7.1 \times 10^{-8}$ (טוב מ-$0.00001\%$ — אפילו גלאי של ננו-שנייה ממצע את $\cos^2$ אל $\tfrac12$ בדיוק של שבע ספרות אחרי הנקודה!).
+          - kind: result
+            text: >-
+              (1) $M(T_w) = \tfrac12 + \dfrac{\sin(2\omega T_w)}{4\omega T_w}$, שגיאה $\le 1/(8\pi N_{\mathrm{cyc}})$, מדויק ב-$N_{\mathrm{cyc}} = m/4$; (2) $\omega T_w \to 0^+$ נותן $M \to 1$ (שיא רגעי); $N_{\mathrm{cyc}} \to \infty$ נותן $M \to \tfrac12$ (גלאי של $1.0\,\mathrm{ns}$ בלייזר ירוק ממצע $5.64 \times 10^5$ מחזורים עם שגיאה $\le 7.1 \times 10^{-8}$).
+        rubric:
+          - text: >-
+              מחשב באינטגרציה $M(T_w) = \tfrac12 + \sin(2\omega T_w)/(4\omega T_w)$, מוכיח את מעטפת $1/(8\pi N_{\mathrm{cyc}})$ ומזהה את האפסים שבהם הממוצע הוא בדיוק חצי.
+            weight: 3
+          - text: >-
+              מחשב בצורה נקייה את שני הגבולות: $\omega T_w \to 0^+ \implies M \to 1$ (שיא רגעי) ו-$N_{\mathrm{cyc}} \to \infty \implies M \to \tfrac12$ כ-$1/N_{\mathrm{cyc}}$.
+            weight: 3
+          - text: >-
+              מחשב $N_{\mathrm{cyc}} = 5.64 \times 10^5$ מחזורים וחסם שגיאה $\le 7.1 \times 10^{-8}$ עבור פוטודיודת $1.0\,\mathrm{ns}$ ב-$532\,\mathrm{nm}$.
+            weight: 2
+
+  - id: Q-32-bagrut-3
+    type: bagrut
+    level: bagrut
+    title: >-
+      שימור שטף כדורי, קבוע השמש ושינוי משרעות השדות בחומר שקוף
+    prompt: >-
+      השמש מקרינה באופן איזוטרופי בעוצמת הארה ממוצעת כוללת $L_\odot = 3.828 \times 10^{26}\,\mathrm{W}$ ($\approx 3.83 \times 10^{26}\,\mathrm{W}$). כדור הארץ מקיף אותה במרחק $r_{\mathrm{E}} = 1.00\,\mathrm{AU} = 1.496 \times 10^{11}\,\mathrm{m}$, ומאדים מקיף אותה במרחק $r_{\mathrm{M}} = 1.52\,\mathrm{AU}$. בהמשך, חלון אופטי בעל ציפוי אנטי-החזרה מכניס אלומה מונוכרומטית בעוצמת קרינה קבועה $I$ מן הריק ($n = 1$) בפגיעה ניצבת אל תוך תווך שקוף לא-מגנטי בעל מקדם שבירה $n$ ($\mu = \mu_0$, $\varepsilon = n^2\varepsilon_0$, מהירות גל $v = c/n$). קחו $c = 2.998 \times 10^8\,\mathrm{m\,s^{-1}}$ ו-$\varepsilon_0 = 8.854 \times 10^{-12}\,\mathrm{F\,m^{-1}}$.
+    parts:
+      - label: א
+        type: mc
+        points: 4
+        objectives: [OBJ-32.1-4, OBJ-32.1-1]
+        prompt: >-
+          כאשר חללית בין-כוכבית נעה מ-$r_1 = 1.0\,\mathrm{AU}$ אל $r_2 = 2.0\,\mathrm{AU}$ (מכפילה את מרחקה מן השמש), כיצד משתנים עוצמת קרינת השמש $I$ ומשרעת השדה החשמלי המרבית $E_0$ של אור השמש?
+        choices:
+          - text: >-
+              $I$ יורדת פי **$4$** ($I \propto 1/r^2$), בעוד $E_0$ יורדת פי **$2$** ($E_0 \propto 1/r$).
+            correct: true
+            feedback: >-
+              נכון! שימור השטף דרך כדורים קונצנטריים בשטח $4\pi r^2$ כופה $I(r) = L_\odot/(4\pi r^2) \propto 1/r^2$, ומכיוון ש-$I = \tfrac12 c\varepsilon_0 E_0^2 \propto E_0^2$, הוצאת שורש נותנת $E_0(r) \propto 1/r$!
+          - text: >-
+              הן $I$ והן $E_0$ יורדות פי **$4$**, משום שעוצמת הקרינה יחסית באופן ליניארי למשרעת השדה $E_0$.
+            feedback: >-
+              מכיוון ש-$I \propto E_0^2$ (ריבועי, לא ליניארי!), ירידת $I$ פי $4$ מקטינה את $E_0$ פי $\sqrt{4} = 2$ ($E_0 \propto 1/r$)!
+            misconception: MC-amplitude-doubles-intensity
+          - text: >-
+              $I$ יורדת פי **$2$** ו-$E_0$ יורדת פי $\sqrt{2}$, משום שאנרגיית גל כדורי מתפשטת באופן ליניארי עם המרחק $r$.
+            feedback: >-
+              שטח פני הכדור הוא $4\pi r^2$ (יחסי ל-$r^2$, לא ל-$r$!), ולכן הכפלת $r$ מפזרת את אותה עוצמת הארה על שטח גדול פי $4$, ומקטינה את $I$ ל-$1/4$ ואת $E_0$ ל-$1/2$.
+          - text: >-
+              $I$ יורדת פי **$4$** בעוד $E_0$ נשארת ללא שינוי, משום שהריק אינו מרסן את השדה החשמלי של הגל.
+            feedback: >-
+              לריק יש אפס בליעה, אך התפשטות גאומטרית על כדור גדול פי $4$ מורידה את עוצמת הקרינה המקומית פי $4$ ולכן מקטינה את משרעת השדה $E_0 \propto \sqrt{I}$ בחצי!
+
+      - label: ב
+        type: numeric
+        points: 5
+        objectives: [OBJ-32.1-4, OBJ-32.1-1]
+        prompt: >-
+          באמצעות $L_\odot = 3.828 \times 10^{26}\,\mathrm{W}$ ו-$r_{\mathrm{E}} = 1.496 \times 10^{11}\,\mathrm{m}$, חשבו את קבוע השמש מחוץ לאטמוספירה של כדור הארץ $I_\odot = L_\odot/(4\pi r_{\mathrm{E}}^2)$ (ב-$\mathrm{W\,m^{-2}}$).
+        answer: 1361
+        unit: W/m^2
+        tolerance: 0.03
+        correctFeedback: >-
+          שטח הכדור ברדיוס $1\,\mathrm{AU}$ הוא $4\pi r_{\mathrm{E}}^2 = 4\pi(1.496 \times 10^{11}\,\mathrm{m})^2 = 2.812 \times 10^{23}\,\mathrm{m^2}$, ולכן $I_\odot = \dfrac{3.828 \times 10^{26}\,\mathrm{W}}{2.812 \times 10^{23}\,\mathrm{m^2}} = 1361\,\mathrm{W\,m^{-2}}$ (שמתוכם כ-$1000\,\mathrm{W\,m^{-2}}$ מגיעים לפני הים בצוהרי יום בהיר לאחר החזרה ובליעה באטמוספירה!).
+        wrongFeedback: >-
+          חלקו את עוצמת ההארה של השמש $L_\odot = 3.828 \times 10^{26}\,\mathrm{W}$ בשטח המעטפת הכדורית $4\pi r_{\mathrm{E}}^2$ עבור $r_{\mathrm{E}} = 1.496 \times 10^{11}\,\mathrm{m}$.
+        commonWrong:
+          - value: 17104
+            feedback: >-
+              $17{,}104\,\mathrm{W\,m^{-2}} = L_\odot/r_{\mathrm{E}}^2$ השמיט את הגורם $4\pi$ בשטח פני הכדור $4\pi r_{\mathrm{E}}^2$! חלוקה ב-$4\pi$ נותנת $1361\,\mathrm{W\,m^{-2}}$.
+          - value: 5445
+            feedback: >-
+              $5445\,\mathrm{W\,m^{-2}} = L_\odot/(\pi r_{\mathrm{E}}^2)$ חילק בשטח עיגול $\pi r^2$ במקום בשטח המעטפת הכדורית המלאה $4\pi r^2$! חלוקה ב-$4$ נותנת $1361\,\mathrm{W\,m^{-2}}$.
+          - value: 681
+            feedback: >-
+              $681\,\mathrm{W\,m^{-2}}$ כפל בגורם $\tfrac12$ מיותר! עוצמת ההארה של השמש $L_\odot$ היא **כבר** ההספק המוקרן הממוצע בזמן, ולכן $I_\odot = L_\odot/(4\pi r_{\mathrm{E}}^2) = 1361\,\mathrm{W\,m^{-2}}$.
+
+      - label: ג
+        type: open
+        points: 8
+        objectives: [OBJ-32.1-1, OBJ-32.1-4]
+        prompt: >-
+          (1) יישמו את הצורה האינטגרלית המתמידה של משפט פוינטינג ($\oint_S \langle\mathbf{S}\rangle\cdot\mathrm{d}\mathbf{A} = P_{\mathrm{src}}$) על כדורים קונצנטריים המקיפים מקור איזוטרופי בהספק ממוצע $P_{\mathrm{src}}$ בריק כדי לגזור את חוק ההופכי לריבוע המרחק $I(r) = \dfrac{P_{\mathrm{src}}}{4\pi r^2}$, והוכיחו שמשרעות השדה דועכות כ-$E_0(r) \propto 1/r$ ו-$B_0(r) \propto 1/r$.
+          (2) חשבו את קבוע השמש $I_\odot$, את השדה החשמלי המרבי $E_0$ ואת השדה המגנטי המרבי $B_0$ בכדור הארץ ($r_{\mathrm{E}} = 1.00\,\mathrm{AU} = 1.496 \times 10^{11}\,\mathrm{m}$), והשתמשו בחוקי הגידול שלכם כדי לקבל את $I_{\mathrm{Mars}}$, את $E_{0,\mathrm{Mars}}$ ואת $B_{0,\mathrm{Mars}}$ במאדים ($r_{\mathrm{M}} = 1.52\,\mathrm{AU}$).
+        solution:
+          - kind: law
+            text: >-
+              במצב מתמיד ($\partial_t\langle u\rangle = 0$) מחוץ למקור בריק חסר הפסדים ($\mathbf{J} = \mathbf{0}$), אינטגרציה של $\nabla\cdot\langle\mathbf{S}\rangle = 0$ על הקליפה הכדורית בין $r_1$ ל-$r_2$ נותנת $\oint_{S(r)} \langle\mathbf{S}\rangle\cdot\mathrm{d}\mathbf{A} = P_{\mathrm{src}} = \mathrm{const}$ לכל כדור מקיף $S(r)$.
+          - kind: manipulation
+            text: >-
+              (1) **חוק ההופכי לריבוע המרחק ודעיכת שדות כ-$1/r$:**
+              מסימטריה כדורית, $\langle\mathbf{S}(\mathbf{r})\rangle = I(r)\,\hat{\mathbf{r}}$ רדיאלי ואחיד על כל כדור ברדיוס $r$ ששטחו $4\pi r^2$:
+              $\oint_{S(r)} \langle\mathbf{S}\rangle\cdot\mathrm{d}\mathbf{A} = I(r)\,(4\pi r^2) = P_{\mathrm{src}} \implies I(r) = \dfrac{P_{\mathrm{src}}}{4\pi r^2} \propto \dfrac{1}{r^2}$.
+              בשדה הרחוק ($r \gg \lambda$), כל טלאי של חזית הגל הכדורית הוא מקומית גל מישורי המקיים $I(r) = \dfrac{1}{2} c\varepsilon_0 E_0^2(r)$ ו-$B_0(r) = E_0(r)/c$:
+              $E_0(r) = \sqrt{\dfrac{2I(r)}{c\varepsilon_0}} = \sqrt{\dfrac{P_{\mathrm{src}}}{2\pi c\varepsilon_0}}\,\dfrac{1}{r} \propto \dfrac{1}{r}, \qquad B_0(r) = \dfrac{E_0(r)}{c} \propto \dfrac{1}{r}$.
+          - kind: substitution
+            text: >-
+              (2) **כדור הארץ ($r_{\mathrm{E}} = 1.00\,\mathrm{AU} = 1.496 \times 10^{11}\,\mathrm{m}$, $L_\odot = 3.828 \times 10^{26}\,\mathrm{W}$):**
+              - $I_\odot = \dfrac{3.828 \times 10^{26}}{4\pi(1.496 \times 10^{11})^2} = 1361\,\mathrm{W\,m^{-2}}$;
+              - $E_{0,\mathrm{E}} = \sqrt{\dfrac{2(1361)}{(2.998 \times 10^8)(8.854 \times 10^{-12})}} = \sqrt{1.025 \times 10^6} = 1013\,\mathrm{V\,m^{-1}}$;
+              - $B_{0,\mathrm{E}} = \dfrac{1013}{2.998 \times 10^8} = 3.38 \times 10^{-6}\,\mathrm{T} = 3.38\,\mu\mathrm{T}$.
+              **מאדים ($r_{\mathrm{M}} = 1.52\,\mathrm{AU}$, $(r_{\mathrm{M}}/r_{\mathrm{E}})^2 = 2.310$):**
+              - $I_{\mathrm{Mars}} = \dfrac{1361}{(1.52)^2} = 589\,\mathrm{W\,m^{-2}}$ ($43\%$ מקבוע השמש של כדור הארץ!);
+              - $E_{0,\mathrm{Mars}} = \dfrac{1013}{1.52} = 666\,\mathrm{V\,m^{-1}}$;
+              - $B_{0,\mathrm{Mars}} = \dfrac{3.38\,\mu\mathrm{T}}{1.52} = 2.22\,\mu\mathrm{T}$.
+          - kind: result
+            text: >-
+              (1) $I(r) = P_{\mathrm{src}}/(4\pi r^2) \propto 1/r^2$ ו-$E_0(r), B_0(r) \propto 1/r$; (2) כדור הארץ: $I_\odot = 1361\,\mathrm{W\,m^{-2}}$, $E_0 = 1013\,\mathrm{V\,m^{-1}}$, $B_0 = 3.38\,\mu\mathrm{T}$; מאדים ($1.52\,\mathrm{AU}$): $I = 589\,\mathrm{W\,m^{-2}}$, $E_0 = 666\,\mathrm{V\,m^{-1}}$, $B_0 = 2.22\,\mu\mathrm{T}$.
+        rubric:
+          - text: >-
+              גוזר $I(r) = P_{\mathrm{src}}/(4\pi r^2)$ משימור שטף פוינטינג כדורי ומסיק $E_0(r), B_0(r) \propto 1/r$.
+            weight: 3
+          - text: >-
+              מחשב במדויק את קבוע השמש ומשרעות השדות בכדור הארץ ($I_\odot = 1361\,\mathrm{W\,m^{-2}}$, $E_0 = 1013\,\mathrm{V\,m^{-1}}$, $B_0 = 3.38\,\mu\mathrm{T}$).
+            weight: 3
+          - text: >-
+              ממיר בצורה נקייה למאדים ב-$1.52\,\mathrm{AU}$ ($I = 589\,\mathrm{W\,m^{-2}}$, $E_0 = 666\,\mathrm{V\,m^{-1}}$, $B_0 = 2.22\,\mu\mathrm{T}$).
+            weight: 2
+
+      - label: ד
+        type: open
+        points: 8
+        objectives: [OBJ-32.1-4, OBJ-32.1-2]
+        prompt: >-
+          (1) בתווך שקוף לא-מגנטי ($\mu = \mu_0$, $\varepsilon = n^2\varepsilon_0$, מהירות גל $v = c/n$, נעילת משרעות $B_0 = E_0/v = n E_0/c$), גזרו את $I = \dfrac{1}{2} c\varepsilon_0 n E_0^2$ מתוך $\mathbf{S} = (\mathbf{E}\times\mathbf{B})/\mu_0$ (ואמתו שחלוקה שווה של אנרגיה $u_E = \tfrac12\varepsilon E^2 = u_B = B^2/(2\mu_0)$ עדיין מתקיימת!). מכאן הוכיחו שעבור אלומה הנכנסת לתווך ב**עוצמת קרינה קבועה $I$** (למשל דרך ציפוי אנטי-החזרה), השדות משתנים כ-$E_0(n) = E_{0,\mathrm{vac}}\,n^{-1/2}$ ו-$B_0(n) = B_{0,\mathrm{vac}}\,n^{+1/2}$, וחשבו את שניהם בתוך מים ($n = 1.33$) ובתוך יהלום ($n = 2.42$) עבור $I = 1000\,\mathrm{W\,m^{-2}}$ ($E_{0,\mathrm{vac}} = 868\,\mathrm{V\,m^{-1}}$, $B_{0,\mathrm{vac}} = 2.90\,\mu\mathrm{T}$).
+          (2) **שתי בדיקות גבולות:** נתחו את (1) גבול הריק $n \to 1$ ואת (2) גבול מקדם השבירה הגבוה $n \gg 1$ ב-$I$ קבועה, והראו שהמכפלה $E_0(n) B_0(n) = 2\mu_0 I$ נשארת שמורה במדויק בעוד צפיפות האנרגיה הממוצעת $\langle u\rangle = I/v = n I/c$ גדלה ליניארית עם $n$.
+        solution:
+          - kind: law
+            text: >-
+              בתווך שקוף לא-מגנטי ($\mu = \mu_0$, $\varepsilon = n^2\varepsilon_0$), מהירות הגל היא $v = c/n$, חוק פאראדיי נועל $B = E/v = n E/c$, צפיפות האנרגיה היא $u = \tfrac12\varepsilon E^2 + B^2/(2\mu_0)$, ו-$\mathbf{S} = (\mathbf{E}\times\mathbf{B})/\mu_0$.
+          - kind: manipulation
+            text: >-
+              (1) **עוצמת קרינה, חלוקה שווה ושינוי שדות בכניסה לתווך:**
+              הצבת $B = n E/c$ ו-$1/(\mu_0 c) = c\varepsilon_0$ ב-$|\mathbf{S}| = EB/\mu_0$:
+              $|\mathbf{S}| = \dfrac{E(n E/c)}{\mu_0} = c\varepsilon_0 n E^2 \implies I = \langle |\mathbf{S}|\rangle = \dfrac{1}{2} c\varepsilon_0 n E_0^2$.
+              בדיקת חלוקה שווה: $u_B = \dfrac{B^2}{2\mu_0} = \dfrac{n^2 E^2}{2\mu_0 c^2} = \dfrac{1}{2} n^2\varepsilon_0 E^2 = \dfrac{1}{2}\varepsilon E^2 = u_E$ (עדיין ⁦50–50⁩ מדויק!), כך ש-$u = n^2\varepsilon_0 E^2$ ו-$|\mathbf{S}| = (c/n)u = v u$!
+              שמירה על עוצמת קרינה קבועה $I = \tfrac12 c\varepsilon_0 E_{0,\mathrm{vac}}^2 = \tfrac12 c\varepsilon_0 n E_0^2(n)$ לרוחב הממשק המצופה:
+              $E_0(n) = \dfrac{E_{0,\mathrm{vac}}}{\sqrt{n}} = E_{0,\mathrm{vac}}\,n^{-1/2}, \qquad B_0(n) = \dfrac{n E_0(n)}{c} = \sqrt{n}\,\dfrac{E_{0,\mathrm{vac}}}{c} = B_{0,\mathrm{vac}}\,n^{+1/2}$!
+          - kind: substitution
+            text: >-
+              עבור $I = 1000\,\mathrm{W\,m^{-2}}$ ($E_{0,\mathrm{vac}} = 868\,\mathrm{V\,m^{-1}}$, $B_{0,\mathrm{vac}} = 2.90\,\mu\mathrm{T}$):
+              - **מים ($n = 1.33$, $\sqrt{n} = 1.153$):**
+                $E_0 = \dfrac{868}{1.153} = 753\,\mathrm{V\,m^{-1}}$, $\;B_0 = 2.90(1.153) = 3.34\,\mu\mathrm{T}$;
+              - **יהלום ($n = 2.42$, $\sqrt{n} = 1.556$):**
+                $E_0 = \dfrac{868}{1.556} = 558\,\mathrm{V\,m^{-1}}$, $\;B_0 = 2.895(1.556) = 4.50\,\mu\mathrm{T}$.
+          - kind: limit
+            text: >-
+              (2) **גבול (1) גבול הריק ($n \to 1$):**
+              $n^{-1/2} \to 1$ ו-$n^{+1/2} \to 1$, המשחזרים זהותית $E_0 \to E_{0,\mathrm{vac}}$, $B_0 \to B_{0,\mathrm{vac}}$, $I \to \tfrac12 c\varepsilon_0 E_{0,\mathrm{vac}}^2$ ו-$\langle u\rangle \to I/c$!
+              **גבול (2) גבול מקדם השבירה הגבוה ($n \gg 1$ ב-$I$ קבועה):**
+              $E_0(n) \propto n^{-1/2} \to 0$ מתכווץ ואילו $B_0(n) \propto n^{+1/2} \to \infty$ גדל, אך מכפלתם $E_0(n) B_0(n) = E_{0,\mathrm{vac}} B_{0,\mathrm{vac}} = 2\mu_0 I$ נשארת **שמורה במדויק** (כך ששטף פוינטינג הממוצע $I = E_0 B_0/(2\mu_0)$ נשמר!). בו בזמן, צפיפות האנרגיה הממוצעת $\langle u\rangle = \dfrac{I}{v} = \dfrac{n I}{c}$ גדלה ליניארית עם $n$: מכיוון שהאור מואט פי $n$, אותו זרם הספק דוחס פי $n$ יותר אנרגיה בכל מטר מעוקב של הגביש!
+          - kind: result
+            text: >-
+              (1) $I = \tfrac12 c\varepsilon_0 n E_0^2$, $u_E = u_B$, $E_0(n) = E_{0,\mathrm{vac}}n^{-1/2}$, $B_0(n) = B_{0,\mathrm{vac}}n^{1/2}$ (מים: $753\,\mathrm{V\,m^{-1}}$, $3.34\,\mu\mathrm{T}$; יהלום: $558\,\mathrm{V\,m^{-1}}$, $4.50\,\mu\mathrm{T}$); (2) $n \to 1$ משחזר ריק; $n \gg 1$ שומר על $E_0 B_0 = 2\mu_0 I$ קבוע בעוד $\langle u\rangle = n I/c$ גדל ליניארית עם $n$.
+        rubric:
+          - text: >-
+              גוזר $I = \tfrac12 c\varepsilon_0 n E_0^2$, מאמת חלוקה שווה $u_E = u_B$, ומוכיח $E_0 \propto n^{-1/2}$ ו-$B_0 \propto n^{+1/2}$ ב-$I$ קבועה.
+            weight: 3
+          - text: >-
+              מחשב במדויק $E_0$ ו-$B_0$ בתוך מים ($753\,\mathrm{V\,m^{-1}}$, $3.34\,\mu\mathrm{T}$) ובתוך יהלום ($558\,\mathrm{V\,m^{-1}}$, $4.50\,\mu\mathrm{T}$).
+            weight: 2
+          - text: >-
+              מנתח בצורה נקייה את הגבולות $n \to 1$ ו-$n \gg 1$, ומסביר מדוע $E_0 B_0 = 2\mu_0 I$ נשמר בעוד $\langle u\rangle = n I/c$ גדל עם $n$.
+            weight: 3
+
+  - id: Q-32-bagrut-4
+    type: bagrut
+    level: bagrut
+    title: >-
+      הנעת מפרש שמש במרחק ⁦1 AU⁩: לחץ קרינה, ניווט מוטה וגבולות פיזיקליים
+    prompt: >-
+      לוויין זעיר קל-משקל שמסתו הכוללת $m = 5.0\,\mathrm{kg}$ פורש מפרש שמש שטוח בשטח $A = 32\,\mathrm{m^2}$ ובעל החזרה ראיית מתכווננת $R \in [0, 1]$ במרחק $1\,\mathrm{AU}$ מן השמש, שבו קבוע השמש הוא $I = 1361\,\mathrm{W\,m^{-2}}$ (קחו $c = 2.998 \times 10^8\,\mathrm{m\,s^{-1}}$ ו-$1\,\mathrm{day} = 86{,}400\,\mathrm{s}$). גלים אלקטרומגנטיים בריק נושאים צפיפות תנע $\mathbf{g} = \mathbf{S}/c^2$ (כך שאנרגיה $U$ המתקדמת לאורך $\hat{\mathbf{k}}$ נושאת תנע $\mathbf{p} = (U/c)\,\hat{\mathbf{k}}$).
+    parts:
+      - label: א
+        type: mc
+        points: 4
+        objectives: [OBJ-32.1-5]
+        prompt: >-
+          כדי למקסם את הדחף החזיתי של מפרש השמש במרחק $1\,\mathrm{AU}$, האם על המהנדסים לצפות את המפרש בשחור מט ($R = 0$) או ביריעת מראה מבהיקה של מיילר מצופה אלומיניום ($R = 1$), ומדוע?
+        choices:
+          - text: >-
+              **מראה מבהיקה ($R = 1$)** — היפוך תנע האור הנכנס מעביר מתקף כפול מבליעתו, ומכפיל את לחץ הקרינה מ-$I/c$ אל $2I/c$.
+            correct: true
+            feedback: >-
+              נכון! בליעת אור שמש עוצרת תנע $p = U/c$ ($P_{\mathrm{rad}} = I/c$), ואילו החזרתו הופכת $+p \to -p$ לשינוי כולל $2p$ ($P_{\mathrm{rad}} = 2I/c$), וכך מכפילה את הדחף על המפרש!
+          - text: >-
+              **שחור מט ($R = 0$)** — בליעת האור מעבירה את תנעו למפרש, ואילו מראה מחזירה את האור החוצה ואינה חשה כמעט דחיפה.
+            feedback: >-
+              הפוך לגמרי! כדי להחזיר את האור לאחור, המראה חייבת לדחוף את הגל לאחור בכוח $2IA/c$ — ולפי החוק השלישי של ניוטון, הגל דוחף את המראה קדימה בכוח **כפול** מזה של בולע!
+            misconception: MC-mirror-same-pressure-as-absorber
+          - text: >-
+              שני הציפויים פועלים באופן זהה — שני המשטחים קולטים אותו הספק שמש $IA$, ולכן שניהם חשים לחץ קרינה $I/c$.
+            feedback: >-
+              ההספק הנקלט זהה, **אך** התנע היוצא שונה: $0$ עבור הבולע לעומת $-IA/c$ (לאחור) עבור המראה, מה שנותן $P_{\mathrm{mir}} = 2I/c = 2 P_{\mathrm{abs}}$!
+            misconception: MC-mirror-same-pressure-as-absorber
+          - text: >-
+              **מראה מבהיקה ($R = 1$)**, משום שההחזרה מגדילה את לחץ הקרינה פי ארבעה אל $4I/c$.
+            feedback: >-
+              החזרה מכפילה פי שניים (לעולם לא פי ארבעה!) את העברת התנע: $P_{\mathrm{rad}} = (1 + R)I/c$ נותן $2I/c$ עבור $R = 1$.
+
+      - label: ב
+        type: numeric
+        points: 5
+        objectives: [OBJ-32.1-5]
+        prompt: >-
+          עם מפרש מראה מחזיר מושלם ($R = 1$) הפונה חזיתית אל השמש ($\theta = 0^\circ$), איזו תוספת מהירות $\Delta v_{\mathrm{day}}$ (ב-$\mathrm{m\,s^{-1}}$) צוברת החללית ($m = 5.0\,\mathrm{kg}$, $A = 32\,\mathrm{m^2}$) במשך יממת ארץ אחת שלמה ($86{,}400\,\mathrm{s}$) בחלל העמוק (בהזנחת כבידה)?
+        answer: 5.02
+        unit: m/s
+        tolerance: 0.03
+        correctFeedback: >-
+          דחף המראה הוא $F = \dfrac{2IA}{c} = \dfrac{2(1361\,\mathrm{W\,m^{-2}})(32\,\mathrm{m^2})}{2.998 \times 10^8\,\mathrm{m\,s^{-1}}} = 2.906 \times 10^{-4}\,\mathrm{N} = 0.291\,\mathrm{mN}$, הנותן תאוצה $a = F/m = 5.81 \times 10^{-5}\,\mathrm{m\,s^{-2}}$ ותוספת מהירות יומית $\Delta v_{\mathrm{day}} = a(86{,}400\,\mathrm{s}) = 5.02\,\mathrm{m\,s^{-1}}$ — עדינה, אך רציפה ונטולת דלק, המצטברת ליותר מ-$1.8\,\mathrm{km\,s^{-1}}$ בשנה!
+        wrongFeedback: >-
+          חשבו את כוח המראה $F = 2IA/c$, חלקו במסת החללית $m = 5.0\,\mathrm{kg}$ למציאת התאוצה $a$, וכפלו ב-$86{,}400\,\mathrm{s}$.
+        commonWrong:
+          - value: 2.51
+            feedback: >-
+              $2.51\,\mathrm{m\,s^{-1}}$ השתמש בלחץ של בולע טהור $I/c$ במקום בלחץ של מראה מושלמת $2I/c$! הכפלה נותנת $5.02\,\mathrm{m\,s^{-1}}$.
+            misconception: MC-mirror-same-pressure-as-absorber
+          - value: 0.209
+            feedback: >-
+              $0.209\,\mathrm{m\,s^{-1}}$ כפל ב-$3600\,\mathrm{s}$ (שעה אחת) במקום ב-$86{,}400\,\mathrm{s}$ (יממה אחת)! כפל ב-$24$ נותן $5.02\,\mathrm{m\,s^{-1}}$.
+          - value: 25.1
+            feedback: >-
+              $25.1$ שכח לחלק את הכוח $F$ במסת החללית $m = 5.0\,\mathrm{kg}$! חלוקה ב-$5.0$ נותנת $5.02\,\mathrm{m\,s^{-1}}$.
+
+      - label: ג
+        type: open
+        points: 8
+        objectives: [OBJ-32.1-5]
+        prompt: >-
+          (1) החל מצפיפות התנע בריק $\mathbf{g} = \mathbf{S}/c^2$, גזרו את לחץ הקרינה בפגיעה ניצבת $P_{\mathrm{rad}} = \dfrac{(1 + R)I}{c}$ על משטח שטוח בעל החזרה $R$ (וחלק נבלע $1 - R$), ואמתו בניתוח ממדי ש-$[I/c] = \mathrm{Pa}$.
+          (2) כעת הטו את המפרש כך שווקטור היחידה הניצב שלו $\hat{\mathbf{n}}$ יוצר זווית $\theta$ עם כיוון התקדמות אור השמש $\hat{\mathbf{k}}$ ($\cos\theta = \hat{\mathbf{k}}\cdot\hat{\mathbf{n}} \ge 0$). הוכיחו שלחץ הקרינה ה**ניצב** הוא $P_n(\theta) = \dfrac{(1 + R)I}{c}\cos^2\theta$ (והסבירו את שני המקורות הפיזיקליים הנפרדים של שני גורמי $\cos\theta$!) ושלחץ הגזירה ה**משיקי** לאורך פני המפרש הוא $P_t(\theta) = \dfrac{(1 - R)I}{c}\cos\theta\sin\theta$.
+          (3) עבור החללית שלנו ($A = 32\,\mathrm{m^2}$, $m = 5.0\,\mathrm{kg}$) במרחק $1\,\mathrm{AU}$ ($I = 1361\,\mathrm{W\,m^{-2}}$), חשבו את הכוח הניצב $F_n$, התאוצה $a_n$ ותוספת המהירות היומית $\Delta v_{\mathrm{day}}$ בשלוש תצורות: (1) מראה חזיתית ($R = 1, \theta = 0^\circ$), (2) בולע שחור חזיתי ($R = 0, \theta = 0^\circ$) ו-(3) מראה מוטה ב-$\theta = 45^\circ$ ($R = 1, \theta = 45^\circ$).
+        solution:
+          - kind: law
+            text: >-
+              בזמן $\Delta t$, גל מישורי בעוצמת קרינה $I$ גורף עמוד באורך $c\,\Delta t$ הנושא אנרגיה $\Delta U = I A_\perp\,\Delta t$ ותנע $\Delta\mathbf{p} = \mathbf{g}(A_\perp c\,\Delta t) = \dfrac{I A_\perp\,\Delta t}{c}\,\hat{\mathbf{k}}$ אל שטח חתך היטל האלומה $A_\perp$.
+          - kind: manipulation
+            text: >-
+              (1) **פגיעה ניצבת ($\theta = 0$, $A_\perp = A$):**
+              בזמן $\Delta t$, האלומה הנכנסת מספקת תנע $p_{\mathrm{in}} = \dfrac{IA\,\Delta t}{c}$ בכיוון $+\hat{\mathbf{n}}$. חלק $1 - R$ נבלע (תנע סופי $0$) וחלק $R$ מוחזר לאחור (תנע סופי $-R p_{\mathrm{in}}$ לאורך $+\hat{\mathbf{n}}$). משימור התנע, התנע המועבר למשטח הוא:
+              $\Delta p_{\mathrm{surf}} = p_{\mathrm{in}} - (-R p_{\mathrm{in}}) = (1 + R)\dfrac{IA\,\Delta t}{c} \implies P_{\mathrm{rad}} = \dfrac{\Delta p_{\mathrm{surf}}}{A\,\Delta t} = \dfrac{(1 + R)I}{c}$.
+              (2) **מפרש מוטה בזווית פגיעה $\theta$:**
+              נפרק את $\hat{\mathbf{k}} = \cos\theta\,\hat{\mathbf{n}} + \sin\theta\,\hat{\mathbf{t}}$ (וקטורי יחידה ניצב ומשיקי).
+              - **$\cos\theta$ ראשון (היטל גאומטרי):** המפרש המוטה קולט חתך אלומה צר יותר $A_\perp = A\cos\theta$, המקטין את קצב התנע הנכנס ל-$\dfrac{\mathrm{d}\mathbf{p}_{\mathrm{in}}}{\mathrm{d}t} = \dfrac{IA\cos\theta}{c}(\cos\theta\,\hat{\mathbf{n}} + \sin\theta\,\hat{\mathbf{t}})$.
+              - **$\cos\theta$ שני (היטל תנע ניצב והחזרה ראיית):** החלק המוחזר $R$ ניתז בהחזרה ראיית בכיוון יוצא $\hat{\mathbf{k}}_{\mathrm{ref}} = -\cos\theta\,\hat{\mathbf{n}} + \sin\theta\,\hat{\mathbf{t}}$ (הופך את הרכיב הניצב ושומר על הרכיב המשיקי ללא שינוי!).
+              חיסור קצב התנע היוצא מן הנכנס נותן את הכוח על המפרש:
+              - רכיב ניצב: $F_n = \dfrac{IA\cos\theta}{c}[\cos\theta - (-R\cos\theta)] = \dfrac{(1 + R)IA}{c}\cos^2\theta \implies P_n(\theta) = \dfrac{(1 + R)I}{c}\cos^2\theta$;
+              - רכיב משיקי: $F_t = \dfrac{IA\cos\theta}{c}[\sin\theta - R\sin\theta] = \dfrac{(1 - R)IA}{c}\cos\theta\sin\theta \implies P_t(\theta) = \dfrac{(1 - R)I}{c}\cos\theta\sin\theta$!
+          - kind: units
+            text: >-
+              $\left[\dfrac{I}{c}\right] = \dfrac{\mathrm{W\,m^{-2}}}{\mathrm{m\,s^{-1}}} = \dfrac{\mathrm{J\,s^{-1}\,m^{-2}}}{\mathrm{m\,s^{-1}}} = \dfrac{\mathrm{N\,m}}{\mathrm{m^3}} = \mathrm{N\,m^{-2}} = \mathrm{Pa}$!
+          - kind: substitution
+            text: >-
+              (3) עם $I = 1361\,\mathrm{W\,m^{-2}}$, $A = 32\,\mathrm{m^2}$, $m = 5.0\,\mathrm{kg}$, $c = 2.998 \times 10^8\,\mathrm{m\,s^{-1}}$ ($IA/c = 0.1453\,\mathrm{mN}$):
+              - **(1) מראה חזיתית ($R = 1, \theta = 0^\circ$):** $F_n = 2(0.1453) = 0.291\,\mathrm{mN}$, $a_n = 5.81 \times 10^{-5}\,\mathrm{m\,s^{-2}}$, $\Delta v_{\mathrm{day}} = 5.02\,\mathrm{m\,s^{-1}}$;
+              - **(2) בולע שחור חזיתי ($R = 0, \theta = 0^\circ$):** $F_n = 0.145\,\mathrm{mN}$, $a_n = 2.91 \times 10^{-5}\,\mathrm{m\,s^{-2}}$, $\Delta v_{\mathrm{day}} = 2.51\,\mathrm{m\,s^{-1}}$;
+              - **(3) מראה ב-$\theta = 45^\circ$ ($R = 1, \cos^2 45^\circ = 0.500$, $P_t = 0$):** $F_n = (0.2906)(0.500) = 0.145\,\mathrm{mN}$ (ניצב בלבד, מוטה ב-$45^\circ$ מקו השמש!), $a_n = 2.91 \times 10^{-5}\,\mathrm{m\,s^{-2}}$, $\Delta v_{\mathrm{day}} = 2.51\,\mathrm{m\,s^{-1}}$.
+          - kind: result
+            text: >-
+              (1) $P_{\mathrm{rad}} = (1 + R)I/c$ ($[I/c] = \mathrm{Pa}$); (2) $P_n(\theta) = \dfrac{(1 + R)I}{c}\cos^2\theta$ ו-$P_t(\theta) = \dfrac{(1 - R)I}{c}\cos\theta\sin\theta$; (3) (1) $0.291\,\mathrm{mN}$, $5.02\,\mathrm{m\,s^{-1}}$ ליממה; (2) $0.145\,\mathrm{mN}$, $2.51\,\mathrm{m\,s^{-1}}$ ליממה; (3) $0.145\,\mathrm{mN}$ (לאורך $\hat{\mathbf{n}}$ ב-$45^\circ$), $2.51\,\mathrm{m\,s^{-1}}$ ליממה.
+        rubric:
+          - text: >-
+              גוזר $P_{\mathrm{rad}} = (1 + R)I/c$ מתוך $\mathbf{g} = \mathbf{S}/c^2$ ומאמת בניתוח ממדי $[I/c] = \mathrm{Pa}$.
+            weight: 2
+          - text: >-
+              מוכיח $P_n(\theta) = \dfrac{(1 + R)I}{c}\cos^2\theta$ ו-$P_t(\theta) = \dfrac{(1 - R)I}{c}\cos\theta\sin\theta$, ומבחין בבהירות בין שני המקורות הפיזיקליים של $\cos^2\theta$.
+            weight: 3
+          - text: >-
+              מחשב במדויק $F_n$, $a_n$ ו-$\Delta v_{\mathrm{day}}$ עבור כל שלוש התצורות (מראה חזיתית, בולע ומראה ב-$45^\circ$).
+            weight: 3
+
+      - label: ד
+        type: open
+        points: 8
+        objectives: [OBJ-32.1-5]
+        prompt: >-
+          (1) **אופטימיזציית ניווט מסלולי:** עבור מפרש מחזיר מושלם ($R = 1$) המוטה בזווית $\theta$ מקו השמש, מתקיים $P_t = 0$, כך שהכוח הכולל $\mathbf{F} = F_n(\theta)\,\hat{\mathbf{n}}$ מצביע אך ורק לאורך האנך למפרש. הראו שרכיב הדחף הרוחבי שלו הניצב לקו השמש (הדרוש להגבהת מסלול או להנמכתו!) הוא $F_\perp(\theta) = \dfrac{2IA}{c}\cos^2\theta\sin\theta$, מקסמו את $F_\perp(\theta)$ לפי $\theta$ למציאת זווית הניווט המיטבית המדויקת $\theta^*$, וחשבו את $F_{\perp,\max}$ עבור מפרש ה-$32\,\mathrm{m^2}$ שלנו במרחק $1\,\mathrm{AU}$.
+          (2) **שלוש בדיקות גבולות ($R \to 0$, $R \to 1$, $\theta \to 90^\circ$):** בדקו את $P_n(\theta) = \dfrac{(1 + R)I}{c}\cos^2\theta$ ואת $P_t(\theta) = \dfrac{(1 - R)I}{c}\cos\theta\sin\theta$ בכל שלושת הגבולות, והסבירו פיזיקלית מדוע מפרש שחור ($R \to 0$) לעולם אינו יכול לנווט הצדה ואילו מפרש המופנה על צדו ($\theta \to 90^\circ$) מכבה לחלוטין את הדחף הסולארי.
+        solution:
+          - kind: law
+            text: >-
+              עבור מראה מושלמת ($R = 1$), הכוח $\mathbf{F} = \dfrac{2IA}{c}\cos^2\theta\,\hat{\mathbf{n}}$ יוצר זווית $\theta$ עם קו השמש הרדיאלי $\hat{\mathbf{k}}$, ולכן רכיבו הניצב ל-$\hat{\mathbf{k}}$ הוא $F_\perp(\theta) = F_n(\theta)\sin\theta$.
+          - kind: manipulation
+            text: >-
+              (1) **מקסום דחף הניווט הרוחבי:**
+              $F_\perp(\theta) = F_0\cos^2\theta\sin\theta$, כאשר $F_0 \equiv \dfrac{2IA}{c} = 0.2906\,\mathrm{mN}$.
+              גזירה לפי $\theta$ והשוואה לאפס $\dfrac{\mathrm{d}F_\perp}{\mathrm{d}\theta} = 0$:
+              $\dfrac{\mathrm{d}}{\mathrm{d}\theta}(\cos^2\theta\sin\theta) = -2\cos\theta\sin^2\theta + \cos^3\theta = \cos\theta(\cos^2\theta - 2\sin^2\theta) = 0$.
+              עבור $0 < \theta < 90^\circ$ ($\cos\theta > 0$):
+              $\tan^2\theta^* = \dfrac{1}{2} \implies \theta^* = \arctan\!\left(\dfrac{1}{\sqrt{2}}\right) = \arcsin\!\left(\dfrac{1}{\sqrt{3}}\right) = 35.26^\circ \approx 35.3^\circ$!
+              ב-$\theta^*$: $\sin\theta^* = \dfrac{1}{\sqrt{3}}$ ו-$\cos^2\theta^* = \dfrac{2}{3}$, הנותנים את גורם הניווט המרבי $\cos^2\theta^*\sin\theta^* = \dfrac{2}{3\sqrt{3}} = 0.3849$.
+          - kind: substitution
+            text: >-
+              עבור מפרש ה-$32\,\mathrm{m^2}$ שלנו במרחק $1\,\mathrm{AU}$ ($F_0 = 0.2906\,\mathrm{mN}$):
+              $F_{\perp,\max} = (0.2906\,\mathrm{mN})\left(\dfrac{2}{3\sqrt{3}}\right) = (0.2906)(0.3849) = 0.112\,\mathrm{mN}$!
+          - kind: limit
+            text: >-
+              (2) **שלושה גבולות פיזיקליים:**
+              - **בולע מושלם ($R \to 0$):** $P_n = (I/c)\cos^2\theta$ ו-$P_t = (I/c)\cos\theta\sin\theta$. חיבור הווקטור מחדש $\mathbf{F} = A(P_n\hat{\mathbf{n}} + P_t\hat{\mathbf{t}}) = \dfrac{IA\cos\theta}{c}(\cos\theta\,\hat{\mathbf{n}} + \sin\theta\,\hat{\mathbf{t}}) = \dfrac{IA\cos\theta}{c}\,\hat{\mathbf{k}}$ מצביע **רדיאלית החוצה לאורך קו השמש בלבד** לכל $\theta$! למפרש שחור יש **אפס** דחף רוחבי ($F_\perp = 0$) והוא אינו יכול לנווט או להסתחרר פנימה אל נוגה או כוכב חמה!
+              - **מראה מושלמת ($R \to 1$):** $P_t \to 0$ זהותית ו-$P_n \to (2I/c)\cos^2\theta$, מה שמכוון את מלוא הכוח לאורך **האנך למפרש** $\hat{\mathbf{n}}$ — הן מכפיל את הדחף החזיתי והן מאפשר ניווט מסלולי אמיתי ($F_\perp > 0$)!
+              - **גבול הליחוך על הצד ($\theta \to 90^\circ$):** $\cos\theta \to 0 \implies P_n \to 0$ (ריבועית כ-$\cos^2\theta$) ו-$P_t \to 0$ (ליניארית כ-$\cos\theta$). מפרש המופנה על צדו קולט אפס שטח אלומה ומעביר אפס תנע ניצב, ומשמש כ״מתג כיבוי״ של מפרש השמש בשלבי שיוט!
+          - kind: result
+            text: >-
+              (1) זווית הניווט המיטבית $\theta^* = \arctan(1/\sqrt{2}) = 35.3^\circ$, הנותנת $F_{\perp,\max} = \dfrac{2}{3\sqrt{3}}\,\dfrac{2IA}{c} = 0.112\,\mathrm{mN}$; (2) $R \to 0$ נותן כוח רדיאלי בלבד $\dfrac{IA\cos\theta}{c}\hat{\mathbf{k}}$ (אפס ניווט); $R \to 1$ נותן כוח ניצב בלבד $\dfrac{2IA}{c}\cos^2\theta\,\hat{\mathbf{n}}$; $\theta \to 90^\circ$ מאפס בצורה חלקה את כל הדחף ($P_n, P_t \to 0$).
+        rubric:
+          - text: >-
+              בונה $F_\perp(\theta) = (2IA/c)\cos^2\theta\sin\theta$, גוזר לקבלת $\theta^* = \arctan(1/\sqrt{2}) = 35.3^\circ$ ומחשב $F_{\perp,\max} = 0.112\,\mathrm{mN}$.
+            weight: 3
+          - text: >-
+              בודק $R \to 0$ (מחבר את $P_n$ ואת $P_t$ להוכחה שהכוח רדיאלי בלבד ללא ניווט) ו-$R \to 1$ ($P_t = 0$, כוח ניצב בלבד).
+            weight: 3
+          - text: >-
+              בודק $\theta \to 90^\circ$ ($P_n, P_t \to 0$) ומפרש הפניה על הצד כמתג כיבוי לדחף.
+            weight: 2

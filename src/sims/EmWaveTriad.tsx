@@ -1,6 +1,6 @@
 /**
  * 3-D right-handed electromagnetic plane-wave triad (E, B, k) and synchronized on-/off-axis
- * probe oscilloscope (lesson 14.1, figure fig-14-1a).
+ * probe oscilloscope (lesson 31.1, figure fig-31-1a).
  *
  * Physics:
  * - Vacuum plane wave propagating along +z:
@@ -34,7 +34,7 @@ export interface EmWaveTriadProps {
   tasks?: EmWaveTriadTaskId[];
 }
 
-const DEFAULT_FIG_ID = 'fig-14-1a';
+const DEFAULT_FIG_ID = 'fig-31-1a';
 
 // Physical vacuum plane wave parameters (lambda = 1.0 m)
 const LAMBDA = 1.0; // m

@@ -1,0 +1,51 @@
+---
+lang: en
+chapter: 32
+title: 'Module 32 in one page: electromagnetic energy, irradiance, and the Poynting vector'
+---
+
+## The big idea
+
+Electromagnetic energy travels through empty space stored inside the fields themselves — half electric ($u_E = \frac{1}{2}\varepsilon_0 E^2$) and half magnetic ($u_B = B^2/(2\mu_0)$) in exact pointwise equipartition for a travelling plane wave — streaming along $\hat{\mathbf{k}}$ at $c$ according to Poynting’s theorem $\partial_t u + \nabla\cdot\mathbf{S} = 0$ with $\mathbf{S} = (\mathbf{E}\times\mathbf{B})/\mu_0$. Because $|\mathbf{S}|$ pulses at $2\omega \sim 10^{15}\,\mathrm{Hz}$, every optical detector time-averages over many cycles via the **workhorse identity** $\langle\cos^2(kz - \omega t)\rangle = \frac{1}{2}$ to record irradiance $I = \frac{1}{2} c\varepsilon_0 E_0^2 = E_0^2/(2 Z_0)$ in vacuum (and $\frac{1}{2} c\varepsilon_0 n E_0^2$ in a lossless medium of index $n$): doubling $E_0$ doubles $B_0 = E_0/c$ too and quadruples $I$. The same fields also carry linear momentum density $\mathbf{g} = \mathbf{S}/c^2$ and exert normal-incidence radiation pressure $P_{\mathrm{rad}} = (1 + R)I/c$ — twice as strong on a mirror ($R = 1$) as on an absorber ($R = 0$).
+
+## What to remember
+
+<Formula tex="\frac{\partial u}{\partial t} + \nabla\cdot\mathbf{S} = 0, \qquad u = \frac{1}{2}\varepsilon_0 E^2 + \frac{1}{2\mu_0}B^2, \qquad \mathbf{S} = \frac{1}{\mu_0}\mathbf{E}\times\mathbf{B}" label="Poynting's theorem: local conservation of electromagnetic energy in source-free space" />
+
+<Formula tex="u_E(\mathbf{r},t) = u_B(\mathbf{r},t), \qquad \mathbf{S}(\mathbf{r},t) = c\varepsilon_0 E^2\,\hat{\mathbf{k}} = c\,u(\mathbf{r},t)\,\hat{\mathbf{k}}" label="Exact pointwise equipartition and energy transport at c in a travelling vacuum plane wave" />
+
+<Formula tex="\big\langle\cos^2(kz - \omega t)\big\rangle = \frac{1}{2} \;\Longrightarrow\; I = \langle|\mathbf{S}|\rangle = \frac{1}{2}c\varepsilon_0 E_0^2 = \frac{E_0^2}{2 Z_0}" label="The workhorse identity and vacuum irradiance (Z_0 = 376.7 ohms)" />
+
+<Formula tex="I = \frac{1}{2}c\varepsilon_0 n E_0^2 = \frac{n E_0^2}{2 Z_0}, \qquad E_0 = \sqrt{\frac{2 Z_0 I}{n}}, \qquad B_0 = \frac{n E_0}{c}" label="Irradiance and field-amplitude conversion in a lossless transparent medium of real index n" />
+
+<Formula tex="\mathbf{g} = \frac{\mathbf{S}}{c^2} = \varepsilon_0(\mathbf{E}\times\mathbf{B}), \qquad |\mathbf{g}| = \frac{u}{c}" label="Electromagnetic momentum density carried by a wave in vacuum" />
+
+<Formula tex="P_{\mathrm{rad}} = (1 + R)\,\frac{I}{c}, \qquad F_{\mathrm{rad}} = (1 + R)\,\frac{I A}{c}" label="Radiation pressure and force on a surface of reflectivity R at normal incidence" />
+
+- **The $\frac{1}{2}$ that powers all of optics:** $\langle\cos^2\rangle = \frac{1}{2}$ is the origin of the prefactor in every interference and diffraction intensity formula of Modules 20–30; over $N$ optical cycles a finite detector window converges to $\frac{1}{2}$ as $O(1/N)$ (exact for every integer half-period). See <LessonLink id="32.1" anchor="derive">Poynting’s theorem and the workhorse identity</LessonLink>.
+- **Benchmark magnitudes to carry in your head:** Midday sunlight ($I = 1.00\,\mathrm{kW\,m^{-2}}$) has $E_0 = 868\,\mathrm{V\,m^{-1}}$, $B_0 = 2.90\,\mu\mathrm{T}$, and $\langle u \rangle = 3.34\,\mu\mathrm{J\,m^{-3}}$; a $5\,\mathrm{mW}$ keychain laser in a $1\,\mathrm{mm}$ spot reaches $6.37\,\mathrm{kW\,m^{-2}}$ ($E_0 = 2.19\,\mathrm{kV\,m^{-1}}$), $6.4\times$ midday sunlight per unit area. See <LessonLink id="32.1" anchor="sunlight-baseline">sunlight baseline</LessonLink>.
+- **Entering a transparent medium of index $n$:** At fixed $E_0$, irradiance increases by $n$; at fixed irradiance $I$, $E_0$ drops by $1/\sqrt{n}$ while $B_0 = n E_0/c$ rises by $\sqrt{n}$ and energy density packs $n\times$ denser to compensate for slower speed $c/n$. See <LessonLink id="32.1" anchor="index-boost">same electric field inside glass</LessonLink>.
+
+## Common mistakes
+
+- **"Doubling the electric field amplitude $E_0$ doubles the light’s irradiance."** Irradiance scales quadratically ($I \propto E_0^2$, log–log slope $2.00$): doubling $E_0$ doubles $B_0 = E_0/c$ at the same time, quadrupling $\mathbf{S} = (\mathbf{E}\times\mathbf{B})/\mu_0$ and delivering $4\times$ the irradiance. See <LessonLink id="32.1" anchor="double-e0-quadruple-i">double E0, quadruple I</LessonLink>.
+- **"Because $B_0 = E_0/c$ is tiny in tesla, the magnetic field carries almost no energy."** Comparing $\mathrm{V\,m^{-1}}$ with $\mathrm{T}$ compares different SI units. In joules per cubic metre, for a travelling plane wave $u_B = B^2/(2\mu_0) = E^2/(2\mu_0 c^2) = \frac{1}{2}\varepsilon_0 E^2 = u_E$ identically at every point and instant — an exact 50–50 split. See <LessonLink id="32.1" anchor="sunlight-baseline">live equipartition check</LessonLink>.
+- **"A mirror feels less radiation pressure than a black absorber because it bounces light away without absorbing it."** Stopping momentum delivers $p = E/c$ ($P_{\mathrm{abs}} = I/c$), whereas reversing momentum delivers $2p = 2E/c$ ($P_{\mathrm{mir}} = 2I/c$), just like a ball bouncing off a wall. A perfect mirror feels **twice** the push of a black absorber! See <LessonLink id="32.1" anchor="absorber-half-push">mirror vs absorber sail</LessonLink>.
+- **"The Crookes radiometer demonstrates radiation pressure."** In a Crookes radiometer the black vanes retreat and the silver vanes advance — spinning the *opposite* way from $P_{\mathrm{mir}} = 2 P_{\mathrm{abs}}$! It is driven by thermal creep of residual low-pressure gas, not radiation pressure. See <LessonLink id="32.1" anchor="momentum-and-pressure">radiation pressure and Crookes radiometer note</LessonLink>.
+- **Forgetting $n$ inside glass or confusing instantaneous $|\mathbf{S}|$ with irradiance $I$.** Never drop $n$ in $I = \frac{1}{2} c\varepsilon_0 n E_0^2$ when crossing a dielectric interface (Module 34), and never confuse peak $|\mathbf{S}|_{\max} = c\varepsilon_0 E_0^2$ with time-averaged $I = \frac{1}{2} c\varepsilon_0 E_0^2$.
+
+## How to solve
+
+1. **Choose the right medium formula first:** Use $I = \frac{1}{2} c\varepsilon_0 n E_0^2 = n E_0^2/(2 Z_0)$ (with $Z_0 = 376.7\,\Omega$, $n = 1$ in vacuum/air) and $B_0 = n E_0/c$; if total power $P$ and area $A$ (or isotropic sphere $4\pi r^2$) are given, compute $I = P/A$ before solving for $E_0 = \sqrt{2 Z_0 I/n}$.
+2. **Keep cycle-averaged vs. instantaneous factors of $2$ straight:** Instantaneous $u_E = u_B = \frac{1}{2}\varepsilon_0 E^2$ and $u = \varepsilon_0 E^2$; time-averaged $\langle u_E \rangle = \langle u_B \rangle = \frac{1}{4}\varepsilon_0 E_0^2 = I/(2c)$ and $\langle u \rangle = \frac{1}{2}\varepsilon_0 E_0^2 = I/c$ (in vacuum).
+3. **Check direction with the right-hand rule:** $\mathbf{S} = (\mathbf{E}\times\mathbf{B})/\mu_0$ and $\mathbf{g} = \mathbf{S}/c^2$ always point along $\hat{\mathbf{k}}$, perpendicular to both $\mathbf{E}$ and $\mathbf{B}$.
+4. **Compute radiation force from reflectivity $R$:** Evaluate $P_{\mathrm{rad}} = (1 + R)I/c$, multiply by illuminated area $A$ to get $F_{\mathrm{rad}}$, and divide by spacecraft mass $m$ for acceleration $a = F_{\mathrm{rad}}/m$ (<LessonLink id="32.1" anchor="mirror-sail-1au">solar sail at 1 AU</LessonLink>).
+5. **Run limit checks and unit checks:** Verify $n \to 1$ recovers vacuum formulas, $R = 1$ gives $2\times$ the push of $R = 0$, $I \propto 1/r^2 \implies E_0 \propto 1/r$, and check $[I] = \mathrm{W\,m^{-2}}$, $[u] = \mathrm{J\,m^{-3}}$, $[I/c] = \mathrm{Pa}$.
+
+## Checklist before an exam
+
+- I can derive Poynting’s theorem $\partial_t u + \nabla\cdot\mathbf{S} = 0$ from Maxwell’s curl equations via $\nabla\cdot(\mathbf{E}\times\mathbf{B}) = \mathbf{B}\cdot(\nabla\times\mathbf{E}) - \mathbf{E}\cdot(\nabla\times\mathbf{B})$ and interpret $u$ and $\mathbf{S}$.
+- I can prove pointwise equipartition $u_E = u_B$ and $\mathbf{S} = c u \hat{\mathbf{k}}$ from $B = E/c$, and explain why a small numerical $B_0$ in tesla still carries $50\%$ of the energy.
+- I can apply $\langle\cos^2\rangle = \frac{1}{2}$ (and prove its $O(1/N)$ finite-window convergence) to obtain $I = \frac{1}{2} c\varepsilon_0 n E_0^2$ and explain why doubling $E_0$ quadruples $I$.
+- I can convert both ways between $I$, $E_0$, and $B_0$ in vacuum and in a transparent medium (including sunlight $\approx 868\,\mathrm{V\,m^{-1}}, 2.90\,\mu\mathrm{T}$ and a $5\,\mathrm{mW}$ laser pointer $\approx 2.19\,\mathrm{kV\,m^{-1}}$), and derive the inverse-square law from flux conservation.
+- I can compute radiation pressure $P_{\mathrm{rad}} = (1 + R)I/c$ and solar-sail forces/accelerations, explain why a mirror feels $2\times$ the push of an absorber, and explain why a Crookes radiometer spins the opposite way.

@@ -1,6 +1,6 @@
 /**
  * Electromagnetic wave speed from benchtop constants (mu_0, eps_0) and 20-decade log-log
- * electromagnetic spectrum omega = v k (lesson 14.1, figure fig-14-1b).
+ * electromagnetic spectrum omega = v k (lesson 31.1, figure fig-31-1b).
  *
  * Physics:
  * - Wave speed computed via `speedFromConstants(muRel * MU_0, epsRel * EPS_0)` from ~/physics/em:
@@ -36,7 +36,7 @@ export interface MaxwellSpeedSpectrumProps {
   tasks?: MaxwellSpeedSpectrumTaskId[];
 }
 
-const DEFAULT_FIG_ID = 'fig-14-1b';
+const DEFAULT_FIG_ID = 'fig-31-1b';
 const BANDS: readonly SpectrumBand[] = ['fm', 'microwave', 'visible', 'xray'];
 
 interface BandSpec {

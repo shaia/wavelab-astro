@@ -1,6 +1,6 @@
 /**
- * Lesson 9.1 (Wave Energy & Flux) in both languages: both live figures draw, every step runs,
- * crest holds 0 energy while P/u = 20 m/s, standing wave nets 0 power while travelling scales 4x with 2A.
+ * Lesson 9.1 (Standing Waves: Boundaries Quantize) in both languages: both live figures draw,
+ * every step runs, fixed-fixed n=2 gives k/pi=2 and f=20 Hz, midpoint pluck silences n=2 (0.000) with 81.1% in n=1.
  */
 
 import { expect, test, type Page } from '@playwright/test';
@@ -12,7 +12,7 @@ const LANGS = [
   { lang: 'he', dir: 'rtl', other: 'en', commit: 'זה החיזוי שלי' },
 ] as const;
 
-const STEPS = (readFileSync('src/content/lessons/en/ch9/9-1-wave-energy.mdx', 'utf8').match(/<Step\b/g) ?? []).length;
+const STEPS = (readFileSync('src/content/lessons/en/ch9/9-1-standing-waves.mdx', 'utf8').match(/<Step\b/g) ?? []).length;
 
 const errorsOf = (page: Page) => {
   const errors: string[] = [];
@@ -59,19 +59,20 @@ for (const L of LANGS) {
       expect(errors).toEqual([]);
     });
 
-    test('energy density readout shows zero crest energy, P/u = 20 m/s, and zero standing mean power', async ({ page }) => {
+    test('standing mode and midpoint pluck readouts match k/pi=2, f=20 Hz, E1=81.1%, |c2/c1|=0', async ({ page }) => {
       await page.goto(`/${L.lang}/lessons/9-1/`);
-      const fig1 = await setByStep(page, '#fig-9-1a', '#crest-is-empty');
+      const fig1 = await setByStep(page, '#fig-9-1a', '#two-wave-sum');
       const v1 = await readouts(fig1);
-      expect(v1[0]).toBeCloseTo(0.0, 2);
+      expect(v1[0]).toBeCloseTo(2.0, 2);
       expect(v1[1]).toBeCloseTo(20.0, 1);
+      expect(v1[2]).toBeCloseTo(1, 1);
 
       await page.goto(`/${L.lang}/lessons/9-1/`);
-      const fig2 = await setByStep(page, '#fig-9-1b', '#standing-vs-travelling');
+      const fig2 = await setByStep(page, '#fig-9-1b', '#midpoint-pluck');
       const v2 = await readouts(fig2);
-      expect(v2[0]).toBeCloseTo(25.27, 1);
-      expect(v2[1]).toBeCloseTo(0.0, 2);
-      expect(v2[2]).toBeCloseTo(0.25, 2);
+      expect(v2[0]).toBeCloseTo(0.5, 2);
+      expect(v2[1]).toBeCloseTo(81.1, 0);
+      expect(v2[2]).toBeCloseTo(0.0, 2);
     });
 
     test('a prediction opens its flap and comes back in the summary', async ({ page }) => {

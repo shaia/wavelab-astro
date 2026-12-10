@@ -2,13 +2,15 @@
  * The course map: every module of WaveLab, in both languages, and the objectives of every
  * written lesson.
  *
- * WaveLab's built spine covers modules 00–10 in teaching order (phasors, oscillators, Fourier
- * methods just-in-time, impulse response, coupled oscillators and normal modes, and the wave
- * equation with energy and impedance), followed by the planned Fourier waves, electromagnetism,
- * optics and photonics sequence from plans/README.md.
+ * The Parts follow the twelve topics of HUJI 77305 "Waves and Optics" in syllabus order
+ * (docs/huji-77305-alignment.md): introduction, infinite string, finite string, energy,
+ * reflection and transmission, longitudinal waves, dispersion and wave packets, higher
+ * dimensions, geometrical optics, interference, diffraction, electromagnetic waves; then
+ * further optics and electives. Teaching order is the order of `chapters`, which is also
+ * numeric order; module numbers were reassigned for this order (src/lib/renumber-v2.json).
  *
  * Each module is a chapter on the platform, and its lesson is <module>.1: module 00 (phasors)
- * is lesson 0.1, module 10 (impedance) is lesson 10.1.
+ * is lesson 0.1, module 11 (reflection and transmission) is lesson 11.1.
  *
  * Objective texts are plain text (lesson header, progress), no TeX. A formula inside Hebrew is
  * wrapped in U+2066 … U+2069 so the bidi algorithm keeps it in reading order.
@@ -29,16 +31,21 @@ export interface PlannedLesson {
   objectives: Objective[];
 }
 
+/** The twelve topics of HUJI 77305 "Waves and Optics", in syllabus order, then the extensions. */
 export type Part =
-  | 'foundations'
-  | 'oscillations'
-  | 'fourier'
-  | 'response'
-  | 'modes'
-  | 'waves'
+  | 'intro'
+  | 'infiniteString'
+  | 'finiteString'
+  | 'energy'
+  | 'boundaries'
+  | 'longitudinal'
   | 'dispersion'
-  | 'optics'
-  | 'photonics'
+  | 'higherDimensions'
+  | 'geometricOptics'
+  | 'interference'
+  | 'diffraction'
+  | 'em'
+  | 'beyond'
   | 'advanced';
 
 export interface Chapter {
@@ -50,15 +57,19 @@ export interface Chapter {
 }
 
 export const PARTS: Record<Part, Text> = {
-  foundations: { en: 'Foundations', he: 'יסודות' },
-  oscillations: { en: 'Oscillations', he: 'תנודות' },
-  fourier: { en: 'Fourier methods', he: 'שיטות פורייה' },
-  response: { en: 'Linear response', he: 'תגובה ליניארית' },
-  modes: { en: 'Normal modes', he: 'אופני תנודה' },
-  waves: { en: 'Waves', he: 'גלים' },
-  dispersion: { en: 'Fourier waves & electromagnetism', he: 'גלי פורייה ואלקטרומגנטיות' },
-  optics: { en: 'Polarization, interference & diffraction', he: 'קיטוב, התאבכות ועקיפה' },
-  photonics: { en: 'Ray optics, Fourier optics & photonics', he: 'אופטיקה גאומטרית, פורייה ופוטוניקה' },
+  intro: { en: '1 · Introduction: complex numbers, linear response, Fourier', he: '1 · מבוא: מספרים מרוכבים, תגובה ליניארית, פורייה' },
+  infiniteString: { en: '2 · Transverse waves on an infinite string', he: '2 · גלי רוחב במיתר אינסופי' },
+  finiteString: { en: '3 · Transverse waves on a finite string', he: '3 · גלי רוחב במיתר סופי' },
+  energy: { en: '4 · Energy of waves', he: '4 · אנרגיה של גלים' },
+  boundaries: { en: '5 · Reflection and transmission of waves', he: '5 · החזרה והעברה של גלים' },
+  longitudinal: { en: '6 · Longitudinal waves', he: '6 · גלי אורך' },
+  dispersion: { en: '7 · Dispersion and wave packets', he: '7 · נפיצה וחבילות גלים' },
+  higherDimensions: { en: '8 · Waves in higher dimensions', he: '8 · גלים בממדים גבוהים' },
+  geometricOptics: { en: '9 · Geometrical optics', he: '9 · אופטיקה גאומטרית' },
+  interference: { en: '10 · Interference', he: '10 · התאבכות' },
+  diffraction: { en: '11 · Diffraction', he: '11 · עקיפה' },
+  em: { en: '12 · Electromagnetic waves', he: '12 · גלים אלקטרומגנטיים' },
+  beyond: { en: 'Further optics: polarization calculus, Fourier optics, photonics', he: 'אופטיקה מתקדמת: חשבון קיטוב, אופטיקת פורייה, פוטוניקה' },
   advanced: { en: 'Advanced electives', he: 'נושאים מתקדמים' },
 };
 
@@ -77,7 +88,7 @@ const planned = (n: number, part: Part, en: string, he: string): Chapter => ({
 export const chapters: Chapter[] = [
   {
     n: 0,
-    part: 'foundations',
+    part: 'intro',
     title: { en: 'Phasors: the language of waves', he: 'פאזורים: שפת הגלים' },
     lessons: [
       {
@@ -125,7 +136,7 @@ export const chapters: Chapter[] = [
   },
   {
     n: 1,
-    part: 'oscillations',
+    part: 'intro',
     title: { en: 'The simple harmonic oscillator', he: 'המתנד ההרמוני הפשוט' },
     lessons: [
       {
@@ -173,7 +184,7 @@ export const chapters: Chapter[] = [
   },
   {
     n: 2,
-    part: 'oscillations',
+    part: 'intro',
     title: { en: 'Damping, resonance and the quality factor', he: 'ריסון, תהודה ומקדם הטיב' },
     lessons: [
       {
@@ -228,7 +239,7 @@ export const chapters: Chapter[] = [
   },
   {
     n: 3,
-    part: 'fourier',
+    part: 'intro',
     title: { en: 'Fourier series', he: 'טורי פורייה' },
     lessons: [
       {
@@ -276,7 +287,7 @@ export const chapters: Chapter[] = [
   },
   {
     n: 4,
-    part: 'fourier',
+    part: 'intro',
     title: { en: 'The Fourier transform and convolution', he: 'התמרת פורייה וקונבולוציה' },
     lessons: [
       {
@@ -331,7 +342,7 @@ export const chapters: Chapter[] = [
   },
   {
     n: 5,
-    part: 'response',
+    part: 'intro',
     title: { en: 'Impulse response: the oscillator as a linear system', he: 'תגובת מתקף: המתנד כמערכת ליניארית' },
     lessons: [
       {
@@ -379,7 +390,7 @@ export const chapters: Chapter[] = [
   },
   {
     n: 6,
-    part: 'modes',
+    part: 'infiniteString',
     title: { en: 'Coupled oscillators: the sympathy of pendulums', he: 'מתנדים מצומדים: הסימפתיה של המטוטלות' },
     lessons: [
       {
@@ -427,7 +438,7 @@ export const chapters: Chapter[] = [
   },
   {
     n: 7,
-    part: 'modes',
+    part: 'infiniteString',
     title: { en: 'Normal modes: the right basis, the N-mass chain, and the road to the continuum', he: 'אופנים נורמליים: הבסיס הנכון, שרשרת N המסות והדרך לרצף' },
     lessons: [
       {
@@ -482,7 +493,7 @@ export const chapters: Chapter[] = [
   },
   {
     n: 8,
-    part: 'waves',
+    part: 'infiniteString',
     title: { en: 'The wave equation: oscillations acquire space', he: 'משוואת הגלים: תנודות רוכשות מרחב' },
     lessons: [
       {
@@ -537,139 +548,43 @@ export const chapters: Chapter[] = [
   },
   {
     n: 9,
-    part: 'waves',
-    title: { en: 'Wave energy: what actually travels', he: 'אנרגיית גל: מה באמת מתקדם' },
-    lessons: [
-      {
-        id: '9.1',
-        title: { en: 'Wave energy: what actually travels', he: 'אנרגיית גל: מה באמת מתקדם' },
-        objectives: [
-          {
-            id: 'OBJ-9.1-1',
-            text: {
-              en: 'Distinguish and compute three velocities — the transverse medium velocity dy/dt, the pattern velocity v, and the energy transport velocity P/u — and say which of them the medium fixes and which the source chooses.',
-              he: `להבחין בין שלוש מהירויות ולחשב אותן — המהירות הרוחבית של התווך ${f('dy/dt')}, מהירות התבנית ${f('v')} ומהירות הסעת האנרגיה ${f('P/u')} — ולומר אילו מהן קובע התווך ואילו בוחר המקור.`,
-            },
-          },
-          {
-            id: 'OBJ-9.1-2',
-            text: {
-              en: 'Compute u_K = (1/2) mu (dy/dt)^2 and u_P = (1/2) T (dy/dx)^2 and locate where along a wave the energy sits.',
-              he: `לחשב את ${f('u_K = (1/2) mu (dy/dt)^2')} ואת ${f('u_P = (1/2) T (dy/dx)^2')} ולאתר היכן לאורך הגל שוכנת האנרגיה.`,
-            },
-          },
-          {
-            id: 'OBJ-9.1-3',
-            text: {
-              en: 'Derive the energy flux P = -T (dy/dx)(dy/dt) and verify the local conservation law du/dt + dP/dx = 0.',
-              he: `לגזור את שטף האנרגיה ${f('P = −T (dy/dx)(dy/dt)')} ולאמת את חוק השימור המקומי ${f('du/dt + dP/dx = 0')}.`,
-            },
-          },
-          {
-            id: 'OBJ-9.1-4',
-            text: {
-              en: 'Show that a travelling wave has u_K = u_P at every point and instant, that its energy travels at exactly v, and that a sinusoidal wave carries mean power (1/2) mu v omega^2 A^2.',
-              he: `להראות שבגל מתקדם מתקיים ${f('u_K = u_P')} בכל נקודה ורגע, שהאנרגיה שלו מתקדמת בדיוק במהירות ${f('v')}, ושגל סינוסואידלי נושא הספק ממוצע ${f('(1/2) mu v omega^2 A^2')}.`,
-            },
-          },
-          {
-            id: 'OBJ-9.1-5',
-            text: {
-              en: "Contrast travelling and standing waves as energy transporters — the standing wave's time-averaged flux is zero everywhere.",
-              he: 'להשוות בין גל מתקדם לגל עומד כמסיעי אנרגיה — השטף הממוצע בזמן של גל עומד הוא אפס בכל מקום.',
-            },
-          },
-        ],
-      },
-    ],
-  },
-  {
-    n: 10,
-    part: 'waves',
-    title: { en: 'Impedance: what decides how much comes back', he: 'עכבה: מה קובע כמה חוזר' },
-    lessons: [
-      {
-        id: '10.1',
-        title: { en: 'Impedance: what decides how much comes back', he: 'עכבה: מה קובע כמה חוזר' },
-        objectives: [
-          {
-            id: 'OBJ-10.1-1',
-            text: {
-              en: 'Compute the impedance Z = sqrt(T mu) = mu v = T / v and interpret it as the transverse force per unit transverse velocity the medium presents to whatever drives it.',
-              he: `לחשב את העכבה ${f('Z = sqrt(T mu) = mu v = T / v')} ולפרש אותה ככוח הרוחבי ליחידת מהירות רוחבית שהתווך מציב בפני כל מה שמניע אותו.`,
-            },
-          },
-          {
-            id: 'OBJ-10.1-2',
-            text: {
-              en: 'Apply the junction conditions — continuity of displacement and of transverse force — to derive r = (Z1 - Z2)/(Z1 + Z2) and t = 2 Z1/(Z1 + Z2) for displacement amplitudes, and check them against 1 + r = t.',
-              he: `ליישם את תנאי הצומת — רציפות ההעתק ורציפות הכוח הרוחבי — כדי לגזור את ${f('r = (Z1 − Z2)/(Z1 + Z2)')} ואת ${f('t = 2 Z1/(Z1 + Z2)')} עבור משרעות העתק, ולבדוק אותם מול ${f('1 + r = t')}.`,
-            },
-          },
-          {
-            id: 'OBJ-10.1-3',
-            text: {
-              en: 'Predict pulse reflection at a fixed end (Z2 -> infinity, r = -1) and a free end (Z2 -> 0, r = +1) as limits of the junction formulas, including the sign of the reflected pulse.',
-              he: `לחזות החזרת פולס מקצה קבוע (${f('Z2 → ∞, r = −1')}) ומקצה חופשי (${f('Z2 → 0, r = +1')}) כגבולות של נוסחאות הצומת, כולל סימן הפולס המוחזר.`,
-            },
-          },
-          {
-            id: 'OBJ-10.1-4',
-            text: {
-              en: 'Verify energy conservation R + T = 1 with R = r^2 and T = (Z2/Z1) t^2, and explain why t can exceed 1 while no energy is gained.',
-              he: `לאמת שימור אנרגיה ${f('R + T = 1')} עם ${f('R = r^2')} ו-${f('T = (Z2/Z1) t^2')}, ולהסביר מדוע ${f('t')} יכול לעלות על ${f('1')} מבלי שמתווספת אנרגיה.`,
-            },
-          },
-          {
-            id: 'OBJ-10.1-5',
-            text: {
-              en: 'State the impedance-matching condition r = 0, give physical examples such as ultrasound gel and a terminated cable, and explain qualitatively why matching two given media needs an intermediate layer.',
-              he: `לנסח את תנאי תיאום העכבות ${f('r = 0')}, לתת דוגמאות פיזיקליות כגון ג׳ל אולטרסאונד וכבל מותאם, ולהסביר איכותית מדוע תיאום בין שני תווכים נתונים מצריך שכבת ביניים.`,
-            },
-          },
-        ],
-      },
-    ],
-  },
-  {
-    n: 11,
-    part: 'dispersion',
+    part: 'finiteString',
     title: { en: 'Standing waves: boundaries quantize', he: 'גלים עומדים: תנאי שפה מקוונטטים' },
     lessons: [
       {
-        id: '11.1',
+        id: '9.1',
         title: { en: 'Standing waves: boundaries quantize', he: 'גלים עומדים: תנאי שפה מקוונטטים' },
         objectives: [
           {
-            id: 'OBJ-11.1-1',
+            id: 'OBJ-9.1-1',
             text: {
               en: 'Derive the standing wave 2A sin(kx) sin(omega t) as the superposition of two counter-propagating travelling waves and read nodes and antinodes off the pointwise phasor sum.',
               he: `לגזור את הגל העומד ${f('2A sin(kx) sin(omega t)')} כסופרפוזיציה של שני גלים מתקדמים בכיוונים מנוגדים ולקרוא נקודות צומת ובטנים מסכום הפאזורים הנקודתי.`,
             },
           },
           {
-            id: 'OBJ-11.1-2',
+            id: 'OBJ-9.1-2',
             text: {
               en: 'Impose fixed-fixed, fixed-free, and free-free boundary conditions and derive the allowed wavenumbers (k_n = n pi/L; (n - 1/2) pi/L; n pi/L) and mode shapes, explaining why boundaries make the spectrum discrete.',
               he: `להציב תנאי שפה קבוע–קבוע, קבוע–חופשי וחופשי–חופשי ולגזור את מספרי הגל המותרים (${f('k_n = n pi/L; (n − 1/2) pi/L; n pi/L')}) וצורות האופנים, ולהסביר מדוע תנאי השפה הופכים את הספקטרום לבדיד.`,
             },
           },
           {
-            id: 'OBJ-11.1-3',
+            id: 'OBJ-9.1-3',
             text: {
               en: 'Decompose an arbitrary initial shape into modes via a_n = <psi0, phi_n> and predict from the pluck position which harmonics are loud and which are absent.',
               he: `לפרק צורה התחלתית שרירותית לאופנים באמצעות ${f('a_n = <psi0, phi_n>')} ולחזות ממיקום הפריטה אילו הרמוניות חזקות ואילו חסרות.`,
             },
           },
           {
-            id: 'OBJ-11.1-4',
+            id: 'OBJ-9.1-4',
             text: {
               en: 'Evolve psi(x,t) = sum a_n phi_n(x) cos(omega_n t) and explain why each mode is an independent harmonic oscillator.',
               he: `לקדם בזמן את ${f('psi(x,t) = sum a_n phi_n(x) cos(omega_n t)')} ולהסביר מדוע כל אופן הוא מתנד הרמוני בלתי תלוי.`,
             },
           },
           {
-            id: 'OBJ-11.1-5',
+            id: 'OBJ-9.1-5',
             text: {
               en: "Show that a standing wave's time-averaged energy flux is zero while energy oscillates between kinetic and potential within quarter-wavelength cells.",
               he: 'להראות ששטף האנרגיה הממוצע בזמן של גל עומד הוא אפס, בעוד האנרגיה מתנודדת בין אנרגיה קינטית לפוטנציאלית בתוך תאים באורך רבע אורך גל.',
@@ -680,44 +595,142 @@ export const chapters: Chapter[] = [
     ],
   },
   {
-    n: 12,
+    n: 10,
+    part: 'energy',
+    title: { en: 'Wave energy: what actually travels', he: 'אנרגיית גל: מה באמת מתקדם' },
+    lessons: [
+      {
+        id: '10.1',
+        title: { en: 'Wave energy: what actually travels', he: 'אנרגיית גל: מה באמת מתקדם' },
+        objectives: [
+          {
+            id: 'OBJ-10.1-1',
+            text: {
+              en: 'Distinguish and compute three velocities — the transverse medium velocity dy/dt, the pattern velocity v, and the energy transport velocity P/u — and say which of them the medium fixes and which the source chooses.',
+              he: `להבחין בין שלוש מהירויות ולחשב אותן — המהירות הרוחבית של התווך ${f('dy/dt')}, מהירות התבנית ${f('v')} ומהירות הסעת האנרגיה ${f('P/u')} — ולומר אילו מהן קובע התווך ואילו בוחר המקור.`,
+            },
+          },
+          {
+            id: 'OBJ-10.1-2',
+            text: {
+              en: 'Compute u_K = (1/2) mu (dy/dt)^2 and u_P = (1/2) T (dy/dx)^2 and locate where along a wave the energy sits.',
+              he: `לחשב את ${f('u_K = (1/2) mu (dy/dt)^2')} ואת ${f('u_P = (1/2) T (dy/dx)^2')} ולאתר היכן לאורך הגל שוכנת האנרגיה.`,
+            },
+          },
+          {
+            id: 'OBJ-10.1-3',
+            text: {
+              en: 'Derive the energy flux P = -T (dy/dx)(dy/dt) and verify the local conservation law du/dt + dP/dx = 0.',
+              he: `לגזור את שטף האנרגיה ${f('P = −T (dy/dx)(dy/dt)')} ולאמת את חוק השימור המקומי ${f('du/dt + dP/dx = 0')}.`,
+            },
+          },
+          {
+            id: 'OBJ-10.1-4',
+            text: {
+              en: 'Show that a travelling wave has u_K = u_P at every point and instant, that its energy travels at exactly v, and that a sinusoidal wave carries mean power (1/2) mu v omega^2 A^2.',
+              he: `להראות שבגל מתקדם מתקיים ${f('u_K = u_P')} בכל נקודה ורגע, שהאנרגיה שלו מתקדמת בדיוק במהירות ${f('v')}, ושגל סינוסואידלי נושא הספק ממוצע ${f('(1/2) mu v omega^2 A^2')}.`,
+            },
+          },
+          {
+            id: 'OBJ-10.1-5',
+            text: {
+              en: "Contrast travelling and standing waves as energy transporters — the standing wave's time-averaged flux is zero everywhere.",
+              he: 'להשוות בין גל מתקדם לגל עומד כמסיעי אנרגיה — השטף הממוצע בזמן של גל עומד הוא אפס בכל מקום.',
+            },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    n: 11,
+    part: 'boundaries',
+    title: { en: 'Impedance: what decides how much comes back', he: 'עכבה: מה קובע כמה חוזר' },
+    lessons: [
+      {
+        id: '11.1',
+        title: { en: 'Impedance: what decides how much comes back', he: 'עכבה: מה קובע כמה חוזר' },
+        objectives: [
+          {
+            id: 'OBJ-11.1-1',
+            text: {
+              en: 'Compute the impedance Z = sqrt(T mu) = mu v = T / v and interpret it as the transverse force per unit transverse velocity the medium presents to whatever drives it.',
+              he: `לחשב את העכבה ${f('Z = sqrt(T mu) = mu v = T / v')} ולפרש אותה ככוח הרוחבי ליחידת מהירות רוחבית שהתווך מציב בפני כל מה שמניע אותו.`,
+            },
+          },
+          {
+            id: 'OBJ-11.1-2',
+            text: {
+              en: 'Apply the junction conditions — continuity of displacement and of transverse force — to derive r = (Z1 - Z2)/(Z1 + Z2) and t = 2 Z1/(Z1 + Z2) for displacement amplitudes, and check them against 1 + r = t.',
+              he: `ליישם את תנאי הצומת — רציפות ההעתק ורציפות הכוח הרוחבי — כדי לגזור את ${f('r = (Z1 − Z2)/(Z1 + Z2)')} ואת ${f('t = 2 Z1/(Z1 + Z2)')} עבור משרעות העתק, ולבדוק אותם מול ${f('1 + r = t')}.`,
+            },
+          },
+          {
+            id: 'OBJ-11.1-3',
+            text: {
+              en: 'Predict pulse reflection at a fixed end (Z2 -> infinity, r = -1) and a free end (Z2 -> 0, r = +1) as limits of the junction formulas, including the sign of the reflected pulse.',
+              he: `לחזות החזרת פולס מקצה קבוע (${f('Z2 → ∞, r = −1')}) ומקצה חופשי (${f('Z2 → 0, r = +1')}) כגבולות של נוסחאות הצומת, כולל סימן הפולס המוחזר.`,
+            },
+          },
+          {
+            id: 'OBJ-11.1-4',
+            text: {
+              en: 'Verify energy conservation R + T = 1 with R = r^2 and T = (Z2/Z1) t^2, and explain why t can exceed 1 while no energy is gained.',
+              he: `לאמת שימור אנרגיה ${f('R + T = 1')} עם ${f('R = r^2')} ו-${f('T = (Z2/Z1) t^2')}, ולהסביר מדוע ${f('t')} יכול לעלות על ${f('1')} מבלי שמתווספת אנרגיה.`,
+            },
+          },
+          {
+            id: 'OBJ-11.1-5',
+            text: {
+              en: 'State the impedance-matching condition r = 0, give physical examples such as ultrasound gel and a terminated cable, and explain qualitatively why matching two given media needs an intermediate layer.',
+              he: `לנסח את תנאי תיאום העכבות ${f('r = 0')}, לתת דוגמאות פיזיקליות כגון ג׳ל אולטרסאונד וכבל מותאם, ולהסביר איכותית מדוע תיאום בין שני תווכים נתונים מצריך שכבת ביניים.`,
+            },
+          },
+        ],
+      },
+    ],
+  },
+  // Planned modules (docs/huji-77305-alignment.md)
+  planned(12, 'longitudinal', 'Longitudinal waves and sound', 'גלי אורך וקול'),
+  {
+    n: 13,
     part: 'dispersion',
     title: { en: 'Wave packets: phase and group velocity', he: 'חבילות גלים: מהירות פאזה ומהירות חבורה' },
     lessons: [
       {
-        id: '12.1',
+        id: '13.1',
         title: { en: 'Wave packets: phase and group velocity', he: 'חבילות גלים: מהירות פאזה ומהירות חבורה' },
         objectives: [
           {
-            id: 'OBJ-12.1-1',
+            id: 'OBJ-13.1-1',
             text: {
               en: 'Compute v_p = omega/k and v_g = d omega/dk for a given dispersion relation omega(k) and state which observable each velocity describes.',
               he: `לחשב את ${f('v_p = omega/k')} ואת ${f('v_g = d omega/dk')} עבור יחס נפיצה נתון ${f('omega(k)')} ולקבוע איזה גודל מדיד מתארת כל מהירות.`,
             },
           },
           {
-            id: 'OBJ-12.1-2',
+            id: 'OBJ-13.1-2',
             text: {
               en: 'Derive the two-wavenumber beat in space: superposing k0 +/- dk gives a carrier at (k0, omega0) under an envelope moving at d omega/dk.',
               he: `לגזור את הפעימה המרחבית של שני מספרי גל: סופרפוזיציה של ${f('k0 ± dk')} נותנת גל נושא ב-${f('(k0, omega0)')} תחת מעטפת הנעה במהירות ${f('d omega/dk')}.`,
             },
           },
           {
-            id: 'OBJ-12.1-3',
+            id: 'OBJ-13.1-3',
             text: {
               en: 'Construct a narrowband packet as a superposition of e^(i(kx - omega(k) t)) components and show via omega(k) ~ omega0 + v_g (k - k0) that the envelope translates rigidly at v_g.',
               he: `לבנות חבילת גלים צרת-סרט כסופרפוזיציה של רכיבי ${f('e^(i(kx − omega(k) t))')} ולהראות באמצעות ${f('omega(k) ~ omega0 + v_g (k − k0)')} שהמעטפת נעה בקשיחות במהירות ${f('v_g')}.`,
             },
           },
           {
-            id: 'OBJ-12.1-4',
+            id: 'OBJ-13.1-4',
             text: {
               en: 'Extract v_g from envelope-centroid versus time measurements and verify the deep-water ratio v_g / v_p = 1/2.',
               he: `לחלץ את ${f('v_g')} ממדידות מרכז הכובד של המעטפת כפונקציה של הזמן ולאמת את היחס במים עמוקים ${f('v_g / v_p = 1/2')}.`,
             },
           },
           {
-            id: 'OBJ-12.1-5',
+            id: 'OBJ-13.1-5',
             text: {
               en: 'Explain why a phase velocity above c does not violate relativity, and identify which velocity carries energy and information.',
               he: `להסביר מדוע מהירות פאזה גבוהה מ-${f('c')} אינה סותרת את תורת היחסות, ולזהות איזו מהירות נושאת אנרגיה ומידע.`,
@@ -728,44 +741,44 @@ export const chapters: Chapter[] = [
     ],
   },
   {
-    n: 13,
+    n: 14,
     part: 'dispersion',
     title: { en: 'Dispersion: how media sort waves', he: 'נפיצה: כיצד תווכים ממיינים גלים' },
     lessons: [
       {
-        id: '13.1',
+        id: '14.1',
         title: { en: 'Dispersion: how media sort waves', he: 'נפיצה: כיצד תווכים ממיינים גלים' },
         objectives: [
           {
-            id: 'OBJ-13.1-1',
+            id: 'OBJ-14.1-1',
             text: {
               en: 'Classify a medium from its omega(k): compute v_p(k) and v_g(k) for the nondispersive, lattice, deep-water, and material-sketch families and read both off the curve as chord and tangent.',
               he: `לסווג תווך על פי ${f('omega(k)')}: לחשב את ${f('v_p(k)')} ואת ${f('v_g(k)')} עבור המשפחה חסרת הנפיצה, הסריג, מים עמוקים ומתאר החומר, ולקרוא את שתיהן מן העקומה כמיתר וכמשיק.`,
             },
           },
           {
-            id: 'OBJ-13.1-2',
+            id: 'OBJ-14.1-2',
             text: {
               en: "Derive the Gaussian spreading law sigma(t) = sigma0 sqrt(1 + (t/tau)^2) with tau = 2 sigma0^2 / |omega''(k0)| from the quadratic spectral phase.",
               he: `לגזור את חוק ההתרחבות הגאוסית ${f('sigma(t) = sigma0 sqrt(1 + (t/tau)^2)')} עם ${f("tau = 2 sigma0^2 / |omega''(k0)|")} מתוך הפאזה הספקטרלית הריבועית.`,
             },
           },
           {
-            id: 'OBJ-13.1-3',
+            id: 'OBJ-14.1-3',
             text: {
               en: 'Propagate an arbitrary packet under an arbitrary omega(k) by FFT -> multiply by e^(-i omega(k) t) -> inverse FFT, and justify each step.',
               he: `לקדם חבילת גלים שרירותית תחת ${f('omega(k)')} שרירותי באמצעות ${f('FFT')} ← כפל ב-${f('e^(−i omega(k) t)')} ← ${f('FFT')} הפוך, ולנמק כל שלב.`,
             },
           },
           {
-            id: 'OBJ-13.1-4',
+            id: 'OBJ-14.1-4',
             text: {
               en: "Apply the bandwidth theorem to spreading: shorter pulses have wider bands and spread faster; estimate spreading for a fiber-like medium from |omega''|.",
               he: `ליישם את משפט רוחב הסרט להתרחבות: לפולסים קצרים יותר יש רוחב סרט רחב יותר והם מתרחבים מהר יותר; להעריך התרחבות בתווך דמוי סיב אופטי מתוך ${f("|omega''|")}.`,
             },
           },
           {
-            id: 'OBJ-13.1-5',
+            id: 'OBJ-14.1-5',
             text: {
               en: 'Verify that dispersion conserves the norm and the magnitude spectrum, and describe the resulting chirp: the pulse is rearranged, never dissipated.',
               he: 'לאמת שנפיצה משמרת את הנורמה ואת ספקטרום הגודל, ולתאר את הצ׳ירפ המתקבל: הפולס מסודר מחדש ולעולם אינו מאבד אנרגיה בבליעה.',
@@ -775,160 +788,11 @@ export const chapters: Chapter[] = [
       },
     ],
   },
-  {
-    n: 14,
-    part: 'dispersion',
-    title: { en: "Maxwell's equations and the electromagnetic wave", he: 'משוואות מקסוול והגל האלקטרומגנטי' },
-    lessons: [
-      {
-        id: '14.1',
-        title: { en: "Maxwell's equations and the electromagnetic wave", he: 'משוואות מקסוול והגל האלקטרומגנטי' },
-        objectives: [
-          {
-            id: 'OBJ-14.1-1',
-            text: {
-              en: "Derive the vacuum wave equation for E and B from Maxwell's equations via the curl-of-curl identity, and identify the wave speed as c = 1/sqrt(mu0 eps0).",
-              he: `לגזור את משוואת הגלים בריק עבור ${f('E')} ו-${f('B')} ממשוואות מקסוול באמצעות זהות רוטור-של-רוטור, ולזהות את מהירות הגל כ-${f('c = 1/sqrt(mu0 eps0)')}.`,
-            },
-          },
-          {
-            id: 'OBJ-14.1-2',
-            text: {
-              en: 'Compute c from tabletop values of mu0 and eps0, and explain why agreement with the measured speed of light identifies light as an electromagnetic wave.',
-              he: `לחשב את ${f('c')} מערכי מעבדה של ${f('mu0')} ו-${f('eps0')}, ולהסביר מדוע ההתאמה למהירות האור המדודה מזהה את האור כגל אלקטרומגנטי.`,
-            },
-          },
-          {
-            id: 'OBJ-14.1-3',
-            text: {
-              en: "Show from div E = 0 that plane electromagnetic waves are transverse, and from Faraday's law that B = (k_hat x E)/c — a right-handed E, B, k triad with B0 = E0/c.",
-              he: `להראות מתוך ${f('div E = 0')} שגלים אלקטרומגנטיים מישוריים הם רוחביים, ומחוק פאראדיי כי ${f('B = (k_hat x E)/c')} — שלשה ימנית ${f('(E, B, k)')} עם ${f('B0 = E0/c')}.`,
-            },
-          },
-          {
-            id: 'OBJ-14.1-4',
-            text: {
-              en: 'Describe a plane wave by its phase fronts: planes of constant k . r - omega t, filling all space, advancing at c along k_hat, with omega = c |k|.',
-              he: `לתאר גל מישורי באמצעות חזיתות הגל שלו: מישורים שבהם ${f('k . r − omega t')} קבועה, הממלאים את כל המרחב ומתקדמים במהירות ${f('c')} לאורך ${f('k_hat')}, עם ${f('omega = c |k|')}.`,
-            },
-          },
-          {
-            id: 'OBJ-14.1-5',
-            text: {
-              en: 'Place radio, microwave, visible, and X-ray radiation on the one dispersion relation omega = c |k|, stating what varies across the spectrum and what never does.',
-              he: `למקם גלי רדיו, מיקרוגל, אור נראה וקרינת ${f('X')} על יחס הנפיצה היחיד ${f('omega = c |k|')}, ולקבוע מה משתנה לאורך הספקטרום ומה אינו משתנה לעולם.`,
-            },
-          },
-        ],
-      },
-    ],
-  },
-  {
-    n: 15,
-    part: 'dispersion',
-    title: { en: 'Energy, irradiance, and the Poynting vector', he: 'אנרגיה, עוצמת קרינה ווקטור פוינטינג' },
-    lessons: [
-      {
-        id: '15.1',
-        title: { en: 'Energy, irradiance, and the Poynting vector', he: 'אנרגיה, עוצמת קרינה ווקטור פוינטינג' },
-        objectives: [
-          {
-            id: 'OBJ-15.1-1',
-            text: {
-              en: "Derive Poynting's theorem from Maxwell's equations and interpret u = eps0 E^2/2 + B^2/(2 mu0) and S = E x B / mu0 as energy density and energy flux.",
-              he: `לגזור את משפט פוינטינג ממשוואות מקסוול ולפרש את ${f('u = eps0 E^2/2 + B^2/(2 mu0)')} ואת ${f('S = E x B / mu0')} כצפיפות אנרגיה וכשטף אנרגיה.`,
-            },
-          },
-          {
-            id: 'OBJ-15.1-2',
-            text: {
-              en: 'Show that u_E = u_B for a plane wave and that S = c u k_hat instantaneously.',
-              he: `להראות שמתקיים ${f('u_E = u_B')} בגל מישורי וכי ${f('S = c u k_hat')} בכל רגע ונקודה.`,
-            },
-          },
-          {
-            id: 'OBJ-15.1-3',
-            text: {
-              en: 'Time-average with <cos^2> = 1/2 to obtain I = (1/2) c eps0 E0^2, and recognize this identity as the origin of the 1/2 in every later intensity formula.',
-              he: `למצע בזמן באמצעות ${f('<cos^2> = 1/2')} כדי לקבל ${f('I = (1/2) c eps0 E0^2')}, ולזהות זהות זו כמקור הגורם ${f('1/2')} בכל נוסחת עוצמה בהמשך הקורס.`,
-            },
-          },
-          {
-            id: 'OBJ-15.1-4',
-            text: {
-              en: 'Convert both ways between irradiance and field amplitude, in vacuum and in a transparent medium (I = (1/2) c eps0 n E0^2), attaching realistic magnitudes such as sunlight (~1 kW/m^2 -> E0 ~ 870 V/m, B0 ~ 3 uT).',
-              he: `להמיר לשני הכיוונים בין עוצמת קרינה למשרעת השדה בריק ובתווך שקוף (${f('I = (1/2) c eps0 n E0^2')}), תוך התאמת סדרי גודל פיזיקליים כגון אור שמש (${f('~1 kW/m^2 -> E0 ~ 870 V/m, B0 ~ 3 uT')}).`,
-            },
-          },
-          {
-            id: 'OBJ-15.1-5',
-            text: {
-              en: 'Compute radiation pressure P = (1 + R) I / c on absorbing and reflecting surfaces and evaluate solar-sail-scale forces.',
-              he: `לחשב לחץ קרינה ${f('P = (1 + R) I / c')} על משטחים בולעים ומחזירים ולהעריך כוחות בקנה מידה של מפרש שמש.`,
-            },
-          },
-        ],
-      },
-    ],
-  },
-  {
-    n: 16,
-    part: 'dispersion',
-    title: { en: 'Light in matter: the refractive index', he: 'אור בחומר: מקדם השבירה' },
-    lessons: [
-      {
-        id: '16.1',
-        title: { en: 'Light in matter: the refractive index', he: 'אור בחומר: מקדם השבירה' },
-        objectives: [
-          {
-            id: 'OBJ-16.1-1',
-            text: {
-              en: "Model a bound electron as a damped driven oscillator forced by the wave's E field and derive chi(omega) = omega_p^2 / (omega0^2 - omega^2 - i gamma omega) with omega_p^2 = N e^2 / (eps0 m_e).",
-              he: `למדל אלקטרון קשור כמתנד מרוסן ומאולץ על ידי השדה החשמלי ${f('E')} של הגל ולגזור ${f('chi(omega) = omega_p^2 / (omega0^2 − omega^2 − i gamma omega)')} עם ${f('omega_p^2 = N e^2 / (eps0 m_e)')}.`,
-            },
-          },
-          {
-            id: 'OBJ-16.1-2',
-            text: {
-              en: 'Obtain the complex index n + i kappa from n^2 = 1 + chi, read off the phase velocity c/n and Beer-Lambert attenuation alpha = 4 pi kappa / lambda0, and explain why the plus sign is forced by the e^(-i omega t) convention.',
-              he: `לקבל את מקדם השבירה המרוכב ${f('n + i kappa')} מתוך ${f('n^2 = 1 + chi')}, לקרוא ממנו את מהירות הפאזה ${f('c/n')} ואת דעיכת בר–למברט ${f('alpha = 4 pi kappa / lambda0')}, ולהסביר מדוע סימן הפלוס מוכתב על ידי מוסכמת ${f('e^(−i omega t)')}.`,
-            },
-          },
-          {
-            id: 'OBJ-16.1-3',
-            text: {
-              en: 'Identify normal and anomalous dispersion on an n(omega) curve and locate the absorption band of width gamma where kappa peaks.',
-              he: `לזהות נפיצה רגילה ונפיצה אנומלית על עקומת ${f('n(omega)')} ולאתר את פס הבליעה ברוחב ${f('gamma')} שבו ${f('kappa')} מגיע לשיא.`,
-            },
-          },
-          {
-            id: 'OBJ-16.1-4',
-            text: {
-              en: 'Show that frequency is continuous across a boundary while the wavelength shortens to lambda0/n, and refute "light changes frequency in glass" by crest-arrival-rate reasoning.',
-              he: `להראות שהתדירות רציפה במעבר גבול בעוד אורך הגל מתקצר ל-${f('lambda0/n')}, ולהפריך את הטענה ״האור משנה את תדירותו בזכוכית״ באמצעות ספירת קצב הגעת הפסגות.`,
-            },
-          },
-          {
-            id: 'OBJ-16.1-5',
-            text: {
-              en: 'Use the Sellmeier equation as the transparent-region limit of the Lorentz model to evaluate n(lambda) across the visible spectrum.',
-              he: `להשתמש במשוואת זלמאייר כגבול תחום השקיפות של מודל לורנץ כדי לחשב את ${f('n(lambda)')} לאורך הספקטרום הנראה.`,
-            },
-          },
-          {
-            id: 'OBJ-16.1-6',
-            text: {
-              en: 'Compute the group index n_g = n + omega dn/domega = n - lambda dn/dlambda, and connect material dispersion to pulse spreading and optical fibers.',
-              he: `לחשב את מקדם השבירה הקבוצתי ${f('n_g = n + omega dn/domega = n − lambda dn/dlambda')}, ולקשר בין נפיצת חומר לבין התרחבות פולסים וסיבים אופטיים.`,
-            },
-          },
-        ],
-      },
-    ],
-  },
+  planned(15, 'higherDimensions', 'Waves in two and three dimensions: plane waves and the wave vector', 'גלים בשניים ובשלושה ממדים: גלים מישוריים ווקטור הגל'),
+  planned(16, 'higherDimensions', 'Membranes, drums and spherical waves', 'ממברנות, תופים וגלים כדוריים'),
   {
     n: 17,
-    part: 'dispersion',
+    part: 'geometricOptics',
     title: { en: "Reflection and refraction: three routes to Snell's law", he: 'החזרה ושבירה: שלוש דרכים לחוק סנל' },
     lessons: [
       {
@@ -974,52 +838,216 @@ export const chapters: Chapter[] = [
       },
     ],
   },
+  planned(18, 'geometricOptics', 'Lenses and mirrors', 'עדשות ומראות'),
+  planned(19, 'geometricOptics', 'Optical instruments', 'מכשירים אופטיים'),
+  planned(20, 'interference', 'Two-beam interference', 'התאבכות שתי אלומות'),
+  planned(21, 'interference', 'Thin films', 'שכבות דקות'),
+  planned(22, 'interference', 'Michelson interferometry', 'אינטרפרומטריית מייקלסון'),
+  planned(23, 'interference', 'Fabry–Pérot resonators', 'מהודי פברי–פרו'),
+  planned(24, 'interference', 'Coherence', 'קוהרנטיות'),
+  planned(25, 'diffraction', 'Huygens–Fresnel principle', 'עקרון הויגנס–פרנל'),
+  planned(26, 'diffraction', 'Fraunhofer diffraction', 'עקיפת פראונהופר'),
+  planned(27, 'diffraction', 'Apertures and resolution', 'מפתחים והפרדה'),
+  planned(28, 'diffraction', 'Diffraction gratings', 'סריגי עקיפה'),
+  planned(29, 'diffraction', 'Fresnel diffraction', 'עקיפת פרנל'),
+  planned(30, 'diffraction', 'The Fourier-transforming lens', 'העדשה כמתמירת פורייה'),
   {
-    n: 18,
-    part: 'dispersion',
+    n: 31,
+    part: 'em',
+    title: { en: "Maxwell's equations and the electromagnetic wave", he: 'משוואות מקסוול והגל האלקטרומגנטי' },
+    lessons: [
+      {
+        id: '31.1',
+        title: { en: "Maxwell's equations and the electromagnetic wave", he: 'משוואות מקסוול והגל האלקטרומגנטי' },
+        objectives: [
+          {
+            id: 'OBJ-31.1-1',
+            text: {
+              en: "Derive the vacuum wave equation for E and B from Maxwell's equations via the curl-of-curl identity, and identify the wave speed as c = 1/sqrt(mu0 eps0).",
+              he: `לגזור את משוואת הגלים בריק עבור ${f('E')} ו-${f('B')} ממשוואות מקסוול באמצעות זהות רוטור-של-רוטור, ולזהות את מהירות הגל כ-${f('c = 1/sqrt(mu0 eps0)')}.`,
+            },
+          },
+          {
+            id: 'OBJ-31.1-2',
+            text: {
+              en: 'Compute c from tabletop values of mu0 and eps0, and explain why agreement with the measured speed of light identifies light as an electromagnetic wave.',
+              he: `לחשב את ${f('c')} מערכי מעבדה של ${f('mu0')} ו-${f('eps0')}, ולהסביר מדוע ההתאמה למהירות האור המדודה מזהה את האור כגל אלקטרומגנטי.`,
+            },
+          },
+          {
+            id: 'OBJ-31.1-3',
+            text: {
+              en: "Show from div E = 0 that plane electromagnetic waves are transverse, and from Faraday's law that B = (k_hat x E)/c — a right-handed E, B, k triad with B0 = E0/c.",
+              he: `להראות מתוך ${f('div E = 0')} שגלים אלקטרומגנטיים מישוריים הם רוחביים, ומחוק פאראדיי כי ${f('B = (k_hat x E)/c')} — שלשה ימנית ${f('(E, B, k)')} עם ${f('B0 = E0/c')}.`,
+            },
+          },
+          {
+            id: 'OBJ-31.1-4',
+            text: {
+              en: 'Describe a plane wave by its phase fronts: planes of constant k . r - omega t, filling all space, advancing at c along k_hat, with omega = c |k|.',
+              he: `לתאר גל מישורי באמצעות חזיתות הגל שלו: מישורים שבהם ${f('k . r − omega t')} קבועה, הממלאים את כל המרחב ומתקדמים במהירות ${f('c')} לאורך ${f('k_hat')}, עם ${f('omega = c |k|')}.`,
+            },
+          },
+          {
+            id: 'OBJ-31.1-5',
+            text: {
+              en: 'Place radio, microwave, visible, and X-ray radiation on the one dispersion relation omega = c |k|, stating what varies across the spectrum and what never does.',
+              he: `למקם גלי רדיו, מיקרוגל, אור נראה וקרינת ${f('X')} על יחס הנפיצה היחיד ${f('omega = c |k|')}, ולקבוע מה משתנה לאורך הספקטרום ומה אינו משתנה לעולם.`,
+            },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    n: 32,
+    part: 'em',
+    title: { en: 'Energy, irradiance, and the Poynting vector', he: 'אנרגיה, עוצמת קרינה ווקטור פוינטינג' },
+    lessons: [
+      {
+        id: '32.1',
+        title: { en: 'Energy, irradiance, and the Poynting vector', he: 'אנרגיה, עוצמת קרינה ווקטור פוינטינג' },
+        objectives: [
+          {
+            id: 'OBJ-32.1-1',
+            text: {
+              en: "Derive Poynting's theorem from Maxwell's equations and interpret u = eps0 E^2/2 + B^2/(2 mu0) and S = E x B / mu0 as energy density and energy flux.",
+              he: `לגזור את משפט פוינטינג ממשוואות מקסוול ולפרש את ${f('u = eps0 E^2/2 + B^2/(2 mu0)')} ואת ${f('S = E x B / mu0')} כצפיפות אנרגיה וכשטף אנרגיה.`,
+            },
+          },
+          {
+            id: 'OBJ-32.1-2',
+            text: {
+              en: 'Show that u_E = u_B for a plane wave and that S = c u k_hat instantaneously.',
+              he: `להראות שמתקיים ${f('u_E = u_B')} בגל מישורי וכי ${f('S = c u k_hat')} בכל רגע ונקודה.`,
+            },
+          },
+          {
+            id: 'OBJ-32.1-3',
+            text: {
+              en: 'Time-average with <cos^2> = 1/2 to obtain I = (1/2) c eps0 E0^2, and recognize this identity as the origin of the 1/2 in every later intensity formula.',
+              he: `למצע בזמן באמצעות ${f('<cos^2> = 1/2')} כדי לקבל ${f('I = (1/2) c eps0 E0^2')}, ולזהות זהות זו כמקור הגורם ${f('1/2')} בכל נוסחת עוצמה בהמשך הקורס.`,
+            },
+          },
+          {
+            id: 'OBJ-32.1-4',
+            text: {
+              en: 'Convert both ways between irradiance and field amplitude, in vacuum and in a transparent medium (I = (1/2) c eps0 n E0^2), attaching realistic magnitudes such as sunlight (~1 kW/m^2 -> E0 ~ 870 V/m, B0 ~ 3 uT).',
+              he: `להמיר לשני הכיוונים בין עוצמת קרינה למשרעת השדה בריק ובתווך שקוף (${f('I = (1/2) c eps0 n E0^2')}), תוך התאמת סדרי גודל פיזיקליים כגון אור שמש (${f('~1 kW/m^2 -> E0 ~ 870 V/m, B0 ~ 3 uT')}).`,
+            },
+          },
+          {
+            id: 'OBJ-32.1-5',
+            text: {
+              en: 'Compute radiation pressure P = (1 + R) I / c on absorbing and reflecting surfaces and evaluate solar-sail-scale forces.',
+              he: `לחשב לחץ קרינה ${f('P = (1 + R) I / c')} על משטחים בולעים ומחזירים ולהעריך כוחות בקנה מידה של מפרש שמש.`,
+            },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    n: 33,
+    part: 'em',
+    title: { en: 'Light in matter: the refractive index', he: 'אור בחומר: מקדם השבירה' },
+    lessons: [
+      {
+        id: '33.1',
+        title: { en: 'Light in matter: the refractive index', he: 'אור בחומר: מקדם השבירה' },
+        objectives: [
+          {
+            id: 'OBJ-33.1-1',
+            text: {
+              en: "Model a bound electron as a damped driven oscillator forced by the wave's E field and derive chi(omega) = omega_p^2 / (omega0^2 - omega^2 - i gamma omega) with omega_p^2 = N e^2 / (eps0 m_e).",
+              he: `למדל אלקטרון קשור כמתנד מרוסן ומאולץ על ידי השדה החשמלי ${f('E')} של הגל ולגזור ${f('chi(omega) = omega_p^2 / (omega0^2 − omega^2 − i gamma omega)')} עם ${f('omega_p^2 = N e^2 / (eps0 m_e)')}.`,
+            },
+          },
+          {
+            id: 'OBJ-33.1-2',
+            text: {
+              en: 'Obtain the complex index n + i kappa from n^2 = 1 + chi, read off the phase velocity c/n and Beer-Lambert attenuation alpha = 4 pi kappa / lambda0, and explain why the plus sign is forced by the e^(-i omega t) convention.',
+              he: `לקבל את מקדם השבירה המרוכב ${f('n + i kappa')} מתוך ${f('n^2 = 1 + chi')}, לקרוא ממנו את מהירות הפאזה ${f('c/n')} ואת דעיכת בר–למברט ${f('alpha = 4 pi kappa / lambda0')}, ולהסביר מדוע סימן הפלוס מוכתב על ידי מוסכמת ${f('e^(−i omega t)')}.`,
+            },
+          },
+          {
+            id: 'OBJ-33.1-3',
+            text: {
+              en: 'Identify normal and anomalous dispersion on an n(omega) curve and locate the absorption band of width gamma where kappa peaks.',
+              he: `לזהות נפיצה רגילה ונפיצה אנומלית על עקומת ${f('n(omega)')} ולאתר את פס הבליעה ברוחב ${f('gamma')} שבו ${f('kappa')} מגיע לשיא.`,
+            },
+          },
+          {
+            id: 'OBJ-33.1-4',
+            text: {
+              en: 'Show that frequency is continuous across a boundary while the wavelength shortens to lambda0/n, and refute "light changes frequency in glass" by crest-arrival-rate reasoning.',
+              he: `להראות שהתדירות רציפה במעבר גבול בעוד אורך הגל מתקצר ל-${f('lambda0/n')}, ולהפריך את הטענה ״האור משנה את תדירותו בזכוכית״ באמצעות ספירת קצב הגעת הפסגות.`,
+            },
+          },
+          {
+            id: 'OBJ-33.1-5',
+            text: {
+              en: 'Use the Sellmeier equation as the transparent-region limit of the Lorentz model to evaluate n(lambda) across the visible spectrum.',
+              he: `להשתמש במשוואת זלמאייר כגבול תחום השקיפות של מודל לורנץ כדי לחשב את ${f('n(lambda)')} לאורך הספקטרום הנראה.`,
+            },
+          },
+          {
+            id: 'OBJ-33.1-6',
+            text: {
+              en: 'Compute the group index n_g = n + omega dn/domega = n - lambda dn/dlambda, and connect material dispersion to pulse spreading and optical fibers.',
+              he: `לחשב את מקדם השבירה הקבוצתי ${f('n_g = n + omega dn/domega = n − lambda dn/dlambda')}, ולקשר בין נפיצת חומר לבין התרחבות פולסים וסיבים אופטיים.`,
+            },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    n: 34,
+    part: 'em',
     title: { en: 'Fresnel equations and the Brewster angle', he: 'משוואות פרנל וזווית ברוסטר' },
     lessons: [
       {
-        id: '18.1',
+        id: '34.1',
         title: { en: 'Fresnel equations and the Brewster angle', he: 'משוואות פרנל וזווית ברוסטר' },
         objectives: [
           {
-            id: 'OBJ-18.1-1',
+            id: 'OBJ-34.1-1',
             text: {
               en: 'Derive r_s = (n1 cos theta1 - n2 cos theta2)/(n1 cos theta1 + n2 cos theta2) and t_s = 1 + r_s from continuity of tangential E and H across a planar boundary.',
               he: `לגזור את ${f('r_s = (n1 cos theta1 − n2 cos theta2)/(n1 cos theta1 + n2 cos theta2)')} ואת ${f('t_s = 1 + r_s')} מרציפות הרכיבים המשיקיים של ${f('E')} ו-${f('H')} בגבול מישורי.`,
             },
           },
           {
-            id: 'OBJ-18.1-2',
+            id: 'OBJ-34.1-2',
             text: {
               en: 'Apply the p-polarization Fresnel coefficients in the course (Hecht) sign convention (r_p(0) = -r_s(0)) and evaluate all four complex amplitude coefficients below critical.',
               he: `להפעיל את מקדמי פרנל לקיטוב ${f('p')} במוסכמת הסימן של הקורס (הכט, ${f('r_p(0) = −r_s(0)')}) ולחשב את ארבעת מקדמי המשרעת מתחת לזווית הקריטית.`,
             },
           },
           {
-            id: 'OBJ-18.1-3',
+            id: 'OBJ-34.1-3',
             text: {
               en: 'Compute power reflectance R = |r|^2 and transmittance T = (n2 cos theta2 / (n1 cos theta1)) |t|^2, verify R + T = 1, and explain why |t|^2 alone is not transmitted power.',
               he: `לחשב החזרות הספק ${f('R = |r|^2')} ומעבירות ${f('T = (n2 cos theta2 / (n1 cos theta1)) |t|^2')}, לאמת ${f('R + T = 1')}, ולהסביר מדוע ${f('|t|^2')} לבדו אינו הספק מועבר.`,
             },
           },
           {
-            id: 'OBJ-18.1-4',
+            id: 'OBJ-34.1-4',
             text: {
-              en: "Show that at normal incidence r_s = (n1 - n2)/(n1 + n2) maps letter-for-letter onto Module 10's string-junction coefficients with refractive index in the impedance slot.",
-              he: `להראות כי בפגיעה ניצבת ${f('r_s = (n1 − n2)/(n1 + n2)')} זהה אות באות למקדמי הצומת במיתר ממודול 10 כשמקדם השבירה ממלא את תפקיד העכבה.`,
+              en: "Show that at normal incidence r_s = (n1 - n2)/(n1 + n2) maps letter-for-letter onto Module 11's string-junction coefficients with refractive index in the impedance slot.",
+              he: `להראות כי בפגיעה ניצבת ${f('r_s = (n1 − n2)/(n1 + n2)')} זהה אות באות למקדמי הצומת במיתר ממודול 11 כשמקדם השבירה ממלא את תפקיד העכבה.`,
             },
           },
           {
-            id: 'OBJ-18.1-5',
+            id: 'OBJ-34.1-5',
             text: {
               en: "Derive tan(theta_B) = n2 / n1 from r_p = 0, show that theta_B + theta_2 = 90 deg with T_p = 1, and explain Brewster's angle via the oscillating dipole radiation pattern.",
               he: `לגזור את ${f('tan(theta_B) = n2 / n1')} מתוך ${f('r_p = 0')}, להראות כי ${f('theta_B + theta_2 = 90°')} עם ${f('T_p = 1')}, ולהסביר את זווית ברוסטר באמצעות תבנית הקרינה של דיפול מתנודד.`,
             },
           },
           {
-            id: 'OBJ-18.1-6',
+            id: 'OBJ-34.1-6',
             text: {
               en: 'Predict the reflected phase shift (0 or pi) for external and internal reflection in both s and p polarizations below the critical angle.',
               he: `לחזות את היסט הפאזה בהחזרה (${f('0')} או ${f('pi')}) בהחזרה חיצונית ופנימית עבור קיטוב ${f('s')} וקיטוב ${f('p')} מתחת לזווית הקריטית.`,
@@ -1030,44 +1058,44 @@ export const chapters: Chapter[] = [
     ],
   },
   {
-    n: 19,
-    part: 'dispersion',
+    n: 35,
+    part: 'em',
     title: { en: 'Total internal reflection and evanescent waves', he: 'החזרה פנימית מלאה וגלים דועכים' },
     lessons: [
       {
-        id: '19.1',
+        id: '35.1',
         title: { en: 'Total internal reflection and evanescent waves', he: 'החזרה פנימית מלאה וגלים דועכים' },
         objectives: [
           {
-            id: 'OBJ-19.1-1',
+            id: 'OBJ-35.1-1',
             text: {
               en: "Compute the critical angle sin(theta_c) = n2 / n1, state why n1 > n2 is required for total internal reflection, and calculate Snell's window radius.",
               he: `לחשב את הזווית הקריטית ${f('sin(theta_c) = n2 / n1')}, להסביר מדוע נדרש ${f('n1 > n2')} להחזרה פנימית מלאה, ולחשב את רדיוס חלון סנל.`,
             },
           },
           {
-            id: 'OBJ-19.1-2',
+            id: 'OBJ-35.1-2',
             text: {
               en: 'Show by analytic continuation past theta_c that k_z = i / delta is purely imaginary and the transmitted field decays as exp(-z / delta) with delta = lambda0 / (2 pi sqrt(n1^2 sin^2(theta1) - n2^2)).',
               he: `להראות באמצעות המשכה אנליטית מעבר ל-${f('theta_c')} כי ${f('k_z = i / delta')} מדומה טהור והשדה המועבר דועך כ-${f('exp(−z / delta)')} עם ${f('delta = lambda0 / (2 pi sqrt(n1^2 sin^2(theta1) − n2^2))')}.`,
             },
           },
           {
-            id: 'OBJ-19.1-3',
+            id: 'OBJ-35.1-3',
             text: {
               en: 'Demonstrate that beyond theta_c, |r_s| = |r_p| = 1 identically and time-averaged normal Poynting flux <S_z> = 0 while tangential flux <S_x> is nonzero and no energy is absorbed.',
               he: `להדגים כי מעבר ל-${f('theta_c')} מתקיים ${f('|r_s| = |r_p| = 1')} זהותית ושטף פוינטינג הניצב הממוצע ${f('<S_z> = 0')} בעוד השטף המשיקי ${f('<S_x>')} אינו אפס וללא בליעת אנרגיה.`,
             },
           },
           {
-            id: 'OBJ-19.1-4',
+            id: 'OBJ-35.1-4',
             text: {
               en: 'Explain frustrated total internal reflection (optical tunneling) qualitatively and compute its exact three-layer transmittance and large-gap scaling T ~ exp(-2 d / delta).',
               he: `להסביר איכותית החזרה פנימית מלאה מסוכלת (מנהור אופטי) ולחשב את המעבירות התלת-שכבתית המדויקת ואת הדעיכה במרווח גדול ${f('T ~ exp(−2 d / delta)')}.`,
             },
           },
           {
-            id: 'OBJ-19.1-5',
+            id: 'OBJ-35.1-5',
             text: {
               en: 'Compute the TIR phase shifts arg(r_s), arg(r_p) and explain real applications including fingerprint sensors, beam-splitter cubes, ATR spectroscopy, and the Fresnel rhomb.',
               he: `לחשב את היסטי הפאזה בהחזרה פנימית מלאה ${f('arg(r_s)')} ו-${f('arg(r_p)')}, ולהסביר יישומים כגון חיישן טביעת אצבע, קוביית מפצל אלומה, ספקטרוסקופיית ${f('ATR')} ורומב פרנל.`,
@@ -1077,35 +1105,20 @@ export const chapters: Chapter[] = [
       },
     ],
   },
-  // Planned modules from WaveLab's plans/README.md (Part VII onward)
-  planned(20, 'optics', 'Polarization', 'קיטוב'),
-  planned(21, 'optics', 'Jones calculus', 'חשבון ג׳ונס'),
-  planned(22, 'optics', 'Stokes parameters and the Poincaré sphere', 'פרמטרי סטוקס וספרת פואנקרה'),
-  planned(23, 'optics', 'Two-beam interference', 'התאבכות שתי אלומות'),
-  planned(24, 'optics', 'Thin films', 'שכבות דקות'),
-  planned(25, 'optics', 'Michelson interferometry', 'אינטרפרומטריית מייקלסון'),
-  planned(26, 'optics', 'Fabry–Pérot resonators', 'מהודי פברי–פרו'),
-  planned(27, 'optics', 'Coherence', 'קוהרנטיות'),
-  planned(28, 'optics', 'Huygens–Fresnel principle', 'עקרון הויגנס–פרנל'),
-  planned(29, 'optics', 'Fraunhofer diffraction', 'עקיפת פראונהופר'),
-  planned(30, 'optics', 'Apertures and resolution', 'מפתחים והפרדה'),
-  planned(31, 'optics', 'Diffraction gratings', 'סריגי עקיפה'),
-  planned(32, 'optics', 'Fresnel diffraction', 'עקיפת פרנל'),
-  planned(33, 'photonics', 'Fermat’s principle', 'עקרון פרמה'),
-  planned(34, 'photonics', 'Lenses and mirrors', 'עדשות ומראות'),
-  planned(35, 'photonics', 'ABCD ray matrices', 'מטריצות קרניים ABCD'),
-  planned(36, 'photonics', 'Optical instruments', 'מכשירים אופטיים'),
-  planned(37, 'photonics', 'Aberrations', 'אברציות'),
-  planned(38, 'photonics', 'Spatial frequencies', 'תדרים מרחביים'),
-  planned(39, 'photonics', 'The Fourier-transforming lens', 'העדשה כמתמירת פורייה'),
-  planned(40, 'photonics', 'PSF and OTF', 'פונקציית פיזור נקודה ו-OTF'),
-  planned(41, 'photonics', 'Coherent and incoherent imaging', 'דימות קוהרנטי ולא קוהרנטי'),
-  planned(42, 'photonics', 'The 4f optical processor', 'המעבד האופטי 4f'),
-  planned(43, 'photonics', 'Gaussian beams', 'אלומות גאוסיות'),
-  planned(44, 'photonics', 'Optical resonators', 'מהודים אופטיים'),
-  planned(45, 'photonics', 'Lasers', 'לייזרים'),
-  planned(46, 'photonics', 'Planar waveguides', 'מובילי גל מישוריים'),
-  planned(47, 'photonics', 'Optical fibers', 'סיבים אופטיים'),
+  planned(36, 'em', 'Polarization', 'קיטוב'),
+  planned(37, 'beyond', 'Jones calculus', 'חשבון ג׳ונס'),
+  planned(38, 'beyond', 'Stokes parameters and the Poincaré sphere', 'פרמטרי סטוקס וספרת פואנקרה'),
+  planned(39, 'beyond', 'ABCD ray matrices', 'מטריצות קרניים ABCD'),
+  planned(40, 'beyond', 'Aberrations', 'אברציות'),
+  planned(41, 'beyond', 'Spatial frequencies', 'תדרים מרחביים'),
+  planned(42, 'beyond', 'PSF and OTF', 'פונקציית פיזור נקודה ו-OTF'),
+  planned(43, 'beyond', 'Coherent and incoherent imaging', 'דימות קוהרנטי ולא קוהרנטי'),
+  planned(44, 'beyond', 'The 4f optical processor', 'המעבד האופטי 4f'),
+  planned(45, 'beyond', 'Gaussian beams', 'אלומות גאוסיות'),
+  planned(46, 'beyond', 'Optical resonators', 'מהודים אופטיים'),
+  planned(47, 'beyond', 'Lasers', 'לייזרים'),
+  planned(48, 'beyond', 'Planar waveguides', 'מובילי גל מישוריים'),
+  planned(49, 'beyond', 'Optical fibers', 'סיבים אופטיים'),
   planned(50, 'advanced', 'Holography', 'הולוגרפיה'),
   planned(51, 'advanced', 'Nonlinear optics', 'אופטיקה לא-ליניארית'),
   planned(52, 'advanced', 'Quantum optics', 'אופטיקה קוונטית'),

@@ -95,6 +95,7 @@ interface Lesson {
   objectives: { id: string; text: string }[];
   figures: string[];
   order: number;
+  prerequisites: string[];
   body: string;
 }
 
@@ -111,7 +112,18 @@ const lessons: Lesson[] = walk(join(CONTENT, 'lessons'))
     const folder = rel(file).match(/lessons\/(en|he)\/ch(\d+)\//);
     if (!folder) fail(rel(file), 'a lesson lives in src/content/lessons/<en|he>/ch<N>/');
     else if (folder[1] !== fm.lang) fail(rel(file), `lang: ${fm.lang} does not match the folder ${folder[1]}/`);
-    return [{ file: rel(file), lang: fm.lang, id: fm.id, objectives: fm.objectives ?? [], figures: fm.figures ?? [], order: fm.order, body: m[2] }];
+    return [
+      {
+        file: rel(file),
+        lang: fm.lang,
+        id: fm.id,
+        objectives: fm.objectives ?? [],
+        figures: fm.figures ?? [],
+        order: fm.order,
+        prerequisites: (fm.prerequisites ?? []).map(String),
+        body: m[2],
+      },
+    ];
   });
 
 const banks = walk(join(CONTENT, 'questions'))
@@ -156,6 +168,29 @@ for (const l of lessons) {
     if (want !== undefined && want !== o.text) fail(l.file, `${o.id}: the text differs from the course map's ${l.lang} text`);
   }
   if (l.order !== Number(l.id.split('.')[1])) fail(l.file, `order: ${l.order} does not match the lesson number ${l.id}`);
+  // a prerequisite is a lesson taught earlier: teaching order is the order of the course map
+  const here = lessonOrder.findIndex((p) => p.id === l.id);
+  for (const p of l.prerequisites) {
+    const at = lessonOrder.findIndex((q) => q.id === p);
+    if (at < 0) fail(l.file, `prerequisite ${p} is not in the course map`);
+    else if (at >= here) fail(l.file, `prerequisite ${p} is taught after lesson ${l.id}`);
+  }
+}
+
+/* ------------------------------------------------------- course map order */
+
+// The contents page groups chapters by Part, so each Part must be one unbroken run of the
+// course map, and module numbers must rise in teaching order (they name the syllabus position).
+{
+  const closed = new Set<string>();
+  chapters.forEach((c, i) => {
+    const prev = chapters[i - 1];
+    if (prev && prev.part !== c.part) {
+      closed.add(prev.part);
+      if (closed.has(c.part)) fail('src/course.ts', `module ${c.n}: Part '${c.part}' resumes after another Part; a Part is one unbroken run`);
+    }
+    if (prev && c.n <= prev.n) fail('src/course.ts', `module ${c.n} comes after module ${prev.n}; numbers rise in teaching order`);
+  });
 }
 
 /* ------------------------------------------------------- banks: schema, placement, TeX */

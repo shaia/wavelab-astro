@@ -38,7 +38,7 @@ import {
   waveSpeed,
 } from '~/physics/waves';
 
-describe('waves physics (modules 08, 09, 10)', () => {
+describe('waves physics (modules 08, 10, 11)', () => {
   it('computes wave speed, impedance, CFL bound, and mean power accurately', () => {
     expect(waveSpeed(4.0, 0.01)).toBeCloseTo(20.0, 12);
     expect(impedance(4.0, 0.01)).toBeCloseTo(0.2, 12);
@@ -184,7 +184,7 @@ describe('waves physics (modules 08, 09, 10)', () => {
   });
 });
 
-describe('waves physics (Part IV: modules 11, 12, 13)', () => {
+describe('waves physics (modules 09, 13, 14)', () => {
   it('computes cavity mode ladders, orthonormal shapes, and exact triangular pluck decomposition', () => {
     const L = 1.0;
     const kFF = modeWavenumbers(4, L, 'fixed-fixed');

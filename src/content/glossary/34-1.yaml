@@ -1,0 +1,50 @@
+# Terms introduced in lesson 34.1 (Fresnel equations and the Brewster angle).
+- id: s-polarization
+  term: { en: s-polarization, he: 'קיטוב s' }
+  symbol: '\mathbf{E}_\perp'
+  definition:
+    en: 'Linear polarization (TE, German senkrecht) with the electric field perpendicular to the plane of incidence (parallel to the interface), governed by $r_s = (n_1\cos\theta_1 - n_2\cos\theta_2)/(n_1\cos\theta_1 + n_2\cos\theta_2)$ and $t_s = 1 + r_s$.'
+    he: 'קיטוב קווי (TE, מהמילה הגרמנית senkrecht) שבו השדה החשמלי מאונך למישור הפגיעה (מקביל לגבול), ונשלט על ידי $r_s = (n_1\cos\theta_1 - n_2\cos\theta_2)/(n_1\cos\theta_1 + n_2\cos\theta_2)$ ו-$t_s = 1 + r_s$.'
+  lesson: '34.1'
+- id: p-polarization
+  term: { en: p-polarization, he: 'קיטוב p' }
+  symbol: '\mathbf{E}_\parallel'
+  definition:
+    en: 'Linear polarization (TM, parallel) with the electric field lying in the plane of incidence, governed in Hecht''s convention by $r_p = (n_2\cos\theta_1 - n_1\cos\theta_2)/(n_2\cos\theta_1 + n_1\cos\theta_2)$ and vanishing at Brewster''s angle.'
+    he: 'קיטוב קווי (TM, מקביל) שבו השדה החשמלי נמצא במישור הפגיעה, ונשלט במוסכמת הכט על ידי $r_p = (n_2\cos\theta_1 - n_1\cos\theta_2)/(n_2\cos\theta_1 + n_1\cos\theta_2)$ ומתאפס בזווית ברוסטר.'
+  lesson: '34.1'
+- id: fresnel-equations
+  term: { en: Fresnel equations, he: משוואות פרנל }
+  definition:
+    en: 'The exact complex amplitude reflection and transmission ratios ($r_s, t_s, r_p, t_p$) obtained by enforcing continuity of tangential $\mathbf{E}$ and $\mathbf{H}$ at a planar interface between linear isotropic media.'
+    he: 'יחסי המשרעת המרוכבים המדויקים להחזרה ולהעברה ($r_s, t_s, r_p, t_p$) המתקבלים מדרישת רציפות הרכיבים המשיקיים של $\mathbf{E}$ ו-$\mathbf{H}$ בגבול מישורי בין תווכים ליניאריים ואיזוטרופיים.'
+  lesson: '34.1'
+- id: reflectance
+  term: { en: reflectance, he: החזרות }
+  symbol: 'R'
+  reject: ['רפלקטיביות']
+  definition:
+    en: 'The fraction $R = |r|^2 \in [0, 1]$ of incident normal electromagnetic power flux reflected by an interface; equals $[(n_1 - n_2)/(n_1 + n_2)]^2$ at normal incidence ($\approx 4\%$ for air–glass) and approaches $1$ at grazing incidence.'
+    he: 'חלק שטף ההספק האלקטרומגנטי הפוגע המוחזר מהגבול, $R = |r|^2 \in [0, 1]$; שווה ל-$[(n_1 - n_2)/(n_1 + n_2)]^2$ בפגיעה ניצבת ($\approx 4\%$ באוויר–זכוכית) ושואף ל-$1$ בפגיעה מלחכת.'
+  lesson: '34.1'
+- id: transmittance
+  term: { en: transmittance, he: מעבירות }
+  symbol: 'T'
+  reject: ['טרנסמיטנס']
+  definition:
+    en: 'The fraction $T = \dfrac{n_2\cos\theta_2}{n_1\cos\theta_1}|t|^2 \in [0, 1]$ of incident normal power flux transmitted across a lossless interface, incorporating both index and beam-cross-section flux factors so $R + T = 1$ identically.'
+    he: 'חלק שטף ההספק הניצב הפוגע העובר דרך גבול חסר הפסדים, $T = \dfrac{n_2\cos\theta_2}{n_1\cos\theta_1}|t|^2 \in [0, 1]$, הכולל הן את יחס מקדמי השבירה והן את יחס רוחב האלומה כך ש-$R + T = 1$ זהותית.'
+  lesson: '34.1'
+- id: brewster-angle
+  term: { en: "Brewster's angle", he: זווית ברוסטר }
+  symbol: '\theta_B = \arctan(n_2/n_1)'
+  definition:
+    en: 'The polarizing angle $\theta_B = \arctan(n_2/n_1)$ where $r_p = 0$ and $T_p = 1$, because the reflected and transmitted directions are perpendicular ($\theta_B + \theta_2 = 90^\circ$) and medium-2 dipoles cannot radiate along their own oscillation axis.'
+    he: 'זווית הקיטוב $\theta_B = \arctan(n_2/n_1)$ שבה $r_p = 0$ ו-$T_p = 1$, מפני שכיווני ההחזרה והשבירה מאונכים ($\theta_B + \theta_2 = 90^\circ$) והדיפולים בתווך 2 אינם מקרינים לאורך ציר תנודתם.'
+  lesson: '34.1'
+- id: glare
+  term: { en: glare, he: סנוור }
+  definition:
+    en: 'Intense, predominantly horizontally ($s$-) polarized light reflected off flat dielectric surfaces such as water or roads near Brewster''s angle, suppressed by vertically oriented polarizing sunglasses.'
+    he: 'אור מוחזר חזק ומקוטב בעיקר אופקית (קיטוב $s$) ממשטחים דיאלקטריים שטוחים כגון מים או כביש סמוך לזווית ברוסטר, הניתן לסינון באמצעות משקפי שמש מקוטבים בעלי ציר העברה אנכי.'
+  lesson: '34.1'

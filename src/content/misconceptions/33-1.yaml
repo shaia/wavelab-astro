@@ -1,0 +1,51 @@
+# Misconceptions lesson 33.1 is built to catch (claims WaveLab registry frequency-changes-in-medium + NEW index-is-one-number).
+- id: MC-frequency-changes-in-medium
+  title:
+    en: Light changes its frequency when it enters glass or water
+    he: האור משנה את תדירותו כשהוא נכנס לזכוכית או למים
+  belief:
+    en: Because light slows down to c / n inside glass, its frequency f must drop by a factor of n (and its colour shifts underwater).
+    he: מכיוון שהאור מאט למהירות ⁦c / n⁩ בתוך זכוכית, תדירותו ⁦f⁩ חייבת לקטון פי ⁦n⁩ (וצבעו משתנה מתחת למים).
+  truth:
+    en: 'Crests cannot pile up or vanish at a stationary boundary, and linear bound electrons driven at omega oscillate in steady state strictly at omega. Frequency f stays identically constant (f_in / f_out = 1.000) while wavelength shortens to lambda = lambda0 / n; red objects look grey at depth because water absorbs red light, not because f changed!'
+    he: 'פסגות אינן יכולות להצטבר או להיעלם בגבול נייח, ואלקטרונים קשורים ליניאריים המונעים ב-⁦omega⁩ מתנודדים במצב מתמיד בדיוק ב-⁦omega⁩. התדירות ⁦f⁩ נשארת קבועה זהותית (⁦f_in / f_out = 1.000⁩) בעוד אורך הגל מתקצר ל-⁦lambda = lambda0 / n⁩; עצמים אדומים נראים אפורים בעומק בגלל בליעת אור אדום במים, לא משום ש-⁦f⁩ השתנתה!'
+  remedy:
+    lesson: '33.1'
+    anchor: crest-counter-bk7
+    label:
+      en: Watch the twin crest counters tick in exact synchrony across the air–BK7 boundary while wavelength compresses
+      he: צפו בשני מוני הפסגות פועמים בסנכרון מדויק משני צדי גבול אוויר–⁦BK7⁩ בעוד אורך הגל מתכווץ
+
+- id: MC-index-is-one-number
+  title:
+    en: Every transparent material has a single fixed refractive index
+    he: לכל חומר שקוף יש מקדם שבירה קבוע ויחיד
+  belief:
+    en: Glass simply has n = 1.50 (and water n = 1.33) at all wavelengths, independent of colour.
+    he: לזכוכית יש פשוט ⁦n = 1.50⁩ (ולמים ⁦n = 1.33⁩) בכל אורכי הגל, ללא תלות בצבע.
+  truth:
+    en: 'Because bound electrons have finite resonance frequencies omega_0, the susceptibility chi(omega) varies with frequency: real BK7 sweeps from n = 1.531 (violet 400 nm) to 1.513 (red 700 nm), and SF11 sweeps from 1.845 to 1.772 — the very variation that lets a prism fan out a rainbow and makes group index n_g exceed n.'
+    he: 'מכיוון שלאלקטרונים קשורים יש תדירויות תהודה סופיות ⁦omega_0⁩, ההיענות החשמלית ⁦chi(omega)⁩ תלויה בתדירות: זכוכית ⁦BK7⁩ משתנה מ-⁦n = 1.531⁩ (סגול ⁦400 nm⁩) עד ⁦1.513⁩ (אדום ⁦700 nm⁩), ו-⁦SF11⁩ מ-⁦1.845⁩ עד ⁦1.772⁩ — ההשתנות שמפרידה צבעים במנסרה וגורמת ל-⁦n_g > n⁩.'
+  remedy:
+    lesson: '33.1'
+    anchor: blue-vs-red-sf11
+    label:
+      en: Sweep lambda across the Sellmeier curve of BK7 and SF11 and see n(lambda) and n_g(lambda) vary with colour
+      he: הזיזו את ⁦lambda⁩ לאורך עקומת זלמאייר של ⁦BK7⁩ ו-⁦SF11⁩ וראו כיצד ⁦n(lambda)⁩ ו-⁦n_g(lambda)⁩ משתנים עם הצבע
+
+- id: MC-index-always-exceeds-one
+  title:
+    en: The refractive index n can never be less than 1 because nothing travels faster than c
+    he: מקדם השבירה ⁦n⁩ אינו יכול להיות קטן מ-⁦1⁩ משום שדבר אינו נע מהר מ-⁦c⁩
+  belief:
+    en: Since phase velocity is v_p = c / n, having n < 1 would mean light travels faster than c and violates relativity, so every material must have n >= 1.
+    he: מכיוון שמהירות הפאזה היא ⁦v_p = c / n⁩, מצב של ⁦n < 1⁩ היה פירושו שאור נע מהר מ-⁦c⁩ וסותר את היחסות, ולכן לכל חומר חייב להיות ⁦n >= 1⁩.
+  truth:
+    en: 'Above resonance (omega > omega_0, such as X-rays in matter or radio waves in the ionosphere), bound electrons oscillate pi out of phase with E, making chi'' < 0 and n < 1 (so v_p = c/n > c)! As Module 13 proved, superluminal phase speed carries zero information; signal fronts still obey <= c, and n < 1 is why X-ray telescopes reflect by grazing incidence.'
+    he: 'מעל התהודה (⁦omega > omega_0⁩, כמו קרינת ⁦X⁩ בחומר או גלי רדיו ביונוספרה), האלקטרונים הקשורים מתנודדים בפאזה הפוכה ל-⁦E⁩ (הפרש ⁦pi⁩), מה שגורם ל-⁦chi'' < 0⁩ ול-⁦n < 1⁩ (כך ש-⁦v_p = c/n > c⁩)! כפי שהוכח במודול 13, מהירות פאזה על-אורית אינה נושאת מידע; חזיתות אות אינן עוברות את ⁦c⁩, ו-⁦n < 1⁩ מאפשר טלסקופי ⁦X⁩ בהחזרה מלחכת.'
+  remedy:
+    lesson: '33.1'
+    anchor: xray-above-resonance
+    label:
+      en: Move omega above resonance (omega/omega_0 = 1.40) and inspect n < 1 with v_p / c > 1
+      he: עברו מעל התהודה (⁦omega/omega_0 = 1.40⁩) ובחנו ⁦n < 1⁩ עם ⁦v_p / c > 1⁩

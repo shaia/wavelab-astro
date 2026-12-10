@@ -1,5 +1,5 @@
 /**
- * Energy transport in a travelling wave versus a standing wave (lesson 9.1, figure fig-9-1b).
+ * Energy transport in a travelling wave versus a standing wave (lesson 10.1, figure fig-10-1b).
  *
  * Fixed string parameters: T = 4.0 N, mu = 0.01 kg/m => v = sqrt(T/mu) = 20.0 m/s, Z = sqrt(T*mu) = 0.20 kg/s.
  * Layout:
@@ -170,7 +170,7 @@ const TEXT = {
 } satisfies Record<Lang, unknown>;
 
 export default function EnergyTransport(props: EnergyTransportProps) {
-  const figId = props.figureId ?? props.id ?? 'fig-9-1b';
+  const figId = props.figureId ?? props.id ?? 'fig-10-1b';
   const L = TEXT[props.lang];
   const dir = props.lang === 'he' ? 'rtl' : 'ltr';
   const narrow = useNarrow();

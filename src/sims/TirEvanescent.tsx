@@ -1,5 +1,5 @@
 /**
- * Total internal reflection (TIR) and evanescent wave explorer (lesson 19.1, figure fig-19-1a).
+ * Total internal reflection (TIR) and evanescent wave explorer (lesson 35.1, figure fig-35-1a).
  *
  * Physics from ~/physics/interfaces (e^{-i omega t} convention, non-magnetic media):
  *   - Critical angle: theta_c = arcsin(n2 / n1) for n1 > n2.
@@ -48,7 +48,7 @@ export interface TirEvanescentProps {
   tasks?: TirEvanescentTaskId[];
 }
 
-const DEFAULT_FIG_ID = 'fig-19-1a';
+const DEFAULT_FIG_ID = 'fig-35-1a';
 const N2 = 1.0;
 
 const MEDIA: Record<TirMediumId, { n1: number }> = {

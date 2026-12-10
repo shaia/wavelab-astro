@@ -1,6 +1,6 @@
 /**
  * Lorentz-oscillator complex refractive index n(omega) and extinction coefficient kappa(omega)
- * (lesson 16.1, figure fig-16-1a).
+ * (lesson 33.1, figure fig-33-1a).
  *
  * Single-resonance Lorentz dielectric (mu = mu_0, e^{-i omega t} convention):
  *   - chi(omega) = omega_p^2 / (omega_0^2 - omega^2 - i gamma omega)
@@ -39,7 +39,7 @@ export interface LorentzIndexProps {
 
 type RegimeId = 'normal' | 'anomalous' | 'above';
 
-const DEFAULT_FIG_ID = 'fig-16-1a';
+const DEFAULT_FIG_ID = 'fig-33-1a';
 
 const W_MIN = 0.2;
 const W_MAX = 2.0;

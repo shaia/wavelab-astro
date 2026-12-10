@@ -202,10 +202,10 @@ $$
 Solving $\mathcal{L}G = \delta$ once solves $\mathcal{L}x = F$ for every source $F$ by convolution. One caution when working backwards: although $\hat{x} = H\hat{F}$ suggests recovering an unknown force by dividing $\hat{F} = \hat{x}/H$ (*deconvolution*), $|H(\omega)|$ shrinks as $1/(m\omega^2)$ at high frequencies, so naive division amplifies measurement noise without limit wherever $|H(\omega)|$ is small. Regularised deconvolution belongs to computational imaging (Module 53); the physical lesson now is that a system permanently attenuates frequencies outside its passband.
 
 **Where this exact LTI framework returns across WaveLab:**
-- **Light in matter (Module 16):** Bound atomic electrons behave as kicked damped oscillators; their absorption line is $|H(\omega)|$ and their spontaneous emission decay is a ringdown.
-- **Fabry–Pérot cavities (Modules 26 and 44):** Cavity ringdown spectroscopy measures mirror loss by timing photon decay, extracting $Q$ and linewidth from one transient exactly as in Laboratory 05.
-- **Huygens–Fresnel wavelets (Module 28):** Every point of a wavefront acts as a spatial impulse launching a secondary wavelet — the Green function of the wave equation.
-- **Imaging PSF and OTF (Module 40):** Replacing time $t$ by image coordinates $(x,y)$ turns $G$ into a lens's point spread function (PSF) and $H = \hat{G}$ into its optical transfer function (OTF).
+- **Light in matter (Module 33):** Bound atomic electrons behave as kicked damped oscillators; their absorption line is $|H(\omega)|$ and their spontaneous emission decay is a ringdown.
+- **Fabry–Pérot cavities (Modules 23 and 46):** Cavity ringdown spectroscopy measures mirror loss by timing photon decay, extracting $Q$ and linewidth from one transient exactly as in Laboratory 05.
+- **Huygens–Fresnel wavelets (Module 25):** Every point of a wavefront acts as a spatial impulse launching a secondary wavelet — the Green function of the wave equation.
+- **Imaging PSF and OTF (Module 42):** Replacing time $t$ by image coordinates $(x,y)$ turns $G$ into a lens's point spread function (PSF) and $H = \hat{G}$ into its optical transfer function (OTF).
 
 </Explain>
 

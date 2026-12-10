@@ -1,6 +1,6 @@
 /**
  * Displacement amplitude coefficients (r, t) and power fractions (R, T, R + T = 1) plotted
- * across impedance ratio zeta = Z2 / Z1 on a shared logarithmic axis (lesson 10.1, figure fig-10-1b).
+ * across impedance ratio zeta = Z2 / Z1 on a shared logarithmic axis (lesson 11.1, figure fig-11-1b).
  *
  * Static computed figure (does not animate):
  *   - Top pane: r = (1 - zeta)/(1 + zeta) in orange and t = 2/(1 + zeta) in blue, with the zeta < 1
@@ -34,7 +34,7 @@ export interface ImpedanceCurvesProps {
   tasks?: ImpedanceCurvesTaskId[];
 }
 
-const DEFAULT_FIG_ID = 'fig-10-1b';
+const DEFAULT_FIG_ID = 'fig-11-1b';
 const X_MIN = 0.05;
 const X_MAX = 20;
 const X_TICKS = [0.1, 0.2, 0.5, 1, 2, 5, 10];

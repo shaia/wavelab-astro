@@ -1,0 +1,462 @@
+---
+lang: en
+id: '13.1'
+chapter: 13
+order: 1
+title: 'Wave packets: phase and group velocity'
+subtitle: When many wavenumbers travel together, individual crests race at v_p = omega/k while the localized envelope — carrying energy and information — travels at v_g = d omega/dk, reconciling pond rings and superluminal phase velocities
+minutes: 80
+objectives:
+  - id: OBJ-13.1-1
+    text: 'Compute v_p = omega/k and v_g = d omega/dk for a given dispersion relation omega(k) and state which observable each velocity describes.'
+  - id: OBJ-13.1-2
+    text: 'Derive the two-wavenumber beat in space: superposing k0 +/- dk gives a carrier at (k0, omega0) under an envelope moving at d omega/dk.'
+  - id: OBJ-13.1-3
+    text: 'Construct a narrowband packet as a superposition of e^(i(kx - omega(k) t)) components and show via omega(k) ~ omega0 + v_g (k - k0) that the envelope translates rigidly at v_g.'
+  - id: OBJ-13.1-4
+    text: 'Extract v_g from envelope-centroid versus time measurements and verify the deep-water ratio v_g / v_p = 1/2.'
+  - id: OBJ-13.1-5
+    text: 'Explain why a phase velocity above c does not violate relativity, and identify which velocity carries energy and information.'
+prerequisites: ['0.1', '4.1', '8.1', '9.1']
+figures: [fig-13-1a, fig-13-1b]
+---
+
+import PacketVelocities from '~/sims/PacketVelocities.astro';
+import SpatialBeatPacket from '~/sims/SpatialBeatPacket.astro';
+
+<Spread
+  fig="fig-13-1a"
+  n="13.1a"
+  caption="A narrowband Gaussian wave packet propagating under selectable dispersion relations $\omega(k)$ with live chord ($v_{\mathrm{p}} = \omega_0/k_0$) and tangent ($v_{\mathrm{g}} = \mathrm{d}\omega/\mathrm{d}k$) construction: compare deep water ($v_{\mathrm{g}} = \tfrac{1}{2}v_{\mathrm{p}}$, orange crest dot overtaking the green centroid dot at twice the group speed), a nondispersive string ($v_{\mathrm{g}} = v_{\mathrm{p}}$, both dots locked together), and a plasma or hollow waveguide ($v_{\mathrm{p}} > c$ while the envelope centroid stays strictly below $c$)."
+  figure={PacketVelocities}
+  figureProps={{ family: 'water', k0: 4, sigma0: 3, tasks: ['deep-water-crests', 'nondispersive-lock', 'plasma-superluminal'] }}
+>
+
+<Hook title="The stone in the pond — and the crest that vanishes at the front">
+
+Drop a stone into a quiet pond and film the expanding ring of ripples in slow motion. Focus your eyes on one single bright water crest near the back of the ring and follow it forward. Something startling happens: the individual crest **overtakes the ring itself**, marches steadily through the moving band of water, and quietly flattens out and vanishes at the leading edge — while brand-new crests keep rising out of calm water at the rear to take its place.
+
+Module 09 confined a wave between two walls so that boundaries quantized $k$ into a discrete ladder of standing modes. Now we remove the walls and release a localized disturbance into an infinite medium. On the ideal string of Module 08 ($\omega = vk$), every sinusoidal component ran at the exact same speed $v$, so a pulse held its shape and the question "how fast does the wave travel?" had one answer. Real water, optical glass, crystal lattices, and radio waveguides are not so simple: their frequency $\omega(k)$ bends away from a straight line. Watch the pond ring again and face this module’s central puzzle:
+
+**When a "wave" travels, what exactly is doing the travelling — and how fast?**
+
+<Note>
+
+**Two velocities hiding inside one word:** A single infinite sine wave carries no beginning, no end, and no message. Any localized disturbance — a pond ring, a radar burst, or a laser pulse — is a superposition of many wavenumbers forming a <Term id="wave-packet">wave packet</Term>. Once different wavenumbers move at different speeds, the individual crests and the localized bump they build no longer travel together, and "the speed of the wave" splits cleanly into two distinct physical questions.
+
+</Note>
+
+</Hook>
+
+<Predict
+  id="pred-13-1"
+  title="Predict before you watch"
+  prompt="You drop a stone into deep still water and film the expanding ring of ripples in slow motion. How fast do the individual water crests inside the ring move compared with the ring itself?"
+  choices={[
+    'Individual crests move twice as fast as the ring, appearing at the rear edge, overtaking the ring, and vanishing at the front.',
+    'Individual crests move at the exact same speed as the ring, staying locked to the same spot inside the expanding packet.',
+    'Individual crests move half as fast as the ring, appearing at the front edge and falling behind to vanish at the rear.',
+    'Individual crests stay stationary like a standing wave while only the ring boundary expands outward.',
+  ]}
+  answer={0}
+>
+
+Commit to an answer before running Figure 13.1a. Most observers assume the ripples they see marching outward simply *are* the ring — the same assumption that tempts people to believe every wave packet arrives at the speed of its individual crests. Watch the orange crest marker and the green envelope-centroid marker in Figure 13.1a to see which one actually keeps up with the energy.
+
+</Predict>
+
+<Explore title="Tracking one crest against the envelope across three dispersion families">
+
+Figure 13.1a evolves a narrowband Gaussian <Term id="wave-packet">wave packet</Term> under different <Term id="dispersion-relation">dispersion relations</Term> $\omega(k)$, pinning an orange tracker dot to one <Term id="carrier">carrier</Term> crest and a green tracker dot to the <Term id="envelope">envelope</Term> centroid while plotting the chord and tangent slopes on the $\omega(k)$ curve. Step through all three regimes below.
+
+<Step fig="fig-13-1a" set={{ family: 'water', k0: 4, sigma0: 3 }} id="deep-water-crests">
+
+**Deep water ($\omega = \sqrt{g|k|}$, $k_0 = 4\,\mathrm{rad\,m^{-1}}$, $\sigma_0 = 3\,\mathrm{m}$).** Watch the two dots separate immediately: the orange crest marker sprints forward at the <Term id="phase-velocity">phase velocity</Term> $v_{\mathrm{p}} = \omega_0/k_0 = 1.566\,\mathrm{m\,s^{-1}}$, while the green centroid marker — where the packet’s energy lives — advances at half that speed, the <Term id="group-velocity">group velocity</Term> $v_{\mathrm{g}} = \mathrm{d}\omega/\mathrm{d}k = 0.783\,\mathrm{m\,s^{-1}} = \frac{1}{2}v_{\mathrm{p}}$. Crests are born in the trailing tail, overtake the packet at twice the group speed, and die out at the leading edge — the exact pond-ring movie, captured quantitatively.
+
+</Step>
+
+<Step fig="fig-13-1a" set={{ family: 'nondispersive', k0: 4, sigma0: 3 }} id="nondispersive-lock">
+
+**Nondispersive medium ($\omega = v|k|$, $k_0 = 4\,\mathrm{rad\,m^{-1}}$, $\sigma_0 = 3\,\mathrm{m}$).** Switch to a linear dispersion relation like Module 08’s ideal taut string or light in vacuum. Because $\omega(k)$ is a straight line through the origin, the chord from $(0,0)$ to $(k_0, \omega_0)$ and the tangent at $k_0$ lie on top of each other: $v_{\mathrm{p}} = v_{\mathrm{g}} = v$. The orange crest dot and the green centroid dot stay permanently locked together, and the entire packet translates rigidly with no internal drift.
+
+</Step>
+
+<Step fig="fig-13-1a" set={{ family: 'plasma', k0: 2, sigma0: 3 }} id="plasma-superluminal">
+
+**Ionospheric plasma / hollow waveguide ($\omega^2 = \omega_c^2 + c^2 k^2$, $k_0 = 2$, $\sigma_0 = 3$).** Now select the hyperbolic plasma curve, which sits strictly above the light line $\omega = ck$. Read the live velocity indicators: the chord slope $v_{\mathrm{p}} = \omega_0/k_0$ exceeds $c$, so individual crests sweep across the screen faster than light! Yet the tangent slope $v_{\mathrm{g}} = \mathrm{d}\omega/\mathrm{d}k = c^2/v_{\mathrm{p}}$ — and the green envelope centroid carrying the packet’s energy — stays strictly below $c$.
+
+</Step>
+
+<Note>
+
+**Model specification for narrowband packet kinematics:** The system is a one-dimensional localized packet of real <Term id="wavenumber">wavenumbers</Term> concentrated in a narrow band $\Delta k \ll k_0$ around $k_0$, evolving in an infinite linear, lossless medium with a given real dispersion relation $\omega(k)$. Each Fourier component advances its phase independently as $e^{\ii[kx - \omega(k)t]}$. The model **ignores** absorption (complex $k$ or $\omega$, deferred to Module 33), reflections from boundaries, and nonlinear amplitude dependence (Module 51). The rigid-envelope approximation is **valid when** $\Delta k \ll k_0$ and propagation time stays short compared with the spreading time ($t \ll \tau$, analyzed in Module 14). Its **failure modes** are broadband pulses with no single $v_{\mathrm{g}}$, long-time dispersive spreading where $\omega''(k_0)$ stretches the packet, and mistaking carrier-crest arrival for signal arrival.
+
+</Note>
+
+</Explore>
+
+<Explain title="From spatial beats to the general narrowband wave packet" id="derive">
+
+**Two wavenumbers: beats move into space.** In Module 00, superposing two nearby frequencies $\omega_0 \pm \Delta\omega$ at one fixed point produced <Term id="beats">beats</Term> in time: a fast carrier inside a slow breathing envelope. Now give both waves space as well as time, choosing two unit-amplitude travelling cosines with nearby wavenumbers $k_1 = k_0 + \Delta k$ and $k_2 = k_0 - \Delta k$, whose frequencies $\omega_1 = \omega_0 + \Delta\omega$ and $\omega_2 = \omega_0 - \Delta\omega$ are set by the medium’s dispersion relation $\omega(k)$:
+
+$$
+\psi(x,t) = \cos\!\big[(k_0 + \Delta k)x - (\omega_0 + \Delta\omega)t\big] + \cos\!\big[(k_0 - \Delta k)x - (\omega_0 - \Delta\omega)t\big]
+$$
+
+Applying the exact trigonometric sum-to-product identity $\cos(\alpha + \beta) + \cos(\alpha - \beta) = 2\cos\beta\cos\alpha$ separates the wave into two distinct travelling factors:
+
+$$
+\psi(x,t) = 2\cos(\Delta k\,x - \Delta\omega\,t)\,\cos(k_0 x - \omega_0 t)
+$$
+
+Read both factors directly. The fast factor $\cos(k_0 x - \omega_0 t)$ is the <Term id="carrier">carrier</Term>: a line of constant carrier phase obeys $k_0 x - \omega_0 t = \mathrm{const}$, so individual crests move at $v_{\mathrm{p}} = \omega_0/k_0$. The slow factor $2\cos(\Delta k\,x - \Delta\omega\,t)$ is the spatial <Term id="envelope">envelope</Term>: a line of constant envelope amplitude obeys $\Delta k\,x - \Delta\omega\,t = \mathrm{const}$, so the humps of the beat pattern move at $v_{\mathrm{env}} = \Delta\omega/\Delta k$, with distance $L_{\mathrm{beat}} = \pi/\Delta k$ between consecutive zeros of the envelope. Shrinking the wavenumber spread $\Delta k \to 0$ turns the difference quotient $\Delta\omega/\Delta k$ into the derivative $\mathrm{d}\omega/\mathrm{d}k$, giving the two fundamental wave velocities:
+
+<Formula tex="v_{\mathrm{p}} = \frac{\omega}{k}, \qquad v_{\mathrm{g}} = \frac{\mathrm{d}\omega}{\mathrm{d}k}" label="Phase velocity (carrier crests) and group velocity (envelope and energy)" />
+
+**A single localized packet: the continuous Fourier superposition.** Two cosines repeat forever as an infinite train of beat humps. To build a *single* localized pulse, Module 04 tells us to replace the two discrete wavenumbers by a continuous spectrum $A(k)$ — for example a Gaussian of width $\Delta k = 1/(2\sigma_0)$ peaked sharply around $k_0$ — and sum over all wavenumbers, advancing each component at its own frequency $\omega(k)$:
+
+$$
+\psi(x,t) = \frac{1}{2\pi}\int_{-\infty}^{\infty} A(k)\,e^{\ii[kx - \omega(k)t]}\,\mathrm{d}k
+$$
+
+(Taking the real part recovers the physical real field; keeping the complex analytic wave makes the envelope simply $|\psi(x,t)|$.) Because $A(k)$ is negligible outside a narrow band $|k - k_0| \lesssim \Delta k \ll k_0$, we expand the dispersion relation $\omega(k)$ in a Taylor series around $k_0$:
+
+$$
+\omega(k) = \omega_0 + v_{\mathrm{g}}(k - k_0) + \frac{1}{2}\omega''(k_0)(k - k_0)^2 + \cdots
+$$
+
+where $\omega_0 = \omega(k_0)$ and $v_{\mathrm{g}} = \omega'(k_0) = \mathrm{d}\omega/\mathrm{d}k|_{k_0}$. Dropping the quadratic and higher terms — valid as long as the accumulated quadratic phase $\frac{1}{2}|\omega''(k_0)|(\Delta k)^2 t \ll 1$, i.e. for times short compared with the spreading time $\tau = 2\sigma_0^2/|\omega''(k_0)|$ — we write $kx - \omega(k)t \approx (k_0 x - \omega_0 t) + (k - k_0)(x - v_{\mathrm{g}} t)$. The first bracket does not depend on $k$ and pulls straight out of the integral:
+
+$$
+\psi(x,t) \approx e^{\ii(k_0 x - \omega_0 t)}\,\frac{1}{2\pi}\int_{-\infty}^{\infty} A(k)\,e^{\ii(k - k_0)(x - v_{\mathrm{g}} t)}\,\mathrm{d}k = e^{\ii(k_0 x - \omega_0 t)}\,F(x - v_{\mathrm{g}} t)
+$$
+
+Notice that $F(u)$ is simply the initial envelope $F(x) = e^{-\ii k_0 x}\psi(x,0)$ evaluated at the shifted coordinate $u = x - v_{\mathrm{g}} t$:
+
+<Formula tex="\psi(x,t) \approx e^{\ii(k_0 x - \omega_0 t)}\,F(x - v_{\mathrm{g}} t), \qquad F(u) = \frac{1}{2\pi}\int_{-\infty}^{\infty} A(k)\,e^{\ii(k - k_0)u}\,\mathrm{d}k" label="Rigid envelope translation of a narrowband wave packet at the group velocity" />
+
+This boxed result is a **theorem** of the linearized dispersion model: to first order in $(k - k_0)$, *every* narrowband envelope shape — Gaussian, rectangular, or coded bit stream — translates rigidly at $v_{\mathrm{g}} = \mathrm{d}\omega/\mathrm{d}k$, while the carrier wave $e^{\ii(k_0 x - \omega_0 t)}$ ripples underneath it at $v_{\mathrm{p}} = \omega_0/k_0$. What the neglected quadratic term $\frac{1}{2}\omega''(k_0)(k - k_0)^2 t$ does once $t \sim \tau$ — stretching and chirping the packet — is the exact subject of Module 14.
+
+**Stationary phase and chord-versus-tangent geometry.** You can see *why* the envelope peaks at $x = v_{\mathrm{g}} t$ without computing a single integral, using the principle of <Term id="stationary-phase">stationary phase</Term>. In the integral $\int A(k) e^{\ii\Phi(k)}\,\mathrm{d}k$ with phase $\Phi(k) = kx - \omega(k)t$, neighbouring wavenumbers near $k_0$ point in wildly different directions on the complex plane and cancel destructively — *except* at the place where $\Phi(k)$ pauses and changes slowly with $k$, so all neighbouring phasors align in phase and add constructively:
+
+$$
+\frac{\partial}{\partial k}\big(kx - \omega(k)t\big) = 0 \;\Longrightarrow\; x - \frac{\mathrm{d}\omega}{\mathrm{d}k}\,t = 0 \;\Longrightarrow\; \frac{x}{t} = v_{\mathrm{g}}(k)
+$$
+
+That picture also reads straight off the graph of $\omega(k)$:
+
+- **$v_{\mathrm{p}}(k_0) = \omega(k_0)/k_0$ is the slope of the chord** connecting the origin $(0,0)$ to the operating point $(k_0, \omega_0)$.
+- **$v_{\mathrm{g}}(k_0) = \mathrm{d}\omega/\mathrm{d}k|_{k_0}$ is the slope of the tangent** to the curve $\omega(k)$ right at $(k_0, \omega_0)$.
+
+Whenever $\omega(k)$ bends downward (concave, like deep water or a discrete crystal lattice), the tangent is flatter than the chord, so $v_{\mathrm{g}} < v_{\mathrm{p}}$ and crests overtake the envelope. Whenever $\omega(k)$ bends upward (convex, like capillary ripples), the tangent is steeper than the chord, so $v_{\mathrm{g}} > v_{\mathrm{p}}$ and the envelope outruns the crests. Only a straight line through the origin ($\omega = vk$) makes chord and tangent coincide everywhere.
+
+</Explain>
+
+</Spread>
+
+<Spread
+  fig="fig-13-1b"
+  n="13.1b"
+  caption="Two-wavenumber spatial beat $\cos[(k_0 + \Delta k)x - (\omega_0 + \Delta\omega)t] + \cos[(k_0 - \Delta k)x - (\omega_0 - \Delta\omega)t]$ showing the carrier crests ($v_{\mathrm{p}}$) and dashed beat envelope ($\Delta\omega/\Delta k$) above its space–time worldline diagram ($x$ vs. $t$) comparing the crest ray ($v_{\mathrm{p}}$) and envelope ray ($\Delta\omega/\Delta k$): compare deep water ($v_{\mathrm{g}}/v_{\mathrm{p}} = 0.5$), halving $\Delta k$ to double the beat length $\pi/\Delta k$, and opposite-sign propagation ($v_{\mathrm{g}}/v_{\mathrm{p}} = -0.5$) where the envelope glides backward ($v_{\mathrm{g}} = -1.00\,\mathrm{m\,s^{-1}}$) while carrier crests still race rightward ($v_{\mathrm{p}} = +2.00\,\mathrm{m\,s^{-1}}$)."
+  figure={SpatialBeatPacket}
+  figureProps={{ dk: 0.4, vRatio: 0.5, tasks: ['spatial-beats-water', 'narrower-band-longer', 'anomalous-backward'] }}
+>
+
+<Explain title="Spatial beats, dispersion families, and why superluminal phase speed obeys relativity" id="relativity-and-families">
+
+Use Figure 13.1b to dissect the two-wavenumber beat directly — seeing how wavenumber spread sets packet length and how the velocity ratio $v_{\mathrm{g}}/v_{\mathrm{p}}$ controls the internal traffic of crests inside the envelope.
+
+<Step fig="fig-13-1b" set={{ dk: 0.4, vRatio: 0.5 }} id="spatial-beats-water">
+
+**Deep-water spatial beats ($\Delta k = 0.4$, $v_{\mathrm{g}}/v_{\mathrm{p}} = 0.5$).** Two wavenumbers $k_0 \pm 0.4$ form regular beat packets of length $L_{\mathrm{beat}} = \pi/\Delta k \approx 7.85\,\mathrm{m}$. Because $v_{\mathrm{p}} = 2 v_{\mathrm{g}}$, watch the carrier crests stream continuously from the rear node of each beat lobe to the front node, climbing in height toward the centre and shrinking to zero at the leading node.
+
+</Step>
+
+<Step fig="fig-13-1b" set={{ dk: 0.2, vRatio: 0.5 }} id="narrower-band-longer">
+
+**Narrower band means a *longer* packet ($\Delta k = 0.2$, $v_{\mathrm{g}}/v_{\mathrm{p}} = 0.5$).** Halve the wavenumber spread from $\Delta k = 0.4$ to $\Delta k = 0.2$. Immediately the beat lobe *doubles* in spatial length from $7.85\,\mathrm{m}$ to $15.7\,\mathrm{m}$, packing twice as many carrier cycles inside one envelope! This is Module 04’s Fourier bandwidth theorem ($\Delta x\,\Delta k \ge \frac{1}{2}$) in spatial clothes: squeezing the spectrum in $k$ always stretches the packet in $x$, never shrinks it — and because the two components now sit half as far apart in $k$, the packet carries half the fractional bandwidth (cutting the symmetric chord-vs-tangent error fourfold).
+
+</Step>
+
+<Step fig="fig-13-1b" set={{ dk: 0.4, vRatio: -0.5 }} id="anomalous-backward">
+
+**Opposite-sign phase and group velocity ($v_{\mathrm{g}}/v_{\mathrm{p}} = -0.5$).** Set $v_{\mathrm{g}}/v_{\mathrm{p}} = -0.5$, representing an optical branch of a diatomic crystal or a backward-wave mode where $\mathrm{d}\omega/\mathrm{d}k < 0$ while $\omega/k > 0$. Carrier crests still race rightward at $v_{\mathrm{p}} = +2.00\,\mathrm{m\,s^{-1}} > 0$, yet the green beat envelope — carrying the wave energy — and its worldline glide smoothly *leftward* at $v_{\mathrm{g}} = -1.00\,\mathrm{m\,s^{-1}} < 0$: crests enter at the leading (left) edge of each leftward-moving lobe and vanish at its trailing (right) edge! (Equivalently, flipping the sign of $k$ gives the mirror case where energy moves rightward while crests march leftward.) Phase velocity and group velocity need not even share the same sign.
+
+</Step>
+
+**Four physical dispersion families side by side.** Computing $v_{\mathrm{p}} = \omega/k$ and $v_{\mathrm{g}} = \mathrm{d}\omega/\mathrm{d}k$ across four classic wave systems reveals the full range of packet kinematics:
+
+1. **Deep-water gravity waves ($\omega = \sqrt{g|k|}$):** Restored by gravity when water depth $H \gg \lambda/(2\pi)$. Longer wavelengths travel faster, and the square-root curve locks $v_{\mathrm{g}}$ to exactly half of $v_{\mathrm{p}}$ at every wavenumber:
+
+<Formula tex="\omega(k) = \sqrt{g|k|} \;\Longrightarrow\; v_{\mathrm{p}} = \sqrt{\frac{g}{k}}, \qquad v_{\mathrm{g}} = \frac{1}{2}\sqrt{\frac{g}{k}} = \frac{1}{2}\,v_{\mathrm{p}}" label="Deep-water gravity wave dispersion: crests travel at twice the group speed" />
+
+2. **Capillary ripples ($\omega = \sqrt{(\gamma/\rho)k^3}$):** For wavelengths shorter than about $1.7\,\mathrm{cm}$ on water, surface tension $\gamma$ overtakes gravity. Now $\omega \propto k^{3/2}$ bends *upward*, yielding $v_{\mathrm{g}} = \frac{3}{2}v_{\mathrm{p}} > v_{\mathrm{p}}$: the ripple group outruns its own crests, which are born at the front edge and vanish at the rear! Between the gravity and capillary regimes sits a minimum phase speed $v_{\min} \approx 23.1\,\mathrm{cm\,s^{-1}}$ at $\lambda_* = 1.71\,\mathrm{cm}$, where $v_{\mathrm{g}} = v_{\mathrm{p}}$.
+
+3. **One-dimensional crystal lattice ($\omega = \omega_{\max}|\sin(ka/2)|$):** Module 07’s discrete chain of spacing $a$ is nondispersive at long wavelengths ($ka \ll 1$, where $v_{\mathrm{p}} \approx v_{\mathrm{g}} \approx c_s \equiv \omega_{\max} a/2$), then bends over until its slope vanishes at the Brillouin <Term id="band-edge">band edge</Term> $k = \pi/a$: there $v_{\mathrm{g}} = c_s\cos(\pi/2) = 0$ even though $v_{\mathrm{p}} = (2/\pi)c_s \neq 0$. A packet tuned to the band edge cannot propagate at all — Bragg reflection off the periodic lattice freezes it into a Module 09 <Term id="standing-wave">standing wave</Term>!
+
+4. **Ionospheric plasma and hollow metallic waveguides ($\omega^2 = \omega_c^2 + c^2 k^2$):** Radio waves in Earth’s ionosphere (cutoff $\omega_c = \omega_p$, the plasma frequency) and microwaves inside a hollow metal waveguide (Module 48) obey a hyperbola whose asymptote is $\omega = ck$. Differentiating implicitly gives $2\omega\,\mathrm{d}\omega/\mathrm{d}k = 2c^2 k$, locking the product of the two velocities to $c^2$ identically:
+
+<Formula tex="\omega^2 = \omega_c^2 + c^2 k^2 \;\Longrightarrow\; v_{\mathrm{p}} v_{\mathrm{g}} = c^2, \qquad v_{\mathrm{p}} > c, \qquad v_{\mathrm{g}} < c" label="Plasma and hollow-waveguide dispersion: superluminal phase velocity with subluminal group velocity" />
+
+| Wave system | Dispersion relation $\omega(k)$ | Phase velocity $v_{\mathrm{p}} = \omega/k$ | Group velocity $v_{\mathrm{g}} = \mathrm{d}\omega/\mathrm{d}k$ | Crest motion inside packet |
+|---|---|---|---|---|
+| Ideal string / vacuum light | $v\lvert k\rvert$ | $v$ | $v$ | Locked to envelope ($v_{\mathrm{g}} = v_{\mathrm{p}}$) |
+| Deep-water gravity waves | $\sqrt{g\lvert k\rvert}$ | $\sqrt{g/k}$ | $\frac{1}{2}v_{\mathrm{p}}$ | Born at rear, die at front |
+| Capillary water ripples | $\sqrt{(\gamma/\rho)k^3}$ | $\sqrt{(\gamma/\rho)k}$ | $\frac{3}{2}v_{\mathrm{p}}$ | Born at front, die at rear |
+| 1-D discrete lattice | $\omega_{\max}\lvert\sin(ka/2)\rvert$ | $c_s\frac{\sin(ka/2)}{ka/2}$ | $c_s\cos(ka/2)$ | Slow down to $v_{\mathrm{g}} = 0$ at $k = \pi/a$ |
+| Plasma / hollow waveguide | $\sqrt{\omega_c^2 + c^2 k^2}$ | $c/\sqrt{1 - \omega_c^2/\omega^2} > c$ | $c\sqrt{1 - \omega_c^2/\omega^2} < c$ | Race past envelope faster than $c$ |
+
+<Note>
+
+**Open question — why $v_{\mathrm{p}} > c$ never breaks special relativity:** In a plasma or hollow waveguide, $v_{\mathrm{p}}$ exceeds $c$ at *every* propagating frequency and even diverges to $\infty$ as $\omega \to \omega_c^+$. Why can nobody use those superluminal crests to send a faster-than-light message? Because an infinite unmodulated sine wave $\cos(k_0 x - \omega_0 t)$ has existed since $t = -\infty$ and repeats identically forever; knowing one crest tells a receiver nothing they did not already know. The instant you try to "mark" a crest — by turning the transmitter on, pinching a bump, or flipping a bit — you have modulated the wave into a packet of multiple wavenumbers, and that modulation travels at the **group velocity** $v_{\mathrm{g}} = c^2/v_{\mathrm{p}} < c$, never at $v_{\mathrm{p}}$! (Think of the intersection point of two scissor blades closing at a shallow angle: the crossing point slides along the blades faster than $c$, yet no matter or message moves along that line.) Even deeper — and beyond our lossless model — near an atomic absorption resonance (Module 33) even $v_{\mathrm{g}}$ can formally exceed $c$ or turn negative, where the envelope reshapes its leading tail; Sommerfeld and Brillouin proved that the true <Term id="signal-velocity">signal velocity</Term> of any sharp wave front (the leading edge where the field first departs from zero) is strictly $\le c$ in every causal medium. The exact same mathematics also governs a free quantum particle with de Broglie relation $E = \hbar\omega = p^2/(2m) = \hbar^2 k^2/(2m)$:
+
+$$
+\omega(k) = \frac{\hbar k^2}{2m} \;\Longrightarrow\; v_{\mathrm{p}} = \frac{\hbar k}{2m}, \qquad v_{\mathrm{g}} = \frac{\hbar k}{m} = \frac{p}{m} = 2 v_{\mathrm{p}}
+$$
+
+The classical speed of the particle $p/m$ is its **group velocity** $v_{\mathrm{g}}$, while its de Broglie phase crests trail at half the particle speed! And the exact plasma hyperbola $\omega^2 = \omega_c^2 + c^2 k^2$ will return verbatim when we confine light inside planar waveguides in Module 48.
+
+</Note>
+
+</Explain>
+
+</Spread>
+
+<Page>
+
+<Example id="ex-13-1-1" title="Deep-water ocean swell: carrier speed versus storm arrival time">
+
+A distant storm in the open North Atlantic launches a narrowband deep-water ocean swell of wavelength $\lambda = 40.0\,\mathrm{m}$ toward a coastal buoy $D = 1000\,\mathrm{km}$ away. Take $g = 9.81\,\mathrm{m\,s^{-2}}$ and assume ocean depth $H \gg \lambda$.
+
+(a) Compute the wavenumber $k$, the angular frequency $\omega$, the phase velocity $v_{\mathrm{p}}$, and the group velocity $v_{\mathrm{g}}$ of the swell.
+
+(b) How many hours after leaving the storm does the swell’s energy reach the buoy, and by what factor would you mispredict the arrival time if you mistakenly used $v_{\mathrm{p}}$?
+
+<Solution>
+
+**Given:** $\lambda = 40.0\,\mathrm{m}$, $D = 1000\,\mathrm{km} = 1.00 \times 10^6\,\mathrm{m}$, $g = 9.81\,\mathrm{m\,s^{-2}}$.
+
+**General law:** deep-water gravity waves obey $\omega(k) = \sqrt{g|k|}$, giving $v_{\mathrm{p}} = \omega/k = \sqrt{g/k}$ and $v_{\mathrm{g}} = \mathrm{d}\omega/\mathrm{d}k = \frac{1}{2}v_{\mathrm{p}}$; the localized swell energy travels at $v_{\mathrm{g}}$.
+
+**Symbolic result:**
+
+$$
+k = \frac{2\pi}{\lambda}, \qquad v_{\mathrm{p}} = \sqrt{\frac{g\lambda}{2\pi}}, \qquad v_{\mathrm{g}} = \frac{1}{2}\,v_{\mathrm{p}}, \qquad t_{\mathrm{swell}} = \frac{D}{v_{\mathrm{g}}}
+$$
+
+**Limit check:** as $\lambda \to \infty$ ($k \to 0$), both $v_{\mathrm{p}}$ and $v_{\mathrm{g}}$ grow as $\sqrt{\lambda}$ (longer ocean swells outrun shorter chop, arriving first on distant beaches — until $\lambda \gtrsim 2\pi H$, when the seabed enters and the shallow-water nondispersive speed $\sqrt{gH}$ takes over); as $\lambda \to 0$, gravity speed drops toward zero until surface tension takes over.
+
+**Units:** $k = 2\pi/\lambda$ is in $\mathrm{rad\,m^{-1}}$; $\sqrt{g\lambda/(2\pi)}$ has units $\sqrt{(\mathrm{m\,s^{-2}})(\mathrm{m})} = \mathrm{m\,s^{-1}}$; $t_{\mathrm{swell}} = D/v_{\mathrm{g}}$ is in $\mathrm{s}$.
+
+**Substitution:**
+
+(a) The wavenumber is $k = 2\pi / 40.0\,\mathrm{m} = 0.1571\,\mathrm{rad\,m^{-1}}$, giving angular frequency $\omega = \sqrt{9.81 \times 0.1571} = 1.241\,\mathrm{rad\,s^{-1}}$ (a wave period of $T = 2\pi/\omega = 5.06\,\mathrm{s}$). The phase velocity of individual crests is $v_{\mathrm{p}} = \omega/k = \sqrt{9.81 \times 40.0 / (2\pi)} = \sqrt{62.45} = 7.90\,\mathrm{m\,s^{-1}}$. The group velocity of the swell packet is $v_{\mathrm{g}} = \frac{1}{2}v_{\mathrm{p}} = 3.95\,\mathrm{m\,s^{-1}}$.
+
+(b) Because wave energy and the storm envelope travel at $v_{\mathrm{g}}$ — not at the crest speed $v_{\mathrm{p}}$ — the arrival time across $D = 1.00 \times 10^6\,\mathrm{m}$ is $t_{\mathrm{swell}} = (1.00 \times 10^6\,\mathrm{m}) / (3.951\,\mathrm{m\,s^{-1}}) = 2.531 \times 10^5\,\mathrm{s} = 70.3\,\mathrm{h}$ (nearly three days). Mistakenly dividing $D$ by $v_{\mathrm{p}} = 7.90\,\mathrm{m\,s^{-1}}$ would predict $35.1\,\mathrm{h}$, underestimating arrival time by a factor of $2$ — the classic error of assigning a wave packet to its phase velocity!
+
+**Result:** (a) $k = 0.157\,\mathrm{rad\,m^{-1}}$, $\omega = 1.24\,\mathrm{rad\,s^{-1}}$, $v_{\mathrm{p}} = 7.90\,\mathrm{m\,s^{-1}}$, $v_{\mathrm{g}} = 3.95\,\mathrm{m\,s^{-1}}$; (b) $t_{\mathrm{swell}} = 70.3\,\mathrm{h}$ (using $v_{\mathrm{p}}$ underestimates arrival time by a factor of $2$).
+
+</Solution>
+
+</Example>
+
+<Example id="ex-13-1-2" title="Two-wavenumber spatial beat on deep water: exact chord vs tangent">
+
+Two equal-amplitude deep-water waves ($g = 9.81\,\mathrm{m\,s^{-2}}$) of wavenumbers $k_1 = 4.40\,\mathrm{rad\,m^{-1}}$ and $k_2 = 3.60\,\mathrm{rad\,m^{-1}}$ travel in the $+x$ direction and superpose to form spatial beats.
+
+(a) Find the mean wavenumber $k_0$, half-spread $\Delta k$, exact spatial beat length $L_{\mathrm{beat}} = \pi/\Delta k$, and the number of carrier wavelengths inside each beat lobe.
+
+(b) Compute the exact carrier speed $v_{\mathrm{c}} = (\omega_1 + \omega_2)/(2k_0)$ and exact beat-envelope speed $v_{\mathrm{env}} = (\omega_1 - \omega_2)/(2\Delta k)$, and compare $v_{\mathrm{env}}$ with the differential group velocity $v_{\mathrm{g}}(k_0) = \mathrm{d}\omega/\mathrm{d}k|_{k_0}$.
+
+<Solution>
+
+**Given:** $k_1 = 4.40\,\mathrm{rad\,m^{-1}}$, $k_2 = 3.60\,\mathrm{rad\,m^{-1}}$, $\omega(k) = \sqrt{gk}$ with $g = 9.81\,\mathrm{m\,s^{-2}}$.
+
+**General law:** $\cos(k_1 x - \omega_1 t) + \cos(k_2 x - \omega_2 t) = 2\cos(\Delta k\,x - \Delta\omega\,t)\cos(k_0 x - \omega_{\mathrm{c}} t)$ with $k_0 = (k_1 + k_2)/2$, $\Delta k = (k_1 - k_2)/2$, $\omega_{\mathrm{c}} = (\omega_1 + \omega_2)/2$, and $\Delta\omega = (\omega_1 - \omega_2)/2$.
+
+**Symbolic result:**
+
+$$
+k_0 = \frac{k_1 + k_2}{2}, \qquad \Delta k = \frac{k_1 - k_2}{2}, \qquad L_{\mathrm{beat}} = \frac{\pi}{\Delta k}, \qquad v_{\mathrm{env}} = \frac{\Delta\omega}{\Delta k} \approx v_{\mathrm{g}}(k_0)
+$$
+
+**Limit check:** as $\Delta k \to 0$ ($k_1, k_2 \to k_0$), $L_{\mathrm{beat}} = \pi/\Delta k \to \infty$ (the beats stretch into a single infinite sine wave) while the symmetric difference quotient $\Delta\omega/\Delta k$ converges to $v_{\mathrm{g}}(k_0)$ with second-order error $O((\Delta k/k_0)^2)$ because the quadratic term cancels identically by symmetry.
+
+**Units:** $k_0, \Delta k$ are in $\mathrm{rad\,m^{-1}}$; $L_{\mathrm{beat}} = \pi/\Delta k$ is in $\mathrm{m}$; $v_{\mathrm{c}}$, $v_{\mathrm{env}}$, and $v_{\mathrm{g}}$ are in $\mathrm{m\,s^{-1}}$.
+
+**Substitution:**
+
+(a) The mean wavenumber is $k_0 = (4.40 + 3.60)/2 = 4.00\,\mathrm{rad\,m^{-1}}$ and the half-spread is $\Delta k = (4.40 - 3.60)/2 = 0.40\,\mathrm{rad\,m^{-1}}$. Adjacent zeros of the beat envelope $|\cos(\Delta k\,x - \Delta\omega\,t)|$ are separated by $\Delta k\,L_{\mathrm{beat}} = \pi$, giving $L_{\mathrm{beat}} = \pi / 0.40 = 7.85\,\mathrm{m}$. Since the carrier wavelength is $\lambda_0 = 2\pi/k_0 = 1.571\,\mathrm{m}$, exactly $L_{\mathrm{beat}}/\lambda_0 = k_0/(2\Delta k) = 5.0$ carrier wavelengths fit inside each beat lobe.
+
+(b) Evaluating $\omega(k) = \sqrt{9.81\,k}$ gives $\omega_1 = \sqrt{9.81 \times 4.40} = 6.5699\,\mathrm{rad\,s^{-1}}$ and $\omega_2 = \sqrt{9.81 \times 3.60} = 5.9427\,\mathrm{rad\,s^{-1}}$. Hence $\omega_{\mathrm{c}} = (6.5699 + 5.9427)/2 = 6.2563\,\mathrm{rad\,s^{-1}}$ and $\Delta\omega = (6.5699 - 5.9427)/2 = 0.3136\,\mathrm{rad\,s^{-1}}$. The exact carrier speed is $v_{\mathrm{c}} = 6.2563/4.00 = 1.564\,\mathrm{m\,s^{-1}}$ (versus $v_{\mathrm{p}}(k_0) = \sqrt{9.81/4.00} = 1.566\,\mathrm{m\,s^{-1}}$). The exact beat-envelope speed is $v_{\mathrm{env}} = \Delta\omega/\Delta k = 0.3136/0.40 = 0.7840\,\mathrm{m\,s^{-1}}$, compared with the differential group velocity $v_{\mathrm{g}}(k_0) = \frac{1}{2}\sqrt{9.81/4.00} = 0.7830\,\mathrm{m\,s^{-1}}$ — agreement to within $+0.13\%$ even at a $10\%$ relative spread $\Delta k/k_0 = 0.10$!
+
+**Result:** (a) $k_0 = 4.00\,\mathrm{rad\,m^{-1}}$, $\Delta k = 0.40\,\mathrm{rad\,m^{-1}}$, $L_{\mathrm{beat}} = 7.85\,\mathrm{m}$ ($5.0$ carrier cycles per lobe); (b) $v_{\mathrm{c}} = 1.564\,\mathrm{m\,s^{-1}}$, $v_{\mathrm{env}} = 0.7840\,\mathrm{m\,s^{-1}}$ vs. $v_{\mathrm{g}}(k_0) = 0.7830\,\mathrm{m\,s^{-1}}$ ($+0.13\%$ difference).
+
+</Solution>
+
+</Example>
+
+<Example id="ex-13-1-3" title="Capillary ripples vs. gravity waves: when the envelope outruns the crests">
+
+Surface waves on deep water feel both gravity $g = 9.81\,\mathrm{m\,s^{-2}}$ and surface tension $\gamma = 0.0728\,\mathrm{N\,m^{-1}}$ (density $\rho = 1000\,\mathrm{kg\,m^{-3}}$), obeying the combined dispersion relation $\omega^2(k) = gk + (\gamma/\rho)k^3$.
+
+(a) In the short-wavelength capillary limit where $(\gamma/\rho)k^3 \gg gk$, derive $v_{\mathrm{p}}(k)$ and $v_{\mathrm{g}}(k)$, state the ratio $v_{\mathrm{g}}/v_{\mathrm{p}}$ and how crests move inside a ripple packet, and evaluate both speeds for a $\lambda = 3.0\,\mathrm{mm}$ ripple.
+
+(b) Using the full relation $v_{\mathrm{p}}^2(k) = g/k + (\gamma/\rho)k$, find the crossover wavenumber $k_*$, wavelength $\lambda_*$, and minimum phase speed $v_{\min}$ on water, and prove that $v_{\mathrm{g}} = v_{\mathrm{p}}$ right at $k = k_*$.
+
+<Solution>
+
+**Given:** $g = 9.81\,\mathrm{m\,s^{-2}}$, $\gamma = 0.0728\,\mathrm{N\,m^{-1}}$, $\rho = 1000\,\mathrm{kg\,m^{-3}}$, $\lambda = 3.0\,\mathrm{mm} = 3.0 \times 10^{-3}\,\mathrm{m}$.
+
+**General law:** $v_{\mathrm{p}} = \omega/k$ and $v_{\mathrm{g}} = \mathrm{d}\omega/\mathrm{d}k = \mathrm{d}(k v_{\mathrm{p}})/\mathrm{d}k = v_{\mathrm{p}} + k\,\mathrm{d}v_{\mathrm{p}}/\mathrm{d}k$.
+
+**Symbolic result:**
+
+$$
+v_{\mathrm{p}}^2(k) = \frac{g}{k} + \frac{\gamma}{\rho}\,k, \qquad k_* = \sqrt{\frac{\rho g}{\gamma}}, \qquad v_{\min} = \left(\frac{4g\gamma}{\rho}\right)^{1/4}, \qquad v_{\mathrm{g}}(k_*) = v_{\mathrm{p}}(k_*)
+$$
+
+**Limit check:** for $k \ll k_*$, the gravity term dominates and $v_{\mathrm{g}}/v_{\mathrm{p}} \to 1/2$; for $k \gg k_*$, the capillary term dominates and $v_{\mathrm{g}}/v_{\mathrm{p}} \to 3/2$; right at the crossover $k = k_*$, $\mathrm{d}v_{\mathrm{p}}/\mathrm{d}k = 0$ forces $v_{\mathrm{g}}/v_{\mathrm{p}} = 1$ smoothly.
+
+**Units:** $\gamma/\rho$ has units $(\mathrm{N\,m^{-1}})/(\mathrm{kg\,m^{-3}}) = \mathrm{m^3\,s^{-2}}$; $k_* = \sqrt{\rho g/\gamma}$ has units $\sqrt{(\mathrm{m\,s^{-2}})/(\mathrm{m^3\,s^{-2}})} = \mathrm{m^{-1}}$; $(4g\gamma/\rho)^{1/4}$ has units $(\mathrm{m^4\,s^{-4}})^{1/4} = \mathrm{m\,s^{-1}}$.
+
+**Substitution:**
+
+(a) In the capillary limit $\omega = (\gamma/\rho)^{1/2} k^{3/2}$, we get $v_{\mathrm{p}} = \omega/k = \sqrt{(\gamma/\rho)k}$ and $v_{\mathrm{g}} = \mathrm{d}\omega/\mathrm{d}k = \frac{3}{2}\sqrt{(\gamma/\rho)k} = \frac{3}{2}\,v_{\mathrm{p}}$. Because $v_{\mathrm{g}} > v_{\mathrm{p}}$, the packet envelope outruns its own crests: individual crests appear at the **front** of the ripple group, drift backward through the packet, and vanish at the **rear** — the exact reverse of deep-water gravity waves! For $\lambda = 3.0\,\mathrm{mm}$ ($k = 2\pi / 0.0030 = 2094\,\mathrm{rad\,m^{-1}}$), with $\gamma/\rho = 7.28 \times 10^{-5}\,\mathrm{m^3\,s^{-2}}$, we obtain $v_{\mathrm{p}} = \sqrt{(7.28 \times 10^{-5})(2094)} = 0.390\,\mathrm{m\,s^{-1}}$ and $v_{\mathrm{g}} = \frac{3}{2}(0.390) = 0.586\,\mathrm{m\,s^{-1}}$.
+
+(b) Setting $\mathrm{d}(v_{\mathrm{p}}^2)/\mathrm{d}k = -g/k^2 + \gamma/\rho = 0$ yields $k_* = \sqrt{\rho g/\gamma} = \sqrt{1000 \times 9.81 / 0.0728} = 367\,\mathrm{rad\,m^{-1}}$, corresponding to $\lambda_* = 2\pi/k_* = 0.0171\,\mathrm{m} = 1.71\,\mathrm{cm}$. At $k = k_*$, $v_{\mathrm{p}}^2(k_*) = g/k_* + (\gamma/\rho)k_* = 2\sqrt{g\gamma/\rho}$, so $v_{\min} = (4g\gamma/\rho)^{1/4} = (4 \times 9.81 \times 7.28 \times 10^{-5})^{1/4} = 0.231\,\mathrm{m\,s^{-1}} = 23.1\,\mathrm{cm\,s^{-1}}$ (a gentle breeze slower than $23\,\mathrm{cm\,s^{-1}}$ cannot excite steady water waves!). Because $v_{\mathrm{g}} = v_{\mathrm{p}} + k\,\mathrm{d}v_{\mathrm{p}}/\mathrm{d}k$ and $\mathrm{d}v_{\mathrm{p}}/\mathrm{d}k = 0$ at the minimum of $v_{\mathrm{p}}(k)$, we have $v_{\mathrm{g}}(k_*) = v_{\mathrm{p}}(k_*) = 23.1\,\mathrm{cm\,s^{-1}}$ identically.
+
+**Result:** (a) capillary limit gives $v_{\mathrm{g}} = \frac{3}{2}v_{\mathrm{p}}$ (crests born at front, dying at rear), with $v_{\mathrm{p}} = 0.390\,\mathrm{m\,s^{-1}}$ and $v_{\mathrm{g}} = 0.586\,\mathrm{m\,s^{-1}}$ at $\lambda = 3.0\,\mathrm{mm}$; (b) $k_* = 367\,\mathrm{rad\,m^{-1}}$, $\lambda_* = 1.71\,\mathrm{cm}$, and $v_{\mathrm{g}}(k_*) = v_{\mathrm{p}}(k_*) = v_{\min} = 23.1\,\mathrm{cm\,s^{-1}}$.
+
+</Solution>
+
+</Example>
+
+<Example id="ex-13-1-4" title="Ionospheric plasma and hollow waveguide: superluminal crests, subluminal signal">
+
+Electromagnetic waves in a cold lossless plasma or inside a hollow metallic waveguide obey $\omega^2 = \omega_c^2 + c^2 k^2$, where $\omega_c$ is the cutoff angular frequency and $c = 3.00 \times 10^8\,\mathrm{m\,s^{-1}}$.
+
+(a) Differentiate $\omega^2 = \omega_c^2 + c^2 k^2$ implicitly to prove that $v_{\mathrm{p}} v_{\mathrm{g}} = c^2$ identically for every $\omega > \omega_c$, and express both $v_{\mathrm{p}}$ and $v_{\mathrm{g}}$ in terms of $c$ and $\omega_c/\omega$.
+
+(b) Evaluate $v_{\mathrm{p}}$ and $v_{\mathrm{g}}$ for a radio pulse operating at $\omega = 1.25\,\omega_c$, verify $v_{\mathrm{p}} v_{\mathrm{g}} = c^2$, and explain why $v_{\mathrm{p}} > c$ does not violate special relativity.
+
+<Solution>
+
+**Given:** $\omega^2 = \omega_c^2 + c^2 k^2$, $\omega = 1.25\,\omega_c = \frac{5}{4}\omega_c$, $c = 3.00 \times 10^8\,\mathrm{m\,s^{-1}}$.
+
+**General law:** $v_{\mathrm{p}} = \omega/k$ and $v_{\mathrm{g}} = \mathrm{d}\omega/\mathrm{d}k$; differentiating $\omega^2(k) = \omega_c^2 + c^2 k^2$ gives $2\omega\,\mathrm{d}\omega/\mathrm{d}k = 2c^2 k$.
+
+**Symbolic result:**
+
+$$
+v_{\mathrm{p}} = \frac{c}{\sqrt{1 - (\omega_c/\omega)^2}}, \qquad v_{\mathrm{g}} = c\sqrt{1 - (\omega_c/\omega)^2}, \qquad v_{\mathrm{p}} v_{\mathrm{g}} = c^2
+$$
+
+**Limit check:** at high frequency ($\omega \gg \omega_c$), $\omega_c/\omega \to 0$ so $v_{\mathrm{p}} \to c^+$ and $v_{\mathrm{g}} \to c^-$ (recovering vacuum light). Approaching cutoff ($\omega \to \omega_c^+$, $k \to 0^+$), $v_{\mathrm{p}} \to \infty$ (all points oscillate in phase together) while $v_{\mathrm{g}} \to 0$ (no energy or signal propagates at cutoff).
+
+**Units:** $\omega_c/\omega$ is dimensionless, so both $v_{\mathrm{p}}$ and $v_{\mathrm{g}}$ inherit the units $\mathrm{m\,s^{-1}}$ of $c$, and $v_{\mathrm{p}} v_{\mathrm{g}}$ has units $\mathrm{m^2\,s^{-2}} = [c^2]$.
+
+**Substitution:**
+
+(a) Dividing $2\omega\,\mathrm{d}\omega/\mathrm{d}k = 2c^2 k$ by $2k$ gives $(\omega/k)(\mathrm{d}\omega/\mathrm{d}k) = v_{\mathrm{p}} v_{\mathrm{g}} = c^2$ identically. Solving the dispersion relation for $k$ yields $ck = \sqrt{\omega^2 - \omega_c^2} = \omega\sqrt{1 - (\omega_c/\omega)^2}$, whence $v_{\mathrm{p}} = \omega/k = c/\sqrt{1 - (\omega_c/\omega)^2} > c$ and $v_{\mathrm{g}} = c^2/v_{\mathrm{p}} = c\sqrt{1 - (\omega_c/\omega)^2} < c$.
+
+(b) At $\omega = \frac{5}{4}\omega_c$, we have $\omega_c/\omega = \frac{4}{5} = 0.80$, so $\sqrt{1 - (4/5)^2} = \sqrt{9/25} = \frac{3}{5} = 0.60$. Thus $v_{\mathrm{p}} = \frac{5}{3}c = 5.00 \times 10^8\,\mathrm{m\,s^{-1}} > c$ and $v_{\mathrm{g}} = \frac{3}{5}c = 1.80 \times 10^8\,\mathrm{m\,s^{-1}} < c$. Checking their product gives $v_{\mathrm{p}} v_{\mathrm{g}} = (\frac{5}{3}c)(\frac{3}{5}c) = c^2$ identically. Special relativity is completely safe because an unmodulated sine crest carries zero new information; the modulated radio pulse carrying energy and data advances at $v_{\mathrm{g}} = 0.60\,c < c$ (and any sharp front at $\le c$).
+
+**Result:** (a) $v_{\mathrm{p}} = c/\sqrt{1 - (\omega_c/\omega)^2}$, $v_{\mathrm{g}} = c\sqrt{1 - (\omega_c/\omega)^2}$, $v_{\mathrm{p}} v_{\mathrm{g}} = c^2$; (b) at $\omega = 1.25\,\omega_c$, $v_{\mathrm{p}} = \frac{5}{3}c = 5.00 \times 10^8\,\mathrm{m\,s^{-1}} > c$, $v_{\mathrm{g}} = \frac{3}{5}c = 1.80 \times 10^8\,\mathrm{m\,s^{-1}} < c$, with energy and information riding at $v_{\mathrm{g}} < c$.
+
+</Solution>
+
+</Example>
+
+<Example id="ex-13-1-5" title="1-D crystal lattice: slowing down to a standing wave at the band edge">
+
+Acoustic vibrations in a one-dimensional monatomic crystal of atomic spacing $a = 0.40\,\mathrm{nm}$ obey Module 07’s dispersion relation $\omega(k) = \omega_{\max}|\sin(ka/2)|$ with cutoff frequency $\omega_{\max} = 2.0 \times 10^{13}\,\mathrm{rad\,s^{-1}}$.
+
+(a) Derive $v_{\mathrm{p}}(k)$ and $v_{\mathrm{g}}(k)$ for $0 < k \le \pi/a$ in terms of the long-wavelength sound speed $c_s = \omega_{\max} a/2$, and evaluate both speeds at the mid-band wavenumber $ka = \pi/2$ ($\lambda = 4a$).
+
+(b) Evaluate both $v_{\mathrm{p}}$ and $v_{\mathrm{g}}$ right at the Brillouin zone boundary $k = \pi/a$ ($\lambda = 2a$), and explain physically why a wave packet cannot transport energy there even though $v_{\mathrm{p}} \neq 0$.
+
+<Solution>
+
+**Given:** $a = 0.40\,\mathrm{nm} = 4.0 \times 10^{-10}\,\mathrm{m}$, $\omega_{\max} = 2.0 \times 10^{13}\,\mathrm{rad\,s^{-1}}$, $\omega(k) = \omega_{\max}\sin(ka/2)$ for $0 < k \le \pi/a$.
+
+**General law:** $v_{\mathrm{p}} = \omega/k$ and $v_{\mathrm{g}} = \mathrm{d}\omega/\mathrm{d}k$, with continuum sound speed $c_s = \lim_{k\to 0}(\omega/k) = \omega_{\max} a/2$.
+
+**Symbolic result:**
+
+$$
+v_{\mathrm{p}}(k) = c_s\,\frac{\sin(ka/2)}{ka/2}, \qquad v_{\mathrm{g}}(k) = c_s\cos\!\left(\frac{ka}{2}\right), \qquad c_s = \frac{\omega_{\max} a}{2}
+$$
+
+**Limit check:** in the continuum limit $ka \to 0$, $\sin(ka/2)/(ka/2) \to 1$ and $\cos(ka/2) \to 1$, so both $v_{\mathrm{p}}$ and $v_{\mathrm{g}}$ converge to the nondispersive sound speed $c_s = \omega_{\max} a/2$. At the band edge $ka \to \pi$, $\cos(ka/2) \to 0$ drives $v_{\mathrm{g}} \to 0$ while $v_{\mathrm{p}} \to (2/\pi)c_s > 0$.
+
+**Units:** $ka$ is dimensionless; $c_s = \omega_{\max} a/2$ has units $(\mathrm{rad\,s^{-1}})(\mathrm{m}) = \mathrm{m\,s^{-1}}$, which both $v_{\mathrm{p}}$ and $v_{\mathrm{g}}$ inherit.
+
+**Substitution:**
+
+(a) The long-wavelength sound speed is $c_s = (2.0 \times 10^{13}\,\mathrm{rad\,s^{-1}})(4.0 \times 10^{-10}\,\mathrm{m})/2 = 4000\,\mathrm{m\,s^{-1}}$. At $ka = \pi/2$ ($ka/2 = \pi/4$, where $\sin(\pi/4) = \cos(\pi/4) = 1/\sqrt{2} \approx 0.7071$), we find $v_{\mathrm{p}} = c_s\,(1/\sqrt{2})/(\pi/4) = (2\sqrt{2}/\pi)c_s = 0.9003 \times 4000 = 3.60 \times 10^3\,\mathrm{m\,s^{-1}}$ and $v_{\mathrm{g}} = c_s\cos(\pi/4) = 0.7071 \times 4000 = 2.83 \times 10^3\,\mathrm{m\,s^{-1}}$ ($v_{\mathrm{g}}/v_{\mathrm{p}} = \pi/4 \approx 0.785$).
+
+(b) At the band edge $k = \pi/a$ ($ka/2 = \pi/2$), the phase velocity remains finite at $v_{\mathrm{p}}(\pi/a) = (2/\pi)c_s = 0.6366 \times 4000 = 2.55 \times 10^3\,\mathrm{m\,s^{-1}}$, yet the group velocity vanishes identically: $v_{\mathrm{g}}(\pi/a) = c_s\cos(\pi/2) = 0$. At $\lambda = 2a$, adjacent atoms sit half a wavelength apart and oscillate in exact antiphase, $u_j(t) \propto (-1)^j\cos(\omega_{\max} t)$ — a Module 09 standing wave where right-going and left-going waves superpose equally via Bragg reflection off the periodic lattice, carrying zero net energy flux.
+
+**Result:** (a) $c_s = 4000\,\mathrm{m\,s^{-1}}$; at $ka = \pi/2$, $v_{\mathrm{p}} = 3.60 \times 10^3\,\mathrm{m\,s^{-1}}$ and $v_{\mathrm{g}} = 2.83 \times 10^3\,\mathrm{m\,s^{-1}}$; (b) at $k = \pi/a$, $v_{\mathrm{p}} = 2.55 \times 10^3\,\mathrm{m\,s^{-1}}$ while $v_{\mathrm{g}} = 0$ (a standing wave with zero energy transport).
+
+</Solution>
+
+</Example>
+
+<Example id="ex-13-1-6" title="Centroid tracking and the narrowband bandwidth check">
+
+A narrowband Gaussian deep-water packet ($g = 9.81\,\mathrm{m\,s^{-2}}$) has carrier wavenumber $k_0 = 4.00\,\mathrm{rad\,m^{-1}}$ and initial intensity RMS width $\sigma_0 = 3.00\,\mathrm{m}$. Tracking its intensity-weighted envelope centroid $x_c(t) = \int x|\psi|^2\,\mathrm{d}x / \int |\psi|^2\,\mathrm{d}x$ across five noisy frames yields $(t_i, x_i) = (0.0, 0.00)$, $(2.0, 1.59)$, $(4.0, 3.11)$, $(6.0, 4.72)$, and $(8.0, 6.26)$ in $(\mathrm{s}, \mathrm{m})$.
+
+(a) Fit the slope $v_{\mathrm{g,fit}}$ and its standard error by linear least squares, compare with the theoretical deep-water $v_{\mathrm{g}}(k_0) = \frac{1}{2}\sqrt{g/k_0}$, and compute the measured ratio $v_{\mathrm{g,fit}}/v_{\mathrm{p}}(k_0)$.
+
+(b) Compute the Gaussian wavenumber bandwidth $\Delta k = 1/(2\sigma_0)$ and fractional bandwidth $\Delta k/k_0$ to verify the narrowband condition $\Delta k \ll k_0$, and explain what goes wrong if the packet is compressed tenfold to $\sigma_0' = 0.30\,\mathrm{m}$.
+
+<Solution>
+
+**Given:** $k_0 = 4.00\,\mathrm{rad\,m^{-1}}$, $\sigma_0 = 3.00\,\mathrm{m}$, $g = 9.81\,\mathrm{m\,s^{-2}}$, five measurements $(t_i, x_i)$ with $N = 5$; compressed width $\sigma_0' = 0.30\,\mathrm{m}$.
+
+**General law:** ordinary least-squares slope $v_{\mathrm{g,fit}} = S_{tx}/S_{tt}$ with standard error $\sigma_{v_{\mathrm{g}}} = \sqrt{s^2/S_{tt}}$ where $s^2 = \frac{1}{N - 2}\sum (x_i - \hat{x}_i)^2$; a minimum-uncertainty Gaussian packet obeys $\sigma_0\,\Delta k = \frac{1}{2}$.
+
+**Symbolic result:**
+
+$$
+v_{\mathrm{g,fit}} = \frac{\sum (t_i - \bar{t})(x_i - \bar{x})}{\sum (t_i - \bar{t})^2}, \qquad \Delta k = \frac{1}{2\sigma_0}, \qquad \frac{\Delta k}{k_0} = \frac{1}{2 k_0 \sigma_0}
+$$
+
+**Limit check:** as $\sigma_0 \to \infty$, $\Delta k = 1/(2\sigma_0) \to 0$, so $\Delta k/k_0 \to 0$ and the linear Taylor approximation holds for arbitrarily long times; as $\sigma_0 \to 0$, $\Delta k \to \infty$ and no single group velocity describes the broadband pulse.
+
+**Units:** $S_{tx}/S_{tt}$ has units $(\mathrm{m\,s})/(\mathrm{s^2}) = \mathrm{m\,s^{-1}}$; $\Delta k = 1/(2\sigma_0)$ is in $\mathrm{rad\,m^{-1}}$; $\Delta k/k_0$ is dimensionless.
+
+**Substitution:**
+
+(a) The sample means are $\bar{t} = 4.00\,\mathrm{s}$ and $\bar{x} = (0.00 + 1.59 + 3.11 + 4.72 + 6.26)/5 = 3.136\,\mathrm{m}$. Computing $S_{tt} = (-4)^2 + (-2)^2 + 0^2 + 2^2 + 4^2 = 40.0\,\mathrm{s^2}$ and $S_{tx} = (-4)(-3.136) + (-2)(-1.546) + 0 + (2)(1.584) + (4)(3.124) = 31.300\,\mathrm{m\,s}$ gives $v_{\mathrm{g,fit}} = 31.300 / 40.0 = 0.7825\,\mathrm{m\,s^{-1}}$ and intercept $x_0 = \bar{x} - v_{\mathrm{g,fit}}\bar{t} = 0.006\,\mathrm{m}$. The residuals $x_i - (0.006 + 0.7825 t_i)$ are $(-0.006, +0.019, -0.026, +0.019, -0.006)\,\mathrm{m}$, with sum of squares $0.001470\,\mathrm{m^2}$, variance $s^2 = 0.001470/3 = 4.90 \times 10^{-4}\,\mathrm{m^2}$, and slope uncertainty $\sigma_{v_{\mathrm{g}}} = \sqrt{4.90 \times 10^{-4} / 40.0} = 0.0035\,\mathrm{m\,s^{-1}}$. Against theory — $v_{\mathrm{p}}(k_0) = \sqrt{9.81/4.00} = 1.566\,\mathrm{m\,s^{-1}}$ and $v_{\mathrm{g}}(k_0) = 0.7830\,\mathrm{m\,s^{-1}}$ — our fit $v_{\mathrm{g,fit}} = 0.7825 \pm 0.0035\,\mathrm{m\,s^{-1}}$ agrees within $0.14\,\sigma$, yielding $v_{\mathrm{g,fit}}/v_{\mathrm{p}} = 0.4997 \pm 0.0022$, cleanly verifying the deep-water ratio $1/2$.
+
+(b) For $\sigma_0 = 3.00\,\mathrm{m}$, the wavenumber spread is $\Delta k = 1/(2 \times 3.00) = 0.167\,\mathrm{rad\,m^{-1}}$, giving $\Delta k/k_0 = 0.167 / 4.00 = 0.042 \ll 1$ ($4.2\%$), comfortably narrowband so the envelope translates cleanly at $v_{\mathrm{g}}(k_0)$. Compressing the packet tenfold to $\sigma_0' = 0.30\,\mathrm{m}$ inflates its bandwidth tenfold to $\Delta k' = 1.67\,\mathrm{rad\,m^{-1}}$ ($\Delta k'/k_0 = 0.42$): the packet is now broadband, spans a strongly curved arc of $\omega(k)$ where the linear Taylor expansion fails immediately, and breaks apart rapidly under dispersive spreading.
+
+**Result:** (a) $v_{\mathrm{g,fit}} = 0.7825 \pm 0.0035\,\mathrm{m\,s^{-1}}$ (agrees with $0.7830\,\mathrm{m\,s^{-1}}$ within $0.14\,\sigma$), ratio $v_{\mathrm{g,fit}}/v_{\mathrm{p}} = 0.500 \pm 0.002$; (b) $\Delta k = 0.167\,\mathrm{rad\,m^{-1}}$ ($\Delta k/k_0 = 4.2\% \ll 1$, narrowband), whereas $\sigma_0' = 0.30\,\mathrm{m}$ gives $\Delta k'/k_0 = 42\%$ and breaks the narrowband approximation.
+
+</Solution>
+
+</Example>
+
+<Check
+  title="Check your understanding"
+  ids={['Q-13.1-01', 'Q-13.1-02', 'Q-13.1-03', 'Q-13.1-04', 'Q-13.1-05']}
+/>
+
+<Summary title="What we learned">
+
+- **Two velocities answer two questions:** Individual carrier crests advance at the phase velocity $v_{\mathrm{p}} = \omega/k$ (chord from the origin to $(k_0, \omega_0)$), while the localized envelope — where wave energy and information live — travels at the group velocity $v_{\mathrm{g}} = \mathrm{d}\omega/\mathrm{d}k$ (tangent at $k_0$).
+- **Spatial beats show the split in two lines of trigonometry:** Superposing $k_0 \pm \Delta k$ produces $2\cos(\Delta k\,x - \Delta\omega\,t)\cos(k_0 x - \omega_0 t)$ — a carrier at $\omega_0/k_0$ under beat lobes of length $\pi/\Delta k$ travelling at $\Delta\omega/\Delta k \to v_{\mathrm{g}}$.
+- **Linearizing $\omega(k)$ proves rigid envelope translation:** For a narrowband packet ($\Delta k \ll k_0$), expanding $\omega(k) \approx \omega_0 + v_{\mathrm{g}}(k - k_0)$ gives $\psi(x,t) \approx e^{\ii(k_0 x - \omega_0 t)} F(x - v_{\mathrm{g}} t)$, echoed by the stationary-phase condition $\partial_k(kx - \omega(k)t) = 0 \implies x/t = v_{\mathrm{g}}$.
+- **Curvature of $\omega(k)$ decides crest traffic:** On deep water ($\omega = \sqrt{g|k|}$), $v_{\mathrm{g}} = \frac{1}{2}v_{\mathrm{p}}$ so crests are born at the rear and die at the front; on capillary ripples ($\omega \propto k^{3/2}$), $v_{\mathrm{g}} = \frac{3}{2}v_{\mathrm{p}}$ so crests are born at the front and die at the rear; on a crystal lattice, $v_{\mathrm{g}} \to 0$ at the band edge $k = \pi/a$.
+- **Superluminal $v_{\mathrm{p}}$ never breaks relativity:** In a plasma or hollow waveguide ($\omega^2 = \omega_c^2 + c^2 k^2$), $v_{\mathrm{p}} v_{\mathrm{g}} = c^2$ guarantees $v_{\mathrm{p}} > c$ while energy and modulation ride at $v_{\mathrm{g}} < c$, and sharp wave fronts never exceed the signal velocity $\le c$.
+
+**Bridge to Module 14:** Everything we proved here kept only the *linear* term $\omega_0 + v_{\mathrm{g}}(k - k_0)$ in the Taylor series of $\omega(k)$ and threw away the quadratic curvature term $\frac{1}{2}\omega''(k_0)(k - k_0)^2 t$. In Module 14 we put that quadratic term back in and watch what it does: it never steals a single joule of energy, yet it sorts different wavenumbers apart, stretches a Gaussian pulse according to $\sigma(t) = \sigma_0\sqrt{1 + (t/\tau)^2}$, and turns a sharp lightning click into a sweeping whistle (chirp).
+
+<Revisit id="pred-13-1" />
+
+</Summary>
+
+</Page>

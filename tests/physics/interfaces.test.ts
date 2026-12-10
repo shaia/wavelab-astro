@@ -26,7 +26,7 @@ import { junctionCoefficients, powerCoefficients } from '~/physics/waves';
 
 const DEG = Math.PI / 180;
 
-describe('Part VI interfaces physics (Modules 17–19)', () => {
+describe('interfaces physics (Modules 17, 34 and 35)', () => {
   it('Snell reversibility, Fermat stationary time, apparent depth, and slab lateral shift (Module 17)', () => {
     // Reversibility: air (1.0) -> BK7 (1.5185) -> air (1.0)
     for (const deg of [0, 15, 30, 45, 60, 78]) {
@@ -58,7 +58,7 @@ describe('Part VI interfaces physics (Modules 17–19)', () => {
     expect(slabLateralShift(0.01, 1.0, 1.5, 45 * DEG)).toBeCloseTo(expectedShift, 12);
   });
 
-  it('Fresnel conservation (R + T = 1), Hecht sign convention, Brewster zero, and Module 10 unification (Module 18)', () => {
+  it('Fresnel conservation (R + T = 1), Hecht sign convention, Brewster zero, and Module 11 unification (Module 34)', () => {
     const pairs: [number, number][] = [
       [1.0, 1.5],
       [1.5, 1.0],
@@ -66,7 +66,7 @@ describe('Part VI interfaces physics (Modules 17–19)', () => {
       [1.5185, 1.7912],
     ];
     for (const [n1, n2] of pairs) {
-      // Exact Module 10 string-junction unification at normal incidence
+      // Exact Module 11 string-junction unification at normal incidence
       const j = junctionCoefficients(n1, n2);
       const p = powerCoefficients(n1, n2);
       const rs0 = fresnelRs(n1, n2, 0);
@@ -118,7 +118,7 @@ describe('Part VI interfaces physics (Modules 17–19)', () => {
     expect(cAbs(rMetal)).toBeLessThan(1.0);
   });
 
-  it('TIR critical angle, exact R = 1, evanescent penetration depth scaling, and exact FTIR tunneling (Module 19)', () => {
+  it('TIR critical angle, exact R = 1, evanescent penetration depth scaling, and exact FTIR tunneling (Module 35)', () => {
     // Glass-air critical angle: arcsin(1/1.5) = 41.8103 deg; water-air: arcsin(1/1.333) = 48.606 deg
     const tcGlass = criticalAngle(1.5, 1.0);
     expect(tcGlass / DEG).toBeCloseTo(41.8103, 3);

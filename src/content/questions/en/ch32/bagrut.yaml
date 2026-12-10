@@ -1,0 +1,606 @@
+# Module 32 review problems (Energy, irradiance, and the Poynting vector).
+# Ids, points, objectives, answer keys, solution step kinds and rubric weights match the Hebrew file identically.
+lang: en
+chapter: 32
+questions:
+  - id: Q-32-bagrut-1
+    type: bagrut
+    level: bagrut
+    title: >-
+      Poynting's theorem with Joule heating, pointwise equipartition, and energy-flux limits
+    prompt: >-
+      In a region with electric field $\mathbf{E}(\mathbf{r}, t)$, magnetic field $\mathbf{B}(\mathbf{r}, t)$, and free current density $\mathbf{J}(\mathbf{r}, t)$, the two curl Maxwell equations are $\nabla\times\mathbf{E} = -\partial_t\mathbf{B}$ and $\nabla\times\mathbf{B} = \mu_0\mathbf{J} + \mu_0\varepsilon_0\,\partial_t\mathbf{E}$. You may use the vector calculus identity $\nabla\cdot(\mathbf{E}\times\mathbf{B}) = \mathbf{B}\cdot(\nabla\times\mathbf{E}) - \mathbf{E}\cdot(\nabla\times\mathbf{B})$. For numerical checks on a source-free ($\mathbf{J} = \mathbf{0}$) vacuum plane wave $\mathbf{E}(z, t) = E_0\cos(kz - \omega t)\,\hat{\mathbf{x}}$ and $\mathbf{B}(z, t) = (E_0/c)\cos(kz - \omega t)\,\hat{\mathbf{y}}$ ($\omega = ck$), take midday sunlight at $E_0 = 868\,\mathrm{V\,m^{-1}}$ ($\varepsilon_0 = 8.854 \times 10^{-12}\,\mathrm{F\,m^{-1}}$, $\mu_0 = 4\pi \times 10^{-7}\,\mathrm{H\,m^{-1}}$, $c = 2.998 \times 10^8\,\mathrm{m\,s^{-1}}$).
+    parts:
+      - label: a
+        type: mc
+        points: 4
+        objectives: [OBJ-32.1-2]
+        prompt: >-
+          At an instant when the vacuum sunlight wave reaches $E(z_0, t_0) = 868\,\mathrm{V\,m^{-1}}$ and $B(z_0, t_0) = 2.90\,\mu\mathrm{T}$, how do the electric energy density $u_E = \tfrac12\varepsilon_0 E^2$ and magnetic energy density $u_B = B^2/(2\mu_0)$ compare at $(z_0, t_0)$?
+        choices:
+          - text: >-
+              They are **identically equal** ($u_E = u_B = 3.34\,\mu\mathrm{J\,m^{-3}}$) — the amplitude lock $B = E/c$ with $c^2 = 1/(\mu_0\varepsilon_0)$ guarantees an exact $50$–$50$ split at every point and instant.
+            correct: true
+            feedback: >-
+              Right! Substituting $B = E/c$ into $u_B = B^2/(2\mu_0)$ yields $u_B = E^2/(2\mu_0 c^2) = \tfrac12\varepsilon_0 E^2 = u_E = 3.34\,\mu\mathrm{J\,m^{-3}}$ identically!
+          - text: >-
+              $u_E$ accounts for over $99.9\%$ of the energy and $u_B$ is negligible, because $B_0 = 2.90 \times 10^{-6}\,\mathrm{T}$ is numerically $3 \times 10^8$ times smaller than $E_0 = 868\,\mathrm{V\,m^{-1}}$.
+            feedback: >-
+              Comparing $\mathrm{V\,m^{-1}}$ with $\mathrm{T}$ compares different SI units! Dividing $B^2$ by $2\mu_0$ cancels $1/c^2 = \mu_0\varepsilon_0$ identically, leaving $u_B = u_E$ ($50\%$ each!).
+            misconception: MC-magnetic-energy-negligible
+          - text: >-
+              $u_E = 6.67\,\mu\mathrm{J\,m^{-3}}$ while $u_B = 0$, because electric and magnetic energies alternate $90^\circ$ out of phase in a travelling plane wave.
+            feedback: >-
+              In a **travelling** plane wave, $\mathbf{E}$ and $\mathbf{B}$ oscillate strictly **in phase**, so $u_E$ and $u_B$ peak together ($3.34\,\mu\mathrm{J\,m^{-3}}$ each) and vanish together!
+          - text: >-
+              $u_B$ is much larger than $u_E$, because $\mu_0 = 4\pi \times 10^{-7}\,\mathrm{H\,m^{-1}}$ sits in the denominator of $u_B$.
+            feedback: >-
+              The tiny $\mu_0$ in the denominator cancels the factor $\mu_0$ inside $B^2 = \mu_0\varepsilon_0 E^2$, yielding exact pointwise equipartition $u_B = u_E$!
+
+      - label: b
+        type: numeric
+        points: 5
+        objectives: [OBJ-32.1-2, OBJ-32.1-1]
+        prompt: >-
+          Compute the **instantaneous peak** total electromagnetic energy density $u_{\max} = u_{E,\max} + u_{B,\max}$ (in $\mu\mathrm{J\,m^{-3}}$) of the vacuum plane wave with $E_0 = 868\,\mathrm{V\,m^{-1}}$ ($\varepsilon_0 = 8.854 \times 10^{-12}\,\mathrm{F\,m^{-1}}$).
+        answer: 6.67
+        unit: μJ/m^3
+        tolerance: 0.03
+        correctFeedback: >-
+          By pointwise equipartition $u_E = u_B$, the total peak energy density is $u_{\max} = 2u_{E,\max} = \varepsilon_0 E_0^2 = (8.854 \times 10^{-12}\,\mathrm{F\,m^{-1}})(868\,\mathrm{V\,m^{-1}})^2 = 6.67 \times 10^{-6}\,\mathrm{J\,m^{-3}} = 6.67\,\mu\mathrm{J\,m^{-3}}$ ($3.34\,\mu\mathrm{J\,m^{-3}}$ electric plus $3.34\,\mu\mathrm{J\,m^{-3}}$ magnetic!).
+        wrongFeedback: >-
+          Include **both** electric and magnetic halves: $u_{\max} = \tfrac12\varepsilon_0 E_0^2 + \tfrac{1}{2\mu_0}B_0^2 = \varepsilon_0 E_0^2$, and convert $\mathrm{J\,m^{-3}}$ to $\mu\mathrm{J\,m^{-3}}$.
+        commonWrong:
+          - value: 3.34
+            feedback: >-
+              $3.34\,\mu\mathrm{J\,m^{-3}} = \tfrac12\varepsilon_0 E_0^2$ is only the **electric** half $u_{E,\max}$ (or the time-averaged total $\langle u\rangle$)! Adding the equal magnetic half $u_{B,\max} = 3.34\,\mu\mathrm{J\,m^{-3}}$ gives peak total $u_{\max} = 6.67\,\mu\mathrm{J\,m^{-3}}$.
+            misconception: MC-magnetic-energy-negligible
+          - value: 13.3
+            feedback: >-
+              $13.3\,\mu\mathrm{J\,m^{-3}} = 2\varepsilon_0 E_0^2$ doubled $u_{\max}$! Since $u_E = \tfrac12\varepsilon_0 E_0^2$ and $u_B = \tfrac12\varepsilon_0 E_0^2$, their sum is $u_{\max} = \varepsilon_0 E_0^2 = 6.67\,\mu\mathrm{J\,m^{-3}}$.
+          - value: 1.67
+            feedback: >-
+              $1.67\,\mu\mathrm{J\,m^{-3}} = \tfrac14\varepsilon_0 E_0^2$ is the time-averaged electric energy density $\langle u_E\rangle$! The instantaneous peak total is $u_{\max} = \varepsilon_0 E_0^2 = 6.67\,\mu\mathrm{J\,m^{-3}}$.
+
+      - label: c
+        type: open
+        points: 8
+        objectives: [OBJ-32.1-1, OBJ-32.1-2]
+        prompt: >-
+          (1) Starting from Faraday's law, the Ampère–Maxwell law **with** free current density $\mathbf{J}$, and the vector identity $\nabla\cdot(\mathbf{E}\times\mathbf{B}) = \mathbf{B}\cdot(\nabla\times\mathbf{E}) - \mathbf{E}\cdot(\nabla\times\mathbf{B})$, derive Poynting's theorem
+          $$\frac{\partial u}{\partial t} + \nabla\cdot\mathbf{S} = -\mathbf{J}\cdot\mathbf{E},$$
+          identifying the explicit formulas for $u$ and $\mathbf{S}$ and stating the physical meaning of the source term $-\mathbf{J}\cdot\mathbf{E}$.
+          (2) For the source-free vacuum plane wave ($\mathbf{B} = (\hat{\mathbf{k}}\times\mathbf{E})/c$, $\hat{\mathbf{k}} = +\hat{\mathbf{z}}$), prove pointwise equipartition $u_E(z, t) = u_B(z, t)$ and prove $\mathbf{S}(z, t) = c u(z, t)\,\hat{\mathbf{k}}$ identically at every $(z, t)$.
+          (3) Verify numerically for $E_0 = 868\,\mathrm{V\,m^{-1}}$ that $u_{E,\max} = u_{B,\max} = 3.34\,\mu\mathrm{J\,m^{-3}}$ and $S_{\max} = c u_{\max} = 2000\,\mathrm{W\,m^{-2}}$ (giving time-averaged irradiance $I = 1000\,\mathrm{W\,m^{-2}}$).
+        solution:
+          - kind: law
+            text: >-
+              Maxwell's curl equations with free current $\mathbf{J}$: $\nabla\times\mathbf{E} = -\partial_t\mathbf{B}$ and $\nabla\times\mathbf{B} = \mu_0\mathbf{J} + \mu_0\varepsilon_0\,\partial_t\mathbf{E}$, combined via $\nabla\cdot(\mathbf{E}\times\mathbf{B}) = \mathbf{B}\cdot(\nabla\times\mathbf{E}) - \mathbf{E}\cdot(\nabla\times\mathbf{B})$.
+          - kind: manipulation
+            text: >-
+              (1) **Derivation of Poynting's theorem with Joule heating:**
+              Substitute both curl equations into the vector identity:
+              $\nabla\cdot(\mathbf{E}\times\mathbf{B}) = \mathbf{B}\cdot(-\partial_t\mathbf{B}) - \mathbf{E}\cdot(\mu_0\mathbf{J} + \mu_0\varepsilon_0\,\partial_t\mathbf{E}) = -\dfrac{1}{2}\partial_t(B^2) - \dfrac{1}{2}\mu_0\varepsilon_0\,\partial_t(E^2) - \mu_0\mathbf{J}\cdot\mathbf{E}$.
+              Divide through by $\mu_0$ and move the time derivatives to the left-hand side:
+              $\dfrac{\partial}{\partial t}\!\left(\dfrac{1}{2}\varepsilon_0 E^2 + \dfrac{1}{2\mu_0}B^2\right) + \nabla\cdot\!\left(\dfrac{\mathbf{E}\times\mathbf{B}}{\mu_0}\right) = -\mathbf{J}\cdot\mathbf{E}$.
+              This yields $\dfrac{\partial u}{\partial t} + \nabla\cdot\mathbf{S} = -\mathbf{J}\cdot\mathbf{E}$, where $u \equiv \dfrac{1}{2}\varepsilon_0 E^2 + \dfrac{B^2}{2\mu_0}$ is electromagnetic energy density, $\mathbf{S} \equiv \dfrac{\mathbf{E}\times\mathbf{B}}{\mu_0}$ is the Poynting energy-flux vector, and $-\mathbf{J}\cdot\mathbf{E}$ is the negative of the rate per unit volume at which the electric field does work on free charges (Joule heating when $\mathbf{J}\cdot\mathbf{E} > 0$, draining field energy into thermal/mechanical energy!).
+              (2) **Pointwise equipartition and $\mathbf{S} = c u\hat{\mathbf{k}}$:**
+              For the vacuum plane wave, $\mathbf{E} \perp \hat{\mathbf{k}}$ and $\mathbf{B} = (\hat{\mathbf{k}}\times\mathbf{E})/c$, so $B = E/c$ at every $(z, t)$. Using $c^2 = 1/(\mu_0\varepsilon_0)$:
+              $u_B = \dfrac{B^2}{2\mu_0} = \dfrac{E^2}{2\mu_0 c^2} = \dfrac{1}{2}\varepsilon_0 E^2 = u_E \implies u = u_E + u_B = 2u_E = \varepsilon_0 E^2$.
+              For the Poynting vector (using $\mathbf{E}\times(\hat{\mathbf{k}}\times\mathbf{E}) = E^2\hat{\mathbf{k}} - (\mathbf{E}\cdot\hat{\mathbf{k}})\mathbf{E} = E^2\hat{\mathbf{k}}$ since $\mathbf{E}\cdot\hat{\mathbf{k}} = 0$):
+              $\mathbf{S} = \dfrac{\mathbf{E}\times\mathbf{B}}{\mu_0} = \dfrac{\mathbf{E}\times(\hat{\mathbf{k}}\times\mathbf{E})}{\mu_0 c} = \dfrac{E^2}{\mu_0 c}\,\hat{\mathbf{k}} = c\varepsilon_0 E^2\,\hat{\mathbf{k}} = c u\,\hat{\mathbf{k}}$ identically!
+          - kind: substitution
+            text: >-
+              (3) For $E_0 = 868\,\mathrm{V\,m^{-1}}$ and $B_0 = E_0/c = 2.895 \times 10^{-6}\,\mathrm{T}$:
+              - $u_{E,\max} = \tfrac12(8.854 \times 10^{-12})(868)^2 = 3.336 \times 10^{-6}\,\mathrm{J\,m^{-3}} = 3.34\,\mu\mathrm{J\,m^{-3}}$;
+              - $u_{B,\max} = \dfrac{(2.895 \times 10^{-6})^2}{2(4\pi \times 10^{-7})} = 3.336 \times 10^{-6}\,\mathrm{J\,m^{-3}} = 3.34\,\mu\mathrm{J\,m^{-3}}$ (exact match!);
+              - $u_{\max} = u_{E,\max} + u_{B,\max} = 6.671 \times 10^{-6}\,\mathrm{J\,m^{-3}} = 6.67\,\mu\mathrm{J\,m^{-3}}$;
+              - $S_{\max} = c u_{\max} = (2.998 \times 10^8)(6.671 \times 10^{-6}) = 2000\,\mathrm{W\,m^{-2}} \implies I = \tfrac12 S_{\max} = 1000\,\mathrm{W\,m^{-2}}$!
+          - kind: result
+            text: >-
+              (1) $\partial_t u + \nabla\cdot\mathbf{S} = -\mathbf{J}\cdot\mathbf{E}$ with $u = \tfrac12\varepsilon_0 E^2 + B^2/(2\mu_0)$, $\mathbf{S} = (\mathbf{E}\times\mathbf{B})/\mu_0$, and $-\mathbf{J}\cdot\mathbf{E}$ as Joule power loss density; (2) $u_E = u_B$ and $\mathbf{S} = c u\hat{\mathbf{k}}$ pointwise; (3) $u_{E,\max} = u_{B,\max} = 3.34\,\mu\mathrm{J\,m^{-3}}$, $S_{\max} = c u_{\max} = 2000\,\mathrm{W\,m^{-2}}$ ($I = 1000\,\mathrm{W\,m^{-2}}$).
+        rubric:
+          - text: >-
+              Derives Poynting's theorem $\partial_t u + \nabla\cdot\mathbf{S} = -\mathbf{J}\cdot\mathbf{E}$ cleanly from both curl equations, identifies $u$ and $\mathbf{S}$, and interprets $-\mathbf{J}\cdot\mathbf{E}$ as Joule heating/work done on charges.
+            weight: 3
+          - text: >-
+              Proves pointwise equipartition $u_E = u_B$ and $\mathbf{S} = c u\hat{\mathbf{k}}$ from $\mathbf{B} = (\hat{\mathbf{k}}\times\mathbf{E})/c$ and $c^2 = 1/(\mu_0\varepsilon_0)$.
+            weight: 3
+          - text: >-
+              Verifies numerically $u_{E,\max} = u_{B,\max} = 3.34\,\mu\mathrm{J\,m^{-3}}$ and $S_{\max} = c u_{\max} = 2000\,\mathrm{W\,m^{-2}}$.
+            weight: 2
+
+      - label: d
+        type: open
+        points: 8
+        objectives: [OBJ-32.1-1, OBJ-32.1-2]
+        prompt: >-
+          (1) Verify by dimensional analysis that $[u] = \mathrm{J\,m^{-3}}$, $[\mathbf{S}] = \mathrm{W\,m^{-2}}$, $[\mathbf{J}\cdot\mathbf{E}] = \mathrm{W\,m^{-3}}$, and $[|\mathbf{S}|/u] = \mathrm{m\,s^{-1}}$, and verify directly by partial differentiation that $\partial_t u + \partial_z S_z = 0$ holds identically for $u = \varepsilon_0 E_0^2\cos^2(kz - \omega t)$ and $S_z = c\varepsilon_0 E_0^2\cos^2(kz - \omega t)$ when $\omega = ck$.
+          (2) **Two limit checks:** Evaluate Poynting's theorem and energy splitting in (i) the **steady ohmic limit** ($\partial_t\mathbf{E} = \mathbf{0}$, $\partial_t\mathbf{B} = \mathbf{0}$, $\mathbf{J} = \sigma\mathbf{E}$) and (ii) the **electromagnetic standing-wave limit** ($\mathbf{E} = 2E_0\cos(kz)\cos(\omega t)\,\hat{\mathbf{x}}$, $\mathbf{B} = (2E_0/c)\sin(kz)\sin(\omega t)\,\hat{\mathbf{y}}$), contrasting both with a travelling plane wave.
+        solution:
+          - kind: law
+            text: >-
+              Local energy conservation $\partial_t u + \nabla\cdot\mathbf{S} = -\mathbf{J}\cdot\mathbf{E}$ must be dimensionally consistent term by term (in $\mathrm{W\,m^{-3}}$) and reduce accurately in both static and standing-wave limits.
+          - kind: units
+            text: >-
+              (1) **Dimensional checks:**
+              - $[\varepsilon_0 E^2] = (\mathrm{C^2\,N^{-1}\,m^{-2}})(\mathrm{N^2\,C^{-2}}) = \mathrm{N\,m^{-2}} = \mathrm{J\,m^{-3}} = [u]$;
+              - $[\mathbf{S}] = [c u] = (\mathrm{m\,s^{-1}})(\mathrm{J\,m^{-3}}) = \mathrm{J\,s^{-1}\,m^{-2}} = \mathrm{W\,m^{-2}}$;
+              - $[\mathbf{J}\cdot\mathbf{E}] = (\mathrm{A\,m^{-2}})(\mathrm{V\,m^{-1}}) = (\mathrm{V\,A})\,\mathrm{m^{-3}} = \mathrm{W\,m^{-3}}$ (matching $[\partial_t u] = \mathrm{J\,m^{-3}\,s^{-1}} = \mathrm{W\,m^{-3}}$ and $[\nabla\cdot\mathbf{S}] = \mathrm{m^{-1}\,W\,m^{-2}} = \mathrm{W\,m^{-3}}$!);
+              - $[|\mathbf{S}|/u] = \dfrac{\mathrm{W\,m^{-2}}}{\mathrm{J\,m^{-3}}} = \mathrm{m\,s^{-1}}$ (energy-transport speed!).
+          - kind: manipulation
+            text: >-
+              **Direct partial-derivative check for $u = \varepsilon_0 E_0^2\cos^2\phi$ and $S_z = c\varepsilon_0 E_0^2\cos^2\phi$ ($\phi \equiv kz - \omega t$):**
+              - $\dfrac{\partial u}{\partial t} = \varepsilon_0 E_0^2\,[2\cos\phi(-\sin\phi)(-\omega)] = +\omega\varepsilon_0 E_0^2\sin(2\phi)$;
+              - $\dfrac{\partial S_z}{\partial z} = c\varepsilon_0 E_0^2\,[2\cos\phi(-\sin\phi)(+k)] = -ck\varepsilon_0 E_0^2\sin(2\phi)$.
+              Because $\omega = ck$ in vacuum, $\dfrac{\partial u}{\partial t} + \dfrac{\partial S_z}{\partial z} = (\omega - ck)\varepsilon_0 E_0^2\sin(2\phi) = 0$ identically!
+          - kind: limit
+            text: >-
+              (2) **Limit (i) Steady ohmic limit ($\partial_t u = 0$, $\mathbf{J} = \sigma\mathbf{E}$):**
+              Poynting's theorem simplifies to $\nabla\cdot\mathbf{S} = -\mathbf{J}\cdot\mathbf{E} = -\sigma E^2 < 0$. By the divergence theorem, $-\oint_{\partial V} \mathbf{S}\cdot\mathrm{d}\mathbf{A} = \int_V \sigma E^2\,\mathrm{d}V = I^2 R$: even in steady DC circuits with zero radiation, a nonzero inward Poynting flux flows sideways from the surrounding fields into the resistor to supply all Joule heat!
+              **Limit (ii) Standing-wave limit ($\mathbf{E} = 2E_0\cos(kz)\cos(\omega t)\,\hat{\mathbf{x}}$, $\mathbf{B} = (2E_0/c)\sin(kz)\sin(\omega t)\,\hat{\mathbf{y}}$):**
+              - Energy densities: $u_E = 2\varepsilon_0 E_0^2\cos^2(kz)\cos^2(\omega t)$ and $u_B = 2\varepsilon_0 E_0^2\sin^2(kz)\sin^2(\omega t)$, so $u_E \ne u_B$ pointwise! At $\omega t = 0$, all energy is electric ($u_B = 0$); a quarter-cycle later ($\omega t = \pi/2$), all energy is magnetic ($u_E = 0$) — energy sloshes back and forth between $\mathbf{E}$ and $\mathbf{B}$ inside $\lambda/4$ cells!
+              - Instantaneous Poynting vector: $\mathbf{S} = \dfrac{\mathbf{E}\times\mathbf{B}}{\mu_0} = c\varepsilon_0 E_0^2\sin(2kz)\sin(2\omega t)\,\hat{\mathbf{z}}$. Because $\langle\sin(2\omega t)\rangle = 0$, the time-averaged flux vanishes identically: $\langle\mathbf{S}\rangle = \mathbf{0}$ everywhere (zero net energy transport, upgrading Lesson 9.1's mechanical standing-wave result!).
+          - kind: result
+            text: >-
+              (1) All SI units check ($[u] = \mathrm{J\,m^{-3}}$, $[\mathbf{S}] = \mathrm{W\,m^{-2}}$, $[\mathbf{J}\cdot\mathbf{E}] = \mathrm{W\,m^{-3}}$, $[|\mathbf{S}|/u] = \mathrm{m\,s^{-1}}$) and $\partial_t u + \partial_z S_z = (\omega - ck)\varepsilon_0 E_0^2\sin(2\phi) = 0$; (2) steady ohmic limit gives $\nabla\cdot\mathbf{S} = -\sigma E^2$ (inward field flux supplies $I^2 R$); standing-wave limit breaks pointwise equipartition ($u_E \ne u_B$) and gives $\langle\mathbf{S}\rangle = \mathbf{0}$ everywhere.
+        rubric:
+          - text: >-
+              Verifies all four SI dimensions cleanly and proves $\partial_t u + \partial_z S_z = 0$ directly by partial differentiation using $\omega = ck$.
+            weight: 3
+          - text: >-
+              Evaluates the steady ohmic limit ($\partial_t u = 0 \implies \nabla\cdot\mathbf{S} = -\sigma E^2$) and explains inward Poynting flux supplying Joule heating $I^2 R$.
+            weight: 2
+          - text: >-
+              Evaluates the standing-wave limit explicitly, proving $u_E \ne u_B$ pointwise (sloshing at $90^\circ$) and $\mathbf{S} \propto \sin(2kz)\sin(2\omega t) \implies \langle\mathbf{S}\rangle = \mathbf{0}$.
+            weight: 3
+
+  - id: Q-32-bagrut-2
+    type: bagrut
+    level: bagrut
+    title: >-
+      The workhorse time average, laser-pointer calibration, coherent versus incoherent addition, and detector windows
+    prompt: >-
+      An optics laboratory compares midday sunlight ($I_{\mathrm{sun}} = 1000\,\mathrm{W\,m^{-2}}$) against a $P_{\mathrm{laser}} = 5.0\,\mathrm{mW}$ green laser pointer ($\lambda = 532\,\mathrm{nm}$, $f = c/\lambda = 5.64 \times 10^{14}\,\mathrm{Hz}$) focused uniformly into a circular spot of diameter $d = 1.00\,\mathrm{mm}$ (radius $a = 0.50\,\mathrm{mm}$) in air ($n \approx 1$). The lab also models how a photodiode averages $\cos^2(\omega t)$ over a finite time window $T_w$ and how $N$ equal-amplitude waves combine coherently versus incoherently. Take $c = 2.998 \times 10^8\,\mathrm{m\,s^{-1}}$ and $\varepsilon_0 = 8.854 \times 10^{-12}\,\mathrm{F\,m^{-1}}$.
+    parts:
+      - label: a
+        type: mc
+        points: 4
+        objectives: [OBJ-32.1-3]
+        prompt: >-
+          Suppose $N = 5$ identical monochromatic beams of individual irradiance $I_1$ overlap on a target. What total irradiance is measured when all $5$ beams are **coherent and strictly in phase** versus when they come from $5$ independent **incoherent** sources?
+        choices:
+          - text: >-
+              **$25\,I_1$** when coherent and in phase ($N^2 I_1$), versus **$5\,I_1$** when incoherent ($N I_1$).
+            correct: true
+            feedback: >-
+              Right! Coherent in-phase fields add linearly ($E_{\mathrm{tot}} = 5E_1$), so $I_{\mathrm{coh}} \propto (5E_1)^2 = 25\,I_1$; independent random phases average every cross-term to zero, leaving $I_{\mathrm{incoh}} = 5\,I_1$!
+          - text: >-
+              **$5\,I_1$** in both cases, because multiplying the electric field amplitude by $5$ always multiplies the irradiance by $5$.
+            feedback: >-
+              Irradiance scales as $E_0^2$, **not** linearly in $E_0$! Multiplying a coherent field amplitude by $5$ increases irradiance by $5^2 = 25$ (not $5$); only incoherent beams give $5\,I_1$.
+            misconception: MC-amplitude-doubles-intensity
+          - text: >-
+              **$5\,I_1$** when coherent and **$\sqrt{5}\,I_1$** when incoherent.
+            feedback: >-
+              Those are the **amplitude** scalings ($N$ vs $\sqrt{N}$), not the **irradiance** scalings! Squaring both gives $N^2 I_1 = 25\,I_1$ (coherent) and $N I_1 = 5\,I_1$ (incoherent).
+          - text: >-
+              **$10\,I_1$** when coherent and **$5\,I_1$** when incoherent.
+            feedback: >-
+              For $N = 5$ coherent in-phase waves, the amplitude is $5E_1$, so the squared amplitude grows by $5^2 = 25$ (not $2 \times 5 = 10$), giving $25\,I_1$!
+
+      - label: b
+        type: numeric
+        points: 5
+        objectives: [OBJ-32.1-4, OBJ-32.1-3]
+        prompt: >-
+          Compute the peak electric field amplitude $E_{0,\mathrm{laser}}$ (in $\mathrm{V\,m^{-1}}$) inside the $d = 1.00\,\mathrm{mm}$ circular spot of the $5.0\,\mathrm{mW}$ laser pointer.
+        answer: 2190
+        unit: V/m
+        tolerance: 0.03
+        correctFeedback: >-
+          First compute the spot area $A = \pi(5.00 \times 10^{-4}\,\mathrm{m})^2 = 7.854 \times 10^{-7}\,\mathrm{m^2}$ and irradiance $I_{\mathrm{laser}} = \dfrac{5.0 \times 10^{-3}\,\mathrm{W}}{7.854 \times 10^{-7}\,\mathrm{m^2}} = 6366\,\mathrm{W\,m^{-2}}$. Then $E_{0,\mathrm{laser}} = \sqrt{\dfrac{2I_{\mathrm{laser}}}{c\varepsilon_0}} = \sqrt{\dfrac{2(6366)}{2.654 \times 10^{-3}}} = 2190\,\mathrm{V\,m^{-1}}$ — over $2.5\times$ stronger than midday sunlight's $868\,\mathrm{V\,m^{-1}}$!
+        wrongFeedback: >-
+          Find the circular area $A = \pi(d/2)^2$, compute $I_{\mathrm{laser}} = P_{\mathrm{laser}}/A$, and invert $I = \tfrac12 c\varepsilon_0 E_0^2$ to obtain $E_0 = \sqrt{2I/(c\varepsilon_0)}$.
+        commonWrong:
+          - value: 1549
+            feedback: >-
+              $1549\,\mathrm{V\,m^{-1}} = \sqrt{I_{\mathrm{laser}}/(c\varepsilon_0)}$ omitted the factor of $2$ from $\langle\cos^2\rangle = \tfrac12$ (giving $E_{\mathrm{rms}}$ rather than peak $E_0 = 2190\,\mathrm{V\,m^{-1}}$)!
+          - value: 1095
+            feedback: >-
+              $1095\,\mathrm{V\,m^{-1}}$ used the **diameter** $d = 1.00\,\mathrm{mm}$ as the radius in $A = \pi r^2$, inflating $A$ by $4\times$ and cutting $E_0$ in half! Using radius $a = 0.50\,\mathrm{mm}$ gives $2190\,\mathrm{V\,m^{-1}}$.
+          - value: 5526
+            feedback: >-
+              $5526\,\mathrm{V\,m^{-1}}$ scaled sunlight's $868\,\mathrm{V\,m^{-1}}$ linearly by $I_{\mathrm{laser}}/I_{\mathrm{sun}} = 6.366$ instead of by $\sqrt{6.366} = 2.523$! Taking the square root gives $2190\,\mathrm{V\,m^{-1}}$.
+            misconception: MC-amplitude-doubles-intensity
+
+      - label: c
+        type: open
+        points: 8
+        objectives: [OBJ-32.1-3, OBJ-32.1-4]
+        prompt: >-
+          (1) Derive the **workhorse identity** $\langle\cos^2(kz - \omega t)\rangle_T = \dfrac{1}{T}\int_0^T \cos^2(kz - \omega t)\,\mathrm{d}t = \dfrac{1}{2}$ explicitly, and deduce the vacuum irradiance formula $I = \langle |\mathbf{S}|\rangle = \dfrac{1}{2} c\varepsilon_0 E_0^2$.
+          (2) Calibrate the $5.0\,\mathrm{mW}$, $d = 1.00\,\mathrm{mm}$ laser pointer against midday sunlight ($I_{\mathrm{sun}} = 1000\,\mathrm{W\,m^{-2}}$, $E_{0,\mathrm{sun}} = 868\,\mathrm{V\,m^{-1}}$): compute $I_{\mathrm{laser}}$, the ratio $I_{\mathrm{laser}}/I_{\mathrm{sun}}$, $E_{0,\mathrm{laser}}$, and $B_{0,\mathrm{laser}} = E_{0,\mathrm{laser}}/c$, explaining how a tiny $5.0\,\mathrm{mW}$ beam out-brightens the Sun per square metre.
+          (3) Consider $N$ equal-amplitude plane waves of individual irradiance $I_1$ sharing the same polarization and frequency: $\mathbf{E}_{\mathrm{tot}}(t) = \sum_{j=1}^{N} E_1\cos(\omega t - \phi_j)\,\hat{\mathbf{x}}$. Prove from $I = c\varepsilon_0 \langle E_{\mathrm{tot}}^2(t)\rangle$ that coherent in-phase addition ($\phi_j = 0$) gives $I_{\mathrm{coh}} = N^2 I_1$, whereas random independent phases ($\langle\cos(\phi_j - \phi_m)\rangle = 0$ for $j \ne m$) give $I_{\mathrm{incoh}} = N I_1$.
+        solution:
+          - kind: law
+            text: >-
+              Instantaneous vacuum plane-wave Poynting magnitude $|\mathbf{S}(z, t)| = c\varepsilon_0 E_0^2\cos^2(kz - \omega t)$, double-angle identity $\cos^2\theta = \tfrac12[1 + \cos(2\theta)]$, and time average $\langle f\rangle_T = \dfrac{1}{T}\int_0^T f(t)\,\mathrm{d}t$ ($T = 2\pi/\omega$).
+          - kind: manipulation
+            text: >-
+              (1) **Workhorse identity and irradiance:**
+              $\langle\cos^2(kz - \omega t)\rangle_T = \dfrac{1}{T}\int_0^T \dfrac{1 + \cos(2kz - 2\omega t)}{2}\,\mathrm{d}t = \dfrac{1}{2} + \dfrac{1}{2T}\left[-\dfrac{\sin(2kz - 2\omega t)}{2\omega}\right]_0^T = \dfrac{1}{2} + 0 = \dfrac{1}{2}$,
+              because $\sin(2kz - 4\pi) = \sin(2kz)$ over one full period $T = 2\pi/\omega$! Multiplying by $S_{\max} = c\varepsilon_0 E_0^2$ gives:
+              $I = \langle |\mathbf{S}|\rangle_T = \dfrac{1}{2} c\varepsilon_0 E_0^2$.
+              (3) **Coherent ($N^2$) versus incoherent ($N$) addition:**
+              Using $\mathbf{E}_{\mathrm{tot}}(t) = \sum_{j=1}^N E_1\cos(\omega t - \phi_j)\,\hat{\mathbf{x}}$ and $I = c\varepsilon_0\langle E_{\mathrm{tot}}^2(t)\rangle$:
+              $E_{\mathrm{tot}}^2(t) = E_1^2\sum_{j=1}^N \cos^2(\omega t - \phi_j) + E_1^2\sum_{j \ne m}\cos(\omega t - \phi_j)\cos(\omega t - \phi_m)$.
+              Time-averaging each term over optical cycles (using $\langle\cos^2\rangle = \tfrac12$ and $\cos\alpha\cos\beta = \tfrac12[\cos(\alpha - \beta) + \cos(\alpha + \beta)] \implies \langle\cos(\omega t - \phi_j)\cos(\omega t - \phi_m)\rangle = \tfrac12\cos(\phi_j - \phi_m)$):
+              $I = I_1\left[N + \sum_{j \ne m}\cos(\phi_j - \phi_m)\right]$ (with $I_1 \equiv \tfrac12 c\varepsilon_0 E_1^2$).
+              - **Coherent in phase ($\phi_j = \phi_m$):** all $N(N - 1)$ cross-terms equal $+1$, giving $I_{\mathrm{coh}} = I_1[N + N(N - 1)] = N^2 I_1$!
+              - **Incoherent (random independent phases):** each cross-term averages to $\langle\cos(\phi_j - \phi_m)\rangle = 0$, killing all $N(N - 1)$ interference terms and leaving $I_{\mathrm{incoh}} = N I_1$!
+          - kind: substitution
+            text: >-
+              (2) **Laser pointer versus midday sunlight ($P_{\mathrm{laser}} = 5.0 \times 10^{-3}\,\mathrm{W}$, $a = 5.00 \times 10^{-4}\,\mathrm{m}$):**
+              - Spot area: $A = \pi a^2 = \pi(5.00 \times 10^{-4}\,\mathrm{m})^2 = 7.854 \times 10^{-7}\,\mathrm{m^2}$;
+              - Irradiance: $I_{\mathrm{laser}} = \dfrac{5.0 \times 10^{-3}\,\mathrm{W}}{7.854 \times 10^{-7}\,\mathrm{m^2}} = 6366\,\mathrm{W\,m^{-2}} = 6.37\,\mathrm{kW\,m^{-2}}$;
+              - Ratio to midday sunlight: $\dfrac{I_{\mathrm{laser}}}{I_{\mathrm{sun}}} = \dfrac{6366}{1000} = 6.37$ ($6.4\times$ brighter per square metre because all $5\,\mathrm{mW}$ is squeezed into less than one square millimetre!);
+              - Peak electric field: $E_{0,\mathrm{laser}} = \sqrt{\dfrac{2I_{\mathrm{laser}}}{c\varepsilon_0}} = 2190\,\mathrm{V\,m^{-1}}$ ($2.52\times$ sunlight's $868\,\mathrm{V\,m^{-1}}$);
+              - Peak magnetic field: $B_{0,\mathrm{laser}} = \dfrac{E_{0,\mathrm{laser}}}{c} = \dfrac{2190}{2.998 \times 10^8} = 7.31 \times 10^{-6}\,\mathrm{T} = 7.31\,\mu\mathrm{T}$.
+          - kind: result
+            text: >-
+              (1) $\langle\cos^2\rangle_T = \tfrac12 \implies I = \tfrac12 c\varepsilon_0 E_0^2$; (2) $I_{\mathrm{laser}} = 6.37\,\mathrm{kW\,m^{-2}}$ ($6.37\times$ sunlight), $E_{0,\mathrm{laser}} = 2190\,\mathrm{V\,m^{-1}}$, $B_{0,\mathrm{laser}} = 7.31\,\mu\mathrm{T}$; (3) $I_{\mathrm{coh}} = N^2 I_1$ vs $I_{\mathrm{incoh}} = N I_1$.
+        rubric:
+          - text: >-
+              Derives $\langle\cos^2(kz - \omega t)\rangle_T = \tfrac12$ cleanly using $\cos^2\theta = \tfrac12[1 + \cos(2\theta)]$ and obtains $I = \tfrac12 c\varepsilon_0 E_0^2$.
+            weight: 2
+          - text: >-
+              Computes $I_{\mathrm{laser}} = 6.37\,\mathrm{kW\,m^{-2}}$ ($6.37\times$ sunlight), $E_{0,\mathrm{laser}} = 2190\,\mathrm{V\,m^{-1}}$, and $B_{0,\mathrm{laser}} = 7.31\,\mu\mathrm{T}$ accurately and explains area concentration.
+            weight: 3
+          - text: >-
+              Proves both $I_{\mathrm{coh}} = N^2 I_1$ and $I_{\mathrm{incoh}} = N I_1$ cleanly from the $N(N - 1)$ interference cross-terms.
+            weight: 3
+
+      - label: d
+        type: open
+        points: 8
+        objectives: [OBJ-32.1-3]
+        prompt: >-
+          (1) A fast photodetector integrates $\cos^2(\omega t)$ over an arbitrary finite window $T_w = N_{\mathrm{cyc}} T$ (where $N_{\mathrm{cyc}}$ need not be an integer). Evaluate the running average $M(T_w) \equiv \dfrac{1}{T_w}\int_0^{T_w} \cos^2(\omega t)\,\mathrm{d}t$ analytically in closed form, prove the error bound $\left|M(T_w) - \dfrac{1}{2}\right| \le \dfrac{1}{8\pi N_{\mathrm{cyc}}}$, and identify every $N_{\mathrm{cyc}}$ at which $M(T_w)$ hits $\tfrac12$ identically.
+          (2) **Two limit checks:** Evaluate $M(T_w)$ in (i) the **ultra-short window limit** $\omega T_w \to 0^+$ (using $\sin u \approx u$) and (ii) the **optical-detector limit** $N_{\mathrm{cyc}} \to \infty$, computing $N_{\mathrm{cyc}}$ and the maximum possible deviation $|M - \tfrac12|$ for a $T_w = 1.0\,\mathrm{ns}$ photodiode illuminated by our $\lambda = 532\,\mathrm{nm}$ green laser ($f = 5.64 \times 10^{14}\,\mathrm{Hz}$).
+        solution:
+          - kind: law
+            text: >-
+              Finite-window running average $M(T_w) = \dfrac{1}{T_w}\int_0^{T_w} \cos^2(\omega t)\,\mathrm{d}t$ with $\cos^2(\omega t) = \tfrac12[1 + \cos(2\omega t)]$ and $\omega T_w = 2\pi N_{\mathrm{cyc}}$.
+          - kind: manipulation
+            text: >-
+              (1) Integrating directly from $0$ to $T_w$:
+              $M(T_w) = \dfrac{1}{T_w}\int_0^{T_w} \dfrac{1 + \cos(2\omega t)}{2}\,\mathrm{d}t = \dfrac{1}{2} + \dfrac{1}{2T_w}\left[\dfrac{\sin(2\omega t)}{2\omega}\right]_0^{T_w} = \dfrac{1}{2} + \dfrac{\sin(2\omega T_w)}{4\omega T_w}$.
+              Substituting $\omega T_w = 2\pi N_{\mathrm{cyc}}$ ($2\omega T_w = 4\pi N_{\mathrm{cyc}}$):
+              $M(N_{\mathrm{cyc}}) = \dfrac{1}{2} + \dfrac{\sin(4\pi N_{\mathrm{cyc}})}{8\pi N_{\mathrm{cyc}}}$.
+              Because $|\sin(4\pi N_{\mathrm{cyc}})| \le 1$, the deviation from $\tfrac12$ obeys the strict $1/N_{\mathrm{cyc}}$ envelope:
+              $\left|M(N_{\mathrm{cyc}}) - \dfrac{1}{2}\right| = \dfrac{|\sin(4\pi N_{\mathrm{cyc}})|}{8\pi N_{\mathrm{cyc}}} \le \dfrac{1}{8\pi N_{\mathrm{cyc}}}$.
+              Exact zeros of $\sin(4\pi N_{\mathrm{cyc}}) = 0$ occur whenever $4\pi N_{\mathrm{cyc}} = m\pi \implies N_{\mathrm{cyc}} = m/4$ ($m = 1, 2, 3, \dots$ — every quarter-integer cycle for $\cos^2(\omega t)$ starting at $t = 0$, and every half-integer cycle $m/2$ for an arbitrary starting phase $\phi_0$!).
+          - kind: limit
+            text: >-
+              (2) **Limit (i) Ultra-short window limit ($\omega T_w \to 0^+$):**
+              Using $\sin(2\omega T_w) \approx 2\omega T_w$:
+              $M(T_w) \approx \dfrac{1}{2} + \dfrac{2\omega T_w}{4\omega T_w} = \dfrac{1}{2} + \dfrac{1}{2} = 1$,
+              recovering the exact instantaneous value $\cos^2(0) = 1$ (a sub-femtosecond attosecond probe sees the wave frozen at its peak rather than averaged!).
+              **Limit (ii) Optical-detector limit ($N_{\mathrm{cyc}} \to \infty$):**
+              Because $\dfrac{1}{8\pi N_{\mathrm{cyc}}} \to 0$ as $1/N_{\mathrm{cyc}}$, $M(T_w) \to \dfrac{1}{2}$ regardless of whether $T_w$ contains an exact integer number of cycles!
+          - kind: substitution
+            text: >-
+              For a fast $T_w = 1.0\,\mathrm{ns} = 1.0 \times 10^{-9}\,\mathrm{s}$ photodiode viewing $\lambda = 532\,\mathrm{nm}$ ($f = 5.635 \times 10^{14}\,\mathrm{Hz}$):
+              - Number of optical cycles averaged: $N_{\mathrm{cyc}} = f T_w = (5.635 \times 10^{14}\,\mathrm{s^{-1}})(1.0 \times 10^{-9}\,\mathrm{s}) = 5.64 \times 10^5$ cycles;
+              - Maximum deviation from $\tfrac12$: $\left|M - \dfrac{1}{2}\right| \le \dfrac{1}{8\pi(5.635 \times 10^5)} = 7.06 \times 10^{-8} \approx 7.1 \times 10^{-8}$ (better than $0.00001\%$ — even a nanosecond detector averages $\cos^2$ to $\tfrac12$ to seven decimal places!).
+          - kind: result
+            text: >-
+              (1) $M(T_w) = \tfrac12 + \dfrac{\sin(2\omega T_w)}{4\omega T_w}$, error $\le 1/(8\pi N_{\mathrm{cyc}})$, exact at $N_{\mathrm{cyc}} = m/4$; (2) $\omega T_w \to 0^+$ gives $M \to 1$ (instantaneous peak); $N_{\mathrm{cyc}} \to \infty$ gives $M \to \tfrac12$ ($1.0\,\mathrm{ns}$ green-laser detector averages $5.64 \times 10^5$ cycles with error $\le 7.1 \times 10^{-8}$).
+        rubric:
+          - text: >-
+              Integrates $M(T_w) = \tfrac12 + \sin(2\omega T_w)/(4\omega T_w)$ cleanly, proves the $1/(8\pi N_{\mathrm{cyc}})$ envelope, and identifies the exact-half zeros.
+            weight: 3
+          - text: >-
+              Evaluates both limits cleanly: $\omega T_w \to 0^+ \implies M \to 1$ (instantaneous peak) and $N_{\mathrm{cyc}} \to \infty \implies M \to \tfrac12$ as $1/N_{\mathrm{cyc}}$.
+            weight: 3
+          - text: >-
+              Computes $N_{\mathrm{cyc}} = 5.64 \times 10^5$ cycles and error bound $\le 7.1 \times 10^{-8}$ for the $1.0\,\mathrm{ns}$, $532\,\mathrm{nm}$ photodiode.
+            weight: 2
+
+  - id: Q-32-bagrut-3
+    type: bagrut
+    level: bagrut
+    title: >-
+      Spherical flux conservation, the solar constant, and field scaling inside transparent matter
+    prompt: >-
+      The Sun radiates isotropically with total average luminosity $L_\odot = 3.828 \times 10^{26}\,\mathrm{W}$ ($\approx 3.83 \times 10^{26}\,\mathrm{W}$). Earth orbits at $r_{\mathrm{E}} = 1.00\,\mathrm{AU} = 1.496 \times 10^{11}\,\mathrm{m}$, and Mars orbits at $r_{\mathrm{M}} = 1.52\,\mathrm{AU}$. Later, an anti-reflection-coated optical window guides a monochromatic beam of fixed irradiance $I$ from vacuum ($n = 1$) at normal incidence into a transparent nonmagnetic medium of refractive index $n$ ($\mu = \mu_0$, $\varepsilon = n^2\varepsilon_0$, wave speed $v = c/n$). Take $c = 2.998 \times 10^8\,\mathrm{m\,s^{-1}}$ and $\varepsilon_0 = 8.854 \times 10^{-12}\,\mathrm{F\,m^{-1}}$.
+    parts:
+      - label: a
+        type: mc
+        points: 4
+        objectives: [OBJ-32.1-4, OBJ-32.1-1]
+        prompt: >-
+          When an interplanetary spacecraft cruises from $r_1 = 1.0\,\mathrm{AU}$ out to $r_2 = 2.0\,\mathrm{AU}$ (doubling its distance from the Sun), how do the solar irradiance $I$ and the sunlight's peak electric field amplitude $E_0$ change?
+        choices:
+          - text: >-
+              $I$ drops by a factor of **$4$** ($I \propto 1/r^2$), while $E_0$ drops by a factor of **$2$** ($E_0 \propto 1/r$).
+            correct: true
+            feedback: >-
+              Right! Flux conservation through concentric spheres of area $4\pi r^2$ forces $I(r) = L_\odot/(4\pi r^2) \propto 1/r^2$, and since $I = \tfrac12 c\varepsilon_0 E_0^2 \propto E_0^2$, taking the square root gives $E_0(r) \propto 1/r$!
+          - text: >-
+              Both $I$ and $E_0$ drop by a factor of **$4$**, because irradiance is linearly proportional to the field amplitude $E_0$.
+            feedback: >-
+              Because $I \propto E_0^2$ (quadratic, not linear!), dropping $I$ by $4\times$ reduces $E_0$ by $\sqrt{4} = 2\times$ ($E_0 \propto 1/r$)!
+            misconception: MC-amplitude-doubles-intensity
+          - text: >-
+              $I$ drops by a factor of **$2$** and $E_0$ drops by $\sqrt{2}$, because spherical wave energy spreads linearly with distance $r$.
+            feedback: >-
+              A sphere's surface area is $4\pi r^2$ (proportional to $r^2$, not $r$!), so doubling $r$ spreads the same luminosity over $4\times$ the area, cutting $I$ to $1/4$ and $E_0$ to $1/2$.
+          - text: >-
+              $I$ drops by a factor of **$4$** while $E_0$ stays unchanged, because vacuum does not damp the wave's electric field.
+            feedback: >-
+              Vacuum has zero absorption, yet geometric spreading over a $4\times$ larger sphere forces the local irradiance down by $4\times$ and therefore cuts the field amplitude $E_0 \propto \sqrt{I}$ in half!
+
+      - label: b
+        type: numeric
+        points: 5
+        objectives: [OBJ-32.1-4, OBJ-32.1-1]
+        prompt: >-
+          Using $L_\odot = 3.828 \times 10^{26}\,\mathrm{W}$ and $r_{\mathrm{E}} = 1.496 \times 10^{11}\,\mathrm{m}$, compute Earth's top-of-atmosphere solar constant $I_\odot = L_\odot/(4\pi r_{\mathrm{E}}^2)$ (in $\mathrm{W\,m^{-2}}$).
+        answer: 1361
+        unit: W/m^2
+        tolerance: 0.03
+        correctFeedback: >-
+          The sphere of radius $1\,\mathrm{AU}$ has area $4\pi r_{\mathrm{E}}^2 = 4\pi(1.496 \times 10^{11}\,\mathrm{m})^2 = 2.812 \times 10^{23}\,\mathrm{m^2}$, so $I_\odot = \dfrac{3.828 \times 10^{26}\,\mathrm{W}}{2.812 \times 10^{23}\,\mathrm{m^2}} = 1361\,\mathrm{W\,m^{-2}}$ (of which roughly $1000\,\mathrm{W\,m^{-2}}$ reaches sea level on a clear midday after atmospheric reflection and absorption!).
+        wrongFeedback: >-
+          Divide the Sun's luminosity $L_\odot = 3.828 \times 10^{26}\,\mathrm{W}$ by the spherical shell area $4\pi r_{\mathrm{E}}^2$ at $r_{\mathrm{E}} = 1.496 \times 10^{11}\,\mathrm{m}$.
+        commonWrong:
+          - value: 17104
+            feedback: >-
+              $17{,}104\,\mathrm{W\,m^{-2}} = L_\odot/r_{\mathrm{E}}^2$ omitted the factor $4\pi$ in the sphere's surface area $4\pi r_{\mathrm{E}}^2$! Dividing by $4\pi$ yields $1361\,\mathrm{W\,m^{-2}}$.
+          - value: 5445
+            feedback: >-
+              $5445\,\mathrm{W\,m^{-2}} = L_\odot/(\pi r_{\mathrm{E}}^2)$ divided by a circular disk area $\pi r^2$ instead of the full spherical shell area $4\pi r^2$! Dividing by $4$ gives $1361\,\mathrm{W\,m^{-2}}$.
+          - value: 681
+            feedback: >-
+              $681\,\mathrm{W\,m^{-2}}$ multiplied by an extra factor of $\tfrac12$! The Sun's luminosity $L_\odot$ is **already** the time-averaged radiated power, so $I_\odot = L_\odot/(4\pi r_{\mathrm{E}}^2) = 1361\,\mathrm{W\,m^{-2}}$.
+
+      - label: c
+        type: open
+        points: 8
+        objectives: [OBJ-32.1-1, OBJ-32.1-4]
+        prompt: >-
+          (1) Apply the steady-state integral form of Poynting's theorem ($\oint_S \langle\mathbf{S}\rangle\cdot\mathrm{d}\mathbf{A} = P_{\mathrm{src}}$) to concentric spheres surrounding an isotropic source of average power $P_{\mathrm{src}}$ in vacuum to derive the inverse-square law $I(r) = \dfrac{P_{\mathrm{src}}}{4\pi r^2}$, and prove that the field amplitudes decay as $E_0(r) \propto 1/r$ and $B_0(r) \propto 1/r$.
+          (2) Compute the solar constant $I_\odot$, peak electric field $E_0$, and peak magnetic field $B_0$ at Earth ($r_{\mathrm{E}} = 1.00\,\mathrm{AU} = 1.496 \times 10^{11}\,\mathrm{m}$), and use your scaling laws to obtain $I_{\mathrm{Mars}}$, $E_{0,\mathrm{Mars}}$, and $B_{0,\mathrm{Mars}}$ at Mars ($r_{\mathrm{M}} = 1.52\,\mathrm{AU}$).
+        solution:
+          - kind: law
+            text: >-
+              In steady state ($\partial_t\langle u\rangle = 0$) outside a source in lossless vacuum ($\mathbf{J} = \mathbf{0}$), integrating $\nabla\cdot\langle\mathbf{S}\rangle = 0$ over the spherical shell between $r_1$ and $r_2$ gives $\oint_{S(r)} \langle\mathbf{S}\rangle\cdot\mathrm{d}\mathbf{A} = P_{\mathrm{src}} = \mathrm{const}$ for every enclosing sphere $S(r)$.
+          - kind: manipulation
+            text: >-
+              (1) **Inverse-square law and $1/r$ field decay:**
+              By spherical symmetry, $\langle\mathbf{S}(\mathbf{r})\rangle = I(r)\,\hat{\mathbf{r}}$ is radial and uniform over any sphere of radius $r$ and surface area $4\pi r^2$:
+              $\oint_{S(r)} \langle\mathbf{S}\rangle\cdot\mathrm{d}\mathbf{A} = I(r)\,(4\pi r^2) = P_{\mathrm{src}} \implies I(r) = \dfrac{P_{\mathrm{src}}}{4\pi r^2} \propto \dfrac{1}{r^2}$.
+              In the far field ($r \gg \lambda$), each patch of the spherical wavefront is locally a plane wave obeying $I(r) = \dfrac{1}{2} c\varepsilon_0 E_0^2(r)$ and $B_0(r) = E_0(r)/c$:
+              $E_0(r) = \sqrt{\dfrac{2I(r)}{c\varepsilon_0}} = \sqrt{\dfrac{P_{\mathrm{src}}}{2\pi c\varepsilon_0}}\,\dfrac{1}{r} \propto \dfrac{1}{r}, \qquad B_0(r) = \dfrac{E_0(r)}{c} \propto \dfrac{1}{r}$.
+          - kind: substitution
+            text: >-
+              (2) **Earth ($r_{\mathrm{E}} = 1.00\,\mathrm{AU} = 1.496 \times 10^{11}\,\mathrm{m}$, $L_\odot = 3.828 \times 10^{26}\,\mathrm{W}$):**
+              - $I_\odot = \dfrac{3.828 \times 10^{26}}{4\pi(1.496 \times 10^{11})^2} = 1361\,\mathrm{W\,m^{-2}}$;
+              - $E_{0,\mathrm{E}} = \sqrt{\dfrac{2(1361)}{(2.998 \times 10^8)(8.854 \times 10^{-12})}} = \sqrt{1.025 \times 10^6} = 1013\,\mathrm{V\,m^{-1}}$;
+              - $B_{0,\mathrm{E}} = \dfrac{1013}{2.998 \times 10^8} = 3.38 \times 10^{-6}\,\mathrm{T} = 3.38\,\mu\mathrm{T}$.
+              **Mars ($r_{\mathrm{M}} = 1.52\,\mathrm{AU}$, $(r_{\mathrm{M}}/r_{\mathrm{E}})^2 = 2.310$):**
+              - $I_{\mathrm{Mars}} = \dfrac{1361}{(1.52)^2} = 589\,\mathrm{W\,m^{-2}}$ ($43\%$ of Earth's solar constant!);
+              - $E_{0,\mathrm{Mars}} = \dfrac{1013}{1.52} = 666\,\mathrm{V\,m^{-1}}$;
+              - $B_{0,\mathrm{Mars}} = \dfrac{3.38\,\mu\mathrm{T}}{1.52} = 2.22\,\mu\mathrm{T}$.
+          - kind: result
+            text: >-
+              (1) $I(r) = P_{\mathrm{src}}/(4\pi r^2) \propto 1/r^2$ and $E_0(r), B_0(r) \propto 1/r$; (2) Earth: $I_\odot = 1361\,\mathrm{W\,m^{-2}}$, $E_0 = 1013\,\mathrm{V\,m^{-1}}$, $B_0 = 3.38\,\mu\mathrm{T}$; Mars ($1.52\,\mathrm{AU}$): $I = 589\,\mathrm{W\,m^{-2}}$, $E_0 = 666\,\mathrm{V\,m^{-1}}$, $B_0 = 2.22\,\mu\mathrm{T}$.
+        rubric:
+          - text: >-
+              Derives $I(r) = P_{\mathrm{src}}/(4\pi r^2)$ from spherical Poynting-flux conservation and deduces $E_0(r), B_0(r) \propto 1/r$.
+            weight: 3
+          - text: >-
+              Computes Earth's solar constant and field amplitudes accurately ($I_\odot = 1361\,\mathrm{W\,m^{-2}}$, $E_0 = 1013\,\mathrm{V\,m^{-1}}$, $B_0 = 3.38\,\mu\mathrm{T}$).
+            weight: 3
+          - text: >-
+              Scales cleanly to Mars at $1.52\,\mathrm{AU}$ ($I = 589\,\mathrm{W\,m^{-2}}$, $E_0 = 666\,\mathrm{V\,m^{-1}}$, $B_0 = 2.22\,\mu\mathrm{T}$).
+            weight: 2
+
+      - label: d
+        type: open
+        points: 8
+        objectives: [OBJ-32.1-4, OBJ-32.1-2]
+        prompt: >-
+          (1) In a transparent nonmagnetic medium ($\mu = \mu_0$, $\varepsilon = n^2\varepsilon_0$, wave speed $v = c/n$, amplitude lock $B_0 = E_0/v = n E_0/c$), derive $I = \dfrac{1}{2} c\varepsilon_0 n E_0^2$ from $\mathbf{S} = (\mathbf{E}\times\mathbf{B})/\mu_0$ (and verify that equipartition $u_E = \tfrac12\varepsilon E^2 = u_B = B^2/(2\mu_0)$ still holds!). Hence prove that for a beam entering the medium at **fixed irradiance $I$** (e.g., via an anti-reflection coating), the fields scale as $E_0(n) = E_{0,\mathrm{vac}}\,n^{-1/2}$ and $B_0(n) = B_{0,\mathrm{vac}}\,n^{+1/2}$, and evaluate both inside water ($n = 1.33$) and diamond ($n = 2.42$) for $I = 1000\,\mathrm{W\,m^{-2}}$ ($E_{0,\mathrm{vac}} = 868\,\mathrm{V\,m^{-1}}$, $B_{0,\mathrm{vac}} = 2.90\,\mu\mathrm{T}$).
+          (2) **Two limit checks:** Analyze (i) the vacuum limit $n \to 1$ and (ii) the high-index limit $n \gg 1$ at fixed $I$, showing that $E_0(n) B_0(n) = 2\mu_0 I$ remains strictly invariant while the mean energy density $\langle u\rangle = I/v = n I/c$ grows linearly with $n$.
+        solution:
+          - kind: law
+            text: >-
+              In a transparent nonmagnetic medium ($\mu = \mu_0$, $\varepsilon = n^2\varepsilon_0$), wave speed is $v = c/n$, Faraday's law locks $B = E/v = n E/c$, energy density is $u = \tfrac12\varepsilon E^2 + B^2/(2\mu_0)$, and $\mathbf{S} = (\mathbf{E}\times\mathbf{B})/\mu_0$.
+          - kind: manipulation
+            text: >-
+              (1) **Irradiance, equipartition, and medium-entry field scaling:**
+              Substituting $B = n E/c$ and $1/(\mu_0 c) = c\varepsilon_0$ into $|\mathbf{S}| = EB/\mu_0$:
+              $|\mathbf{S}| = \dfrac{E(n E/c)}{\mu_0} = c\varepsilon_0 n E^2 \implies I = \langle |\mathbf{S}|\rangle = \dfrac{1}{2} c\varepsilon_0 n E_0^2$.
+              Equipartition check: $u_B = \dfrac{B^2}{2\mu_0} = \dfrac{n^2 E^2}{2\mu_0 c^2} = \dfrac{1}{2} n^2\varepsilon_0 E^2 = \dfrac{1}{2}\varepsilon E^2 = u_E$ (still exact $50$–$50$!), so $u = n^2\varepsilon_0 E^2$ and $|\mathbf{S}| = (c/n)u = v u$!
+              Keeping irradiance $I = \tfrac12 c\varepsilon_0 E_{0,\mathrm{vac}}^2 = \tfrac12 c\varepsilon_0 n E_0^2(n)$ fixed across the coated interface:
+              $E_0(n) = \dfrac{E_{0,\mathrm{vac}}}{\sqrt{n}} = E_{0,\mathrm{vac}}\,n^{-1/2}, \qquad B_0(n) = \dfrac{n E_0(n)}{c} = \sqrt{n}\,\dfrac{E_{0,\mathrm{vac}}}{c} = B_{0,\mathrm{vac}}\,n^{+1/2}$!
+          - kind: substitution
+            text: >-
+              For $I = 1000\,\mathrm{W\,m^{-2}}$ ($E_{0,\mathrm{vac}} = 868\,\mathrm{V\,m^{-1}}$, $B_{0,\mathrm{vac}} = 2.90\,\mu\mathrm{T}$):
+              - **Water ($n = 1.33$, $\sqrt{n} = 1.153$):**
+                $E_0 = \dfrac{868}{1.153} = 753\,\mathrm{V\,m^{-1}}$, $\;B_0 = 2.90(1.153) = 3.34\,\mu\mathrm{T}$;
+              - **Diamond ($n = 2.42$, $\sqrt{n} = 1.556$):**
+                $E_0 = \dfrac{868}{1.556} = 558\,\mathrm{V\,m^{-1}}$, $\;B_0 = 2.895(1.556) = 4.50\,\mu\mathrm{T}$.
+          - kind: limit
+            text: >-
+              (2) **Limit (i) Vacuum limit ($n \to 1$):**
+              $n^{-1/2} \to 1$ and $n^{+1/2} \to 1$, recovering $E_0 \to E_{0,\mathrm{vac}}$, $B_0 \to B_{0,\mathrm{vac}}$, $I \to \tfrac12 c\varepsilon_0 E_{0,\mathrm{vac}}^2$, and $\langle u\rangle \to I/c$ identically!
+              **Limit (ii) High-index limit ($n \gg 1$ at fixed $I$):**
+              $E_0(n) \propto n^{-1/2} \to 0$ shrinks while $B_0(n) \propto n^{+1/2} \to \infty$ grows, yet their product $E_0(n) B_0(n) = E_{0,\mathrm{vac}} B_{0,\mathrm{vac}} = 2\mu_0 I$ stays **strictly invariant** (so the time-averaged Poynting flux $I = E_0 B_0/(2\mu_0)$ is conserved!). Meanwhile the mean energy density $\langle u\rangle = \dfrac{I}{v} = \dfrac{n I}{c}$ grows linearly with $n$: because light slows down by $n$, the same power stream packs $n\times$ more energy into every cubic metre of the crystal!
+          - kind: result
+            text: >-
+              (1) $I = \tfrac12 c\varepsilon_0 n E_0^2$, $u_E = u_B$, $E_0(n) = E_{0,\mathrm{vac}}n^{-1/2}$, $B_0(n) = B_{0,\mathrm{vac}}n^{1/2}$ (water: $753\,\mathrm{V\,m^{-1}}$, $3.34\,\mu\mathrm{T}$; diamond: $558\,\mathrm{V\,m^{-1}}$, $4.50\,\mu\mathrm{T}$); (2) $n \to 1$ recovers vacuum; $n \gg 1$ keeps $E_0 B_0 = 2\mu_0 I$ invariant while $\langle u\rangle = n I/c$ grows linearly with $n$.
+        rubric:
+          - text: >-
+              Derives $I = \tfrac12 c\varepsilon_0 n E_0^2$, verifies equipartition $u_E = u_B$, and proves $E_0 \propto n^{-1/2}$ and $B_0 \propto n^{+1/2}$ at fixed $I$.
+            weight: 3
+          - text: >-
+              Evaluates $E_0$ and $B_0$ accurately inside water ($753\,\mathrm{V\,m^{-1}}$, $3.34\,\mu\mathrm{T}$) and diamond ($558\,\mathrm{V\,m^{-1}}$, $4.50\,\mu\mathrm{T}$).
+            weight: 2
+          - text: >-
+              Analyzes both $n \to 1$ and $n \gg 1$ limits cleanly, explaining why $E_0 B_0 = 2\mu_0 I$ is invariant while $\langle u\rangle = n I/c$ grows with $n$.
+            weight: 3
+
+  - id: Q-32-bagrut-4
+    type: bagrut
+    level: bagrut
+    title: >-
+      Solar-sail propulsion at 1 AU: radiation pressure, angled tacking, and physical limits
+    prompt: >-
+      A lightweight CubeSat spacecraft of total mass $m = 5.0\,\mathrm{kg}$ deploys a flat solar sail of area $A = 32\,\mathrm{m^2}$ and adjustable specular reflectivity $R \in [0, 1]$ at $1\,\mathrm{AU}$ from the Sun, where the solar constant is $I = 1361\,\mathrm{W\,m^{-2}}$ (take $c = 2.998 \times 10^8\,\mathrm{m\,s^{-1}}$ and $1\,\mathrm{day} = 86{,}400\,\mathrm{s}$). Electromagnetic waves in vacuum carry momentum density $\mathbf{g} = \mathbf{S}/c^2$ (so energy $U$ propagating along $\hat{\mathbf{k}}$ carries momentum $\mathbf{p} = (U/c)\,\hat{\mathbf{k}}$).
+    parts:
+      - label: a
+        type: mc
+        points: 4
+        objectives: [OBJ-32.1-5]
+        prompt: >-
+          To maximize the head-on solar-sail thrust at $1\,\mathrm{AU}$, should engineers coat the sail matte black ($R = 0$) or mirror-bright aluminized Mylar ($R = 1$), and why?
+        choices:
+          - text: >-
+              **Mirror-bright ($R = 1$)** — reversing the incoming light's momentum transfers twice the impulse of absorbing it, doubling the radiation pressure from $I/c$ to $2I/c$.
+            correct: true
+            feedback: >-
+              Right! Absorbing sunlight stops momentum $p = U/c$ ($P_{\mathrm{rad}} = I/c$), while reflecting it reverses $+p \to -p$ for total change $2p$ ($P_{\mathrm{rad}} = 2I/c$), doubling the sail's thrust!
+          - text: >-
+              **Matte black ($R = 0$)** — absorbing the light transfers its momentum to the sail, whereas a mirror reflects light away and feels almost no push.
+            feedback: >-
+              Exactly backwards! To reflect light backward, the mirror must push the wave backward with force $2IA/c$ — and by Newton's third law, the wave pushes the mirror forward with **twice** the force of an absorber!
+            misconception: MC-mirror-same-pressure-as-absorber
+          - text: >-
+              Either coating works identically — both surfaces intercept the exact same solar power $IA$, so both feel radiation pressure $I/c$.
+            feedback: >-
+              Intercepted power is the same, **but** the exiting momentum differs: $0$ for the absorber versus $-IA/c$ (backward) for the mirror, giving $P_{\mathrm{mir}} = 2I/c = 2 P_{\mathrm{abs}}$!
+            misconception: MC-mirror-same-pressure-as-absorber
+          - text: >-
+              **Mirror-bright ($R = 1$)**, because reflection quadruples the radiation pressure to $4I/c$.
+            feedback: >-
+              Reflection doubles (never quadruples!) momentum transfer: $P_{\mathrm{rad}} = (1 + R)I/c$ gives $2I/c$ for $R = 1$.
+
+      - label: b
+        type: numeric
+        points: 5
+        objectives: [OBJ-32.1-5]
+        prompt: >-
+          With a perfectly reflecting mirror sail ($R = 1$) facing the Sun head-on ($\theta = 0^\circ$), how much velocity $\Delta v_{\mathrm{day}}$ (in $\mathrm{m\,s^{-1}}$) does the $m = 5.0\,\mathrm{kg}$, $A = 32\,\mathrm{m^2}$ spacecraft gain in one full Earth day ($86{,}400\,\mathrm{s}$) in deep space (ignoring gravity)?
+        answer: 5.02
+        unit: m/s
+        tolerance: 0.03
+        correctFeedback: >-
+          The mirror thrust is $F = \dfrac{2IA}{c} = \dfrac{2(1361\,\mathrm{W\,m^{-2}})(32\,\mathrm{m^2})}{2.998 \times 10^8\,\mathrm{m\,s^{-1}}} = 2.906 \times 10^{-4}\,\mathrm{N} = 0.291\,\mathrm{mN}$, giving acceleration $a = F/m = 5.81 \times 10^{-5}\,\mathrm{m\,s^{-2}}$ and daily velocity gain $\Delta v_{\mathrm{day}} = a(86{,}400\,\mathrm{s}) = 5.02\,\mathrm{m\,s^{-1}}$ — gentle, yet continuous and fuel-free, adding up to $> 1.8\,\mathrm{km\,s^{-1}}$ per year!
+        wrongFeedback: >-
+          Compute the mirror force $F = 2IA/c$, divide by $m = 5.0\,\mathrm{kg}$ to find acceleration $a$, and multiply by $86{,}400\,\mathrm{s}$.
+        commonWrong:
+          - value: 2.51
+            feedback: >-
+              $2.51\,\mathrm{m\,s^{-1}}$ used the pure-absorber pressure $I/c$ instead of the perfect-mirror pressure $2I/c$! Doubling gives $5.02\,\mathrm{m\,s^{-1}}$.
+            misconception: MC-mirror-same-pressure-as-absorber
+          - value: 0.209
+            feedback: >-
+              $0.209\,\mathrm{m\,s^{-1}}$ multiplied by $3600\,\mathrm{s}$ (one hour) instead of $86{,}400\,\mathrm{s}$ (one day)! Multiplying by $24$ gives $5.02\,\mathrm{m\,s^{-1}}$.
+          - value: 25.1
+            feedback: >-
+              $25.1$ forgot to divide the force $F$ by the spacecraft mass $m = 5.0\,\mathrm{kg}$! Dividing by $5.0$ gives $5.02\,\mathrm{m\,s^{-1}}$.
+
+      - label: c
+        type: open
+        points: 8
+        objectives: [OBJ-32.1-5]
+        prompt: >-
+          (1) Starting from the vacuum momentum density $\mathbf{g} = \mathbf{S}/c^2$, derive the normal-incidence radiation pressure $P_{\mathrm{rad}} = \dfrac{(1 + R)I}{c}$ on a flat surface of reflectivity $R$ (absorbing fraction $1 - R$), and verify by dimensional analysis that $[I/c] = \mathrm{Pa}$.
+          (2) Now tilt the sail so its unit normal $\hat{\mathbf{n}}$ makes an angle $\theta$ with the sunlight propagation direction $\hat{\mathbf{k}}$ ($\cos\theta = \hat{\mathbf{k}}\cdot\hat{\mathbf{n}} \ge 0$). Prove that the **normal** radiation pressure is $P_n(\theta) = \dfrac{(1 + R)I}{c}\cos^2\theta$ (explaining the two distinct physical origins of the two $\cos\theta$ factors!) and that the **tangential** shear pressure along the sail surface is $P_t(\theta) = \dfrac{(1 - R)I}{c}\cos\theta\sin\theta$.
+          (3) For our $A = 32\,\mathrm{m^2}$, $m = 5.0\,\mathrm{kg}$ spacecraft at $1\,\mathrm{AU}$ ($I = 1361\,\mathrm{W\,m^{-2}}$), compute the normal force $F_n$, acceleration $a_n$, and 1-day velocity gain $\Delta v_{\mathrm{day}}$ for three configurations: (i) head-on mirror ($R = 1, \theta = 0^\circ$), (ii) head-on black absorber ($R = 0, \theta = 0^\circ$), and (iii) mirror tilted at $\theta = 45^\circ$ ($R = 1, \theta = 45^\circ$).
+        solution:
+          - kind: law
+            text: >-
+              In time $\Delta t$, a plane wave of irradiance $I$ sweeps a column of length $c\,\Delta t$ carrying energy $\Delta U = I A_\perp\,\Delta t$ and momentum $\Delta\mathbf{p} = \mathbf{g}(A_\perp c\,\Delta t) = \dfrac{I A_\perp\,\Delta t}{c}\,\hat{\mathbf{k}}$ onto projected beam cross-section $A_\perp$.
+          - kind: manipulation
+            text: >-
+              (1) **Normal incidence ($\theta = 0$, $A_\perp = A$):**
+              In time $\Delta t$, the incoming beam delivers momentum $p_{\mathrm{in}} = \dfrac{IA\,\Delta t}{c}$ along $+\hat{\mathbf{n}}$. A fraction $1 - R$ is absorbed (final momentum $0$) and a fraction $R$ is reflected backward (final momentum $-R p_{\mathrm{in}}$ along $+\hat{\mathbf{n}}$). By momentum conservation, the momentum transferred to the surface is:
+              $\Delta p_{\mathrm{surf}} = p_{\mathrm{in}} - (-R p_{\mathrm{in}}) = (1 + R)\dfrac{IA\,\Delta t}{c} \implies P_{\mathrm{rad}} = \dfrac{\Delta p_{\mathrm{surf}}}{A\,\Delta t} = \dfrac{(1 + R)I}{c}$.
+              (2) **Tilted sail at incidence angle $\theta$:**
+              Decompose $\hat{\mathbf{k}} = \cos\theta\,\hat{\mathbf{n}} + \sin\theta\,\hat{\mathbf{t}}$ (normal and tangential unit vectors).
+              - **First $\cos\theta$ (geometric projection):** The tilted sail intercepts a narrower beam cross-section $A_\perp = A\cos\theta$, reducing the incident momentum rate to $\dfrac{\mathrm{d}\mathbf{p}_{\mathrm{in}}}{\mathrm{d}t} = \dfrac{IA\cos\theta}{c}(\cos\theta\,\hat{\mathbf{n}} + \sin\theta\,\hat{\mathbf{t}})$.
+              - **Second $\cos\theta$ (normal momentum projection & specular reflection):** The reflected fraction $R$ bounces specularly with outgoing direction $\hat{\mathbf{k}}_{\mathrm{ref}} = -\cos\theta\,\hat{\mathbf{n}} + \sin\theta\,\hat{\mathbf{t}}$ (reversing the normal component while keeping the tangential component unchanged!).
+              Subtracting outgoing from incoming momentum rate gives the force on the sail:
+              - Normal component: $F_n = \dfrac{IA\cos\theta}{c}[\cos\theta - (-R\cos\theta)] = \dfrac{(1 + R)IA}{c}\cos^2\theta \implies P_n(\theta) = \dfrac{(1 + R)I}{c}\cos^2\theta$;
+              - Tangential component: $F_t = \dfrac{IA\cos\theta}{c}[\sin\theta - R\sin\theta] = \dfrac{(1 - R)IA}{c}\cos\theta\sin\theta \implies P_t(\theta) = \dfrac{(1 - R)I}{c}\cos\theta\sin\theta$!
+          - kind: units
+            text: >-
+              $\left[\dfrac{I}{c}\right] = \dfrac{\mathrm{W\,m^{-2}}}{\mathrm{m\,s^{-1}}} = \dfrac{\mathrm{J\,s^{-1}\,m^{-2}}}{\mathrm{m\,s^{-1}}} = \dfrac{\mathrm{N\,m}}{\mathrm{m^3}} = \mathrm{N\,m^{-2}} = \mathrm{Pa}$!
+          - kind: substitution
+            text: >-
+              (3) With $I = 1361\,\mathrm{W\,m^{-2}}$, $A = 32\,\mathrm{m^2}$, $m = 5.0\,\mathrm{kg}$, $c = 2.998 \times 10^8\,\mathrm{m\,s^{-1}}$ ($IA/c = 0.1453\,\mathrm{mN}$):
+              - **(i) Head-on mirror ($R = 1, \theta = 0^\circ$):** $F_n = 2(0.1453) = 0.291\,\mathrm{mN}$, $a_n = 5.81 \times 10^{-5}\,\mathrm{m\,s^{-2}}$, $\Delta v_{\mathrm{day}} = 5.02\,\mathrm{m\,s^{-1}}$;
+              - **(ii) Head-on black absorber ($R = 0, \theta = 0^\circ$):** $F_n = 0.145\,\mathrm{mN}$, $a_n = 2.91 \times 10^{-5}\,\mathrm{m\,s^{-2}}$, $\Delta v_{\mathrm{day}} = 2.51\,\mathrm{m\,s^{-1}}$;
+              - **(iii) Mirror at $\theta = 45^\circ$ ($R = 1, \cos^2 45^\circ = 0.500$, $P_t = 0$):** $F_n = (0.2906)(0.500) = 0.145\,\mathrm{mN}$ (purely normal, tilted $45^\circ$ from the Sun-line!), $a_n = 2.91 \times 10^{-5}\,\mathrm{m\,s^{-2}}$, $\Delta v_{\mathrm{day}} = 2.51\,\mathrm{m\,s^{-1}}$.
+          - kind: result
+            text: >-
+              (1) $P_{\mathrm{rad}} = (1 + R)I/c$ ($[I/c] = \mathrm{Pa}$); (2) $P_n(\theta) = \dfrac{(1 + R)I}{c}\cos^2\theta$ and $P_t(\theta) = \dfrac{(1 - R)I}{c}\cos\theta\sin\theta$; (3) (i) $0.291\,\mathrm{mN}$, $5.02\,\mathrm{m\,s^{-1}}$/day; (ii) $0.145\,\mathrm{mN}$, $2.51\,\mathrm{m\,s^{-1}}$/day; (iii) $0.145\,\mathrm{mN}$ (along $\hat{\mathbf{n}}$ at $45^\circ$), $2.51\,\mathrm{m\,s^{-1}}$/day.
+        rubric:
+          - text: >-
+              Derives $P_{\mathrm{rad}} = (1 + R)I/c$ from $\mathbf{g} = \mathbf{S}/c^2$ and confirms $[I/c] = \mathrm{Pa}$.
+            weight: 2
+          - text: >-
+              Proves $P_n(\theta) = \dfrac{(1 + R)I}{c}\cos^2\theta$ and $P_t(\theta) = \dfrac{(1 - R)I}{c}\cos\theta\sin\theta$, clearly distinguishing the two physical origins of $\cos^2\theta$.
+            weight: 3
+          - text: >-
+              Computes $F_n$, $a_n$, and $\Delta v_{\mathrm{day}}$ accurately for all three configurations (head-on mirror, absorber, and $45^\circ$ mirror).
+            weight: 3
+
+      - label: d
+        type: open
+        points: 8
+        objectives: [OBJ-32.1-5]
+        prompt: >-
+          (1) **Orbital tacking optimization:** For a perfectly reflecting sail ($R = 1$) tilted at angle $\theta$ from the Sun-line, $P_t = 0$, so the total force $\mathbf{F} = F_n(\theta)\,\hat{\mathbf{n}}$ points purely along the sail normal. Show that its transverse thrust component perpendicular to the Sun-line (needed to raise or lower an orbit!) is $F_\perp(\theta) = \dfrac{2IA}{c}\cos^2\theta\sin\theta$, maximize $F_\perp(\theta)$ with respect to $\theta$ to find the exact optimal tacking angle $\theta^*$, and compute $F_{\perp,\max}$ for our $32\,\mathrm{m^2}$ sail at $1\,\mathrm{AU}$.
+          (2) **Three limit checks ($R \to 0$, $R \to 1$, $\theta \to 90^\circ$):** Check $P_n(\theta) = \dfrac{(1 + R)I}{c}\cos^2\theta$ and $P_t(\theta) = \dfrac{(1 - R)I}{c}\cos\theta\sin\theta$ in all three limits, explaining physically why a black sail ($R \to 0$) can never tack sideways while an edge-on sail ($\theta \to 90^\circ$) turns solar thrust completely off.
+        solution:
+          - kind: law
+            text: >-
+              For a perfect mirror ($R = 1$), $\mathbf{F} = \dfrac{2IA}{c}\cos^2\theta\,\hat{\mathbf{n}}$ makes angle $\theta$ with the radial Sun-line $\hat{\mathbf{k}}$, so its component perpendicular to $\hat{\mathbf{k}}$ is $F_\perp(\theta) = F_n(\theta)\sin\theta$.
+          - kind: manipulation
+            text: >-
+              (1) **Maximizing transverse tacking thrust:**
+              $F_\perp(\theta) = F_0\cos^2\theta\sin\theta$, where $F_0 \equiv \dfrac{2IA}{c} = 0.2906\,\mathrm{mN}$.
+              Differentiating with respect to $\theta$ and setting $\dfrac{\mathrm{d}F_\perp}{\mathrm{d}\theta} = 0$:
+              $\dfrac{\mathrm{d}}{\mathrm{d}\theta}(\cos^2\theta\sin\theta) = -2\cos\theta\sin^2\theta + \cos^3\theta = \cos\theta(\cos^2\theta - 2\sin^2\theta) = 0$.
+              For $0 < \theta < 90^\circ$ ($\cos\theta > 0$):
+              $\tan^2\theta^* = \dfrac{1}{2} \implies \theta^* = \arctan\!\left(\dfrac{1}{\sqrt{2}}\right) = \arcsin\!\left(\dfrac{1}{\sqrt{3}}\right) = 35.26^\circ \approx 35.3^\circ$!
+              At $\theta^*$: $\sin\theta^* = \dfrac{1}{\sqrt{3}}$ and $\cos^2\theta^* = \dfrac{2}{3}$, giving the maximum tacking factor $\cos^2\theta^*\sin\theta^* = \dfrac{2}{3\sqrt{3}} = 0.3849$.
+          - kind: substitution
+            text: >-
+              For our $32\,\mathrm{m^2}$ sail at $1\,\mathrm{AU}$ ($F_0 = 0.2906\,\mathrm{mN}$):
+              $F_{\perp,\max} = (0.2906\,\mathrm{mN})\left(\dfrac{2}{3\sqrt{3}}\right) = (0.2906)(0.3849) = 0.112\,\mathrm{mN}$!
+          - kind: limit
+            text: >-
+              (2) **Three physical limits:**
+              - **Perfect absorber ($R \to 0$):** $P_n = (I/c)\cos^2\theta$ and $P_t = (I/c)\cos\theta\sin\theta$. Recombining the vector $\mathbf{F} = A(P_n\hat{\mathbf{n}} + P_t\hat{\mathbf{t}}) = \dfrac{IA\cos\theta}{c}(\cos\theta\,\hat{\mathbf{n}} + \sin\theta\,\hat{\mathbf{t}}) = \dfrac{IA\cos\theta}{c}\,\hat{\mathbf{k}}$ points **strictly radially outward along the Sun-line** for every $\theta$! A black sail has **zero** transverse thrust ($F_\perp = 0$) and can never steer or spiral inward toward Venus or Mercury!
+              - **Perfect mirror ($R \to 1$):** $P_t \to 0$ identically and $P_n \to (2I/c)\cos^2\theta$, steering the full force strictly along the **sail normal** $\hat{\mathbf{n}}$ — both doubling head-on thrust and enabling genuine orbital tacking ($F_\perp > 0$)!
+              - **Edge-on grazing limit ($\theta \to 90^\circ$):** $\cos\theta \to 0 \implies P_n \to 0$ (quadratically as $\cos^2\theta$) and $P_t \to 0$ (linearly as $\cos\theta$). An edge-on sail intercepts zero beam area and transfers zero normal momentum, acting as a solar-sail "off switch" for coasting phases!
+          - kind: result
+            text: >-
+              (1) Optimal tacking angle $\theta^* = \arctan(1/\sqrt{2}) = 35.3^\circ$, giving $F_{\perp,\max} = \dfrac{2}{3\sqrt{3}}\,\dfrac{2IA}{c} = 0.112\,\mathrm{mN}$; (2) $R \to 0$ gives purely radial force $\dfrac{IA\cos\theta}{c}\hat{\mathbf{k}}$ (zero tacking); $R \to 1$ gives purely normal force $\dfrac{2IA}{c}\cos^2\theta\,\hat{\mathbf{n}}$; $\theta \to 90^\circ$ turns all thrust smoothly off ($P_n, P_t \to 0$).
+        rubric:
+          - text: >-
+              Sets up $F_\perp(\theta) = (2IA/c)\cos^2\theta\sin\theta$, differentiates to obtain $\theta^* = \arctan(1/\sqrt{2}) = 35.3^\circ$, and computes $F_{\perp,\max} = 0.112\,\mathrm{mN}$.
+            weight: 3
+          - text: >-
+              Checks $R \to 0$ (recombining $P_n$ and $P_t$ to prove force is purely radial with zero tacking) and $R \to 1$ ($P_t = 0$, force purely normal).
+            weight: 3
+          - text: >-
+              Checks $\theta \to 90^\circ$ ($P_n, P_t \to 0$) and interprets edge-on feathering as a thrust off switch.
+            weight: 2

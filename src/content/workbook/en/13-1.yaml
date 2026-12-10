@@ -1,5 +1,5 @@
-# Lesson 13.1 workbook (Dispersion: how media sort waves).
-# Practice items adapt WaveLab's problem set (content/en/fourier-waves/13-dispersion-problems.md);
+# Lesson 13.1 workbook (Wave packets: phase and group velocity).
+# Practice items adapt WaveLab's problem set (content/en/fourier-waves/12-wave-packets-problems.md);
 # challenge problems are adapted from MIT 8.03SC Physics III: Vibrations and Waves (OCW, Fall 2016).
 # Ids, levels, qualitative flags, objectives and solution step kinds match the Hebrew workbook identically.
 lang: en
@@ -10,455 +10,441 @@ practice:
     qualitative: true
     objectives: [OBJ-13.1-1]
     prompt: >-
-      Tour the four exhibits of the dispersion museum for $k > 0$: (1) an ideal taut string $\omega_1(k) = v k$, (2) deep-water gravity swells $\omega_2(k) = \sqrt{gk}$, (3) a 1-D mass-spring lattice $\omega_3(k) = \omega_{\max}\sin(ka/2)$ ($0 < k \le \pi/a$), and (4) the lossless Lorentz material sketch below atomic resonance ($\omega < \omega_0$), $k(\omega) = \dfrac{\omega}{c}\sqrt{1 + \dfrac{\omega_p^2}{\omega_0^2 - \omega^2}}$.
-      (a) Compute $v_{\mathrm{p}}(k)$, $v_{\mathrm{g}}(k)$, and $\omega''(k)$ for exhibits (1)–(3), explaining how chord slope, tangent slope, and concavity classify each curve.
-      (b) For exhibit (4), explain why the curve bends downward below the vacuum light line $\omega = ck$ (producing normal dispersion $v_{\mathrm{g}} < v_{\mathrm{p}} < c$), and state what physical effect this lossless sketch leaves out near $\omega \approx \omega_0$ (previewing Chapter 16).
+      Consider four 1-D wave media with power-law dispersion relations $\omega(k) = C k^p$ ($k > 0$): (1) an ideal taut string $\omega = v k$, (2) deep-water gravity swells $\omega = \sqrt{gk}$, (3) capillary water ripples $\omega = \sqrt{(\gamma/\rho)\,k^3}$, and (4) flexural waves on an elastic rod $\omega = \alpha k^2$.
+      (a) Derive $v_{\mathrm{p}}(k) = \omega/k$, $v_{\mathrm{g}}(k) = \mathrm{d}\omega/\mathrm{d}k$, and the ratio $v_{\mathrm{g}}/v_{\mathrm{p}}$ for the general power law $\omega = C k^p$, then tabulate all four media.
+      (b) Explain how to read $v_{\mathrm{p}}$ and $v_{\mathrm{g}}$ geometrically as the **chord** and **tangent** on a plot of $\omega(k)$ versus $k$, and state in which of the four media individual crests overtake the envelope, lag behind it, or stay locked to it.
     answer: >-
-      (a) String: $v_{\mathrm{p}} = v_{\mathrm{g}} = v$, $\omega_1'' = 0$ (linear, chord = tangent); deep water: $v_{\mathrm{p}} = \sqrt{g/k}$, $v_{\mathrm{g}} = \tfrac12 v_{\mathrm{p}}$, $\omega_2'' = -\tfrac14 g^{1/2}k^{-3/2} < 0$ (concave down, tangent flatter than chord); lattice ($v_0 = \tfrac12\omega_{\max}a$): $v_{\mathrm{p}} = v_0\dfrac{\sin(ka/2)}{ka/2}$, $v_{\mathrm{g}} = v_0\cos(ka/2)$, $\omega_3'' = -\tfrac14 a^2\omega_{\max}\sin(ka/2) < 0$ (concave down, $v_{\mathrm{g}} \to 0$ at $k = \pi/a$). (b) Below $\omega_0$, $n(\omega) > 1$ increases monotonically with $\omega$, bending $\omega(k)$ below $\omega = ck$ so $v_{\mathrm{g}} < v_{\mathrm{p}} < c$; the lossless sketch omits resonant absorption damping (complex $n(\omega)$) near $\omega \approx \omega_0$.
+      (a) For $\omega = C k^p$: $v_{\mathrm{p}} = C k^{p-1}$, $v_{\mathrm{g}} = p C k^{p-1}$, and $v_{\mathrm{g}}/v_{\mathrm{p}} = p$ identically — giving $1$ (string), $1/2$ (deep water), $3/2$ (capillary), and $2$ (flexural rod). (b) $v_{\mathrm{p}}$ is the chord slope from $(0, 0)$ to $(k, \omega)$ and $v_{\mathrm{g}}$ is the tangent slope at $k$: crests stay locked on the string ($p = 1$), overtake the envelope on deep water ($p < 1$), and lag behind the envelope on capillary ripples and flexural rods ($p > 1$).
     solution:
       - kind: law
         text: >-
-          For any real dispersion curve $\omega(k)$: $v_{\mathrm{p}} = \omega/k$ is the chord slope from $(0, 0)$, $v_{\mathrm{g}} = \mathrm{d}\omega/\mathrm{d}k$ is the tangent slope at $k$, and $\omega''(k) = \mathrm{d}v_{\mathrm{g}}/\mathrm{d}k$ is the curvature governing group-velocity dispersion.
+          For any dispersion relation $\omega(k)$, phase velocity is $v_{\mathrm{p}}(k) = \omega(k)/k$ (speed of individual carrier crests) and group velocity is $v_{\mathrm{g}}(k) = \mathrm{d}\omega/\mathrm{d}k$ (speed of a narrowband packet's envelope and energy).
       - kind: manipulation
         text: >-
-          (a) Differentiating each museum exhibit for $k > 0$:
-          - **Ideal string ($\omega_1 = v k$):** $v_{\mathrm{p}} = v$, $v_{\mathrm{g}} = v$, $\omega_1'' = 0$. Zero curvature means chord and tangent coincide everywhere: every wavelength travels at speed $v$ with zero sorting.
-          - **Deep water ($\omega_2 = g^{1/2}k^{1/2}$):** $v_{\mathrm{p}} = \sqrt{g/k}$, $v_{\mathrm{g}} = \tfrac12\sqrt{g/k} = \tfrac12 v_{\mathrm{p}}$, $\omega_2'' = -\tfrac14 g^{1/2}k^{-3/2} < 0$. Concave-down curvature means the tangent is always half as steep as the chord, and longer wavelengths (smaller $k$) move faster.
-          - **Mass-spring lattice ($\omega_3 = \omega_{\max}\sin(ka/2)$, $0 < k \le \pi/a$, $v_0 \equiv \tfrac12\omega_{\max}a$):**
-            $v_{\mathrm{p}} = v_0\,\dfrac{\sin(ka/2)}{ka/2}$, $\;v_{\mathrm{g}} = v_0\cos(ka/2)$, $\;\omega_3'' = -\tfrac14 a^2\omega_{\max}\sin(ka/2) < 0$. Concave-down across the zone: linear near $k = 0$ ($v_{\mathrm{g}} \approx v_{\mathrm{p}} \approx v_0$), flattening to $v_{\mathrm{g}} = 0$ (Bragg standing wave) at $k = \pi/a$.
+          (a) For $\omega(k) = C k^p$ ($k > 0$):
+          $v_{\mathrm{p}}(k) = \dfrac{\omega(k)}{k} = C k^{p-1}$,
+          $v_{\mathrm{g}}(k) = \dfrac{\mathrm{d}\omega}{\mathrm{d}k} = p C k^{p-1} = p\,v_{\mathrm{p}}(k) \implies \dfrac{v_{\mathrm{g}}}{v_{\mathrm{p}}} = p$.
+          Evaluating each of the four media:
+          - **Ideal string ($p = 1$, $\omega = v k$):** $v_{\mathrm{p}} = v$, $v_{\mathrm{g}} = v$, $v_{\mathrm{g}}/v_{\mathrm{p}} = 1$.
+          - **Deep water ($p = 1/2$, $\omega = g^{1/2}k^{1/2}$):** $v_{\mathrm{p}} = \sqrt{g/k}$, $v_{\mathrm{g}} = \tfrac12\sqrt{g/k}$, $v_{\mathrm{g}}/v_{\mathrm{p}} = 1/2$.
+          - **Capillary ripples ($p = 3/2$, $\omega = (\gamma/\rho)^{1/2}k^{3/2}$):** $v_{\mathrm{p}} = \sqrt{(\gamma/\rho)k}$, $v_{\mathrm{g}} = \tfrac32\sqrt{(\gamma/\rho)k}$, $v_{\mathrm{g}}/v_{\mathrm{p}} = 3/2$.
+          - **Flexural rod ($p = 2$, $\omega = \alpha k^2$):** $v_{\mathrm{p}} = \alpha k$, $v_{\mathrm{g}} = 2\alpha k$, $v_{\mathrm{g}}/v_{\mathrm{p}} = 2$.
       - kind: reasoning
         text: >-
-          (b) For the lossless Lorentz sketch below resonance ($\omega < \omega_0$), $n^2(\omega) = 1 + \omega_p^2/(\omega_0^2 - \omega^2) > 1$ and rises steadily as $\omega \to \omega_0^-$. Since $k = n(\omega)\,\omega/c > \omega/c$, the curve $\omega(k)$ lies below the vacuum light line $\omega = ck$ and bends concave downward toward the horizontal asymptote $\omega = \omega_0$, giving $v_{\mathrm{g}} = c/(n + \omega\,\mathrm{d}n/\mathrm{d}\omega) < c/n = v_{\mathrm{p}} < c$. Because this sketch omits atomic damping $\gamma$, $n(\omega)$ diverges unphysically right at $\omega = \omega_0$; Chapter 16 restores damping and resonant absorption (complex $n(\omega)$) inside the absorption band!
+          (b) On the $\omega$–$k$ plane, $\omega(k)/k$ is the slope of the **chord** connecting the origin $(0, 0)$ to $(k, \omega(k))$, whereas $\mathrm{d}\omega/\mathrm{d}k$ is the slope of the **tangent line** to the curve at $k$.
+          - For $p = 1$ (straight line through the origin), chord and tangent coincide ($v_{\mathrm{g}} = v_{\mathrm{p}}$): the medium is nondispersive and crests remain rigidly locked inside the envelope.
+          - For $p < 1$ (deep water, concave downward), the tangent is flatter than the chord ($v_{\mathrm{g}} < v_{\mathrm{p}}$): individual crests overtake the envelope, appearing at the rear and vanishing at the front.
+          - For $p > 1$ (capillary ripples and flexural rods, concave upward), the tangent is steeper than the chord ($v_{\mathrm{g}} > v_{\mathrm{p}}$): the envelope outruns the crests, so crests appear at the front and drift backward to die at the rear.
       - kind: result
         text: >-
-          (a) String ($\omega_1'' = 0$, $v_{\mathrm{g}} = v_{\mathrm{p}} = v$), deep water ($\omega_2'' < 0$, $v_{\mathrm{g}} = \tfrac12 v_{\mathrm{p}}$), lattice ($\omega_3'' < 0$, $v_{\mathrm{g}} = v_0\cos(ka/2) \le v_{\mathrm{p}}$); (b) Lorentz sketch ($\omega < \omega_0$) bends below $\omega = ck$ ($v_{\mathrm{g}} < v_{\mathrm{p}} < c$) and omits absorption damping near $\omega_0$.
+          (a) $v_{\mathrm{g}}/v_{\mathrm{p}} = p$ gives $1$ (string), $1/2$ (deep water), $3/2$ (capillary), $2$ (rod); (b) chord = $v_{\mathrm{p}}$, tangent = $v_{\mathrm{g}}$, with crests locked for $p = 1$, overtaking for $p < 1$, and lagging for $p > 1$.
 
   - id: W-13.1-02
     level: basic
-    objectives: [OBJ-13.1-2, OBJ-13.1-4]
+    objectives: [OBJ-13.1-2]
     prompt: >-
-      A transform-limited Gaussian wave packet with initial RMS intensity width $\sigma_0 = 2.0\,\mathrm{m}$ propagates in a lossless medium with dispersion curvature $|\omega''(k_0)| = 0.80\,\mathrm{m^2\,s^{-1}}$.
-      (a) Compute its dispersion time $\tau = 2\sigma_0^2/|\omega''(k_0)|$, check the SI units of $\tau$, and evaluate the width $\sigma(t) = \sigma_0\sqrt{1 + (t/\tau)^2}$ at $t = 0$, $t = \tau = 10.0\,\mathrm{s}$, and $t = 24.0\,\mathrm{s}$.
-      (b) Now launch a second packet that starts **half as wide** ($\sigma_0' = 1.0\,\mathrm{m}$) in the exact same medium. Compute its new dispersion time $\tau'$ and its width $\sigma'(24.0\,\mathrm{s})$ at $t = 24.0\,\mathrm{s}$, and compare $\sigma'(24.0\,\mathrm{s})$ with $\sigma(24.0\,\mathrm{s})$!
+      Two equal-amplitude harmonic waves are superposed in a 1-D dispersive medium: $\psi(x, t) = A\cos(k_1 x - \omega_1 t) + A\cos(k_2 x - \omega_2 t)$, with $k_1 = 7.6\,\mathrm{rad\,m^{-1}}$, $\omega_1 = 30.8\,\mathrm{rad\,s^{-1}}$ and $k_2 = 8.4\,\mathrm{rad\,m^{-1}}$, $\omega_2 = 33.2\,\mathrm{rad\,s^{-1}}$.
+      (a) Apply the sum-to-product identity to rewrite $\psi(x, t)$ as a carrier wave modulated by a slowly varying envelope, stating $k_0$, $\Delta k$, $\omega_0$, and $\Delta\omega$.
+      (b) Compute the carrier phase velocity $v_{\mathrm{p}}$, the envelope speed $v_{\mathrm{env}} = \Delta\omega/\Delta k$, the carrier wavelength $\lambda_0$, the length $L_{\mathrm{env}} = \pi/\Delta k$ of one envelope lobe between consecutive nodes, and the number of carrier cycles $N = L_{\mathrm{env}}/\lambda_0$ inside each lobe. What happens to $L_{\mathrm{env}}$ and $N$ if $\Delta k$ is halved to $0.20\,\mathrm{rad\,m^{-1}}$ around the same $k_0$?
     answer: >-
-      (a) $\tau = 10.0\,\mathrm{s}$ (units: $\mathrm{s}$); $\sigma(0) = 2.00\,\mathrm{m}$, $\sigma(10.0\,\mathrm{s}) = 2.83\,\mathrm{m}$, $\sigma(24.0\,\mathrm{s}) = 5.20\,\mathrm{m}$. (b) $\tau' = 2.50\,\mathrm{s}$ ($4\times$ shorter!), and $\sigma'(24.0\,\mathrm{s}) = 9.65\,\mathrm{m}$ — the packet that started half as wide ends up $1.86\times$ **wider** at $t = 24.0\,\mathrm{s}$!
+      (a) $\psi(x, t) = 2A\cos(\Delta k\,x - \Delta\omega\,t)\cos(k_0 x - \omega_0 t)$ with $k_0 = 8.0\,\mathrm{rad\,m^{-1}}$, $\Delta k = 0.40\,\mathrm{rad\,m^{-1}}$, $\omega_0 = 32.0\,\mathrm{rad\,s^{-1}}$, $\Delta\omega = 1.20\,\mathrm{rad\,s^{-1}}$. (b) $v_{\mathrm{p}} = 4.00\,\mathrm{m\,s^{-1}}$, $v_{\mathrm{env}} = 3.00\,\mathrm{m\,s^{-1}}$, $\lambda_0 = 0.785\,\mathrm{m}$, $L_{\mathrm{env}} = 2.5\pi \approx 7.85\,\mathrm{m}$, $N = 10$ cycles per lobe; halving $\Delta k$ to $0.20\,\mathrm{rad\,m^{-1}}$ **doubles** both to $L_{\mathrm{env}} = 15.7\,\mathrm{m}$ and $N = 20$.
     solution:
       - kind: law
         text: >-
-          A transform-limited Gaussian packet broadens under quadratic dispersion as $\sigma(t) = \sigma_0\sqrt{1 + (t/\tau)^2}$ with dispersion time $\tau = \dfrac{2\sigma_0^2}{|\omega''(k_0)|}$.
-      - kind: units
+          $\cos\alpha + \cos\beta = 2\cos\!\left(\dfrac{\alpha - \beta}{2}\right)\cos\!\left(\dfrac{\alpha + \beta}{2}\right)$, giving carrier phase speed $v_{\mathrm{p}} = \omega_0/k_0$, envelope speed $v_{\mathrm{env}} = \Delta\omega/\Delta k$, and lobe length $L_{\mathrm{env}} = \pi/\Delta k$.
+      - kind: manipulation
         text: >-
-          $[\tau] = \dfrac{[\sigma_0^2]}{[\omega'']} = \dfrac{\mathrm{m^2}}{\mathrm{m^2\,s^{-1}}} = \mathrm{s}$.
+          (a) Defining $k_0 = (k_1 + k_2)/2$, $\Delta k = (k_2 - k_1)/2$, $\omega_0 = (\omega_1 + \omega_2)/2$, and $\Delta\omega = (\omega_2 - \omega_1)/2$:
+          $\psi(x, t) = 2A\cos(\Delta k\,x - \Delta\omega\,t)\cos(k_0 x - \omega_0 t)$.
+          Here $\cos(k_0 x - \omega_0 t)$ is the fast carrier wave and $2A\cos(\Delta k\,x - \Delta\omega\,t)$ is the slow spatial beat envelope.
       - kind: substitution
         text: >-
-          (a) For $\sigma_0 = 2.0\,\mathrm{m}$ and $|\omega''(k_0)| = 0.80\,\mathrm{m^2\,s^{-1}}$:
-          $\tau = \dfrac{2(2.0)^2}{0.80} = \dfrac{8.0}{0.80} = 10.0\,\mathrm{s}$.
-          - At $t = 0$: $\sigma(0) = 2.00\,\mathrm{m}$.
-          - At $t = \tau = 10.0\,\mathrm{s}$: $\sigma(10.0) = 2.0\sqrt{1 + 1^2} = 2\sqrt{2} \approx 2.83\,\mathrm{m}$.
-          - At $t = 24.0\,\mathrm{s}$ ($t/\tau = 2.4 = 12/5$): $\sigma(24.0) = 2.0\sqrt{1 + (12/5)^2} = 2.0 \times \dfrac{13}{5} = 5.20\,\mathrm{m}$.
-          (b) Halving $\sigma_0$ to $\sigma_0' = 1.0\,\mathrm{m}$:
-          $\tau' = \dfrac{2(1.0)^2}{0.80} = 2.50\,\mathrm{s} = \dfrac{\tau}{4}$ ($4\times$ shorter!).
-          At $t = 24.0\,\mathrm{s}$ ($t/\tau' = 24.0/2.50 = 9.6$):
-          $\sigma'(24.0) = 1.0\sqrt{1 + (9.6)^2} = \sqrt{93.16} \approx 9.65\,\mathrm{m}$!
-      - kind: reasoning
-        text: >-
-          Even though the second packet began **half** as wide ($\sigma_0' = 1.0\,\mathrm{m}$ vs $2.0\,\mathrm{m}$), its wavenumber bandwidth $\Delta k' = 1/(2\sigma_0')$ is **twice** as large, so its late-time spreading speed $|\omega''|\,\Delta k'$ is twice as fast! By $t = 24.0\,\mathrm{s}$, the initially tighter pulse has completely overtaken the wider pulse and is $9.65/5.20 = 1.86\times$ wider (approaching $2\times$ wider as $t \to \infty$!).
+          (b) Numerically:
+          $k_0 = (7.6 + 8.4)/2 = 8.0\,\mathrm{rad\,m^{-1}}$, $\;\Delta k = (8.4 - 7.6)/2 = 0.40\,\mathrm{rad\,m^{-1}}$;
+          $\omega_0 = (30.8 + 33.2)/2 = 32.0\,\mathrm{rad\,s^{-1}}$, $\;\Delta\omega = (33.2 - 30.8)/2 = 1.20\,\mathrm{rad\,s^{-1}}$.
+          Velocities:
+          $v_{\mathrm{p}} = \dfrac{\omega_0}{k_0} = \dfrac{32.0}{8.0} = 4.00\,\mathrm{m\,s^{-1}}$,
+          $v_{\mathrm{env}} = \dfrac{\Delta\omega}{\Delta k} = \dfrac{1.20}{0.40} = 3.00\,\mathrm{m\,s^{-1}}$ (slower than $v_{\mathrm{p}}$!).
+          Lengths:
+          $\lambda_0 = \dfrac{2\pi}{k_0} = \dfrac{2\pi}{8.0} = \dfrac{\pi}{4} \approx 0.785\,\mathrm{m}$;
+          $L_{\mathrm{env}} = \dfrac{\pi}{\Delta k} = \dfrac{\pi}{0.40} = 2.5\pi \approx 7.85\,\mathrm{m}$;
+          $N = \dfrac{L_{\mathrm{env}}}{\lambda_0} = \dfrac{\pi/\Delta k}{2\pi/k_0} = \dfrac{k_0}{2\Delta k} = \dfrac{8.0}{0.80} = 10$ carrier cycles per beat lobe.
+          Halving $\Delta k$ from $0.40$ to $0.20\,\mathrm{rad\,m^{-1}}$ **doubles** the lobe length to $L_{\mathrm{env}} = \pi/0.20 = 5\pi \approx 15.7\,\mathrm{m}$ and doubles $N$ to $20$ cycles per lobe!
       - kind: result
         text: >-
-          (a) $\tau = 10.0\,\mathrm{s}$, $\sigma(0) = 2.00\,\mathrm{m}$, $\sigma(10\,\mathrm{s}) = 2.83\,\mathrm{m}$, $\sigma(24\,\mathrm{s}) = 5.20\,\mathrm{m}$; (b) $\tau' = 2.50\,\mathrm{s}$, $\sigma'(24\,\mathrm{s}) = 9.65\,\mathrm{m}$ ($1.86\times$ wider than the initially wider packet!).
+          (a) $k_0 = 8.0$, $\Delta k = 0.40\,\mathrm{rad\,m^{-1}}$, $\omega_0 = 32.0$, $\Delta\omega = 1.20\,\mathrm{rad\,s^{-1}}$; (b) $v_{\mathrm{p}} = 4.00\,\mathrm{m\,s^{-1}}$, $v_{\mathrm{env}} = 3.00\,\mathrm{m\,s^{-1}}$, $\lambda_0 = 0.785\,\mathrm{m}$, $L_{\mathrm{env}} = 7.85\,\mathrm{m}$, $N = 10$ (doubling to $15.7\,\mathrm{m}$ and $20$ when $\Delta k$ is halved).
 
   - id: W-13.1-03
     level: basic
-    qualitative: true
-    objectives: [OBJ-13.1-3, OBJ-13.1-5]
+    objectives: [OBJ-13.1-1, OBJ-13.1-4]
     prompt: >-
-      A classmate watches a wave-packet simulation under deep-water dispersion ($\omega = \sqrt{gk}$), sees the peak height drop to one-third of its initial height, and concludes: "The water's viscosity is damping the pulse and eating its energy."
-      (a) Write out the three steps of the spectral propagator ($\mathrm{FFT} \to \times\,e^{-\ii\omega(k)t} \to \mathrm{IFFT}$) and prove directly from $|e^{-\ii\omega(k)t}| = 1$ (real $\omega(k)$) and Parseval's theorem that both the magnitude spectrum $|A(k, t)|$ and the total spatial $L^2$ norm $\int_{-\infty}^{\infty} |\psi(x, t)|^2\,\mathrm{d}x$ are conserved identically for all $t$.
-      (b) Explain clearly to your classmate where the pulse's energy went when its peak fell to one-third, and contrast lossless dispersion (real $\omega$) with genuine viscous damping (complex $\omega = \omega_r - \ii\gamma/2$).
+      A storm $D = 560\,\mathrm{km}$ out in the deep ocean generates gravity swells obeying $\omega = \sqrt{gk}$ (take $g = 9.8\,\mathrm{m\,s^{-2}}$).
+      (a) Express $\lambda_0$, $v_{\mathrm{p}}$, and $v_{\mathrm{g}}$ of a deep-water wave directly in terms of its wave period $T_0 = 2\pi/\omega_0$, and evaluate all three for a long-period groundswell with $T_0 = 10.0\,\mathrm{s}$.
+      (b) How many hours after the storm does the $T_0 = 10.0\,\mathrm{s}$ swell arrive at the beach? Repeat for a shorter choppy swell of period $T_0' = 5.0\,\mathrm{s}$ from the exact same storm, and explain why surfers always feel long-period swells arrive first.
     answer: >-
-      (a) Forward FFT gives $A(k, 0)$; multiplying by $e^{-\ii\omega(k)t}$ with real $\omega(k)$ leaves $|A(k, t)| = |A(k, 0)|$ invariant since $|e^{-\ii\omega t}| = 1$; inverse FFT gives $\psi(x, t)$ whose norm $\int |\psi|^2\,\mathrm{d}x = \tfrac{1}{2\pi}\int |A(k, t)|^2\,\mathrm{d}k$ is strictly conserved by Parseval's theorem. (b) Dropping the peak amplitude to $1/3$ means peak intensity dropped to $1/9$ while the packet stretched $9\times$ wider in space (same conserved energy, sorted into a chirp!); true damping requires $\operatorname{Im}\omega = -\gamma/2 < 0$, which multiplies $|A(k, t)|$ by $e^{-\gamma t/2} < 1$ and actually shrinks the norm.
+      (a) $\lambda_0 = g T_0^2/(2\pi)$, $v_{\mathrm{p}} = g T_0/(2\pi)$, $v_{\mathrm{g}} = g T_0/(4\pi)$; for $T_0 = 10.0\,\mathrm{s}$: $\lambda_0 = 156\,\mathrm{m}$, $v_{\mathrm{p}} = 15.6\,\mathrm{m\,s^{-1}}$, $v_{\mathrm{g}} = 7.80\,\mathrm{m\,s^{-1}} = 28.1\,\mathrm{km\,h^{-1}}$. (b) The $10.0\,\mathrm{s}$ swell arrives in $19.9\,\mathrm{h} \approx 20.0\,\mathrm{h}$, whereas the $5.0\,\mathrm{s}$ swell travels at half the speed ($3.90\,\mathrm{m\,s^{-1}}$) and arrives in $39.9\,\mathrm{h}$ — nearly a full day later!
     solution:
       - kind: law
         text: >-
-          Spectral propagator: (1) $A(k, 0) = \mathrm{FFT}[\psi(x, 0)]$, (2) $A(k, t) = A(k, 0)\,e^{-\ii\omega(k)t}$, (3) $\psi(x, t) = \mathrm{IFFT}[A(k, t)]$. Parseval's theorem: $\int_{-\infty}^{\infty} |\psi(x, t)|^2\,\mathrm{d}x = \dfrac{1}{2\pi}\int_{-\infty}^{\infty} |A(k, t)|^2\,\mathrm{d}k$.
-      - kind: manipulation
+          For deep-water gravity waves, $\omega^2 = gk$, $v_{\mathrm{p}} = \omega/k = \sqrt{g/k}$, and $v_{\mathrm{g}} = \tfrac12 v_{\mathrm{p}}$. With $\omega_0 = 2\pi/T_0$ and $k_0 = 2\pi/\lambda_0$, we can eliminate $k_0$ in favour of $T_0$.
+      - kind: substitution
         text: >-
-          (a) Whenever $\omega(k)$ is strictly real for every $k$:
-          $|e^{-\ii\omega(k)t}| = \sqrt{\cos^2[\omega(k)t] + \sin^2[\omega(k)t]} = 1$.
-          Therefore $|A(k, t)| = |A(k, 0)|\,|e^{-\ii\omega(k)t}| = |A(k, 0)|$ at every wavenumber $k$ and every time $t$. Substituting into Parseval's theorem yields:
-          $\int_{-\infty}^{\infty} |\psi(x, t)|^2\,\mathrm{d}x = \dfrac{1}{2\pi}\int_{-\infty}^{\infty} |A(k, t)|^2\,\mathrm{d}k = \dfrac{1}{2\pi}\int_{-\infty}^{\infty} |A(k, 0)|^2\,\mathrm{d}k = \int_{-\infty}^{\infty} |\psi(x, 0)|^2\,\mathrm{d}x = \mathrm{const}$.
+          (a) From $\omega_0^2 = g k_0$, we get $k_0 = \dfrac{\omega_0^2}{g} = \dfrac{4\pi^2}{g T_0^2}$, so:
+          $\lambda_0 = \dfrac{2\pi}{k_0} = \dfrac{g T_0^2}{2\pi}$,
+          $v_{\mathrm{p}} = \dfrac{\lambda_0}{T_0} = \dfrac{g T_0}{2\pi}$,
+          $v_{\mathrm{g}} = \dfrac{1}{2}v_{\mathrm{p}} = \dfrac{g T_0}{4\pi}$.
+          Substituting $g = 9.8\,\mathrm{m\,s^{-2}}$ and $T_0 = 10.0\,\mathrm{s}$:
+          $\lambda_0 = \dfrac{9.8(10.0)^2}{2\pi} = 156.0\,\mathrm{m}$;
+          $v_{\mathrm{p}} = \dfrac{9.8(10.0)}{2\pi} = 15.60\,\mathrm{m\,s^{-1}} = 56.15\,\mathrm{km\,h^{-1}}$;
+          $v_{\mathrm{g}} = \dfrac{1}{2}(15.60) = 7.80\,\mathrm{m\,s^{-1}} = 28.08\,\mathrm{km\,h^{-1}}$.
+          (b) Crossing $D = 560\,\mathrm{km}$ at $v_{\mathrm{g}} = 28.08\,\mathrm{km\,h^{-1}}$:
+          $t_{\mathrm{arr}} = \dfrac{560\,\mathrm{km}}{28.08\,\mathrm{km\,h^{-1}}} = 19.95\,\mathrm{h} \approx 20.0\,\mathrm{h}$ (using $v_{\mathrm{p}}$ would wrongly predict $10.0\,\mathrm{h}$!).
+          For $T_0' = 5.0\,\mathrm{s}$ (half the period): because $v_{\mathrm{g}} \propto T_0$, $v_{\mathrm{g}}' = 3.90\,\mathrm{m\,s^{-1}} = 14.04\,\mathrm{km\,h^{-1}}$, giving $t_{\mathrm{arr}}' = 39.9\,\mathrm{h}$ — **twice as long**!
       - kind: reasoning
         text: >-
-          (b) **Where did the energy go?** Nowhere out of the wave! Because total energy scales as $A_{\max}^2(t)\,\sigma(t)$, seeing the peak amplitude $A_{\max}$ drop to $1/3$ means the peak intensity $A_{\max}^2$ dropped to $1/9$ precisely because the packet's footprint widened by a factor of $9$ — with long deep-water waves out in front and short ripples trailing behind! The energy was **rearranged (sorted)**, never dissipated.
-          **Contrast with damping:** In a genuinely dissipative medium (such as viscous water or lossy glass), $\omega(k) = \omega_r(k) - \ii\gamma(k)/2$ acquires a negative imaginary part. Then $e^{-\ii\omega t} = e^{-\ii\omega_r t}\,e^{-\gamma t/2}$ has magnitude $e^{-\gamma t/2} < 1$, shrinking both $|A(k, t)|$ and the total $L^2$ norm exponentially as energy turns into heat.
+          Because $v_{\mathrm{g}} = g T_0/(4\pi)$ is directly proportional to the period $T_0$, the ocean acts as a giant spectrometer sorting a storm's wave spectrum by period: long-period swells ($10$–$18\,\mathrm{s}$) race ahead and reach distant coastlines hours or days before the shorter, choppier waves ($5\,\mathrm{s}$) generated by the same storm!
       - kind: result
         text: >-
-          (a) Real $\omega(k)$ keeps $|e^{-\ii\omega t}| = 1$, conserving $|A(k, t)|$ and $\int |\psi|^2\,\mathrm{d}x$ identically; (b) peak drop by $1/3$ reflects a $9\times$ wider chirped pulse at constant energy, whereas damping requires $\operatorname{Im}\omega < 0$ and genuinely reduces $|A(k, t)|$ and norm.
+          (a) $\lambda_0 = 156\,\mathrm{m}$, $v_{\mathrm{p}} = 15.6\,\mathrm{m\,s^{-1}}$, $v_{\mathrm{g}} = 7.80\,\mathrm{m\,s^{-1}}$ for $T_0 = 10.0\,\mathrm{s}$; (b) $t_{\mathrm{arr}} = 20.0\,\mathrm{h}$ for $10.0\,\mathrm{s}$ vs $39.9\,\mathrm{h}$ for $5.0\,\mathrm{s}$ because $v_{\mathrm{g}} \propto T_0$.
 
   - id: W-13.1-04
     level: basic
     qualitative: true
-    objectives: [OBJ-13.1-4]
+    objectives: [OBJ-13.1-3, OBJ-13.1-5]
     prompt: >-
-      A standard single-mode optical fiber at $\lambda_0 = 1550\,\mathrm{nm}$ has group-velocity dispersion $|\beta_2| = 20\,\mathrm{ps^2\,km^{-1}}$. Compare two transform-limited Gaussian pulses sent down $z = 5.0\,\mathrm{km}$ of this fiber: Pulse 1 has initial RMS temporal width $\sigma_{t,1} = 1.0\,\mathrm{ns} = 1000\,\mathrm{ps}$, and Pulse 2 has $\sigma_{t,2} = 1.0\,\mathrm{ps}$.
-      (a) Compute each pulse's RMS frequency bandwidth $\Delta\omega = 1/(2\sigma_t)$ (and $\Delta f = \Delta\omega/(2\pi)$) and dispersion length $L_D = 2\sigma_t^2/|\beta_2|$.
-      (b) Compute both output widths $\sigma_t(z) = \sigma_t\sqrt{1 + (z/L_D)^2}$ at $z = 5.0\,\mathrm{km}$, and explain why a $1000\times$ shorter pulse suffers a $10^6\times$ shorter dispersion length.
+      A friend watches a slow-motion video of a pebble dropped into a deep pond and asks: "Wait — what is **the** speed of the water wave? And if a waveguide has phase velocity $v_{\mathrm{p}} = 2c$, why can't I just paint a red mark onto one crest and send a message twice as fast as light?"
+      (a) Explain in clear physical language why "the speed of the wave" is actually **two distinct questions** in a dispersive medium, and narrate what happens to one individual crest inside the expanding pond ring.
+      (b) Explain why an infinite unmodulated sine wave carries zero new information, and why attempting to "mark" a single crest automatically prevents that mark from riding at $v_{\mathrm{p}}$.
     answer: >-
-      (a) Pulse 1 ($1.0\,\mathrm{ns}$): $\Delta\omega = 5.0 \times 10^8\,\mathrm{rad\,s^{-1}}$ ($\Delta f = 79.6\,\mathrm{MHz}$), $L_{D,1} = 1.00 \times 10^5\,\mathrm{km}$; Pulse 2 ($1.0\,\mathrm{ps}$): $\Delta\omega = 5.0 \times 10^{11}\,\mathrm{rad\,s^{-1}}$ ($\Delta f = 79.6\,\mathrm{GHz}$), $L_{D,2} = 0.10\,\mathrm{km} = 100\,\mathrm{m}$. (b) After $5.0\,\mathrm{km}$, Pulse 1 is completely unchanged ($1.00\,\mathrm{ns}$), whereas Pulse 2 broadens $50\times$ to $50.0\,\mathrm{ps}$!
+      (a) Phase velocity $v_{\mathrm{p}} = \omega/k$ tracks one constant-phase crest, while group velocity $v_{\mathrm{g}} = \mathrm{d}\omega/\mathrm{d}k$ tracks the localized envelope carrying energy and information; on deep water ($v_{\mathrm{p}} = 2v_{\mathrm{g}}$), crests appear at the rear of the ring, march through it, and vanish at the front. (b) An eternal sine wave is completely predictable and conveys zero new bits; any mark or turn-on modulation adds a band $\Delta k$ of wavenumbers whose constructive-interference envelope detaches from the crest and travels at $v_{\mathrm{g}} = c^2/v_{\mathrm{p}} < c$.
     solution:
       - kind: law
         text: >-
-          Gaussian intensity bandwidth $\Delta\omega = \dfrac{1}{2\sigma_t}$ ($\Delta f = \dfrac{\Delta\omega}{2\pi}$), temporal dispersion length $L_D = \dfrac{2\sigma_t^2}{|\beta_2|}$, and fiber broadening law $\sigma_t(z) = \sigma_t\sqrt{1 + (z/L_D)^2}$.
-      - kind: substitution
-        text: >-
-          (a) **Pulse 1 ($\sigma_{t,1} = 1.0\,\mathrm{ns} = 1.0 \times 10^{-9}\,\mathrm{s} = 1000\,\mathrm{ps}$):**
-          - $\Delta\omega_1 = \dfrac{1}{2(1.0 \times 10^{-9}\,\mathrm{s})} = 5.0 \times 10^8\,\mathrm{rad\,s^{-1}} \implies \Delta f_1 = \dfrac{5.0 \times 10^8}{2\pi} = 79.6\,\mathrm{MHz}$;
-          - $L_{D,1} = \dfrac{2(1000\,\mathrm{ps})^2}{20\,\mathrm{ps^2\,km^{-1}}} = \dfrac{2.0 \times 10^6}{20} = 1.00 \times 10^5\,\mathrm{km}$ ($100{,}000\,\mathrm{km}$!).
-          **Pulse 2 ($\sigma_{t,2} = 1.0\,\mathrm{ps} = 1.0 \times 10^{-12}\,\mathrm{s}$):**
-          - $\Delta\omega_2 = \dfrac{1}{2(1.0 \times 10^{-12}\,\mathrm{s})} = 5.0 \times 10^{11}\,\mathrm{rad\,s^{-1}} \implies \Delta f_2 = 79.6\,\mathrm{GHz}$ ($1000\times$ wider band!);
-          - $L_{D,2} = \dfrac{2(1.0\,\mathrm{ps})^2}{20\,\mathrm{ps^2\,km^{-1}}} = 0.10\,\mathrm{km} = 100\,\mathrm{m}$ ($10^6\times$ shorter!).
-          (b) **Output widths at $z = 5.0\,\mathrm{km}$:**
-          - Pulse 1: $z/L_{D,1} = 5.0 \times 10^{-5} \implies \sigma_{t,1}(5.0\,\mathrm{km}) = (1.0\,\mathrm{ns})\sqrt{1 + 2.5 \times 10^{-9}} = 1.000000\,\mathrm{ns}$ (untouched!).
-          - Pulse 2: $z/L_{D,2} = 5.0/0.10 = 50.0 \implies \sigma_{t,2}(5.0\,\mathrm{km}) = (1.0\,\mathrm{ps})\sqrt{1 + 50^2} = \sqrt{2501}\,\mathrm{ps} = 50.01\,\mathrm{ps} \approx 50.0\,\mathrm{ps}$ ($50\times$ broader!).
+          A localized wave packet is a superposition of harmonic waves across a wavenumber band $\Delta k$; individual crests move at $v_{\mathrm{p}} = \omega/k$, while the envelope (and energy) moves at $v_{\mathrm{g}} = \mathrm{d}\omega/\mathrm{d}k$.
       - kind: reasoning
         text: >-
-          Why does $L_D$ plummet by $10^6$ when $\sigma_t$ shrinks by $1000$? Two factors of $1000$ multiply: (1) by the bandwidth theorem, $\Delta\omega$ grows $1000\times$, so the per-kilometre temporal smear $|\beta_2|\,\Delta\omega$ grows $1000\times$; (2) that smear only needs to equal the $1000\times$ smaller initial duration $\sigma_t$ to broaden the pulse significantly — hence $L_D \propto \sigma_t / (|\beta_2|\,\Delta\omega) \propto \sigma_t^2 / |\beta_2|$!
+          (a) **Two distinct speeds:** In a dispersive medium where $\omega(k)$ is not linear, asking "how fast does the wave travel?" is ambiguous until you specify **what** you track. If you track one single ripple crest, you measure $v_{\mathrm{p}} = \omega/k$. If you track the localized bundle of energy — the ring itself — you measure $v_{\mathrm{g}} = \mathrm{d}\omega/\mathrm{d}k$. On deep water ($\omega = \sqrt{gk}$), $v_{\mathrm{p}} = 2v_{\mathrm{g}}$, so a crest born at the inner (trailing) edge of the ring marches forward across the ring at twice the ring's expansion speed and fades to zero at the outer (leading) edge.
+          (b) **Why a marked crest cannot beat light:** An infinite, unbroken sine wave $\cos(k_0 x - \omega_0 t)$ has been oscillating identically since $t = -\infty$: once a receiver observes one cycle, every future crest is 100% predictable, so zero new information arrives regardless of how large $v_{\mathrm{p}}$ is! To transmit a single bit of information, you must **change** the wave — brighten one crest, turn the transmitter on, or notch the amplitude. By Fourier's theorem, localizing that mark requires adding a band $\Delta k$ of neighbouring wavenumbers around $k_0$. Those components interfere constructively **only** along $x = v_{\mathrm{g}} t$, so the mark immediately lags behind the crest at $v_{\mathrm{g}} = c^2/v_{\mathrm{p}} < c$ (and any sharp turn-on front never exceeds $c$!).
       - kind: result
         text: >-
-          (a) $1.0\,\mathrm{ns}$: $\Delta f = 79.6\,\mathrm{MHz}$, $L_{D,1} = 1.00 \times 10^5\,\mathrm{km}$; $1.0\,\mathrm{ps}$: $\Delta f = 79.6\,\mathrm{GHz}$, $L_{D,2} = 0.10\,\mathrm{km}$; (b) at $z = 5.0\,\mathrm{km}$, $\sigma_{t,1} = 1.00\,\mathrm{ns}$ vs $\sigma_{t,2} = 50.0\,\mathrm{ps}$ ($50\times$ broadened).
+          (a) Crests move at $v_{\mathrm{p}}$ while energy/envelope moves at $v_{\mathrm{g}}$ (on deep water $v_{\mathrm{p}} = 2v_{\mathrm{g}}$, crests march rear-to-front and vanish); (b) an eternal sine wave carries zero information, and any mark is a modulation built from $\Delta k$ that travels at $v_{\mathrm{g}} < c$ rather than $v_{\mathrm{p}}$.
 
   - id: W-13.1-05
     level: mid
-    objectives: [OBJ-13.1-2, OBJ-13.1-5]
+    objectives: [OBJ-13.1-2, OBJ-13.1-3]
     prompt: >-
-      An initially unchirped Gaussian wave packet $\psi(x, 0) = A_0\exp\!\left(-\dfrac{x^2}{4\sigma_0^2}\right) e^{\ii k_0 x}$ has spectrum $A(k) = 2\sqrt{\pi}\,\sigma_0 A_0\exp\!\left[-\sigma_0^2(k - k_0)^2\right]$ and evolves under the quadratic dispersion relation $\omega(k) = \omega_0 + v_{\mathrm{g}}(k - k_0) + \tfrac12\omega''(k - k_0)^2$.
-      (a) Evaluate $\psi(x, t) = \dfrac{1}{2\pi}\int_{-\infty}^{\infty} A(k)\,e^{\ii[kx - \omega(k)t]}\,\mathrm{d}k$ by completing the square to derive $\sigma(t) = \sigma_0\sqrt{1 + (t/\tau)^2}$ (with $\tau = 2\sigma_0^2/|\omega''|$), $A_{\max}(t) = A_0[1 + (t/\tau)^2]^{-1/4}$, and norm conservation $A_{\max}^2(t)\,\sigma(t) = A_0^2\sigma_0$.
-      (b) Extract the local spatial wavenumber $k_{\mathrm{loc}}(x, t) = \partial\Phi/\partial x$ from the complex phase of $\psi(x, t)$, and state which wavelengths lead at the front ($x > v_{\mathrm{g}} t$) and which lag at the rear ($x < v_{\mathrm{g}} t$) for (1) deep-water gravity waves ($\omega'' < 0$) and (2) capillary water ripples ($\omega \propto k^{3/2}$, $\omega'' > 0$).
+      A general narrowband 1-D wave packet is written as $\psi(x, t) = \dfrac{1}{2\pi}\int_{-\infty}^{\infty} A(k)\,e^{\ii(kx - \omega(k)t)}\,\mathrm{d}k$, where $A(k)$ is negligible outside $|k - k_0| \lesssim \Delta k \ll k_0$.
+      (a) Expand $\omega(k) \approx \omega_0 + v_{\mathrm{g}}(k - k_0)$ around $k_0$ and prove that $\psi(x, t) \approx e^{\ii(k_0 x - \omega_0 t)} F(x - v_{\mathrm{g}} t)$, showing how this generalizes the two-wavenumber beat formula from Problem W-13.1-02 to an arbitrary narrowband shape.
+      (b) A Gaussian packet has carrier wavelength $\lambda_0 = 0.50\,\mathrm{m}$ and RMS spatial intensity width $\sigma_0 = 1.25\,\mathrm{m}$ (obeying $\sigma_0\,\Delta k = \tfrac12$). Compute $k_0$, $\Delta k$, and the fractional bandwidth $\Delta k/k_0$. Repeat if the packet is compressed to $\sigma_0' = 0.25\,\mathrm{m}$, and explain why the narrowband approximation weakens for the shorter packet.
     answer: >-
-      (a) Setting $\alpha = \sigma_0^2(1 + \ii s)$ with $s = \omega'' t/(2\sigma_0^2) = \operatorname{sgn}(\omega'')(t/\tau)$ gives $\psi(x, t) = \dfrac{A_0}{\sqrt{1 + \ii s}}e^{\ii(k_0 x - \omega_0 t)}\exp\!\left[-\dfrac{\xi^2(1 - \ii s)}{4\sigma(t)^2}\right]$, yielding $\sigma(t) = \sigma_0\sqrt{1 + (t/\tau)^2}$, $A_{\max}(t) = A_0[1 + (t/\tau)^2]^{-1/4}$, and $A_{\max}^2\sigma = A_0^2\sigma_0$. (b) $k_{\mathrm{loc}}(x, t) = k_0 + \dfrac{\operatorname{sgn}(\omega'')(t/\tau)}{2\sigma(t)^2}(x - v_{\mathrm{g}} t)$: on deep water ($\omega'' < 0$), **longer** wavelengths lead at the front; on capillary ripples ($\omega'' > 0$), **shorter** wavelengths lead at the front!
+      (a) Factoring out $e^{\ii(k_0 x - \omega_0 t)}$ leaves $F(x - v_{\mathrm{g}} t) = \tfrac{1}{2\pi}\int A(k)e^{\ii(k - k_0)(x - v_{\mathrm{g}} t)}\,\mathrm{d}k$, which translates rigidly at $v_{\mathrm{g}}$ (reducing to $2A\cos[\Delta k(x - v_{\mathrm{g}} t)]$ when $A(k) = 2\pi A[\delta(k - k_0 - \Delta k) + \delta(k - k_0 + \Delta k)]$). (b) $k_0 = 4\pi \approx 12.57\,\mathrm{rad\,m^{-1}}$; for $\sigma_0 = 1.25\,\mathrm{m}$: $\Delta k = 0.40\,\mathrm{rad\,m^{-1}}$, $\Delta k/k_0 = 3.18\% \ll 1$; for $\sigma_0' = 0.25\,\mathrm{m}$: $\Delta k' = 2.00\,\mathrm{rad\,m^{-1}}$, $\Delta k'/k_0 = 15.9\%$ ($5\times$ broader, so higher-order curvature $\omega''(k_0)$ becomes $25\times$ stronger!).
     solution:
       - kind: law
         text: >-
-          Complex Gaussian integral $\int_{-\infty}^{\infty} e^{-\alpha\kappa^2 + \ii\kappa\xi}\,\mathrm{d}\kappa = \sqrt{\dfrac{\pi}{\alpha}}\exp\!\left(-\dfrac{\xi^2}{4\alpha}\right)$ ($\operatorname{Re}\alpha > 0$), and local spatial wavenumber $k_{\mathrm{loc}} = \partial\Phi/\partial x$.
+          $\psi(x, t) = \dfrac{1}{2\pi}\int_{-\infty}^{\infty} A(k)\,e^{\ii(kx - \omega(k)t)}\,\mathrm{d}k$, with Taylor expansion $\omega(k) \approx \omega(k_0) + \omega'(k_0)(k - k_0) = \omega_0 + v_{\mathrm{g}}(k - k_0)$ and Gaussian intensity bandwidth $\Delta k = 1/(2\sigma_0)$.
       - kind: manipulation
         text: >-
-          (a) Write $\kappa = k - k_0$ and $\xi = x - v_{\mathrm{g}} t$. Substituting $\omega(k_0 + \kappa) = \omega_0 + v_{\mathrm{g}}\kappa + \tfrac12\omega''\kappa^2$:
-          $\psi(x, t) = \dfrac{2\sqrt{\pi}\sigma_0 A_0}{2\pi}\,e^{\ii(k_0 x - \omega_0 t)}\int_{-\infty}^{\infty} \exp\!\left[-\left(\sigma_0^2 + \dfrac{\ii}{2}\omega'' t\right)\kappa^2 + \ii\kappa\xi\right]\mathrm{d}\kappa$.
-          Define $s \equiv \dfrac{\omega'' t}{2\sigma_0^2} = \operatorname{sgn}(\omega'')\dfrac{t}{\tau}$ ($\tau \equiv 2\sigma_0^2/|\omega''|$), so $\alpha = \sigma_0^2(1 + \ii s)$. Evaluating the integral:
-          $\psi(x, t) = \dfrac{A_0}{\sqrt{1 + \ii s}}\,e^{\ii(k_0 x - \omega_0 t)}\exp\!\left(-\dfrac{\xi^2}{4\sigma_0^2(1 + \ii s)}\right)$.
-          Using $\dfrac{1}{1 + \ii s} = \dfrac{1 - \ii s}{1 + s^2}$ and defining $\sigma(t) \equiv \sigma_0\sqrt{1 + s^2} = \sigma_0\sqrt{1 + (t/\tau)^2}$:
-          $\psi(x, t) = \dfrac{A_0}{(1 + s^2)^{1/4}}\,\exp\!\left(-\dfrac{\xi^2}{4\sigma(t)^2}\right)\exp\!\left[\ii\left(k_0 x - \omega_0 t + \dfrac{s\,\xi^2}{4\sigma(t)^2} - \dfrac{1}{2}\arctan s\right)\right]$.
-          Hence $A_{\max}(t) = A_0[1 + (t/\tau)^2]^{-1/4}$, and the 1-D norm $\int_{-\infty}^{\infty} |\psi|^2\,\mathrm{d}x = \sqrt{2\pi}\,A_{\max}^2(t)\,\sigma(t) = \sqrt{2\pi}\,A_0^2\sigma_0$ is strictly conserved!
-          (b) Differentiating the phase $\Phi(x, t)$ with respect to $x$ ($\partial\xi/\partial x = 1$):
-          $k_{\mathrm{loc}}(x, t) = \dfrac{\partial\Phi}{\partial x} = k_0 + \dfrac{s}{2\sigma(t)^2}\,(x - v_{\mathrm{g}} t) = k_0 + \dfrac{\operatorname{sgn}(\omega'')\,(t/\tau)}{2\sigma(t)^2}\,(x - v_{\mathrm{g}} t)$.
-      - kind: reasoning
+          (a) Writing $k = k_0 + (k - k_0)$ and substituting $\omega(k) \approx \omega_0 + v_{\mathrm{g}}(k - k_0)$:
+          $kx - \omega(k)t \approx (k_0 x - \omega_0 t) + (k - k_0)(x - v_{\mathrm{g}} t)$.
+          Pulling the $k$-independent carrier $e^{\ii(k_0 x - \omega_0 t)}$ outside the integral gives:
+          $\psi(x, t) \approx e^{\ii(k_0 x - \omega_0 t)}\left[\dfrac{1}{2\pi}\int_{-\infty}^{\infty} A(k)\,e^{\ii(k - k_0)(x - v_{\mathrm{g}} t)}\,\mathrm{d}k\right] = e^{\ii(k_0 x - \omega_0 t)}\,F(x - v_{\mathrm{g}} t)$.
+          Check the two-wavenumber special case $A(k) = 2\pi A[\delta(k - k_0 - \Delta k) + \delta(k - k_0 + \Delta k)]$: the integral immediately returns $F(x - v_{\mathrm{g}} t) = A[e^{\ii\Delta k(x - v_{\mathrm{g}} t)} + e^{-\ii\Delta k(x - v_{\mathrm{g}} t)}] = 2A\cos[\Delta k(x - v_{\mathrm{g}} t)]$, recovering W-13.1-02 exactly!
+      - kind: substitution
         text: >-
-          - **(1) Deep-water gravity waves ($\omega = \sqrt{gk}$, $\omega'' < 0$):** $\operatorname{sgn}(\omega'') = -1$, so $k_{\mathrm{loc}} < k_0$ at the front ($\xi > 0$) and $k_{\mathrm{loc}} > k_0$ at the rear ($\xi < 0$): **longer wavelengths** lead at the front while shorter ripples lag at the rear (down-chirped in space!).
-          - **(2) Capillary ripples ($\omega \propto k^{3/2}$, $\omega'' > 0$):** $\operatorname{sgn}(\omega'') = +1$, so $k_{\mathrm{loc}} > k_0$ at the front ($\xi > 0$) and $k_{\mathrm{loc}} < k_0$ at the rear ($\xi < 0$): **shorter wavelengths** lead at the front while longer ripples lag at the rear (up-chirped in space!).
+          (b) With $\lambda_0 = 0.50\,\mathrm{m}$: $k_0 = \dfrac{2\pi}{\lambda_0} = \dfrac{2\pi}{0.50} = 4\pi \approx 12.57\,\mathrm{rad\,m^{-1}}$.
+          - For $\sigma_0 = 1.25\,\mathrm{m}$: $\Delta k = \dfrac{1}{2(1.25)} = 0.40\,\mathrm{rad\,m^{-1}}$, so $\dfrac{\Delta k}{k_0} = \dfrac{0.40}{12.57} = 0.0318 = 3.2\% \ll 1$ (cleanly narrowband!).
+          - For $\sigma_0' = 0.25\,\mathrm{m}$ ($5\times$ narrower in space): $\Delta k' = \dfrac{1}{2(0.25)} = 2.00\,\mathrm{rad\,m^{-1}}$, so $\dfrac{\Delta k'}{k_0} = \dfrac{2.00}{12.57} = 0.159 = 15.9\%$! Because the dropped quadratic phase $\tfrac12\omega''(k_0)(\Delta k)^2 t$ grows with $(\Delta k)^2$, compressing $\sigma_0$ by $5$ makes the neglected dispersive curvature $25\times$ larger (cutting $\tau$ by $25$!).
       - kind: result
         text: >-
-          (a) $\sigma(t) = \sigma_0\sqrt{1 + (t/\tau)^2}$, $A_{\max}(t) = A_0[1 + (t/\tau)^2]^{-1/4}$, $A_{\max}^2\sigma = A_0^2\sigma_0$; (b) $k_{\mathrm{loc}} = k_0 + \dfrac{\operatorname{sgn}(\omega'')(t/\tau)}{2\sigma(t)^2}(x - v_{\mathrm{g}} t)$ — longer waves lead on deep water ($\omega'' < 0$), shorter waves lead on capillary ripples ($\omega'' > 0$).
+          (a) $\psi(x, t) \approx e^{\ii(k_0 x - \omega_0 t)} F(x - v_{\mathrm{g}} t)$, reducing to $2A\cos[\Delta k(x - v_{\mathrm{g}} t)]$ for two delta spikes; (b) $k_0 = 12.57\,\mathrm{rad\,m^{-1}}$, $\Delta k = 0.40\,\mathrm{rad\,m^{-1}}$ ($3.2\%$) at $\sigma_0 = 1.25\,\mathrm{m}$, rising to $\Delta k' = 2.00\,\mathrm{rad\,m^{-1}}$ ($15.9\%$) at $\sigma_0' = 0.25\,\mathrm{m}$.
 
   - id: W-13.1-06
     level: mid
-    objectives: [OBJ-13.1-2, OBJ-13.1-4]
+    objectives: [OBJ-13.1-4]
     prompt: >-
-      In a virtual wave-tank calibration experiment, a transform-limited Gaussian wave packet with initial width $\sigma_0 = 1.000\,\mathrm{m}$ is tracked at five instants, yielding RMS intensity widths:
-      $t = 0.0\,\mathrm{s}: \sigma = 1.000\,\mathrm{m}$; $t = 3.0\,\mathrm{s}: \sigma = 1.250\,\mathrm{m}$; $t = 4.0\,\mathrm{s}: \sigma = 1.414\,\mathrm{m}$; $t = 8.0\,\mathrm{s}: \sigma = 2.236\,\mathrm{m}$; $t = 16.0\,\mathrm{s}: \sigma = 4.123\,\mathrm{m}$.
-      (a) Linearize the spreading law by plotting $\sigma(t)^2$ versus $t^2$, find the exact slope $m = (\sigma_0/\tau)^2$, and extract both the dispersion time $\tau$ and the medium's curvature $|\omega''(k_0)|$.
-      (b) Compute the effective log–log scaling exponent $p = \dfrac{\ln[\sigma(16)/\sigma(8)]}{\ln(16/8)}$ across the late interval $t \in [8.0, 16.0]\,\mathrm{s}$, and show algebraically why $p(t) \equiv \dfrac{\mathrm{d}(\ln\sigma)}{\mathrm{d}(\ln t)} = \dfrac{t^2}{\tau^2 + t^2}$ rises monotonically from $0$ (at $t \ll \tau$) to $1$ (as $t \gg \tau$).
+      In a deep-water wave-tank experiment ($g = 9.8\,\mathrm{m\,s^{-2}}$), a narrowband packet is filmed and two trajectories are extracted from the video frames:
+      - Envelope centroid $x_c(t)$ at $t = 0, 1.0, 2.0, 3.0, 4.0\,\mathrm{s}$: $x_c = 1.02, \;2.58, \;4.20, \;5.83, \;7.37\,\mathrm{m}$.
+      - One marked carrier crest $x_{\mathrm{crest}}(t)$ before it vanishes at the leading edge, at $t = 0, 1.0, 2.0\,\mathrm{s}$: $x_{\mathrm{crest}} = 0.40, \;3.62, \;6.80\,\mathrm{m}$.
+      (a) Compute the ordinary least-squares slope $v_{\mathrm{g}} = \dfrac{\sum (t_i - \bar t)(x_{c,i} - \bar x_c)}{\sum (t_i - \bar t)^2}$ and its standard uncertainty $\sigma_{v_{\mathrm{g}}} = \sqrt{\dfrac{\sum r_i^2}{(N - 2)\sum (t_i - \bar t)^2}}$ from the five centroid measurements.
+      (b) Fit $v_{\mathrm{p}}$ from the three crest positions, compute the experimental ratio $v_{\mathrm{g}}/v_{\mathrm{p}}$ to test the deep-water prediction $0.500$, and infer the packet's carrier wavenumber $k_0$ and wavelength $\lambda_0$ from your measured $v_{\mathrm{p}}$.
     answer: >-
-      (a) $\sigma^2 = 1.000, 1.5625, 2.000, 5.000, 17.000\,\mathrm{m^2}$ lies exactly on $\sigma^2 = 1.000 + 0.0625\,t^2$, giving $\sigma_0/\tau = 0.250\,\mathrm{m\,s^{-1}}$, $\tau = 4.00\,\mathrm{s}$, and $|\omega''(k_0)| = 2\sigma_0^2/\tau = 0.500\,\mathrm{m^2\,s^{-1}}$. (b) $p = \ln(4.123/2.236)/\ln 2 = 0.883$ (approaching $1.00$ as $t \gg \tau$); analytically $p(t) = t^2/(\tau^2 + t^2) \to 0$ for $t \ll \tau$ and $\to 1$ for $t \gg \tau$.
+      (a) $v_{\mathrm{g}} = 1.595 \pm 0.009\,\mathrm{m\,s^{-1}}$ ($\approx 1.60 \pm 0.01\,\mathrm{m\,s^{-1}}$). (b) $v_{\mathrm{p}} = 3.20 \pm 0.012\,\mathrm{m\,s^{-1}}$, giving $v_{\mathrm{g}}/v_{\mathrm{p}} = 0.498 \pm 0.003$ — agreeing with the deep-water value $0.500$ well within $1\sigma$; inferred $k_0 = g/v_{\mathrm{p}}^2 = 0.957\,\mathrm{rad\,m^{-1}}$ ($\lambda_0 = 6.56\,\mathrm{m}$).
     solution:
       - kind: law
         text: >-
-          Squaring $\sigma(t) = \sigma_0\sqrt{1 + (t/\tau)^2}$ yields the linear relation $\sigma(t)^2 = \sigma_0^2 + \left(\dfrac{\sigma_0}{\tau}\right)^2 t^2$, with $|\omega''(k_0)| = \dfrac{2\sigma_0^2}{\tau}$.
+          Linear least-squares slope $m = \dfrac{\sum (t_i - \bar t)(x_i - \bar x)}{\sum (t_i - \bar t)^2}$, intercept $b = \bar x - m\bar t$, residuals $r_i = x_i - (b + m t_i)$, and slope uncertainty $\sigma_m = \dfrac{s}{\sqrt{\sum (t_i - \bar t)^2}}$ with $s = \sqrt{\dfrac{\sum r_i^2}{N - 2}}$. On deep water, $v_{\mathrm{p}} = \sqrt{g/k_0} \implies k_0 = g/v_{\mathrm{p}}^2$.
       - kind: substitution
         text: >-
-          (a) Computing $(t^2, \sigma^2)$ for all five points:
-          - $t^2 = 0\,\mathrm{s^2} \implies \sigma^2 = 1.000\,\mathrm{m^2}$;
-          - $t^2 = 9\,\mathrm{s^2} \implies \sigma^2 = 1.5625\,\mathrm{m^2}$ (slope $(1.5625 - 1)/9 = 0.0625$);
-          - $t^2 = 16\,\mathrm{s^2} \implies \sigma^2 = 2.000\,\mathrm{m^2}$ (slope $(2.000 - 1)/16 = 0.0625$);
-          - $t^2 = 64\,\mathrm{s^2} \implies \sigma^2 = 5.000\,\mathrm{m^2}$ (slope $(5.000 - 1)/64 = 0.0625$);
-          - $t^2 = 256\,\mathrm{s^2} \implies \sigma^2 = 17.000\,\mathrm{m^2}$ (slope $(17.000 - 1)/256 = 0.0625$).
-          Every point gives the exact slope $m = \left(\dfrac{\sigma_0}{\tau}\right)^2 = 0.0625\,\mathrm{m^2\,s^{-2}} = \dfrac{1}{16}\,\mathrm{m^2\,s^{-2}}$!
-          Therefore $\dfrac{\sigma_0}{\tau} = 0.250\,\mathrm{m\,s^{-1}} \implies \tau = \dfrac{1.000\,\mathrm{m}}{0.250\,\mathrm{m\,s^{-1}}} = 4.00\,\mathrm{s}$, and
-          $|\omega''(k_0)| = \dfrac{2\sigma_0^2}{\tau} = \dfrac{2(1.000)^2}{4.00} = 0.500\,\mathrm{m^2\,s^{-1}}$.
-          (b) Between $t = 8.0\,\mathrm{s}$ ($2\tau$) and $t = 16.0\,\mathrm{s}$ ($4\tau$):
-          $p = \dfrac{\ln(4.123/2.236)}{\ln(16/8)} = \dfrac{\ln(1.8439)}{\ln 2} = \dfrac{0.6119}{0.6931} = 0.883$.
-      - kind: manipulation
+          (a) **Centroid fit ($N = 5$):**
+          $\bar t = 2.0\,\mathrm{s}$, $\;\sum (t_i - \bar t)^2 = (-2)^2 + (-1)^2 + 0 + 1^2 + 2^2 = 10.0\,\mathrm{s^2}$;
+          $\bar x_c = (1.02 + 2.58 + 4.20 + 5.83 + 7.37)/5 = 21.00/5 = 4.20\,\mathrm{m}$.
+          Numerator:
+          $\sum (t_i - \bar t)(x_{c,i} - \bar x_c) = (-2)(-3.18) + (-1)(-1.62) + 0 + (1)(1.63) + (2)(3.17) = 6.36 + 1.62 + 1.63 + 6.34 = 15.95\,\mathrm{m\,s}$.
+          Therefore $v_{\mathrm{g}} = \dfrac{15.95}{10.0} = 1.595\,\mathrm{m\,s^{-1}}$ and intercept $b = 4.20 - 1.595(2.0) = 1.010\,\mathrm{m}$.
+          Residuals $r_i = x_{c,i} - (1.010 + 1.595\,t_i)$: $+0.010, -0.025, 0.000, +0.035, -0.020\,\mathrm{m}$, giving
+          $\sum r_i^2 = (0.010)^2 + (-0.025)^2 + 0 + (0.035)^2 + (-0.020)^2 = 0.00235\,\mathrm{m^2}$,
+          $s = \sqrt{\dfrac{0.00235}{5 - 2}} = 0.0280\,\mathrm{m}$, and
+          $\sigma_{v_{\mathrm{g}}} = \dfrac{0.0280}{\sqrt{10.0}} = 0.0089 \approx 0.009\,\mathrm{m\,s^{-1}}$.
+          Thus $v_{\mathrm{g}} = 1.595 \pm 0.009\,\mathrm{m\,s^{-1}}$.
+          (b) **Crest fit ($N = 3$):**
+          $\bar t = 1.0\,\mathrm{s}$, $\;\sum (t_i - \bar t)^2 = (-1)^2 + 0 + 1^2 = 2.0\,\mathrm{s^2}$, $\;\bar x_{\mathrm{crest}} = 10.82/3 = 3.607\,\mathrm{m}$.
+          Numerator: $(-1)(0.40 - 3.607) + 0 + (1)(6.80 - 3.607) = 6.40\,\mathrm{m\,s}$, giving $v_{\mathrm{p}} = 6.40/2.0 = 3.20\,\mathrm{m\,s^{-1}}$ (with $s = 0.016\,\mathrm{m}$, $\sigma_{v_{\mathrm{p}}} \approx 0.012\,\mathrm{m\,s^{-1}}$).
+          Ratio: $\dfrac{v_{\mathrm{g}}}{v_{\mathrm{p}}} = \dfrac{1.595}{3.20} = 0.498 \pm 0.003$.
+          Carrier wavenumber and wavelength: $k_0 = \dfrac{g}{v_{\mathrm{p}}^2} = \dfrac{9.8}{(3.20)^2} = \dfrac{9.8}{10.24} = 0.957\,\mathrm{rad\,m^{-1}}$ and $\lambda_0 = \dfrac{2\pi}{k_0} = 6.56\,\mathrm{m}$.
+      - kind: reasoning
         text: >-
-          Differentiating $\ln\sigma(t) = \ln\sigma_0 + \tfrac12\ln\!\left(1 + t^2/\tau^2\right)$ with respect to $\ln t$ (using $\mathrm{d}/\mathrm{d}(\ln t) = t\,\mathrm{d}/\mathrm{d}t$):
-          $p(t) = t\,\dfrac{\mathrm{d}(\ln\sigma)}{\mathrm{d}t} = t\cdot\dfrac{1}{2}\cdot\dfrac{2t/\tau^2}{1 + t^2/\tau^2} = \dfrac{t^2}{\tau^2 + t^2}$.
-          Check: at $t \ll \tau$, $p \approx (t/\tau)^2 \to 0$ (flat plateau); at $t = \tau$, $p = 1/2$; at $t = 2\tau$, $p = 4/5 = 0.80$; at $t = 4\tau$, $p = 16/17 = 0.941$ (so the chord average $0.883$ sits cleanly between $0.80$ and $0.94$!); and as $t \gg \tau$, $p(t) \to 1$ (linear ballistic spreading!).
+          Notice why the crest trajectory was only tracked over $0 \le t \le 2.0\,\mathrm{s}$ while the centroid was tracked out to $4.0\,\mathrm{s}$: because the crest advances at $v_{\mathrm{p}} - v_{\mathrm{g}} = +1.60\,\mathrm{m\,s^{-1}}$ relative to the envelope, it marches right off the leading edge of the packet and vanishes, whereas the centroid persists cleanly! The measured ratio $0.498 \pm 0.003$ agrees with the theoretical $0.500$ within $0.6\sigma$.
       - kind: result
         text: >-
-          (a) $m = 0.0625\,\mathrm{m^2\,s^{-2}}$, $\tau = 4.00\,\mathrm{s}$, $|\omega''(k_0)| = 0.500\,\mathrm{m^2\,s^{-1}}$; (b) $p = 0.883$ on $[8, 16]\,\mathrm{s}$, governed by $p(t) = t^2/(\tau^2 + t^2) \to 1$ as $t \gg \tau$.
+          (a) $v_{\mathrm{g}} = 1.595 \pm 0.009\,\mathrm{m\,s^{-1}}$; (b) $v_{\mathrm{p}} = 3.20 \pm 0.012\,\mathrm{m\,s^{-1}}$, $v_{\mathrm{g}}/v_{\mathrm{p}} = 0.498 \pm 0.003$ (confirming $0.500$), $k_0 = 0.957\,\mathrm{rad\,m^{-1}}$, $\lambda_0 = 6.56\,\mathrm{m}$.
 
   - id: W-13.1-07
     level: mid
-    objectives: [OBJ-13.1-1, OBJ-13.1-5]
+    qualitative: true
+    objectives: [OBJ-13.1-1, OBJ-13.1-3]
     prompt: >-
-      **The inverse dispersion problem:** A sharp broadband pulse is launched at $t = 0$ down an unknown 1-D lossless dispersive waveguide of length $D = 120\,\mathrm{m}$. A spectrum analyzer at $x = D$ records the arrival times $t(k)$ of narrowband wave groups at five wavenumbers:
-      $k = 1.0\,\mathrm{rad\,m^{-1}}: t = 30.0\,\mathrm{s}$; $k = 2.0\,\mathrm{rad\,m^{-1}}: t = 20.0\,\mathrm{s}$; $k = 3.0\,\mathrm{rad\,m^{-1}}: t = 15.0\,\mathrm{s}$; $k = 4.0\,\mathrm{rad\,m^{-1}}: t = 12.0\,\mathrm{s}$; $k = 5.0\,\mathrm{rad\,m^{-1}}: t = 10.0\,\mathrm{s}$.
-      (a) Compute the measured group velocity $v_{\mathrm{g}}(k) = D/t(k)$ at all five wavenumbers, fit the exact functional form $v_{\mathrm{g}}(k) = v_0 + 2\alpha k$, and integrate $\omega(k) = \omega(0) + \int_0^k v_{\mathrm{g}}(k')\,\mathrm{d}k'$ (assuming $\omega(0) = 0$) to reconstruct the unknown medium's dispersion relation $\omega(k)$ with units!
-      (b) From your reconstructed $\omega(k)$, compute the curvature $\omega''(k)$ and the phase velocity $v_{\mathrm{p}}(k)$ at $k = 3.0\,\mathrm{rad\,m^{-1}}$, and explain why arrival-time measurements $t(k)$ alone determine $\omega(k)$ only up to an additive constant $\omega(0)$.
+      A 1-D monatomic mass-spring chain with lattice spacing $a$ and maximum angular frequency $\omega_{\max} = 2\sqrt{k_s/m}$ obeys the dispersion relation $\omega(k) = \omega_{\max}|\sin(ka/2)|$ across the first Brillouin zone $0 < k \le \pi/a$ (from Lesson 7.1).
+      (a) Derive $v_{\mathrm{p}}(k)$ and $v_{\mathrm{g}}(k)$ in terms of the long-wavelength sound speed $v_0 = \tfrac12\omega_{\max} a = a\sqrt{k_s/m}$, and prove that $v_{\mathrm{g}}(k) \le v_{\mathrm{p}}(k) \le v_0$ everywhere in the zone.
+      (b) Evaluate both $v_{\mathrm{p}}$ and $v_{\mathrm{g}}$ at (1) $ka \to 0^+$ (continuum limit), (2) $ka = \pi/2$, and (3) $ka = \pi$ (zone edge), and explain physically why $v_{\mathrm{g}}(\pi/a) = 0$ even though $v_{\mathrm{p}}(\pi/a) > 0$, connecting this back to Lesson 9.1.
     answer: >-
-      (a) $v_{\mathrm{g}}(k) = 4.0, 6.0, 8.0, 10.0, 12.0\,\mathrm{m\,s^{-1}}$, matching $v_{\mathrm{g}}(k) = 2.0 + 2.0\,k$ ($v_0 = 2.0\,\mathrm{m\,s^{-1}}$, $\alpha = 1.0\,\mathrm{m^2\,s^{-1}}$); integrating with $\omega(0) = 0$ reconstructs $\omega(k) = v_0 k + \alpha k^2 = (2.0\,\mathrm{m\,s^{-1}})k + (1.0\,\mathrm{m^2\,s^{-1}})k^2$. (b) $\omega''(k) = 2\alpha = +2.0\,\mathrm{m^2\,s^{-1}}$ (constant everywhere); at $k = 3.0\,\mathrm{rad\,m^{-1}}$, $v_{\mathrm{p}} = 5.0\,\mathrm{m\,s^{-1}} < v_{\mathrm{g}} = 8.0\,\mathrm{m\,s^{-1}}$; arrival times measure only $v_{\mathrm{g}} = \mathrm{d}\omega/\mathrm{d}k$, which kills any constant offset $\omega(0)$.
+      (a) $v_{\mathrm{p}}(k) = v_0\,\dfrac{\sin(ka/2)}{ka/2}$ and $v_{\mathrm{g}}(k) = v_0\cos(ka/2)$; since $\cos u \le (\sin u)/u \le 1$ for $u \in (0, \pi/2]$, $v_{\mathrm{g}} \le v_{\mathrm{p}} \le v_0$ everywhere. (b) At $ka \to 0^+$: $v_{\mathrm{p}} = v_{\mathrm{g}} = v_0$; at $ka = \pi/2$: $v_{\mathrm{p}} = \tfrac{2\sqrt{2}}{\pi}v_0 \approx 0.900\,v_0$, $v_{\mathrm{g}} = \tfrac{\sqrt{2}}{2}v_0 \approx 0.707\,v_0$; at $ka = \pi$: $v_{\mathrm{p}} = \tfrac{2}{\pi}v_0 \approx 0.637\,v_0$ while $v_{\mathrm{g}} = 0$ (adjacent masses alternate strictly out of phase in a stationary Bragg standing wave with zero net energy flux!).
     solution:
       - kind: law
         text: >-
-          Because a wave group centred at wavenumber $k$ crosses distance $D$ in time $t(k) = D/v_{\mathrm{g}}(k)$, we recover $v_{\mathrm{g}}(k) = D/t(k)$ and reconstruct $\omega(k) = \omega(0) + \int_0^k v_{\mathrm{g}}(k')\,\mathrm{d}k'$.
-      - kind: substitution
-        text: >-
-          (a) Evaluating $v_{\mathrm{g}}(k) = 120\,\mathrm{m} / t(k)$ at all five wavenumbers:
-          - $k = 1.0\,\mathrm{rad\,m^{-1}} \implies v_{\mathrm{g}} = 120/30.0 = 4.0\,\mathrm{m\,s^{-1}}$;
-          - $k = 2.0\,\mathrm{rad\,m^{-1}} \implies v_{\mathrm{g}} = 120/20.0 = 6.0\,\mathrm{m\,s^{-1}}$;
-          - $k = 3.0\,\mathrm{rad\,m^{-1}} \implies v_{\mathrm{g}} = 120/15.0 = 8.0\,\mathrm{m\,s^{-1}}$;
-          - $k = 4.0\,\mathrm{rad\,m^{-1}} \implies v_{\mathrm{g}} = 120/12.0 = 10.0\,\mathrm{m\,s^{-1}}$;
-          - $k = 5.0\,\mathrm{rad\,m^{-1}} \implies v_{\mathrm{g}} = 120/10.0 = 12.0\,\mathrm{m\,s^{-1}}$.
-          Every increment $\Delta k = 1.0\,\mathrm{rad\,m^{-1}}$ increases $v_{\mathrm{g}}$ by exactly $+2.0\,\mathrm{m\,s^{-1}}$, with intercept $v_0 = 2.0\,\mathrm{m\,s^{-1}}$ at $k = 0$:
-          $v_{\mathrm{g}}(k) = v_0 + 2\alpha k$, with $v_0 = 2.0\,\mathrm{m\,s^{-1}}$ and $\alpha = 1.0\,\mathrm{m^2\,s^{-1}}$.
+          For $\omega(k) = \omega_{\max}\sin(ka/2)$ ($0 < k \le \pi/a$), let $u \equiv ka/2 \in (0, \pi/2]$ and $v_0 \equiv \tfrac12\omega_{\max} a$.
       - kind: manipulation
         text: >-
-          Integrating $v_{\mathrm{g}}(k) = \mathrm{d}\omega/\mathrm{d}k$ from $0$ to $k$ with $\omega(0) = 0$:
-          $\omega(k) = \int_0^k (v_0 + 2\alpha k')\,\mathrm{d}k' = v_0 k + \alpha k^2 = (2.0\,\mathrm{m\,s^{-1}})k + (1.0\,\mathrm{m^2\,s^{-1}})k^2$.
-          (b) Differentiating $v_{\mathrm{g}}(k)$ once more gives constant curvature $\omega''(k) = 2\alpha = +2.0\,\mathrm{m^2\,s^{-1}} > 0$ everywhere.
-          At $k = 3.0\,\mathrm{rad\,m^{-1}}$: $\omega(3.0) = 2.0(3.0) + 1.0(9.0) = 15.0\,\mathrm{rad\,s^{-1}}$, so $v_{\mathrm{p}}(3.0) = \omega/k = 15.0/3.0 = 5.0\,\mathrm{m\,s^{-1}}$ (slower than $v_{\mathrm{g}}(3.0) = 8.0\,\mathrm{m\,s^{-1}}$ because $\omega'' > 0$!).
+          (a) Computing $v_{\mathrm{p}}$ and $v_{\mathrm{g}}$:
+          $v_{\mathrm{p}}(k) = \dfrac{\omega_{\max}\sin(ka/2)}{k} = \left(\dfrac{\omega_{\max} a}{2}\right)\dfrac{\sin(ka/2)}{ka/2} = v_0\,\dfrac{\sin u}{u}$,
+          $v_{\mathrm{g}}(k) = \dfrac{\mathrm{d}\omega}{\mathrm{d}k} = \left(\dfrac{\omega_{\max} a}{2}\right)\cos\!\left(\dfrac{ka}{2}\right) = v_0\cos u$.
+          Because $\sin u < u$ and $\tan u > u$ (hence $\cos u < (\sin u)/u < 1$) for every $u \in (0, \pi/2]$, it follows strictly that $v_{\mathrm{g}}(k) < v_{\mathrm{p}}(k) < v_0$ throughout the interior of the Brillouin zone!
+      - kind: limit
+        text: >-
+          (b) **Three benchmark points:**
+          (1) **Continuum limit ($ka \to 0^+$, $u \to 0^+$):** $(\sin u)/u \to 1$ and $\cos u \to 1$, so $v_{\mathrm{p}} \to v_0$ and $v_{\mathrm{g}} \to v_0$ — the discrete lattice becomes a nondispersive continuum string with speed $v_0 = a\sqrt{k_s/m}$!
+          (2) **Mid-zone ($ka = \pi/2$, $u = \pi/4$):** $v_{\mathrm{p}} = v_0\,\dfrac{\sin(\pi/4)}{\pi/4} = \dfrac{2\sqrt{2}}{\pi}v_0 \approx 0.900\,v_0$, and $v_{\mathrm{g}} = v_0\cos(\pi/4) = \dfrac{\sqrt{2}}{2}v_0 \approx 0.707\,v_0$.
+          (3) **Zone edge ($ka = \pi$, $u = \pi/2$, $\lambda = 2a$):** $v_{\mathrm{p}} = v_0\,\dfrac{1}{\pi/2} = \dfrac{2}{\pi}v_0 \approx 0.637\,v_0 > 0$, whereas $v_{\mathrm{g}} = v_0\cos(\pi/2) = 0$!
       - kind: reasoning
         text: >-
-          Why can arrival times alone never pin down $\omega(0)$? Adding any constant $\omega_c$ to $\omega(k)$ shifts all spectral phases uniformly by $e^{-\ii\omega_c t}$, leaving $v_{\mathrm{g}}(k) = \mathrm{d}\omega/\mathrm{d}k$ and every envelope arrival time $t(k) = D/v_{\mathrm{g}}(k)$ completely unchanged! Fixing $\omega(0)$ requires measuring the **frequency** $\omega$ (or phase velocity $v_{\mathrm{p}}$) directly at least at one $k$.
+          At the zone edge $k = \pi/a$, the phase advance from one mass to its neighbour is $ka = \pi$ ($180^\circ$): $y_n(t) \propto \cos(n\pi - \omega_{\max} t) = (-1)^n\cos(\omega_{\max} t)$. Notice that $+k = +\pi/a$ and $-k = -\pi/a$ produce the **exact same** displacements on the discrete masses ($e^{\ii n\pi} = e^{-\ii n\pi} = (-1)^n$)! The wave is physically a pure **standing wave** (Lesson 9.1) — Bragg-reflected continuously by the periodic lattice — so its time-averaged energy flux vanishes identically ($v_{\mathrm{g}} = 0$), even though the formal chord slope $\omega_{\max}/(\pi/a)$ is nonzero!
       - kind: result
         text: >-
-          (a) $v_{\mathrm{g}}(k) = 2.0 + 2.0\,k\,\mathrm{m\,s^{-1}}$, reconstructing $\omega(k) = (2.0\,\mathrm{m\,s^{-1}})k + (1.0\,\mathrm{m^2\,s^{-1}})k^2$; (b) $\omega'' = +2.0\,\mathrm{m^2\,s^{-1}}$, $v_{\mathrm{p}}(3.0) = 5.0\,\mathrm{m\,s^{-1}}$; arrival times determine $\omega(k)$ only up to an additive constant $\omega(0)$.
+          (a) $v_{\mathrm{p}} = v_0(\sin u)/u$, $v_{\mathrm{g}} = v_0\cos u$ ($u = ka/2$), $v_{\mathrm{g}} \le v_{\mathrm{p}} \le v_0$; (b) $v_0, v_0$ at $ka \to 0^+$; $0.900\,v_0, 0.707\,v_0$ at $ka = \pi/2$; $0.637\,v_0, 0$ at $ka = \pi$ (stationary Bragg standing wave).
 
   - id: W-13.1-08
     level: bagrut
-    qualitative: true
-    objectives: [OBJ-13.1-1, OBJ-13.1-3, OBJ-13.1-5]
+    objectives: [OBJ-13.1-1, OBJ-13.1-5]
     prompt: >-
-      **Two-media relay race (dispersion compensation):** A transform-limited Gaussian wave packet with initial width $\sigma_0 = 2.0\,\mathrm{m}$ propagates first for time $t_1 = 15.0\,\mathrm{s}$ in Medium 1 ($\omega_1''(k_0) = +0.80\,\mathrm{m^2\,s^{-1}}$) and then enters Medium 2, which has **opposite** dispersion curvature $\omega_2''(k_0) = -1.20\,\mathrm{m^2\,s^{-1}}$ around the same carrier wavenumber $k_0$.
-      (a) Using the spectral propagator across both stages, $A(k, t_1 + t_2) = A(k, 0)\exp\!\left[-\ii(\omega_1(k)t_1 + \omega_2(k)t_2)\right]$, prove that the total accumulated quadratic phase gives the RMS width after time $t_2$ in Medium 2:
-      $$\sigma(t_1 + t_2) = \sigma_0\sqrt{1 + \left(\frac{\omega_1'' t_1 + \omega_2'' t_2}{2\sigma_0^2}\right)^2}.$$
-      (b) Compute the broadened width $\sigma(t_1)$ exiting Medium 1, then find the exact time $t_2^*$ in Medium 2 at which the pulse **recompresses completely** back to its original unchirped width $\sigma_0 = 2.0\,\mathrm{m}$ and original peak height $A_0$! Explain why this exact revival would be impossible if dispersive spreading were dissipative damping.
+      Radio pulses from a distant pulsar travel a distance $L = 3.0 \times 10^{19}\,\mathrm{m}$ ($\approx 1.0\,\mathrm{kpc}$) through the interstellar plasma, where radio waves obey $\omega^2 = \omega_c^2 + c^2 k^2$ with plasma cutoff frequency $f_c = \omega_c/(2\pi) = 2.0\,\mathrm{kHz}$ ($c = 3.00 \times 10^8\,\mathrm{m\,s^{-1}}$).
+      (a) Prove $v_{\mathrm{p}}\,v_{\mathrm{g}} = c^2$ and express both $v_{\mathrm{p}}/c$ and $v_{\mathrm{g}}/c$ in terms of $f_c/f$.
+      (b) At observing frequency $f = 400\,\mathrm{MHz}$ ($f_c/f \ll 1$), expand $t_{\mathrm{arr}} = L/v_{\mathrm{g}}$ to leading order in $(f_c/f)^2$ to prove that the pulse arrival delay relative to vacuum light is $\Delta t \equiv \dfrac{L}{v_{\mathrm{g}}} - \dfrac{L}{c} \approx \dfrac{L}{2c}\left(\dfrac{f_c}{f}\right)^2$, verify its SI units, and compute $\Delta t$ (in $\mathrm{s}$). Does the superluminal $v_{\mathrm{p}} > c$ cause the pulsar pulse to arrive early?
     answer: >-
-      (a) Adding the two quadratic spectral phases replaces $\omega'' t$ by $\omega_1'' t_1 + \omega_2'' t_2$, yielding $\sigma(t_1 + t_2) = \sigma_0\sqrt{1 + [(\omega_1'' t_1 + \omega_2'' t_2)/(2\sigma_0^2)]^2}$. (b) Exiting Medium 1 ($\tau_1 = 10.0\,\mathrm{s}$), $\sigma(15.0\,\mathrm{s}) = \sqrt{13} \approx 3.61\,\mathrm{m}$; complete recompression occurs when $\omega_1'' t_1 + \omega_2'' t_2^* = 0 \implies t_2^* = 10.0\,\mathrm{s}$! Exact revival proves pure dispersion is unitary and reversible (never dissipative!).
+      (a) $v_{\mathrm{p}} v_{\mathrm{g}} = c^2$, $v_{\mathrm{p}}/c = [1 - (f_c/f)^2]^{-1/2} > 1$, $v_{\mathrm{g}}/c = [1 - (f_c/f)^2]^{1/2} < 1$. (b) $\Delta t \approx \dfrac{L}{2c}\left(\dfrac{f_c}{f}\right)^2 = 1.25\,\mathrm{s}$ (arriving **late**, never early, because pulsar pulses travel at $v_{\mathrm{g}} < c$, not $v_{\mathrm{p}} > c$!).
     solution:
       - kind: law
         text: >-
-          Sequential linear spectral propagation multiplies the spectrum by the product of unimodular phase factors $e^{-\ii\omega_1(k)t_1}e^{-\ii\omega_2(k)t_2} = e^{-\ii[\omega_1(k)t_1 + \omega_2(k)t_2]}$.
+          In a cold plasma, $\omega^2 = \omega_c^2 + c^2 k^2$ with $\omega/2\pi = f$ and $\omega_c/2\pi = f_c$. The pulsar pulse (a localized electromagnetic wave packet) propagates at the group velocity $v_{\mathrm{g}} = \mathrm{d}\omega/\mathrm{d}k$.
       - kind: manipulation
         text: >-
-          (a) Expanding both dispersion relations to quadratic order around $k_0$ ($\kappa = k - k_0$):
-          $\omega_1(k)t_1 + \omega_2(k)t_2 = (\omega_{1,0}t_1 + \omega_{2,0}t_2) + (v_{\mathrm{g},1}t_1 + v_{\mathrm{g},2}t_2)\kappa + \dfrac{1}{2}(\omega_1'' t_1 + \omega_2'' t_2)\kappa^2$.
-          Comparing with the single-medium Gaussian derivation (Problem W-13.1-05), the complex width parameter is simply $\alpha = \sigma_0^2 + \dfrac{\ii}{2}(\omega_1'' t_1 + \omega_2'' t_2) = \sigma_0^2(1 + \ii s_{\mathrm{tot}})$ with $s_{\mathrm{tot}} \equiv \dfrac{\omega_1'' t_1 + \omega_2'' t_2}{2\sigma_0^2}$, yielding immediately:
-          $\sigma(t_1 + t_2) = \sigma_0\sqrt{1 + s_{\mathrm{tot}}^2} = \sigma_0\sqrt{1 + \left(\dfrac{\omega_1'' t_1 + \omega_2'' t_2}{2\sigma_0^2}\right)^2}$.
+          (a) Differentiating $\omega^2 = \omega_c^2 + c^2 k^2$ gives $2\omega\,\mathrm{d}\omega = 2c^2 k\,\mathrm{d}k \implies v_{\mathrm{g}} = \dfrac{c^2 k}{\omega}$, while $v_{\mathrm{p}} = \dfrac{\omega}{k}$, so $v_{\mathrm{p}}\,v_{\mathrm{g}} = c^2$ identically. Since $ck/\omega = \sqrt{1 - (\omega_c/\omega)^2} = \sqrt{1 - (f_c/f)^2}$:
+          $\dfrac{v_{\mathrm{p}}}{c} = \dfrac{1}{\sqrt{1 - (f_c/f)^2}} > 1, \qquad \dfrac{v_{\mathrm{g}}}{c} = \sqrt{1 - \left(\dfrac{f_c}{f}\right)^2} < 1$.
+          (b) The arrival time of the pulse over distance $L$ is $t_{\mathrm{arr}} = \dfrac{L}{v_{\mathrm{g}}} = \dfrac{L}{c}\left[1 - \left(\dfrac{f_c}{f}\right)^2\right]^{-1/2}$. Using $(1 - \epsilon)^{-1/2} \approx 1 + \tfrac12\epsilon$ for $\epsilon = (f_c/f)^2 \ll 1$:
+          $t_{\mathrm{arr}} \approx \dfrac{L}{c}\left[1 + \dfrac{1}{2}\left(\dfrac{f_c}{f}\right)^2\right] \implies \Delta t = t_{\mathrm{arr}} - \dfrac{L}{c} \approx \dfrac{L}{2c}\left(\dfrac{f_c}{f}\right)^2 > 0$.
       - kind: substitution
         text: >-
-          (b) **At the exit of Medium 1 ($t_1 = 15.0\,\mathrm{s}$, $t_2 = 0$):**
-          $\tau_1 = \dfrac{2(2.0)^2}{0.80} = 10.0\,\mathrm{s}$, so $s_1 = t_1/\tau_1 = 1.50$ and
-          $\sigma(t_1) = 2.0\sqrt{1 + (1.50)^2} = 2.0\sqrt{3.25} = \sqrt{13} \approx 3.61\,\mathrm{m}$ (broadened by $80\%$, with peak amplitude dropped to $A_0/(3.25)^{1/4} = 0.745\,A_0$).
-          **Exact recompression condition ($s_{\mathrm{tot}} = 0$):**
-          $\omega_1'' t_1 + \omega_2'' t_2^* = 0 \implies (+0.80\,\mathrm{m^2\,s^{-1}})(15.0\,\mathrm{s}) + (-1.20\,\mathrm{m^2\,s^{-1}})\,t_2^* = 0 \implies t_2^* = \dfrac{12.0}{1.20} = 10.0\,\mathrm{s}$!
-          At $t_1 + t_2^* = 25.0\,\mathrm{s}$, $s_{\mathrm{tot}} = 0$, so $\sigma = \sigma_0 = 2.0\,\mathrm{m}$, the chirp vanishes identically, and the peak climbs all the way back to $1.000\,A_0$!
-      - kind: reasoning
+          With $f_c = 2.0 \times 10^3\,\mathrm{Hz}$, $f = 4.00 \times 10^8\,\mathrm{Hz}$, $L = 3.0 \times 10^{19}\,\mathrm{m}$, and $c = 3.00 \times 10^8\,\mathrm{m\,s^{-1}}$:
+          $\dfrac{f_c}{f} = \dfrac{2.0 \times 10^3}{4.00 \times 10^8} = 5.0 \times 10^{-6} \implies \left(\dfrac{f_c}{f}\right)^2 = 2.5 \times 10^{-11}$,
+          $\dfrac{L}{2c} = \dfrac{3.0 \times 10^{19}}{6.00 \times 10^8} = 5.0 \times 10^{10}\,\mathrm{s}$,
+          $\Delta t = (5.0 \times 10^{10}\,\mathrm{s})(2.5 \times 10^{-11}) = 1.25\,\mathrm{s}$!
+          Even though $v_{\mathrm{p}} > c$ ($v_{\mathrm{p}} - c \approx +3.75\,\mathrm{mm\,s^{-1}}$), the pulsar pulse arrives $1.25\,\mathrm{s}$ **late** (never early!), because its localized radio burst travels at $v_{\mathrm{g}} < c$ ($c - v_{\mathrm{g}} \approx 3.75\,\mathrm{mm\,s^{-1}}$). Measuring $\Delta t \propto 1/f^2$ across radio bands is how astronomers measure interstellar electron column densities!
+      - kind: units
         text: >-
-          Why is this revival a killer refutation of "spreading is damping"? In Medium 1 ($\omega_1'' > 0$), short wavelengths raced ahead to the front; upon entering Medium 2 ($\omega_2'' < 0$), short wavelengths suddenly move **slower** than long wavelengths, so the trailing long wavelengths catch right back up to the front and re-align all spectral phases at $t_2^* = 10.0\,\mathrm{s}$! Dissipative damping destroys energy irreversibly as heat and can **never** be undone by a passive second medium. Undersea optical cables use this exact mechanism — **dispersion-compensating fiber** ($\beta_2$ of opposite sign) — every few tens of kilometres!
+          $[\Delta t] = [L/c]\cdot[f_c/f]^2 = (\mathrm{m}/(\mathrm{m\,s^{-1}}))\cdot 1 = \mathrm{s}$.
       - kind: result
         text: >-
-          (a) $\sigma(t_1 + t_2) = \sigma_0\sqrt{1 + [(\omega_1'' t_1 + \omega_2'' t_2)/(2\sigma_0^2)]^2}$; (b) $\sigma(15\,\mathrm{s}) = 3.61\,\mathrm{m}$, recompressing completely back to $\sigma_0 = 2.0\,\mathrm{m}$ and $A_0$ at $t_2^* = 10.0\,\mathrm{s}$ — proving lossless dispersion is reversible and non-dissipative.
+          (a) $v_{\mathrm{p}} v_{\mathrm{g}} = c^2$, $v_{\mathrm{p}}/c = [1 - (f_c/f)^2]^{-1/2}$, $v_{\mathrm{g}}/c = [1 - (f_c/f)^2]^{1/2}$; (b) $\Delta t \approx \dfrac{L}{2c}(f_c/f)^2 = 1.25\,\mathrm{s}$ late (packet travels at $v_{\mathrm{g}} < c$).
 
   - id: W-13.1-09
     level: bagrut
-    objectives: [OBJ-13.1-2, OBJ-13.1-4]
+    qualitative: true
+    objectives: [OBJ-13.1-1, OBJ-13.1-3]
     prompt: >-
-      **One equation across physics — quantum matter waves and Gaussian laser beams:**
-      (a) A free non-relativistic electron ($m = 9.11 \times 10^{-31}\,\mathrm{kg}$, $\hbar = 1.055 \times 10^{-34}\,\mathrm{J\,s}$) obeys the Schrödinger dispersion relation $\omega(k) = \dfrac{\hbar k^2}{2m}$. Compute $\omega''(k)$ (noting that it is exact and independent of $k$!), derive the quantum spreading time $\tau_q = \dfrac{2m\sigma_0^2}{\hbar}$, verify its SI units, and evaluate $\tau_q$ for an electron initially confined to atomic scale $\sigma_0 = 0.10\,\mathrm{nm} = 1.0 \times 10^{-10}\,\mathrm{m}$.
-      (b) In Chapter 43, a paraxial Gaussian laser beam of wavelength $\lambda$ and minimum beam-waist radius $w_0$ (intensity $|E|^2 \propto e^{-2x^2/w_0^2}$) diffracts along $z$ as $w(z) = w_0\sqrt{1 + (z/z_R)^2}$ with Rayleigh range $z_R = \dfrac{\pi w_0^2}{\lambda}$. Using the paraxial wave-vector dispersion $k_z(k_x) = \sqrt{k^2 - k_x^2} \approx k - \dfrac{k_x^2}{2k}$ (where $k = 2\pi/\lambda$, so $|k_z''(0)| = 1/k$) and converting $w_0 = 2\sigma_0$, prove that our 1-D dispersive spreading law $\tau = 2\sigma_0^2/|\omega''|$ transforms **identically** into $z_R = \pi w_0^2/\lambda$!
+      Many optics and acoustics data tables specify phase velocity $v_{\mathrm{p}}(\lambda)$ or refractive index $n(\lambda_0) = c/v_{\mathrm{p}}$ as a function of wavelength rather than $\omega(k)$.
+      (a) Starting from $\omega = k\,v_{\mathrm{p}}(k)$ and $k = 2\pi/\lambda$, prove both universal identities
+      $$v_{\mathrm{g}} = v_{\mathrm{p}} + k\,\frac{\mathrm{d}v_{\mathrm{p}}}{\mathrm{d}k} = v_{\mathrm{p}} - \lambda\,\frac{\mathrm{d}v_{\mathrm{p}}}{\mathrm{d}\lambda},$$
+      and state the sign criterion on $\mathrm{d}v_{\mathrm{p}}/\mathrm{d}\lambda$ distinguishing normal dispersion ($v_{\mathrm{g}} < v_{\mathrm{p}}$) from anomalous dispersion ($v_{\mathrm{g}} > v_{\mathrm{p}}$).
+      (b) In a transparent optical medium with refractive index $n(\omega) = ck/\omega$, define the **group index** $n_{\mathrm{g}} \equiv c/v_{\mathrm{g}}$ and prove $n_{\mathrm{g}} = n + \omega\,\dfrac{\mathrm{d}n}{\mathrm{d}\omega} = n - \lambda_0\,\dfrac{\mathrm{d}n}{\mathrm{d}\lambda_0}$ (where $\lambda_0 = 2\pi c/\omega$ is the vacuum wavelength). For fused silica glass at $\lambda_0 = 589\,\mathrm{nm}$ where $n = 1.458$ and $\mathrm{d}n/\mathrm{d}\lambda_0 = -0.036\,\mu\mathrm{m}^{-1}$, compute $n_{\mathrm{g}}$ and $v_{\mathrm{g}}/v_{\mathrm{p}}$.
     answer: >-
-      (a) $\omega''(k) = \hbar/m$ (exact for all $k$), giving $\tau_q = 2m\sigma_0^2/\hbar$ (units: $\mathrm{s}$); for an atomic-scale electron ($\sigma_0 = 0.10\,\mathrm{nm}$), $\tau_q = 1.73 \times 10^{-16}\,\mathrm{s} = 0.173\,\mathrm{fs}$! (b) Comparing $e^{-2x^2/w_0^2} = e^{-x^2/(2\sigma_0^2)}$ gives $\sigma_0 = w_0/2$; substituting $|k_z''| = 1/k = \lambda/(2\pi)$ into $z_R = 2\sigma_0^2/|k_z''|$ gives $z_R = 2(w_0/2)^2 / [\lambda/(2\pi)] = \pi w_0^2/\lambda$ identically!
+      (a) Product rule gives $v_{\mathrm{g}} = v_{\mathrm{p}} + k\,\mathrm{d}v_{\mathrm{p}}/\mathrm{d}k = v_{\mathrm{p}} - \lambda\,\mathrm{d}v_{\mathrm{p}}/\mathrm{d}\lambda$; $\mathrm{d}v_{\mathrm{p}}/\mathrm{d}\lambda > 0$ (longer wavelengths faster) gives $v_{\mathrm{g}} < v_{\mathrm{p}}$, while $\mathrm{d}v_{\mathrm{p}}/\mathrm{d}\lambda < 0$ gives $v_{\mathrm{g}} > v_{\mathrm{p}}$. (b) $n_{\mathrm{g}} = n + \omega\,\mathrm{d}n/\mathrm{d}\omega = n - \lambda_0\,\mathrm{d}n/\mathrm{d}\lambda_0$; for fused silica at $589\,\mathrm{nm}$: $n_{\mathrm{g}} = 1.479$ and $v_{\mathrm{g}}/v_{\mathrm{p}} = n/n_{\mathrm{g}} = 0.986$ ($v_{\mathrm{g}}$ is $1.4\%$ slower than $v_{\mathrm{p}}$).
     solution:
       - kind: law
         text: >-
-          Gaussian spreading law $\sigma(t) = \sigma_0\sqrt{1 + (t/\tau)^2}$ with $\tau = 2\sigma_0^2/|\omega''(k_0)|$, arising whenever the propagation phase is quadratic in transverse or longitudinal wavenumber ($\exp[-\ii\tfrac12\omega''\kappa^2 t]$ or $\exp[+\ii k_z(k_x)z]$).
+          $v_{\mathrm{g}} = \mathrm{d}\omega/\mathrm{d}k = (\mathrm{d}k/\mathrm{d}\omega)^{-1}$, with $\omega = k v_{\mathrm{p}}$, $k = 2\pi/\lambda$, and in optics $k(\omega) = n(\omega)\omega/c$ and $\lambda_0 = 2\pi c/\omega$.
       - kind: manipulation
         text: >-
-          (a) **Schrödinger free electron:**
-          Differentiating $\omega(k) = \dfrac{\hbar k^2}{2m}$ twice:
-          $\omega'(k) = \dfrac{\hbar k}{m} = v_{\mathrm{g}}, \qquad \omega''(k) = \dfrac{\hbar}{m} = \mathrm{const}$!
-          Because all higher derivatives $\omega^{(n)}$ ($n \ge 3$) vanish identically, the Gaussian spreading law $\sigma(t) = \sigma_0\sqrt{1 + (t/\tau_q)^2}$ is **100% exact** for a free quantum Gaussian wave packet of **any** width, with:
-          $\tau_q = \dfrac{2\sigma_0^2}{\hbar/m} = \dfrac{2m\sigma_0^2}{\hbar}$.
-          (b) **Gaussian laser-beam diffraction (spatial dispersion in $k_x$):**
-          Matching the Gaussian intensity profile $|E(x, 0)|^2 \propto \exp(-2x^2/w_0^2) = \exp(-x^2/(2\sigma_0^2))$ gives $\sigma_0 = \dfrac{w_0}{2}$.
-          In paraxial propagation along $z$, each spatial frequency $k_x$ accumulates phase $e^{\ii k_z(k_x)z}$ with $k_z(k_x) = \sqrt{k^2 - k_x^2} \approx k - \dfrac{k_x^2}{2k}$, playing the exact role of $-\omega(k)t$ with $z \leftrightarrow t$ and curvature $|k_z''(0)| = \dfrac{1}{k} = \dfrac{\lambda}{2\pi}$.
-          Replacing $\tau$ by $z_R$, $\sigma_0$ by $w_0/2$, and $|\omega''|$ by $|k_z''| = \lambda/(2\pi)$:
-          $z_R = \dfrac{2\sigma_0^2}{|k_z''|} = \dfrac{2(w_0/2)^2}{\lambda/(2\pi)} = \dfrac{w_0^2/2}{\lambda/(2\pi)} = \dfrac{\pi w_0^2}{\lambda}$,
-          and $w(z) = 2\sigma(z) = w_0\sqrt{1 + (z/z_R)^2}$! Beam diffraction in space and pulse dispersion in time are literally the exact same Fourier theorem!
-      - kind: units
-        text: >-
-          $[\tau_q] = \dfrac{[m][\sigma_0^2]}{[\hbar]} = \dfrac{\mathrm{kg\,m^2}}{\mathrm{J\,s}} = \dfrac{\mathrm{kg\,m^2}}{(\mathrm{kg\,m^2\,s^{-2}})\,\mathrm{s}} = \mathrm{s}$.
+          (a) Differentiating $\omega(k) = k\,v_{\mathrm{p}}(k)$ by the product rule:
+          $v_{\mathrm{g}} = \dfrac{\mathrm{d}\omega}{\mathrm{d}k} = v_{\mathrm{p}} + k\,\dfrac{\mathrm{d}v_{\mathrm{p}}}{\mathrm{d}k}$.
+          Using the chain rule with $k = 2\pi/\lambda \implies \dfrac{\mathrm{d}\lambda}{\mathrm{d}k} = -\dfrac{2\pi}{k^2} = -\dfrac{\lambda}{k}$:
+          $k\,\dfrac{\mathrm{d}v_{\mathrm{p}}}{\mathrm{d}k} = k\,\dfrac{\mathrm{d}v_{\mathrm{p}}}{\mathrm{d}\lambda}\dfrac{\mathrm{d}\lambda}{\mathrm{d}k} = -\lambda\,\dfrac{\mathrm{d}v_{\mathrm{p}}}{\mathrm{d}\lambda} \implies v_{\mathrm{g}} = v_{\mathrm{p}} - \lambda\,\dfrac{\mathrm{d}v_{\mathrm{p}}}{\mathrm{d}\lambda}$.
+          (b) Differentiating $k(\omega) = \dfrac{\omega\,n(\omega)}{c}$ with respect to $\omega$:
+          $\dfrac{1}{v_{\mathrm{g}}} = \dfrac{\mathrm{d}k}{\mathrm{d}\omega} = \dfrac{1}{c}\left(n + \omega\,\dfrac{\mathrm{d}n}{\mathrm{d}\omega}\right) \implies n_{\mathrm{g}} \equiv \dfrac{c}{v_{\mathrm{g}}} = n + \omega\,\dfrac{\mathrm{d}n}{\mathrm{d}\omega}$.
+          Since $\omega = 2\pi c/\lambda_0 \implies \omega\,\dfrac{\mathrm{d}}{\mathrm{d}\omega} = -\lambda_0\,\dfrac{\mathrm{d}}{\mathrm{d}\lambda_0}$:
+          $n_{\mathrm{g}} = n - \lambda_0\,\dfrac{\mathrm{d}n}{\mathrm{d}\lambda_0}$.
       - kind: substitution
         text: >-
-          For an electron localized to $\sigma_0 = 1.0 \times 10^{-10}\,\mathrm{m}$:
-          $\tau_q = \dfrac{2(9.11 \times 10^{-31}\,\mathrm{kg})(1.0 \times 10^{-10}\,\mathrm{m})^2}{1.055 \times 10^{-34}\,\mathrm{J\,s}} = \dfrac{1.822 \times 10^{-50}}{1.055 \times 10^{-34}} = 1.73 \times 10^{-16}\,\mathrm{s} = 0.173\,\mathrm{fs}$!
-          (By contrast, a $1\,\mathrm{mg}$ dust grain localized to $1\,\mu\mathrm{m}$ has $\tau_q \approx 1.9 \times 10^{16}\,\mathrm{s}$ — over half a billion years!)
+          For fused silica at $\lambda_0 = 589\,\mathrm{nm} = 0.589\,\mu\mathrm{m}$ with $n = 1.458$ and $\mathrm{d}n/\mathrm{d}\lambda_0 = -0.036\,\mu\mathrm{m}^{-1}$:
+          $n_{\mathrm{g}} = 1.458 - (0.589\,\mu\mathrm{m})(-0.036\,\mu\mathrm{m}^{-1}) = 1.458 + 0.0212 = 1.479$,
+          $\dfrac{v_{\mathrm{g}}}{v_{\mathrm{p}}} = \dfrac{c/n_{\mathrm{g}}}{c/n} = \dfrac{n}{n_{\mathrm{g}}} = \dfrac{1.458}{1.479} = 0.986$ ($v_{\mathrm{g}} = 2.028 \times 10^8\,\mathrm{m\,s^{-1}}$ vs $v_{\mathrm{p}} = 2.058 \times 10^8\,\mathrm{m\,s^{-1}}$).
+      - kind: reasoning
+        text: >-
+          In transparent visible glass, blue light bends more than red light ($\mathrm{d}n/\mathrm{d}\lambda_0 < 0 \iff \mathrm{d}v_{\mathrm{p}}/\mathrm{d}\lambda > 0$: normal dispersion). Consequently $n_{\mathrm{g}} > n$ and $v_{\mathrm{g}} < v_{\mathrm{p}}$: optical laser pulses inside glass fibres always travel slightly slower than the carrier phase speed $c/n$!
       - kind: result
         text: >-
-          (a) $\omega'' = \hbar/m$, $\tau_q = 2m\sigma_0^2/\hbar = 0.173\,\mathrm{fs}$ for an atomic-scale electron; (b) $\sigma_0 = w_0/2$ and $|k_z''| = \lambda/(2\pi)$ transform $\tau = 2\sigma_0^2/|\omega''|$ identically into the Rayleigh range $z_R = \pi w_0^2/\lambda$.
+          (a) $v_{\mathrm{g}} = v_{\mathrm{p}} + k\,\mathrm{d}v_{\mathrm{p}}/\mathrm{d}k = v_{\mathrm{p}} - \lambda\,\mathrm{d}v_{\mathrm{p}}/\mathrm{d}\lambda$ ($\mathrm{d}v_{\mathrm{p}}/\mathrm{d}\lambda > 0 \iff v_{\mathrm{g}} < v_{\mathrm{p}}$); (b) $n_{\mathrm{g}} = n + \omega\,\mathrm{d}n/\mathrm{d}\omega = n - \lambda_0\,\mathrm{d}n/\mathrm{d}\lambda_0$, giving $n_{\mathrm{g}} = 1.479$ and $v_{\mathrm{g}}/v_{\mathrm{p}} = 0.986$ for fused silica at $589\,\mathrm{nm}$.
 
   - id: W-13.1-10
     level: bagrut
-    objectives: [OBJ-13.1-1, OBJ-13.1-2, OBJ-13.1-3, OBJ-13.1-5]
+    objectives: [OBJ-13.1-1, OBJ-13.1-4]
     prompt: >-
-      **Part IV Capstone Synthesis — One Guitar Pluck from Chapter 11 $\to$ 12 $\to$ 13:** Follow a steel guitar string of length $L = 0.65\,\mathrm{m}$ and ideal wave speed $v = 260\,\mathrm{m\,s^{-1}}$ across all three chapters of Part IV:
-      (a) **Chapter 11 (Confined boundaries quantize):** The string is fixed at both ends and plucked at $x_p = L/3$ (giving modal coefficients $a_n \propto \sin(n\pi/3)/n^2$). State which harmonics are completely absent, compute the first four nonzero ideal mode frequencies ($f_1, f_2, f_4, f_5$), and state the time-averaged energy flux along the standing wave.
-      (b) **Chapter 12 (Infinite ideal string — wave packet):** Release a localized narrowband packet modelled around $k_0 = 20\,\mathrm{rad\,m^{-1}}$ with RMS width $\sigma_0 = 0.15\,\mathrm{m}$ onto an effectively infinite ideal string ($\omega = v k$). Compute $v_{\mathrm{p}}$, $v_{\mathrm{g}}$, and the wavenumber bandwidth $\Delta k = 1/(2\sigma_0)$, and explain why crests and envelope stay locked forever with zero spreading.
-      (c) **Chapter 13 (Adding finite wire stiffness — dispersion):** Real steel wire has bending stiffness, modifying the dispersion relation to $\omega(k) = v k\sqrt{1 + \gamma_s k^2} \approx v k + \tfrac12 v\gamma_s k^3$ (with small stiffness parameter $\gamma_s = 2.0 \times 10^{-5}\,\mathrm{m^2}$). Compute the dispersion curvature $\omega''(k_0) \approx 3v\gamma_s k_0$ at $k_0 = 20\,\mathrm{rad\,m^{-1}}$ and the packet's dispersion time $\tau = 2\sigma_0^2/|\omega''(k_0)|$, state which wavelengths lead at the front of the resulting chirp, and explain qualitatively what stiffness does to the standing-wave overtones on the confined $L = 0.65\,\mathrm{m}$ string.
+      Surface gravity waves over water of uniform finite depth $h$ obey $\omega^2(k) = gk\tanh(kh)$.
+      (a) Differentiating $\omega^2 = gk\tanh(kh)$ with respect to $k$, prove the exact closed-form ratio
+      $$\frac{v_{\mathrm{g}}(k)}{v_{\mathrm{p}}(k)} = \frac{1}{2}\left[1 + \frac{2kh}{\sinh(2kh)}\right],$$
+      and verify both the shallow-water limit ($kh \ll 1$) and the deep-water limit ($kh \gg 1$).
+      (b) In an ocean of depth $h = 4.0\,\mathrm{km}$ ($g = 9.8\,\mathrm{m\,s^{-2}}$), compute $kh$, $v_{\mathrm{p}}$, $v_{\mathrm{g}}$, and $v_{\mathrm{g}}/v_{\mathrm{p}}$ for (1) a tsunami of wavelength $\lambda = 200\,\mathrm{km}$, (2) a storm swell of wavelength $\lambda = 156\,\mathrm{m}$, and (3) an intermediate-depth wave with $kh = 1.0$.
     answer: >-
-      (a) Harmonics $n = 3, 6, 9, \dots$ are absent (nodes at $L/3$); $f_1 = 200\,\mathrm{Hz}$, $f_2 = 400\,\mathrm{Hz}$, $f_4 = 800\,\mathrm{Hz}$, $f_5 = 1000\,\mathrm{Hz}$; mean energy flux is identically zero everywhere. (b) $v_{\mathrm{p}} = v_{\mathrm{g}} = 260\,\mathrm{m\,s^{-1}}$, $\Delta k = 3.33\,\mathrm{rad\,m^{-1}}$; $\omega'' = 0 \implies \tau \to \infty$ (rigid translation, crests locked to envelope). (c) $\omega''(20) = +0.312\,\mathrm{m^2\,s^{-1}} > 0$, $\tau = 0.144\,\mathrm{s}$; shorter wavelengths lead at the front (up-chirp); on the confined string, stiffness sharpens higher overtones slightly above $n f_1$ (inharmonicity, derived in Challenge W-13.1-c1!).
+      (a) $v_{\mathrm{g}}/v_{\mathrm{p}} = \tfrac12[1 + 2kh/\sinh(2kh)]$, giving $1$ as $kh \to 0$ (shallow, $v_{\mathrm{p}} = v_{\mathrm{g}} = \sqrt{gh}$) and $1/2$ as $kh \to \infty$ (deep, $v_{\mathrm{g}} = \tfrac12\sqrt{g/k}$). (b) In $h = 4.0\,\mathrm{km}$: (1) tsunami $kh = 0.126 \ll 1 \implies v_{\mathrm{p}} \approx v_{\mathrm{g}} \approx 198\,\mathrm{m\,s^{-1}}$ ($713\,\mathrm{km\,h^{-1}}$, $v_{\mathrm{g}}/v_{\mathrm{p}} = 0.995$); (2) swell $kh = 161 \gg 1 \implies v_{\mathrm{p}} = 15.6\,\mathrm{m\,s^{-1}}$, $v_{\mathrm{g}} = 7.80\,\mathrm{m\,s^{-1}}$, $v_{\mathrm{g}}/v_{\mathrm{p}} = 0.500$; (3) at $kh = 1.0$: $v_{\mathrm{g}}/v_{\mathrm{p}} = 0.776$.
     solution:
       - kind: law
         text: >-
-          Chapter 11: $k_n = n\pi/L$, $f_n = n v/(2L)$, pluck weight $a_n \propto \sin(n\pi x_p/L)/n^2$, mean flux $\langle P\rangle = 0$. Chapter 12: $v_{\mathrm{p}} = \omega/k$, $v_{\mathrm{g}} = \mathrm{d}\omega/\mathrm{d}k$, $\Delta k = 1/(2\sigma_0)$. Chapter 13: $\omega'' = \mathrm{d}^2\omega/\mathrm{d}k^2$, $\tau = 2\sigma_0^2/|\omega''(k_0)|$.
+          $\omega^2 = gk\tanh(kh)$, $v_{\mathrm{p}} = \omega/k = \sqrt{(g/k)\tanh(kh)}$, and $2\omega v_{\mathrm{g}} = \mathrm{d}(\omega^2)/\mathrm{d}k$, together with $\mathrm{d}(\tanh u)/\mathrm{d}u = \operatorname{sech}^2 u = 1/\cosh^2 u$ and $\sinh(2u) = 2\sinh u\cosh u$.
+      - kind: manipulation
+        text: >-
+          (a) Differentiating $\omega^2 = gk\tanh(kh)$ with respect to $k$:
+          $2\omega\,v_{\mathrm{g}} = g\tanh(kh) + gkh\,\dfrac{1}{\cosh^2(kh)} = g\tanh(kh)\left[1 + \dfrac{kh}{\sinh(kh)\cosh(kh)}\right] = \dfrac{\omega^2}{k}\left[1 + \dfrac{2kh}{\sinh(2kh)}\right]$.
+          Dividing both sides by $2\omega\,v_{\mathrm{p}} = 2\omega^2/k$ cancels $\omega^2/k$ cleanly:
+          $\dfrac{v_{\mathrm{g}}(k)}{v_{\mathrm{p}}(k)} = \dfrac{1}{2}\left[1 + \dfrac{2kh}{\sinh(2kh)}\right]$.
+      - kind: limit
+        text: >-
+          - **Shallow-water limit ($kh \ll 1$):** $\sinh(2kh) \approx 2kh \implies \dfrac{2kh}{\sinh(2kh)} \to 1$, so $v_{\mathrm{g}}/v_{\mathrm{p}} \to \tfrac12(1 + 1) = 1$ with $v_{\mathrm{p}} = v_{\mathrm{g}} = \sqrt{gh}$ (nondispersive!).
+          - **Deep-water limit ($kh \gg 1$):** $\sinh(2kh) \approx \tfrac12 e^{2kh} \to \infty \implies \dfrac{2kh}{\sinh(2kh)} \to 0$, so $v_{\mathrm{g}}/v_{\mathrm{p}} \to \tfrac12(1 + 0) = \tfrac12$ with $v_{\mathrm{p}} = \sqrt{g/k}$ and $v_{\mathrm{g}} = \tfrac12\sqrt{g/k}$.
       - kind: substitution
         text: >-
-          (a) **Confined string ($L = 0.65\,\mathrm{m}$, $v = 260\,\mathrm{m\,s^{-1}}$):**
-          Fundamental frequency: $f_1 = \dfrac{v}{2L} = \dfrac{260}{2(0.65)} = \dfrac{260}{1.30} = 200\,\mathrm{Hz}$.
-          Since $a_n \propto \sin(n\pi/3)/n^2$, every multiple of $3$ ($n = 3, 6, 9, \dots$) has a node at the pluck point $x_p = L/3$ and is completely silent! The first four sounding ideal modes are:
-          $f_1 = 200\,\mathrm{Hz}$, $\;f_2 = 400\,\mathrm{Hz}$, $\;f_4 = 800\,\mathrm{Hz}$, $\;f_5 = 1000\,\mathrm{Hz}$.
-          Because each standing mode is a superposition of equal left- and right-travelling waves, the time-averaged energy flux $\langle P(x)\rangle = 0$ everywhere (energy merely sloshes back and forth inside quarter-wavelength cells).
-          (b) **Infinite ideal string ($\omega = v k$):**
-          $v_{\mathrm{p}} = v_{\mathrm{g}} = 260\,\mathrm{m\,s^{-1}}$, $\;\Delta k = \dfrac{1}{2(0.15\,\mathrm{m})} = 3.33\,\mathrm{rad\,m^{-1}}$ ($\Delta k/k_0 = 16.7\%$). Because $\omega(k) = v k$ has zero curvature ($\omega'' = 0$ and all higher derivatives vanish), $\tau \to \infty$: crests and envelope stay permanently locked and the packet translates rigidly without distortion!
-          (c) **Stiff wire ($\omega(k) \approx v k + \tfrac12 v\gamma_s k^3$, $\gamma_s = 2.0 \times 10^{-5}\,\mathrm{m^2}$):**
-          Check smallness: $\gamma_s k_0^2 = (2.0 \times 10^{-5})(20)^2 = 0.0080 \ll 1$ (Taylor expansion is highly accurate!).
-          Differentiating twice: $\omega'(k) \approx v + \tfrac32 v\gamma_s k^2$, $\;\omega''(k) \approx 3v\gamma_s k$.
-          At $k_0 = 20\,\mathrm{rad\,m^{-1}}$:
-          $\omega''(20) = 3(260\,\mathrm{m\,s^{-1}})(2.0 \times 10^{-5}\,\mathrm{m^2})(20\,\mathrm{m^{-1}}) = +0.312\,\mathrm{m^2\,s^{-1}} > 0$.
-          Therefore:
-          $\tau = \dfrac{2\sigma_0^2}{|\omega''(k_0)|} = \dfrac{2(0.15\,\mathrm{m})^2}{0.312\,\mathrm{m^2\,s^{-1}}} = \dfrac{0.045}{0.312} = 0.144\,\mathrm{s}$!
-      - kind: reasoning
-        text: >-
-          Because $\omega''(k_0) = +0.312\,\mathrm{m^2\,s^{-1}} > 0$, higher wavenumbers (shorter wavelengths) travel faster ($v_{\mathrm{g}}$ grows with $k$) and race to the **front** of the spreading packet (up-chirped in space), while conserving total energy and $|A(k)|$. When we re-impose the guitar's fixed ends ($k_n = n\pi/L$), the exact same positive dispersion $\omega(k) > v k$ pushes higher mode frequencies **above** exact integer multiples $n f_1$ — giving steel strings their characteristic bright, slightly shimmering inharmonicity!
+          (b) For ocean depth $h = 4000\,\mathrm{m}$ and $g = 9.8\,\mathrm{m\,s^{-2}}$:
+          (1) **Tsunami ($\lambda = 200\,\mathrm{km}$):** $kh = \dfrac{2\pi(4.0\,\mathrm{km})}{200\,\mathrm{km}} = 0.04\pi = 0.1257 \ll 1$ (shallow-water wave even in a $4\,\mathrm{km}$ ocean!). Thus $v_{\mathrm{p}} \approx \sqrt{gh} = \sqrt{9.8 \times 4000} = \sqrt{39{,}200} = 198.0\,\mathrm{m\,s^{-1}} = 713\,\mathrm{km\,h^{-1}}$, with $2kh/\sinh(2kh) = 0.2513/\sinh(0.2513) = 0.9896 \implies v_{\mathrm{g}}/v_{\mathrm{p}} = 0.995$ ($v_{\mathrm{g}} = 197\,\mathrm{m\,s^{-1}}$).
+          (2) **Storm swell ($\lambda = 156\,\mathrm{m}$):** $kh = \dfrac{2\pi(4000)}{156} = 161 \gg 1$ (deep-water wave!). Thus $\tanh(161) = 1$, $v_{\mathrm{p}} = \sqrt{9.8 \times 156/(2\pi)} = 15.6\,\mathrm{m\,s^{-1}}$, $v_{\mathrm{g}} = 7.80\,\mathrm{m\,s^{-1}}$, $v_{\mathrm{g}}/v_{\mathrm{p}} = 0.500$.
+          (3) **Intermediate depth ($kh = 1.0$):** $\sinh(2.0) = (e^2 - e^{-2})/2 = 3.6269$, so $\dfrac{v_{\mathrm{g}}}{v_{\mathrm{p}}} = \dfrac{1}{2}\left(1 + \dfrac{2.0}{3.6269}\right) = \dfrac{1}{2}(1 + 0.5514) = 0.776$ (smoothly halfway between deep and shallow!).
       - kind: result
         text: >-
-          (a) Absent: $n = 3, 6, 9, \dots$; $f_{1,2,4,5} = 200, 400, 800, 1000\,\mathrm{Hz}$; $\langle P\rangle = 0$; (b) $v_{\mathrm{p}} = v_{\mathrm{g}} = 260\,\mathrm{m\,s^{-1}}$, $\Delta k = 3.33\,\mathrm{rad\,m^{-1}}$, $\tau \to \infty$; (c) $\omega''(20) = +0.312\,\mathrm{m^2\,s^{-1}}$, $\tau = 0.144\,\mathrm{s}$, shorter waves lead, and confined overtones sharpen above $n f_1$.
+          (a) $v_{\mathrm{g}}/v_{\mathrm{p}} = \tfrac12[1 + 2kh/\sinh(2kh)]$ ($\to 1$ shallow, $\to 1/2$ deep); (b) tsunami: $kh = 0.126$, $v_{\mathrm{p}} \approx v_{\mathrm{g}} \approx 198\,\mathrm{m\,s^{-1}}$, ratio $0.995$; swell: $kh = 161$, $v_{\mathrm{p}} = 15.6$, $v_{\mathrm{g}} = 7.80\,\mathrm{m\,s^{-1}}$, ratio $0.500$; $kh = 1.0$: ratio $0.776$.
 
 challenge:
   - id: W-13.1-c1
     stars: 1
-    objectives: [OBJ-13.1-1, OBJ-13.1-2, OBJ-13.1-5]
+    objectives: [OBJ-13.1-1, OBJ-13.1-3, OBJ-13.1-4]
     prompt: >-
-      **Stiff piano string dispersion and stretched octaves:** A real steel piano wire under tension $T$, linear mass density $\mu$, Young's modulus $E$, and cross-sectional area moment of inertia $I$ obeys the stiff-string wave equation $\mu\,\partial_t^2 y = T\,\partial_x^2 y - EI\,\partial_x^4 y$. Substituting $y \propto e^{\ii(kx - \omega t)}$ yields the dispersion relation
-      $$\omega^2(k) = v^2 k^2 + \gamma k^4, \qquad v \equiv \sqrt{\frac{T}{\mu}}, \qquad \gamma \equiv \frac{EI}{\mu}.$$
-      (a) Derive exact expressions for $v_{\mathrm{p}}(k)$, $v_{\mathrm{g}}(k)$, and the curvature $\omega''(k)$, proving that $v_{\mathrm{g}}(k) > v_{\mathrm{p}}(k) > v$ and $\omega''(k) > 0$ for every $k > 0$, and check both the flexible-string limit ($\gamma k^2 \ll v^2$) and the pure-flexural-bar limit ($\gamma k^2 \gg v^2$).
-      (b) Connect Chapter 11's standing modes to Chapter 13's dispersion: impose pinned boundary conditions ($k_n = n\pi/L$, $n = 1, 2, 3, \dots$) to derive the piano inharmonicity law
-      $$f_n = n f_1^{(0)}\sqrt{1 + B n^2}, \qquad B \equiv \frac{\pi^2 EI}{T L^2},$$
-      and verify by dimensional analysis that the inharmonicity coefficient $B$ is dimensionless.
-      (c) For a piano bass string with ideal fundamental $f_1^{(0)} = 55.0\,\mathrm{Hz}$ (A1) and $B = 4.0 \times 10^{-4}$, compute the actual frequencies $f_1$, $f_2$, and $f_{10}$, compute how many **cents** sharp $f_2$ lies above the mathematical octave $2f_1$ (and $f_{10}$ above $10f_1$), where $\Delta C \equiv 1200\log_2(f_{\mathrm{actual}}/f_{\mathrm{ideal}})$, and explain why master piano tuners deliberately **stretch** every octave wider than $2:1$!
+      A localized 1-D splash at $x = 0, t = 0$ on deep water ($\omega(k) = \sqrt{gk}$ for $k > 0$) excites a broadband spectrum $A(k)$, so the right-moving surface elevation for $x > 0, t > 0$ is given by the Fourier integral
+      $$\psi(x, t) = \frac{1}{2\pi}\int_{0}^{\infty} A(k)\,e^{\ii[kx - \omega(k)t]}\,\mathrm{d}k.$$
+      At late times, rapid oscillations of $e^{\ii\Phi(k)}$ ($\Phi(k) \equiv kx - \omega(k)t$) cancel everywhere except near the **stationary-phase wavenumber** $k^*(x, t)$ where $\Phi'(k^*) = 0$.
+      (a) Impose $\partial\Phi/\partial k = 0$ to derive $v_{\mathrm{g}}(k^*) = x/t$, solve explicitly for $k^*(x, t) = \dfrac{g t^2}{4x^2}$, and show that the local wavelength $\lambda(x, t) = 2\pi/k^*$ scales as $\lambda \propto x^2/t^2$ (explaining both why longer waves outrun shorter ones at fixed $t$, and why a stationary buoy at fixed $x$ sees long waves pass first followed by progressively shorter ripples).
+      (b) Expand $\Phi(k) \approx \Phi(k^*) + \tfrac12\Phi''(k^*)(k - k^*)^2$ around $k^*$ (computing $\Phi(k^*) = -\dfrac{g t^2}{4x}$ and $\Phi''(k^*) = -\omega''(k^*)t = +\dfrac{g^{1/2} t}{4(k^*)^{3/2}} > 0$) and evaluate the resulting Fresnel/Gaussian integral $\int_{-\infty}^{\infty} e^{\ii\beta u^2}\,\mathrm{d}u = \sqrt{\dfrac{\pi}{\beta}}\,e^{\ii\pi/4}$ ($\beta > 0$) to prove
+      $$\psi(x, t) \approx \frac{A(k^*)}{\sqrt{2\pi\,|\omega''(k^*)|\,t}}\,\exp\!\left[\ii\left(-\frac{g t^2}{4x} + \frac{\pi}{4}\right)\right].$$
+      (c) From this asymptotic field, prove that along any constant-group-velocity ray ($x/t = v_{\mathrm{g}}(k^*) = \mathrm{const}$), the amplitude envelope decays as $|\psi| \propto t^{-1/2}$, justify this $t^{-1/2}$ law physically from energy conservation in a spreading wavenumber slice $\Delta k$, and check that the phase $-g t^2/(4x)$ is dimensionless.
     answer: >-
-      (a) $v_{\mathrm{p}} = \sqrt{v^2 + \gamma k^2}$, $v_{\mathrm{g}} = \dfrac{v^2 + 2\gamma k^2}{\sqrt{v^2 + \gamma k^2}} > v_{\mathrm{p}}$, and $\omega''(k) = \dfrac{\gamma k(3v^2 + 2\gamma k^2)}{(v^2 + \gamma k^2)^{3/2}} > 0$ everywhere ($\to 3\gamma k/v$ for $\gamma k^2 \ll v^2$; $\to 2\sqrt{\gamma}$ for $\gamma k^2 \gg v^2$). (b) Substituting $k_n = n\pi/L$ yields $f_n = n f_1^{(0)}\sqrt{1 + B n^2}$ with dimensionless $B = \pi^2 EI/(T L^2)$. (c) $f_1 = 55.011\,\mathrm{Hz}$, $f_2 = 110.088\,\mathrm{Hz}$ ($+1.04\,\mathrm{cents}$ above $2f_1 = 110.022\,\mathrm{Hz}$), $f_{10} = 560.9\,\mathrm{Hz}$ ($+33.6\,\mathrm{cents}$ above $10f_1 = 550.1\,\mathrm{Hz}$); tuners stretch octaves upward so the upper note's fundamental matches the lower note's sharp second partial without harsh beats!
+      (a) $\Phi'(k^*) = x - \tfrac12\sqrt{g/k^*}\,t = 0 \implies k^*(x, t) = \dfrac{g t^2}{4x^2}$ and $\lambda(x, t) = \dfrac{8\pi x^2}{g t^2} \propto x^2/t^2$. (b) $\Phi(k^*) = -g t^2/(4x)$ and $\beta = \tfrac12|\omega''(k^*)|t$ yield $\psi(x, t) \approx \dfrac{A(k^*)}{\sqrt{2\pi|\omega''(k^*)|t}}\,e^{\ii[-g t^2/(4x) + \pi/4]}$. (c) Along fixed $x/t$ ($k^*$ constant), $|\psi| \propto t^{-1/2}$ because the energy in a spectral band $\Delta k$ spreads over a spatial slice $\Delta x = |\omega''(k^*)|\,t\,\Delta k \propto t$, keeping $|\psi|^2\Delta x$ constant; $[g t^2/x] = (\mathrm{m\,s^{-2}})(\mathrm{s^2})/\mathrm{m} = 1$.
     solution:
       - kind: law
         text: >-
-          Stiff-string dispersion $\omega(k) = k\sqrt{v^2 + \gamma k^2}$ ($k > 0$), with $v_{\mathrm{p}} = \omega/k$, $v_{\mathrm{g}} = \mathrm{d}\omega/\mathrm{d}k$, $\omega'' = \mathrm{d}v_{\mathrm{g}}/\mathrm{d}k$, and pinned-string wavenumbers $k_n = n\pi/L$.
+          Method of stationary phase: for $\psi(x, t) = \tfrac{1}{2\pi}\int A(k)\,e^{\ii\Phi(k)}\,\mathrm{d}k$ with $\Phi(k) = kx - \omega(k)t$, constructive interference concentrates around $k^*$ where $\Phi'(k^*) = 0$, evaluated by expanding $\Phi(k)$ to quadratic order around $k^*$ and using $\int_{-\infty}^{\infty} e^{\ii\beta u^2}\,\mathrm{d}u = \sqrt{\pi/\beta}\,e^{\ii\pi/4}$ ($\beta > 0$).
       - kind: manipulation
         text: >-
-          (a) **Exact phase velocity, group velocity, and curvature:**
-          $v_{\mathrm{p}}(k) = \dfrac{\omega(k)}{k} = \sqrt{v^2 + \gamma k^2} > v$.
-          Differentiating $\omega^2 = v^2 k^2 + \gamma k^4$ implicitly ($2\omega\,v_{\mathrm{g}} = 2v^2 k + 4\gamma k^3$):
-          $v_{\mathrm{g}}(k) = \dfrac{v^2 k + 2\gamma k^3}{\omega} = \dfrac{v^2 + 2\gamma k^2}{\sqrt{v^2 + \gamma k^2}} = v_{\mathrm{p}}(k)\,\dfrac{v^2 + 2\gamma k^2}{v^2 + \gamma k^2} > v_{\mathrm{p}}(k) > v$ for every $k > 0$!
-          Differentiating $v_{\mathrm{g}}(k) = (v^2 + 2\gamma k^2)(v^2 + \gamma k^2)^{-1/2}$ with respect to $k$:
-          $\omega''(k) = \dfrac{4\gamma k(v^2 + \gamma k^2) - (v^2 + 2\gamma k^2)(\gamma k)}{(v^2 + \gamma k^2)^{3/2}} = \dfrac{\gamma k(3v^2 + 2\gamma k^2)}{(v^2 + \gamma k^2)^{3/2}} > 0$ strictly for all $k > 0$!
-          (b) **Quantized modes on a pinned string ($k_n = n\pi/L$):**
-          $\omega_n = k_n\sqrt{v^2 + \gamma k_n^2} = \left(\dfrac{n\pi v}{L}\right)\sqrt{1 + \dfrac{\gamma\pi^2}{v^2 L^2}\,n^2} = n\omega_1^{(0)}\sqrt{1 + B n^2}$,
-          where $\omega_1^{(0)} \equiv \pi v/L$ ($f_1^{(0)} = v/(2L)$) and $B \equiv \dfrac{\gamma\pi^2}{v^2 L^2} = \dfrac{(EI/\mu)\pi^2}{(T/\mu)L^2} = \dfrac{\pi^2 EI}{T L^2}$. Dividing by $2\pi$ gives $f_n = n f_1^{(0)}\sqrt{1 + B n^2}$.
-      - kind: limit
-        text: >-
-          - **Flexible-string limit ($\gamma k^2 \ll v^2$):** $\omega(k) \approx v k + \dfrac{\gamma}{2v}k^3$, $v_{\mathrm{p}}, v_{\mathrm{g}} \to v$, and $\omega''(k) \to \dfrac{3\gamma k}{v} \to 0$ (recovering Chapter 11's exact harmonic ladder $f_n = n f_1^{(0)}$!).
-          - **Pure-flexural-bar limit ($\gamma k^2 \gg v^2$, e.g. a xylophone bar or tuning fork with $T = 0$):** $\omega(k) \approx \sqrt{\gamma}\,k^2$, $v_{\mathrm{p}} \approx \sqrt{\gamma}\,k$, $v_{\mathrm{g}} \approx 2\sqrt{\gamma}\,k = 2v_{\mathrm{p}}$, and $\omega''(k) \to 2\sqrt{\gamma}$ (pure quadratic dispersion, with overtones climbing quadratically — exact $n^2$ for pinned ends!).
-      - kind: units
-        text: >-
-          $[E] = \mathrm{N\,m^{-2}}$, $[I] = \mathrm{m^4}$, $[T] = \mathrm{N}$, $[L^2] = \mathrm{m^2}$, so $[B] = \left[\dfrac{\pi^2 EI}{T L^2}\right] = \dfrac{(\mathrm{N\,m^{-2}})(\mathrm{m^4})}{(\mathrm{N})(\mathrm{m^2})} = 1$ (strictly dimensionless!).
-      - kind: substitution
-        text: >-
-          (c) With $f_1^{(0)} = 55.0\,\mathrm{Hz}$ and $B = 4.0 \times 10^{-4}$:
-          - $f_1 = 55.0\sqrt{1 + 0.0004} = 55.0(1.000200) = 55.011\,\mathrm{Hz}$;
-          - $f_2 = 110.0\sqrt{1 + 4(0.0004)} = 110.0\sqrt{1.0016} = 110.0(1.000800) = 110.088\,\mathrm{Hz}$;
-          - Ideal octave $2f_1 = 110.022\,\mathrm{Hz}$, giving ratio $f_2/(2f_1) = \sqrt{1.0016/1.0004} = 1.000600 \implies \Delta C_2 = 1200\log_2(1.000600) = +1.04\,\mathrm{cents}$ sharp!
-          - $f_{10} = 550.0\sqrt{1 + 100(0.0004)} = 550.0\sqrt{1.04} = 560.89 \approx 560.9\,\mathrm{Hz}$ vs $10f_1 = 550.11\,\mathrm{Hz}$, giving ratio $1.01960 \implies \Delta C_{10} = 1200\log_2(1.01960) = +33.6\,\mathrm{cents}$ sharp (a full third of a semitone above the ideal 10th harmonic!).
+          (a) **Stationary-phase wavenumber and local wavelength:**
+          For $\omega(k) = g^{1/2}k^{1/2}$:
+          $\Phi'(k) = x - \omega'(k)t = x - \dfrac{1}{2}\sqrt{\dfrac{g}{k}}\,t = 0 \implies v_{\mathrm{g}}(k^*) = \dfrac{1}{2}\sqrt{\dfrac{g}{k^*}} = \dfrac{x}{t}$.
+          Squaring and solving for $k^*$:
+          $\dfrac{g}{4k^*} = \dfrac{x^2}{t^2} \implies k^*(x, t) = \dfrac{g t^2}{4 x^2}$.
+          Therefore the local wavelength at $(x, t)$ is:
+          $\lambda(x, t) = \dfrac{2\pi}{k^*(x, t)} = \dfrac{8\pi x^2}{g t^2} \propto \dfrac{x^2}{t^2}$.
+          (b) **Gaussian stationary-phase integral:**
+          Evaluate $\Phi(k^*)$:
+          $\Phi(k^*) = k^* x - \sqrt{g k^*}\,t = \dfrac{g t^2}{4x} - \sqrt{g\cdot\dfrac{g t^2}{4x^2}}\,t = \dfrac{g t^2}{4x} - \dfrac{g t^2}{2x} = -\dfrac{g t^2}{4x}$.
+          (Self-consistency check: $\partial\Phi/\partial x = +g t^2/(4x^2) = k^*$ and $-\partial\Phi/\partial t = +g t/(2x) = \sqrt{g k^*} = \omega(k^*)$!)
+          Differentiating $\omega'(k) = \tfrac12 g^{1/2}k^{-1/2}$ again:
+          $\omega''(k) = -\dfrac{1}{4}g^{1/2}k^{-3/2} < 0 \implies \Phi''(k^*) = -\omega''(k^*)t = +|\omega''(k^*)|t = \dfrac{g^{1/2} t}{4(k^*)^{3/2}} > 0$.
+          Expanding $\Phi(k) \approx \Phi(k^*) + \beta(k - k^*)^2$ with $\beta \equiv \dfrac{1}{2}|\omega''(k^*)|t > 0$, pulling the slowly varying $A(k^*)$ outside, and extending $u = k - k^*$ to $(-\infty, \infty)$:
+          $\psi(x, t) \approx \dfrac{A(k^*)}{2\pi}\,e^{\ii\Phi(k^*)}\int_{-\infty}^{\infty} e^{\ii\beta u^2}\,\mathrm{d}u = \dfrac{A(k^*)}{2\pi}\,e^{\ii\Phi(k^*)}\sqrt{\dfrac{\pi}{\beta}}\,e^{\ii\pi/4}$.
+          Substituting $\beta = \tfrac12|\omega''(k^*)|t$ gives $\dfrac{1}{2\pi}\sqrt{\dfrac{2\pi}{|\omega''(k^*)|t}} = \dfrac{1}{\sqrt{2\pi|\omega''(k^*)|t}}$, proving:
+          $\psi(x, t) \approx \dfrac{A(k^*)}{\sqrt{2\pi\,|\omega''(k^*)|\,t}}\,\exp\!\left[\ii\left(-\dfrac{g t^2}{4x} + \dfrac{\pi}{4}\right)\right]$.
       - kind: reasoning
         text: >-
-          **Why piano tuners stretch octaves:** When you strike A1 and A2 together, your ear hears A2's fundamental right next to A1's second partial $f_2$. If A2 were tuned strictly to the mathematical $2f_1 = 110.02\,\mathrm{Hz}$, it would beat against A1's stiff-string partial at $110.09\,\mathrm{Hz}$ (and its higher partials would clash even more!). To eliminate beats and keep chords pure, tuners match A2's fundamental to A1's sharp $f_2$ — stretching every octave slightly wider than $2:1$ (creating the famous Railsback curve across the keyboard's 88 keys)!
+          (c) **Physical meaning of $\lambda \propto x^2/t^2$ and $t^{-1/2}$ decay:**
+          - At a fixed snapshot $t$, $\lambda \propto x^2$ increases quadratically with distance from the splash: long waves (faster $v_{\mathrm{g}}$) lead the front while short ripples lag near the origin. At a fixed buoy $x$, $\lambda \propto 1/t^2$ shrinks over time: long swells arrive first, followed by progressively shorter ripples!
+          - Follow a ray of fixed group velocity $x/t = v_{\mathrm{g}}(k^*) = \mathrm{const}$: $k^*$, $A(k^*)$, and $|\omega''(k^*)|$ are all constant along the ray, leaving $|\psi(x, t)| \propto t^{-1/2}$! Why? A narrow spectral slice $\Delta k$ around $k^*$ spans group velocities $\Delta v_{\mathrm{g}} = |\mathrm{d}v_{\mathrm{g}}/\mathrm{d}k|\,\Delta k = |\omega''(k^*)|\,\Delta k$, so by time $t$ its energy has spread over a spatial length $\Delta x = |\omega''(k^*)|\,t\,\Delta k \propto t$. Conserving wave energy $|\psi|^2\Delta x = \mathrm{const}$ forces $|\psi|^2 \propto t^{-1} \implies |\psi| \propto t^{-1/2}$!
+      - kind: units
+        text: >-
+          Phase check: $\left[\dfrac{g t^2}{4x}\right] = \dfrac{(\mathrm{m\,s^{-2}})(\mathrm{s^2})}{\mathrm{m}} = 1$ (dimensionless); wavenumber check: $\left[\dfrac{g t^2}{4x^2}\right] = \mathrm{m^{-1}} = [k]$; amplitude denominator check: $[|\omega''|t] = (\mathrm{m^2\,s^{-1}})(\mathrm{s}) = \mathrm{m^2} \implies [\sqrt{|\omega''|t}] = \mathrm{m}$, matching $[A(k)]/[\psi] = \mathrm{m}$!
       - kind: result
         text: >-
-          (a) $v_{\mathrm{p}} = \sqrt{v^2 + \gamma k^2}$, $v_{\mathrm{g}} = (v^2 + 2\gamma k^2)/\sqrt{v^2 + \gamma k^2} > v_{\mathrm{p}}$, $\omega'' = \gamma k(3v^2 + 2\gamma k^2)/(v^2 + \gamma k^2)^{3/2} > 0$; (b) $f_n = n f_1^{(0)}\sqrt{1 + B n^2}$ ($B = \pi^2 EI/(T L^2)$ dimensionless); (c) $f_1 = 55.01\,\mathrm{Hz}$, $f_2 = 110.09\,\mathrm{Hz}$ ($+1.04\,\mathrm{cents}$), $f_{10} = 560.9\,\mathrm{Hz}$ ($+33.6\,\mathrm{cents}$), explaining why piano tuners stretch octaves.
+          (a) $k^*(x, t) = g t^2/(4x^2)$, $\lambda(x, t) = 8\pi x^2/(g t^2) \propto x^2/t^2$; (b) $\psi(x, t) \approx \dfrac{A(k^*)}{\sqrt{2\pi|\omega''(k^*)|t}}\,e^{\ii[-g t^2/(4x) + \pi/4]}$; (c) $|\psi| \propto t^{-1/2}$ along constant $x/t$ rays directly reflects energy conservation $|\psi|^2\Delta x = \mathrm{const}$ with $\Delta x \propto t$.
     source:
       name: 'MIT 8.03SC Physics III: Vibrations and Waves (OpenCourseWare)'
       year: 2016
-      problem: 'Unit II, Lecture 11 & Problem Set 6: Dispersion on a Stiff String and Piano Inharmonicity'
+      problem: 'Unit II, Lecture 11 & Problem Set 6: Dispersive Wave Packets and the Method of Stationary Phase on Deep Water'
       url: 'https://ocw.mit.edu/courses/8-03sc-physics-iii-vibrations-and-waves-fall-2016/'
       verified: '2026-12-04'
       adapted: true
 
   - id: W-13.1-c2
     stars: 2
-    objectives: [OBJ-13.1-2, OBJ-13.1-4, OBJ-13.1-5]
+    objectives: [OBJ-13.1-1, OBJ-13.1-3, OBJ-13.1-5]
     prompt: >-
-      **Pre-chirped Gaussian pulse compression and temporal focusing:** Can a dispersive medium actually **compress** a wave packet instead of spreading it? Launch a negatively pre-chirped Gaussian packet at $t = 0$,
-      $$\psi(x, 0) = A_0 \exp\!\left(-\frac{x^2}{4\sigma_0^2} - \ii\frac{C\,x^2}{4\sigma_0^2}\right) e^{\ii k_0 x} = A_0 \exp\!\left(-\frac{1 + \ii C}{4\sigma_0^2}\,x^2\right) e^{\ii k_0 x},$$
-      with dimensionless chirp parameter $C > 0$, into a lossless medium with **positive** dispersion curvature $\omega''(k_0) > 0$ ($\tau \equiv 2\sigma_0^2/\omega''(k_0) > 0$).
-      (a) Compute the initial local wavenumber $k_{\mathrm{loc}}(x, 0) = \partial\Phi/\partial x$ to explain physically why fast components start at the rear ($x < 0$) and slow components at the front ($x > 0$), and take the Fourier transform $A(k) = \int_{-\infty}^{\infty} \psi(x, 0)\,e^{-\ii k x}\,\mathrm{d}x$ to prove that the initial wavenumber bandwidth is $\Delta k = \dfrac{\sqrt{1 + C^2}}{2\sigma_0}$ (wider by $\sqrt{1 + C^2}$ than an unchirped packet of the same $\sigma_0$!).
-      (b) Propagate $A(k)$ by $\exp\!\left[-\ii(\omega_0 + v_{\mathrm{g}}\kappa + \tfrac12\omega''\kappa^2)t\right]$ ($\kappa = k - k_0$) and invert the Gaussian integral to prove the exact width evolution law
-      $$\sigma(t)^2 = \sigma_0^2\left[\left(1 - C\,\frac{t}{\tau}\right)^2 + \left(\frac{t}{\tau}\right)^2\right].$$
-      (c) Minimize $\sigma(t)^2$ with respect to $t$ to derive the exact **focal time** $t_{\mathrm{focus}} = \dfrac{C}{1 + C^2}\,\tau$ and the compressed **minimum waist** $\sigma_{\min} = \dfrac{\sigma_0}{\sqrt{1 + C^2}}$ — proving that at $t = t_{\mathrm{focus}}$ the chirp vanishes and the pulse saturates the Fourier bandwidth limit $\sigma_{\min}\,\Delta k = \tfrac12$! Check the limits $C \to 0$ and $C < 0$, and evaluate $t_{\mathrm{focus}}$, $\sigma_{\min}$, and the peak intensity boost $I_{\max}(t_{\mathrm{focus}})/I_0$ for $C = 3.0$, $\sigma_0 = 2.0\,\mathrm{m}$, and $\omega''(k_0) = +0.80\,\mathrm{m^2\,s^{-1}}$ ($\tau = 10.0\,\mathrm{s}$).
+      In quantum mechanics, a free particle of mass $m$, momentum $p = \hbar k$, and energy $E = \hbar\omega$ is described by a localized de Broglie matter-wave packet.
+      (a) **Non-relativistic Schrödinger matter wave:** From $E = p^2/(2m)$, write the dispersion relation $\omega(k) = \dfrac{\hbar k^2}{2m}$, compute $v_{\mathrm{p}}$ and $v_{\mathrm{g}}$, and prove that $v_{\mathrm{g}} = \dfrac{p}{m} = v_{\mathrm{particle}} = 2v_{\mathrm{p}}$ — showing why the particle's velocity matches the **group** velocity, not the phase velocity.
+      (b) **Relativistic de Broglie wave:** From Einstein's energy–momentum relation $E^2 = (mc^2)^2 + (pc)^2$, derive the Klein–Gordon dispersion relation $\omega^2 = \omega_C^2 + c^2 k^2$ (defining the Compton angular frequency $\omega_C \equiv mc^2/\hbar$ — the exact mathematical twin of the plasma/waveguide dispersion relation!). Using $E = \gamma mc^2$ and $p = \gamma mv$, prove that $v_{\mathrm{g}} = v < c$, $v_{\mathrm{p}} = \dfrac{c^2}{v} > c$, and $v_{\mathrm{p}}\,v_{\mathrm{g}} = c^2$ identically.
+      (c) **Two limit checks and a numerical check:** (1) Take the non-relativistic limit $ck \ll \omega_C$ ($v \ll c$) of $\omega(k) = \sqrt{\omega_C^2 + c^2 k^2}$ and resolve the startling puzzle of why $v_{\mathrm{g}}$ agrees seamlessly with part (a) while the relativistic $v_{\mathrm{p}} = c^2/v \to \infty$ disagrees completely with the Schrödinger $v_{\mathrm{p}} = v/2$! (2) Take the massless limit $m \to 0$ (photons). (3) Compute $v_{\mathrm{g}}$ and $v_{\mathrm{p}}$ (in multiples of $c$ and in $\mathrm{m\,s^{-1}}$) for a relativistic electron travelling at $v = 0.60\,c$.
     answer: >-
-      (a) $k_{\mathrm{loc}}(x, 0) = k_0 - C x/(2\sigma_0^2)$ puts higher-$k$ (faster) waves at the rear ($x < 0$) to catch up to lower-$k$ (slower) waves at the front ($x > 0$); $A(k_0 + \kappa) \propto \exp[-\sigma_0^2\kappa^2/(1 + \ii C)]$ gives $\Delta k = \sqrt{1 + C^2}/(2\sigma_0)$. (b) $\alpha(t) = \sigma_0^2[(1 + \ii C)^{-1} + \ii t/\tau]$ yields $\operatorname{Re}[1/\alpha(t)] = \sigma_0^{-2}[(1 - C t/\tau)^2 + (t/\tau)^2]^{-1} \implies \sigma(t)^2 = \sigma_0^2[(1 - C t/\tau)^2 + (t/\tau)^2]$. (c) $t_{\mathrm{focus}} = \dfrac{C}{1 + C^2}\tau$ and $\sigma_{\min} = \dfrac{\sigma_0}{\sqrt{1 + C^2}}$ ($\sigma_{\min}\Delta k = \tfrac12$, zero chirp!); $C \to 0$ recovers $\sigma_0\sqrt{1 + (t/\tau)^2}$ while $C < 0$ spreads faster ($t_{\mathrm{focus}} < 0$); for $C = 3.0, \sigma_0 = 2.0\,\mathrm{m}, \tau = 10.0\,\mathrm{s}$: $t_{\mathrm{focus}} = 3.00\,\mathrm{s}$, $\sigma_{\min} = 0.632\,\mathrm{m}$, and peak intensity jumps by $\sqrt{10} = 3.16\times$!
+      (a) $\omega = \hbar k^2/(2m) \implies v_{\mathrm{p}} = \hbar k/(2m) = v_{\mathrm{particle}}/2$ and $v_{\mathrm{g}} = \hbar k/m = p/m = v_{\mathrm{particle}} = 2v_{\mathrm{p}}$. (b) $\omega^2 = (mc^2/\hbar)^2 + c^2 k^2 \implies v_{\mathrm{g}} = c^2 k/\omega = pc^2/E = v < c$, $v_{\mathrm{p}} = \omega/k = E/p = c^2/v > c$, and $v_{\mathrm{p}} v_{\mathrm{g}} = c^2$. (c) Expanding $\omega \approx mc^2/\hbar + \hbar k^2/(2m)$ shows Schrödinger subtracts the constant rest-energy frequency $\omega_C = mc^2/\hbar$, which shifts $v_{\mathrm{p}} = \omega/k$ dramatically while leaving $v_{\mathrm{g}} = \mathrm{d}\omega/\mathrm{d}k$ completely invariant! Massless $m \to 0$ gives $\omega = ck$, $v_{\mathrm{p}} = v_{\mathrm{g}} = c$; at $v = 0.60\,c$, $v_{\mathrm{g}} = 0.60\,c = 1.80 \times 10^8\,\mathrm{m\,s^{-1}}$ and $v_{\mathrm{p}} = \tfrac53 c \approx 1.667\,c = 5.00 \times 10^8\,\mathrm{m\,s^{-1}}$.
     solution:
       - kind: law
         text: >-
-          Fourier pair for complex Gaussians: $\int_{-\infty}^{\infty} e^{-\gamma u^2 + \ii u w}\,\mathrm{d}u = \sqrt{\dfrac{\pi}{\gamma}}\exp\!\left(-\dfrac{w^2}{4\gamma}\right)$ ($\operatorname{Re}\gamma > 0$), plus quadratic spectral propagation $A(k, t) = A(k, 0)\exp\!\left[-\ii(\omega_0 + v_{\mathrm{g}}\kappa + \tfrac12\omega''\kappa^2)t\right]$.
+          de Broglie–Planck relations $E = \hbar\omega$ and $p = \hbar k$, paired with $v_{\mathrm{p}} = \omega/k = E/p$ and $v_{\mathrm{g}} = \mathrm{d}\omega/\mathrm{d}k = \mathrm{d}E/\mathrm{d}p$.
       - kind: manipulation
         text: >-
-          (a) **Initial chirp and widened spectrum:**
-          The initial phase is $\Phi(x, 0) = k_0 x - \dfrac{C x^2}{4\sigma_0^2}$, so $k_{\mathrm{loc}}(x, 0) = \dfrac{\partial\Phi}{\partial x} = k_0 - \dfrac{C}{2\sigma_0^2}\,x$. For $C > 0$, $k_{\mathrm{loc}} > k_0$ at the rear ($x < 0$) and $k_{\mathrm{loc}} < k_0$ at the front ($x > 0$): since $\omega'' > 0$ makes larger-$k$ components faster, the rear overtakes the front, compressing the packet!
-          Taking the forward Fourier transform with $\gamma_0 \equiv \dfrac{1 + \ii C}{4\sigma_0^2}$ and $\kappa = k - k_0$:
-          $A(k_0 + \kappa) = A_0\int_{-\infty}^{\infty} e^{-\gamma_0 x^2 - \ii\kappa x}\,\mathrm{d}x = A_0\sqrt{\dfrac{\pi}{\gamma_0}}\exp\!\left(-\dfrac{\kappa^2}{4\gamma_0}\right) = A_0\sqrt{\dfrac{\pi}{\gamma_0}}\exp\!\left(-\dfrac{\sigma_0^2}{1 + \ii C}\,\kappa^2\right)$.
-          Since $\operatorname{Re}\!\left[\dfrac{\sigma_0^2}{1 + \ii C}\right] = \dfrac{\sigma_0^2}{1 + C^2}$, the spectral intensity is $|A(k_0 + \kappa)|^2 \propto \exp\!\left(-\dfrac{2\sigma_0^2}{1 + C^2}\,\kappa^2\right) = \exp\!\left(-\dfrac{\kappa^2}{2(\Delta k)^2}\right)$, giving:
-          $\Delta k = \dfrac{\sqrt{1 + C^2}}{2\sigma_0}$!
-          (b) **Exact width evolution:**
-          Multiplying $A(k_0 + \kappa)$ by $e^{-\ii[\omega_0 + v_{\mathrm{g}}\kappa + \frac12\omega''\kappa^2]t}$ replaces $\dfrac{\sigma_0^2}{1 + \ii C}$ by:
-          $\alpha(t) \equiv \dfrac{\sigma_0^2}{1 + \ii C} + \dfrac{\ii}{2}\omega'' t = \sigma_0^2\left(\dfrac{1}{1 + \ii C} + \ii\dfrac{t}{\tau}\right) = \sigma_0^2\,\dfrac{(1 - C t/\tau) + \ii(t/\tau)}{1 + \ii C}$.
-          Inverting the Fourier transform yields $\psi(x, t) \propto \exp\!\left(-\dfrac{\xi^2}{4\alpha(t)}\right)$ ($\xi = x - v_{\mathrm{g}} t$), so $|\psi(x, t)|^2 \propto \exp\!\left(-\dfrac{1}{2}\operatorname{Re}\!\left[\dfrac{1}{\alpha(t)}\right]\xi^2\right)$, meaning $\dfrac{1}{\sigma(t)^2} = \operatorname{Re}\!\left[\dfrac{1}{\alpha(t)}\right]$.
-          Computing $1/\alpha(t)$ by rationalizing the denominator:
-          $\dfrac{1}{\alpha(t)} = \dfrac{1}{\sigma_0^2}\cdot\dfrac{1 + \ii C}{(1 - C t/\tau) + \ii(t/\tau)} = \dfrac{(1 + \ii C)\left[(1 - C t/\tau) - \ii(t/\tau)\right]}{\sigma_0^2\left[(1 - C t/\tau)^2 + (t/\tau)^2\right]} = \dfrac{1 + \ii\left[C - (1 + C^2)(t/\tau)\right]}{\sigma_0^2\left[(1 - C t/\tau)^2 + (t/\tau)^2\right]}$.
-          Notice how the $C t/\tau$ terms cancel identically in the real part to leave $1$! Reading off the real part immediately proves:
-          $\sigma(t)^2 = \sigma_0^2\left[\left(1 - C\,\dfrac{t}{\tau}\right)^2 + \left(\dfrac{t}{\tau}\right)^2\right]$.
-          (c) **Focal time and minimum waist:**
-          Writing $u \equiv t/\tau$, minimize $f(u) = (1 - C u)^2 + u^2 = 1 - 2Cu + (1 + C^2)u^2$:
-          $f'(u) = -2C + 2(1 + C^2)u = 0 \implies u_{\mathrm{focus}} = \dfrac{C}{1 + C^2} \implies t_{\mathrm{focus}} = \dfrac{C}{1 + C^2}\,\tau$.
-          At $u = u_{\mathrm{focus}}$, $f(u_{\mathrm{focus}}) = 1 - \dfrac{C^2}{1 + C^2} = \dfrac{1}{1 + C^2}$, giving the minimum compressed waist:
-          $\sigma_{\min} = \dfrac{\sigma_0}{\sqrt{1 + C^2}}$.
-          Simultaneously, the imaginary part of $1/\alpha(t)$ is proportional to $C - (1 + C^2)u_{\mathrm{focus}} = 0$: the chirp vanishes **identically** at $t_{\mathrm{focus}}$, and $\sigma_{\min}\,\Delta k = \left(\dfrac{\sigma_0}{\sqrt{1 + C^2}}\right)\left(\dfrac{\sqrt{1 + C^2}}{2\sigma_0}\right) = \dfrac{1}{2}$ — the exact transform-limited minimum allowed by the conserved spectrum!
+          (a) **Non-relativistic Schrödinger free particle:**
+          Substituting $E = \hbar\omega$ and $p = \hbar k$ into $E = \dfrac{p^2}{2m}$ gives:
+          $\omega(k) = \dfrac{\hbar k^2}{2m}$.
+          Hence:
+          $v_{\mathrm{p}} = \dfrac{\omega}{k} = \dfrac{\hbar k}{2m} = \dfrac{p}{2m} = \dfrac{1}{2}v_{\mathrm{particle}}$,
+          $v_{\mathrm{g}} = \dfrac{\mathrm{d}\omega}{\mathrm{d}k} = \dfrac{\hbar k}{m} = \dfrac{p}{m} = v_{\mathrm{particle}} = 2v_{\mathrm{p}}$.
+          Because a localized particle is represented by a wave packet whose probability density $|\psi(x, t)|^2$ moves with the envelope, the physical particle moves at $v_{\mathrm{g}} = p/m$, **not** $v_{\mathrm{p}} = p/(2m)$!
+          (b) **Relativistic de Broglie wave:**
+          Substituting $E = \hbar\omega$ and $p = \hbar k$ into $E^2 = (mc^2)^2 + (pc)^2$ and dividing by $\hbar^2$:
+          $\omega^2 = \left(\dfrac{mc^2}{\hbar}\right)^2 + c^2 k^2 = \omega_C^2 + c^2 k^2$,
+          with $\omega_C \equiv mc^2/\hbar$.
+          Differentiating $2\omega\,\mathrm{d}\omega = 2c^2 k\,\mathrm{d}k$ gives:
+          $v_{\mathrm{g}} = \dfrac{\mathrm{d}\omega}{\mathrm{d}k} = \dfrac{c^2 k}{\omega} = \dfrac{p c^2}{E} = \dfrac{(\gamma mv)c^2}{\gamma m c^2} = v < c$,
+          while the phase velocity is:
+          $v_{\mathrm{p}} = \dfrac{\omega}{k} = \dfrac{E}{p} = \dfrac{\gamma m c^2}{\gamma m v} = \dfrac{c^2}{v} > c$.
+          Multiplying gives $v_{\mathrm{p}}\,v_{\mathrm{g}} = (c^2/v)(v) = c^2$ identically! Just as in a plasma or hollow waveguide, the superluminal phase crests ($v_{\mathrm{p}} > c$) carry no matter or information; the particle packet itself travels at $v_{\mathrm{g}} = v < c$.
       - kind: limit
         text: >-
-          - **Unchirped limit ($C \to 0$):** $t_{\mathrm{focus}} \to 0$, $\sigma_{\min} \to \sigma_0$, and $\sigma(t)^2 \to \sigma_0^2[1 + (t/\tau)^2]$, recovering our standard unchirped spreading law identically!
-          - **Wrong-sign chirp ($C < 0$ with $\omega'' > 0$):** $1 - C t/\tau = 1 + |C|t/\tau > 1$ for all $t > 0$ ($t_{\mathrm{focus}} < 0$ lies in the past!): fast components start at the front and slow components at the rear, so the packet spreads **strictly faster** than an unchirped pulse from $t = 0$ onward!
+          (c) **Limit (1) Non-relativistic limit ($ck \ll \omega_C$, i.e. $v \ll c$):**
+          Expanding $\omega(k) = \omega_C\sqrt{1 + (ck/\omega_C)^2}$ to quadratic order:
+          $\omega(k) \approx \omega_C\left[1 + \dfrac{1}{2}\left(\dfrac{ck}{\omega_C}\right)^2\right] = \omega_C + \dfrac{c^2 k^2}{2\omega_C} = \dfrac{mc^2}{\hbar} + \dfrac{\hbar k^2}{2m}$.
+          Differentiating with respect to $k$ kills the constant rest-energy offset $\omega_C = mc^2/\hbar$, yielding $v_{\mathrm{g}} = \hbar k/m = v$ — matching Schrödinger identically! By contrast, $v_{\mathrm{p}} = \omega/k \approx \dfrac{mc^2}{\hbar k} + \dfrac{\hbar k}{2m} \approx \dfrac{c^2}{v} \to \infty$ includes $\omega_C/k$, whereas the non-relativistic Schrödinger equation sets the zero of energy at $E_0 = mc^2$ (shifting $\omega \to \omega - \omega_C$). That additive energy shift is physically unobservable in $|\psi|^2$ and leaves $v_{\mathrm{g}} = \mathrm{d}\omega/\mathrm{d}k$ invariant, while radically changing $v_{\mathrm{p}} = \omega/k$ — proving once again that **$v_{\mathrm{g}}$, not $v_{\mathrm{p}}$, is the physical particle velocity**!
+          **Limit (2) Massless limit ($m \to 0$, photons):** $\omega_C = mc^2/\hbar \to 0$, collapsing $\omega^2 = c^2 k^2 \implies \omega = ck$, so $v_{\mathrm{p}} = v_{\mathrm{g}} = c$ (nondispersive vacuum light!).
       - kind: substitution
         text: >-
-          For $C = 3.0$, $\sigma_0 = 2.0\,\mathrm{m}$, and $\omega''(k_0) = +0.80\,\mathrm{m^2\,s^{-1}}$ ($\tau = 2(2.0)^2/0.80 = 10.0\,\mathrm{s}$, $1 + C^2 = 10$):
-          - $t_{\mathrm{focus}} = \dfrac{3.0}{10}(10.0\,\mathrm{s}) = 3.00\,\mathrm{s}$;
-          - $\sigma_{\min} = \dfrac{2.0\,\mathrm{m}}{\sqrt{10}} = 0.632\,\mathrm{m}$ (compressed more than $3\times$ narrower than at launch!);
-          - By norm conservation $I_{\max}(t)\,\sigma(t) = I_0\,\sigma_0$, peak intensity **increases** at the focus by $\dfrac{I_{\max}(t_{\mathrm{focus}})}{I_0} = \dfrac{\sigma_0}{\sigma_{\min}} = \sqrt{10} \approx 3.16$ (peak amplitude boosted by $10^{1/4} = 1.78\times$)!
-      - kind: reasoning
-        text: >-
-          This exact mechanism drives both **optical-fiber pre-chirp compensation** (launching pre-chirped bits that focus to minimum width right at the receiver!) and **chirped-pulse amplification (CPA, 2018 Nobel Prize in Physics)** — where an ultrafast laser pulse is first stretched by a dispersive grating so it can be amplified safely without destroying the gain crystal, then sent through an opposite-sign dispersive compressor to collapse back to a femtosecond peak of petawatt intensity!
+          (3) **Relativistic electron at $v = 0.60\,c$ ($c = 3.00 \times 10^8\,\mathrm{m\,s^{-1}}$):**
+          $v_{\mathrm{g}} = v = 0.60\,c = 1.80 \times 10^8\,\mathrm{m\,s^{-1}} < c$;
+          $v_{\mathrm{p}} = \dfrac{c^2}{v} = \dfrac{c}{0.60} = \dfrac{5}{3}c \approx 1.667\,c = 5.00 \times 10^8\,\mathrm{m\,s^{-1}} > c$.
+          Check: $v_{\mathrm{p}}\,v_{\mathrm{g}} = \left(\dfrac{5}{3}c\right)\left(\dfrac{3}{5}c\right) = c^2$!
       - kind: result
         text: >-
-          (a) $k_{\mathrm{loc}}(x, 0) = k_0 - C x/(2\sigma_0^2)$, $\Delta k = \sqrt{1 + C^2}/(2\sigma_0)$; (b) $\sigma(t)^2 = \sigma_0^2[(1 - C t/\tau)^2 + (t/\tau)^2]$; (c) $t_{\mathrm{focus}} = \dfrac{C}{1 + C^2}\tau$, $\sigma_{\min} = \dfrac{\sigma_0}{\sqrt{1 + C^2}}$ ($\sigma_{\min}\Delta k = \tfrac12$, zero chirp); for $C = 3, \sigma_0 = 2.0\,\mathrm{m}, \tau = 10.0\,\mathrm{s}$: $t_{\mathrm{focus}} = 3.00\,\mathrm{s}$, $\sigma_{\min} = 0.632\,\mathrm{m}$, intensity boost $3.16\times$.
+          (a) Schrödinger: $v_{\mathrm{g}} = p/m = v_{\mathrm{particle}} = 2v_{\mathrm{p}}$; (b) Relativistic: $\omega^2 = (mc^2/\hbar)^2 + c^2 k^2 \implies v_{\mathrm{g}} = v < c$, $v_{\mathrm{p}} = c^2/v > c$, $v_{\mathrm{p}} v_{\mathrm{g}} = c^2$; (c) subtracting $mc^2/\hbar$ changes $v_{\mathrm{p}}$ ($c^2/v \to v/2$) while keeping $v_{\mathrm{g}} = v$ invariant; $m \to 0$ gives $v_{\mathrm{p}} = v_{\mathrm{g}} = c$; at $v = 0.60\,c$, $v_{\mathrm{g}} = 0.60\,c = 1.80 \times 10^8\,\mathrm{m\,s^{-1}}$ and $v_{\mathrm{p}} = 1.667\,c = 5.00 \times 10^8\,\mathrm{m\,s^{-1}}$.
     source:
       name: 'MIT 8.03SC Physics III: Vibrations and Waves (OpenCourseWare)'
       year: 2016
-      problem: 'Unit II, Lecture 11 & Problem Set 6: Chirped Gaussian Wave Packets and Dispersive Pulse Compression'
+      problem: 'Unit II, Lecture 11 & Problem Set 6: Phase and Group Velocities of Non-Relativistic and Relativistic de Broglie Matter Waves'
       url: 'https://ocw.mit.edu/courses/8-03sc-physics-iii-vibrations-and-waves-fall-2016/'
       verified: '2026-12-04'
       adapted: true

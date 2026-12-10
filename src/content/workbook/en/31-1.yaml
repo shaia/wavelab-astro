@@ -1,0 +1,449 @@
+# Lesson 31.1 workbook (Maxwell's equations and the electromagnetic wave).
+# Practice items adapt WaveLab's problem set (plans/part-05-em-waves.md §5.1);
+# challenge problems are adapted from MIT 8.03SC Physics III: Vibrations and Waves (OCW, Fall 2016).
+# Ids, levels, qualitative flags, objectives and solution step kinds match the Hebrew workbook identically.
+lang: en
+lesson: '31.1'
+practice:
+  - id: W-31.1-01
+    level: basic
+    qualitative: true
+    objectives: [OBJ-31.1-1]
+    prompt: >-
+      In the lesson we derived the vacuum wave equation for $\mathbf{E}$ by taking the curl of Faraday's law. Now carry out the twin derivation for the magnetic field $\mathbf{B}$:
+      (a) Take the curl of the vacuum Ampère–Maxwell law $\nabla\times\mathbf{B} = \mu_0\varepsilon_0\,\partial_t\mathbf{E}$, apply the vector identity $\nabla\times(\nabla\times\mathbf{B}) = \nabla(\nabla\cdot\mathbf{B}) - \nabla^2\mathbf{B}$, and combine with $\nabla\cdot\mathbf{B} = 0$ and Faraday's law $\nabla\times\mathbf{E} = -\partial_t\mathbf{B}$ to prove $\nabla^2\mathbf{B} = \mu_0\varepsilon_0\,\partial_t^2\mathbf{B}$ with speed $c = 1/\sqrt{\mu_0\varepsilon_0}$.
+      (b) Explain in plain physical language what oscillates in a vacuum electromagnetic wave without invoking any mechanical medium ("ether"), and state what would happen to both wave equations if Maxwell's displacement-current term $+\mu_0\varepsilon_0\,\partial_t\mathbf{E}$ were omitted.
+    answer: >-
+      (a) $\nabla\times(\nabla\times\mathbf{B}) = -\nabla^2\mathbf{B}$ (via $\nabla\cdot\mathbf{B} = 0$) and $\mu_0\varepsilon_0\,\partial_t(\nabla\times\mathbf{E}) = -\mu_0\varepsilon_0\,\partial_t^2\mathbf{B}$, giving $\nabla^2\mathbf{B} = \mu_0\varepsilon_0\,\partial_t^2\mathbf{B}$ with $c = 1/\sqrt{\mu_0\varepsilon_0}$. (b) The local electric and magnetic field values themselves oscillate at every point of empty space, regenerating each other via Faraday induction and displacement current; omitting $\mu_0\varepsilon_0\,\partial_t\mathbf{E}$ collapses both equations to static $\nabla^2\mathbf{E} = \nabla^2\mathbf{B} = \mathbf{0}$ with no propagating waves.
+    solution:
+      - kind: law
+        text: >-
+          Vacuum Maxwell equations: $\nabla\cdot\mathbf{B} = 0$, $\nabla\times\mathbf{E} = -\partial_t\mathbf{B}$, and $\nabla\times\mathbf{B} = \mu_0\varepsilon_0\,\partial_t\mathbf{E}$; vector identity $\nabla\times(\nabla\times\mathbf{B}) = \nabla(\nabla\cdot\mathbf{B}) - \nabla^2\mathbf{B}$.
+      - kind: manipulation
+        text: >-
+          (a) Taking the curl of the vacuum Ampère–Maxwell law and commuting spatial and time derivatives ($\nabla\times\partial_t = \partial_t\nabla\times$):
+          $\nabla\times(\nabla\times\mathbf{B}) = \mu_0\varepsilon_0\,\partial_t(\nabla\times\mathbf{E})$.
+          On the LHS, Gauss's law for magnetism ($\nabla\cdot\mathbf{B} = 0$) eliminates the gradient-of-divergence term:
+          $\nabla\times(\nabla\times\mathbf{B}) = \nabla(\nabla\cdot\mathbf{B}) - \nabla^2\mathbf{B} = -\nabla^2\mathbf{B}$.
+          On the RHS, substituting Faraday's law ($\nabla\times\mathbf{E} = -\partial_t\mathbf{B}$) yields:
+          $-\nabla^2\mathbf{B} = -\mu_0\varepsilon_0\,\partial_t^2\mathbf{B} \implies \nabla^2\mathbf{B} = \mu_0\varepsilon_0\,\partial_t^2\mathbf{B}$.
+          Comparing each Cartesian component $(B_x, B_y, B_z)$ with the 3-D wave equation $\nabla^2\psi = (1/c^2)\,\partial_t^2\psi$ identifies $1/c^2 = \mu_0\varepsilon_0 \implies c = 1/\sqrt{\mu_0\varepsilon_0}$ — the exact same wave speed as $\mathbf{E}$!
+      - kind: reasoning
+        text: >-
+          (b) **What waves without an ether?** Nothing material moves or stretches! At every point $\mathbf{r}$ of empty space, the local **field vectors** $\mathbf{E}(\mathbf{r}, t)$ (in $\mathrm{V\,m^{-1}}$) and $\mathbf{B}(\mathbf{r}, t)$ (in $\mathrm{T}$) oscillate in time — playing the exact mathematical role that string displacement $y(x, t)$ played in Chapter 8. Faraday's law lets a changing $\mathbf{B}$ induce a curling $\mathbf{E}$, and Maxwell's displacement current lets a changing $\mathbf{E}$ induce a curling $\mathbf{B}$, sustaining the disturbance indefinitely across empty space. If the displacement-current term $\mu_0\varepsilon_0\,\partial_t\mathbf{E}$ were omitted, $\nabla\times\mathbf{B} = \mathbf{0}$ would collapse both wave equations to static Laplace equations ($\nabla^2\mathbf{E} = \mathbf{0}$, $\nabla^2\mathbf{B} = \mathbf{0}$) with zero propagating waves!
+      - kind: result
+        text: >-
+          (a) $\nabla^2\mathbf{B} = \mu_0\varepsilon_0\,\partial_t^2\mathbf{B}$ with $c = 1/\sqrt{\mu_0\varepsilon_0}$; (b) local field values $(\mathbf{E}, \mathbf{B})$ oscillate via mutual induction without any ether, and omitting $\mu_0\varepsilon_0\,\partial_t\mathbf{E}$ destroys all vacuum wave propagation.
+
+  - id: W-31.1-02
+    level: basic
+    objectives: [OBJ-31.1-2]
+    prompt: >-
+      **Benchtop Weber–Kohlrausch convergence in a dark room:** Without shining any light, two tabletop electrical measurements are performed: (1) a parallel-plate vacuum capacitor with plate area $A = 0.250\,\mathrm{m^2}$ and separation $d = 2.00\,\mathrm{mm}$ charged to $V = 100\,\mathrm{V}$ stores $Q = 1.107 \times 10^{-7}\,\mathrm{C}$; (2) two long parallel wires separated by $r = 0.050\,\mathrm{m}$ carrying steady currents $I_1 = I_2 = 10.0\,\mathrm{A}$ experience magnetic force per unit length $F/L = 4.00 \times 10^{-4}\,\mathrm{N\,m^{-1}}$.
+      (a) Extract $\varepsilon_0 = Q d/(A V)$ and $\mu_0 = 2\pi r (F/L)/(I_1 I_2)$ with their SI units, and verify by dimensional analysis that $[1/\sqrt{\mu_0\varepsilon_0}] = \mathrm{m\,s^{-1}}$.
+      (b) Compute $c_{\mathrm{lab}} = 1/\sqrt{\mu_0\varepsilon_0}$ and its relative discrepancy against the exact SI speed of light $c_0 = 2.99792458 \times 10^8\,\mathrm{m\,s^{-1}}$.
+    answer: >-
+      (a) $\varepsilon_0 = 8.856 \times 10^{-12}\,\mathrm{F\,m^{-1}}$ ($\mathrm{C^2\,N^{-1}\,m^{-2}}$) and $\mu_0 = 4\pi \times 10^{-7} = 1.2566 \times 10^{-6}\,\mathrm{N\,A^{-2}}$; $[1/\sqrt{\mu_0\varepsilon_0}] = \mathrm{m\,s^{-1}}$. (b) $c_{\mathrm{lab}} = 2.9976 \times 10^8\,\mathrm{m\,s^{-1}}$, agreeing with $c_0$ to $0.010\%$ ($1$ part in $10^4$)!
+    solution:
+      - kind: law
+        text: >-
+          Parallel-plate capacitance $C = Q/V = \varepsilon_0 A/d \implies \varepsilon_0 = Q d/(A V)$; magnetic force per length between parallel wires $F/L = \mu_0 I_1 I_2/(2\pi r) \implies \mu_0 = 2\pi r (F/L)/(I_1 I_2)$; electromagnetic wave speed $c = 1/\sqrt{\mu_0\varepsilon_0}$.
+      - kind: units
+        text: >-
+          $[\varepsilon_0] = \mathrm{C^2\,N^{-1}\,m^{-2}}$ (equivalently $\mathrm{F\,m^{-1}}$) and $[\mu_0] = \mathrm{N\,A^{-2}} = \mathrm{N\,C^{-2}\,s^2}$, so
+          $[\mu_0\varepsilon_0] = (\mathrm{N\,C^{-2}\,s^2})(\mathrm{C^2\,N^{-1}\,m^{-2}}) = \mathrm{s^2\,m^{-2}} \implies [1/\sqrt{\mu_0\varepsilon_0}] = \mathrm{m\,s^{-1}}$.
+      - kind: substitution
+        text: >-
+          (a) **Extracting the two electrical constants:**
+          - $\varepsilon_0 = \dfrac{(1.107 \times 10^{-7}\,\mathrm{C})(2.00 \times 10^{-3}\,\mathrm{m})}{(0.250\,\mathrm{m^2})(100\,\mathrm{V})} = \dfrac{2.214 \times 10^{-10}}{25.0} = 8.856 \times 10^{-12}\,\mathrm{F\,m^{-1}}$;
+          - $\mu_0 = \dfrac{2\pi(0.050\,\mathrm{m})(4.00 \times 10^{-4}\,\mathrm{N\,m^{-1}})}{(10.0\,\mathrm{A})^2} = 4\pi \times 10^{-7} = 1.2566 \times 10^{-6}\,\mathrm{N\,A^{-2}}$.
+          (b) **Computing $c_{\mathrm{lab}}$:**
+          - $\mu_0\varepsilon_0 = (1.25664 \times 10^{-6})(8.856 \times 10^{-12}) = 1.11288 \times 10^{-17}\,\mathrm{s^2\,m^{-2}}$;
+          - $\sqrt{\mu_0\varepsilon_0} = 3.33598 \times 10^{-9}\,\mathrm{s\,m^{-1}}$;
+          - $c_{\mathrm{lab}} = \dfrac{1}{3.33598 \times 10^{-9}\,\mathrm{s\,m^{-1}}} = 2.9976 \times 10^8\,\mathrm{m\,s^{-1}}$!
+          - **Relative discrepancy vs $c_0 = 2.99792 \times 10^8\,\mathrm{m\,s^{-1}}$:**
+            $\dfrac{|c_{\mathrm{lab}} - c_0|}{c_0} = \dfrac{0.00031 \times 10^8}{2.99792 \times 10^8} = 1.0 \times 10^{-4} = 0.010\%$!
+      - kind: result
+        text: >-
+          (a) $\varepsilon_0 = 8.856 \times 10^{-12}\,\mathrm{F\,m^{-1}}$, $\mu_0 = 1.2566 \times 10^{-6}\,\mathrm{N\,A^{-2}}$, $[1/\sqrt{\mu_0\varepsilon_0}] = \mathrm{m\,s^{-1}}$; (b) $c_{\mathrm{lab}} = 2.9976 \times 10^8\,\mathrm{m\,s^{-1}}$ ($0.010\%$ from $c_0$).
+
+  - id: W-31.1-03
+    level: basic
+    qualitative: true
+    objectives: [OBJ-31.1-3]
+    prompt: >-
+      **Sign lock and right-handed triad drill:**
+      (a) Substitute the complex plane-wave ansatz $\mathbf{E}(\mathbf{r}, t) = \operatorname{Re}[\mathbf{E}_0 e^{\ii(\mathbf{k}\cdot\mathbf{r} - \omega t)}]$ and $\mathbf{B}(\mathbf{r}, t) = \operatorname{Re}[\mathbf{B}_0 e^{\ii(\mathbf{k}\cdot\mathbf{r} - \omega t)}]$ into Faraday's law $\nabla\times\mathbf{E} = -\partial_t\mathbf{B}$ to prove $\mathbf{B}_0 = (\hat{\mathbf{k}}\times\mathbf{E}_0)/c$, explaining explicitly how the minus sign in Faraday's law and the minus sign in $e^{-\ii\omega t}$ combine to lock a **right-handed** triad $(\mathbf{E}, \mathbf{B}, \mathbf{k})$ with zero phase lag!
+      (b) Find the missing unit direction in each of three vacuum plane-wave snapshots: (1) $\hat{\mathbf{k}} = +\hat{\mathbf{x}}, \;\hat{\mathbf{E}} = +\hat{\mathbf{z}} \implies \hat{\mathbf{B}} = ?$; (2) $\hat{\mathbf{k}} = -\hat{\mathbf{y}}, \;\hat{\mathbf{B}} = +\hat{\mathbf{x}} \implies \hat{\mathbf{E}} = ?$; (3) $\hat{\mathbf{E}} = -\hat{\mathbf{x}}, \;\hat{\mathbf{B}} = +\hat{\mathbf{z}} \implies \hat{\mathbf{k}} = ?$.
+    answer: >-
+      (a) $\nabla\times\mathbf{E} \to \ii\mathbf{k}\times\mathbf{E}_0$ and $-\partial_t\mathbf{B} \to -(-\ii\omega)\mathbf{B}_0 = +\ii\omega\mathbf{B}_0$; cancelling $+\ii$ gives $\mathbf{B}_0 = (\mathbf{k}\times\mathbf{E}_0)/\omega = (\hat{\mathbf{k}}\times\mathbf{E}_0)/c$ — real, positive factor $1/c$ (zero phase lag!) and right-handed cyclic order $\mathbf{E}\times\mathbf{B} \parallel +\hat{\mathbf{k}}$. (b) (1) $\hat{\mathbf{B}} = -\hat{\mathbf{y}}$; (2) $\hat{\mathbf{E}} = -\hat{\mathbf{z}}$; (3) $\hat{\mathbf{k}} = +\hat{\mathbf{y}}$.
+    solution:
+      - kind: law
+        text: >-
+          Under the course convention $e^{\ii(\mathbf{k}\cdot\mathbf{r} - \omega t)}$, differential operators act algebraically as $\nabla \to \ii\mathbf{k}$ and $\partial_t \to -\ii\omega$. Right-handed triad cyclic rules: $\hat{\mathbf{B}} = \hat{\mathbf{k}}\times\hat{\mathbf{E}}$, $\hat{\mathbf{E}} = \hat{\mathbf{B}}\times\hat{\mathbf{k}}$, $\hat{\mathbf{k}} = \hat{\mathbf{E}}\times\hat{\mathbf{B}}$.
+      - kind: manipulation
+        text: >-
+          (a) Substituting into Faraday's law $\nabla\times\mathbf{E} = -\partial_t\mathbf{B}$:
+          $\ii\mathbf{k}\times\mathbf{E}_0 = -(-\ii\omega)\mathbf{B}_0 = +\ii\omega\mathbf{B}_0$.
+          Notice the crucial double minus sign on the RHS: the minus in Faraday's law multiplies the minus from $\partial_t(e^{-\ii\omega t}) = -\ii\omega e^{-\ii\omega t}$ to give $+\ii\omega$! Dividing both sides by $\ii\omega$ and using $|\mathbf{k}|/\omega = 1/c$:
+          $\mathbf{B}_0 = \dfrac{\mathbf{k}\times\mathbf{E}_0}{\omega} = \dfrac{\hat{\mathbf{k}}\times\mathbf{E}_0}{c}$.
+          Because $1/c$ is strictly real and positive, $\mathbf{B}_0$ has **zero phase shift** relative to $\mathbf{E}_0$, and $\hat{\mathbf{E}}\times\hat{\mathbf{B}} = \hat{\mathbf{E}}\times(\hat{\mathbf{k}}\times\hat{\mathbf{E}}) = \hat{\mathbf{k}}$ proves $(\mathbf{E}, \mathbf{B}, \mathbf{k})$ is strictly right-handed!
+          (b) **Applying the cyclic rules to all three snapshots:**
+          - (1) $\hat{\mathbf{B}} = \hat{\mathbf{k}}\times\hat{\mathbf{E}} = \hat{\mathbf{x}}\times\hat{\mathbf{z}} = -\hat{\mathbf{y}}$ (check: $\hat{\mathbf{z}}\times(-\hat{\mathbf{y}}) = +\hat{\mathbf{x}} = \hat{\mathbf{k}}$!).
+          - (2) $\hat{\mathbf{E}} = \hat{\mathbf{B}}\times\hat{\mathbf{k}} = \hat{\mathbf{x}}\times(-\hat{\mathbf{y}}) = -\hat{\mathbf{z}}$ (check: $(-\hat{\mathbf{y}})\times(-\hat{\mathbf{z}}) = +\hat{\mathbf{x}} = \hat{\mathbf{B}}$!).
+          - (3) $\hat{\mathbf{k}} = \hat{\mathbf{E}}\times\hat{\mathbf{B}} = (-\hat{\mathbf{x}})\times\hat{\mathbf{z}} = +\hat{\mathbf{y}}$ (check: $\hat{\mathbf{y}}\times(-\hat{\mathbf{x}}) = +\hat{\mathbf{z}} = \hat{\mathbf{B}}$!).
+      - kind: result
+        text: >-
+          (a) $\mathbf{B}_0 = (\hat{\mathbf{k}}\times\mathbf{E}_0)/c$ (zero phase lag, right-handed triad); (b) (1) $-\hat{\mathbf{y}}$, (2) $-\hat{\mathbf{z}}$, (3) $+\hat{\mathbf{y}}$.
+
+  - id: W-31.1-04
+    level: basic
+    qualitative: true
+    objectives: [OBJ-31.1-4]
+    prompt: >-
+      **Refuting "the wave lives on a line":** A classmate points at a textbook diagram of the vacuum plane wave $\mathbf{E}(\mathbf{r}, t) = E_0\cos(kz - \omega t)\,\hat{\mathbf{x}}$ drawn as arrows along the $z$-axis and claims: "The wave is a wavy ribbon along $z$; a detector at $(x, y, z) = (2.0\,\mathrm{m}, -3.0\,\mathrm{m}, z_0)$ sits far off the axis and measures zero field, and the arrows show something moving sideways along $x$."
+      (a) Evaluate $\mathbf{E}(\mathbf{r}, t)$ and $\mathbf{B}(\mathbf{r}, t)$ explicitly at the on-axis point $\mathbf{r}_{\mathrm{on}} = (0, 0, z_0)$ and at the off-axis point $\mathbf{r}_{\mathrm{off}} = (2.0\,\mathrm{m}, -3.0\,\mathrm{m}, z_0)$, proving $E_{\mathrm{off}}(t)/E_{\mathrm{on}}(t) = 1.000$ at every instant.
+      (b) Explain clearly to your classmate: (1) what the arrows actually represent (including their units!), (2) what a **wavefront** (phase front) is, and (3) what genuinely travels at speed $c$.
+    answer: >-
+      (a) Because $\mathbf{k}\cdot\mathbf{r} = k z_0$ is independent of $x$ and $y$, $\mathbf{E}(\mathbf{r}_{\mathrm{off}}, t) = \mathbf{E}(\mathbf{r}_{\mathrm{on}}, t) = E_0\cos(kz_0 - \omega t)\,\hat{\mathbf{x}}$ and $\mathbf{B}(\mathbf{r}_{\mathrm{off}}, t) = \mathbf{B}(\mathbf{r}_{\mathrm{on}}, t) = (E_0/c)\cos(kz_0 - \omega t)\,\hat{\mathbf{y}}$, giving $E_{\mathrm{off}}/E_{\mathrm{on}} = 1.000$ identically. (b) Arrows represent field **values** ($\mathrm{V\,m^{-1}}$ and $\mathrm{T}$) at each point — nothing displaces sideways in space; a wavefront is an infinite 2-D plane of constant phase $kz - \omega t = \mathrm{const}$ filling all of space; what advances at $c$ is the constant-phase pattern (the wavefront planes) moving along $+\hat{\mathbf{z}}$.
+    solution:
+      - kind: law
+        text: >-
+          A vacuum plane wave along $+\hat{\mathbf{z}}$ is $\mathbf{E}(\mathbf{r}, t) = E_0\cos(\mathbf{k}\cdot\mathbf{r} - \omega t)\,\hat{\mathbf{x}}$ and $\mathbf{B}(\mathbf{r}, t) = (E_0/c)\cos(\mathbf{k}\cdot\mathbf{r} - \omega t)\,\hat{\mathbf{y}}$ with $\mathbf{k} = k\,\hat{\mathbf{z}}$.
+      - kind: manipulation
+        text: >-
+          (a) Evaluating $\mathbf{k}\cdot\mathbf{r} = (k\,\hat{\mathbf{z}})\cdot(x\hat{\mathbf{x}} + y\hat{\mathbf{y}} + z\hat{\mathbf{z}}) = k z$ at both detector locations:
+          - At $\mathbf{r}_{\mathrm{on}} = (0, 0, z_0)$: $\mathbf{k}\cdot\mathbf{r}_{\mathrm{on}} = k z_0$;
+          - At $\mathbf{r}_{\mathrm{off}} = (2.0\,\mathrm{m}, -3.0\,\mathrm{m}, z_0)$: $\mathbf{k}\cdot\mathbf{r}_{\mathrm{off}} = k z_0$!
+          Therefore $\mathbf{E}(\mathbf{r}_{\mathrm{off}}, t) = \mathbf{E}(\mathbf{r}_{\mathrm{on}}, t) = E_0\cos(kz_0 - \omega t)\,\hat{\mathbf{x}}$ and $\mathbf{B}(\mathbf{r}_{\mathrm{off}}, t) = \mathbf{B}(\mathbf{r}_{\mathrm{on}}, t) = (E_0/c)\cos(kz_0 - \omega t)\,\hat{\mathbf{y}}$ at every instant $t$, giving $E_{\mathrm{off}}(t)/E_{\mathrm{on}}(t) = 1.000$ identically!
+      - kind: reasoning
+        text: >-
+          (b) **Three clarifications for your classmate:**
+          - **(1) What the arrows represent:** An electric-field arrow drawn at point $\mathbf{r}$ does **not** extend into adjacent space in metres — it is a graph of the field **value** ($\mathrm{V\,m^{-1}}$ for $\mathbf{E}$, $\mathrm{T}$ for $\mathbf{B}$) evaluated right at its tail $\mathbf{r}$. Nothing material displaces sideways along $x$!
+          - **(2) What a wavefront is:** Setting $\mathbf{k}\cdot\mathbf{r} - \omega t = \phi_0$ defines an infinite 2-D plane $z = (\omega t + \phi_0)/k$ perpendicular to $\hat{\mathbf{k}}$ across which the field has the exact same value everywhere. Textbook diagrams draw arrows along only one axis solely to avoid visual clutter.
+          - **(3) What moves at $c$:** The **phase planes** (surfaces of constant $\phi_0$) glide steadily forward along $+\hat{\mathbf{z}}$ at speed $\mathrm{d}z/\mathrm{d}t = \omega/k = c$, carrying electromagnetic energy (Chapter 32) across empty space!
+      - kind: result
+        text: >-
+          (a) $\mathbf{k}\cdot\mathbf{r}_{\mathrm{off}} = \mathbf{k}\cdot\mathbf{r}_{\mathrm{on}} = k z_0 \implies E_{\mathrm{off}}/E_{\mathrm{on}} = 1.000$ identically; (b) arrows show field values ($\mathrm{V\,m^{-1}}, \mathrm{T}$) at their tails, wavefronts are space-filling planes $z = \mathrm{const}$, and those phase planes advance along $+\hat{\mathbf{z}}$ at speed $c$.
+
+  - id: W-31.1-05
+    level: basic
+    objectives: [OBJ-31.1-3, OBJ-31.1-5]
+    prompt: >-
+      **Magnitudes across the electromagnetic spectrum and field-ratio calibration:** Take $c = 3.00 \times 10^8\,\mathrm{m\,s^{-1}}$.
+      (a) Compute $\lambda$, $f$, $k = 2\pi/\lambda$, $\omega = 2\pi f$, and $v_{\mathrm{p}} = \omega/k$ for four vacuum waves on the single relation $\omega = c|\mathbf{k}|$: (1) FM radio ($f = 100\,\mathrm{MHz}$), (2) microwave oven ($f = 2.45\,\mathrm{GHz}$), (3) red He–Ne laser ($\lambda = 633\,\mathrm{nm}$), and (4) hard X-ray ($\lambda = 0.050\,\mathrm{nm}$).
+      (b) Direct sunlight has $E_0 = 870\,\mathrm{V\,m^{-1}}$, whereas a faint FM radio signal at a rooftop antenna has $E_0 = 1.50\,\mathrm{mV\,m^{-1}}$. Compute the magnetic-field amplitude $B_0 = E_0/c$ for both, and compare sunlight's $B_0$ with Earth's static geomagnetic field ($B_\oplus \approx 50\,\mu\mathrm{T}$).
+    answer: >-
+      (a) (1) FM: $\lambda = 3.00\,\mathrm{m}$, $k = 2.09\,\mathrm{m^{-1}}$, $\omega = 6.28 \times 10^8\,\mathrm{rad\,s^{-1}}$; (2) Microwave: $\lambda = 12.2\,\mathrm{cm}$, $k = 51.3\,\mathrm{m^{-1}}$, $\omega = 1.54 \times 10^{10}\,\mathrm{rad\,s^{-1}}$; (3) He–Ne: $f = 4.74 \times 10^{14}\,\mathrm{Hz}$, $k = 9.93 \times 10^6\,\mathrm{m^{-1}}$, $\omega = 2.98 \times 10^{15}\,\mathrm{rad\,s^{-1}}$; (4) Hard X-ray: $f = 6.00 \times 10^{18}\,\mathrm{Hz}$, $k = 1.26 \times 10^{11}\,\mathrm{m^{-1}}$, $\omega = 3.77 \times 10^{19}\,\mathrm{rad\,s^{-1}}$; all four have $v_{\mathrm{p}} = c = 3.00 \times 10^8\,\mathrm{m\,s^{-1}}$. (b) Sunlight: $B_0 = 2.90\,\mu\mathrm{T}$ ($\approx 5.8\%$ of Earth's $50\,\mu\mathrm{T}$ field); FM radio: $B_0 = 5.00\,\mathrm{pT}$.
+    solution:
+      - kind: law
+        text: >-
+          Vacuum dispersion relation $\omega = c k$ ($f\lambda = c$, $k = 2\pi/\lambda$, $\omega = 2\pi f$, $v_{\mathrm{p}} = \omega/k = c$) and Faraday amplitude lock $B_0 = E_0/c$.
+      - kind: substitution
+        text: >-
+          (a) **Four bands on $\omega = c|\mathbf{k}|$:**
+          - **(1) FM radio ($f = 1.00 \times 10^8\,\mathrm{Hz}$):**
+            $\lambda = c/f = 3.00\,\mathrm{m}$, $\;k = 2\pi/3.00 = 2.09\,\mathrm{rad\,m^{-1}}$, $\;\omega = 2\pi f = 6.28 \times 10^8\,\mathrm{rad\,s^{-1}}$, $\;v_{\mathrm{p}} = c$.
+          - **(2) Microwave oven ($f = 2.45 \times 10^9\,\mathrm{Hz}$):**
+            $\lambda = 3.00\times 10^8 / (2.45\times 10^9) = 0.1224\,\mathrm{m} = 12.2\,\mathrm{cm}$, $\;k = 2\pi/0.1224 = 51.3\,\mathrm{rad\,m^{-1}}$, $\;\omega = 1.54 \times 10^{10}\,\mathrm{rad\,s^{-1}}$, $\;v_{\mathrm{p}} = c$.
+          - **(3) Red He–Ne laser ($\lambda = 6.33 \times 10^{-7}\,\mathrm{m}$):**
+            $f = c/\lambda = 4.74 \times 10^{14}\,\mathrm{Hz}$, $\;k = 2\pi/(6.33\times 10^{-7}) = 9.93 \times 10^6\,\mathrm{rad\,m^{-1}}$, $\;\omega = 2.98 \times 10^{15}\,\mathrm{rad\,s^{-1}}$, $\;v_{\mathrm{p}} = c$.
+          - **(4) Hard X-ray ($\lambda = 5.0 \times 10^{-11}\,\mathrm{m}$):**
+            $f = c/\lambda = 6.00 \times 10^{18}\,\mathrm{Hz}$, $\;k = 2\pi/(5.0\times 10^{-11}) = 1.26 \times 10^{11}\,\mathrm{rad\,m^{-1}}$, $\;\omega = 3.77 \times 10^{19}\,\mathrm{rad\,s^{-1}}$, $\;v_{\mathrm{p}} = c$.
+          (b) **Magnetic-field calibration ($B_0 = E_0/c$):**
+          - **Direct sunlight ($E_0 = 870\,\mathrm{V\,m^{-1}}$):**
+            $B_0 = \dfrac{870}{3.00 \times 10^8} = 2.90 \times 10^{-6}\,\mathrm{T} = 2.90\,\mu\mathrm{T}$, which is $\dfrac{2.90}{50} = 5.8\%$ (roughly $1/17$) of Earth's static magnetic field — small in tesla only because $c$ is huge, yet in Chapter 32 it carries **exactly half** of sunlight's energy!
+          - **Rooftop FM signal ($E_0 = 1.50 \times 10^{-3}\,\mathrm{V\,m^{-1}}$):**
+            $B_0 = \dfrac{1.50 \times 10^{-3}}{3.00 \times 10^8} = 5.00 \times 10^{-12}\,\mathrm{T} = 5.00\,\mathrm{pT}$!
+      - kind: result
+        text: >-
+          (a) Across $11$ decades of frequency ($100\,\mathrm{MHz}$ to $6.00 \times 10^{18}\,\mathrm{Hz}$), $\lambda$ shrinks from $3.00\,\mathrm{m}$ to $0.050\,\mathrm{nm}$ while $v_{\mathrm{p}} = c$ never changes; (b) sunlight $B_0 = 2.90\,\mu\mathrm{T}$ ($5.8\%$ of $B_\oplus$), FM radio $B_0 = 5.00\,\mathrm{pT}$.
+
+  - id: W-31.1-06
+    level: mid
+    objectives: [OBJ-31.1-3, OBJ-31.1-4]
+    prompt: >-
+      **Tilted 3-D plane wave with oblique electric polarization:** A monochromatic vacuum plane wave has wavevector $\mathbf{k} = (2.0\,\hat{\mathbf{x}} + 2.0\,\hat{\mathbf{z}}) \times 10^6\,\mathrm{rad\,m^{-1}}$ (so $\hat{\mathbf{k}} = \dfrac{1}{\sqrt{2}}(\hat{\mathbf{x}} + \hat{\mathbf{z}})$) and real electric-field amplitude
+      $$\mathbf{E}_0 = E_x\,\hat{\mathbf{x}} + (300\,\mathrm{V\,m^{-1}})\,\hat{\mathbf{y}} + (600\,\mathrm{V\,m^{-1}})\,\hat{\mathbf{z}}.$$
+      Take $c = 3.00 \times 10^8\,\mathrm{m\,s^{-1}}$.
+      (a) Use Gauss's law $\nabla\cdot\mathbf{E} = 0$ ($\mathbf{k}\cdot\mathbf{E}_0 = 0$) to find the unique value of $E_x$ required by Maxwell's equations, and compute the exact magnitude $|\mathbf{E}_0|$.
+      (b) Compute the full magnetic-field amplitude vector $\mathbf{B}_0 = (\hat{\mathbf{k}}\times\mathbf{E}_0)/c$ (in $\mu\mathrm{T}$), verify explicitly that $|\mathbf{B}_0| = |\mathbf{E}_0|/c$, $\mathbf{k}\cdot\mathbf{B}_0 = 0$, and $\mathbf{E}_0\cdot\mathbf{B}_0 = 0$, and find the wave's wavelength $\lambda$ and cyclic frequency $f$.
+    answer: >-
+      (a) $\mathbf{k}\cdot\mathbf{E}_0 = 0 \implies E_x = -600\,\mathrm{V\,m^{-1}}$; $|\mathbf{E}_0| = \sqrt{(-600)^2 + 300^2 + 600^2} = 900\,\mathrm{V\,m^{-1}}$. (b) $\mathbf{B}_0 = \dfrac{1}{\sqrt{2}}(-\hat{\mathbf{x}} - 4\hat{\mathbf{y}} + \hat{\mathbf{z}})\,\mu\mathrm{T} = (-0.707\,\hat{\mathbf{x}} - 2.83\,\hat{\mathbf{y}} + 0.707\,\hat{\mathbf{z}})\,\mu\mathrm{T}$, with $|\mathbf{B}_0| = 3.00\,\mu\mathrm{T} = |\mathbf{E}_0|/c$, $\mathbf{k}\cdot\mathbf{B}_0 = \mathbf{E}_0\cdot\mathbf{B}_0 = 0$; $\lambda = 2.22\,\mu\mathrm{m}$ and $f = 1.35 \times 10^{14}\,\mathrm{Hz}$.
+    solution:
+      - kind: law
+        text: >-
+          Transversality $\mathbf{k}\cdot\mathbf{E}_0 = 0$, Faraday triad lock $\mathbf{B}_0 = (\hat{\mathbf{k}}\times\mathbf{E}_0)/c$, and vacuum dispersion $\omega = c|\mathbf{k}|$ with $\lambda = 2\pi/|\mathbf{k}|$ and $f = \omega/(2\pi)$.
+      - kind: manipulation
+        text: >-
+          (a) Imposing $\mathbf{k}\cdot\mathbf{E}_0 = 0$:
+          $(2.0 \times 10^6)(E_x) + (0)(300) + (2.0 \times 10^6)(600) = 0 \implies E_x = -600\,\mathrm{V\,m^{-1}}$.
+          Thus $\mathbf{E}_0 = (-600\,\hat{\mathbf{x}} + 300\,\hat{\mathbf{y}} + 600\,\hat{\mathbf{z}})\,\mathrm{V\,m^{-1}}$, giving the clean Pythagorean quadruple $(2, 1, 2) \to 3$:
+          $|\mathbf{E}_0| = \sqrt{(-600)^2 + 300^2 + 600^2} = 300\sqrt{4 + 1 + 4} = 900\,\mathrm{V\,m^{-1}}$!
+          (b) Computing $\mathbf{B}_0 = (\hat{\mathbf{k}}\times\mathbf{E}_0)/c$ with $\hat{\mathbf{k}} = \tfrac{1}{\sqrt{2}}(1, 0, 1)$ and $\mathbf{E}_0/c = (-2.00, +1.00, +2.00)\,\mu\mathrm{T}$:
+          $\mathbf{B}_0 = \dfrac{1}{\sqrt{2}}\left[(0\cdot 2 - 1\cdot 1)\,\hat{\mathbf{x}} - (1\cdot 2 - 1\cdot(-2))\,\hat{\mathbf{y}} + (1\cdot 1 - 0\cdot(-2))\,\hat{\mathbf{z}}\right]\mu\mathrm{T} = \dfrac{1}{\sqrt{2}}(-\hat{\mathbf{x}} - 4\hat{\mathbf{y}} + \hat{\mathbf{z}})\,\mu\mathrm{T}$.
+          **Exact verification checks:**
+          - $|\mathbf{B}_0| = \sqrt{\dfrac{(-1)^2 + (-4)^2 + 1^2}{2}}\,\mu\mathrm{T} = \sqrt{\dfrac{18}{2}}\,\mu\mathrm{T} = 3.00\,\mu\mathrm{T} = \dfrac{900\,\mathrm{V\,m^{-1}}}{3.00 \times 10^8\,\mathrm{m\,s^{-1}}} = \dfrac{|\mathbf{E}_0|}{c}$;
+          - $\mathbf{k}\cdot\mathbf{B}_0 \propto (1)(-1) + (0)(-4) + (1)(1) = 0$;
+          - $\mathbf{E}_0\cdot\mathbf{B}_0 \propto (-2)(-1) + (1)(-4) + (2)(1) = 2 - 4 + 2 = 0$!
+      - kind: substitution
+        text: >-
+          Numerically, $\mathbf{B}_0 = (-0.707\,\hat{\mathbf{x}} - 2.83\,\hat{\mathbf{y}} + 0.707\,\hat{\mathbf{z}})\,\mu\mathrm{T}$.
+          For the wavenumber and frequency:
+          - $|\mathbf{k}| = \sqrt{2.0^2 + 2.0^2} \times 10^6 = 2\sqrt{2} \times 10^6 = 2.828 \times 10^6\,\mathrm{rad\,m^{-1}}$;
+          - $\lambda = \dfrac{2\pi}{|\mathbf{k}|} = \dfrac{2\pi}{2.828 \times 10^6} = 2.22 \times 10^{-6}\,\mathrm{m} = 2.22\,\mu\mathrm{m}$ (short-wave infrared);
+          - $\omega = c|\mathbf{k}| = 8.49 \times 10^{14}\,\mathrm{rad\,s^{-1}} \implies f = \dfrac{\omega}{2\pi} = \dfrac{c}{\lambda} = 1.35 \times 10^{14}\,\mathrm{Hz}$.
+      - kind: result
+        text: >-
+          (a) $E_x = -600\,\mathrm{V\,m^{-1}}$, $|\mathbf{E}_0| = 900\,\mathrm{V\,m^{-1}}$; (b) $\mathbf{B}_0 = (-0.707\,\hat{\mathbf{x}} - 2.83\,\hat{\mathbf{y}} + 0.707\,\hat{\mathbf{z}})\,\mu\mathrm{T}$ ($|\mathbf{B}_0| = 3.00\,\mu\mathrm{T}$, orthogonal to both $\mathbf{k}$ and $\mathbf{E}_0$), $\lambda = 2.22\,\mu\mathrm{m}$, $f = 1.35 \times 10^{14}\,\mathrm{Hz}$.
+
+  - id: W-31.1-07
+    level: mid
+    objectives: [OBJ-31.1-1, OBJ-31.1-4]
+    prompt: >-
+      **The 3-D d'Alembert pulse theorem and a Gaussian laser pulse:** Let $\mathbf{E}(\mathbf{r}, t) = \mathbf{f}(\hat{\mathbf{k}}\cdot\mathbf{r} - vt)$ and $\mathbf{B}(\mathbf{r}, t) = \dfrac{1}{v}\hat{\mathbf{k}}\times\mathbf{f}(\hat{\mathbf{k}}\cdot\mathbf{r} - vt)$, where $\mathbf{f}(u)$ is any twice-differentiable transverse vector profile ($\hat{\mathbf{k}}\cdot\mathbf{f}(u) = 0$ for all $u$) and $v > 0$.
+      (a) Prove by direct differentiation that $(\mathbf{E}, \mathbf{B})$ solves all four vacuum Maxwell equations if and only if $v = c = 1/\sqrt{\mu_0\varepsilon_0}$.
+      (b) Apply this result to a localized Gaussian optical pulse travelling along $+\hat{\mathbf{z}}$: $\mathbf{E}(z, t) = E_0\exp\!\left[-\dfrac{(z - ct)^2}{2w^2}\right]\hat{\mathbf{x}}$ with $E_0 = 1.20 \times 10^4\,\mathrm{V\,m^{-1}}$ and $w = 15.0\,\mu\mathrm{m}$ ($c = 3.00 \times 10^8\,\mathrm{m\,s^{-1}}$). Write $\mathbf{B}(z, t)$ explicitly, and compute both the peak magnetic field $B_{\max}$ and the maximum time rate of change $|\partial_t E_x|_{\max}$!
+    answer: >-
+      (a) With $u = \hat{\mathbf{k}}\cdot\mathbf{r} - vt$, $\nabla\cdot\mathbf{E} = \hat{\mathbf{k}}\cdot\mathbf{f}' = 0$, $\nabla\cdot\mathbf{B} = 0$, Faraday holds identically ($\hat{\mathbf{k}}\times\mathbf{f}' = \hat{\mathbf{k}}\times\mathbf{f}'$), and Ampère–Maxwell gives $-\mathbf{f}'/v = -\mu_0\varepsilon_0 v\mathbf{f}' \iff v = 1/\sqrt{\mu_0\varepsilon_0} = c$. (b) $\mathbf{B}(z, t) = (E_0/c)\exp[-(z - ct)^2/(2w^2)]\,\hat{\mathbf{y}}$; $B_{\max} = 40.0\,\mu\mathrm{T}$; $|\partial_t E_x|_{\max} = (c E_0/w)e^{-1/2} = 1.46 \times 10^{17}\,\mathrm{V\,m^{-1}\,s^{-1}}$ (at $z - ct = \pm w$).
+    solution:
+      - kind: law
+        text: >-
+          Chain rule for $u = \hat{\mathbf{k}}\cdot\mathbf{r} - vt$: $\nabla\cdot\mathbf{f}(u) = \hat{\mathbf{k}}\cdot\mathbf{f}'(u)$, $\nabla\times\mathbf{f}(u) = \hat{\mathbf{k}}\times\mathbf{f}'(u)$, and $\partial_t\mathbf{f}(u) = -v\mathbf{f}'(u)$; vacuum Maxwell equations.
+      - kind: manipulation
+        text: >-
+          (a) **Testing all four Maxwell equations on $(\mathbf{E}, \mathbf{B})$:**
+          - $\nabla\cdot\mathbf{E} = \hat{\mathbf{k}}\cdot\mathbf{f}'(u) = \dfrac{\mathrm{d}}{\mathrm{d}u}(\hat{\mathbf{k}}\cdot\mathbf{f}(u)) = 0$ (holds since $\hat{\mathbf{k}}\cdot\mathbf{f} \equiv 0$).
+          - $\nabla\cdot\mathbf{B} = \dfrac{1}{v}\,\hat{\mathbf{k}}\cdot(\hat{\mathbf{k}}\times\mathbf{f}'(u)) = 0$ identically.
+          - Faraday: $\nabla\times\mathbf{E} = \hat{\mathbf{k}}\times\mathbf{f}'(u)$, while $-\partial_t\mathbf{B} = -(-v)\dfrac{1}{v}\hat{\mathbf{k}}\times\mathbf{f}'(u) = \hat{\mathbf{k}}\times\mathbf{f}'(u)$ — matches identically for every $v$!
+          - Ampère–Maxwell: $\nabla\times\mathbf{B} = \dfrac{1}{v}\,\hat{\mathbf{k}}\times(\hat{\mathbf{k}}\times\mathbf{f}'(u)) = \dfrac{1}{v}\left[\hat{\mathbf{k}}(\hat{\mathbf{k}}\cdot\mathbf{f}'(u)) - \mathbf{f}'(u)\right] = -\dfrac{1}{v}\mathbf{f}'(u)$, while $\mu_0\varepsilon_0\,\partial_t\mathbf{E} = -\mu_0\varepsilon_0 v\,\mathbf{f}'(u)$. Equating both sides for any non-constant $\mathbf{f}$ requires $1/v = \mu_0\varepsilon_0 v \iff v = c = 1/\sqrt{\mu_0\varepsilon_0}$!
+          (b) **Gaussian optical pulse:** With $\hat{\mathbf{k}} = +\hat{\mathbf{z}}$ and $\hat{\mathbf{z}}\times\hat{\mathbf{x}} = +\hat{\mathbf{y}}$:
+          $\mathbf{B}(z, t) = \dfrac{E_0}{c}\exp\!\left[-\dfrac{(z - ct)^2}{2w^2}\right]\hat{\mathbf{y}}$.
+          Differentiating $E_x(z, t)$ with respect to $t$ (setting $s \equiv (z - ct)/w$):
+          $\partial_t E_x = E_0\,\dfrac{c(z - ct)}{w^2}\exp\!\left[-\dfrac{(z - ct)^2}{2w^2}\right] = \dfrac{c E_0}{w}\,s e^{-s^2/2}$.
+          Maximizing $g(s) = s e^{-s^2/2}$: $g'(s) = (1 - s^2)e^{-s^2/2} = 0 \implies s = \pm 1$, where $|g(\pm 1)| = e^{-1/2} = 0.6065$.
+      - kind: substitution
+        text: >-
+          With $E_0 = 1.20 \times 10^4\,\mathrm{V\,m^{-1}}$, $w = 15.0 \times 10^{-6}\,\mathrm{m}$, and $c = 3.00 \times 10^8\,\mathrm{m\,s^{-1}}$:
+          - $B_{\max} = \dfrac{E_0}{c} = \dfrac{1.20 \times 10^4}{3.00 \times 10^8} = 4.00 \times 10^{-5}\,\mathrm{T} = 40.0\,\mu\mathrm{T}$;
+          - $|\partial_t E_x|_{\max} = \dfrac{(3.00 \times 10^8)(1.20 \times 10^4)}{15.0 \times 10^{-6}}\,e^{-1/2} = (2.40 \times 10^{17})(0.6065) = 1.46 \times 10^{17}\,\mathrm{V\,m^{-1}\,s^{-1}}$!
+      - kind: result
+        text: >-
+          (a) Exact solution of all four vacuum Maxwell equations iff $v = c = 1/\sqrt{\mu_0\varepsilon_0}$; (b) $\mathbf{B} = (E_0/c)\exp[-(z - ct)^2/(2w^2)]\,\hat{\mathbf{y}}$, $B_{\max} = 40.0\,\mu\mathrm{T}$, $|\partial_t E_x|_{\max} = 1.46 \times 10^{17}\,\mathrm{V\,m^{-1}\,s^{-1}}$.
+
+  - id: W-31.1-08
+    level: mid
+    qualitative: true
+    objectives: [OBJ-31.1-1, OBJ-31.1-3]
+    prompt: >-
+      **Computational verification — finite-difference Maxwell residuals and order-2 convergence:** In WaveLab's verification notebook, `plane_wave_fields` evaluates $\mathbf{E}(z, t) = E_0\cos(kz - \omega t)\,\hat{\mathbf{x}}$ and $\mathbf{B}(z, t) = (E_0/c)\cos(kz - \omega t)\,\hat{\mathbf{y}}$ on a spatial grid of step $h$, and compares the centred finite-difference curl $D_h E_x \equiv \dfrac{E_x(z + h, t) - E_x(z - h, t)}{2h}$ against the exact $-\partial_t B_y = -\omega B_0\sin(kz - \omega t)$.
+      (a) Taylor-expand $D_h f(z)$ to prove that its leading truncation error is $\dfrac{h^2}{6}f'''(z)$, and deduce that for a monochromatic wave the relative Faraday residual is $r(h) = \dfrac{|D_h E_x - \partial_z E_x|}{|\partial_z E_x|} \approx \dfrac{1}{6}(kh)^2 = \dfrac{2\pi^2}{3}\left(\dfrac{h}{\lambda}\right)^2 \propto h^2$ (slope $+2$ on a log–log plot!).
+      (b) Compute the minimum number of grid points per wavelength ($\lambda/h$) needed to drive the relative residual below $1.0 \times 10^{-3}$, and explain why a **constant** $O(1)$ residual (slope $0$ as $h \to 0$) immediately flags a physics bug (such as wrong sign in $\mathbf{B}_0$ or wrong $\omega \ne ck$) rather than discretization error!
+    answer: >-
+      (a) $D_h f = f' + \tfrac{1}{6}h^2 f''' + O(h^4)$; since $E_x''' = -k^2 E_x'$, $r(h) \approx \tfrac{1}{6}(kh)^2 = \tfrac{2\pi^2}{3}(h/\lambda)^2 \propto h^2$ (log–log slope $+2$). (b) $\lambda/h > \sqrt{2\pi^2 / (3 \times 10^{-3})} = 81.1 \implies$ at least $82$ grid points per wavelength; a constant nonzero residual as $h \to 0$ proves the analytical fields themselves violate Maxwell's PDE (for instance, flipping $\mathbf{B}_0$'s sign leaves a permanent $200\%$ residual!).
+    solution:
+      - kind: law
+        text: >-
+          Taylor series around $z$: $f(z \pm h) = f(z) \pm h f'(z) + \tfrac12 h^2 f''(z) \pm \tfrac16 h^3 f'''(z) + O(h^4)$; centred difference $D_h f = [f(z + h) - f(z - h)]/(2h)$.
+      - kind: manipulation
+        text: >-
+          (a) Subtracting $f(z - h)$ from $f(z + h)$ cancels all even powers ($f, f'', f^{(4)}, \dots$) identically:
+          $f(z + h) - f(z - h) = 2h f'(z) + \dfrac{2h^3}{6}f'''(z) + O(h^5) \implies D_h f(z) = f'(z) + \dfrac{h^2}{6}f'''(z) + O(h^4)$.
+          For $E_x(z, t) = E_0\cos(kz - \omega t)$, differentiating three times gives $E_x''' = -k^2 E_x'$, so the exact relative residual is $1 - \dfrac{\sin(kh)}{kh} \approx \dfrac{1}{6}(kh)^2$. Substituting $k = 2\pi/\lambda$:
+          $r(h) \approx \dfrac{1}{6}\left(\dfrac{2\pi h}{\lambda}\right)^2 = \dfrac{2\pi^2}{3}\left(\dfrac{h}{\lambda}\right)^2 \propto h^2$.
+          Taking logarithms gives $\ln r(h) = 2\ln h + \mathrm{const}$ — an exact slope of $+2$ confirming second-order convergence!
+      - kind: substitution
+        text: >-
+          (b) Requiring $\dfrac{2\pi^2}{3}\left(\dfrac{h}{\lambda}\right)^2 < 1.0 \times 10^{-3}$ (with $2\pi^2/3 = 6.580$):
+          $\left(\dfrac{\lambda}{h}\right)^2 > \dfrac{6.580}{1.0 \times 10^{-3}} = 6580 \implies \dfrac{\lambda}{h} > \sqrt{6580} = 81.1$,
+          so at least **$82$ grid points per wavelength** are required!
+      - kind: reasoning
+        text: >-
+          **Diagnosing physics bugs via convergence order:** If the implemented $(\mathbf{E}, \mathbf{B})$ truly satisfy Faraday's law, halving $h$ cuts the residual by $4\times$ (slope $+2$) all the way down to floating-point roundoff ($\sim 10^{-15}$). By contrast, if a coding mistake flips the sign of $\mathbf{B}_0$ (putting $\mathbf{E}\times\mathbf{B}$ backward!) or uses $\omega \ne ck$, then $\partial_z E_x + \partial_t B_y \ne 0$ even in the continuum limit $h \to 0$ — so the residual plateaus at a nonzero $O(1)$ constant (slope $0$), immediately exposing a bug in the physics rather than the grid!
+      - kind: result
+        text: >-
+          (a) $r(h) \approx \tfrac{2\pi^2}{3}(h/\lambda)^2 \propto h^2$ (log–log slope $+2$); (b) $\lambda/h \ge 82$ points per wavelength for $r < 10^{-3}$, and a slope-$0$ plateau as $h \to 0$ diagnoses a physics bug in $(\mathbf{E}, \mathbf{B})$.
+
+  - id: W-31.1-09
+    level: bagrut
+    objectives: [OBJ-31.1-2, OBJ-31.1-4, OBJ-31.1-5]
+    prompt: >-
+      **Hertz's 1887 spark-gap standing wave and loop-antenna paradox:** In a laboratory recreation of Hertz's 1887 experiment, a dipole transmitter at $f = (450.0 \pm 1.5)\,\mathrm{MHz}$ faces a flat metal reflector at $z = 0$, forming the standing electromagnetic wave
+      $$\mathbf{E}_{\mathrm{tot}}(z, t) = 2E_0\sin(kz)\sin(\omega t)\,\hat{\mathbf{x}}, \qquad \mathbf{B}_{\mathrm{tot}}(z, t) = \frac{2E_0}{c}\cos(kz)\cos(\omega t)\,\hat{\mathbf{y}}.$$
+      A resonant probe locates $6$ consecutive nodes of $\mathbf{E}_{\mathrm{tot}}$, measuring a total span of $L_5 = (1.660 \pm 0.015)\,\mathrm{m}$ from the 1st node to the 6th node ($5$ half-wavelength intervals).
+      (a) Compute the experimental wavelength $\lambda$, the inferred wave speed $c_{\mathrm{exp}} = f\lambda$, and its propagated quadrature uncertainty $\sigma_c$, and check consistency with $c = 2.998 \times 10^8\,\mathrm{m\,s^{-1}}$.
+      (b) Hertz detected the wave using a small open wire **loop** (which responds to the changing magnetic flux $\Phi_B = \mathbf{B}\cdot\mathbf{A}$ through the loop via Faraday's law). Explain why the spark in Hertz's loop antenna is **brightest** right at the **nodes** of $\mathbf{E}_{\mathrm{tot}}$ (including right next to the metal reflector at $z = 0$)!
+    answer: >-
+      (a) $d = L_5/5 = 0.3320\,\mathrm{m} \implies \lambda = 2d = 0.6640\,\mathrm{m}$, giving $c_{\mathrm{exp}} = (2.988 \pm 0.029) \times 10^8\,\mathrm{m\,s^{-1}}$ ($0.96\%$ uncertainty, agreeing with exact $c$ within $0.35\,\sigma_c$). (b) In a standing EM wave, $\mathbf{B}_{\mathrm{tot}} \propto \cos(kz)$ is shifted spatially by $\lambda/4$ ($90^\circ$) from $\mathbf{E}_{\mathrm{tot}} \propto \sin(kz)$, so every electric node ($\sin kz = 0$, including $z = 0$) is a **magnetic antinode** ($|\cos kz| = 1$) where $|\partial_t\Phi_B|$ and the induced loop EMF are maximal!
+    solution:
+      - kind: law
+        text: >-
+          Standing-wave node spacing $d = \lambda/2$, span across $N = 5$ intervals $L_5 = 5(\lambda/2) \implies \lambda = 2L_5/5$, wave speed $c_{\mathrm{exp}} = f\lambda$, quadrature uncertainty $\sigma_c/c_{\mathrm{exp}} = \sqrt{(\sigma_f/f)^2 + (\sigma_L/L_5)^2}$, and Faraday's induction law $\mathcal{E} = -\mathrm{d}\Phi_B/\mathrm{d}t$.
+      - kind: substitution
+        text: >-
+          (a) **Extracting $\lambda$ and $c_{\mathrm{exp}} \pm \sigma_c$:**
+          - Half-wavelength interval: $d = \dfrac{L_5}{5} = \dfrac{1.660\,\mathrm{m}}{5} = 0.3320\,\mathrm{m} \implies \lambda = 2d = 0.6640\,\mathrm{m}$.
+          - Measured speed: $c_{\mathrm{exp}} = f\lambda = (450.0 \times 10^6\,\mathrm{Hz})(0.6640\,\mathrm{m}) = 2.988 \times 10^8\,\mathrm{m\,s^{-1}}$.
+          - Fractional uncertainties: $\dfrac{\sigma_f}{f} = \dfrac{1.5}{450.0} = 0.333\%$ and $\dfrac{\sigma_\lambda}{\lambda} = \dfrac{\sigma_L}{L_5} = \dfrac{0.015}{1.660} = 0.904\%$.
+          - Combined fractional uncertainty: $\dfrac{\sigma_c}{c_{\mathrm{exp}}} = \sqrt{(0.333\%)^2 + (0.904\%)^2} = \sqrt{0.111 + 0.817}\% = 0.963\%$.
+          - Absolute uncertainty: $\sigma_c = (0.00963)(2.988 \times 10^8\,\mathrm{m\,s^{-1}}) = 0.0288 \times 10^8 \approx 0.029 \times 10^8\,\mathrm{m\,s^{-1}}$.
+          - Result: $c_{\mathrm{exp}} = (2.988 \pm 0.029) \times 10^8\,\mathrm{m\,s^{-1}}$ — discrepancy $|2.988 - 2.998|/0.029 = 0.35\,\sigma_c \ll 1$, fully consistent with exact $c$!
+      - kind: reasoning
+        text: >-
+          (b) **Why Hertz's loop peaks at electric nodes:** A small wire loop oriented perpendicular to $\hat{\mathbf{y}}$ measures $\mathcal{E}(t) = -A\,\partial_t B_y = \dfrac{2E_0 \omega A}{c}\cos(kz)\sin(\omega t)$. Wherever $\mathbf{E}_{\mathrm{tot}} \propto \sin(kz)$ vanishes (at $z = 0, \lambda/2, \lambda, \dots$), $|\cos(kz)| = 1$ reaches its **maximum**! In particular, right against the conducting zinc sheet ($z = 0$), the tangential electric field must vanish ($\sin 0 = 0$), while the induced surface currents produce a **maximum** oscillating magnetic field ($|\cos 0| = 1$) — making Hertz's loop spark most fiercely right where $\mathbf{E}_{\mathrm{tot}} = \mathbf{0}$!
+      - kind: result
+        text: >-
+          (a) $\lambda = 0.6640\,\mathrm{m}$, $c_{\mathrm{exp}} = (2.988 \pm 0.029) \times 10^8\,\mathrm{m\,s^{-1}}$ ($0.35\,\sigma_c$ from exact $c$); (b) the loop senses $-\partial_t B_y \propto \cos(kz)$, which has antinodes right at the electric nodes $\sin(kz) = 0$ (including $z = 0$).
+
+  - id: W-31.1-10
+    level: bagrut
+    objectives: [OBJ-31.1-1, OBJ-31.1-2, OBJ-31.1-3, OBJ-31.1-4, OBJ-31.1-5]
+    prompt: >-
+      **Dispersion $\to$ Electromagnetism Bridge — Vacuum nondispersion versus interstellar plasma:** A distant pulsar at distance $D = 3.00 \times 10^{19}\,\mathrm{m}$ ($\approx 3170$ light-years) emits a simultaneous broadband flash of X-rays and radio waves ($c = 3.00 \times 10^8\,\mathrm{m\,s^{-1}}$).
+      (a) In pure vacuum ($\omega = c|\mathbf{k}|$), compute $v_{\mathrm{p}}$, $v_{\mathrm{g}}$, and the dispersion curvature $\omega''(k)$, find the common travel time $t_0 = D/c$, and explain why a localized vacuum pulse has infinite dispersion time ($\tau \to \infty$) so X-rays and radio waves arrive simultaneously with zero chirp.
+      (b) In actual interstellar space, sparse free electrons slightly modify the dispersion relation to $\omega^2 = \omega_p^2 + c^2 k^2$ (with plasma frequency $f_p = \omega_p/(2\pi) = 1.50\,\mathrm{kHz}$), previewing Chapter 33! Prove from implicit differentiation that $v_{\mathrm{g}}(f) = c\sqrt{1 - (f_p/f)^2}$, expand for $f \gg f_p$ to derive the arrival delay $\Delta t = t(f) - D/c \approx \dfrac{D}{2c}\left(\dfrac{f_p}{f}\right)^2$, and compute $\Delta t$ for a $f = 150\,\mathrm{MHz}$ radio pulse lagging behind the X-rays — confirming that this delay vanishes identically in the vacuum limit $f_p \to 0$!
+    answer: >-
+      (a) In vacuum, $v_{\mathrm{p}} = v_{\mathrm{g}} = c$, $\omega''(k) = 0 \implies \tau \to \infty$ (zero spreading), and both bands arrive together at $t_0 = D/c = 1.00 \times 10^{11}\,\mathrm{s}$ ($\approx 3170\,\mathrm{yr}$). (b) Differentiating $\omega^2 = \omega_p^2 + c^2 k^2$ gives $v_{\mathrm{g}} = c^2 k/\omega = c\sqrt{1 - (f_p/f)^2} < c$; expanding $D/v_{\mathrm{g}}$ gives $\Delta t \approx \dfrac{D}{2c}(f_p/f)^2 = 5.00\,\mathrm{s}$ at $f = 150\,\mathrm{MHz}$, vanishing as $f_p \to 0$ (vacuum never slows radio waves — matter does!).
+    solution:
+      - kind: law
+        text: >-
+          Dispersion diagnostics from Chapter 14 ($v_{\mathrm{p}} = \omega/k$, $v_{\mathrm{g}} = \mathrm{d}\omega/\mathrm{d}k$, $\omega'' = \mathrm{d}^2\omega/\mathrm{d}k^2$, $\tau = 2\sigma_0^2/|\omega''|$) applied to vacuum ($\omega = ck$) and dilute plasma ($\omega^2 = \omega_p^2 + c^2 k^2$).
+      - kind: manipulation
+        text: >-
+          (a) **Pure vacuum ($\omega = c k$):**
+          $v_{\mathrm{p}} = \omega/k = c$, $\;v_{\mathrm{g}} = \mathrm{d}\omega/\mathrm{d}k = c$, and $\omega''(k) = 0$ identically! Therefore $\tau = 2\sigma_0^2/|\omega''| \to \infty$: zero dispersive spreading, zero chirp, and X-rays and radio waves arrive in exact lockstep at $t_0 = D/c$.
+          (b) **Interstellar electron plasma ($\omega^2 = \omega_p^2 + c^2 k^2$):**
+          Implicitly differentiating with respect to $k$ ($2\omega\,v_{\mathrm{g}} = 2c^2 k$):
+          $v_{\mathrm{g}} = \dfrac{c^2 k}{\omega} = c\,\dfrac{\sqrt{\omega^2 - \omega_p^2}}{\omega} = c\sqrt{1 - \left(\dfrac{\omega_p}{\omega}\right)^2} = c\sqrt{1 - \left(\dfrac{f_p}{f}\right)^2} < c$.
+          Expanding $t(f) = \dfrac{D}{v_{\mathrm{g}}(f)} = \dfrac{D}{c}\left[1 - \left(\dfrac{f_p}{f}\right)^2\right]^{-1/2} \approx \dfrac{D}{c}\left[1 + \dfrac{1}{2}\left(\dfrac{f_p}{f}\right)^2\right]$ for $f \gg f_p$:
+          $\Delta t \equiv t(f) - \dfrac{D}{c} \approx \dfrac{D}{2c}\left(\dfrac{f_p}{f}\right)^2$!
+      - kind: substitution
+        text: >-
+          With $D = 3.00 \times 10^{19}\,\mathrm{m}$, $c = 3.00 \times 10^8\,\mathrm{m\,s^{-1}}$, $f_p = 1.50 \times 10^3\,\mathrm{Hz}$, and $f = 1.50 \times 10^8\,\mathrm{Hz}$:
+          - Vacuum travel time: $t_0 = \dfrac{3.00 \times 10^{19}}{3.00 \times 10^8} = 1.00 \times 10^{11}\,\mathrm{s} \approx 3170\,\mathrm{yr}$.
+          - Frequency ratio: $\dfrac{f_p}{f} = \dfrac{1.50 \times 10^3}{1.50 \times 10^8} = 1.00 \times 10^{-5} \implies \left(\dfrac{f_p}{f}\right)^2 = 1.00 \times 10^{-10}$.
+          - Plasma delay at $150\,\mathrm{MHz}$: $\Delta t = \dfrac{1.00 \times 10^{11}\,\mathrm{s}}{2}(1.00 \times 10^{-10}) = 5.00\,\mathrm{s}$!
+          (For X-rays at $f = 3 \times 10^{18}\,\mathrm{Hz}$, $\Delta t \sim 10^{-20}\,\mathrm{s}$ — completely negligible!)
+      - kind: reasoning
+        text: >-
+          Astronomers measure this exact $1/f^2$ pulsar delay (a descending radio chirp!) to weigh the free electrons between Earth and the pulsar — and taking the vacuum limit $f_p \to 0$ (zero electron density) immediately drives $\Delta t \to 0$, confirming that **matter** causes dispersion (Chapter 33) while pure vacuum always propagates every frequency at $c$!
+      - kind: result
+        text: >-
+          (a) Vacuum: $v_{\mathrm{p}} = v_{\mathrm{g}} = c$, $\omega'' = 0$, $\tau \to \infty$, $t_0 = 1.00 \times 10^{11}\,\mathrm{s}$; (b) Plasma: $v_{\mathrm{g}} = c\sqrt{1 - (f_p/f)^2}$, $\Delta t \approx \dfrac{D}{2c}(f_p/f)^2 = 5.00\,\mathrm{s}$ at $150\,\mathrm{MHz}$, vanishing identically as $f_p \to 0$.
+
+challenge:
+  - id: W-31.1-c1
+    stars: 1
+    objectives: [OBJ-31.1-3, OBJ-31.1-4, OBJ-31.1-5]
+    prompt: >-
+      **Two crossed vacuum plane waves — interference revisited and a preview of metallic waveguide modes:** Two equal-amplitude monochromatic vacuum plane waves of frequency $\omega$ and wavenumber $k = \omega/c$ propagate symmetrically in the $xz$-plane at angles $+\theta$ and $-\theta$ to the $+z$-axis ($0 < \theta < \pi/2$):
+      $$\mathbf{k}_1 = k(\sin\theta\,\hat{\mathbf{x}} + \cos\theta\,\hat{\mathbf{z}}), \qquad \mathbf{k}_2 = k(-\sin\theta\,\hat{\mathbf{x}} + \cos\theta\,\hat{\mathbf{z}}),$$
+      with identical $\hat{\mathbf{y}}$-polarized electric fields $\mathbf{E}_1(\mathbf{r}, t) = E_0\cos(\mathbf{k}_1\cdot\mathbf{r} - \omega t)\,\hat{\mathbf{y}}$ and $\mathbf{E}_2(\mathbf{r}, t) = E_0\cos(\mathbf{k}_2\cdot\mathbf{r} - \omega t)\,\hat{\mathbf{y}}$.
+      (a) Writing $k_x \equiv k\sin\theta$ and $k_z \equiv k\cos\theta$, superpose $\mathbf{E}_1 + \mathbf{E}_2$ and their Faraday-locked magnetic fields $\mathbf{B}_1 + \mathbf{B}_2$ to derive the exact total fields — showing that $\mathbf{E}_{\mathrm{tot}}$ is **standing along $x$** (with nodal planes spaced by $\Delta x = \dfrac{\lambda}{2\sin\theta}$, echoing the two-beam interference of Module 20 and previewing the waveguides of Module 48!) and **travelling along $+z$**, while $\mathbf{B}_{\mathrm{tot}}$ acquires a nonzero longitudinal component $B_z$! Verify $\nabla\cdot\mathbf{B}_{\mathrm{tot}} = 0$ explicitly.
+      (b) Compute the phase velocity along $z$, $v_{\mathrm{p},z} = \omega/k_z$, proving $v_{\mathrm{p},z} = \dfrac{c}{\cos\theta} > c$! Now place perfectly conducting walls on two adjacent nodal planes of $E_y$ at $x = \pm a/2$ (fixing $k_x = \pi/a$ and cutoff frequency $\omega_c \equiv c\pi/a$) to obtain the waveguide dispersion relation $\omega(k_z) = \sqrt{\omega_c^2 + c^2 k_z^2}$, prove that the group/energy velocity along $z$ is $v_{\mathrm{g},z} = \dfrac{\mathrm{d}\omega}{\mathrm{d}k_z} = c\cos\theta < c$ with $v_{\mathrm{p},z}\,v_{\mathrm{g},z} = c^2$, and explain why $v_{\mathrm{p},z} > c$ never violates relativity!
+      (c) Check the two angle limits $\theta \to 0$ and $\theta \to \pi/2$, and evaluate $v_{\mathrm{p},z}$, $v_{\mathrm{g},z}$, and the nodal-plane spacing $\Delta x$ for $\theta = 60^\circ$ and $\lambda = 600\,\mathrm{nm}$ ($c = 3.00 \times 10^8\,\mathrm{m\,s^{-1}}$).
+    answer: >-
+      (a) $\mathbf{E}_{\mathrm{tot}} = 2E_0\cos(k_x x)\cos(k_z z - \omega t)\,\hat{\mathbf{y}}$ (nodal planes spaced by $\Delta x = \lambda/(2\sin\theta)$) and $\mathbf{B}_{\mathrm{tot}} = -\dfrac{2E_0\cos\theta}{c}\cos(k_x x)\cos(k_z z - \omega t)\,\hat{\mathbf{x}} - \dfrac{2E_0\sin\theta}{c}\sin(k_x x)\sin(k_z z - \omega t)\,\hat{\mathbf{z}}$ (with $\partial_x B_x + \partial_z B_z = 0$ identically!). (b) $v_{\mathrm{p},z} = c/\cos\theta > c$ while $v_{\mathrm{g},z} = c\cos\theta < c$ ($v_{\mathrm{p},z}v_{\mathrm{g},z} = c^2$); energy zig-zags along $\hat{\mathbf{k}}_{1,2}$ at speed $c$ (advancing along $z$ at $c\cos\theta < c$), while $v_{\mathrm{p},z}$ is merely the scissor intersection speed of tilted wavefronts along $z$. (c) $\theta \to 0$: single plane wave at $c$; $\theta \to \pi/2$: pure standing wave along $x$ ($v_{\mathrm{g},z} \to 0$, $v_{\mathrm{p},z} \to \infty$, cutoff $\omega = \omega_c$); at $\theta = 60^\circ$, $\lambda = 600\,\mathrm{nm}$: $v_{\mathrm{p},z} = 2.00\,c$, $v_{\mathrm{g},z} = 0.500\,c$, $\Delta x = 346\,\mathrm{nm}$.
+    solution:
+      - kind: law
+        text: >-
+          Superposition of vacuum plane waves with $\mathbf{B}_j = (\hat{\mathbf{k}}_j\times\mathbf{E}_j)/c$, identities $\cos(A + B) + \cos(A - B) = 2\cos A\cos B$ and $\cos(A + B) - \cos(A - B) = -2\sin A\sin B$, phase velocity $v_{\mathrm{p},z} = \omega/k_z$, and group velocity $v_{\mathrm{g},z} = \mathrm{d}\omega/\mathrm{d}k_z$.
+      - kind: manipulation
+        text: >-
+          (a) **Superposed electric field:** Setting $A \equiv k_z z - \omega t$ and $B \equiv k_x x$:
+          $\mathbf{E}_{\mathrm{tot}} = E_0\left[\cos(A + B) + \cos(A - B)\right]\hat{\mathbf{y}} = 2E_0\cos(k_x x)\cos(k_z z - \omega t)\,\hat{\mathbf{y}}$!
+          Nodes occur where $\cos(k_x x) = 0$, i.e. $k_x x = (m + \tfrac12)\pi$, spaced by $\Delta x = \dfrac{\pi}{k_x} = \dfrac{\pi}{(2\pi/\lambda)\sin\theta} = \dfrac{\lambda}{2\sin\theta}$ (stationary interference fringes along $x$!).
+          **Superposed magnetic field:**
+          Using $\hat{\mathbf{k}}_1\times\hat{\mathbf{y}} = -\cos\theta\,\hat{\mathbf{x}} + \sin\theta\,\hat{\mathbf{z}}$ and $\hat{\mathbf{k}}_2\times\hat{\mathbf{y}} = -\cos\theta\,\hat{\mathbf{x}} - \sin\theta\,\hat{\mathbf{z}}$:
+          - $B_x = -\dfrac{E_0\cos\theta}{c}\left[\cos(A + B) + \cos(A - B)\right] = -\dfrac{2E_0\cos\theta}{c}\cos(k_x x)\cos(k_z z - \omega t)$;
+          - $B_z = \dfrac{E_0\sin\theta}{c}\left[\cos(A + B) - \cos(A - B)\right] = -\dfrac{2E_0\sin\theta}{c}\sin(k_x x)\sin(k_z z - \omega t)$!
+          **Checking $\nabla\cdot\mathbf{B}_{\mathrm{tot}} = 0$:**
+          $\partial_x B_x + \partial_z B_z = \dfrac{2E_0}{c}\left[k_x\cos\theta - k_z\sin\theta\right]\sin(k_x x)\cos(k_z z - \omega t) = 0$ identically, because $k_x\cos\theta = k\sin\theta\cos\theta = k_z\sin\theta$!
+          (b) **Phase velocity vs group velocity along $z$:**
+          $v_{\mathrm{p},z} = \dfrac{\omega}{k_z} = \dfrac{\omega}{k\cos\theta} = \dfrac{c}{\cos\theta} > c$ (strictly superluminal for $0 < \theta < \pi/2$!).
+          Inserting conducting plates at $x = \pm a/2$ where $E_y = 0$ (and $B_x = 0$) leaves Maxwell's equations and boundary conditions satisfied identically for $k_x = \pi/a$! Then $k_x^2 + k_z^2 = \omega^2/c^2$ yields the metallic waveguide dispersion relation ($\mathrm{TE}_{10}$ mode, Chapter 48):
+          $\omega(k_z) = \sqrt{\omega_c^2 + c^2 k_z^2}, \qquad \omega_c \equiv c k_x = \dfrac{\pi c}{a}$.
+          Differentiating implicitly ($2\omega\,\mathrm{d}\omega = 2c^2 k_z\,\mathrm{d}k_z$):
+          $v_{\mathrm{g},z} = \dfrac{\mathrm{d}\omega}{\mathrm{d}k_z} = \dfrac{c^2 k_z}{\omega} = c\,\dfrac{k_z}{k} = c\cos\theta < c$,
+          satisfying the universal waveguide identity $v_{\mathrm{p},z}\,v_{\mathrm{g},z} = \left(\dfrac{c}{\cos\theta}\right)(c\cos\theta) = c^2$!
+      - kind: limit
+        text: >-
+          (c) **Angle limits:**
+          - **Collinear limit ($\theta \to 0$):** $k_x \to 0$, $B_z \to 0$, $\Delta x \to \infty$, and $v_{\mathrm{p},z}, v_{\mathrm{g},z} \to c$ — the two beams merge into one standard transverse plane wave along $+\hat{\mathbf{z}}$.
+          - **Head-on cutoff limit ($\theta \to \pi/2$):** $k_z \to 0$, $B_x \to 0$, $v_{\mathrm{p},z} \to \infty$, and $v_{\mathrm{g},z} \to 0$ ($\omega \to \omega_c$, $\Delta x \to \lambda/2$) — the waves bounce straight back and forth between the walls as a pure standing wave along $x$ carrying zero net energy along $z$!
+      - kind: substitution
+        text: >-
+          For $\theta = 60^\circ$ ($\cos 60^\circ = 0.500$, $\sin 60^\circ = \sqrt{3}/2 = 0.866$) and $\lambda = 600\,\mathrm{nm}$:
+          - $v_{\mathrm{p},z} = \dfrac{c}{0.500} = 2.00\,c = 6.00 \times 10^8\,\mathrm{m\,s^{-1}}$;
+          - $v_{\mathrm{g},z} = (0.500)c = 0.500\,c = 1.50 \times 10^8\,\mathrm{m\,s^{-1}}$ (checking $v_{\mathrm{p},z}\,v_{\mathrm{g},z} = (2.00\,c)(0.500\,c) = c^2$!);
+          - $\Delta x = \dfrac{600\,\mathrm{nm}}{2(\sqrt{3}/2)} = \dfrac{600}{\sqrt{3}}\,\mathrm{nm} = 346\,\mathrm{nm}$!
+      - kind: reasoning
+        text: >-
+          **Why $v_{\mathrm{p},z} = 2c$ never violates relativity:** Every bit of electromagnetic energy and information rides along the two tilted plane waves at speed $c$, zig-zagging forward along $z$ at projection speed $v_{\mathrm{g},z} = c\cos\theta = 0.50\,c < c$! The superluminal $v_{\mathrm{p},z} = c/\cos\theta = 2c$ is only the speed at which the **intersection** of a tilted crest sweeps down the $z$-axis — exactly like the splash point of an oblique ocean wave racing faster than the wave itself along a straight beach!
+      - kind: result
+        text: >-
+          (a) $\mathbf{E}_{\mathrm{tot}} = 2E_0\cos(k_x x)\cos(k_z z - \omega t)\,\hat{\mathbf{y}}$ ($\Delta x = \lambda/(2\sin\theta)$) and $\mathbf{B}_{\mathrm{tot}} = -(2E_0/c)[\cos\theta\cos(k_x x)\cos(k_z z - \omega t)\,\hat{\mathbf{x}} + \sin\theta\sin(k_x x)\sin(k_z z - \omega t)\,\hat{\mathbf{z}}]$; (b) $v_{\mathrm{p},z} = c/\cos\theta > c$, $v_{\mathrm{g},z} = c\cos\theta < c$, $v_{\mathrm{p},z}v_{\mathrm{g},z} = c^2$; (c) at $\theta = 60^\circ, \lambda = 600\,\mathrm{nm}$: $v_{\mathrm{p},z} = 2.00\,c$, $v_{\mathrm{g},z} = 0.500\,c$, $\Delta x = 346\,\mathrm{nm}$.
+    source:
+      name: 'MIT 8.03SC Physics III: Vibrations and Waves (OpenCourseWare)'
+      year: 2016
+      problem: 'Unit III, Lectures 13–14 & Problem Set 7: Crossed Plane EM Waves, Phase vs Group Velocity, and Rectangular Waveguides'
+      url: 'https://ocw.mit.edu/courses/8-03sc-physics-iii-vibrations-and-waves-fall-2016/'
+      verified: '2026-12-05'
+      adapted: true
+
+  - id: W-31.1-c2
+    stars: 2
+    objectives: [OBJ-31.1-1, OBJ-31.1-3, OBJ-31.1-4]
+    prompt: >-
+      **Far-field radiation of an oscillating electric dipole from causality, transversality, and dimensional analysis:** How are electromagnetic waves actually launched, and where does Chapter 31's plane-wave triad honestly describe a real radiating antenna? Consider a point charge $q$ oscillating harmonically along the $z$-axis with small amplitude $d_0 \ll \lambda$, $z(t) = d_0\cos(\omega t)$ (so $\mathbf{a}(t) = a(t)\,\hat{\mathbf{z}}$ with $a(t) = -\omega^2 d_0\cos(\omega t)$), observed at spherical coordinates $(r, \theta, \phi)$ in the far field ($r \gg \lambda \gg d_0$), where $\theta$ is the polar angle from the dipole axis $\hat{\mathbf{z}}$.
+      (a) **Causality & transversality:** Explain why the far field depends on the retarded acceleration $\mathbf{a}(t_{\mathrm{ret}})$ at $t_{\mathrm{ret}} = t - r/c$, project $\mathbf{a} = a\,\hat{\mathbf{z}}$ perpendicular to the radial line of sight $\hat{\mathbf{r}}$ (using $\hat{\mathbf{z}} = \cos\theta\,\hat{\mathbf{r}} - \sin\theta\,\hat{\boldsymbol{\theta}}$) to show that $E_\theta \propto \sin\theta$, and explain physically why radiation vanishes completely along the dipole axis ($\theta = 0$ and $\theta = \pi$).
+      (b) **Dimensional analysis pins down $1/(c^2 r)$:** Assuming linearity in the charge and its transverse acceleration, write $E_\theta = C\,\dfrac{q}{4\pi\varepsilon_0}\,a^\alpha\,c^\beta\,r^\gamma\,\sin\theta$ with $\alpha = 1$. Match dimensions against Coulomb's law $[E] = [q/(4\pi\varepsilon_0)]\,\mathrm{L}^{-2}$ to prove **uniquely** that $\beta = -2$ and $\gamma = -1$:
+      $$\mathbf{E}_{\mathrm{rad}}(r, \theta, t) = C\,\frac{q\,a(t - r/c)\sin\theta}{4\pi\varepsilon_0\,c^2 r}\,\hat{\boldsymbol{\theta}}, \qquad \mathbf{B}_{\mathrm{rad}} = \frac{\hat{\mathbf{r}}\times\mathbf{E}_{\mathrm{rad}}}{c} = \frac{E_\theta}{c}\,\hat{\boldsymbol{\phi}}$$
+      (exact electrodynamics gives $C = 1$), and explain why the slower **$1/r$** amplitude decay — compared with the static Coulomb field ($1/r^2$) and static dipole field ($1/r^3$) — is essential for energy to escape to infinity!
+      (c) **Near-field vs far-field crossover and broadcast numbers:** Compare the peak radiation field $E_{\mathrm{rad}} \sim \dfrac{q d_0 \omega^2}{4\pi\varepsilon_0 c^2 r}$ with the static dipole field $E_{\mathrm{stat}} \sim \dfrac{q d_0}{4\pi\varepsilon_0 r^3}$ to find the crossover radius $r_c$ in terms of $\lambda$. Then for an FM dipole tower ($f = 100\,\mathrm{MHz}$, $\lambda = 3.00\,\mathrm{m}$) that produces $E_{\mathrm{rad}} = 1.50\,\mathrm{V\,m^{-1}}$ at $r_1 = 200\,\mathrm{m}$ in the equatorial plane ($\theta = 90^\circ$), verify $r_1 \gg r_c$ and compute $E_{\mathrm{rad}}$ and $B_{\mathrm{rad}}$ at $r_2 = 1.00\,\mathrm{km}$ and $\theta = 30^\circ$ ($c = 3.00 \times 10^8\,\mathrm{m\,s^{-1}}$).
+    answer: >-
+      (a) Causality delays news of the charge's acceleration by $r/c$ ($t_{\mathrm{ret}} = t - r/c$); transversality ($\mathbf{E}_{\mathrm{rad}} \perp \hat{\mathbf{r}}$) projects $\mathbf{a}_\perp = -a\sin\theta\,\hat{\boldsymbol{\theta}}$, which vanishes identically along $\theta = 0, \pi$ (zero apparent transverse acceleration along the axis!). (b) Matching $[a^1 c^\beta r^\gamma] = \mathrm{L}^{-2}$ forces $\beta = -2, \gamma = -1$ uniquely, yielding $E_\theta = \dfrac{q\,a(t_{\mathrm{ret}})\sin\theta}{4\pi\varepsilon_0 c^2 r}$ ($1/r$ decay so intensity $\propto E^2 \propto 1/r^2$ integrated over $4\pi r^2$ delivers finite nonzero power to infinity!). (c) $E_{\mathrm{rad}}/E_{\mathrm{stat}} \sim (kr)^2 \implies$ crossover at $r_c = \lambda/(2\pi)$; at $r_1 = 200\,\mathrm{m}$, $kr_1 = 419 \gg 1$ (deep far field); at $r_2 = 1.00\,\mathrm{km}, \theta = 30^\circ$: $E_{\mathrm{rad}} = 0.150\,\mathrm{V\,m^{-1}}$ and $B_{\mathrm{rad}} = 0.500\,\mathrm{nT}$.
+    solution:
+      - kind: law
+        text: >-
+          Retarded time $t_{\mathrm{ret}} = t - r/c$, far-field local plane-wave triad ($\mathbf{E}_{\mathrm{rad}} \perp \hat{\mathbf{r}}$, $\mathbf{B}_{\mathrm{rad}} = (\hat{\mathbf{r}}\times\mathbf{E}_{\mathrm{rad}})/c$, $\hat{\mathbf{r}}\times\hat{\boldsymbol{\theta}} = +\hat{\boldsymbol{\phi}}$), and dimensional equivalence $[E] = [q/(4\pi\varepsilon_0)]\,\mathrm{L}^{-2}$.
+      - kind: manipulation
+        text: >-
+          (a) **Causality and transversality:** Any field change launched by the accelerating charge travels radially outward at speed $c$, arriving at distance $r$ at time $t$ bearing the charge's acceleration at the retarded time $t_{\mathrm{ret}} = t - r/c$. Because a locally planar far-field wave travelling along $\hat{\mathbf{r}}$ must satisfy $\nabla\cdot\mathbf{E} = 0 \implies \mathbf{E}_{\mathrm{rad}} \perp \hat{\mathbf{r}}$, only the transverse projection of $\mathbf{a}(t_{\mathrm{ret}}) = a(t_{\mathrm{ret}})\,\hat{\mathbf{z}}$ perpendicular to $\hat{\mathbf{r}}$ radiates:
+          $\mathbf{a}_\perp = \mathbf{a} - (\mathbf{a}\cdot\hat{\mathbf{r}})\hat{\mathbf{r}} = a(t_{\mathrm{ret}})(\hat{\mathbf{z}} - \cos\theta\,\hat{\mathbf{r}}) = -a(t_{\mathrm{ret}})\sin\theta\,\hat{\boldsymbol{\theta}}$.
+          Since the kinked field line of an accelerating positive charge points opposite to $\mathbf{a}_\perp$, $\mathbf{E}_{\mathrm{rad}}$ points along $+\hat{\boldsymbol{\theta}}$ with angular factor $\sin\theta$. Along the dipole axis ($\theta = 0$ or $\theta = \pi$), $\sin\theta = 0$: an observer looking straight down the oscillation axis sees the charge moving purely toward/away from them with zero transverse acceleration (and by azimuthal symmetry around $\hat{\mathbf{z}}$, no transverse direction could be preferred!), so radiation vanishes identically!
+          (b) **Dimensional analysis:** Comparing $E_\theta = C\,\dfrac{q}{4\pi\varepsilon_0}\,a^1 c^\beta r^\gamma \sin\theta$ with Coulomb's law $[E] = \left[\dfrac{q}{4\pi\varepsilon_0}\right]\mathrm{L}^{-2}$ requires:
+          $[a^1 c^\beta r^\gamma] = (\mathrm{L}\,\mathrm{T}^{-2})(\mathrm{L}\,\mathrm{T}^{-1})^\beta\,\mathrm{L}^\gamma = \mathrm{L}^{1 + \beta + \gamma}\,\mathrm{T}^{-2 - \beta} = \mathrm{L}^{-2}\,\mathrm{T}^0$.
+          Equating exponents uniquely solves the system:
+          - Time $\mathrm{T}$: $-2 - \beta = 0 \implies \beta = -2$;
+          - Length $\mathrm{L}$: $1 + (-2) + \gamma = -2 \implies \gamma = -1$!
+          Thus **uniquely** (with $C = 1$ from exact Maxwell theory, and $\hat{\mathbf{r}}\times\hat{\boldsymbol{\theta}} = +\hat{\boldsymbol{\phi}}$):
+          $\mathbf{E}_{\mathrm{rad}}(r, \theta, t) = \dfrac{q\,a(t - r/c)\sin\theta}{4\pi\varepsilon_0\,c^2 r}\,\hat{\boldsymbol{\theta}}, \qquad \mathbf{B}_{\mathrm{rad}}(r, \theta, t) = \dfrac{q\,a(t - r/c)\sin\theta}{4\pi\varepsilon_0\,c^3 r}\,\hat{\boldsymbol{\phi}}$.
+      - kind: limit
+        text: >-
+          (c) **Near-field vs far-field crossover:** Taking the ratio of peak radiation field ($|a| = \omega^2 d_0$) to peak static dipole field at $\theta = \pi/2$:
+          $\dfrac{E_{\mathrm{rad}}}{E_{\mathrm{stat}}} \sim \dfrac{q d_0 \omega^2 / (4\pi\varepsilon_0 c^2 r)}{q d_0 / (4\pi\varepsilon_0 r^3)} = \dfrac{\omega^2 r^2}{c^2} = (kr)^2 = \left(\dfrac{2\pi r}{\lambda}\right)^2$.
+          Setting $kr_c = 1$ locates the exact crossover at $r_c = \dfrac{\lambda}{2\pi}$:
+          - **Near field ($r \ll \lambda/(2\pi)$):** The $1/r^3$ quasistatic dipole field dominates completely — fields are NOT transverse and Chapter 31's plane-wave triad does NOT hold!
+          - **Far field ($r \gg \lambda/(2\pi)$):** The $1/r$ radiation field outlives every $1/r^2$ and $1/r^3$ static piece, and locally every patch of the expanding spherical shell behaves identically to a Chapter 31 transverse plane wave $(\mathbf{E}, \mathbf{B}, \hat{\mathbf{r}})$!
+      - kind: substitution
+        text: >-
+          For the $f = 100\,\mathrm{MHz}$ ($\lambda = 3.00\,\mathrm{m}$) FM dipole tower:
+          - Crossover radius: $r_c = \dfrac{\lambda}{2\pi} = \dfrac{3.00\,\mathrm{m}}{2\pi} = 0.477\,\mathrm{m}$. At $r_1 = 200\,\mathrm{m}$, $k r_1 = r_1/r_c = 419 \gg 1$ ($E_{\mathrm{rad}}/E_{\mathrm{stat}} \approx 1.75 \times 10^5$ — deeply in the far field!).
+          - Scaling $E_{\mathrm{rad}} \propto \dfrac{\sin\theta}{r}$ to $r_2 = 1000\,\mathrm{m}$ and $\theta = 30^\circ$ ($\sin 30^\circ = 0.500$):
+            $E_{\mathrm{rad}}(r_2, 30^\circ) = (1.50\,\mathrm{V\,m^{-1}})\left(\dfrac{200\,\mathrm{m}}{1000\,\mathrm{m}}\right)\left(\dfrac{\sin 30^\circ}{\sin 90^\circ}\right) = (1.50)(0.200)(0.500) = 0.150\,\mathrm{V\,m^{-1}}$!
+          - Accompanying far-field magnetic amplitude:
+            $B_{\mathrm{rad}}(r_2, 30^\circ) = \dfrac{E_{\mathrm{rad}}}{c} = \dfrac{0.150\,\mathrm{V\,m^{-1}}}{3.00 \times 10^8\,\mathrm{m\,s^{-1}}} = 5.00 \times 10^{-10}\,\mathrm{T} = 0.500\,\mathrm{nT}$!
+      - kind: reasoning
+        text: >-
+          **Why $1/r$ is the signature of radiation:** Energy flux (Chapter 32) scales as $|\mathbf{E}|^2$. A static Coulomb field ($E \propto 1/r^2$) has $E^2 \propto 1/r^4$, so its integral over a sphere of area $4\pi r^2$ falls as $1/r^2 \to 0$ (no energy escapes!). Only a **$1/r$** radiation field has $E^2 \propto 1/r^2$, cancelling the sphere's $4\pi r^2$ area to carry a finite, nonzero power out to infinity forever!
+      - kind: result
+        text: >-
+          (a) $t_{\mathrm{ret}} = t - r/c$, $\mathbf{a}_\perp = -a\sin\theta\,\hat{\boldsymbol{\theta}}$ (vanishes at $\theta = 0, \pi$); (b) dimensional analysis uniquely fixes $E_\theta = \dfrac{q\,a(t_{\mathrm{ret}})\sin\theta}{4\pi\varepsilon_0 c^2 r}$ ($1/r$ decay carries finite power to infinity) and $B_\phi = E_\theta/c$; (c) $r_c = \lambda/(2\pi) = 0.477\,\mathrm{m}$ ($kr_1 = 419 \gg 1$), giving $E_{\mathrm{rad}}(1\,\mathrm{km}, 30^\circ) = 0.150\,\mathrm{V\,m^{-1}}$ and $B_{\mathrm{rad}} = 0.500\,\mathrm{nT}$.
+    source:
+      name: 'MIT 8.03SC Physics III: Vibrations and Waves (OpenCourseWare)'
+      year: 2016
+      problem: 'Unit III, Lecture 16 & Problem Set 8: Electric Dipole Radiation, Dimensional Scaling, and the Far-Field Triad'
+      url: 'https://ocw.mit.edu/courses/8-03sc-physics-iii-vibrations-and-waves-fall-2016/'
+      verified: '2026-12-05'
+      adapted: true

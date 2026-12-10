@@ -1,6 +1,6 @@
 /**
  * Frustrated total internal reflection (FTIR / optical tunneling) across a sub-wavelength air gap
- * between two symmetric glass prisms (lesson 19.1, figure fig-19-1b).
+ * between two symmetric glass prisms (lesson 35.1, figure fig-35-1b).
  *
  * Physics from ~/physics/interfaces (n1 = n3 = 1.50, air gap n2 = 1.00, theta1 > theta_c = 41.81 deg):
  *   - Exact 3-layer Airy summation `ftirTransmission` & `ftirReflectance`:
@@ -43,7 +43,7 @@ export interface FtirTunnelingProps {
   tasks?: FtirTunnelingTaskId[];
 }
 
-const DEFAULT_FIG_ID = 'fig-19-1b';
+const DEFAULT_FIG_ID = 'fig-35-1b';
 const N_PRISM = 1.5;
 const N_GAP = 1.0;
 const GAP_MIN = 0;

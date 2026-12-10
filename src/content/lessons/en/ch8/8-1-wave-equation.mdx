@@ -45,7 +45,7 @@ Hold that puzzle in mind as we move from discrete chains to a continuous <Term i
 
 <Note>
 
-**Two changes of letter from Module 07:** Module 07 called the chain’s long-wavelength speed $c$. From here on a wave’s speed is $v$, because $c$ is about to mean the speed of light and Module 14 needs it to mean nothing else. And where Module 07’s final equation wrote displacement as $\psi$, a string’s transverse displacement is $y$ — sideways, just like the plots. The physics is unchanged; the letters are simply being placed where they will stay.
+**Two changes of letter from Module 07:** Module 07 called the chain’s long-wavelength speed $c$. From here on a wave’s speed is $v$, because $c$ will mean the speed of light — from geometrical optics (Module 17) to Maxwell’s equations (Module 31) — and must mean nothing else. And where Module 07’s final equation wrote displacement as $\psi$, a string’s transverse displacement is $y$ — sideways, just like the plots. The physics is unchanged; the letters are simply being placed where they will stay.
 
 </Note>
 
@@ -98,7 +98,7 @@ Figure 8.1a solves the string dynamics for $\mu = 0.010\,\mathrm{kg\,m^{-1}}$ (s
 
 <Note>
 
-**Model specification for the ideal taut string:** The system is the transverse displacement field $y(x,t)$ of a uniform string of length $L$, tension $T$, and linear mass density $\mu$; observables are displacement, transverse velocity $y_t$, and pulse arrival times at fixed detectors. Dynamics obey $\mu y_{tt} = T y_{xx}$, evaluated exactly by d’Alembert’s formula and integrated numerically by the explicit leapfrog scheme whose stencil is Newton’s law for masses $\mu\Delta x$ on springs $T/\Delta x$. Boundaries are fixed ends kept out of reach of the pulses (reflections are Module 10’s subject). The model **ignores** bending stiffness, damping, gravity sag, longitudinal motion, and large-slope nonlinearity. It is **valid when** slopes stay small ($|y_x| \ll 1$), the Courant number satisfies $S = v\Delta t/\Delta x \le 1$, and every pulse feature spans many grid points. Its **failure modes** are order-one slopes (where the physical model itself breaks), $S > 1$ (numerical blow-up from grid scale upward), and grid dispersion on under-resolved corners.
+**Model specification for the ideal taut string:** The system is the transverse displacement field $y(x,t)$ of a uniform string of length $L$, tension $T$, and linear mass density $\mu$; observables are displacement, transverse velocity $y_t$, and pulse arrival times at fixed detectors. Dynamics obey $\mu y_{tt} = T y_{xx}$, evaluated exactly by d’Alembert’s formula and integrated numerically by the explicit leapfrog scheme whose stencil is Newton’s law for masses $\mu\Delta x$ on springs $T/\Delta x$. Boundaries are fixed ends kept out of reach of the pulses (reflections are Module 11’s subject). The model **ignores** bending stiffness, damping, gravity sag, longitudinal motion, and large-slope nonlinearity. It is **valid when** slopes stay small ($|y_x| \ll 1$), the Courant number satisfies $S = v\Delta t/\Delta x \le 1$, and every pulse feature spans many grid points. Its **failure modes** are order-one slopes (where the physical model itself breaks), $S > 1$ (numerical blow-up from grid scale upward), and grid dispersion on under-resolved corners.
 
 </Note>
 
@@ -161,7 +161,7 @@ Integrating over $w$ shows $\partial y/\partial u$ depends only on $u$; integrat
 
 where $k = 2\pi/\lambda$ is the <Term id="wavenumber">wavenumber</Term> and $\lambda$ is the <Term id="wavelength">wavelength</Term>. Factoring $kx - \omega t = k(x - (\omega/k)t)$ shows immediately that this is $f(x - vt)$ with $v = \omega/k = f\lambda$. Because every wavelength shares the exact same speed $v$, the ideal string is *non-dispersive* — which is why a composite pulse keeps its shape as it travels.
 
-**What travels, and what does not.** At a fixed position $x_0$, a right-moving pulse produces $y(x_0, t) = f(x_0 - vt)$: as time advances, the dust speck reads the pulse backwards in time and returns to zero once the pulse passes. What crosses the string is the *disturbance* (and its energy, Module 09), handed locally from neighbour to neighbour. Differentiating $y = f(x - vt)$ reveals the speck’s actual transverse velocity:
+**What travels, and what does not.** At a fixed position $x_0$, a right-moving pulse produces $y(x_0, t) = f(x_0 - vt)$: as time advances, the dust speck reads the pulse backwards in time and returns to zero once the pulse passes. What crosses the string is the *disturbance* (and its energy, Module 10), handed locally from neighbour to neighbour. Differentiating $y = f(x - vt)$ reveals the speck’s actual transverse velocity:
 
 <Formula tex="y_t = -v\,f'(x - vt) = -v\,y_x" label="Transverse particle velocity equals minus wave speed times local slope" />
 
@@ -223,14 +223,14 @@ The two roots multiply to $1$. While the bracket stays inside $[-1, 1]$, the roo
 
 </Step>
 
-**Preview — boundaries by images and what makes a PDE hyperbolic.** Put a fixed wall at $x = 0$ ($y(0, t) = 0$ for all $t$). Extending $y_0$ to negative $x$ as an *odd* function, $y_0(-x) = -y_0(x)$, and evolving on the infinite line cancels the displacement at $x = 0$ automatically: an incoming pulse meets its inverted image and emerges **inverted**; an *even* extension gives zero slope at $x = 0$ (a free end) and returns the pulse **upright** (Module 10 derives both as limits of impedance matching). More broadly, the wave equation is the archetype of a *hyperbolic* PDE: information travels strictly along the characteristics $x \pm vt = \mathrm{const}$ at finite speed $v$, so $y(x,t)$ depends only on $[x - vt, x + vt]$. By contrast, the heat equation $y_t = D y_{xx}$ has one time derivative instead of two: it has no characteristics, smears shapes instead of transporting them, and feels disturbances everywhere instantaneously.
+**Preview — boundaries by images and what makes a PDE hyperbolic.** Put a fixed wall at $x = 0$ ($y(0, t) = 0$ for all $t$). Extending $y_0$ to negative $x$ as an *odd* function, $y_0(-x) = -y_0(x)$, and evolving on the infinite line cancels the displacement at $x = 0$ automatically: an incoming pulse meets its inverted image and emerges **inverted**; an *even* extension gives zero slope at $x = 0$ (a free end) and returns the pulse **upright** (Module 11 derives both as limits of impedance matching). More broadly, the wave equation is the archetype of a *hyperbolic* PDE: information travels strictly along the characteristics $x \pm vt = \mathrm{const}$ at finite speed $v$, so $y(x,t)$ depends only on $[x - vt, x + vt]$. By contrast, the heat equation $y_t = D y_{xx}$ has one time derivative instead of two: it has no characteristics, smears shapes instead of transporting them, and feels disturbances everywhere instantaneously.
 
 **One equation, many media:** Because our derivation needed only a displaceable field, inertia, and a restoring pull proportional to curvature, $y_{tt} = v^2 y_{xx}$ reappears across physics with $v^2$ equal to restoring stiffness divided by inertia:
 - **Sound in a gas:** pressure disturbances travel at $v = \sqrt{\gamma p/\rho}$ ($343\,\mathrm{m\,s^{-1}}$ in room-temperature air).
 - **Seismic waves in rock:** shear waves move at $v = \sqrt{G/\rho}$ and compressional waves faster at $v = \sqrt{(K + \frac{4}{3}G)/\rho}$; their arrival-time gap locates an earthquake.
 - **Shallow-water waves:** a tsunami over ocean depth $h = 4000\,\mathrm{m}$ travels at $v = \sqrt{gh} \approx 200\,\mathrm{m\,s^{-1}}$ — airliner speed.
-- **Light in vacuum (Module 14):** Maxwell’s equations yield the exact same PDE for the electric field with $v = 1/\sqrt{\mu_0\varepsilon_0} = c$.
-- **Longitudinal waves and upcoming modules:** Reading Module 07’s chain longitudinally gives sound in a solid rod *without* any small-slope approximation; Module 09 computes the energy carried by a wave, Module 10 adds boundaries and impedance, Module 11 builds standing waves from $f + g$, and Module 13 explores real physical dispersion where $\omega \neq vk$.
+- **Light in vacuum (Module 31):** Maxwell’s equations yield the exact same PDE for the electric field with $v = 1/\sqrt{\mu_0\varepsilon_0} = c$.
+- **Longitudinal waves and upcoming modules:** Reading Module 07’s chain longitudinally gives sound in a solid rod *without* any small-slope approximation; Module 09 builds standing waves from $f + g$ on a finite string, Module 10 computes the energy carried by a wave, Module 11 adds boundaries and impedance, Module 12 treats longitudinal waves and sound, and Module 14 explores real physical dispersion where $\omega \neq vk$.
 
 </Explain>
 
@@ -470,6 +470,8 @@ $$
 - **Initial conditions select plucks and strikes:** d’Alembert’s initial-value formula splits a pluck from rest ($w_0 = 0$) into two half-height counter-propagating copies, and integrates a strike ($y_0 = 0$) into a rising, outward-expanding flat plateau of height $w\ell/v$.
 - **Disturbance travels, medium stays put:** harmonic waves $\Real[A e^{\ii(kx - \omega t)}]$ satisfy the non-dispersive relation $\omega = vk$; pieces of string move only transversely at $y_t = -v y_x$ (far slower than $v$) and return to equilibrium once the pulse passes.
 - **Leapfrog rebuilds the chain and requires $S \le 1$:** explicit integration is stable if and only if the Courant number satisfies $S = v\Delta t/\Delta x \le 1$; $S = 1$ is dispersion-free for a pluck, $S < 1$ introduces mild grid dispersion, and $S > 1$ triggers exponential Nyquist blow-up ($|g| \approx 1.327$ at $S = 1.01$) purely from numerical stencil failure.
+
+**Bridge to Module 09 (Standing waves on a finite string):** Every pulse in this lesson travelled on a string long enough that its ends never mattered. In Module 09 we pin both ends of a finite string: a right-moving and a left-moving wave superpose into patterns that stay put, and the two boundaries allow only a discrete ladder of frequencies.
 
 <Revisit id="pred-8-1" />
 

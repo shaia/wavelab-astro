@@ -1,6 +1,6 @@
 /**
  * Brewster's angle dipole radiation null and reflected polarization degree
- * (lesson 18.1, figure fig-18-1b).
+ * (lesson 34.1, figure fig-34-1b).
  *
  * Physics:
  *   - Air (n1 = 1.00) onto lossless dielectric (glass 1.50, water 1.333, diamond 2.417).
@@ -47,7 +47,7 @@ export interface BrewsterDipoleProps {
   tasks?: BrewsterDipoleTaskId[];
 }
 
-const DEFAULT_FIG_ID = 'fig-18-1b';
+const DEFAULT_FIG_ID = 'fig-34-1b';
 const DEG = Math.PI / 180;
 const SAMPLES = 360;
 

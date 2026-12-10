@@ -1,8 +1,8 @@
 /**
  * Waves on a one-dimensional string and dispersive 1-D media:
- * - Part III (Modules 08–10): leapfrog FDTD solver, d'Alembert exact solution, energy densities,
+ * - Travelling waves, energy and impedance (Modules 08, 10 and 11): leapfrog FDTD solver, d'Alembert exact solution, energy densities,
  *   energy flux, local conservation diagnostics, mean sinusoidal power, impedance, and junctions.
- * - Part IV (Modules 11–13): cavity standing modes, modal decomposition/synthesis, wave packets,
+ * - Standing waves, packets and dispersion (Modules 09, 13 and 14): cavity standing modes, modal decomposition/synthesis, wave packets,
  *   dispersion-relation families, FFT spectral propagator, and envelope/spreading trackers.
  *
  * Sign convention: psi(x, t) = Re[A exp(i(k x - omega t))], so positive-k components travel toward +x.
@@ -291,7 +291,7 @@ export function topGridModeAmplitude(y: readonly number[] | Float64Array): numbe
   return Math.abs(proj) * (2 / cells);
 }
 
-/* =================================================== Part IV: Standing waves, packets & dispersion */
+/* ====================================== Modules 09, 13, 14: Standing waves, packets & dispersion */
 
 export type CavityBoundary = 'fixed-fixed' | 'fixed-free' | 'free-free';
 export type DispersionFn = (k: number) => number;

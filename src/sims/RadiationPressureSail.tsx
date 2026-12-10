@@ -1,7 +1,7 @@
 /**
- * Radiation pressure and solar-sail propulsion (lesson 15.1, figure fig-15-1b).
+ * Radiation pressure and solar-sail propulsion (lesson 32.1, figure fig-32-1b).
  *
- * Solar sail spacecraft model (matching WaveLab Part V §5.2):
+ * Solar sail spacecraft model (matching WaveLab lesson 32.1):
  *   - Sail area A = 32.0 m^2, spacecraft mass m = 5.0 kg, flight horizon 0..30 days.
  *   - Normal-incidence radiation pressure: P = (1 + R) I / c [Pa], R in [0, 1].
  *   - Thrust force: F = P * A [N]; acceleration a = F / m; daily speed gain dv/day = a * 86400 [m/s].
@@ -39,7 +39,7 @@ export interface RadiationPressureSailProps {
   tasks?: RadiationPressureSailTaskId[];
 }
 
-const DEFAULT_FIG_ID = 'fig-15-1b';
+const DEFAULT_FIG_ID = 'fig-32-1b';
 
 const SAIL_AREA = 32.0; // m^2
 const SAIL_MASS = 5.0; // kg

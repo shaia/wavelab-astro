@@ -1,0 +1,602 @@
+# שאלות החזרה של מודול 31 (משוואות מקסוול והגל האלקטרומגנטי).
+# המזהים, הניקוד, היעדים, מפתחות התשובה, סוגי שלבי הפתרון ומשקלי המחוונים זהים במדויק לקובץ באנגלית.
+lang: he
+chapter: 31
+questions:
+  - id: Q-31-bagrut-1
+    type: bagrut
+    level: bagrut
+    title: >-
+      משוואות הגלים של מקסוול עבור ⁦E⁩ ו-⁦B⁩, גרירת שגיאות בניסוי ובר–קולראוש והיפוך התפקידים ב-⁦SI⁩ של 2019
+    prompt: >-
+      באזור ריק חופשי ממטענים ומזרמים, ארבע משוואות מקסוול האמפיריות הן:
+      $$\nabla\cdot\mathbf{E} = 0, \qquad \nabla\cdot\mathbf{B} = 0, \qquad \nabla\times\mathbf{E} = -\frac{\partial\mathbf{B}}{\partial t}, \qquad \nabla\times\mathbf{B} = \mu_0\varepsilon_0\frac{\partial\mathbf{E}}{\partial t}.$$
+      במעבדת ובר–קולראוש שולחנית מודרנית — מבלי להאיר כל מקור אור — סטודנטים מודדים את מקדם החדירות החשמלית של הריק $\varepsilon_0 = (8.854 \pm 0.142) \times 10^{-12}\,\mathrm{F\,m^{-1}}$ באמצעות קבל לוחות מקבילים מדויק ($C = \varepsilon_0 A/d$), ומודדים באופן בלתי תלוי את מקדם החדירות המגנטית של הריק $\mu_0 = (1.257 \pm 0.015) \times 10^{-6}\,\mathrm{N\,A^{-2}}$ באמצעות מאזני זרם בין סלילים מקבילים. קחו את מהירות האור המדויקת במערכת ⁦SI⁩ כ-$c_0 = 2.99792458 \times 10^8\,\mathrm{m\,s^{-1}}$.
+    parts:
+      - label: א
+        type: mc
+        points: 4
+        objectives: [OBJ-31.1-1, OBJ-31.1-2]
+        prompt: >-
+          מדוע איבר זרם ההעתקה של מקסוול $+\mu_0\varepsilon_0\,\partial_t\mathbf{E}$ בחוק אמפר–מקסוול חיוני לקבלת גלים אלקטרומגנטיים בריק, ומה קורה מתמטית אם משמיטים אותו?
+        choices:
+          - text: >-
+              הוא סוגר את לולאת ההתחדשות ההדדית ($\partial_t\mathbf{E} \to \nabla\times\mathbf{B}$ לצד $\partial_t\mathbf{B} \to -\nabla\times\mathbf{E}$); בלעדיו, $\nabla\times(\nabla\times\mathbf{E}) = -\partial_t(\nabla\times\mathbf{B})$ קורסת למשוואת לפלס הסטטית $\nabla^2\mathbf{E} = \mathbf{0}$, שאינה מאפשרת כל גל מתקדם.
+            correct: true
+            feedback: >-
+              נכון! חוק פאראדיי הופך $\mathbf{B}$ משתנה לרוטור של $\mathbf{E}$, וזרם ההעתקה של מקסוול הופך $\mathbf{E}$ משתנה בחזרה לרוטור של $\mathbf{B}$. השמטת $\mu_0\varepsilon_0\,\partial_t\mathbf{E}$ שוברת את הלולאה ומצמצמת את משוואת הריק למשוואה הסטטית $\nabla^2\mathbf{E} = \mathbf{0}$!
+          - text: >-
+              ללא איבר זרם ההעתקה, גלים בריק עדיין מתקדמים במהירות $c$, אך הם הופכים לתנודות אורכיות לאורך $\mathbf{k}$ כמו גלי קול באוויר.
+            feedback: >-
+              השמטת זרם ההעתקה מבטלת **כל** התפשטות של גלים בריק ($\nabla^2\mathbf{E} = \mathbf{0}$), וחוק גאוס $\nabla\cdot\mathbf{E} = 0$ אוסר על גלים מישוריים אורכיים בכל מקרה!
+            misconception: MC-em-waves-are-longitudinal
+          - text: >-
+              איבר זרם ההעתקה נחוץ רק עבור קרינת ⁦X⁩ בתדירות גבוהה כדי שתוכל לנוע בריק מהר יותר מגלי רדיו.
+            feedback: >-
+              זרם ההעתקה של מקסוול חיוני במידה שווה בכל תדירות — רדיו, מיקרוגל, אור נראה וקרינת ⁦X⁩ — ומניב את אותה מהירות ריק בדיוק $c = 1/\sqrt{\mu_0\varepsilon_0}$ עבור כולם!
+            misconception: MC-spectrum-changes-speed
+          - text: >-
+              בלעדיו, $\mathbf{E}$ עדיין מקיים את משוואת הגלים, בעוד רק $\mathbf{B}$ קורס לאפס.
+            feedback: >-
+              שתי משוואות הגלים נשענות באופן זהה על הצבת חוק פאראדיי בחוק אמפר–מקסוול (ולהיפך): הסרת $\mu_0\varepsilon_0\,\partial_t\mathbf{E}$ מפילה **הן** את $\nabla^2\mathbf{E} = \mathbf{0}$ והן את $\nabla^2\mathbf{B} = \mathbf{0}$!
+
+      - label: ב
+        type: numeric
+        points: 5
+        objectives: [OBJ-31.1-2]
+        prompt: >-
+          בעזרת $c_{\mathrm{lab}} = (\mu_0\varepsilon_0)^{-1/2}$ וגרירת שגיאות בריבוע של מדידות בלתי תלויות מתוך $\varepsilon_0 = (8.854 \pm 0.142) \times 10^{-12}\,\mathrm{F\,m^{-1}}$ ו-$\mu_0 = (1.257 \pm 0.015) \times 10^{-6}\,\mathrm{N\,A^{-2}}$, חשבו את אי-הוודאות המוחלטת $\sigma_c$ במהירות האור המוסקת (ביחידות של $10^6\,\mathrm{m\,s^{-1}}$).
+        answer: 3
+        unit: 10^6 m/s
+        tolerance: 0.03
+        correctFeedback: >-
+          אי-הוודאויות היחסיות הן $\sigma_\varepsilon/\varepsilon_0 = 0.142/8.854 = 1.604\%$ ו-$\sigma_\mu/\mu_0 = 0.015/1.257 = 1.193\%$. גרירת השגיאות דרך $c = (\mu_0\varepsilon_0)^{-1/2}$ נותנת $\sigma_c/c = \tfrac12\sqrt{(1.604\%)^2 + (1.193\%)^2} = \tfrac12(1.999\%) = 1.000\%$. עם $c_{\mathrm{lab}} = 2.998 \times 10^8\,\mathrm{m\,s^{-1}}$, מקבלים $\sigma_c = 3.00 \times 10^6\,\mathrm{m\,s^{-1}}$!
+        wrongFeedback: >-
+          חשבו את $\sigma_\varepsilon/\varepsilon_0$ ואת $\sigma_\mu/\mu_0$, שלבו אותן דרך $\sigma_c/c = \tfrac12\sqrt{(\sigma_\mu/\mu_0)^2 + (\sigma_\varepsilon/\varepsilon_0)^2}$, וכפלו ב-$c_{\mathrm{lab}} = 1/\sqrt{\mu_0\varepsilon_0} = 2.998 \times 10^8\,\mathrm{m\,s^{-1}}$.
+        commonWrong:
+          - value: 6
+            feedback: >-
+              $6.00 \times 10^6\,\mathrm{m\,s^{-1}}$ השמיט את הגורם $1/2$ מן המעריך $-1/2$ ב-$c = (\mu_0\varepsilon_0)^{-1/2}$! הכללת הגורם $1/2$ מניבה $\sigma_c = 3.00 \times 10^6\,\mathrm{m\,s^{-1}}$.
+          - value: 4.19
+            feedback: >-
+              $4.19 \times 10^6\,\mathrm{m\,s^{-1}}$ חיבר את אי-הוודאויות היחסיות ליניארית ($\tfrac12(1.604\% + 1.193\%) = 1.399\%$) במקום בחיבור ריבועי של מדידות בלתי תלויות! חיבור ריבועי נותן $1.000\%$ ו-$\sigma_c = 3.00 \times 10^6\,\mathrm{m\,s^{-1}}$.
+          - value: 8.38
+            feedback: >-
+              $8.38 \times 10^6\,\mathrm{m\,s^{-1}}$ חיבר את אי-הוודאויות ליניארית **וגם** השמיט את הגורם $1/2$! שימוש ב-$\tfrac12\sqrt{(\sigma_\mu/\mu_0)^2 + (\sigma_\varepsilon/\varepsilon_0)^2}$ נותן $\sigma_c = 3.00 \times 10^6\,\mathrm{m\,s^{-1}}$.
+
+      - label: ג
+        type: open
+        points: 8
+        objectives: [OBJ-31.1-1, OBJ-31.1-2]
+        prompt: >-
+          (1) בעזרת זהות החשבון הווקטורי $\nabla\times(\nabla\times\mathbf{F}) = \nabla(\nabla\cdot\mathbf{F}) - \nabla^2\mathbf{F}$, גזרו במפורש את **שתי** משוואות הגלים בריק $\nabla^2\mathbf{E} = \mu_0\varepsilon_0\,\partial_t^2\mathbf{E}$ ו-$\nabla^2\mathbf{B} = \mu_0\varepsilon_0\,\partial_t^2\mathbf{B}$ מתוך ארבע משוואות מקסוול, וזהו את מהירות הגל $c = 1/\sqrt{\mu_0\varepsilon_0}$.
+          (2) גזרו את נוסחת גרירת השגיאות הבלתי תלויות $\dfrac{\sigma_c}{c} = \dfrac{1}{2}\sqrt{\left(\dfrac{\sigma_\mu}{\mu_0}\right)^2 + \left(\dfrac{\sigma_\varepsilon}{\varepsilon_0}\right)^2}$ מתוך $c = (\mu_0\varepsilon_0)^{-1/2}$, חשבו את $c_{\mathrm{lab}} \pm \sigma_c$ מן הערכים השולחניים הנתונים, וכמתו את ההתאמה אל $c_0 = 2.99792458 \times 10^8\,\mathrm{m\,s^{-1}}$ ביחידות של $\sigma_c$.
+        solution:
+          - kind: law
+            text: >-
+              משוואות מקסוול בריק ($\rho = 0$, $\mathbf{J} = \mathbf{0}$): $\nabla\cdot\mathbf{E} = 0$, $\nabla\cdot\mathbf{B} = 0$, $\nabla\times\mathbf{E} = -\partial_t\mathbf{B}$, $\nabla\times\mathbf{B} = \mu_0\varepsilon_0\,\partial_t\mathbf{E}$; זהות רוטור-של-רוטור $\nabla\times(\nabla\times\mathbf{F}) = \nabla(\nabla\cdot\mathbf{F}) - \nabla^2\mathbf{F}$; גרירת שגיאות ריבועית $\sigma_c^2 = (\partial c/\partial\mu_0)^2\sigma_\mu^2 + (\partial c/\partial\varepsilon_0)^2\sigma_\varepsilon^2$.
+          - kind: manipulation
+            text: >-
+              (1) **משוואת הגלים עבור $\mathbf{E}$:** לוקחים רוטור של חוק פאראדיי:
+              $\nabla\times(\nabla\times\mathbf{E}) = -\nabla\times(\partial_t\mathbf{B}) = -\partial_t(\nabla\times\mathbf{B})$.
+              מפעילים את זהות רוטור-של-רוטור באגף שמאל עם חוק גאוס $\nabla\cdot\mathbf{E} = 0$:
+              $\nabla(\nabla\cdot\mathbf{E}) - \nabla^2\mathbf{E} = -\nabla^2\mathbf{E}$.
+              מציבים את חוק אמפר–מקסוול ($\nabla\times\mathbf{B} = \mu_0\varepsilon_0\,\partial_t\mathbf{E}$) באגף ימין:
+              $-\nabla^2\mathbf{E} = -\mu_0\varepsilon_0\,\partial_t^2\mathbf{E} \implies \nabla^2\mathbf{E} = \mu_0\varepsilon_0\,\partial_t^2\mathbf{E}$.
+              **משוואת הגלים עבור $\mathbf{B}$:** לוקחים רוטור של חוק אמפר–מקסוול:
+              $\nabla\times(\nabla\times\mathbf{B}) = \mu_0\varepsilon_0\,\partial_t(\nabla\times\mathbf{E})$.
+              מפעילים את זהות רוטור-של-רוטור באגף שמאל עם $\nabla\cdot\mathbf{B} = 0$, ומציבים את חוק פאראדיי ($\nabla\times\mathbf{E} = -\partial_t\mathbf{B}$) באגף ימין:
+              $-\nabla^2\mathbf{B} = -\mu_0\varepsilon_0\,\partial_t^2\mathbf{B} \implies \nabla^2\mathbf{B} = \mu_0\varepsilon_0\,\partial_t^2\mathbf{B}$.
+              השוואת שתיהן לפי רכיבים למשוואת הגלים התלת-ממדית $\nabla^2\psi = (1/c^2)\,\partial_t^2\psi$ מזהה $1/c^2 = \mu_0\varepsilon_0 \implies c = 1/\sqrt{\mu_0\varepsilon_0}$.
+              (2) **גרירת שגיאות:** גזירת $\ln c = -\tfrac12\ln\mu_0 - \tfrac12\ln\varepsilon_0$ מניבה $\dfrac{\partial c}{\partial\mu_0} = -\dfrac{c}{2\mu_0}$ ו-$\dfrac{\partial c}{\partial\varepsilon_0} = -\dfrac{c}{2\varepsilon_0}$. חיבור ריבועי של שגיאות בלתי תלויות:
+              $\dfrac{\sigma_c}{c} = \sqrt{\left(-\dfrac{\sigma_\mu}{2\mu_0}\right)^2 + \left(-\dfrac{\sigma_\varepsilon}{2\varepsilon_0}\right)^2} = \dfrac{1}{2}\sqrt{\left(\dfrac{\sigma_\mu}{\mu_0}\right)^2 + \left(\dfrac{\sigma_\varepsilon}{\varepsilon_0}\right)^2}$.
+          - kind: substitution
+            text: >-
+              עם $\varepsilon_0 = (8.854 \pm 0.142) \times 10^{-12}\,\mathrm{F\,m^{-1}}$ ו-$\mu_0 = (1.257 \pm 0.015) \times 10^{-6}\,\mathrm{N\,A^{-2}}$:
+              - $\mu_0\varepsilon_0 = (1.257 \times 10^{-6})(8.854 \times 10^{-12}) = 1.11295 \times 10^{-17}\,\mathrm{s^2\,m^{-2}}$;
+              - $c_{\mathrm{lab}} = \dfrac{1}{\sqrt{1.11295 \times 10^{-17}}} = 2.9975 \times 10^8 \approx 2.998 \times 10^8\,\mathrm{m\,s^{-1}}$;
+              - $\dfrac{\sigma_\varepsilon}{\varepsilon_0} = \dfrac{0.142}{8.854} = 1.604\%$, $\;\dfrac{\sigma_\mu}{\mu_0} = \dfrac{0.015}{1.257} = 1.193\%$;
+              - $\dfrac{\sigma_c}{c_{\mathrm{lab}}} = \dfrac{1}{2}\sqrt{(1.604\%)^2 + (1.193\%)^2} = \dfrac{1.999\%}{2} = 1.000\% \implies \sigma_c = 0.030 \times 10^8\,\mathrm{m\,s^{-1}} = 3.00 \times 10^6\,\mathrm{m\,s^{-1}}$.
+              - השארית מול $c_0 = 2.9979 \times 10^8\,\mathrm{m\,s^{-1}}$ המדויקת: $|c_{\mathrm{lab}} - c_0|/\sigma_c = (0.0004 \times 10^8)/(0.030 \times 10^8) = 0.013\,\sigma_c \ll 1$ — התאמה סטטיסטית מלאה!
+          - kind: result
+            text: >-
+              $\nabla^2\mathbf{E} = \mu_0\varepsilon_0\,\partial_t^2\mathbf{E}$ ו-$\nabla^2\mathbf{B} = \mu_0\varepsilon_0\,\partial_t^2\mathbf{B}$ עם $c = 1/\sqrt{\mu_0\varepsilon_0}$; $\sigma_c/c = \tfrac12\sqrt{(\sigma_\mu/\mu_0)^2 + (\sigma_\varepsilon/\varepsilon_0)^2}$; $c_{\mathrm{lab}} = (2.998 \pm 0.030) \times 10^8\,\mathrm{m\,s^{-1}}$, בהתאמה ל-$c_0$ בטווח $0.013\,\sigma_c$.
+        rubric:
+          - text: >-
+              גוזר בצורה מסודרת את שתי המשוואות $\nabla^2\mathbf{E} = \mu_0\varepsilon_0\,\partial_t^2\mathbf{E}$ ו-$\nabla^2\mathbf{B} = \mu_0\varepsilon_0\,\partial_t^2\mathbf{B}$ בעזרת זהות רוטור-של-רוטור ושני חוקי גאוס, ומזהה $c = 1/\sqrt{\mu_0\varepsilon_0}$.
+            weight: 3
+          - text: >-
+              גוזר בבירור את נוסחת גרירת השגיאות $\sigma_c/c = \tfrac12\sqrt{(\sigma_\mu/\mu_0)^2 + (\sigma_\varepsilon/\varepsilon_0)^2}$ מתוך נגזרות חלקיות או לוגריתמים.
+            weight: 3
+          - text: >-
+              מחשב במדויק $c_{\mathrm{lab}} = (2.998 \pm 0.030) \times 10^8\,\mathrm{m\,s^{-1}}$ ובודק עקביות מול $c_0$ ביחידות של $\sigma_c$.
+            weight: 2
+
+      - label: ד
+        type: open
+        points: 8
+        objectives: [OBJ-31.1-2, OBJ-31.1-1]
+        prompt: >-
+          (1) אמתו באמצעות ניתוח ממדי מתוך יחידות ה-⁦SI⁩ $[\mu_0] = \mathrm{N\,A^{-2}}$ ו-$[\varepsilon_0] = \mathrm{C^2\,N^{-1}\,m^{-2}}$ כי $[1/\sqrt{\mu_0\varepsilon_0}] = \mathrm{m\,s^{-1}}$. לאחר מכן הסבירו את **היפוך התפקידים במערכת ⁦SI⁩ של 2019** במשוואה $c = 1/\sqrt{\mu_0\varepsilon_0}$: מדוע הטיעון של 1865 הלך מ-$(\mu_0, \varepsilon_0)$ אל $c$ כזיהוי ניסויי של האור, בעוד כיום אותה משוואה בדיוק פועלת בכיוון ההפוך.
+          (2) **שתי בדיקות גבולות:** נתחו (1) את הגבול $\mu_0 \to 0$ ב-$\varepsilon_0$ קבוע (ביטול הצימוד המגנטי), וציינו מה קורה ל-$c$ ולמשוואת הגלים $\nabla^2\mathbf{E} = \mu_0\varepsilon_0\,\partial_t^2\mathbf{E}$, ו-(2) את גבול הדיוק החד-צדדי $\sigma_\mu/\mu_0 \ll \sigma_\varepsilon/\varepsilon_0$, והסבירו את הלקח המעשי שלו לתכנון ניסוי ובר–קולראוש.
+        solution:
+          - kind: law
+            text: >-
+              ביחידות ⁦SI⁩, $1\,\mathrm{A} = 1\,\mathrm{C\,s^{-1}}$, כך ש-$[\mu_0] = \mathrm{N\,C^{-2}\,s^2}$ ו-$[\varepsilon_0] = \mathrm{C^2\,N^{-1}\,m^{-2}}$. הקשר המדויק $c^2 = 1/(\mu_0\varepsilon_0)$ קושר את שלושת הקבועים זהותית בכל תקופה מטרולוגית.
+          - kind: units
+            text: >-
+              (1) כפל $[\mu_0]$ ב-$[\varepsilon_0]$:
+              $[\mu_0\varepsilon_0] = \left(\dfrac{\mathrm{N\,s^2}}{\mathrm{C^2}}\right)\left(\dfrac{\mathrm{C^2}}{\mathrm{N\,m^2}}\right) = \dfrac{\mathrm{s^2}}{\mathrm{m^2}} \implies \left[\dfrac{1}{\sqrt{\mu_0\varepsilon_0}}\right] = \dfrac{\mathrm{m}}{\mathrm{s}}$ (יחידות מהירות מדויקות!).
+          - kind: manipulation
+            text: >-
+              **היפוך התפקידים ב-⁦SI⁩ של 2019:** בשנת 1865, $\mu_0$ ו-$\varepsilon_0$ הגיעו מניסויי חשמל בחדר חשוך (ובר וקולראוש, 1856) ו-$c_{\mathrm{light}}$ הגיעה באופן בלתי תלוי מניסוי גלגל השיניים האופטי של פיזו — ההתאמה הנומרית $1/\sqrt{\mu_0\varepsilon_0} \approx c_{\mathrm{light}}$ (שנסגרה מאוחר יותר בגלי הרדיו העומדים של הרץ ב-1887) הייתה **זיהוי ניסויי** היסטורי שהוכיח כי האור הוא גל אלקטרומגנטי. מאז ההגדרה המחודשת של מערכת ⁦SI⁩ ב-2019, $c = 299\,792\,458\,\mathrm{m\,s^{-1}}$ (לצד $e$ ו-$h$) **מדויקת בהגדרה**, ולכן $\mu_0 = 2h\alpha/(e^2 c)$ (ו-$\varepsilon_0 = 1/(\mu_0 c^2)$) היא ש**נושאת את אי-הוודאות הניסויית** דרך קבוע המבנה הדק המדוד $\alpha$! אותה משוואה פיזיקלית, תפקידים לוגיים הפוכים.
+          - kind: limit
+            text: >-
+              (2) **גבול (1) ביטול הצימוד המגנטי ($\mu_0 \to 0$ ב-$\varepsilon_0$ קבוע):**
+              $c = 1/\sqrt{\mu_0\varepsilon_0} \to \infty$ ו-$\nabla^2\mathbf{E} = \mu_0\varepsilon_0\,\partial_t^2\mathbf{E}$ קורסת אל $\nabla^2\mathbf{E} = \mathbf{0}$ (אלקטרוסטטיקה של קולון)! שינויים חשמליים היו מתפשטים **באופן מיידי** לרוחב היקום ללא השהיה וללא גלים אלקטרומגנטיים כלל.
+              **גבול (2) דיוק חד-צדדי ($\sigma_\mu/\mu_0 \ll \sigma_\varepsilon/\varepsilon_0$):**
+              $\dfrac{\sigma_c}{c} = \dfrac{1}{2}\sqrt{\left(\dfrac{\sigma_\mu}{\mu_0}\right)^2 + \left(\dfrac{\sigma_\varepsilon}{\varepsilon_0}\right)^2} \to \dfrac{1}{2}\,\dfrac{\sigma_\varepsilon}{\varepsilon_0}$ (בלתי תלוי ב-$\sigma_\mu$!).
+              מרגע שמדידת הסלילים של $\mu_0$ מדויקת בהרבה ממדידת הקבל של $\varepsilon_0$, שיפור נוסף של $\mu_0$ כמעט אינו מקטין את $\sigma_c$ — יש להפנות את המאמץ הניסויי להקטנת $\sigma_\varepsilon/\varepsilon_0$!
+          - kind: result
+            text: >-
+              $[1/\sqrt{\mu_0\varepsilon_0}] = \mathrm{m\,s^{-1}}$; ב-1865 חזו את $c$ מתוך $(\mu_0, \varepsilon_0)$ המדודים לזיהוי ניסויי של האור, ואילו ב-2019 מקבעים את $c$ במדויק ו-$(\mu_0, \varepsilon_0)$ נושאים אי-ודאות; $\mu_0 \to 0 \implies c \to \infty$, $\nabla^2\mathbf{E} = \mathbf{0}$ (אלקטרוסטטיקה מיידית ללא גלים); $\sigma_\mu/\mu_0 \ll \sigma_\varepsilon/\varepsilon_0 \implies \sigma_c/c \to \tfrac12(\sigma_\varepsilon/\varepsilon_0)$ (רצפת שגיאה הנקבעת על ידי $\varepsilon_0$).
+        rubric:
+          - text: >-
+              מוכיח בניתוח ממדי $[1/\sqrt{\mu_0\varepsilon_0}] = \mathrm{m\,s^{-1}}$ מתוך $[\mu_0] = \mathrm{N\,A^{-2}}$ ו-$[\varepsilon_0] = \mathrm{C^2\,N^{-1}\,m^{-2}}$.
+            weight: 2
+          - text: >-
+              מסביר בבהירות את היפוך התפקידים ב-⁦SI⁩ של 2019 (הזיהוי הניסויי של 1865 לעומת $c$ מדויקת ו-$\mu_0, \varepsilon_0$ מדודים מאז 2019).
+            weight: 3
+          - text: >-
+              מחשב את שני הגבולות ($\mu_0 \to 0 \implies c \to \infty$, $\nabla^2\mathbf{E} = \mathbf{0}$; $\sigma_\mu/\mu_0 \ll \sigma_\varepsilon/\varepsilon_0 \implies \sigma_c/c \to \tfrac12\sigma_\varepsilon/\varepsilon_0$) עם פרשנות פיזיקלית ברורה.
+            weight: 3
+
+  - id: Q-31-bagrut-2
+    type: bagrut
+    level: bagrut
+    title: >-
+      גל מישורי תלת-ממדי נטוי: רוחביות, שלשת ⁦B⁩, מישורי חזיתות הגל וגשושים מחוץ לציר
+    prompt: >-
+      גל אלקטרומגנטי מישורי חד-צבעי בריק מתקדם באלכסון במישור $xz$ עם וקטור גל תלת-ממדי
+      $$\mathbf{k} = k\!\left(\frac{3}{5}\hat{\mathbf{x}} + \frac{4}{5}\hat{\mathbf{z}}\right), \qquad k = 5.0 \times 10^6\,\mathrm{rad\,m^{-1}},$$
+      ושדה חשמלי $\mathbf{E}(\mathbf{r}, t) = \mathbf{E}_0\cos(\mathbf{k}\cdot\mathbf{r} - \omega t)$, כאשר $\mathbf{E}_0 = E_0\,\hat{\mathbf{y}}$ עם $E_0 = 900\,\mathrm{V\,m^{-1}}$ (קחו $c = 3.00 \times 10^8\,\mathrm{m\,s^{-1}}$). ארבעה גשושי שדה זהים מוצבים במעבדה בנקודות:
+      $\mathbf{r}_{\mathrm{A}} = (0, 0, 0)$, $\;\mathbf{r}_{\mathrm{B}} = (0, 1.0\,\mathrm{m}, 0)$, $\;\mathbf{r}_{\mathrm{C}} = (0.80\,\mathrm{m}, 0.50\,\mathrm{m}, -0.60\,\mathrm{m})$ ו-$\;\mathbf{r}_{\mathrm{D}} = (0.40\,\mathrm{m}, 0, 0.30\,\mathrm{m})$.
+    parts:
+      - label: א
+        type: mc
+        points: 4
+        objectives: [OBJ-31.1-4, OBJ-31.1-3]
+        prompt: >-
+          כיצד משתווה אות השדה החשמלי בזמן אמת $E_{\mathrm{C}}(t)$ הנמדד בגשוש ⁦C⁩ ב-$\mathbf{r}_{\mathrm{C}} = (0.80\,\mathrm{m}, 0.50\,\mathrm{m}, -0.60\,\mathrm{m})$ לאות $E_{\mathrm{A}}(t)$ הנמדד בראשית $\mathbf{r}_{\mathrm{A}} = (0, 0, 0)$?
+        choices:
+          - text: >-
+              $E_{\mathrm{C}}(t) = E_{\mathrm{A}}(t)$ זהותית בכל רגע (יחס $E_{\mathrm{C}}/E_{\mathrm{A}} = 1.000$ ואפס פיגור פאזה), משום ש-$\mathbf{k}\cdot\mathbf{r}_{\mathrm{C}} = k[\tfrac35(0.80) + \tfrac45(-0.60)] = 0$ ממקם את גשוש ⁦C⁩ בדיוק על אותה חזית גל אינסופית $3x + 4z = 0$ כמו גשוש ⁦A⁩.
+            correct: true
+            feedback: >-
+              נכון! חישוב $\mathbf{k}\cdot\mathbf{r}_{\mathrm{C}} = k(0.48 - 0.48) = 0$ מראה שגשוש ⁦C⁩ שוכן בדיוק על אותה חזית גל כמו הראשית (והרכיב $y = 0.50\,\mathrm{m}$ אינו משפיע לעולם על $\mathbf{k}\cdot\mathbf{r}$ כי $k_y = 0$!). שני הגשושים מתנודדים בסנכרון מדויק במשרעת $900\,\mathrm{V\,m^{-1}}$!
+          - text: >-
+              $E_{\mathrm{C}}(t) = 0$ בכל זמן, משום שגשוש ⁦C⁩ נמצא יותר ממטר אחד מחוץ לקרן ההתקדמות המצוירת דרך הראשית.
+            feedback: >-
+              גל מישורי ממלא את **כל נקודה במרחב התלת-ממדי**, לא קו מצויר יחיד! תנועה מחוץ לציר לאורך כל חזית גל אינה משנה כלל את קריאת השדה ($E_{\mathrm{C}}/E_{\mathrm{A}} = 1.000$).
+            misconception: MC-em-wave-on-a-line
+          - text: >-
+              ל-$E_{\mathrm{C}}(t)$ יש אותה משרעת $900\,\mathrm{V\,m^{-1}}$, אך הוא מתנודד אורכית לאורך $\hat{\mathbf{k}}$ במקום לאורך $\hat{\mathbf{y}}$.
+            feedback: >-
+              לגל מישורי בריק יש קיטוב רוחבי אחיד $\mathbf{E}_0 \parallel \hat{\mathbf{y}}$ בכל מקום במרחב — חוק גאוס $\nabla\cdot\mathbf{E} = 0$ אוסר לחלוטין על כל תנודה אורכית לאורך $\hat{\mathbf{k}}$!
+            misconception: MC-em-waves-are-longitudinal
+          - text: >-
+              $E_{\mathrm{C}}(t)$ מפגר אחר $E_{\mathrm{A}}(t)$ ב-$|\mathbf{r}_{\mathrm{C}}|/c \approx 3.7\,\mathrm{ns}$ משום שגשוש ⁦C⁩ רחוק $1.12\,\mathrm{m}$ מן הראשית.
+            feedback: >-
+              רק הרכיב של $\mathbf{r}_{\mathrm{C}}$ **המקביל ל-$\hat{\mathbf{k}}$** ($\hat{\mathbf{k}}\cdot\mathbf{r}_{\mathrm{C}}$) מוסיף פיגור זמן! כאן $\hat{\mathbf{k}}\cdot\mathbf{r}_{\mathrm{C}} = 0$, כך שלגשוש ⁦C⁩ יש **אפס** פיגור ביחס לגשוש ⁦A⁩.
+
+      - label: ב
+        type: numeric
+        points: 5
+        objectives: [OBJ-31.1-3]
+        prompt: >-
+          בעזרת $\mathbf{B}_0 = (\hat{\mathbf{k}}\times\mathbf{E}_0)/c$ עם $\hat{\mathbf{k}} = \tfrac{3}{5}\hat{\mathbf{x}} + \tfrac{4}{5}\hat{\mathbf{z}}$, $\mathbf{E}_0 = (900\,\mathrm{V\,m^{-1}})\,\hat{\mathbf{y}}$ ו-$c = 3.00 \times 10^8\,\mathrm{m\,s^{-1}}$, חשבו את רכיב ה-$x$, $B_{0x}$, של משרעת השדה המגנטי (ב-$\mu\mathrm{T}$, כולל סימן).
+        answer: -2.4
+        unit: μT
+        tolerance: 0.03
+        correctFeedback: >-
+          עם $E_0/c = 900/(3.00 \times 10^8) = 3.00\,\mu\mathrm{T}$ ו-$\hat{\mathbf{k}}\times\hat{\mathbf{y}} = (\tfrac{3}{5}\hat{\mathbf{x}} + \tfrac{4}{5}\hat{\mathbf{z}})\times\hat{\mathbf{y}} = -\tfrac{4}{5}\hat{\mathbf{x}} + \tfrac{3}{5}\hat{\mathbf{z}}$, מקבלים $\mathbf{B}_0 = (-2.40\,\hat{\mathbf{x}} + 1.80\,\hat{\mathbf{z}})\,\mu\mathrm{T}$, ולכן $B_{0x} = -2.40\,\mu\mathrm{T}$!
+        wrongFeedback: >-
+          חשבו בזהירות את $\mathbf{B}_0 = (\hat{\mathbf{k}}\times\mathbf{E}_0)/c$ בעזרת $\hat{\mathbf{z}}\times\hat{\mathbf{y}} = -\hat{\mathbf{x}}$ ו-$\hat{\mathbf{x}}\times\hat{\mathbf{y}} = +\hat{\mathbf{z}}$, ואז קראו את $B_{0x}$ ב-$\mu\mathrm{T}$ (כולל סימן המינוס!).
+        commonWrong:
+          - value: 2.4
+            feedback: >-
+              $+2.40\,\mu\mathrm{T}$ הוא בסימן שגוי (מהיפוך המכפלה הווקטורית ל-$\mathbf{E}_0\times\hat{\mathbf{k}}$)! מכיוון ש-$\hat{\mathbf{z}}\times\hat{\mathbf{y}} = -\hat{\mathbf{x}}$, מתקיים $B_{0x} = -2.40\,\mu\mathrm{T}$.
+          - value: 1.8
+            feedback: >-
+              $+1.80\,\mu\mathrm{T}$ הוא **רכיב ה-$z$**, $B_{0z} = \tfrac{3}{5}(3.00\,\mu\mathrm{T})$, לא רכיב ה-$x$, $B_{0x} = -\tfrac{4}{5}(3.00\,\mu\mathrm{T}) = -2.40\,\mu\mathrm{T}$!
+          - value: 3
+            feedback: >-
+              $3.00\,\mu\mathrm{T}$ הוא הגודל הכולל $|\mathbf{B}_0| = E_0/c$, לפני לקיחת רכיב ה-$x$, $B_{0x} = -2.40\,\mu\mathrm{T}$!
+
+      - label: ג
+        type: open
+        points: 8
+        objectives: [OBJ-31.1-3, OBJ-31.1-4]
+        prompt: >-
+          (1) אמתו ישירות מחוק גאוס $\nabla\cdot\mathbf{E} = 0$ ש-$\mathbf{E}(\mathbf{r}, t)$ רוחבי במדויק, גזרו את וקטור השדה המגנטי המלא $\mathbf{B}(\mathbf{r}, t) = \mathbf{B}_0\cos(\mathbf{k}\cdot\mathbf{r} - \omega t)$ מתוך חוק פאראדיי $\nabla\times\mathbf{E} = -\partial_t\mathbf{B}$, ואמתו במפורש את כל שלושת תנאי השלשה: $\mathbf{k}\cdot\mathbf{B}_0 = 0$, $\mathbf{E}_0\cdot\mathbf{B}_0 = 0$ וימניות $\mathbf{E}_0\times\mathbf{B}_0 \parallel +\hat{\mathbf{k}}$.
+          (2) רשמו את המשוואה הקרטזית של חזית הגל בעלת פאזה אפס $\mathbf{k}\cdot\mathbf{r} - \omega t = 0$, חשבו את אורך הגל $\lambda$ ואת התדירות הזוויתית $\omega$, ומצאו את עיכוב זמן ההגעה $\Delta t$ של חזית גל זו מגשוש הראשית ⁦A⁩ אל גשוש ⁦D⁩ ב-$\mathbf{r}_{\mathrm{D}} = (0.40\,\mathrm{m}, 0, 0.30\,\mathrm{m})$.
+        solution:
+          - kind: law
+            text: >-
+              עבור גל מישורי חד-צבעי $\operatorname{Re}[\mathbf{E}_0 e^{\ii(\mathbf{k}\cdot\mathbf{r} - \omega t)}]$, מחליפים $\nabla \to \ii\mathbf{k}$ ו-$\partial_t \to -\ii\omega$: חוקי גאוס נותנים $\mathbf{k}\cdot\mathbf{E}_0 = 0$ ו-$\mathbf{k}\cdot\mathbf{B}_0 = 0$, חוק פאראדיי נותן $\mathbf{B}_0 = (\mathbf{k}\times\mathbf{E}_0)/\omega = (\hat{\mathbf{k}}\times\mathbf{E}_0)/c$, ויחס הנפיצה בריק נותן $\omega = c|\mathbf{k}|$.
+          - kind: manipulation
+            text: >-
+              (1) **רוחביות של $\mathbf{E}$:**
+              $\nabla\cdot\mathbf{E} = -(\mathbf{k}\cdot\mathbf{E}_0)\sin(\mathbf{k}\cdot\mathbf{r} - \omega t) = -k\left(\tfrac{3}{5}\hat{\mathbf{x}} + \tfrac{4}{5}\hat{\mathbf{z}}\right)\cdot(E_0\,\hat{\mathbf{y}})\sin(\dots) = 0$ זהותית!
+              **גזירת $\mathbf{B}$ מחוק פאראדיי:**
+              $\nabla\times\mathbf{E} = -(\mathbf{k}\times\mathbf{E}_0)\sin(\mathbf{k}\cdot\mathbf{r} - \omega t) = -\partial_t\mathbf{B} = -\omega\mathbf{B}_0\sin(\mathbf{k}\cdot\mathbf{r} - \omega t)$.
+              חלוקה ב-$-\omega$ ושימוש ב-$\mathbf{k}/\omega = \hat{\mathbf{k}}/c$:
+              $\mathbf{B}_0 = \dfrac{\hat{\mathbf{k}}\times\mathbf{E}_0}{c} = \dfrac{E_0}{c}\left[\frac{3}{5}(\hat{\mathbf{x}}\times\hat{\mathbf{y}}) + \frac{4}{5}(\hat{\mathbf{z}}\times\hat{\mathbf{y}})\right] = \dfrac{E_0}{c}\left(-\frac{4}{5}\hat{\mathbf{x}} + \frac{3}{5}\hat{\mathbf{z}}\right)$.
+              **בדיקות השלשה:**
+              - $\mathbf{k}\cdot\mathbf{B}_0 = k\dfrac{E_0}{c}\left[\left(\tfrac{3}{5}\right)\left(-\tfrac{4}{5}\right) + \left(\tfrac{4}{5}\right)\left(\tfrac{3}{5}\right)\right] = 0$ (מקיים גם $\nabla\cdot\mathbf{B} = 0$!);
+              - $\mathbf{E}_0\cdot\mathbf{B}_0 = (E_0\,\hat{\mathbf{y}})\cdot\left(-\tfrac{4}{5}\hat{\mathbf{x}} + \tfrac{3}{5}\hat{\mathbf{z}}\right)\dfrac{E_0}{c} = 0$;
+              - $\mathbf{E}_0\times\mathbf{B}_0 = \dfrac{E_0^2}{c}\left[-\tfrac{4}{5}(\hat{\mathbf{y}}\times\hat{\mathbf{x}}) + \tfrac{3}{5}(\hat{\mathbf{y}}\times\hat{\mathbf{z}})\right] = \dfrac{E_0^2}{c}\left(\tfrac{3}{5}\hat{\mathbf{x}} + \tfrac{4}{5}\hat{\mathbf{z}}\right) = \dfrac{E_0^2}{c}\,\hat{\mathbf{k}} \parallel +\hat{\mathbf{k}}$ (ימנית במדויק!).
+              (2) **משוואת חזית הגל:** $\mathbf{k}\cdot\mathbf{r} - \omega t = 0 \iff k\!\left(\tfrac{3}{5}x + \tfrac{4}{5}z\right) = c k t \iff 3x + 4z = 5ct$ (משפחה אינסופית של מישורים המקבילים לציר $y$ ומתקדמים לאורך $\hat{\mathbf{k}}$ במהירות $c$!).
+          - kind: substitution
+            text: >-
+              עם $E_0 = 900\,\mathrm{V\,m^{-1}}$, $k = 5.0 \times 10^6\,\mathrm{rad\,m^{-1}}$ ו-$c = 3.00 \times 10^8\,\mathrm{m\,s^{-1}}$:
+              - $E_0/c = 3.00 \times 10^{-6}\,\mathrm{T} = 3.00\,\mu\mathrm{T} \implies \mathbf{B}_0 = (-2.40\,\hat{\mathbf{x}} + 1.80\,\hat{\mathbf{z}})\,\mu\mathrm{T}$ (בדיקה: $|\mathbf{B}_0| = \sqrt{2.40^2 + 1.80^2} = 3.00\,\mu\mathrm{T}$);
+              - $\lambda = \dfrac{2\pi}{k} = \dfrac{2\pi}{5.0 \times 10^6\,\mathrm{rad\,m^{-1}}} = 1.26 \times 10^{-6}\,\mathrm{m} = 1.26\,\mu\mathrm{m}$ (תת-אדום קרוב);
+              - $\omega = c k = (3.00 \times 10^8)(5.0 \times 10^6) = 1.50 \times 10^{15}\,\mathrm{rad\,s^{-1}}$ ($f = \omega/(2\pi) = 2.39 \times 10^{14}\,\mathrm{Hz}$);
+              - מרחק ניצב מחזית הגל בראשית אל גשוש ⁦D⁩ ב-$\mathbf{r}_{\mathrm{D}} = (0.40, 0, 0.30)\,\mathrm{m}$:
+                $s_{\mathrm{D}} = \hat{\mathbf{k}}\cdot\mathbf{r}_{\mathrm{D}} = \tfrac{3}{5}(0.40) + \tfrac{4}{5}(0.30) = 0.24 + 0.24 = 0.48\,\mathrm{m}$,
+                הנותן עיכוב הגעה $\Delta t = \dfrac{s_{\mathrm{D}}}{c} = \dfrac{0.48\,\mathrm{m}}{3.00 \times 10^8\,\mathrm{m\,s^{-1}}} = 1.60 \times 10^{-9}\,\mathrm{s} = 1.60\,\mathrm{ns}$!
+          - kind: result
+            text: >-
+              $\mathbf{k}\cdot\mathbf{E}_0 = 0$; $\mathbf{B}_0 = (-2.40\,\hat{\mathbf{x}} + 1.80\,\hat{\mathbf{z}})\,\mu\mathrm{T}$ עם $\mathbf{k}\cdot\mathbf{B}_0 = \mathbf{E}_0\cdot\mathbf{B}_0 = 0$ ו-$\mathbf{E}_0\times\mathbf{B}_0 \parallel +\hat{\mathbf{k}}$; חזית הגל $3x + 4z = 5ct$, $\lambda = 1.26\,\mu\mathrm{m}$, $\omega = 1.50 \times 10^{15}\,\mathrm{rad\,s^{-1}}$, ועיכוב ההגעה לגשוש ⁦D⁩ הוא $\Delta t = 1.60\,\mathrm{ns}$.
+        rubric:
+          - text: >-
+              מאמת $\nabla\cdot\mathbf{E} = 0$, גוזר $\mathbf{B}_0 = (-2.40\,\hat{\mathbf{x}} + 1.80\,\hat{\mathbf{z}})\,\mu\mathrm{T}$ מחוק פאראדיי ובודק במפורש מאונכות וימניות.
+            weight: 3
+          - text: >-
+              רושם את משוואת חזית הגל $3x + 4z = 5ct$ ומחשב במדויק $\lambda = 1.26\,\mu\mathrm{m}$ ו-$\omega = 1.50 \times 10^{15}\,\mathrm{rad\,s^{-1}}$.
+            weight: 3
+          - text: >-
+              מחשב את ההיטל $s_{\mathrm{D}} = \hat{\mathbf{k}}\cdot\mathbf{r}_{\mathrm{D}} = 0.48\,\mathrm{m}$ ואת עיכוב ההגעה $\Delta t = 1.60\,\mathrm{ns}$.
+            weight: 2
+
+      - label: ד
+        type: open
+        points: 8
+        objectives: [OBJ-31.1-4, OBJ-31.1-3]
+        prompt: >-
+          (1) הוכיחו שהזזת גשוש מן הראשית ב**כל** העתק מחוץ לציר $\Delta\mathbf{r} = \alpha\,\hat{\mathbf{y}} + \beta(-4\hat{\mathbf{x}} + 3\hat{\mathbf{z}})$ (עבור כל מספרים ממשיים שרירותיים $\alpha, \beta$) משאירה הן את $\mathbf{E}(t)$ והן את $\mathbf{B}(t)$ ללא שינוי כלל ($E_{\mathrm{off}}/E_{\mathrm{on}} = 1.000$), ואמתו בניתוח ממדי את יחידות ה-⁦SI⁩ של הפאזה $\mathbf{k}\cdot\mathbf{r} - \omega t$ ושל נעילת המשרעת של פאראדיי $B_0 = E_0/c$.
+          (2) **שתי בדיקות גבולות זוויתיים:** הכלילו את כיוון ההתקדמות אל $\hat{\mathbf{k}}(\theta) = \sin\theta\,\hat{\mathbf{x}} + \cos\theta\,\hat{\mathbf{z}}$ (עם $\mathbf{E}_0 = E_0\,\hat{\mathbf{y}}$ קבועה; בגל שלנו $\sin\theta = 3/5$, $\cos\theta = 4/5$). חשבו את $\mathbf{B}_0(\theta)$, את משוואת חזית הגל בעלת פאזה אפס ואת עיכוב ההגעה $\Delta t(\theta) = (\hat{\mathbf{k}}\cdot\mathbf{r}_{\mathrm{D}})/c$ לגשוש ⁦D⁩ ב-$(0.40\,\mathrm{m}, 0, 0.30\,\mathrm{m})$ ב-(1) גבול $\theta \to 0$ (התקדמות לאורך $+\hat{\mathbf{z}}$) וב-(2) גבול $\theta \to \pi/2$ (התקדמות לאורך $+\hat{\mathbf{x}}$).
+        solution:
+          - kind: law
+            text: >-
+              לשתי נקודות $\mathbf{r}_1$ ו-$\mathbf{r}_2$ יש בדיוק אותה פאזה בכל רגע אם ורק אם $\mathbf{k}\cdot(\mathbf{r}_2 - \mathbf{r}_1) = 0$. ביחידות ⁦SI⁩, $1\,\mathrm{T} = 1\,\mathrm{V\,s\,m^{-2}}$ (מחוק פאראדיי $|\mathcal{E}| = |\mathrm{d}\Phi_B/\mathrm{d}t|$).
+          - kind: manipulation
+            text: >-
+              (1) חישוב $\mathbf{k}\cdot\Delta\mathbf{r}$ עבור $\Delta\mathbf{r} = \alpha\,\hat{\mathbf{y}} + \beta(-4\hat{\mathbf{x}} + 3\hat{\mathbf{z}})$:
+              $\mathbf{k}\cdot\Delta\mathbf{r} = k\left(\tfrac{3}{5}\hat{\mathbf{x}} + \tfrac{4}{5}\hat{\mathbf{z}}\right)\cdot\left[-4\beta\,\hat{\mathbf{x}} + \alpha\,\hat{\mathbf{y}} + 3\beta\,\hat{\mathbf{z}}\right] = k\left(-\tfrac{12}{5}\beta + 0 + \tfrac{12}{5}\beta\right) = 0$ עבור **כל** $\alpha, \beta$ ממשיים!
+              מכיוון שהן $\mathbf{E}_0$ והן $\mathbf{B}_0$ וקטורים קבועים והפאזה $\mathbf{k}\cdot\Delta\mathbf{r} - \omega t = -\omega t$ זהה לראשית, **כל** נקודה במישור דו-ממדי אינסופי זה מודדת בדיוק את אותם $\mathbf{E}(t)$ ו-$\mathbf{B}(t)$ ($E_{\mathrm{off}}/E_{\mathrm{on}} = 1.000$ — מאמת את גשושים ⁦B⁩ ($\alpha = 1, \beta = 0$) ו-⁦C⁩ ($\alpha = 0.50, \beta = -0.20$)!).
+          - kind: units
+            text: >-
+              $[\mathbf{k}\cdot\mathbf{r} - \omega t] = (\mathrm{m^{-1}})(\mathrm{m}) - (\mathrm{s^{-1}})(\mathrm{s}) = 1$ (רדיאנים חסרי ממד);
+              $\left[\dfrac{E_0}{c}\right] = \dfrac{\mathrm{V\,m^{-1}}}{\mathrm{m\,s^{-1}}} = \mathrm{V\,s\,m^{-2}} = \mathrm{T} = [B_0]$!
+          - kind: limit
+            text: >-
+              (2) עבור $\hat{\mathbf{k}}(\theta) = \sin\theta\,\hat{\mathbf{x}} + \cos\theta\,\hat{\mathbf{z}}$ כללי, חוק פאראדיי נותן $\mathbf{B}_0(\theta) = \dfrac{E_0}{c}\left(-\cos\theta\,\hat{\mathbf{x}} + \sin\theta\,\hat{\mathbf{z}}\right)$, חזית גל $x\sin\theta + z\cos\theta = ct$, ו-$\Delta t(\theta) = (x_{\mathrm{D}}\sin\theta + z_{\mathrm{D}}\cos\theta)/c$.
+              - **גבול (1) התקדמות ניצבת לאורך $+\hat{\mathbf{z}}$ ($\theta \to 0$):**
+                $\hat{\mathbf{k}} \to +\hat{\mathbf{z}}$, $\;\mathbf{B}_0 \to -(E_0/c)\,\hat{\mathbf{x}} = -3.00\,\mu\mathrm{T}\,\hat{\mathbf{x}}$, חזיתות הגל הופכות למישורים אופקיים $z = ct$, ו-$\Delta t(0) = z_{\mathrm{D}}/c = 0.30/(3.00 \times 10^8) = 1.00\,\mathrm{ns}$ (בלתי תלוי ב-$x_{\mathrm{D}}$!).
+              - **גבול (2) התקדמות לאורך $+\hat{\mathbf{x}}$ ($\theta \to \pi/2$):**
+                $\hat{\mathbf{k}} \to +\hat{\mathbf{x}}$, $\;\mathbf{B}_0 \to +(E_0/c)\,\hat{\mathbf{z}} = +3.00\,\mu\mathrm{T}\,\hat{\mathbf{z}}$, חזיתות הגל הופכות למישורים אנכיים $x = ct$, ו-$\Delta t(\pi/2) = x_{\mathrm{D}}/c = 0.40/(3.00 \times 10^8) = 1.33\,\mathrm{ns}$ (בלתי תלוי ב-$z_{\mathrm{D}}$!).
+              (שימו לב שעיכוב הגל הנטוי שלנו $\Delta t = 1.60\,\mathrm{ns}$ גדול מ**שני** העיכובים $1.00\,\mathrm{ns}$ ו-$1.33\,\mathrm{ns}$, משום שהווקטור של גשוש ⁦D⁩ $(0.40, 0, 0.30)$ כמעט מקביל ל-$\hat{\mathbf{k}}$ — $\Delta t$ מגיע למקסימום $|\mathbf{r}_{\mathrm{D}}|/c = 0.50/c = 1.67\,\mathrm{ns}$ כאשר $\hat{\mathbf{k}} \parallel \mathbf{r}_{\mathrm{D}}$!)
+          - kind: result
+            text: >-
+              $\mathbf{k}\cdot\Delta\mathbf{r} = 0$ לכל $\alpha, \beta$ ($E_{\mathrm{off}}/E_{\mathrm{on}} = 1.000$); פאזה חסרת ממד ו-$[E_0/c] = \mathrm{T}$; עבור $\theta \to 0$, $\mathbf{B}_0 \to -3.00\,\mu\mathrm{T}\,\hat{\mathbf{x}}$, $z = ct$, $\Delta t = 1.00\,\mathrm{ns}$; עבור $\theta \to \pi/2$, $\mathbf{B}_0 \to +3.00\,\mu\mathrm{T}\,\hat{\mathbf{z}}$, $x = ct$, $\Delta t = 1.33\,\mathrm{ns}$.
+        rubric:
+          - text: >-
+              מוכיח $\mathbf{k}\cdot\Delta\mathbf{r} = 0$ לכל $\alpha, \beta$ (כך ש-$E_{\mathrm{off}}/E_{\mathrm{on}} = 1.000$) ומאמת בניתוח ממדי את יחידות הפאזה ו-$B_0 = E_0/c$.
+            weight: 3
+          - text: >-
+              מחשב בצורה נקייה את הגבול $\theta \to 0$ ($\mathbf{B}_0 = -3.00\,\mu\mathrm{T}\,\hat{\mathbf{x}}$, חזית גל $z = ct$, $\Delta t = 1.00\,\mathrm{ns}$).
+            weight: 2
+          - text: >-
+              מחשב את הגבול $\theta \to \pi/2$ ($\mathbf{B}_0 = +3.00\,\mu\mathrm{T}\,\hat{\mathbf{z}}$, חזית גל $x = ct$, $\Delta t = 1.33\,\mathrm{ns}$) ומסביר מדוע העיכוב הנטוי ($1.60\,\mathrm{ns}$) גדול משני גבולות הצירים.
+            weight: 3
+
+  - id: Q-31-bagrut-3
+    type: bagrut
+    level: bagrut
+    title: >-
+      ניסוי הגלים העומדים של הרץ מ-1887 ומדידת חפיסת השוקולד בתנור מיקרוגל
+    prompt: >-
+      בשנת 1887 החזיר היינריך הרץ גלי רדיו ממחולל ניצוץ מעל לוח אבץ לרוחב אולם ההרצאות שלו ומיפה את נקודות הצומת של הגל העומד כדי לאשר $f\lambda = c$. בשחזור ביתי של אותה פיזיקה בדיוק, תנור מיקרוגל הפועל בתדירות $f = (2.450 \pm 0.010)\,\mathrm{GHz}$ (ללא הצלחת המסתובבת) יוצר גל אלקטרומגנטי עומד חד-ממדי לאורך ציר $z$ מסופרפוזיציה של גל מישורי פוגע בריק $\mathbf{E}_+(z, t) = E_0\cos(kz - \omega t)\,\hat{\mathbf{x}}$ והחזרתו מדופן מוליכה ב-$z = 0$, $\mathbf{E}_-(z, t) = -E_0\cos(kz + \omega t)\,\hat{\mathbf{x}}$ (האוכפת $\mathbf{E}_{\mathrm{tot}}(0, t) = \mathbf{0}$). תלמידה מודדת את המרחק על פני $N = 4$ מרווחי נקודות חמות עוקבים (מן הנקודה הנמסה ה-1 אל הנקודה הנמסה ה-5 על חפיסת שוקולד) ומקבלת $L_4 = (24.4 \pm 0.6)\,\mathrm{cm}$.
+    parts:
+      - label: א
+        type: mc
+        points: 4
+        objectives: [OBJ-31.1-4, OBJ-31.1-3]
+        prompt: >-
+          מדוע נקודות התכה חמות מופיעות על חפיסת השוקולד בכל **חצי** אורך גל ($d = \lambda/2$) ולא בכל אורך גל מלא $\lambda$, ומה קורה במודל הגל המישורי האידיאלי אם מזיזים את חפיסת השוקולד הצדה במאונך לציר $z$?
+        choices:
+          - text: >-
+              החימום יחסי ל-$|\mathbf{E}_{\mathrm{tot}}|^2 \propto \sin^2(kz)$, המגיע לשיא פעמיים בכל אורך גל מלא (בכל $\Delta z = \pi/k = \lambda/2$); הזזה הצדה נשארת על אותם מישורי בטן בדיוק $z = (m + \tfrac12)\lambda/2$, כך שהנקודות החמות יוצרות פסי התכה מקבילים לרוחב החפיסה.
+            correct: true
+            feedback: >-
+              נכון! הן בטני $+2E_0$ והן בטני $-2E_0$ מחממות את השוקולד באופן זהה ($\sin^2(kz) = 1$ בכל $\lambda/2$), ומכיוון שבטני גל מישורי עומד הן מישורים אינסופיים המאונכים ל-$z$, הזזת החפיסה הצדה משאירה את המרווח ואת עוצמת החימום ללא שינוי!
+          - text: >-
+              נקודות חמות מופיעות רק לאורך קו מרכזי דק אחד בתוך התנור; הזזת חפיסת השוקולד הצדה בכמה סנטימטרים מוציאה אותה מקו הגל ולכן היא נשארת מוצקה לגמרי.
+            feedback: >-
+              גל אלקטרומגנטי ממלא את הנפח התלת-ממדי של החלל, לעולם לא קו דק יחיד! בגל מישורי עומד חד-ממדי, הבטנים הן **מישורים** רוחביים שלמים המאונכים ל-$z$.
+            misconception: MC-em-wave-on-a-line
+          - text: >-
+              נקודות חמות מופיעות בכל $\lambda/2$ משום שגלי מיקרוגל נעים במחצית ממהירות האור הנראה בחלל הריק.
+            feedback: >-
+              גלי מיקרוגל ואור נראה נעים ב**אותה מהירות ריק בדיוק** $c = 2.998 \times 10^8\,\mathrm{m\,s^{-1}}$! הגורם $1/2$ נובע אך ורק מגאומטריית הגל העומד: $\sin^2(kz)$ חוזרת על עצמה בכל $\pi/k = \lambda/2$.
+            misconception: MC-spectrum-changes-speed
+          - text: >-
+              נקודות חמות מתרחשות ב**נקודות הצומת** של השדה החשמלי ($\sin(kz) = 0$) שבהן $\mathbf{E}_{\mathrm{tot}}$ מתאפס, במרווחים של $\lambda$.
+            feedback: >-
+              שוקולד נמס היכן שהשדה החשמלי המתנודד הוא ה**חזק ביותר** (בבטנים $|\sin(kz)| = 1$), לא בנקודות הצומת שבהן $\mathbf{E}_{\mathrm{tot}} = \mathbf{0}$, ובטנים סמוכות מרוחקות $\lambda/2$, לא $\lambda$!
+
+      - label: ב
+        type: numeric
+        points: 5
+        objectives: [OBJ-31.1-2, OBJ-31.1-5]
+        prompt: >-
+          מתוך המפתח המדוד $L_4 = 24.4\,\mathrm{cm}$ על פני $N = 4$ מרווחי נקודות חמות עוקבים (מן הנקודה הנמסה ה-1 אל ה-5) ותדירות התנור $f = 2.450\,\mathrm{GHz}$, חשבו את מהירות האור המדודה $c_{\mathrm{exp}}$ (ביחידות של $10^8\,\mathrm{m\,s^{-1}}$).
+        answer: 2.99
+        unit: 10^8 m/s
+        tolerance: 0.03
+        correctFeedback: >-
+          המרווח הממוצע בין הבטנים הוא $d = L_4/4 = 6.10\,\mathrm{cm}$, ולכן $\lambda = 2d = 12.20\,\mathrm{cm} = 0.1220\,\mathrm{m}$. כפל ב-$f = 2.450 \times 10^9\,\mathrm{Hz}$ נותן $c_{\mathrm{exp}} = f\lambda = 2.989 \times 10^8 \approx 2.99 \times 10^8\,\mathrm{m\,s^{-1}}$!
+        wrongFeedback: >-
+          חלקו $L_4 = 24.4\,\mathrm{cm}$ ב-$N = 4$ מרווחים לקבלת $d = \lambda/2$, הכפילו את $d$ ב-$2$ לקבלת $\lambda$ במטרים, וכפלו ב-$f = 2.450 \times 10^9\,\mathrm{Hz}$.
+        commonWrong:
+          - value: 1.49
+            feedback: >-
+              $1.49 \times 10^8\,\mathrm{m\,s^{-1}}$ קבע $\lambda = d = 6.10\,\mathrm{cm}$ במקום $\lambda = 2d = 12.20\,\mathrm{cm}$! הכפלה ב-$2$ נותנת $c_{\mathrm{exp}} = 2.99 \times 10^8\,\mathrm{m\,s^{-1}}$.
+          - value: 2.39
+            feedback: >-
+              $2.39 \times 10^8\,\mathrm{m\,s^{-1}}$ חילק $L_4 = 24.4\,\mathrm{cm}$ ב-$5$ (ספירת 5 נקודות נמסות במקום **4 המרווחים** שביניהן)! חלוקה ב-$4$ נותנת $d = 6.10\,\mathrm{cm}$ ו-$c_{\mathrm{exp}} = 2.99 \times 10^8\,\mathrm{m\,s^{-1}}$.
+          - value: 5.98
+            feedback: >-
+              $5.98 \times 10^8\,\mathrm{m\,s^{-1}}$ כפל את $d$ ב-$4$ במקום ב-$2$! מכיוון שנקודות חמות סמוכות מרוחקות $\lambda/2$, מתקיים $\lambda = 2d$ ו-$2.99 \times 10^8\,\mathrm{m\,s^{-1}}$.
+
+      - label: ג
+        type: open
+        points: 8
+        objectives: [OBJ-31.1-3, OBJ-31.1-4]
+        prompt: >-
+          (1) חברו בסופרפוזיציה את הגל הפוגע ($\mathbf{E}_+$, $\mathbf{B}_+$) ואת הגל המוחזר ($\mathbf{E}_-$, $\mathbf{B}_-$) — תוך הקפדה על הסימן של $\mathbf{B}_- = (-\hat{\mathbf{z}}\times\mathbf{E}_-)/c$ — כדי לגזור את **שני** שדות הגל העומד $\mathbf{E}_{\mathrm{tot}}(z, t) = 2E_0\sin(kz)\sin(\omega t)\,\hat{\mathbf{x}}$ ו-$\mathbf{B}_{\mathrm{tot}}(z, t) = \dfrac{2E_0}{c}\cos(kz)\cos(\omega t)\,\hat{\mathbf{y}}$. אמתו במפורש שהם מקיימים את חוק פאראדיי $\partial_z E_x = -\partial_t B_y$, והנגידו את יחס הפאזה בין $\mathbf{E}_{\mathrm{tot}}$ ל-$\mathbf{B}_{\mathrm{tot}}$ לזה של גל מישורי מתקדם.
+          (2) גזרו את המרווח בין הנקודות החמות $d = \lambda/2$, חשבו את התוצאה הניסויית המלאה $c_{\mathrm{exp}} \pm \sigma_c$ מתוך $L_4 = (24.4 \pm 0.6)\,\mathrm{cm}$ ו-$f = (2.450 \pm 0.010)\,\mathrm{GHz}$, זהו איזו מדידה שולטת בתקציב השגיאות, ובדקו את ההתאמה אל $c = 2.998 \times 10^8\,\mathrm{m\,s^{-1}}$.
+        solution:
+          - kind: law
+            text: >-
+              סופרפוזיציה של גלים מישוריים בריק עם נעילת השלשה של פאראדיי $\mathbf{B}_\pm = (\hat{\mathbf{k}}_\pm\times\mathbf{E}_\pm)/c$, הזהויות הטריגונומטריות $\cos(A - B) - \cos(A + B) = 2\sin A\sin B$ ו-$\cos(A - B) + \cos(A + B) = 2\cos A\cos B$, וגרירת שגיאות בריבוע עבור $c_{\mathrm{exp}} = f\lambda$.
+          - kind: manipulation
+            text: >-
+              (1) **סכום השדה החשמלי:**
+              $\mathbf{E}_{\mathrm{tot}}(z, t) = E_0\left[\cos(kz - \omega t) - \cos(kz + \omega t)\right]\hat{\mathbf{x}} = 2E_0\sin(kz)\sin(\omega t)\,\hat{\mathbf{x}}$ (מתאפס ב-$z = 0$ לכל $t$!).
+              **סכום השדה המגנטי:**
+              - פוגע ($\hat{\mathbf{k}}_+ = +\hat{\mathbf{z}}$): $\mathbf{B}_+ = \dfrac{\hat{\mathbf{z}}\times(E_0\hat{\mathbf{x}})}{c}\cos(kz - \omega t) = +\dfrac{E_0}{c}\cos(kz - \omega t)\,\hat{\mathbf{y}}$.
+              - מוחזר ($\hat{\mathbf{k}}_- = -\hat{\mathbf{z}}$, $\mathbf{E}_- = -E_0\cos(kz + \omega t)\,\hat{\mathbf{x}}$): שני סימני המינוס מבטלים זה את זה!
+                $\mathbf{B}_- = \dfrac{(-\hat{\mathbf{z}})\times(-E_0\hat{\mathbf{x}})}{c}\cos(kz + \omega t) = +\dfrac{E_0}{c}\cos(kz + \omega t)\,\hat{\mathbf{y}}$.
+              חיבור השניים נותן:
+              $\mathbf{B}_{\mathrm{tot}}(z, t) = \dfrac{E_0}{c}\left[\cos(kz - \omega t) + \cos(kz + \omega t)\right]\hat{\mathbf{y}} = \dfrac{2E_0}{c}\cos(kz)\cos(\omega t)\,\hat{\mathbf{y}}$!
+              **בדיקת פאראדיי ($\partial_z E_x = -\partial_t B_y$):**
+              $\partial_z E_x = 2k E_0\cos(kz)\sin(\omega t)$, בעוד $-\partial_t B_y = -\dfrac{2E_0}{c}\cos(kz)(-\omega\sin\omega t) = 2\left(\dfrac{\omega}{c}\right)E_0\cos(kz)\sin(\omega t) = 2k E_0\cos(kz)\sin(\omega t)$ — זהות מדויקת!
+              **ניגוד פאזה:** בניגוד לגל מתקדם (שבו $\mathbf{E}$ ו-$\mathbf{B}$ **במופע זהה** הן במרחב והן בזמן), בגל אלקטרומגנטי עומד השדות $\mathbf{E}_{\mathrm{tot}}$ ו-$\mathbf{B}_{\mathrm{tot}}$ **מוזזים ב-$90^\circ$ ($\pi/2$) הן במרחב ($\sin kz$ לעומת $\cos kz$) והן בזמן ($\sin\omega t$ לעומת $\cos\omega t$)** — נקודות צומת חשמליות הן בטנים מגנטיות!
+              (2) **מרווח הנקודות החמות:** שיאי החימום הם היכן ש-$\sin^2(kz) = 1$, כלומר $kz = (m + \tfrac12)\pi \implies z_m = (m + \tfrac12)\dfrac{\lambda}{2}$, הנותן מרווח סמוך $d = \lambda/2$ ועל פני $N = 4$ מרווחים $L_4 = 4d = 2\lambda \implies \lambda = L_4/2$.
+          - kind: substitution
+            text: >-
+              עם $L_4 = (24.4 \pm 0.6)\,\mathrm{cm} = (0.244 \pm 0.006)\,\mathrm{m}$ ו-$f = (2.450 \pm 0.010)\,\mathrm{GHz}$:
+              - $\lambda = \dfrac{L_4}{2} = 0.1220 \pm 0.0030\,\mathrm{m}$, אי-ודאות יחסית $\dfrac{\sigma_\lambda}{\lambda} = \dfrac{0.6}{24.4} = 2.46\%$;
+              - $\dfrac{\sigma_f}{f} = \dfrac{0.010}{2.450} = 0.41\%$;
+              - $c_{\mathrm{exp}} = f\lambda = (2.450 \times 10^9\,\mathrm{Hz})(0.1220\,\mathrm{m}) = 2.989 \times 10^8\,\mathrm{m\,s^{-1}}$;
+              - $\dfrac{\sigma_c}{c_{\mathrm{exp}}} = \sqrt{(0.41\%)^2 + (2.46\%)^2} = \sqrt{0.17 + 6.05}\% = 2.49\% \implies \sigma_c = 0.075 \times 10^8\,\mathrm{m\,s^{-1}}$;
+              - תוצאה: $c_{\mathrm{exp}} = (2.99 \pm 0.07) \times 10^8\,\mathrm{m\,s^{-1}}$ (וביתר דיוק $(2.989 \pm 0.075) \times 10^8\,\mathrm{m\,s^{-1}}$).
+              - **תקציב השגיאות:** שגיאת הסרגל במרווח הנקודות ($2.46\%$) תורמת $97\%$ מן השונות הכוללת ושולטת לחלוטין מעל אי-הוודאות בתדירות המגנטרון ($0.41\%$).
+              - **התאמה ל-$c = 2.998 \times 10^8\,\mathrm{m\,s^{-1}}$ המדויקת:** $|c_{\mathrm{exp}} - c|/\sigma_c = 0.009/0.075 = 0.12\,\sigma_c \ll 1$ — התאמה מצוינת!
+          - kind: result
+            text: >-
+              $\mathbf{E}_{\mathrm{tot}} = 2E_0\sin(kz)\sin(\omega t)\,\hat{\mathbf{x}}$ ו-$\mathbf{B}_{\mathrm{tot}} = (2E_0/c)\cos(kz)\cos(\omega t)\,\hat{\mathbf{y}}$ (הסטת $90^\circ$ במרחב ובזמן); $d = \lambda/2$; $c_{\mathrm{exp}} = (2.99 \pm 0.07) \times 10^8\,\mathrm{m\,s^{-1}}$ ($2.49\%$, נשלטת על ידי $\sigma_\lambda/\lambda = 2.46\%$), בהתאמה ל-$c$ בטווח $0.12\,\sigma_c$.
+        rubric:
+          - text: >-
+              גוזר הן את $\mathbf{E}_{\mathrm{tot}}$ והן את $\mathbf{B}_{\mathrm{tot}}$ עם הסימן הנכון של $\mathbf{B}_-$, מאמת את חוק פאראדיי ומציין את הסטת ה-$90^\circ$ במרחב ובזמן לעומת גל מתקדם.
+            weight: 3
+          - text: >-
+              גוזר $d = \lambda/2$ מתוך $\sin^2(kz)$ ומחשב במדויק $c_{\mathrm{exp}} = (2.99 \pm 0.07) \times 10^8\,\mathrm{m\,s^{-1}}$.
+            weight: 3
+          - text: >-
+              מזהה את $\sigma_\lambda/\lambda = 2.46\%$ כאיבר השגיאה השליט (לעומת $\sigma_f/f = 0.41\%$) ומאמת התאמה ל-$c$ המדויקת בטווח $0.12\,\sigma_c$.
+            weight: 2
+
+      - label: ד
+        type: open
+        points: 8
+        objectives: [OBJ-31.1-2, OBJ-31.1-5]
+        prompt: >-
+          (1) אמתו בניתוח ממדי את יחידות ה-⁦SI⁩ של $c_{\mathrm{exp}} = \dfrac{2 f L_N}{N}$ (כאשר $L_N$ משתרע על פני $N$ מרווחי בטנים עוקבים עם אי-ודאות סרגל קבועה $\sigma_L$), והוכיחו שמדידה על פני $N = 4$ מרווחים מקטינה את אי-הוודאות היחסית באורך הגל $\sigma_\lambda/\lambda$ פי $4$ בהשוואה למדידת מרווח יחיד ($N = 1$) באותה $\sigma_L = 0.6\,\mathrm{cm}$.
+          (2) **שתי בדיקות גבולות:** נתחו (1) את גבול המהוד הארוך $N \to \infty$ ב-$\sigma_L$ קבועה וב-$\sigma_f/f = 0.41\%$, ומצאו את אי-הוודאות היחסית הגבולית $\sigma_c/c_{\mathrm{exp}}$; ו-(2) את גבול שינוי התדירות לאורך הספקטרום — חשבו את מרווח נקודות הצומת $d = c/(2f)$ עבור הניסוי המקורי של הרץ מ-1887 ($f \approx 50\,\mathrm{MHz}$), תנור המיקרוגל שלנו ($2.45\,\mathrm{GHz}$) ואור נראה ירוק ($f = 5.0 \times 10^{14}\,\mathrm{Hz}$), והסבירו מה נשאר שמור ומדוע כל תחום דורש ״סרגל״ אחר!
+        solution:
+          - kind: law
+            text: >-
+              עבור $N$ מרווחי חצי אורך גל עוקבים, $L_N = N(\lambda/2) \implies \lambda = 2 L_N / N$ ו-$c_{\mathrm{exp}} = f\lambda = \dfrac{2 f L_N}{N}$, עם $\dfrac{\sigma_\lambda}{\lambda} = \dfrac{\sigma_L}{L_N} = \dfrac{2\sigma_L}{N\lambda}$.
+          - kind: units
+            text: >-
+              (1) $[c_{\mathrm{exp}}] = \left[\dfrac{2 f L_N}{N}\right] = \dfrac{(1)(\mathrm{s^{-1}})(\mathrm{m})}{1} = \mathrm{m\,s^{-1}}$ (יחידות מהירות!).
+          - kind: manipulation
+            text: >-
+              מכיוון שלנקודות ההתכה יש רוחב מריחה סופי $\sigma_L = 0.6\,\mathrm{cm}$ בלי קשר למספר המרווחים שבין הנקודה הראשונה לאחרונה, מתקיים $\dfrac{\sigma_\lambda}{\lambda} = \dfrac{\sigma_L}{L_N} = \dfrac{\sigma_L}{N d} \propto \dfrac{1}{N}$!
+              - עבור $N = 1$ ($L_1 = 6.10\,\mathrm{cm}$): $\sigma_\lambda/\lambda = 0.6/6.10 = 9.84\%$ (כמעט $10\%$ שגיאה!).
+              - עבור $N = 4$ ($L_4 = 24.4\,\mathrm{cm}$): $\sigma_\lambda/\lambda = 0.6/24.4 = 2.46\%$ — קוצץ בדיוק פי $4$!
+          - kind: limit
+            text: >-
+              (2) **גבול (1) מהוד ארוך ($N \to \infty$ ב-$\sigma_L$ קבועה):**
+              $\dfrac{\sigma_\lambda}{\lambda} = \dfrac{\sigma_L}{N d} \to 0$, כך שתקציב השגיאות בריבוע מצטמצם בצורה נקייה לרצפת אי-הוודאות בתדירות המגנטרון:
+              $\dfrac{\sigma_c}{c_{\mathrm{exp}}} = \sqrt{\left(\dfrac{\sigma_f}{f}\right)^2 + \left(\dfrac{\sigma_L}{N d}\right)^2} \to \dfrac{\sigma_f}{f} = 0.41\%$ ($\sigma_c \to 0.012 \times 10^8\,\mathrm{m\,s^{-1}}$)!
+              **גבול (2) סקאלת התדירות לאורך הספקטרום ($d = c/(2f)$):**
+              - **הרץ 1887 ($f = 50\,\mathrm{MHz}$):** $d = \dfrac{3.00 \times 10^8}{2(5.0 \times 10^7)} = 3.0\,\mathrm{m}$ — סרט מדידה באורך מטר לאורך אולם הרצאות!
+              - **תנור מיקרוגל ($f = 2.45\,\mathrm{GHz}$):** $d = 6.1\,\mathrm{cm}$ — נכנס על חפיסת שוקולד!
+              - **אור נראה ירוק ($f = 5.0 \times 10^{14}\,\mathrm{Hz}$):** $d = \dfrac{3.00 \times 10^8}{2(5.0 \times 10^{14})} = 3.0 \times 10^{-7}\,\mathrm{m} = 300\,\mathrm{nm}$ — קטן בהרבה מסרגל מילימטרי, ומצריך אינטרפרומטר אופטי כמו המייקלסון של מודול 22!
+              לאורך כל שבעת סדרי הגודל בתדירות, $c = 2 f d = 2.998 \times 10^8\,\mathrm{m\,s^{-1}}$ נשארת **שמורה במדויק** — רק הסקאלה המרחבית $d \propto 1/f$ משתנה!
+          - kind: result
+            text: >-
+              $[2fL_N/N] = \mathrm{m\,s^{-1}}$; $\sigma_\lambda/\lambda \propto 1/N$ (מ-$9.84\%$ ב-$N = 1$ אל $2.46\%$ ב-$N = 4$); ב-$N \to \infty$, $\sigma_c/c \to \sigma_f/f = 0.41\%$; מרווח הצמתים משתנה כ-$d = 3.0\,\mathrm{m}$ (הרץ $50\,\mathrm{MHz}$), $6.1\,\mathrm{cm}$ ($2.45\,\mathrm{GHz}$) ו-$300\,\mathrm{nm}$ (אור נראה $5.0 \times 10^{14}\,\mathrm{Hz}$) ב-$c$ קבועה.
+        rubric:
+          - text: >-
+              מאמת יחידות ⁦SI⁩ בניתוח ממדי ומוכיח $\sigma_\lambda/\lambda = \sigma_L/(Nd) \propto 1/N$ (הקטנה פי $4$ מ-$9.84\%$ אל $2.46\%$).
+            weight: 2
+          - text: >-
+              מחשב את הגבול $N \to \infty$ ומראה ש-$\sigma_c/c$ מגיעה לרצפת אי-הוודאות בתדירות $\sigma_f/f = 0.41\%$.
+            weight: 3
+          - text: >-
+              מחשב $d = 3.0\,\mathrm{m}$, $6.1\,\mathrm{cm}$ ו-$300\,\mathrm{nm}$ בשלושת התחומים ומסביר מה נשאר שמור ($c$) מול מה משתנה ($d \propto 1/f$).
+            weight: 3
+
+  - id: Q-31-bagrut-4
+    type: bagrut
+    level: bagrut
+    title: >-
+      הספקטרום האלקטרומגנטי בן 20 סדרי הגודל, פולסים וקטוריים של ד׳אלמבר ומשטרי גבול
+    prompt: >-
+      הספקטרום האלקטרומגנטי משתרע על פני יותר מ-$20$ סדרי גודל בתדירות — מגלי רדיו קצרים ($f_{\mathrm{radio}} = 3.00\,\mathrm{MHz}$) דרך אור נראה ירוק ($f_{\mathrm{vis}} = 5.45 \times 10^{14}\,\mathrm{Hz}$) ועד קרינת ⁦X⁩ רפואית ($f_{\mathrm{X}} = 3.00 \times 10^{18}\,\mathrm{Hz}$) ומעבר לכך — וכולו נשלט על ידי יחס הנפיצה היחיד בריק $\omega = c|\mathbf{k}|$ ($c = 3.00 \times 10^8\,\mathrm{m\,s^{-1}}$). נתבונן בפולס ד׳אלמבר וקטורי לא-סינוסואידלי שרירותי המתקדם לאורך וקטור היחידה $\hat{\mathbf{k}}$ במהירות ניסיון $v > 0$:
+      $$\mathbf{E}(\mathbf{r}, t) = \mathbf{E}_0\,f(\hat{\mathbf{k}}\cdot\mathbf{r} - vt), \qquad \mathbf{B}(\mathbf{r}, t) = \frac{\hat{\mathbf{k}}\times\mathbf{E}_0}{v}\,f(\hat{\mathbf{k}}\cdot\mathbf{r} - vt),$$
+      כאשר $\mathbf{E}_0$ הוא וקטור קבוע שונה מאפס ו-$f(u)$ הוא כל פרופיל סקלרי חלק שאינו קבוע.
+    parts:
+      - label: א
+        type: mc
+        points: 4
+        objectives: [OBJ-31.1-5, OBJ-31.1-4]
+        prompt: >-
+          פולס אלקטרומגנטי רחב-סרט ומקומי המכיל רכיבי פורייה מתחומי הרדיו, האור הנראה וקרינת ⁦X⁩ מתקדם $1000$ שנות אור דרך הריק הבין-גלקטי. מה קורה לצורת הגל שלו $f(\hat{\mathbf{k}}\cdot\mathbf{r} - ct)$ במהלך המסע, ומדוע?
+        choices:
+          - text: >-
+              פרופיל הגל שלו $f(\hat{\mathbf{k}}\cdot\mathbf{r} - ct)$ נשאר **ללא כל עיוות** (אפס התרחבות מנפיצה ואפס צ׳ירפ), משום שהריק מקיים $\omega = c|\mathbf{k}|$ עם עקמומיות נפיצה אפס $\omega'' = 0$, כך שכל התחומים נעים יחד במהירות $c$.
+            correct: true
+            feedback: >-
+              נכון! מכיוון ש-$\omega(k) = ck$ הוא קו ישר דרך הראשית ($\omega'' = 0$, בחיבור ישיר לפרק 14!), כל רכיב פורייה — רדיו, אור נראה וקרינת ⁦X⁩ — נע בדיוק באותה מהירות $c$, ומשמר את $f(\hat{\mathbf{k}}\cdot\mathbf{r} - ct)$ בקשיחות!
+          - text: >-
+              רכיבי קרינת ⁦X⁩ שלו דוהרים הרבה לפני רכיבי האור הנראה והרדיו ומותחים את הפולס לצ׳ירפ יורד עצום משום שתדירויות גבוהות נעות מהר יותר בריק.
+            feedback: >-
+              החלל הריק הוא **חסר נפיצה** במדויק: רדיו, אור נראה וקרינת ⁦X⁩ מתקדמים כולם בדיוק באותה מהירות ריק $c = 1/\sqrt{\mu_0\varepsilon_0}$, כך שהפולס נשאר חסר צ׳ירפ לחלוטין!
+            misconception: MC-spectrum-changes-speed
+          - text: >-
+              צורת הגל שלו קורסת לחוט חד-ממדי לאורך הציר היחיד $\hat{\mathbf{k}}$ ומתאפסת בכל מקום המרוחק יותר מאורך גל אחד מן הציר.
+            feedback: >-
+              ארגומנט הפולס המישורי $\hat{\mathbf{k}}\cdot\mathbf{r} - ct$ קבוע על פני כל מישור אינסופי המאונך ל-$\hat{\mathbf{k}}$ — השדה ממלא את כל המרחב התלת-ממדי באופן אחיד לאורך כל חזית גל!
+            misconception: MC-em-wave-on-a-line
+          - text: >-
+              רק החלק הסינוסואידלי של האור הנראה יכול להתפשט בריק; פרופילי פולס לא-סינוסואידליים אסורים לפי משוואות מקסוול.
+            feedback: >-
+              משוואות מקסוול בריק הן ליניאריות וחסרות נפיצה, ולכן **כל** פרופיל רוחבי חלק $f(\hat{\mathbf{k}}\cdot\mathbf{r} - ct)$ הוא פתרון מדויק!
+
+      - label: ב
+        type: numeric
+        points: 5
+        objectives: [OBJ-31.1-5]
+        prompt: >-
+          בקירוב $c = 3.00 \times 10^8\,\mathrm{m\,s^{-1}}$, חשבו את אורך הגל בריק $\lambda_{\mathrm{X}}$ של קרינת ⁦X⁩ רפואית בתדירות $f_{\mathrm{X}} = 3.00 \times 10^{18}\,\mathrm{Hz}$ (ב-$\mathrm{nm}$).
+        answer: 0.1
+        unit: nm
+        tolerance: 0.03
+        correctFeedback: >-
+          מתוך $\lambda_{\mathrm{X}} = \dfrac{c}{f_{\mathrm{X}}} = \dfrac{3.00 \times 10^8\,\mathrm{m\,s^{-1}}}{3.00 \times 10^{18}\,\mathrm{s^{-1}}} = 1.00 \times 10^{-10}\,\mathrm{m} = 0.100\,\mathrm{nm}$ (אנגסטרם אחד, קנה מידה של קשר אטומי — קצר פי $10^{12}$ מגלי רדיו קצרים בני $100\,\mathrm{m}$!).
+        wrongFeedback: >-
+          חשבו את $\lambda_{\mathrm{X}} = c/f_{\mathrm{X}}$ במטרים והמירו לננומטרים לפי $1\,\mathrm{nm} = 10^{-9}\,\mathrm{m}$.
+        commonWrong:
+          - value: 100
+            feedback: >-
+              $100$ הוא ב**פיקומטרים** ($100\,\mathrm{pm}$), לא בננומטרים! חלוקה ב-$1000$ נותנת $0.100\,\mathrm{nm}$.
+          - value: 10
+            feedback: >-
+              בדקו את חזקת העשר! $10^{-10}\,\mathrm{m} = 0.1 \times 10^{-9}\,\mathrm{m} = 0.100\,\mathrm{nm}$, לא $10\,\mathrm{nm}$ ($10^{-8}\,\mathrm{m}$).
+          - value: 1
+            feedback: >-
+              $1.0 \times 10^{-10}\,\mathrm{m}$ הוא אנגסטרם אחד, השווה ל-$0.100\,\mathrm{nm}$ (כי $1\,\mathrm{nm} = 10$ אנגסטרם), לא $1\,\mathrm{nm}$!
+
+      - label: ג
+        type: open
+        points: 8
+        objectives: [OBJ-31.1-1, OBJ-31.1-4, OBJ-31.1-5]
+        prompt: >-
+          (1) בהגדרת $u \equiv \hat{\mathbf{k}}\cdot\mathbf{r} - vt$ (כך ש-$\nabla u = \hat{\mathbf{k}}$ ו-$\partial_t u = -v$), הציבו את $\mathbf{E}(\mathbf{r}, t) = \mathbf{E}_0\,f(u)$ ואת $\mathbf{B}(\mathbf{r}, t) = \dfrac{\hat{\mathbf{k}}\times\mathbf{E}_0}{v}\,f(u)$ ישירות ב**כל ארבע** משוואות מקסוול בריק כדי להוכיח שצורת גל שרירותית זו היא פתרון מדויק אם ורק אם $\hat{\mathbf{k}}\cdot\mathbf{E}_0 = 0$ (רוחביות) ו-$v = c = 1/\sqrt{\mu_0\varepsilon_0}$ (באופן שקול $\omega = c|\mathbf{k}|$ לכל אופן פורייה).
+          (2) מקמו גלי רדיו קצרים ($f_{\mathrm{radio}} = 3.00\,\mathrm{MHz}$), אור נראה ירוק ($f_{\mathrm{vis}} = 5.45 \times 10^{14}\,\mathrm{Hz}$) וקרינת ⁦X⁩ רפואית ($f_{\mathrm{X}} = 3.00 \times 10^{18}\,\mathrm{Hz}$) על $\omega = c|\mathbf{k}|$: חשבו את $\lambda$, את $k = 2\pi/\lambda$ ואת $v_{\mathrm{p}} = v_{\mathrm{g}} = \omega/k$ לכל אחד, וציינו במפורש מה משתרע על פני $12$ סדרי גודל לעומת מה שאינו משתנה לעולם.
+        solution:
+          - kind: law
+            text: >-
+              כלל השרשרת עבור $u = \hat{\mathbf{k}}\cdot\mathbf{r} - vt$ עם וקטור קבוע $\mathbf{A}$: $\nabla\cdot[\mathbf{A}\,f(u)] = (\hat{\mathbf{k}}\cdot\mathbf{A})\,f'(u)$, $\nabla\times[\mathbf{A}\,f(u)] = (\hat{\mathbf{k}}\times\mathbf{A})\,f'(u)$ ו-$\partial_t[\mathbf{A}\,f(u)] = -v\mathbf{A}\,f'(u)$; מכפלה וקטורית משולשת $\hat{\mathbf{k}}\times(\hat{\mathbf{k}}\times\mathbf{E}_0) = \hat{\mathbf{k}}(\hat{\mathbf{k}}\cdot\mathbf{E}_0) - |\hat{\mathbf{k}}|^2\mathbf{E}_0$.
+          - kind: manipulation
+            text: >-
+              (1) **בדיקת כל ארבע משוואות מקסוול בריק:**
+              - **גאוס עבור $\mathbf{E}$:** $\nabla\cdot\mathbf{E} = (\hat{\mathbf{k}}\cdot\mathbf{E}_0)\,f'(u) = 0$. מכיוון ש-$f(u)$ אינה קבועה ($f' \not\equiv 0$), שוויון זה מתקיים אם ורק אם $\hat{\mathbf{k}}\cdot\mathbf{E}_0 = 0$ (רוחביות!).
+              - **גאוס עבור $\mathbf{B}$:** $\nabla\cdot\mathbf{B} = \dfrac{1}{v}\left[\hat{\mathbf{k}}\cdot(\hat{\mathbf{k}}\times\mathbf{E}_0)\right]f'(u) = 0$ זהותית (כי $\hat{\mathbf{k}} \perp \hat{\mathbf{k}}\times\mathbf{E}_0$!).
+              - **פאראדיי ($\nabla\times\mathbf{E} = -\partial_t\mathbf{B}$):**
+                אגף שמאל $= (\hat{\mathbf{k}}\times\mathbf{E}_0)\,f'(u)$;
+                אגף ימין $= -(-v)\dfrac{\hat{\mathbf{k}}\times\mathbf{E}_0}{v}\,f'(u) = (\hat{\mathbf{k}}\times\mathbf{E}_0)\,f'(u)$ — מתקיים זהותית לכל $v > 0$!
+              - **אמפר–מקסוול ($\nabla\times\mathbf{B} = \mu_0\varepsilon_0\,\partial_t\mathbf{E}$):**
+                אגף שמאל $= \dfrac{1}{v}\left[\hat{\mathbf{k}}\times(\hat{\mathbf{k}}\times\mathbf{E}_0)\right]f'(u) = \dfrac{1}{v}\left[\hat{\mathbf{k}}(\hat{\mathbf{k}}\cdot\mathbf{E}_0) - \mathbf{E}_0\right]f'(u) = -\dfrac{1}{v}\mathbf{E}_0\,f'(u)$ (בעזרת $\hat{\mathbf{k}}\cdot\mathbf{E}_0 = 0$ ו-$|\hat{\mathbf{k}}| = 1$).
+                אגף ימין $= \mu_0\varepsilon_0(-v\,\mathbf{E}_0\,f'(u)) = -\mu_0\varepsilon_0 v\,\mathbf{E}_0\,f'(u)$.
+                השוואת שני האגפים עבור $\mathbf{E}_0\,f'(u) \ne \mathbf{0}$ כופה:
+                $\dfrac{1}{v} = \mu_0\varepsilon_0 v \iff v^2 = \dfrac{1}{\mu_0\varepsilon_0} \iff v = c = \dfrac{1}{\sqrt{\mu_0\varepsilon_0}}$!
+                עבור כל אופן הרמוני $f(u) = e^{\ii|\mathbf{k}|u} = e^{\ii(\mathbf{k}\cdot\mathbf{r} - |\mathbf{k}|vt)}$, התנאי $v = c$ זהה ל-$\omega = c|\mathbf{k}|$!
+          - kind: substitution
+            text: >-
+              (2) **השוואה כמותית על פני $12$ סדרי גודל ($c = 3.00 \times 10^8\,\mathrm{m\,s^{-1}}$):**
+              - **גלי רדיו קצרים ($f = 3.00 \times 10^6\,\mathrm{Hz}$):**
+                $\lambda = 100\,\mathrm{m}$, $\;k = 2\pi/100 = 6.28 \times 10^{-2}\,\mathrm{rad\,m^{-1}}$, $\;v_{\mathrm{p}} = v_{\mathrm{g}} = c = 3.00 \times 10^8\,\mathrm{m\,s^{-1}}$.
+              - **אור נראה ירוק ($f = 5.45 \times 10^{14}\,\mathrm{Hz}$):**
+                $\lambda = 550\,\mathrm{nm} = 5.50 \times 10^{-7}\,\mathrm{m}$, $\;k = 1.14 \times 10^7\,\mathrm{rad\,m^{-1}}$, $\;v_{\mathrm{p}} = v_{\mathrm{g}} = c = 3.00 \times 10^8\,\mathrm{m\,s^{-1}}$.
+              - **קרינת ⁦X⁩ רפואית ($f = 3.00 \times 10^{18}\,\mathrm{Hz}$):**
+                $\lambda = 0.100\,\mathrm{nm} = 1.00 \times 10^{-10}\,\mathrm{m}$, $\;k = 6.28 \times 10^{10}\,\mathrm{rad\,m^{-1}}$, $\;v_{\mathrm{p}} = v_{\mathrm{g}} = c = 3.00 \times 10^8\,\mathrm{m\,s^{-1}}$.
+              **מה משתנה:** $f$, $\lambda$ ו-$k$ משתרעים על פני $12$ סדרי גודל (פי $10^{12}$ מרדיו ועד קרינת ⁦X⁩). **מה אינו משתנה לעולם:** המהירות בריק $v_{\mathrm{p}} = v_{\mathrm{g}} = c$, הרוחביות ($\mathbf{E} \perp \mathbf{B} \perp \mathbf{k}$), הימניות והיחס $B_0/E_0 = 1/c$!
+          - kind: result
+            text: >-
+              ארבע משוואות מקסוול מתקיימות אם ורק אם $\hat{\mathbf{k}}\cdot\mathbf{E}_0 = 0$ ו-$v = c = 1/\sqrt{\mu_0\varepsilon_0}$ ($\omega = c|\mathbf{k}|$); רדיו ($\lambda = 100\,\mathrm{m}, k = 0.0628\,\mathrm{m^{-1}}$), אור ירוק ($\lambda = 550\,\mathrm{nm}, k = 1.14 \times 10^7\,\mathrm{m^{-1}}$) וקרינת ⁦X⁩ ($\lambda = 0.100\,\mathrm{nm}, k = 6.28 \times 10^{10}\,\mathrm{m^{-1}}$) חולקים כולם $v_{\mathrm{p}} = v_{\mathrm{g}} = c$ ו-$B_0/E_0 = 1/c$ זהים.
+        rubric:
+          - text: >-
+              מציב את פולס ד׳אלמבר בכל ארבע משוואות מקסוול בריק ומוכיח בצורה נקייה רוחביות ($\hat{\mathbf{k}}\cdot\mathbf{E}_0 = 0$) ו-$v = c = 1/\sqrt{\mu_0\varepsilon_0}$ ($\omega = c|\mathbf{k}|$).
+            weight: 3
+          - text: >-
+              מחשב במדויק את $\lambda$, את $k$ ואת $v_{\mathrm{p}} = v_{\mathrm{g}} = c$ עבור גלי רדיו קצרים, אור נראה ירוק וקרינת ⁦X⁩ רפואית.
+            weight: 3
+          - text: >-
+              מנסח בבהירות מה משתנה על פני טווח $12$ סדרי הגודל ($f, \lambda, k$) ומה נשאר שמור במדויק ($c$, רוחביות, $B_0/E_0 = 1/c$).
+            weight: 2
+
+      - label: ד
+        type: open
+        points: 8
+        objectives: [OBJ-31.1-1, OBJ-31.1-5]
+        prompt: >-
+          (1) אמתו בניתוח ממדי את יחידות ה-⁦SI⁩ של ארגומנט ד׳אלמבר $u = \hat{\mathbf{k}}\cdot\mathbf{r} - ct$ ושל הפאזה ההרמונית $\Phi = \mathbf{k}\cdot\mathbf{r} - \omega t$, וקשרו לפרק 14 כדי להסביר באמצעות סינתזת פורייה מדוע $\omega = c|\mathbf{k}|$ ($\omega'' = 0$) מבטיח אפס התרחבות מנפיצה של כל פולס בריק.
+          (2) **שני גבולות פיזיקליים יסודיים:** נתחו (1) את **גבול התדירות האפסית / האלקטרוסטטי** ($\omega \to 0$ לאורך $\omega = c|\mathbf{k}|$), והסבירו מה קורה ל-$|\mathbf{k}|$, ל-$\lambda$ ולצימוד בין $\mathbf{E}$ ל-$\mathbf{B}$; ו-(2) את **גבול הפעולה המיידית מרחוק** ($\mu_0\varepsilon_0 \to 0$), וציינו מה קורה ל-$c$, לזמן ההשהיה $r/c$, למשוואת הגלים ולשדה המגנטי של הגל $B_0 = E_0/c$.
+        solution:
+          - kind: law
+            text: >-
+              בתווך חסר נפיצה $\omega(k) = c k$, עקמומיות הנפיצה מתאפסת ($\omega''(k) = 0$) כך שזמן ההתרחבות הגאוסי $\tau = 2\sigma_0^2/|\omega''| \to \infty$ (פרק 14).
+          - kind: units
+            text: >-
+              (1) $[u] = [\hat{\mathbf{k}}\cdot\mathbf{r}] - [ct] = (1)(\mathrm{m}) - (\mathrm{m\,s^{-1}})(\mathrm{s}) = \mathrm{m}$ (אורך);
+              $[\Phi] = [\mathbf{k}\cdot\mathbf{r}] - [\omega t] = (\mathrm{m^{-1}})(\mathrm{m}) - (\mathrm{s^{-1}})(\mathrm{s}) = 1$ (רדיאנים חסרי ממד!).
+          - kind: manipulation
+            text: >-
+              ברישום $f(\hat{\mathbf{k}}\cdot\mathbf{r} - ct) = \dfrac{1}{2\pi}\int_{-\infty}^{\infty} \tilde{f}(k)\,e^{\ii k(\hat{\mathbf{k}}\cdot\mathbf{r} - ct)}\,\mathrm{d}k$, כל רכיב מספר גל $k$ מציית ל-$\omega(k) = ck$ עם **אפס עקמומיות** $\omega''(k) = 0$. לכן כל אופן פורייה מתקדם בדיוק באותה הזזה מרחבית $\Delta r_\parallel = ct$ ללא כל החלקת פאזה יחסית, כך ש-$\tau \to \infty$ וכל צורת פולס מתקדמת בקשיחות ללא צ׳ירפ וללא התרחבות!
+          - kind: limit
+            text: >-
+              (2) **גבול (1) תדירות אפסית / אלקטרוסטטיקה ($\omega \to 0$):**
+              מתוך $|\mathbf{k}| = \omega/c \to 0$, אורך הגל מתבדר ($\lambda = 2\pi/|\mathbf{k}| \to \infty$): על פני כל מעבדה סופית, השדה נעשה אחיד במרחב וסטטי ($\partial_t \to 0$). חוק פאראדיי ($\nabla\times\mathbf{E} = \mathbf{0}$) וחוק אמפר–מקסוול ($\nabla\times\mathbf{B} = \mathbf{0}$) נפרדים לחלוטין לאלקטרוסטטיקה ומגנטוסטטיקה בלתי תלויות — $\mathbf{E}$ ו-$\mathbf{B}$ אינם מחדשים זה את זה, ואין כל גל!
+              **גבול (2) פעולה מיידית מרחוק ($\mu_0\varepsilon_0 \to 0$):**
+              $c = 1/\sqrt{\mu_0\varepsilon_0} \to \infty$, כך שכל זמן השהיה $r/c \to 0$ (שדות מגיבים באופן מיידי במרחק שרירותי!). משוואת הגלים $\nabla^2\mathbf{E} = \mu_0\varepsilon_0\,\partial_t^2\mathbf{E}$ קורסת למשוואת לפלס הסטטית $\nabla^2\mathbf{E} = \mathbf{0}$, ולכל שדה חשמלי סופי $E_0$, השדה המגנטי הנלווה $B_0 = E_0/c \to 0$ מתאפס — קרינה אלקטרומגנטית המזינה את עצמה חדלה להתקיים!
+          - kind: result
+            text: >-
+              $[u] = \mathrm{m}$, $[\Phi] = 1$; $\omega'' = 0 \implies \tau \to \infty$ (סינתזת פורייה חסרת עיוות); $\omega \to 0$ נותן $|\mathbf{k}| \to 0, \lambda \to \infty$ ושדות סטטיים בלתי מצומדים; $\mu_0\varepsilon_0 \to 0$ נותן $c \to \infty$, אפס השהיה, $\nabla^2\mathbf{E} = \mathbf{0}$ ו-$B_0 = E_0/c \to 0$ (אין גלים אלקטרומגנטיים).
+        rubric:
+          - text: >-
+              מאמת $[u] = \mathrm{m}$ ו-$[\Phi] = 1$ ומסביר באמצעות סינתזת פורייה ($\omega'' = 0 \implies \tau \to \infty$) מדוע פולסים בריק אינם עוברים נפיצה.
+            weight: 2
+          - text: >-
+              מחשב את הגבול האלקטרוסטטי ($\omega \to 0 \implies |\mathbf{k}| \to 0, \lambda \to \infty$, משוואות מקסוול סטטיות מנותקות ללא התחדשות הדדית).
+            weight: 3
+          - text: >-
+              מחשב את גבול הפעולה המיידית מרחוק ($\mu_0\varepsilon_0 \to 0 \implies c \to \infty$, $r/c \to 0$, $\nabla^2\mathbf{E} = \mathbf{0}$, $B_0 = E_0/c \to 0$, אין גלים אלקטרומגנטיים).
+            weight: 3

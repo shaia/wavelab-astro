@@ -1,0 +1,47 @@
+---
+lang: he
+chapter: 35
+title: 'מודול 35 בעמוד אחד: החזרה פנימית מלאה וגלים דועכים'
+---
+
+## הרעיון הגדול
+
+החזרה פנימית מלאה אינה זקוקה לשום חוק פיזיקלי חדש: די להאמין בהתאמת הפאזה של מודול 17 ($k_x = n_1 k_0\sin\theta_1$) ובמשוואות פרנל של מודול 34 גם מעבר לזווית הקריטית $\theta_c = \arcsin(n_2/n_1)$ (אפשרית רק במעבר מצפוף לדליל, $n_1 > n_2$). מעבר ל-$\theta_c$, חוק סנל כופה על מספר הגל הניצב לעבור לציר המדומה, $k_{2z} = +\ii/\delta$ (הנבחר ביחידות כך שהשדה יישאר סופי כש-$z \to +\infty$), ויוצר **גל דועך שונה מאפס וחסר הפסדים** $\mathbf{E}_t \propto e^{-z/\delta}e^{\ii(k_x x - \omega t)}$ הנצמד למשטח בטווח $\delta = \lambda_0 / (2\pi\sqrt{n_1^2\sin^2\theta_1 - n_2^2})$. מאחר ש-$r_s = (q_1 - \ii a)/(q_1 + \ii a)$ ו-$r_p$ הופכים ליחסים של צמודים מרוכבים, ההחזרות ננעלת על $R_s = R_p = 1.000$ זהותית בעוד $\hat{H}_x$ בהפרש פאזה $\pi/2$ מ-$\hat{E}_y$ כך ש-$\langle S_z\rangle = 0$ (אפס בליעה!) ו-$\langle S_x\rangle > 0$ גולש לאורך הגבול. קירוב תווך צפוף שלישי עד $d \lesssim \lambda_0$ תופס את הזנב הזה ומעיר אותו חזרה לגל מתקדם — **החזרה פנימית מלאה מסוכלת (מנהור אופטי)** עם $T_{\mathrm{FTIR}} = [1 + \alpha_{\mathrm{pol}}\sinh^2(d/\delta)]^{-1}$ ($T \propto e^{-2d/\delta}$ במרווח גדול, $R + T = 1$) — המניעה חיישני טביעת אצבע, קוביות מפצל אלומה, ספקטרוסקופיית ⁦ATR⁩, מצמדי סיבים אופטיים ורומב פרנל האכרומטי.
+
+## מה חייבים לזכור
+
+<Formula tex="\sin\theta_c = \frac{n_2}{n_1} \quad (n_1 > n_2), \qquad R_{\mathrm{window}} = h\tan\theta_c = \frac{h\,n_2}{\sqrt{n_1^2 - n_2^2}}" label="הזווית הקריטית להחזרה פנימית מלאה ורדיוס חלון סנל בעומק ⁦h⁩" />
+
+<Formula tex="\mathbf{E}_t(x, z, t) = \Real\!\left[\hat{\mathbf{E}}_t\,e^{-z/\delta}\,e^{\ii(k_x x - \omega t)}\right], \qquad \delta = \frac{\lambda_0}{2\pi\sqrt{n_1^2\sin^2\theta_1 - n_2^2}}" label="פרופיל הגל הדועך ועומק החדירה ⁦1/e⁩ של המשרעת מעבר לזווית הקריטית" />
+
+<Formula tex="R_s = |r_s|^2 = 1, \qquad R_p = |r_p|^2 = 1, \qquad \varphi_s = -2\arctan\!\left(\frac{a}{q_1}\right), \qquad \varphi_p = -2\arctan\!\left(\frac{n_1^2 a}{n_2^2 q_1}\right)" label="החזרות יחידה מדויקת והיסטי פאזה רציפים בהחזרה פנימית מלאה לקיטובי ⁦s⁩ ו-⁦p⁩" />
+
+<Formula tex="T_{\mathrm{FTIR}} = \frac{1}{1 + \alpha_{\mathrm{pol}}\sinh^2(d/\delta)}, \qquad \alpha_s = \frac{(n_1^2 - n_2^2)^2}{4 n_1^2\cos^2\theta_1\,(n_1^2\sin^2\theta_1 - n_2^2)}, \qquad T_{\mathrm{FTIR}} \xrightarrow{d \gg \delta} \frac{4}{\alpha_{\mathrm{pol}}}\,e^{-2d/\delta}" label="מעבירות מנהור אופטי מדויקת במנסרות סימטריות ודעיכה אקספוננציאלית במרווח גדול" />
+
+- **מספרי ייחוס שכדאי לשאת בראש:** זכוכית ($1.50 \to 1.00$): $\theta_c = 41.8^\circ$; ב-$45^\circ$, $\delta = 0.450\,\lambda_0$, $\varphi_s = -36.9^\circ$, $\varphi_p = -73.7^\circ$, $|t_s| = 1.90$, ומרווח אוויר של $0.25\,\lambda_0$ מעביר $T_s = 51.3\%$ (<LessonLink id="35.1" anchor="tir-glass-45">זכוכית ב-$45^\circ$</LessonLink> ו-<LessonLink id="35.1" anchor="ftir-quarter-wave">⁦FTIR⁩ ברבע אורך גל</LessonLink>). מים ($1.333 \to 1.00$): $\theta_c = 48.6^\circ$ (חלון סנל!). יהלום ($2.417 \to 1.00$): $\theta_c = 24.4^\circ$.
+- **מאזן אנרגיה חסר הפסדים:** עם $k_{2z} = +\ii/\delta$, הרכיב $\hat{H}_x = -\ii\hat{E}_y/(\omega\mu_0\delta)$ נמצא בהפרש פאזה $\pi/2$ מ-$\hat{E}_y$, ונותן $\langle S_z\rangle = 0$ (תנודת אנרגיה הלוך ושוב בכל רבע מחזור כמו בגל העומד של פרק 9) בעוד $\langle S_x\rangle > 0$ זורם לאורך $+x$. ראו <LessonLink id="35.1" anchor="derive">המשכה אנליטית ושטף פוינטינג</LessonLink>.
+- **התקנים מתוך מנגנון אחד:** רכסי עור שוברים ⁦TIR⁩ בסורקי טביעות אצבע; מרווחי מנסרות תת-אורכי-גל בונים מפצלי אלומה $0\text{–}100\%$; ⁦ATR⁩ בתת-אדום דוגם $\sim 1\,\mu\mathrm{m}$ מנוזלים אטומים; שתי החזרות ב-$54.6^\circ$ בזכוכית כתר $n = 1.51$ בונות את רומב פרנל האכרומטי של $90^\circ$; ⁦TIR⁩ כולא אור בסיבים אופטיים ($\mathrm{NA} = \sqrt{n_{\mathrm{core}}^2 - n_{\mathrm{clad}}^2}$). ראו <LessonLink id="35.1" anchor="ftir-and-applications">⁦FTIR⁩ ויישומים בעולם האמיתי</LessonLink>.
+
+## טעויות נפוצות
+
+- **״מעבר ל-$\theta_c$, השדה האלקטרומגנטי בתווך 2 שווה זהותית לאפס.״** רציפות $\mathbf{E}$ המשיקי אוסרת קפיצה פתאומית לאפס ($|t_s| = |1 + r_s| = 1.90$ בזכוכית–אוויר ב-$45^\circ$!). השדה דועך בחלקות כ-$e^{-z/\delta}$ — כפי שמוכח ישירות כשמנסרה שנייה במרחק $d = 0.25\,\lambda_0$ לוכדת $51.3\%$ מהאלומה! ראו <LessonLink id="35.1" anchor="tir-glass-45">הזנב הדועך ב-$45^\circ$</LessonLink> ו-<LessonLink id="35.1" anchor="ftir-touching-gap">החזרה פנימית מלאה מסוכלת</LessonLink>.
+- **״דעיכה אקספוננציאלית $e^{-z/\delta}$ פירושה שתווך 2 בולע אנרגיה כמו בבר–למברט.״** דעיכת הגל הדועך מתרחשת בתווכים חסרי הפסדים לגמרי ($\kappa = 0$) עם $R = 1.000$ ו-$\langle S_z\rangle = 0$: אפס חימום! בניגוד לקבוע החומר $\alpha = 4\pi\kappa/\lambda_0$ של בר–למברט, $\delta$ הוא גאומטרי טהור ומתבדר ב-$\theta_c$. ראו <LessonLink id="35.1" anchor="derive">השוואת בר–למברט מול גל דועך</LessonLink>.
+- **״החזרה פנימית מלאה יכולה להתרחש כשאור נכנס מהאוויר לזכוכית או למים בזווית חדה.״** במעבר מדליל לצפוף ($n_1 < n_2$), מתקיים $\sin\theta_2 = (n_1/n_2)\sin\theta_1 \le n_1/n_2 < 1$ לכל זווית עד $90^\circ$, ולכן תמיד קיימת קרן שבורה ממשית! ⁦TIR⁩ מחייב $n_1 > n_2$. ראו <LessonLink id="35.1" anchor="tir-below-critical">שבירה מתחת לקריטית</LessonLink>.
+- **בלבול בין עומק שדה $\delta$ לעומק הספק $\delta/2$ (השמטת גורם ה-$2$ ב-$T \sim e^{-2d/\delta}$).** משרעת השדה דועכת כ-$e^{-z/\delta}$, ולכן העוצמה המקומית $|E|^2$ ומעבירות המנהור במרווח גדול דועכות פי שניים מהר יותר ($e^{-2z/\delta}$ ו-$e^{-2d/\delta}$, שיפוע $-2/\delta$ בגרף $\ln T$ מול $d$). ראו <LessonLink id="35.1" anchor="ftir-two-wavelengths">זנב המנהור בשני אורכי גל</LessonLink>.
+- **שכחת גורם ה-$2$ ב-$\varphi_s = -2\arctan(a/q_1)$ או הנחה ש-$\delta$ גדל עם $\theta_1$.** המונה והמכנה של $r_s = (q_1 - \ii a)/(q_1 + \ii a)$ תורמים פאזות מנוגדות $\mp\arctan(a/q_1)$ המכפילות את ההיסט; ו-$\delta$ **מתכווץ** (לעולם אינו גדל!) כש-$\theta_1$ עולה מעבר ל-$\theta_c$. ראו <LessonLink id="35.1" anchor="tir-grazing-75">⁦TIR⁩ חד ב-$75^\circ$</LessonLink>.
+
+## איך פותרים
+
+1. **בדקו תחילה כיוון וזווית קריטית:** ודאו כי $n_1 > n_2$ לפני שטוענים ל-⁦TIR⁩, חשבו $\theta_c = \arcsin(n_2/n_1)$, ולחלון סנל השתמשו ב-$R_{\mathrm{window}} = h\tan\theta_c$ (זכרו שהקוטר הוא $D = 2R$!).
+2. **חשבו $q_1$, $a$ ו-$\delta$:** עבור $\theta_1 > \theta_c$, חשבו $q_1 = n_1\cos\theta_1$, $a = \sqrt{n_1^2\sin^2\theta_1 - n_2^2}$ ו-$\delta = \lambda_0 / (2\pi a)$. השתמשו ב-$e^{-z/\delta}$ למשרעת וב-$e^{-2z/\delta}$ לעוצמה.
+3. **חשבו פאזות ⁦TIR⁩ ושדה גבול:** חשבו $\varphi_s = -2\arctan(a/q_1)$, $\varphi_p = -2\arctan[(n_1^2/n_2^2)(a/q_1)]$, עיכוב יחסי $\Delta\varphi = \varphi_s - \varphi_p$, ו-$|t_s| = |1 + r_s| = 2\cos(\varphi_s/2)$.
+4. **חשבו מנהור אופטי ⁦FTIR⁩:** במנסרות סימטריות ($n_3 = n_1$), חשבו $\alpha_{\mathrm{pol}}$ ו-$T_{\mathrm{FTIR}} = [1 + \alpha_{\mathrm{pol}}\sinh^2(d/\delta)]^{-1}$ עם $R_{\mathrm{FTIR}} = 1 - T_{\mathrm{FTIR}}$; במרווחים גדולים ($d \gg \delta$), השתמשו ב-$T \approx (4/\alpha_{\mathrm{pol}})e^{-2d/\delta}$ ובשיפוע $\mathrm{d}(\ln T)/\mathrm{d}d = -2/\delta$.
+5. **הריצו בדיקות גבולות ויחידות:** אמתו כי $\theta_1 \to \theta_c^+ \implies \delta \to \infty, \varphi \to 0^\circ, |t_s| \to 2$; $\theta_1 \to 90^\circ \implies \varphi \to -180^\circ, |t_s| \to 0$; $d \to 0 \implies T_{\mathrm{FTIR}} \to 1$; $d \to \infty \implies T_{\mathrm{FTIR}} \to 0$; ובדקו כי $[\delta] = [\lambda_0] = \mathrm{m}$ ו-$d/\delta, R, T$ חסרי ממד.
+
+## רשימת בדיקה לפני מבחן
+
+- לחשב $\theta_c = \arcsin(n_2/n_1)$, להוכיח מדוע נדרש $n_1 > n_2$ להחזרה פנימית מלאה, ולחשב את רדיוס חלון סנל $R = h\tan\theta_c$ ואת זווית הקליטה בסיב $\theta_{\mathrm{acc}} = \arcsin\sqrt{n_{\mathrm{core}}^2 - n_{\mathrm{clad}}^2}$.
+- לגזור $k_{2z} = +\ii/\delta$ מעבר ל-$\theta_c$, לנמק את בחירת ענף $+\ii$ מחסימות ב-$z \to +\infty$, ולחשב $\delta = \lambda_0/(2\pi\sqrt{n_1^2\sin^2\theta_1 - n_2^2})$ ואת תלותו ב-$\theta_1$ וב-$\lambda_0$.
+- להוכיח $|r_s| = |r_p| = 1$ מיחסי צמודים מרוכבים, לחשב $|t_s| = |1 + r_s| \neq 0$, להוכיח $\langle S_z\rangle = 0$ ו-$\langle S_x\rangle > 0$ מחוק פאראדיי, ולהבחין בין דעיכת גל דועך חסרת הפסדים לבין בליעת בר–למברט.
+- לחשב מעבירות ⁦FTIR⁩ סימטרית מדויקת $T = [1 + \alpha_{\mathrm{pol}}\sinh^2(d/\delta)]^{-1}$, להפעיל את הדעיכה במרווח גדול $T \propto e^{-2d/\delta}$ (שיפוע $-2/\delta$), ולמפות בכנות ⁦FTIR⁩ בקיטוב $s$ אל מנהור קוונטי חד-ממדי.
+- לחשב היסטי פאזה ב-⁦TIR⁩ ($\varphi_s, \varphi_p$ ו-$\Delta\varphi = \varphi_s - \varphi_p$), ולהסביר חיישני טביעת אצבע, מפצלי אלומה ⁦FTIR⁩, ספקטרוסקופיית ⁦ATR⁩, רומב פרנל ($n = 1.51, 54.6^\circ \implies 2 \times 45^\circ = 90^\circ$) והסטת גוס–הנכן.

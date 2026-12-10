@@ -1,7 +1,7 @@
 /**
  * Light entering a transparent or absorbing glass medium: frequency continuity (f_in = f_out),
  * wavelength compression (lambda = lambda_0 / n), Beer-Lambert decay (kappa > 0), and
- * Sellmeier dispersion n(lambda) vs group index n_g(lambda) (lesson 16.1, figure fig-16-1b).
+ * Sellmeier dispersion n(lambda) vs group index n_g(lambda) (lesson 33.1, figure fig-33-1b).
  *
  * Physics from ~/physics/em:
  *   - n(lambda) = sellmeier(lambda_um, mat.b, mat.c) for BK7, fused silica, and SF11.
@@ -45,7 +45,7 @@ export interface MediumWavefrontProps {
   tasks?: MediumWavefrontTaskId[];
 }
 
-const DEFAULT_FIG_ID = 'fig-16-1b';
+const DEFAULT_FIG_ID = 'fig-33-1b';
 
 const GLASS_IDS: readonly GlassId[] = ['bk7', 'silica', 'sf11'];
 

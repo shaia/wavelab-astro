@@ -158,7 +158,7 @@ const en = {
   home: {
     kicker: 'Waves, oscillations & optics · undergraduate · English and Hebrew',
     sub: 'A living textbook of waves, oscillations and optics: one mathematical structure wearing four costumes, derived and tested against live simulations.',
-    note: 'Modules 00–10 live on the new platform; later parts follow in course order.',
+    note: 'Follows the twelve topics of HUJI 77305 Waves and Optics, in syllabus order; modules not yet written are listed in place.',
     open: 'Open the book',
     practice: 'Practice',
     test: 'Module test',
@@ -294,7 +294,7 @@ const he: Strings = {
   home: {
     kicker: 'גלים, תנודות ואופטיקה · תואר ראשון · עברית ואנגלית',
     sub: 'ספר לימוד חי בגלים, תנודות ואופטיקה: מבנה מתמטי אחד בארבע תחפושות, נגזר ונבדק מול סימולציות חיות שאפשר להריץ ולבחון.',
-    note: 'מודולים 00–10 פועלים בפלטפורמה החדשה; החלקים הבאים מצטרפים לפי סדר הקורס.',
+    note: 'בנוי לפי שנים-עשר הנושאים של הקורס 77305 גלים ואופטיקה באוניברסיטה העברית, בסדר הסילבוס; מודולים שטרם נכתבו מופיעים במקומם.',
     open: 'פתחו את הספר',
     practice: 'תרגול',
     test: 'מבחן מודול',

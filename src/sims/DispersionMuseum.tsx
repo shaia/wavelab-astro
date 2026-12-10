@@ -1,5 +1,5 @@
 /**
- * Dispersion relation museum and live packet race (lesson 13.1, figure fig-13-1a).
+ * Dispersion relation museum and live packet race (lesson 14.1, figure fig-14-1a).
  *
  * Four dispersion exhibits plotted together on k in [0, 2*pi] rad/m (selected family bold in blue):
  *   - 'nondispersive' (default): omega(k) = v |k|, v = 2.0 m/s (v_p = v_g = 2.00 m/s, omega'' = 0.000).
@@ -55,7 +55,7 @@ export interface DispersionMuseumProps {
   tasks?: DispersionMuseumTaskId[];
 }
 
-const DEFAULT_FIG_ID = 'fig-13-1a';
+const DEFAULT_FIG_ID = 'fig-14-1a';
 
 // Dispersion parameters
 const V_NONDISP = 2.0; // m/s (also the nondispersive race reference speed)

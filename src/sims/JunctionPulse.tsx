@@ -1,6 +1,6 @@
 /**
  * Wave pulse at a string impedance junction, fixed vs. free end reflection, and quarter-wave
- * impedance matching layer (lesson 10.1, figure fig-10-1a).
+ * impedance matching layer (lesson 11.1, figure fig-11-1a).
  *
  * Physical parameters: uniform tension T = 4.0 N, left density mu1 = 0.01 kg/m
  *   => Z1 = sqrt(T * mu1) = 0.20 kg/s, v1 = sqrt(T / mu1) = 20.0 m/s.
@@ -51,7 +51,7 @@ export interface JunctionPulseProps {
   tasks?: JunctionPulseTaskId[];
 }
 
-const DEFAULT_FIG_ID = 'fig-10-1a';
+const DEFAULT_FIG_ID = 'fig-11-1a';
 const TENSION = 4.0; // N
 const MU1 = 0.01; // kg/m
 const V1 = waveSpeed(TENSION, MU1); // 20.0 m/s

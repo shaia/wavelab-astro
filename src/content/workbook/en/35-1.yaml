@@ -1,0 +1,391 @@
+# Lesson 35.1 workbook (Total internal reflection and evanescent waves).
+# Practice items consolidate TIR kinematics, evanescent fields, Poynting audits, FTIR tunneling, and optical devices;
+# challenge problems are adapted from MIT 8.03SC Physics III: Vibrations and Waves (OCW, Fall 2016).
+# Ids, levels, qualitative flags, objectives and solution step kinds match the Hebrew workbook identically.
+lang: en
+lesson: '35.1'
+practice:
+  - id: W-35.1-01
+    level: basic
+    qualitative: true
+    objectives: [OBJ-35.1-1]
+    prompt: >-
+      **Why total internal reflection is one-way (and why Snell's window has a sharp edge):**
+      (a) Using Snell's law $n_1\sin\theta_1 = n_2\sin\theta_2$, prove in two lines why total internal reflection can occur **only** when light travels from a denser medium into a rarer medium ($n_1 > n_2$), never from air into water or glass at any angle.
+      (b) Explain qualitatively to a friend learning to scuba dive why the calm water surface directly above looks like a bright circular window showing the entire $180^\circ$ sky, surrounded outside by a liquid-silver mirror reflecting the seabed.
+    answer: >-
+      (a) $\sin\theta_2 = (n_1/n_2)\sin\theta_1$: when $n_1 < n_2$, $\sin\theta_2 \le n_1/n_2 < 1$ for every $\theta_1 \in [0^\circ, 90^\circ]$, so a real refracted ray always exists; TIR requires $n_1 > n_2$ so $n_1\sin\theta_1$ can exceed $n_2$ past $\theta_c = \arcsin(n_2/n_1)$. (b) All rays from the $180^\circ$ sky bend inward inside the cone $|\theta| < \theta_c = 48.6^\circ$ (Snell's window), while rays from the seabed hitting the surface beyond $48.6^\circ$ undergo $100\%$ TIR back down to the diver.
+    solution:
+      - kind: law
+        text: >-
+          Snell's law $n_1\sin\theta_1 = n_2\sin\theta_2$ and critical-angle threshold $\sin\theta_c = n_2/n_1$ (valid only for $n_1 > n_2$).
+      - kind: reasoning
+        text: >-
+          (a) **Direction rule:** Solve Snell's law for $\sin\theta_2 = (n_1/n_2)\sin\theta_1$.
+          - **Rare to dense ($n_1 < n_2$, e.g. air $\to$ water or glass):** Since $n_1/n_2 < 1$ and $\sin\theta_1 \le 1$, we have $\sin\theta_2 \le n_1/n_2 < 1$ for **every** angle $\theta_1$ right up to $90^\circ$. Therefore $\theta_2 = \arcsin[(n_1/n_2)\sin\theta_1]$ is always real — a refracted wave always enters medium 2, and TIR never occurs!
+          - **Dense to rare ($n_1 > n_2$, e.g. water or glass $\to$ air):** Now $n_1/n_2 > 1$, so $\sin\theta_2$ hits $1$ at $\theta_c = \arcsin(n_2/n_1) < 90^\circ$ and exceeds $1$ for all $\theta_1 > \theta_c$, triggering $100\%$ total internal reflection!
+          (b) **Underwater Snell's window:** Every ray from the $180^\circ$ sky entering water ($n = 1.333$) refracts toward the vertical normal into the cone $|\theta| \le 48.6^\circ$, compressing horizon-to-horizon daylight into one bright overhead disk. Outside $|\theta| > 48.6^\circ$, no sky ray can reach the diver's eye — instead, upward rays from the bright seabed hit the water–air surface above $\theta_c$ and reflect with $100\%$ perfection like a liquid-silver mirror!
+      - kind: result
+        text: >-
+          (a) TIR requires $n_1 > n_2$ so $\sin\theta_2 = (n_1/n_2)\sin\theta_1$ can exceed $1$; (b) Snell's window ($|\theta| < 48.6^\circ$) holds the entire refracted sky while $|\theta| > 48.6^\circ$ shows $100\%$ TIR of the seabed.
+
+  - id: W-35.1-02
+    level: basic
+    objectives: [OBJ-35.1-1]
+    prompt: >-
+      **Critical-angle catalog and a swimming-pool Snell's window:**
+      (a) Compute the critical angle $\theta_c$ in air ($n_2 = 1.000$) for fresh water ($n = 1.333$), crown glass ($n = 1.500$), and diamond ($n = 2.417$).
+      (b) A swimmer rests on the bottom of a calm pool at depth $h = 2.50\,\mathrm{m}$ ($n = 1.333$). Compute the radius $R_{\mathrm{window}}$ and diameter $D_{\mathrm{window}}$ of the bright overhead Snell's window.
+    answer: >-
+      (a) Water: $48.61^\circ$; crown glass: $41.81^\circ$; diamond: $24.44^\circ$. (b) $R_{\mathrm{window}} = 2.84\,\mathrm{m}$, $D_{\mathrm{window}} = 5.67\,\mathrm{m}$.
+    solution:
+      - kind: law
+        text: >-
+          Critical angle $\theta_c = \arcsin(n_2/n_1)$ ($n_1 > n_2$) and Snell's window radius $R_{\mathrm{window}} = h\tan\theta_c$.
+      - kind: substitution
+        text: >-
+          (a) **Critical angles into air ($n_2 = 1.000$):**
+          - **Water ($n_1 = 1.333$):** $\theta_c = \arcsin(1.000/1.333) = \arcsin(0.7502) = 48.61^\circ$.
+          - **Crown glass ($n_1 = 1.500$):** $\theta_c = \arcsin(1.000/1.500) = \arcsin(0.6667) = 41.81^\circ$.
+          - **Diamond ($n_1 = 2.417$):** $\theta_c = \arcsin(1.000/2.417) = \arcsin(0.4137) = 24.44^\circ$.
+          (b) **Pool Snell's window ($h = 2.50\,\mathrm{m}$, $\theta_c = 48.61^\circ$):**
+          - $R_{\mathrm{window}} = (2.50\,\mathrm{m})\tan(48.61^\circ) = (2.50\,\mathrm{m})(1.1345) = 2.836 \approx 2.84\,\mathrm{m}$;
+          - $D_{\mathrm{window}} = 2 R_{\mathrm{window}} = 5.673 \approx 5.67\,\mathrm{m}$.
+      - kind: result
+        text: >-
+          (a) $\theta_c = 48.61^\circ$ (water), $41.81^\circ$ (glass), $24.44^\circ$ (diamond); (b) $R_{\mathrm{window}} = 2.84\,\mathrm{m}$, $D_{\mathrm{window}} = 5.67\,\mathrm{m}$.
+
+  - id: W-35.1-03
+    level: basic
+    qualitative: true
+    objectives: [OBJ-35.1-2, OBJ-35.1-3]
+    prompt: >-
+      **Three-sentence audit — why evanescent decay is NOT absorption:**
+      (a) In TIR ($n_1 > n_2$, $\theta_1 > \theta_c$), solving $k_{2z}^2 = k_0^2(n_2^2 - n_1^2\sin^2\theta_1) < 0$ gives two mathematical roots, $k_{2z} = +\ii/\delta$ and $k_{2z} = -\ii/\delta$. Under WaveLab's convention $e^{\ii(k_x x + k_{2z} z - \omega t)}$, which root is kept and why?
+      (b) A classmate insists that because $|E(z)| = |E(0^+)|e^{-z/\delta}$ looks identical to Module 33's Beer–Lambert exponential decay, the air outside the prism must be absorbing light and warming up. Refute this in three crisp physical arguments (referencing $\kappa$, $R$, and the Poynting vector $\langle S_z\rangle$).
+    answer: >-
+      (a) $k_{2z} = +\ii/\delta$ is kept because $e^{\ii(+\ii/\delta)z} = e^{-z/\delta}$ decays to zero as $z \to +\infty$, whereas $-\ii/\delta$ gives unphysical exponential blow-up $e^{+z/\delta} \to \infty$. (b) (1) Both media are completely lossless ($\kappa = 0$), so $\delta$ depends purely on geometry ($\theta_1$), not on any absorption constant; (2) $|r_s| = |r_p| = 1.000$ identically, leaving $0\%$ power missing for heating; (3) imaginary $k_{2z} = +\ii/\delta$ puts $\hat{H}_x$ in $\pi/2$ quadrature with $\hat{E}_y$, forcing $\langle S_z\rangle = 0$ (quarter-cycle energy sloshing like a standing wave, zero dissipation!).
+    solution:
+      - kind: law
+        text: >-
+          Transmitted wave $e^{\ii(k_x x + k_{2z} z - \omega t)}$, boundary condition at $z \to +\infty$, Fresnel unimodularity $|r| = 1$, and cycle-averaged Poynting flux $\langle\mathbf{S}\rangle = \tfrac{1}{2}\Real[\hat{\mathbf{E}}\times\hat{\mathbf{H}}^*]$.
+      - kind: reasoning
+        text: >-
+          (a) **Branch selection:** Under $e^{\ii k_{2z} z}$:
+          - Choosing $k_{2z} = +\ii/\delta$ yields $e^{\ii(\ii/\delta)z} = e^{-z/\delta} \to 0$ as $z \to +\infty$ (bounded, finite field energy!).
+          - Choosing $k_{2z} = -\ii/\delta$ yields $e^{\ii(-\ii/\delta)z} = e^{+z/\delta} \to \infty$ as $z \to +\infty$ (exponential blow-up requiring an infinite source at infinity — unphysical!).
+          (b) **Three refutations of the absorption misconception:**
+          1. **Pure geometry, zero loss ($\kappa = 0$):** Neither glass nor air has any absorption ($\kappa = 0$); $\delta = \lambda_0/(2\pi\sqrt{n_1^2\sin^2\theta_1 - n_2^2})$ diverges at $\theta_c$ and shrinks with $\theta_1$, completely unlike a fixed material absorption length $1/\alpha = \lambda_0/(4\pi\kappa)$.
+          2. **Exact $100\%$ reflectance:** Because $r_s = (q_1 - \ii a)/(q_1 + \ii a)$ is a ratio of complex conjugates, $R = |r|^2 = 1.000$ identically — $100\%$ of the incident power returns to glass, leaving zero energy to heat the air!
+          3. **Quadrature sloshing ($\langle S_z\rangle = 0$):** Because $k_{2z} = +\ii/\delta$ is purely imaginary, $\hat{H}_x = -(\ii/\omega\mu_0\delta)\hat{E}_y$ is $\pi/2$ out of phase with $\hat{E}_y$, so $\langle S_z\rangle = -\tfrac{1}{2}\Real[\hat{E}_y\hat{H}_x^*] = 0$ at every depth $z > 0$ — energy simply sloshes out and back every quarter cycle while gliding along $x$ ($\langle S_x\rangle > 0$)!
+      - kind: result
+        text: >-
+          (a) Keep $k_{2z} = +\ii/\delta$ (finite field as $z \to \infty$); (b) $\kappa = 0$, $R = 1.000$, and $\langle S_z\rangle = 0$ prove evanescent decay is lossless geometric decay, never absorption.
+
+  - id: W-35.1-04
+    level: basic
+    objectives: [OBJ-35.1-2]
+    prompt: >-
+      **From violet light to X-band microwaves ($\delta \propto \lambda_0$):** Electromagnetic waves undergo TIR at $\theta_1 = 45.0^\circ$ off a lossless dielectric–air interface ($n_1 = 1.50$, $n_2 = 1.00$, e.g. crown glass for visible light or paraffin wax for microwaves).
+      (a) Compute the $1/e$ amplitude penetration depth $\delta$ for violet light ($\lambda_0 = 400\,\mathrm{nm}$), deep red light ($\lambda_0 = 700\,\mathrm{nm}$), and X-band microwaves ($\lambda_0 = 3.00\,\mathrm{cm}$).
+      (b) Explain in one sentence why a classroom demonstration of frustrated TIR using two prisms and a ruler works effortlessly with $3\,\mathrm{cm}$ microwaves on a tabletop, yet requires precision nanometre spacers with visible lasers!
+    answer: >-
+      (a) Violet ($400\,\mathrm{nm}$): $\delta = 180.1\,\mathrm{nm}$; red ($700\,\mathrm{nm}$): $\delta = 315.1\,\mathrm{nm}$; microwaves ($3.00\,\mathrm{cm}$): $\delta = 1.35\,\mathrm{cm}$. (b) Because $\delta \propto \lambda_0$, microwaves penetrate centimetres into air (easy to probe by hand with two paraffin prisms!), whereas visible light penetrates only $\sim 0.2\text{–}0.3\,\mu\mathrm{m}$ (smaller than a single dust grain!).
+    solution:
+      - kind: law
+        text: >-
+          Evanescent $1/e$ amplitude penetration depth $\delta = \lambda_0 / \big(2\pi\sqrt{n_1^2\sin^2\theta_1 - n_2^2}\big)$.
+      - kind: substitution
+        text: >-
+          (a) For $n_1 = 1.50$, $n_2 = 1.00$, $\theta_1 = 45.0^\circ$:
+          $a = \sqrt{1.50^2(0.500) - 1} = \sqrt{0.125} = 0.35355 \implies \dfrac{\delta}{\lambda_0} = \dfrac{1}{2\pi(0.35355)} = 0.45016$.
+          Multiplying by each vacuum wavelength:
+          - **Violet ($\lambda_0 = 400\,\mathrm{nm}$):** $\delta = (0.45016)(400\,\mathrm{nm}) = 180.1\,\mathrm{nm}$.
+          - **Deep red ($\lambda_0 = 700\,\mathrm{nm}$):** $\delta = (0.45016)(700\,\mathrm{nm}) = 315.1\,\mathrm{nm}$ ($1.75\times$ deeper than violet!).
+          - **X-band microwaves ($\lambda_0 = 3.00\,\mathrm{cm}$):** $\delta = (0.45016)(3.00\,\mathrm{cm}) = 1.350\,\mathrm{cm}$!
+      - kind: reasoning
+        text: >-
+          (b) Because FTIR requires gap width $d \sim \delta \propto \lambda_0$, $3\,\mathrm{cm}$ microwaves tunnel strongly across centimetre-wide gaps you can adjust by hand with a ruler, whereas visible light decays over $\sim 200\text{–}300\,\mathrm{nm}$ and demands interferometrically flat prisms spaced to fractions of a micron!
+      - kind: result
+        text: >-
+          (a) $\delta = 180.1\,\mathrm{nm}$ ($400\,\mathrm{nm}$), $315.1\,\mathrm{nm}$ ($700\,\mathrm{nm}$), and $1.35\,\mathrm{cm}$ ($3.00\,\mathrm{cm}$); (b) $\delta \propto \lambda_0$ makes microwave FTIR macroscopic ($\mathrm{cm}$) and visible FTIR nanoscopic ($\sim 0.2\,\mu\mathrm{m}$).
+
+  - id: W-35.1-05
+    level: mid
+    objectives: [OBJ-35.1-3, OBJ-35.1-5]
+    prompt: >-
+      **Complex Fresnel check at $50.0^\circ$:** Light inside crown glass ($n_1 = 1.50$) strikes air ($n_2 = 1.00$) at $\theta_1 = 50.0^\circ$ ($\sin 50^\circ = 0.7660$, $\cos 50^\circ = 0.6428$).
+      (a) Compute $q_1 = n_1\cos\theta_1$, $a = \sqrt{n_1^2\sin^2\theta_1 - n_2^2}$, and the complex coefficient $r_s = (q_1 - \ii a)/(q_1 + \ii a)$ explicitly in $x + \ii y$ form, verifying $|r_s|^2 = 1.000$.
+      (b) Compute the reflected phases $\varphi_s$, $\varphi_p$, the relative retardance $\Delta\varphi = \varphi_s - \varphi_p$, and the boundary transmitted magnitude $|t_s| = |1 + r_s|$.
+    answer: >-
+      (a) $q_1 = 0.9642$, $a = 0.5660$, $r_s = 0.4875 - 0.8732\,\ii$ ($|r_s|^2 = 0.2376 + 0.7624 = 1.000$). (b) $\varphi_s = -60.83^\circ$, $\varphi_p = -105.74^\circ$, $\Delta\varphi = +44.91^\circ$, $|t_s| = 1.725$.
+    solution:
+      - kind: law
+        text: >-
+          Analytic continuation of Fresnel coefficients $r_s = (q_1 - \ii a)/(q_1 + \ii a)$, $\varphi_s = -2\arctan(a/q_1)$, $\varphi_p = -2\arctan(n_1^2 a/(n_2^2 q_1))$, and $|t_s| = |1 + r_s| = 2\cos(\varphi_s/2)$.
+      - kind: substitution
+        text: >-
+          (a) **Complex $r_s$ at $\theta_1 = 50.0^\circ$:**
+          - $q_1 = (1.50)(0.64279) = 0.9642$;
+          - $a = \sqrt{1.50^2(0.76604)^2 - 1} = \sqrt{1.3204 - 1} = \sqrt{0.3204} = 0.5660$;
+          - $q_1^2 + a^2 = 0.9297 + 0.3204 = 1.2500$ ($= n_1^2 - n_2^2$ identically!);
+          - $r_s = \dfrac{(q_1 - \ii a)^2}{q_1^2 + a^2} = \dfrac{(0.9297 - 0.3204) - 2\ii(0.9642)(0.5660)}{1.2500} = \dfrac{0.6093 - 1.0915\,\ii}{1.2500} = 0.4875 - 0.8732\,\ii$;
+          - Check: $|r_s|^2 = 0.4875^2 + (-0.8732)^2 = 0.2376 + 0.7624 = 1.0000$!
+          (b) **Phases and boundary field:**
+          - $a/q_1 = 0.5660 / 0.9642 = 0.5871 \implies \varphi_s = -2\arctan(0.5871) = -60.83^\circ$;
+          - $(n_1^2/n_2^2)(a/q_1) = 2.25(0.5871) = 1.3209 \implies \varphi_p = -2\arctan(1.3209) = -105.74^\circ$;
+          - Relative retardance: $\Delta\varphi = \varphi_s - \varphi_p = -60.83^\circ - (-105.74^\circ) = +44.91^\circ$ (already almost $45^\circ$!);
+          - Boundary amplitude: $|t_s| = |1.4875 - 0.8732\,\ii| = \sqrt{2.2127 + 0.7624} = 1.725$ ($= 2\cos 30.41^\circ$).
+      - kind: result
+        text: >-
+          (a) $q_1 = 0.9642$, $a = 0.5660$, $r_s = 0.4875 - 0.8732\,\ii$, $|r_s|^2 = 1.000$; (b) $\varphi_s = -60.83^\circ$, $\varphi_p = -105.74^\circ$, $\Delta\varphi = +44.91^\circ$, $|t_s| = 1.725$.
+
+  - id: W-35.1-06
+    level: mid
+    qualitative: true
+    objectives: [OBJ-35.1-4]
+    prompt: >-
+      **Probing the evanescent bridge — qualitative FTIR scaling:** Two identical glass prisms ($n_1 = n_3 = 1.50$) face each other across a sub-wavelength air gap of thickness $d$ at $\theta_1 > \theta_c$.
+      (a) Explain concisely why observing transmitted light in Prism 3 directly falsifies the misconception that the electromagnetic field in air is identically zero beyond $\theta_c$.
+      (b) Starting from $T_{\mathrm{FTIR}} \sim e^{-2d/\delta}$ at large gaps, predict qualitatively whether $T_{\mathrm{FTIR}}$ **increases** or **decreases** under each of three independent changes: (i) widening the air gap $d$; (ii) increasing $\theta_1$ further past $\theta_c$; (iii) switching from a blue laser to a red laser at fixed $d$ and $\theta_1$ (neglecting dispersion).
+    answer: >-
+      (a) If $\mathbf{E} = \mathbf{0}$ everywhere in air ($z > 0$), Prism 3 could never experience any electromagnetic driving field across a nonzero gap; observing tunneled power $T > 0$ proves the air-side evanescent field is physically real. (b) (i) Widening $d$ **decreases** $T$ exponentially ($e^{-2d/\delta}$); (ii) increasing $\theta_1$ shrinks $\delta$, so $d/\delta$ grows and $T$ **decreases** sharply; (iii) switching to longer $\lambda_0$ (red) grows $\delta \propto \lambda_0$, shrinking $d/\delta$ so $T$ **increases** strongly!
+    solution:
+      - kind: law
+        text: >-
+          Penetration depth $\delta = \lambda_0 / (2\pi\sqrt{n_1^2\sin^2\theta_1 - n_2^2})$ and large-gap tunneling scaling $T_{\mathrm{FTIR}} \propto e^{-2d/\delta}$.
+      - kind: reasoning
+        text: >-
+          (a) **Direct falsifier of zero field:** Local Maxwell boundary conditions at Prism 3's face ($z = d$) can excite a transmitted wave inside Prism 3 **only** if a nonzero electromagnetic field arrives at $z = d$ from the air gap! Measuring $T > 0$ across a clean gap $d > 0$ (e.g. $51\%$ at $d = 0.25\,\lambda_0$) proves beyond doubt that a real field spans the gap.
+          (b) **Three independent tuning knobs via $d/\delta$:**
+          - **(i) Larger gap $d$:** $d/\delta$ rises linearly $\implies e^{-2d/\delta}$ drops exponentially $\implies$ **$T$ decreases**.
+          - **(ii) Larger angle $\theta_1 > \theta_c$:** $\sqrt{n_1^2\sin^2\theta_1 - n_2^2}$ grows $\implies \delta$ shrinks $\implies d/\delta$ rises $\implies$ **$T$ decreases** steeply!
+          - **(iii) Longer wavelength $\lambda_0$ (blue $\to$ red):** $\delta \propto \lambda_0$ increases $\implies d/\delta$ shrinks $\implies$ **$T$ increases** markedly (an FTIR gap acts as a natural red-pass filter!).
+      - kind: result
+        text: >-
+          (a) Nonzero $T$ across $d > 0$ directly proves a nonzero air-side field; (b) $T$ decreases with larger $d$, decreases with larger $\theta_1$, and increases with longer $\lambda_0$.
+
+  - id: W-35.1-07
+    level: mid
+    objectives: [OBJ-35.1-4]
+    prompt: >-
+      **Tabletop microwave FTIR experiment:** In an undergraduate waves lab, two identical $45^\circ$ paraffin-wax prisms ($n_1 = n_3 = 1.50$) are illuminated by an $s$-polarized X-band microwave horn ($\lambda_0 = 3.00\,\mathrm{cm}$) at $\theta_1 = 45.0^\circ$ ($\alpha_s = 25/9 = 2.778$).
+      (a) Using $\delta = 1.350\,\mathrm{cm}$ (from `W-35.1-04`), compute the exact transmitted power $T_s$ and reflected power $R_s = 1 - T_s$ at air-gap widths $d = 0.75\,\mathrm{cm}$, $d = 1.50\,\mathrm{cm}$, and $d = 3.00\,\mathrm{cm}$.
+      (b) At $d = 3.00\,\mathrm{cm}$, compare the exact transmittance against the large-gap approximation $(4/\alpha_s)e^{-2d/\delta}$ and verify the percentage accuracy.
+    answer: >-
+      (a) $d = 0.75\,\mathrm{cm}$: $T_s = 51.3\%, R_s = 48.7\%$; $d = 1.50\,\mathrm{cm}$: $T_s = 16.4\%, R_s = 83.6\%$; $d = 3.00\,\mathrm{cm}$: $T_s = 1.70\%, R_s = 98.3\%$. (b) Asymptotic $(4/\alpha_s)e^{-2d/\delta} = 1.440\,e^{-4.4429} = 1.694\%$ vs exact $1.705\%$ (within $0.6\%$ already at $d = 1.0\,\lambda_0$!).
+    solution:
+      - kind: law
+        text: >-
+          Exact symmetric FTIR transmittance $T_s = [1 + \alpha_s\sinh^2(d/\delta)]^{-1}$, $R_s = 1 - T_s$, and large-gap asymptote $T_{\mathrm{asymp}} = (4/\alpha_s)e^{-2d/\delta}$.
+      - kind: substitution
+        text: >-
+          (a) With $\delta = 1.3505\,\mathrm{cm}$ and $\alpha_s = 25/9 = 2.7778$:
+          - **$d = 0.75\,\mathrm{cm}$ ($0.25\,\lambda_0$):** $d/\delta = 0.5554$, $\sinh(0.5554) = 0.5844 \implies T_s = [1 + 2.7778(0.3415)]^{-1} = 51.32\%$, $R_s = 48.68\%$.
+          - **$d = 1.50\,\mathrm{cm}$ ($0.50\,\lambda_0$):** $d/\delta = 1.1107$, $\sinh(1.1107) = 1.3537 \implies T_s = [1 + 2.7778(1.8325)]^{-1} = 16.42\%$, $R_s = 83.58\%$.
+          - **$d = 3.00\,\mathrm{cm}$ ($1.00\,\lambda_0$):** $d/\delta = 2.2214$, $\sinh(2.2214) = 4.5572 \implies T_s = [1 + 2.7778(20.768)]^{-1} = 1.705\%$, $R_s = 98.30\%$.
+          (b) **Asymptotic check at $d = 3.00\,\mathrm{cm}$ ($2d/\delta = 4.4429$):**
+          $T_{\mathrm{asymp}} = (36/25)\,e^{-4.4429} = (1.440)(0.011762) = 0.01694 = 1.694\%$ — matching exact $1.705\%$ to within **$0.6\%$** already at just a one-wavelength gap!
+      - kind: result
+        text: >-
+          (a) $(T_s, R_s) = (51.3\%, 48.7\%)$ at $0.75\,\mathrm{cm}$, $(16.4\%, 83.6\%)$ at $1.50\,\mathrm{cm}$, $(1.70\%, 98.3\%)$ at $3.00\,\mathrm{cm}$; (b) $T_{\mathrm{asymp}} = 1.694\%$ agrees with exact $1.705\%$ within $0.6\%$.
+
+  - id: W-35.1-08
+    level: bagrut
+    objectives: [OBJ-35.1-5, OBJ-35.1-1]
+    prompt: >-
+      **Why wet fingers fool optical fingerprint scanners:** A glass-prism fingerprint sensor ($n_1 = 1.50$) illuminates its top surface from inside at $\theta_1 = 45.0^\circ$.
+      (a) Recall from Example 35.1-5 that a dry air valley ($n_2 = 1.00$) reflects $R_s = 100.0\%$ (bright) while a touching skin ridge ($n_{\mathrm{skin}} = 1.47$) drops to $R_s = 0.043\%$ (pitch dark). Now suppose the user just came out of a swimming pool, so **water** ($n_{\mathrm{water}} = 1.333$) floods the fingerprint valleys! Compute the new critical angle $\theta_c(\text{glass}\to\text{water})$, the refracted angle $\theta_2$ into the water-filled valley, and the valley's new $s$-polarized reflectance $R_s$.
+      (b) Compare the ridge-to-valley reflectance contrast for a dry finger versus a wet finger, and propose a minimum prism refractive index $n_{1,\min}$ that would preserve $100\%$ TIR under water-flooded valleys at $\theta_1 = 45.0^\circ$ while still breaking TIR under skin ridges ($n_{\mathrm{skin}} = 1.47$).
+    answer: >-
+      (a) Water-filled valley: $\theta_c = 62.71^\circ > 45.0^\circ$ (TIR fails!), $\theta_2 = 52.72^\circ$, $R_s = 1.84\%$ (collapsing from $100\%$!). (b) Contrast crashes from $100\% : 0.04\%$ (dry) to a muddy $1.84\% : 0.04\%$ (wet — the whole fingertip turns dark!); choosing a high-index prism with $1.333/\sin 45^\circ = 1.885 < n_1 < 1.47/\sin 45^\circ = 2.079$ (e.g. dense flint or sapphire-like $n_1 \approx 1.95$) keeps $100\%$ TIR under water valleys while still frustrating TIR under skin ridges!
+    solution:
+      - kind: law
+        text: >-
+          Critical angle $\sin\theta_c = n_2/n_1$, Snell's law $n_1\sin\theta_1 = n_2\sin\theta_2$, and Fresnel reflectance $R_s = [(n_1\cos\theta_1 - n_2\cos\theta_2)/(n_1\cos\theta_1 + n_2\cos\theta_2)]^2$.
+      - kind: substitution
+        text: >-
+          (a) **Water-flooded valley ($n_1 = 1.50 \to n_2 = 1.333$ at $\theta_1 = 45.0^\circ$):**
+          - Critical angle: $\theta_c = \arcsin(1.333/1.50) = 62.71^\circ > 45.0^\circ$ — TIR is **completely broken** in the valleys too!
+          - Refracted angle: $\sin\theta_2 = (1.50/1.333)\sin 45^\circ = 0.7957 \implies \theta_2 = 52.72^\circ$ ($\cos\theta_2 = 0.6057$).
+          - Reflectance: $q_1 = 1.50\cos 45^\circ = 1.0607$, $q_2 = 1.333(0.6057) = 0.8074$, so $r_s = (1.0607 - 0.8074)/(1.0607 + 0.8074) = 0.1356 \implies R_s = (0.1356)^2 = 0.01838 = 1.84\%$!
+          (b) **Contrast & wet-proof prism design:**
+          - With a dry finger, bright valleys reflect $100\%$ against $0.043\%$ dark ridges. With a wet finger, water-filled valleys collapse from $100\%$ down to $1.84\%$ — washing out the entire print into a dark smudge!
+          - To restore $100\%$ TIR under water ($n = 1.333$) at $\theta_1 = 45^\circ$, we need $n_1\sin 45^\circ > 1.333 \implies n_1 > 1.333\sqrt{2} = 1.885$. To keep TIR broken under skin ridges ($n = 1.47$), we simultaneously want $n_1\sin 45^\circ < 1.47 \implies n_1 < 1.47\sqrt{2} = 2.079$. Thus any high-index glass with $1.89 < n_1 < 2.08$ (or raising $\theta_1$ above $62.7^\circ$ in $n_1 = 1.50$ glass!) solves the wet-finger problem!
+      - kind: result
+        text: >-
+          (a) $\theta_c = 62.71^\circ$, $\theta_2 = 52.72^\circ$, $R_s = 1.84\%$ (TIR lost in wet valleys!); (b) contrast collapses from $100\%$ to $1.84\%$; require $1.89 < n_1 < 2.08$ at $45^\circ$ (or steeper angle $62.7^\circ < \theta_1 < 78.5^\circ$ in $n_1 = 1.50$ glass).
+
+  - id: W-35.1-09
+    level: bagrut
+    objectives: [OBJ-35.1-5, OBJ-35.1-2]
+    prompt: >-
+      **Choosing an ATR crystal — Diamond versus Germanium:** A chemist wants to record the mid-infrared ($\lambda_0 = 10.0\,\mu\mathrm{m}$) Attenuated Total Reflection (ATR) spectrum of a dark, strongly absorbing polymer ($n_2 = 1.50$) at fixed incidence angle $\theta_1 = 45.0^\circ$. Two ATR crystals are available: **diamond** ($n_1 = 2.42$) and **germanium** ($n_1 = 4.00$).
+      (a) Compute the critical angle $\theta_c$ and the evanescent $1/e$ amplitude penetration depth $\delta$ into the polymer for both diamond and germanium.
+      (b) Explain which crystal the chemist should choose if the polymer is carbon-black filled (ultra-strongly absorbing, requiring a very shallow $< 1\,\mu\mathrm{m}$ probe depth so absorption peaks do not saturate!).
+    answer: >-
+      (a) Diamond ($n_1 = 2.42$): $\theta_c = 38.30^\circ$, $\delta = 1.93\,\mu\mathrm{m}$; Germanium ($n_1 = 4.00$): $\theta_c = 22.02^\circ$, $\delta = 0.664\,\mu\mathrm{m}$. (b) Choose **germanium** ($n_1 = 4.00$): its much larger refractive index shrinks the penetration depth nearly $3\times$ to $0.664\,\mu\mathrm{m} < 1\,\mu\mathrm{m}$, preventing spectral saturation in carbon-black polymers!
+    solution:
+      - kind: law
+        text: >-
+          Critical angle $\theta_c = \arcsin(n_2/n_1)$ and evanescent penetration depth $\delta = \lambda_0 / \big(2\pi\sqrt{n_1^2\sin^2\theta_1 - n_2^2}\big)$.
+      - kind: substitution
+        text: >-
+          (a) With $n_2 = 1.50$, $\lambda_0 = 10.0\,\mu\mathrm{m}$, $\theta_1 = 45.0^\circ$ ($\sin^2 45^\circ = 0.500$):
+          - **Diamond ($n_1 = 2.42$):**
+            $\theta_c = \arcsin(1.50/2.42) = 38.30^\circ < 45.0^\circ$;
+            $a = \sqrt{2.42^2(0.500) - 1.50^2} = \sqrt{2.9282 - 2.2500} = \sqrt{0.6782} = 0.8235$;
+            $\delta_{\mathrm{diam}} = \dfrac{10.0\,\mu\mathrm{m}}{2\pi(0.8235)} = 1.933\,\mu\mathrm{m} \approx 1.93\,\mu\mathrm{m}$.
+          - **Germanium ($n_1 = 4.00$):**
+            $\theta_c = \arcsin(1.50/4.00) = 22.02^\circ < 45.0^\circ$;
+            $a = \sqrt{4.00^2(0.500) - 1.50^2} = \sqrt{8.000 - 2.250} = \sqrt{5.750} = 2.3979$;
+            $\delta_{\mathrm{Ge}} = \dfrac{10.0\,\mu\mathrm{m}}{2\pi(2.3979)} = 0.6637\,\mu\mathrm{m} \approx 0.664\,\mu\mathrm{m}$!
+      - kind: reasoning
+        text: >-
+          (b) For a heavily carbon-black-filled polymer (very large $\alpha$), probing $1.93\,\mu\mathrm{m}$ deep with diamond absorbs too much of the evanescent tail and distorts/saturates the spectrum. **Germanium's** huge index ($n_1 = 4.00$) compresses $\delta$ by $2.9\times$ down to $0.664\,\mu\mathrm{m}$, sampling only the top sub-micron skin cleanly!
+      - kind: result
+        text: >-
+          (a) Diamond: $\theta_c = 38.30^\circ, \delta = 1.93\,\mu\mathrm{m}$; Germanium: $\theta_c = 22.02^\circ, \delta = 0.664\,\mu\mathrm{m}$; (b) select germanium for sub-micron probing of strongly absorbing samples.
+
+  - id: W-35.1-10
+    level: bagrut
+    qualitative: true
+    objectives: [OBJ-35.1-5, OBJ-35.1-3]
+    prompt: >-
+      **TIR phase geometry — why $\Delta\varphi(\theta_1)$ has a peak and why a finite beam shifts sideways (Goos–Hänchen):**
+      (a) Without taking a derivative, prove from the two endpoints $\theta_1 = \theta_c$ and $\theta_1 = 90^\circ$ alone that the relative TIR phase shift $\Delta\varphi(\theta_1) = \varphi_s(\theta_1) - \varphi_p(\theta_1)$ must rise from zero, reach an interior **maximum** strictly between $\theta_c$ and $90^\circ$, and return to zero at grazing incidence.
+      (b) A real laser beam is a narrow wave packet superposing plane waves with slightly different tangential wavenumbers $k_x$ around $k_{x0}$. Using stationary-phase reasoning (Module 13's group-velocity idea applied in space!), explain why the angle-dependent TIR phase $\varphi(k_x)$ shifts the reflected beam forward along $+x$ by $\Delta x_{\mathrm{GH}} = -\mathrm{d}\varphi/\mathrm{d}k_x > 0$ — the **Goos–Hänchen shift**!
+    answer: >-
+      (a) At $\theta_1 = \theta_c$ ($a = 0$), $\varphi_s = \varphi_p = 0^\circ \implies \Delta\varphi = 0^\circ$; at $\theta_1 = 90^\circ$ ($q_1 = 0$), $\varphi_s = \varphi_p = -180^\circ \implies \Delta\varphi = 0^\circ$; in between, $n_1^2/n_2^2 > 1$ makes $|\varphi_p| > |\varphi_s|$ ($\Delta\varphi > 0$), so by continuity $\Delta\varphi(\theta_1)$ must attain an interior maximum! (b) Each reflected plane wave carries phase $k_x x + \varphi(k_x)$; constructive interference occurs where $\mathrm{d}/\mathrm{d}k_x[k_x x + \varphi(k_x)] = 0 \implies x_{\mathrm{ref}} = -\mathrm{d}\varphi/\mathrm{d}k_x > 0$ (since $\varphi$ grows more negative as $\theta_1$ and $k_x$ increase!), shifting the reflected beam slightly forward along $+x$ as if it skimmed inside the rarer medium!
+    solution:
+      - kind: law
+        text: >-
+          TIR phase shifts $\varphi_s = -2\arctan(a/q_1)$, $\varphi_p = -2\arctan[(n_1/n_2)^2 a/q_1]$, and spatial stationary phase $\mathrm{d}\Phi/\mathrm{d}k_x = 0$.
+      - kind: reasoning
+        text: >-
+          (a) **Endpoint proof of an interior peak:**
+          - At $\theta_1 = \theta_c$: $a = 0 \implies \varphi_s = 0^\circ$ and $\varphi_p = 0^\circ$, so $\Delta\varphi(\theta_c) = 0^\circ$.
+          - At $\theta_1 = 90^\circ$: $q_1 = 0 \implies a/q_1 \to +\infty$, so $\varphi_s = -180^\circ$ and $\varphi_p = -180^\circ$, giving $\Delta\varphi(90^\circ) = 0^\circ$ again!
+          - For every $\theta_c < \theta_1 < 90^\circ$: because $n_1 > n_2$, $(n_1/n_2)^2 (a/q_1) > a/q_1 > 0$, making $|\varphi_p| > |\varphi_s|$ and hence $\Delta\varphi = \varphi_s - \varphi_p > 0$ strictly! Any smooth positive function vanishing at both endpoints must attain an interior maximum!
+          (b) **Stationary-phase origin of the Goos–Hänchen shift:**
+          At the boundary $z = 0$, a reflected beam centred around $k_{x0}$ superposes components $\propto A(k_x)e^{\ii[k_x x + \varphi(k_x) - \omega t]}$. Just as Module 13 found a wave packet's peak at $\mathrm{d}/\mathrm{d}k[k x - \omega(k)t] = 0$, the reflected beam's envelope peaks where the spatial phase is stationary:
+          $\dfrac{\mathrm{d}}{\mathrm{d}k_x}\big[k_x x + \varphi(k_x)\big] = 0 \;\Longrightarrow\; \Delta x_{\mathrm{GH}} = -\left.\dfrac{\mathrm{d}\varphi}{\mathrm{d}k_x}\right|_{k_{x0}}$.
+          Since $\varphi(\theta_1)$ decreases monotonically from $0^\circ$ toward $-180^\circ$ as $\theta_1$ (and $k_x = n_1 k_0\sin\theta_1$) rises, $\mathrm{d}\varphi/\mathrm{d}k_x < 0$, forcing $\Delta x_{\mathrm{GH}} > 0$ — a forward shift along $+x$ of order $\sim \delta$!
+      - kind: result
+        text: >-
+          (a) $\Delta\varphi = 0$ at $\theta_c$ and $90^\circ$ with $\Delta\varphi > 0$ inside, guaranteeing an interior maximum; (b) stationary phase $\mathrm{d}(k_x x + \varphi)/\mathrm{d}k_x = 0$ yields $\Delta x_{\mathrm{GH}} = -\mathrm{d}\varphi/\mathrm{d}k_x > 0$.
+
+challenge:
+  - id: W-35.1-c1
+    stars: 1
+    objectives: [OBJ-35.1-5, OBJ-35.1-3]
+    prompt: >-
+      **Fresnel Rhomb Optimization — Minimum Refractive Index for a Two-Bounce vs Single-Bounce Quarter-Wave Retarder:**
+      Let $n \equiv n_2 / n_1 < 1$ be the relative index across a TIR interface ($n_1 > n_2$), so $\sin\theta_c = n$.
+      (a) Starting from $\tan(-\varphi_s/2) = \dfrac{\sqrt{\sin^2\theta_1 - n^2}}{\cos\theta_1}$ and $\tan(-\varphi_p/2) = \dfrac{\sqrt{\sin^2\theta_1 - n^2}}{n^2\cos\theta_1}$, use the tangent subtraction identity $\tan(A - B) = \dfrac{\tan A - \tan B}{1 + \tan A\tan B}$ to prove the celebrated compact Fresnel-rhomb identity:
+      $\tan\!\left(\dfrac{\Delta\varphi}{2}\right) = \dfrac{\cos\theta_1\sqrt{\sin^2\theta_1 - n^2}}{\sin^2\theta_1}$, where $\Delta\varphi = \varphi_s - \varphi_p$.
+      (b) Maximize $\tan(\Delta\varphi/2)$ with respect to $u \equiv \sin^2\theta_1 \in (n^2, 1)$ to prove that the peak retardance occurs at $\sin^2\theta_{\max} = \dfrac{2n^2}{1 + n^2}$ and equals $\tan\!\left(\dfrac{\Delta\varphi_{\max}}{2}\right) = \dfrac{1 - n^2}{2n} = \dfrac{n_1^2 - n_2^2}{2 n_1 n_2}$.
+      (c) Evaluate the minimum prism index $n_1$ (in air, $n_2 = 1.00$) required to achieve (i) $\Delta\varphi_{\max} = 45^\circ$ (allowing a two-bounce $90^\circ$ Fresnel rhomb — verify why Fresnel chose crown glass $n_1 = 1.51$!) and (ii) $\Delta\varphi_{\max} = 90^\circ$ in a **single** bounce (and identify which real gemstone barely clears this threshold!). Check both limits $n \to 1^-$ and $n \to 0^+$.
+    answer: >-
+      (a) $\tan(\Delta\varphi/2) = \cos\theta_1\sqrt{\sin^2\theta_1 - n^2}/\sin^2\theta_1$. (b) $\sin^2\theta_{\max} = 2n^2/(1 + n^2)$, $\tan(\Delta\varphi_{\max}/2) = (1 - n^2)/(2n)$. (c) For $45^\circ$ per bounce: $n_{1,\min} = (\sqrt{2} - 1) + \sqrt{4 - 2\sqrt{2}} = 1.497$ (crown glass $1.51$ sits right above it, peaking at $45.94^\circ$ at $51.34^\circ$!); for $90^\circ$ in **one** bounce: $n_{1,\min} = 1 + \sqrt{2} = 2.414$ — **diamond** ($n = 2.417$, $\theta_{\max} = 32.77^\circ$)!
+    solution:
+      - kind: law
+        text: >-
+          TIR phase shifts $\tan(-\varphi_s/2) = a/q_1$, $\tan(-\varphi_p/2) = (1/n^2)(a/q_1)$ ($n = n_2/n_1$), and $\tan(A - B) = (\tan A - \tan B)/(1 + \tan A\tan B)$.
+      - kind: manipulation
+        text: >-
+          (a) **Proving the compact identity:** Let $B = -\varphi_s/2$ and $A = -\varphi_p/2$, so $A - B = (\varphi_s - \varphi_p)/2 = \Delta\varphi/2$. Writing $s \equiv \sqrt{\sin^2\theta_1 - n^2}$ and $c \equiv \cos\theta_1$, we have $\tan B = s/c$ and $\tan A = s/(n^2 c)$:
+          $\tan\!\left(\dfrac{\Delta\varphi}{2}\right) = \dfrac{\frac{s}{n^2 c} - \frac{s}{c}}{1 + \frac{s^2}{n^2 c^2}} = \dfrac{s c (1 - n^2)}{n^2 c^2 + s^2}$.
+          Simplify the denominator using $c^2 = 1 - \sin^2\theta_1$ and $s^2 = \sin^2\theta_1 - n^2$:
+          $n^2(1 - \sin^2\theta_1) + (\sin^2\theta_1 - n^2) = (1 - n^2)\sin^2\theta_1$!
+          The factor $(1 - n^2)$ cancels identically, leaving:
+          $\tan\!\left(\dfrac{\Delta\varphi}{2}\right) = \dfrac{\cos\theta_1\sqrt{\sin^2\theta_1 - n^2}}{\sin^2\theta_1}$!
+          (b) **Maximizing over $u \equiv \sin^2\theta_1$:** Square the right-hand side:
+          $f(u) \equiv \tan^2\!\left(\dfrac{\Delta\varphi}{2}\right) = \dfrac{(1 - u)(u - n^2)}{u^2} = -\dfrac{n^2}{u^2} + \dfrac{1 + n^2}{u} - 1$.
+          Set $\dfrac{\mathrm{d}f}{\mathrm{d}u} = \dfrac{2n^2}{u^3} - \dfrac{1 + n^2}{u^2} = 0$:
+          $u_{\max} = \sin^2\theta_{\max} = \dfrac{2n^2}{1 + n^2}$.
+          Substituting $u_{\max}$ back into $f(u)$:
+          $f(u_{\max}) = -\dfrac{n^2(1+n^2)^2}{4n^4} + \dfrac{(1+n^2)^2}{2n^2} - 1 = \dfrac{(1+n^2)^2 - 4n^2}{4n^2} = \dfrac{(1 - n^2)^2}{4n^2}$.
+          Taking the positive square root gives the exact maximum retardance:
+          $\tan\!\left(\dfrac{\Delta\varphi_{\max}}{2}\right) = \dfrac{1 - n^2}{2n} = \dfrac{n_1^2 - n_2^2}{2 n_1 n_2}$!
+      - kind: substitution
+        text: >-
+          (c) **Minimum prism refractive indices in air ($n_2 = 1.00$, $n = 1/n_1$):**
+          Solving $\dfrac{n_1^2 - 1}{2 n_1} = t \iff n_1^2 - 2 t n_1 - 1 = 0$ gives the positive root $n_1 = t + \sqrt{t^2 + 1}$:
+          - **(i) Two-bounce quarter-wave rhomb ($\Delta\varphi_{\max} = 45^\circ \implies t = \tan 22.5^\circ = \sqrt{2} - 1 = 0.41421$):**
+            $n_{1,\min} = 0.41421 + \sqrt{0.41421^2 + 1} = 0.41421 + 1.08239 = 1.4966 \approx 1.497$!
+            Standard crown glass ($n_1 = 1.51$) sits just above this floor, giving $\theta_{\max} = \arcsin\sqrt{2/(1.51^2 + 1)} = 51.34^\circ$ with $\Delta\varphi_{\max} = 45.94^\circ$ (and hitting exact $45.0^\circ$ at $54.6^\circ$, where $\Delta\varphi$ varies slowly with angle)!
+          - **(ii) Single-bounce quarter-wave mirror ($\Delta\varphi_{\max} = 90^\circ \implies t = \tan 45^\circ = 1$):**
+            $n_{1,\min} = 1 + \sqrt{2} = 2.4142$!
+            **Diamond** ($n_1 = 2.417$, at $\theta_{\max} = 32.77^\circ$) clears this threshold by just $0.003$ — a single internal reflection off diamond can turn linear polarization directly into circular polarization!
+      - kind: limit
+        text: >-
+          **Limit checks:** as $n \to 1^-$ ($n_1 \to n_2^+$, vanishing index contrast), $\sin^2\theta_{\max} \to 1$ ($\theta_{\max} \to 90^\circ$) and $\tan(\Delta\varphi_{\max}/2) \to 0 \implies \Delta\varphi_{\max} \to 0^\circ$; as $n \to 0^+$ ($n_1 \gg n_2$), $\theta_{\max} \to 0^\circ$ and $\tan(\Delta\varphi_{\max}/2) \to \infty \implies \Delta\varphi_{\max} \to 180^\circ$ (approaching a full half-wave retardance in a single reflection!).
+      - kind: result
+        text: >-
+          (a) $\tan(\Delta\varphi/2) = \cos\theta_1\sqrt{\sin^2\theta_1 - n^2}/\sin^2\theta_1$; (b) $\sin^2\theta_{\max} = 2n^2/(1+n^2)$, $\tan(\Delta\varphi_{\max}/2) = (1-n^2)/(2n)$; (c) $n_{1,\min}(45^\circ) = 1.497$ (crown glass $1.51$); $n_{1,\min}(90^\circ) = 1 + \sqrt{2} = 2.414$ (diamond $2.417$)!
+    source:
+      name: 'MIT 8.03SC Physics III: Vibrations and Waves (OpenCourseWare)'
+      year: 2016
+      problem: 'Unit III, Lectures 16–18: Reflection, Total Internal Reflection, Evanescent Waves, and Phase Shifts'
+      url: 'https://ocw.mit.edu/courses/8-03sc-physics-iii-vibrations-and-waves-fall-2016/'
+      verified: '2026-12-08'
+      adapted: true
+
+  - id: W-35.1-c2
+    stars: 2
+    objectives: [OBJ-35.1-1, OBJ-35.1-2, OBJ-35.1-3, OBJ-35.1-4, OBJ-35.1-5]
+    prompt: >-
+      **Interface Capstone Synthesis (refraction, Fresnel and TIR — Chapters 17, 34 and 35) & Artmann's Exact Goos–Hänchen Lateral Beam Shift:**
+      (a) **Prism audit across Chapters 17, 34 and 35:** A green laser ($\lambda_0 = 532\,\mathrm{nm}$, $s$-polarized) enters normally into the short face of a $45^\circ\text{–}90^\circ\text{–}45^\circ$ right-angle crown-glass prism ($n_1 = 1.50$) and strikes the hypotenuse at $\theta_1 = 45.0^\circ$. Compute the entrance-face normal Fresnel loss $R_0$, the hypotenuse reflectance in air ($n_2 = 1.00$), and the hypotenuse reflectance if the prism is accidentally dipped into water ($n_2 = 1.333$).
+      (b) **Exact Artmann derivation of the Goos–Hänchen shift:** Starting from $\varphi_s(\theta_1) = -2\arctan\!\left(\dfrac{\sqrt{n_1^2\sin^2\theta_1 - n_2^2}}{n_1\cos\theta_1}\right)$ and $k_x = n_1 k_0\sin\theta_1$, differentiate $\varphi_s$ with respect to $\theta_1$ and use the chain rule $\Delta x_{\mathrm{GH},s} = -\dfrac{\mathrm{d}\varphi_s}{\mathrm{d}k_x} = -\dfrac{\mathrm{d}\varphi_s/\mathrm{d}\theta_1}{n_1 k_0\cos\theta_1}$ to prove **Artmann's exact formula**:
+      $\Delta x_{\mathrm{GH},s} = \dfrac{2\tan\theta_1}{k_0\sqrt{n_1^2\sin^2\theta_1 - n_2^2}} = 2\delta\tan\theta_1$.
+      (c) **Geometric interpretation & numerical evaluation:** Show geometrically that $2\delta\tan\theta_1$ equals the exact lateral shift of a ray reflecting off a virtual mirror displaced distance $\delta$ into the rarer medium! Evaluate $\Delta x_{\mathrm{GH},s}$ (in $\mathrm{nm}$) for $\lambda_0 = 532\,\mathrm{nm}$ ($n_1 = 1.50 \to 1.00$) at $\theta_1 = 45.0^\circ$, $60.0^\circ$, and $75.0^\circ$, and check both limits $\theta_1 \to \theta_c^+$ and $\theta_1 \to 90^\circ$.
+    answer: >-
+      (a) Entrance loss $R_0 = 4.00\%$; hypotenuse in air: $R = 100.0\%$ (TIR, $\theta_c = 41.8^\circ$); hypotenuse in water: TIR fails ($\theta_c = 62.7^\circ$), $R_s$ plunges to $1.84\%$! (b) $\Delta x_{\mathrm{GH},s} = 2\delta\tan\theta_1$. (c) Virtual mirror at depth $z = \delta$ gives lateral shift $2\delta\tan\theta_1$; for $532\,\mathrm{nm}$: $\Delta x_{\mathrm{GH},s} = 479\,\mathrm{nm}$ ($45^\circ$), $354\,\mathrm{nm}$ ($60^\circ$), $603\,\mathrm{nm}$ ($75^\circ$) — non-monotonic, diverging both as $\theta_1 \to \theta_c^+$ and as $\theta_1 \to 90^\circ$!
+    solution:
+      - kind: law
+        text: >-
+          Normal-incidence Fresnel $R_0 = [(n_1 - 1)/(n_1 + 1)]^2$ (Ch. 34), Snell's law (Ch. 17), TIR phase $\varphi_s = -2\arctan(a/q_1)$ and stationary-phase Goos–Hänchen shift $\Delta x_{\mathrm{GH},s} = -\mathrm{d}\varphi_s/\mathrm{d}k_x$ (Ch. 35).
+      - kind: substitution
+        text: >-
+          (a) **Porro-prism audit across Chapters 17, 34 and 35 ($n_1 = 1.50$, $\theta_1 = 45.0^\circ$):**
+          - Normal air $\to$ glass entrance face (Ch. 34): $R_0 = \left(\dfrac{1.50 - 1.00}{1.50 + 1.00}\right)^2 = (0.20)^2 = 0.0400 = 4.00\%$ ($96.0\%$ enters!).
+          - Hypotenuse in air ($n_2 = 1.00$): $\theta_c = 41.81^\circ < 45.0^\circ \implies R = 100.0\%$ exact TIR!
+          - Hypotenuse dipped in water ($n_2 = 1.333$): $\theta_c = 62.71^\circ > 45.0^\circ$, $\theta_2 = 52.72^\circ$, and $R_s$ crashes from $100.0\%$ down to $1.84\%$ (nearly $98.2\%$ leaks straight out into the water!).
+      - kind: manipulation
+        text: >-
+          (b) **Exact Artmann derivation of $\Delta x_{\mathrm{GH},s}$:**
+          Let $u(\theta_1) \equiv \dfrac{a}{q_1} = \dfrac{\sqrt{n_1^2\sin^2\theta_1 - n_2^2}}{n_1\cos\theta_1}$, so $\varphi_s = -2\arctan u$ and $\dfrac{\mathrm{d}\varphi_s}{\mathrm{d}\theta_1} = -\dfrac{2}{1 + u^2}\dfrac{\mathrm{d}u}{\mathrm{d}\theta_1}$.
+          First simplify $1 + u^2$:
+          $1 + u^2 = \dfrac{n_1^2\cos^2\theta_1 + (n_1^2\sin^2\theta_1 - n_2^2)}{n_1^2\cos^2\theta_1} = \dfrac{n_1^2 - n_2^2}{n_1^2\cos^2\theta_1}$!
+          Next differentiate $u = a/(n_1\cos\theta_1)$ using $\dfrac{\mathrm{d}a}{\mathrm{d}\theta_1} = \dfrac{n_1^2\sin\theta_1\cos\theta_1}{a}$:
+          $\dfrac{\mathrm{d}u}{\mathrm{d}\theta_1} = \dfrac{\frac{n_1^2\sin\theta_1\cos\theta_1}{a}(n_1\cos\theta_1) - a(-n_1\sin\theta_1)}{n_1^2\cos^2\theta_1} = \dfrac{n_1\sin\theta_1\big(n_1^2\cos^2\theta_1 + a^2\big)}{a\,n_1^2\cos^2\theta_1} = \dfrac{n_1\sin\theta_1\,(n_1^2 - n_2^2)}{a\,n_1^2\cos^2\theta_1}$!
+          Watch the miracle when dividing $\mathrm{d}u/\mathrm{d}\theta_1$ by $(1 + u^2)$ — **both $(n_1^2 - n_2^2)$ and $n_1^2\cos^2\theta_1$ cancel completely**:
+          $\dfrac{\mathrm{d}\varphi_s}{\mathrm{d}\theta_1} = -\dfrac{2 n_1\sin\theta_1}{a}$.
+          Finally divide by $\dfrac{\mathrm{d}k_x}{\mathrm{d}\theta_1} = n_1 k_0\cos\theta_1$ and use $\delta = 1/(k_0 a)$:
+          $\Delta x_{\mathrm{GH},s} = -\dfrac{\mathrm{d}\varphi_s/\mathrm{d}\theta_1}{n_1 k_0\cos\theta_1} = \dfrac{2\tan\theta_1}{k_0 a} = 2\delta\tan\theta_1$!
+      - kind: units
+        text: >-
+          $[\Delta x_{\mathrm{GH},s}] = [\delta][\tan\theta_1] = \mathrm{m} \cdot 1 = \mathrm{m}$ (matching $[-\mathrm{d}\varphi_s/\mathrm{d}k_x] = \mathrm{rad}/(\mathrm{rad\,m^{-1}}) = \mathrm{m}$!).
+      - kind: substitution
+        text: >-
+          (c) **Geometric picture & numbers ($\lambda_0 = 532\,\mathrm{nm}$, $n_1 = 1.50 \to n_2 = 1.00$):**
+          If a ray continues straight into medium 2 at angle $\theta_1$ down to a virtual reflecting plane at depth $z = \delta$ and bounces symmetrically back to $z = 0$, its total sideways travel is $\delta\tan\theta_1 + \delta\tan\theta_1 = 2\delta\tan\theta_1$ — matching Artmann's wave formula identically!
+          Evaluating at $\lambda_0 = 532\,\mathrm{nm}$:
+          - **$\theta_1 = 45.0^\circ$ ($\delta = 239.5\,\mathrm{nm}$, $\tan 45^\circ = 1.000$):** $\Delta x_{\mathrm{GH},s} = 2(239.5)(1.000) = 479.0\,\mathrm{nm}$ ($0.90\,\lambda_0$);
+          - **$\theta_1 = 60.0^\circ$ ($\delta = 102.1\,\mathrm{nm}$, $\tan 60^\circ = 1.732$):** $\Delta x_{\mathrm{GH},s} = 2(102.1)(1.732) = 353.7\,\mathrm{nm}$ ($0.66\,\lambda_0$ — dips to a minimum!);
+          - **$\theta_1 = 75.0^\circ$ ($\delta = 80.8\,\mathrm{nm}$, $\tan 75^\circ = 3.732$):** $\Delta x_{\mathrm{GH},s} = 2(80.8)(3.732) = 602.8\,\mathrm{nm}$ ($1.13\,\lambda_0$ — climbs back up!).
+      - kind: limit
+        text: >-
+          **Angular limits & breakdown of the plane-wave expansion:** As $\theta_1 \to \theta_c^+$, $\delta \to \infty \implies \Delta x_{\mathrm{GH},s} \to \infty$; as $\theta_1 \to 90^\circ$, $\tan\theta_1 \to \infty$ while $\delta \to 75.7\,\mathrm{nm}$ stays finite, so $\Delta x_{\mathrm{GH},s} \to \infty$ again! For real finite beams of width $W$, this stationary-phase formula breaks down right near $\theta_c$ and $90^\circ$ once $\Delta x_{\mathrm{GH}}$ approaches $W$ (where the beam's angular spread $\Delta\theta \sim \lambda_0/W$ straddles $\theta_c$, requiring full angular-spectrum integration!).
+      - kind: result
+        text: >-
+          (a) $R_0 = 4.00\%$, hypotenuse $R = 100.0\%$ (air) vs $1.84\%$ (water); (b) $\Delta x_{\mathrm{GH},s} = 2\delta\tan\theta_1$; (c) virtual mirror at depth $\delta$, giving $479\,\mathrm{nm}$ ($45^\circ$), $354\,\mathrm{nm}$ ($60^\circ$), and $603\,\mathrm{nm}$ ($75^\circ$), diverging at $\theta_c^+$ and $90^\circ$.
+    source:
+      name: 'MIT 8.03SC Physics III: Vibrations and Waves (OpenCourseWare)'
+      year: 2016
+      problem: 'Unit III, Lectures 16–18: Total Internal Reflection, Evanescent Penetration, and Interface Synthesis'
+      url: 'https://ocw.mit.edu/courses/8-03sc-physics-iii-vibrations-and-waves-fall-2016/'
+      verified: '2026-12-08'
+      adapted: true

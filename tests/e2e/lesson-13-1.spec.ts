@@ -1,6 +1,6 @@
 /**
- * Lesson 13.1 (Dispersion: How Media Sort Waves) in both languages: both live figures draw,
- * every step runs, nondispersive curvature is 0.000, and Gaussian spreading gives tau=8.00 s, sigma/sigma0=1.414, norm=1.000.
+ * Lesson 13.1 (Wave Packets: Phase and Group Velocity) in both languages: both live figures draw,
+ * every step runs, deep-water gives v_g/v_p = 0.500 and spatial beat at dk=0.4 gives half-length 7.85 m.
  */
 
 import { expect, test, type Page } from '@playwright/test';
@@ -12,7 +12,7 @@ const LANGS = [
   { lang: 'he', dir: 'rtl', other: 'en', commit: 'זה החיזוי שלי' },
 ] as const;
 
-const STEPS = (readFileSync('src/content/lessons/en/ch13/13-1-dispersion.mdx', 'utf8').match(/<Step\b/g) ?? []).length;
+const STEPS = (readFileSync('src/content/lessons/en/ch13/13-1-wave-packets.mdx', 'utf8').match(/<Step\b/g) ?? []).length;
 
 const errorsOf = (page: Page) => {
   const errors: string[] = [];
@@ -59,20 +59,20 @@ for (const L of LANGS) {
       expect(errors).toEqual([]);
     });
 
-    test('dispersion museum and Gaussian spreading readouts match curvature=0 and tau=8.00, sqrt(2), norm=1', async ({ page }) => {
+    test('packet and spatial-beat readouts match deep-water vg/vp=0.500 and beat length 7.85 m', async ({ page }) => {
       await page.goto(`/${L.lang}/lessons/13-1/`);
-      const fig1 = await setByStep(page, '#fig-13-1a', '#museum-nondispersive');
+      const fig1 = await setByStep(page, '#fig-13-1a', '#deep-water-crests');
       const v1 = await readouts(fig1);
-      expect(v1[0]).toBeCloseTo(2.0, 2);
-      expect(v1[1]).toBeCloseTo(2.0, 2);
-      expect(v1[2]).toBeCloseTo(0.0, 2);
+      expect(v1[0]).toBeCloseTo(1.57, 1);
+      expect(v1[1]).toBeCloseTo(0.78, 1);
+      expect(v1[2]).toBeCloseTo(0.5, 2);
 
       await page.goto(`/${L.lang}/lessons/13-1/`);
-      const fig2 = await setByStep(page, '#fig-13-1b', '#one-spreading-time');
+      const fig2 = await setByStep(page, '#fig-13-1b', '#spatial-beats-water');
       const v2 = await readouts(fig2);
-      expect(v2[0]).toBeCloseTo(8.0, 1);
-      expect(v2[1]).toBeCloseTo(1.414, 2);
-      expect(v2[2]).toBeCloseTo(1.0, 3);
+      expect(v2[0]).toBeCloseTo(2.0, 2);
+      expect(v2[1]).toBeCloseTo(1.0, 2);
+      expect(v2[2]).toBeCloseTo(7.85, 1);
     });
 
     test('a prediction opens its flap and comes back in the summary', async ({ page }) => {

@@ -1,5 +1,5 @@
 /**
- * Wave-packet phase velocity vs. group velocity across four dispersion families (lesson 12.1, figure fig-12-1a).
+ * Wave-packet phase velocity vs. group velocity across four dispersion families (lesson 13.1, figure fig-13-1a).
  *
  * Families:
  *   - 'water' (default): deep water omega(k) = sqrt(g |k|), g = 9.81 m/s^2 (exact v_g / v_p = 0.500).
@@ -55,7 +55,7 @@ export interface PacketVelocitiesProps {
   tasks?: PacketVelocitiesTaskId[];
 }
 
-const DEFAULT_FIG_ID = 'fig-12-1a';
+const DEFAULT_FIG_ID = 'fig-13-1a';
 
 // Physical dispersion parameters
 const G_WATER = 9.81; // m/s^2

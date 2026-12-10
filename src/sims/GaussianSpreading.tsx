@@ -1,5 +1,5 @@
 /**
- * Gaussian wave-packet spreading, spatial chirp, and L^2 norm conservation (lesson 13.1, figure fig-13-1b).
+ * Gaussian wave-packet spreading, spatial chirp, and L^2 norm conservation (lesson 14.1, figure fig-14-1b).
  *
  * Exact quadratic dispersion: omega(k) = (1/2) beta_2 k^2 with beta_2 = 1.0 m^2/s and k0 = 3.0 rad/m
  * (v_g = beta_2 k0 = 3.0 m/s, constant curvature omega''(k) = beta_2 = 1.0 m^2/s everywhere).
@@ -50,7 +50,7 @@ export interface GaussianSpreadingProps {
   tasks?: GaussianSpreadingTaskId[];
 }
 
-const DEFAULT_FIG_ID = 'fig-13-1b';
+const DEFAULT_FIG_ID = 'fig-14-1b';
 
 // Exact quadratic dispersion parameters
 const BETA2 = 1.0; // m^2/s

@@ -1,0 +1,553 @@
+# מאגר השאלות של שיעור 32.1 (אנרגיה, עוצמת קרינה ווקטור פוינטינג).
+# שאלות הליבה Q-32.1-01 … Q-32.1-05 הן שאלות הבדיקה <Check> בשיעור;
+# המזהים, מפתחות התשובה ומיקומי המסיחים של תפיסות שגויות זהים במדויק למאגר באנגלית.
+lang: he
+chapter: 32
+questions:
+  - id: Q-32.1-01
+    type: mc
+    level: basic
+    qualitative: true
+    objectives: [OBJ-32.1-1]
+    prompt: >-
+      בנקודה מסוימת בריק, לגל אלקטרומגנטי מישורי מונוכרומטי יש שדה חשמלי $\mathbf{E}$ המצביע בכיוון $+\hat{\mathbf{x}}$ ושדה מגנטי $\mathbf{B}$ המצביע בכיוון $+\hat{\mathbf{y}}$ ברגע $t = 0$. לאיזה כיוון מצביע וקטור פוינטינג $\mathbf{S} = (\mathbf{E}\times\mathbf{B})/\mu_0$ ברגע $t = 0$, ולאיזה כיוון הוא מצביע חצי מחזור מאוחר יותר ($t = T/2$), כאשר הן $\mathbf{E}$ והן $\mathbf{B}$ הפכו את סימנם?
+    choices:
+      - text: >-
+          בכיוון $+\hat{\mathbf{z}}$ ב**שני** הרגעים — היפוך בו-זמני של $\mathbf{E}$ ושל $\mathbf{B}$ משאיר את $(-\mathbf{E})\times(-\mathbf{B}) = +\mathbf{E}\times\mathbf{B}$ ללא שינוי, ולכן האנרגיה זורמת ברציפות קדימה בכיוון $+\hat{\mathbf{z}}$.
+        correct: true
+        feedback: >-
+          נכון! לפי כלל יד ימין, $\hat{\mathbf{x}}\times\hat{\mathbf{y}} = +\hat{\mathbf{z}}$, וחצי מחזור מאוחר יותר $(-\hat{\mathbf{x}})\times(-\hat{\mathbf{y}}) = +\hat{\mathbf{z}}$ שוב! השטף הרגעי $|\mathbf{S}| \propto \cos^2(kz - \omega t)$ יורד לאפס פעמיים בכל מחזור אך **לעולם** אינו הופך את כיוונו.
+      - text: >-
+          בכיוון $+\hat{\mathbf{z}}$ ב-$t = 0$, ולאחר מכן בכיוון $-\hat{\mathbf{z}}$ ב-$t = T/2$, כך ששטף האנרגיה הממוצע בזמן של הגל הוא אפס.
+        feedback: >-
+          בגל מישורי מתקדם, $\mathbf{E}$ ו-$\mathbf{B}$ מתנודדים **במופע זהה במדויק**, ולכן שניהם הופכים סימן יחד ב-$t = T/2$! מכיוון ש-$(-1)(-1) = +1$, וקטור פוינטינג $\mathbf{S} = (\mathbf{E}\times\mathbf{B})/\mu_0$ ממשיך להצביע בכיוון $+\hat{\mathbf{z}}$ (רק בגל **עומד** מתקיים $\langle\mathbf{S}\rangle = \mathbf{0}$).
+      - text: >-
+          בכיוון $-\hat{\mathbf{z}}$ ב-$t = 0$, ולאחר מכן בכיוון $+\hat{\mathbf{z}}$ ב-$t = T/2$.
+        feedback: >-
+          בדקו את כלל יד ימין: $\hat{\mathbf{x}}\times\hat{\mathbf{y}} = +\hat{\mathbf{z}}$ (לא $-\hat{\mathbf{z}}$), ומכיוון ששני השדות הופכים סימן יחד ב-$t = T/2$, וקטור פוינטינג $\mathbf{S}$ מצביע בכיוון $+\hat{\mathbf{z}}$ ב**שני** הרגעים.
+      - text: >-
+          בכיוון $+\hat{\mathbf{x}}$ ב-$t = 0$ ובכיוון $-\hat{\mathbf{x}}$ ב-$t = T/2$, בעקבות כיוון השדה החשמלי $\mathbf{E}$.
+        feedback: >-
+          אנרגיה אלקטרומגנטית מתקדמת **בניצב** הן ל-$\mathbf{E}$ והן ל-$\mathbf{B}$, לאורך כיוון ההתקדמות $\hat{\mathbf{k}} = (\mathbf{E}\times\mathbf{B})/|\mathbf{E}\times\mathbf{B}| = +\hat{\mathbf{z}}$, ולעולם לא לאורך $\mathbf{E}$!
+
+  - id: Q-32.1-02
+    type: mc
+    level: basic
+    qualitative: true
+    objectives: [OBJ-32.1-2]
+    prompt: >-
+      לאור שמש בצוהריים על פני כדור הארץ יש שדה חשמלי מרבי $E_0 \approx 870\,\mathrm{V\,m^{-1}}$ ושדה מגנטי מרבי $B_0 \approx 2.9\,\mu\mathrm{T}$. בהשוואת צפיפות האנרגיה החשמלית $u_E = \tfrac12\varepsilon_0 E^2$ לצפיפות האנרגיה המגנטית $u_B = B^2/(2\mu_0)$ בכל נקודה ורגע בגל מישורי זה בריק, כיצד מתחלקת האנרגיה הכוללת של הגל בין שני השדות?
+    choices:
+      - text: >-
+          **בדיוק $50\%$ חשמלית ו-$50\%$ מגנטית** ($u_E = u_B$ זהותית בכל נקודה ורגע), משום ש-$B = E/c$ ו-$c^2 = 1/(\mu_0\varepsilon_0)$ כופים $B^2/(2\mu_0) = \tfrac12\varepsilon_0 E^2$.
+        correct: true
+        feedback: >-
+          נכון! השוואת $\mathrm{V\,m^{-1}}$ ל-$\mathrm{T}$ משווה יחידות ⁦SI⁩ שונות. לאחר מעבר ליחידות צפיפות אנרגיה ($\mathrm{J\,m^{-3}}$), מקבלים $u_B = \dfrac{(E/c)^2}{2\mu_0} = \dfrac{\mu_0\varepsilon_0 E^2}{2\mu_0} = \dfrac{1}{2}\varepsilon_0 E^2 = u_E$ זהותית — חלוקה שווה של אנרגיה בכל נקודה ורגע!
+      - text: >-
+          כמעט $100\%$ חשמלית וכמעט $0\%$ מגנטית, משום ש-$B_0 \approx 2.9 \times 10^{-6}\,\mathrm{T}$ קטן מספרית פי $3 \times 10^8$ מ-$E_0 \approx 870\,\mathrm{V\,m^{-1}}$.
+        feedback: >-
+          השוואת $870\,\mathrm{V\,m^{-1}}$ ל-$2.9\,\mu\mathrm{T}$ משווה תפוחים לתפוזים! ביחידות צפיפות אנרגיה, החלוקה של $B^2$ ב-$2\mu_0$ (עם $\mu_0 = 4\pi \times 10^{-7}\,\mathrm{H\,m^{-1}}$) מצמצמת זהותית את הגורם $1/c^2$, ונותנת $u_B = u_E$ ($50\%$ לכל שדה!).
+        misconception: MC-magnetic-energy-negligible
+      - text: >-
+          $100\%$ חשמלית בשיא השדה ו-$100\%$ מגנטית רבע מחזור מאוחר יותר, כך ש-$u_E$ ו-$u_B$ שוות רק לאחר מיצוע בזמן.
+        feedback: >-
+          בגל מישורי **מתקדם**, $\mathbf{E}$ ו-$\mathbf{B}$ מתנודדים **במופע זהה במדויק**, כך ש-$u_E$ ו-$u_B$ מגיעות לשיא יחד ומתאפסות יחד עם $u_E = u_B$ בכל נקודה ורגע! (חילופין בהפרש מופע של $90^\circ$ מתרחשים בגל עומד, לא בגל מישורי מתקדם.)
+      - text: >-
+          כמעט $100\%$ מגנטית, משום שחלוקה בקבוע הזעיר $\mu_0 = 4\pi \times 10^{-7}\,\mathrm{H\,m^{-1}}$ הופכת את $u_B$ לגדולה בהרבה מ-$u_E$.
+        feedback: >-
+          אף על פי ש-$\mu_0$ קטן, גם $B^2 = E^2/c^2 = \mu_0\varepsilon_0 E^2$ זעיר בגורם $\mu_0\varepsilon_0$, כך ש-$\mu_0$ מצטמצם לגמרי ומשאיר $u_B = \tfrac12\varepsilon_0 E^2 = u_E$ (חלוקה מדויקת של ⁦50–50⁩)!
+
+  - id: Q-32.1-03
+    type: mc
+    level: basic
+    qualitative: true
+    objectives: [OBJ-32.1-3]
+    prompt: >-
+      טכנאי מכפיל פי שניים את משרעת השדה החשמלי $E_0$ של אלומת לייזר מונוכרומטית בריק (מ-$868\,\mathrm{V\,m^{-1}}$ ל-$1736\,\mathrm{V\,m^{-1}}$) תוך שמירה על שטח החתך של האלומה קבוע. כיצד משתנה עוצמת הקרינה $I$ של האלומה?
+    choices:
+      - text: >-
+          היא **גדלה פי ארבעה** ($4\times$, מ-$1000$ ל-$4000\,\mathrm{W\,m^{-2}}$), משום ש-$I = \tfrac12 c\varepsilon_0 E_0^2 \propto E_0^2$ — הכפלת $E_0$ מכפילה בו-זמנית גם את $B_0 = E_0/c$, וכופלת את $|\mathbf{S}| = EB/\mu_0$ ב-$2 \times 2 = 4$.
+        correct: true
+        feedback: >-
+          נכון! עוצמת הקרינה **ריבועית** במשרעת השדה (שיפוע $2.00$ בגרף לוג–לוג). מכיוון שחוק פאראדיי נועל $B_0 = E_0/c$, הכפלת $E_0$ מכפילה את **שני** הגורמים ב-$\mathbf{S} = (\mathbf{E}\times\mathbf{B})/\mu_0$, ומספקת פי $4$ ואט למטר רבוע!
+      - text: >-
+          היא **מוכפלת פי שניים** ($2\times$, מ-$1000$ ל-$2000\,\mathrm{W\,m^{-2}}$), משום שעוצמת הקרינה גדלה באופן ליניארי עם משרעת השדה החשמלי $E_0$.
+        feedback: >-
+          עוצמת הקרינה יחסית ל-$E_0^2$, **לא** ל-$E_0$! הכפלת $E_0$ מכפילה בו-זמנית את $\mathbf{E}$ ואת $\mathbf{B} = (\hat{\mathbf{k}}\times\mathbf{E})/c$, מגדילה את $\mathbf{S} = (\mathbf{E}\times\mathbf{B})/\mu_0$ פי $4$ ומעלה את $I$ מ-$1000$ ל-$4000\,\mathrm{W\,m^{-2}}$!
+        misconception: MC-amplitude-doubles-intensity
+      - text: >-
+          היא גדלה פי $\sqrt{2} \approx 1.41$, משום שהמיצוע בזמן על $\cos^2$ מוציא שורש ריבועי מן המשרעת המרבית.
+        feedback: >-
+          מיצוע בזמן של $\cos^2(kz - \omega t)$ כופל את $E_0^2$ בקבוע $\tfrac12$ — הוא לעולם אינו מוציא שורש מ-$E_0$! הכפלת $E_0$ כופלת את $I = \tfrac12 c\varepsilon_0 E_0^2$ ב-$2^2 = 4$.
+      - text: >-
+          היא גדלה פי $8$, משום ש-$E_0$, $B_0$ ומהירות האור $c$ מוכפלים כולם יחד.
+        feedback: >-
+          מהירות האור בריק $c$ היא קבוע אוניברסלי שאינו תלוי במשרעת! רק $E_0$ ו-$B_0 = E_0/c$ מוכפלים, וכופלים את $|\mathbf{S}| = EB/\mu_0$ ב-$2 \times 2 = 4$.
+
+  - id: Q-32.1-04
+    type: numeric
+    level: basic
+    objectives: [OBJ-32.1-4]
+    prompt: >-
+      אור שמש בצוהריים על פני כדור הארץ מספק עוצמת קרינה של $I = 1000\,\mathrm{W\,m^{-2}}$ באוויר ($n \approx 1$). באמצעות $c = 2.998 \times 10^8\,\mathrm{m\,s^{-1}}$ ו-$\varepsilon_0 = 8.854 \times 10^{-12}\,\mathrm{F\,m^{-1}}$, חשבו את משרעת השדה החשמלי המרבית $E_0$ של אור השמש (ב-$\mathrm{V\,m^{-1}}$).
+    answer: 868
+    unit: V/m
+    tolerance: 0.03
+    correctFeedback: >-
+      היפוך $I = \tfrac12 c\varepsilon_0 E_0^2$ נותן $E_0 = \sqrt{\dfrac{2I}{c\varepsilon_0}} = \sqrt{\dfrac{2(1000\,\mathrm{W\,m^{-2}})}{(2.998 \times 10^8\,\mathrm{m\,s^{-1}})(8.854 \times 10^{-12}\,\mathrm{F\,m^{-1}})}} = \sqrt{7.535 \times 10^5} = 868\,\mathrm{V\,m^{-1}}$ — אמת מידה שכל פיזיקאי נושא בזיכרונו (״אור שמש הוא בקירוב קילו-וולט למטר״)!
+    wrongFeedback: >-
+      חלצו את המשרעת המרבית מתוך $I = \tfrac12 c\varepsilon_0 E_0^2$: $E_0 = \sqrt{\dfrac{2I}{c\varepsilon_0}}$, ושמרו על הגורם $2$ הנובע מ-$\langle\cos^2\rangle = \tfrac12$.
+    commonWrong:
+      - value: 614
+        feedback: >-
+          $614\,\mathrm{V\,m^{-1}} = \sqrt{I/(c\varepsilon_0)}$ השמיט את הגורם $2$ מ-$\langle\cos^2\rangle = \tfrac12$! זהו שדה ה-⁦RMS⁩ ($E_{\mathrm{rms}} = E_0/\sqrt{2}$); כפל ב-$\sqrt{2}$ מניב את המשרעת המרבית $E_0 = 868\,\mathrm{V\,m^{-1}}$.
+      - value: 1228
+        feedback: >-
+          $1228\,\mathrm{V\,m^{-1}} = \sqrt{4I/(c\varepsilon_0)}$ הכניס גורם $2$ מיותר בתוך השורש! שימוש ב-$E_0 = \sqrt{2I/(c\varepsilon_0)}$ נותן $868\,\mathrm{V\,m^{-1}}$.
+      - value: 434
+        feedback: >-
+          $434\,\mathrm{V\,m^{-1}}$ חילק את $E_0$ ב-$2$! בדקו $E_0 = \sqrt{2(1000)/(2.654 \times 10^{-3})} = 868\,\mathrm{V\,m^{-1}}$.
+
+  - id: Q-32.1-05
+    type: mc
+    level: basic
+    qualitative: true
+    objectives: [OBJ-32.1-5]
+    prompt: >-
+      שני לוחות חללית שטוחים בעלי שטח זהה $A$ פונים חזיתית אל השמש באותו מרחק בדיוק: לוח ⁦A⁩ מצופה בשחור מט (בולע מושלם, $R = 0$), ולוח ⁦B⁩ הוא מראת כסף מלוטשת (מחזיר מושלם, $R = 1$). איזה לוח מרגיש כוח לחץ קרינה גדול יותר, ובאיזה גורם?
+    choices:
+      - text: >-
+          **המראה (לוח ⁦B⁩)** מרגישה כוח לחץ קרינה **כפול** ($P_{\mathrm{rad}} = 2I/c$ לעומת $I/c$), משום שהיפוך תנע הגל מעביר מתקף כפול ($2p$) בהשוואה לעצירתו ($p$).
+        correct: true
+        feedback: >-
+          נכון! בדיוק כשם שכדור גומי המקפץ מקיר מעביר מתקף כפול מגוש חימר הנדבק אליו, החזרת אור לאחור מכפילה את העברת התנע ליחידת זמן: $P_{\mathrm{rad}} = (1 + R)I/c$ נותן $2I/c$ עבור $R = 1$ לעומת $I/c$ עבור $R = 0$!
+      - text: >-
+          **המשטח השחור הבולע (לוח ⁦A⁩)** מרגיש כוח גדול יותר, משום שהוא בולע את תנע האור ואילו המראה מחזירה את האור מבלי לבלוע אותו.
+        feedback: >-
+          החזרה מחייבת **היפוך** תנע הגל מ-$+p$ אל $-p$, כלומר שינוי תנע $|\Delta p| = 2p$ — **פי שניים** מן המתקף של בליעה בלבד ($|\Delta p| = p$)! זו הסיבה שמפרשי שמש אמיתיים עשויים כמראות מבריקות ולא כשחורים.
+        misconception: MC-mirror-same-pressure-as-absorber
+      - text: >-
+          שני הלוחות מרגישים את **אותו לחץ קרינה בדיוק** $I/c$, משום ששניהם קולטים את אותה עוצמת קרינה נכנסת $I$.
+        feedback: >-
+          שני הלוחות קולטים אותו שטף תנע נכנס $I/c$, **אך** המראה גם משגרת אלומה מוחזרת לאחור הנושאת שטף תנע $-I/c$! משימור התנע, המראה נרתעת בלחץ $P_{\mathrm{rad}} = I/c - (-I/c) = 2I/c$ — כפול מלחץ הבולע.
+        misconception: MC-mirror-same-pressure-as-absorber
+      - text: >-
+          המראה מרגישה כוח גדול **פי ארבעה** מן הבולע, משום שלחץ הקרינה יחסי ל-$(1 + R)^2$.
+        feedback: >-
+          לחץ הקרינה ליניארי ב-$(1 + R)$: $P_{\mathrm{rad}} = (1 + R)I/c$, לא ריבועי! הצבת $R = 1$ נותנת $2I/c$ — בדיוק **פי שניים** מ-$I/c$ של הבולע.
+
+  - id: Q-32.1-06
+    type: numeric
+    level: basic
+    objectives: [OBJ-32.1-4, OBJ-32.1-2]
+    prompt: >-
+      לגל אלקטרומגנטי מישורי מונוכרומטי בריק יש משרעת שדה חשמלי מרבית $E_0 = 600\,\mathrm{V\,m^{-1}}$. באמצעות $c = 3.00 \times 10^8\,\mathrm{m\,s^{-1}}$, מהי משרעת השדה המגנטי המרבית שלו $B_0$ (ב-$\mu\mathrm{T}$)?
+    answer: 2
+    unit: μT
+    tolerance: 0.03
+    correctFeedback: >-
+      מחוק פאראדיי עבור גל מישורי בריק, $B_0 = \dfrac{E_0}{c} = \dfrac{600\,\mathrm{V\,m^{-1}}}{3.00 \times 10^8\,\mathrm{m\,s^{-1}}} = 2.00 \times 10^{-6}\,\mathrm{T} = 2.00\,\mu\mathrm{T}$ (כ-$4\%$ מן השדה המגנטי הסטטי של כדור הארץ!).
+    wrongFeedback: >-
+      השתמשו בקשר המשרעות בגל מישורי בריק $B_0 = E_0/c$ והמירו מטסלה למיקרו-טסלה ($1\,\mathrm{T} = 10^6\,\mu\mathrm{T}$).
+    commonWrong:
+      - value: 1.41
+        feedback: >-
+          $1.41\,\mu\mathrm{T} = B_0/\sqrt{2}$ הוא שדה ה-⁦RMS⁩ המגנטי ולא המשרעת המרבית $B_0 = E_0/c = 2.00\,\mu\mathrm{T}$!
+      - value: 4
+        feedback: >-
+          $4.00\,\mu\mathrm{T} = 2E_0/c$ כפל בגורם $2$ מיותר! חלקו בפשטות את $E_0 = 600\,\mathrm{V\,m^{-1}}$ ב-$c = 3.00 \times 10^8\,\mathrm{m\,s^{-1}}$ לקבלת $2.00\,\mu\mathrm{T}$.
+      - value: 0.5
+        feedback: >-
+          $0.50$ הפך את היחס! חשבו $B_0 = E_0/c = 600/(3.00 \times 10^8) = 2.00\,\mu\mathrm{T}$.
+
+  - id: Q-32.1-07
+    type: numeric
+    level: basic
+    objectives: [OBJ-32.1-3, OBJ-32.1-4]
+    prompt: >-
+      לגל אלקטרומגנטי מישורי מונוכרומטי בריק יש משרעת שדה חשמלי מרבית $E_0 = 1000\,\mathrm{V\,m^{-1}}$. באמצעות $c = 2.998 \times 10^8\,\mathrm{m\,s^{-1}}$ ו-$\varepsilon_0 = 8.854 \times 10^{-12}\,\mathrm{F\,m^{-1}}$, חשבו את עוצמת הקרינה הממוצעת בזמן $I = \tfrac12 c\varepsilon_0 E_0^2$ (ב-$\mathrm{W\,m^{-2}}$).
+    answer: 1327
+    unit: W/m^2
+    tolerance: 0.03
+    correctFeedback: >-
+      הצבה ב-$I = \tfrac12 c\varepsilon_0 E_0^2$ מניבה $I = \tfrac12(2.998 \times 10^8)(8.854 \times 10^{-12})(1000)^2 = 1327\,\mathrm{W\,m^{-2}}$ — קרוב להפליא לקבוע השמש מחוץ לאטמוספירה ($1361\,\mathrm{W\,m^{-2}}$, התואם ל-$E_0 = 1013\,\mathrm{V\,m^{-1}}$)!
+    wrongFeedback: >-
+      חשבו $I = \tfrac12 c\varepsilon_0 E_0^2$ עם $E_0 = 1000\,\mathrm{V\,m^{-1}}$ — זכרו הן את הריבוע על $E_0$ והן את גורם המיצוע בזמן $\tfrac12$.
+    commonWrong:
+      - value: 2654
+        feedback: >-
+          $2654\,\mathrm{W\,m^{-2}} = c\varepsilon_0 E_0^2$ הוא שטף פוינטינג ה**רגעי המרבי** $S_{\max}$, בהשמטת זהות המיצוע בזמן $\langle\cos^2\rangle = \tfrac12$! חלוקה ב-$2$ נותנת $I = 1327\,\mathrm{W\,m^{-2}}$.
+      - value: 664
+        feedback: >-
+          $664\,\mathrm{W\,m^{-2}} = \tfrac14 c\varepsilon_0 E_0^2$ ספר רק את צפיפות האנרגיה החשמלית $u_E$ (ושכח ש-$u_B = u_E$ מכפיל את $u$ ל-$2u_E = \varepsilon_0 E^2$ לפני מיצוע $\langle\cos^2\rangle = \tfrac12$)! הכללת שני השדות נותנת $I = 1327\,\mathrm{W\,m^{-2}}$.
+        misconception: MC-magnetic-energy-negligible
+      - value: 1.33
+        feedback: >-
+          $1.33$ שכח להעלות את $E_0$ בריבוע ($\tfrac12 c\varepsilon_0 E_0$)! העלאת $E_0 = 1000\,\mathrm{V\,m^{-1}}$ בריבוע נותנת $I = 1327\,\mathrm{W\,m^{-2}}$.
+
+  - id: Q-32.1-08
+    type: mc
+    level: basic
+    qualitative: true
+    objectives: [OBJ-32.1-3]
+    prompt: >-
+      עבור גל מישורי מונוכרומטי $\mathbf{E}(z, t) = E_0\cos(kz - \omega t)\,\hat{\mathbf{x}}$, גודל שטף פוינטינג הרגעי הוא $|\mathbf{S}(z, t)| = c\varepsilon_0 E_0^2\cos^2(kz - \omega t)$. באיזו תדירות זוויתית פועם $|\mathbf{S}(z, t)|$, ומדוע פוטודיודה מדווחת על עוצמת קרינה יציבה $I = \tfrac12 c\varepsilon_0 E_0^2$?
+    choices:
+      - text: >-
+          $|\mathbf{S}|$ פועם בתדירות **$2\omega$** (כי $\cos^2\theta = \tfrac12[1 + \cos(2\theta)]$), ומכיוון שגלים אופטיים מתנודדים ב-$2f \sim 10^{15}\,\mathrm{Hz}$ — מהר לאין שיעור מזמן התגובה של כל גלאי — הגלאי ממצע על פני אינספור מחזורים ומחליף את $\cos^2$ בממוצעו המדויק $\tfrac12$.
+        correct: true
+        feedback: >-
+          נכון! הזהות הטריגונומטרית $\cos^2\theta = \tfrac12 + \tfrac12\cos(2\theta)$ מראה ששטף האנרגיה הרגעי פועם בין $0$ ל-$c\varepsilon_0 E_0^2$ בתדירות $2\omega$ (פעמיים במחזור גל). כל גלאי אופטי מבצע אינטגרציה על מיליוני מחזורים, מאפס את $\cos(2\theta)$ ומודד את הממוצע היציב $\tfrac12 c\varepsilon_0 E_0^2$!
+      - text: >-
+          $|\mathbf{S}|$ פועם בתדירות $\omega$ ונעשה שלילי בכל חצי מחזור, ולכן רק חצאי המחזור החיוביים מגיעים אל הגלאי.
+        feedback: >-
+          מכיוון ש-$\cos^2(kz - \omega t) \ge 0$ בכל מקום, $|\mathbf{S}|$ **לעולם** אינו נעשה שלילי — הוא פועם בצורה חלקה מ-$0$ אל $S_{\max}$ בתדירות **$2\omega$**, ומתמצע ל-$\tfrac12 S_{\max}$.
+      - text: >-
+          $|\mathbf{S}|$ כבר קבוע במדויק בזמן בכל נקודה במרחב, ולכן אין צורך כלל במיצוע בזמן.
+        feedback: >-
+          בגל מישורי מקוטב ליניארית, הן $\mathbf{E}$ והן $\mathbf{B}$ חוצים את האפס פעמיים בכל מחזור, כך ש-$|\mathbf{S}| \propto \cos^2(kz - \omega t)$ פועם ב-$2\omega$ בין $0$ ל-$2I$; רק הממוצע בזמן על פני מחזורים רבים יציב!
+      - text: >-
+          $|\mathbf{S}|$ פועם בתדירות $\omega/2$, והגורם $\tfrac12$ מופיע משום שהגלאי מתעלם מן האנרגיה המגנטית הזניחה של הגל.
+        feedback: >-
+          שני החצאים — החשמלי והמגנטי — תורמים במידה שווה ($u = u_E + u_B = 2u_E$)! הגורם $\tfrac12$ ב-$I = \tfrac12 c\varepsilon_0 E_0^2$ נובע אך ורק מזהות המיצוע $\langle\cos^2(kz - \omega t)\rangle = \tfrac12$, ו-$|\mathbf{S}|$ פועם בתדירות **$2\omega$**.
+        misconception: MC-magnetic-energy-negligible
+
+  - id: Q-32.1-09
+    type: twotier
+    level: mid
+    qualitative: true
+    objectives: [OBJ-32.1-2, OBJ-32.1-1]
+    prompt: >-
+      גל אלקטרומגנטי מישורי מונוכרומטי מתקדם בריק לאורך $+\hat{\mathbf{z}}$. בנקודה קבועה $z_0$ וברגע $t_0$, השדה החשמלי מגיע לשיאו $E(z_0, t_0) = E_0$. כיצד משתוות צפיפויות האנרגיה החשמלית והמגנטית המקומיות $u_E$ ו-$u_B$ ב-$(z_0, t_0)$, ומה קורה לשתיהן רבע מחזור מאוחר יותר ב-$t_0 + T/4$ (כאשר $E = 0$)?
+    choices:
+      - text: >-
+          ב-$t_0$ מתקיים $u_E = u_B = \tfrac12\varepsilon_0 E_0^2$ (שתיהן בשיא בו-זמנית); ב-$t_0 + T/4$ **שתיהן** צונחות ל-$0$ בו-זמנית — האנרגיה מוסעת קדימה באופן רציף על ידי $\mathbf{S} = c u\hat{\mathbf{z}}$ במקום להתנדנד מקומית מ-$u_E$ אל $u_B$.
+        correct: true
+        feedback: >-
+          נכון! בדיוק כמו $u_K$ ו-$u_P$ בגל מתקדם על מיתר (שיעור 10.1), $u_E$ ו-$u_B$ בגל אלקטרומגנטי מישורי מתקדם מגיעות לשיא יחד בשיאים/שפלים ומתאפסות יחד באפסים! האנרגיה שנעלמת מ-$z_0$ ב-$t_0 + T/4$ התקדמה הלאה לאורך $+\hat{\mathbf{z}}$ במהירות $c$.
+      - text: >-
+          ב-$t_0$, $u_E$ מרבית ואילו $u_B = 0$; רבע מחזור מאוחר יותר, $u_E = 0$ ואילו $u_B$ בשיא, בחילופין כמו אנרגיה קינטית ופוטנציאלית במתנד הרמוני.
+        feedback: >-
+          החלפה כזו בהפרש מופע של $90^\circ$ מתרחשת בגל **עומד** או במעגל ⁦LC⁩, **לא** בגל מישורי מתקדם! בגל מישורי מתקדם $\mathbf{E}$ ו-$\mathbf{B}$ במופע זהה, כך ש-$u_E = u_B$ בכל נקודה ורגע.
+      - text: >-
+          בשני הרגעים $u_E$ שולטת לחלוטין על $u_B$, משום ש-$B_0 = E_0/c$ זעיר בהשוואה ל-$E_0$.
+        feedback: >-
+          השוואת $\mathrm{V\,m^{-1}}$ ל-$\mathrm{T}$ מטעה! מכיוון ש-$u_B = B^2/(2\mu_0) = E^2/(2\mu_0 c^2) = \tfrac12\varepsilon_0 E^2 = u_E$, צפיפויות האנרגיה החשמלית והמגנטית **שוות זהותית** בכל $(z, t)$.
+        misconception: MC-magnetic-energy-negligible
+    reasonPrompt: >-
+      איזו תכונה של גל מישורי מתקדם בריק כופה $u_E(z, t) = u_B(z, t)$ זהותית בכל נקודה ורגע?
+    reasons:
+      - text: >-
+          חוק פאראדיי נועל את $\mathbf{B}(z, t) = [\hat{\mathbf{k}}\times\mathbf{E}(z, t)]/c$ **במופע זהה במדויק** ל-$\mathbf{E}(z, t)$ בכל מקום, כך ש-$B^2/(2\mu_0) = E^2/(2\mu_0 c^2) = \tfrac12\varepsilon_0 E^2$ נקודתית.
+        correct: true
+        feedback: >-
+          בדיוק! נעילת מופע זהה עם יחס משרעות $B/E = 1/c = \sqrt{\mu_0\varepsilon_0}$ מבטיחה $u_B(z, t) = u_E(z, t)$ בכל $(z, t)$!
+      - text: >-
+          חוק אמפר כופה על $\mathbf{B}$ לפגר אחר $\mathbf{E}$ ב-$90^\circ$ בכל גל אלקטרומגנטי בריק.
+        feedback: >-
+          בגל מישורי מתקדם יש **אפס** הפרש מופע בין $\mathbf{E}$ ל-$\mathbf{B}$ — שניהם נושאים אותו גורם $\cos(kz - \omega t)$!
+      - text: >-
+          חלוקה שווה של אנרגיה מתקיימת רק לאחר אינטגרציה על אורך גל שלם או מחזור שלם, ולעולם לא נקודתית.
+        feedback: >-
+          חלוקה שווה נקודתית $u_E(z, t) = u_B(z, t)$ היא **זהות מקומית מדויקת** עבור כל גל מישורי מתקדם בריק (ובכל תווך אחיד ושקוף)!
+
+  - id: Q-32.1-10
+    type: numeric
+    level: mid
+    objectives: [OBJ-32.1-4]
+    prompt: >-
+      מצביע לייזר ירוק בהספק $5.0\,\mathrm{mW}$ ממקד את מלוא הספקו באופן אחיד לכתם עגול ברדיוס $a = 0.50\,\mathrm{mm}$ ($5.0 \times 10^{-4}\,\mathrm{m}$). מהי עוצמת הקרינה $I$ של האלומה בתוך הכתם (ב-$\mathrm{kW\,m^{-2}}$)?
+    answer: 6.37
+    unit: kW/m^2
+    tolerance: 0.03
+    correctFeedback: >-
+      שטח הכתם העגול הוא $A = \pi a^2 = \pi(5.0 \times 10^{-4}\,\mathrm{m})^2 = 7.854 \times 10^{-7}\,\mathrm{m^2}$, ולכן $I = \dfrac{P}{A} = \dfrac{5.0 \times 10^{-3}\,\mathrm{W}}{7.854 \times 10^{-7}\,\mathrm{m^2}} = 6366\,\mathrm{W\,m^{-2}} = 6.37\,\mathrm{kW\,m^{-2}}$ — יותר מ**פי שישה** מאור השמש בצוהריים ($1.0\,\mathrm{kW\,m^{-2}}$) למטר רבוע!
+    wrongFeedback: >-
+      חלקו את הספק האלומה $P = 5.0 \times 10^{-3}\,\mathrm{W}$ בשטח הכתם העגול $A = \pi a^2$ (עם $a = 5.0 \times 10^{-4}\,\mathrm{m}$), ואז המירו מ-$\mathrm{W\,m^{-2}}$ ל-$\mathrm{kW\,m^{-2}}$.
+    commonWrong:
+      - value: 1.59
+        feedback: >-
+          $1.59\,\mathrm{kW\,m^{-2}}$ השתמש ב-$a = 1.0\,\mathrm{mm}$ (הקוטר!) במקום ברדיוס $a = 0.50\,\mathrm{mm}$, וניפח את השטח פי $4$! שימוש ב-$A = \pi(0.50\,\mathrm{mm})^2$ נותן $I = 6.37\,\mathrm{kW\,m^{-2}}$.
+      - value: 20
+        feedback: >-
+          $20\,\mathrm{kW\,m^{-2}} = P/a^2$ השמיט את הגורם $\pi$ בשטח העיגול $A = \pi a^2$! חלוקה ב-$\pi$ נותנת $6.37\,\mathrm{kW\,m^{-2}}$.
+      - value: 3.18
+        feedback: >-
+          $3.18\,\mathrm{kW\,m^{-2}}$ כפל את $P/A$ ב-$\tfrac12$! ההספק הנקוב של הלייזר ($5.0\,\mathrm{mW}$) הוא **כבר** ההספק הממוצע בזמן, ולכן פשוט חלקו $P$ ב-$A$ לקבלת $6.37\,\mathrm{kW\,m^{-2}}$.
+
+  - id: Q-32.1-11
+    type: multi
+    level: mid
+    qualitative: true
+    objectives: [OBJ-32.1-1, OBJ-32.1-2]
+    prompt: >-
+      התבוננו במשפט פוינטינג בריק חסר מקורות ($\mathbf{J} = \mathbf{0}$), $\dfrac{\partial u}{\partial t} + \nabla\cdot\mathbf{S} = 0$, כשהוא מיושם על גל מישורי מונוכרומטי $\mathbf{E} = E_0\cos(kz - \omega t)\,\hat{\mathbf{x}}$, $\mathbf{B} = (E_0/c)\cos(kz - \omega t)\,\hat{\mathbf{y}}$. אילו מן ההיגדים הבאים הם **נכונים**?
+    choices:
+      - text: >-
+          מהירות הסעת האנרגיה $v_E \equiv |\mathbf{S}|/u$ שווה ל-$c$ זהותית בכל נקודה ורגע (שבהם $u > 0$), מה שמאשר שאנרגיה אלקטרומגנטית רוכבת עם הגל במהירות האור.
+        correct: true
+        feedback: >-
+          נכון! מכיוון ש-$u = 2u_E = \varepsilon_0 E^2$ ו-$|\mathbf{S}| = EB/\mu_0 = E^2/(\mu_0 c) = c\varepsilon_0 E^2 = c u$, היחס $|\mathbf{S}|/u = c$ מתקיים נקודתית!
+      - text: >-
+          אינטגרציה של $\nabla\cdot\mathbf{S} = -\partial_t u$ על כל נפח סגור $V$ מראה שהשטף היוצא נטו $\oint_{\partial V} \mathbf{S}\cdot\mathrm{d}\mathbf{A}$ שווה לקצב הירידה $-\dfrac{\mathrm{d}}{\mathrm{d}t}\int_V u\,\mathrm{d}V$ של האנרגיה האלקטרומגנטית האגורה בתוך $V$.
+        correct: true
+        feedback: >-
+          נכון! לפי משפט הדיברגנץ, $\dfrac{\mathrm{d}}{\mathrm{d}t}\int_V u\,\mathrm{d}V = -\oint_{\partial V} \mathbf{S}\cdot\mathrm{d}\mathbf{A}$: אנרגיית השדה בתוך $V$ יכולה להשתנות רק באמצעות זרימה דרך משטח השפה $\partial V$ (כאשר $\mathbf{J} = \mathbf{0}$).
+      - text: >-
+          משוואת השימור המקומית $\partial_t u + \nabla\cdot\mathbf{S} = 0$ היא השדרוג האלקטרומגנטי התלת-ממדי הישיר של חוק השימור במיתר המתוח $\partial_t u + \partial_x P = 0$ משיעור 10.1.
+        correct: true
+        feedback: >-
+          נכון! שתיהן מבטאות שימור אנרגיה מקומי (״קצב השינוי של הצפיפות ועוד דיברגנץ השטף שווה אפס״), בהתאמה $u_E \leftrightarrow u_K$, $u_B \leftrightarrow u_P$ ו-$\mathbf{S} \leftrightarrow P$.
+      - text: >-
+          מכיוון ש-$B_0 = E_0/c$ זעיר מספרית, צפיפות האנרגיה הכוללת $u$ מקורבת בדיוק רב על ידי $u_E = \tfrac12\varepsilon_0 E^2$ בלבד, ו-$u_B$ תורמת פחות מ-$1\%$.
+        correct: false
+        feedback: >-
+          לא נכון! חלוקה שווה נקודתית נותנת $u_B = B^2/(2\mu_0) = \tfrac12\varepsilon_0 E^2 = u_E$ זהותית — השדה המגנטי נושא **בדיוק $50\%$** מאנרגיית הגל!
+        misconception: MC-magnetic-energy-negligible
+
+  - id: Q-32.1-12
+    type: rank
+    level: mid
+    qualitative: true
+    objectives: [OBJ-32.1-4, OBJ-32.1-3]
+    prompt: >-
+      ארבעה גלים אלקטרומגנטיים מישוריים מונוכרומטיים מתקדמים בתווכים שקופים לא-מגנטיים בעלי מקדם שבירה $n$ ובמשרעות השדה החשמלי המרביות $E_0$ הנתונות (ככפולות של שדה ייחוס $E_{\mathrm{ref}}$). באמצעות $I = \tfrac12 c\varepsilon_0 n E_0^2$, דרגו את ארבעת הגלים לפי עוצמת הקרינה שלהם $I$ מן ה**גדולה** ביותר אל ה**קטנה** ביותר, וצמדו בשוויון גלים בעלי אותה עוצמת קרינה בדיוק.
+    items:
+      - id: w1
+        label: >-
+          $E_0 = 2E_{\mathrm{ref}}$ בריק ($n = 1.0$)
+      - id: w2
+        label: >-
+          $E_0 = E_{\mathrm{ref}}$ בגרמניום בתת-אדום ($n = 4.0$)
+      - id: w3
+        label: >-
+          $E_0 = \sqrt{2}\,E_{\mathrm{ref}}$ במים ($n = 1.33$)
+      - id: w4
+        label: >-
+          $E_0 = E_{\mathrm{ref}}$ בזכוכית כתר ($n = 1.50$)
+    order:
+      - [w1, w2]
+      - w3
+      - w4
+    correctFeedback: >-
+      מדויק! השוואת $n E_0^2 / E_{\mathrm{ref}}^2$: ⁦w1⁩ נותן $1.0(2)^2 = 4.00$ ו-⁦w2⁩ נותן $4.0(1)^2 = 4.00$ (שוויון מדויק בראש — מקדם שבירה גדול פי $4$ מקזז מחצית ממשרעת השדה החשמלי!), אחריהם ⁦w3⁩ ($1.33 \times 2 = 2.66$) ו-⁦w4⁩ ($1.50 \times 1 = 1.50$).
+    wrongFeedback: >-
+      השוו את הגורם חסר הממד $n(E_0/E_{\mathrm{ref}})^2$ עבור כל גל — זכרו שעוצמת הקרינה ליניארית ב-$n$ ו**ריבועית** ב-$E_0$!
+
+  - id: Q-32.1-13
+    type: twotier
+    level: mid
+    qualitative: true
+    objectives: [OBJ-32.1-3, OBJ-32.1-4]
+    prompt: >-
+      שתי אלומות אור מונוכרומטיות זהות מספקות כל אחת עוצמת קרינה $I_1$ על גלאי כשהיא מאירה לבדה. בניסוי ⁦A⁩, שתי האלומות **קוהרנטיות** ומגיעות במופע זהה במדויק (אותו קיטוב, $\Delta\phi = 0$). בניסוי ⁦B⁩, שתי האלומות מגיעות ממקורות בלתי תלויים **לא-קוהרנטיים** שהפרש המופע שלהם $\Delta\phi(t)$ נסחף באקראי לאורך חלון האינטגרציה של הגלאי. איזו עוצמת קרינה כוללת רושם הגלאי בניסויים ⁦A⁩ ו-⁦B⁩?
+    choices:
+      - text: >-
+          ניסוי ⁦A⁩ (קוהרנטי, במופע זהה) רושם **$4I_1$**; ניסוי ⁦B⁩ (לא-קוהרנטי) רושם **$2I_1$**.
+        correct: true
+        feedback: >-
+          נכון! גלים קוהרנטיים במופע זהה מחברים משרעות ($E_0 \to 2E_0$) ומגדילים את עוצמת הקרינה פי $4$ אל $4I_1$; בגלים לא-קוהרנטיים איבר ההתאבכות הצולב מתמצע לאפס, ולכן **עוצמות הקרינה** פשוט מתחברות ל-$2I_1$!
+      - text: >-
+          שני הניסויים רושמים **$2I_1$**, משום שהכפלת משרעת השדה החשמלי מכפילה תמיד פי שניים את עוצמת הקרינה.
+        feedback: >-
+          הכפלת משרעת השדה של גל קוהרנטי $E_0 \to 2E_0$ **מגדילה פי ארבעה** את עוצמת הקרינה אל $4I_1$ (כי $I \propto E_0^2$)! רק חיבור **לא-קוהרנטי** נותן $2I_1$.
+        misconception: MC-amplitude-doubles-intensity
+      - text: >-
+          ניסוי ⁦A⁩ רושם **$2I_1$** וניסוי ⁦B⁩ רושם **$\sqrt{2}\,I_1$**.
+        feedback: >-
+          אלו יחסי **משרעת השדה** ($2E_0$ לעומת $\sqrt{2}\,E_0$), לא יחסי **עוצמת הקרינה**! העלאת שניהם בריבוע נותנת $4I_1$ (קוהרנטי) ו-$2I_1$ (לא-קוהרנטי).
+    reasonPrompt: >-
+      מדוע סופרפוזיציה קוהרנטית במופע זהה נותנת $4I_1$ ואילו סופרפוזיציה לא-קוהרנטית נותנת $2I_1$?
+    reasons:
+      - text: >-
+          שדות מתחברים ליניארית ($\mathbf{E} = \mathbf{E}_1 + \mathbf{E}_2$) ועוצמת הקרינה ריבועית: $I = I_1 + I_2 + 2\sqrt{I_1 I_2}\langle\cos\Delta\phi\rangle$. מופע קבוע $\Delta\phi = 0$ הופך את האיבר הצולב ל-$+2I_1$ (סה״כ $4I_1$), בעוד $\Delta\phi$ אקראי מאפס $\langle\cos\Delta\phi\rangle = 0$ (סה״כ $2I_1$).
+        correct: true
+        feedback: >-
+          בדיוק! שימו לב שזו בדיוק הבחנת מודול 00 בין חיבור קוהרנטי ($N$) לחיבור במופעים אקראיים ($\sqrt{N}$) כשהיא מתורגמת ישירות ליחידות אנרגיה ($N^2$ לעומת $N$), והיא מניעה כל נוסחת התאבכות בפרקים ⁦20–30⁩!
+      - text: >-
+          אלומות קוהרנטיות נעות מהר פי שניים מאלומות לא-קוהרנטיות, וכך מכפילות את קצב הגעת האנרגיה.
+        feedback: >-
+          הן גלים קוהרנטיים והן לא-קוהרנטיים בריק נעים באותה מהירות $c$ בדיוק! הגורם $2$ הנוסף בניסוי ⁦A⁩ נובע מהתאבכות בונה (הכפלת משרעת השדה הכוללת, ומכאן הגדלת $E^2$ פי $4$).
+      - text: >-
+          אלומות לא-קוהרנטיות מאבדות מחצית מן האנרגיה שלהן לשדות מגנטיים לפני ההגעה לגלאי.
+        feedback: >-
+          כל גל מישורי — קוהרנטי או לא-קוהרנטי — חולק את האנרגיה שלו ⁦50–50⁩ בין $\mathbf{E}$ ל-$\mathbf{B}$ ללא כל איבוד! ההבדל בין $4I_1$ ל-$2I_1$ הוא אך ורק איבר ההתאבכות הצולב $2\sqrt{I_1 I_2}\langle\cos\Delta\phi\rangle$.
+
+  - id: Q-32.1-14
+    type: numeric
+    level: mid
+    objectives: [OBJ-32.1-5]
+    prompt: >-
+      אור שמש בצוהריים בעוצמת קרינה $I = 1000\,\mathrm{W\,m^{-2}}$ פוגע בניצב בכף ידכם הפתוחה ששטחה $A = 90\,\mathrm{cm^2} = 9.0 \times 10^{-3}\,\mathrm{m^2}$. בהנחת עור כבולע מושלם ($R = 0$) ולקיחת $c = 3.00 \times 10^8\,\mathrm{m\,s^{-1}}$, מהו כוח לחץ הקרינה $F$ שמפעיל אור השמש על כף היד (ב-$\mathrm{nN}$)?
+    answer: 30
+    unit: nN
+    tolerance: 0.03
+    correctFeedback: >-
+      עבור בולע מושלם ($R = 0$), $P_{\mathrm{rad}} = \dfrac{I}{c} = \dfrac{1000\,\mathrm{W\,m^{-2}}}{3.00 \times 10^8\,\mathrm{m\,s^{-1}}} = 3.33 \times 10^{-6}\,\mathrm{Pa}$, ולכן $F = P_{\mathrm{rad}} A = (3.33 \times 10^{-6}\,\mathrm{Pa})(9.0 \times 10^{-3}\,\mathrm{m^2}) = 3.00 \times 10^{-8}\,\mathrm{N} = 30.0\,\mathrm{nN}$ — עדין כמשקל גרגר אבק יחיד, וזו הסיבה שלעולם אינכם מרגישים את אור השמש דוחף את ידכם!
+    wrongFeedback: >-
+      חשבו $F = P_{\mathrm{rad}} A = \dfrac{I A}{c}$ עבור בולע מושלם ($R = 0$), המירו $90\,\mathrm{cm^2} = 9.0 \times 10^{-3}\,\mathrm{m^2}$ ובטאו את הכוח בננו-ניוטונים ($1\,\mathrm{N} = 10^9\,\mathrm{nN}$).
+    commonWrong:
+      - value: 60
+        feedback: >-
+          $60\,\mathrm{nN} = 2IA/c$ השתמש בנוסחת ה**מראה** המושלמת ($R = 1$) במקום בנוסחת ה**בולע** המושלם ($R = 0$)! חלוקה ב-$2$ נותנת $30.0\,\mathrm{nN}$.
+      - value: 3.33
+        feedback: >-
+          $3.33$ הוא **לחץ** הקרינה ב-$\mu\mathrm{Pa}$ ($I/c$), לפני כפל בשטח כף היד $A = 9.0 \times 10^{-3}\,\mathrm{m^2}$! הכפל נותן $F = 30.0\,\mathrm{nN}$.
+      - value: 300000
+        feedback: >-
+          $300{,}000\,\mathrm{nN}$ שכח להמיר מ-$\mathrm{cm^2}$ ל-$\mathrm{m^2}$ ($1\,\mathrm{cm^2} = 10^{-4}\,\mathrm{m^2}$)! המרת $90\,\mathrm{cm^2} = 9.0 \times 10^{-3}\,\mathrm{m^2}$ מניבה $30.0\,\mathrm{nN}$.
+
+  - id: Q-32.1-15
+    type: numeric
+    level: mid
+    objectives: [OBJ-32.1-4]
+    prompt: >-
+      אלומת לייזר מונוכרומטית בריק נושאת עוצמת קרינה $I = 1000\,\mathrm{W\,m^{-2}}$ ($E_{0,\mathrm{vac}} = 868\,\mathrm{V\,m^{-1}}$) ונכנסת לגוש זכוכית צור שקופה ($n = 1.60$) בפגיעה ניצבת דרך ציפוי אנטי-החזרה כך ש-$100\%$ מעוצמת הקרינה מועברת ($I_{\mathrm{glass}} = 1000\,\mathrm{W\,m^{-2}}$). באמצעות $I = \tfrac12 c\varepsilon_0 n E_0^2$ ($c = 2.998 \times 10^8\,\mathrm{m\,s^{-1}}$, $\varepsilon_0 = 8.854 \times 10^{-12}\,\mathrm{F\,m^{-1}}$), מהי משרעת השדה החשמלי $E_0$ בתוך הזכוכית (ב-$\mathrm{V\,m^{-1}}$)?
+    answer: 686
+    unit: V/m
+    tolerance: 0.03
+    correctFeedback: >-
+      חילוץ $E_0$ מתוך $I = \tfrac12 c\varepsilon_0 n E_0^2$ נותן $E_{0,\mathrm{glass}} = \sqrt{\dfrac{2I}{c\varepsilon_0 n}} = \dfrac{E_{0,\mathrm{vac}}}{\sqrt{n}} = \dfrac{868\,\mathrm{V\,m^{-1}}}{\sqrt{1.60}} = \dfrac{868}{1.265} = 686\,\mathrm{V\,m^{-1}}$! בו בזמן $B_0 = n E_0/c$ גדל פי $\sqrt{n}$, כך ש-$\tfrac12 E_0 B_0/\mu_0 = I$ נשמרת במדויק!
+    wrongFeedback: >-
+      השתמשו בקשר עוצמת הקרינה בתווך שקוף $I = \tfrac12 c\varepsilon_0 n E_0^2$, שממנו מתקבל ב-$I$ קבועה $E_0 = E_{0,\mathrm{vac}}/\sqrt{n}$.
+    commonWrong:
+      - value: 868
+        feedback: >-
+          $868\,\mathrm{V\,m^{-1}}$ השתמש בנוסחת ה**ריק** $I = \tfrac12 c\varepsilon_0 E_0^2$ ושכח את מקדם השבירה $n = 1.60$! חלוקה ב-$\sqrt{1.60} = 1.265$ נותנת $686\,\mathrm{V\,m^{-1}}$.
+      - value: 543
+        feedback: >-
+          $543\,\mathrm{V\,m^{-1}} = 868/1.60$ חילק ב-$n$ במקום ב-$\sqrt{n}$! מכיוון ש-$I \propto n E_0^2$, עוצמה קבועה נותנת $E_0 \propto n^{-1/2} \implies 868/\sqrt{1.60} = 686\,\mathrm{V\,m^{-1}}$.
+      - value: 1098
+        feedback: >-
+          $1098\,\mathrm{V\,m^{-1}} = 868\sqrt{1.60}$ כפל ב-$\sqrt{n}$ במקום לחלק! בתוך תווך בעל מקדם שבירה גבוה יותר, $E_0$ **קטן** יותר ($686\,\mathrm{V\,m^{-1}}$) בעוד $B_0$ גדול יותר פי $\sqrt{n}$.
+
+  - id: Q-32.1-16
+    type: numeric
+    level: bagrut
+    objectives: [OBJ-32.1-5]
+    prompt: >-
+      לוויין זעיר שמסתו $5.0\,\mathrm{kg}$ פורש מפרש שמש שטוח בשטח $A = 32\,\mathrm{m^2}$ בעל החזרת משטח $R = 0.85$, הפונה חזיתית אל השמש במרחק $1\,\mathrm{AU}$ שבו קבוע השמש הוא $I = 1361\,\mathrm{W\,m^{-2}}$. באמצעות $P_{\mathrm{rad}} = (1 + R)I/c$ ($c = 2.998 \times 10^8\,\mathrm{m\,s^{-1}}$), מהו כוח לחץ הקרינה $F$ הפועל על המפרש (ב-$\mathrm{mN}$)?
+    answer: 0.269
+    unit: mN
+    tolerance: 0.03
+    correctFeedback: >-
+      עם $R = 0.85$, מתקיים $P_{\mathrm{rad}} = \dfrac{(1 + 0.85)(1361\,\mathrm{W\,m^{-2}})}{2.998 \times 10^8\,\mathrm{m\,s^{-1}}} = 8.40 \times 10^{-6}\,\mathrm{Pa}$, המניב $F = P_{\mathrm{rad}} A = (8.40 \times 10^{-6}\,\mathrm{Pa})(32\,\mathrm{m^2}) = 2.69 \times 10^{-4}\,\mathrm{N} = 0.269\,\mathrm{mN}$!
+    wrongFeedback: >-
+      חשבו $F = \dfrac{(1 + R)I A}{c}$ עם $R = 0.85$, $I = 1361\,\mathrm{W\,m^{-2}}$, $A = 32\,\mathrm{m^2}$ ו-$c = 2.998 \times 10^8\,\mathrm{m\,s^{-1}}$, ואז המירו מניוטונים למילי-ניוטונים ($1\,\mathrm{N} = 10^3\,\mathrm{mN}$).
+    commonWrong:
+      - value: 0.145
+        feedback: >-
+          $0.145\,\mathrm{mN} = IA/c$ השתמש בנוסחת הבולע הטהור ($R = 0$), והתעלם מרתע התנע של $85\%$ מן האור המוחזר! כפל ב-$1 + R = 1.85$ נותן $0.269\,\mathrm{mN}$.
+        misconception: MC-mirror-same-pressure-as-absorber
+      - value: 0.291
+        feedback: >-
+          $0.291\,\mathrm{mN} = 2IA/c$ הניח מראה מושלמת ב-$100\%$ ($R = 1.00$) במקום $R = 0.85$! שימוש ב-$1 + R = 1.85$ נותן $0.269\,\mathrm{mN}$.
+      - value: 0.123
+        feedback: >-
+          $0.123\,\mathrm{mN} = R I A/c$ שכח את ה-$1$ ב-$(1 + R)$ — תנע האלומה הנכנסת מועבר **עוד לפני** תוספת הרתע מן ההחזרה! שימוש ב-$1 + R = 1.85$ נותן $0.269\,\mathrm{mN}$.
+
+  - id: Q-32.1-17
+    type: numeric
+    level: bagrut
+    objectives: [OBJ-32.1-1, OBJ-32.1-4]
+    prompt: >-
+      משדר רדיו איזוטרופי מקרין הספק ממוצע כולל $P_{\mathrm{src}} = 4\pi \times 10^3\,\mathrm{W} \approx 12.57\,\mathrm{kW}$ באופן אחיד לכל הכיוונים בריק. משימור שטף פוינטינג דרך כדור ברדיוס $r$, מתקיים $I(r) = P_{\mathrm{src}}/(4\pi r^2)$. באמצעות $c = 2.998 \times 10^8\,\mathrm{m\,s^{-1}}$ ו-$\varepsilon_0 = 8.854 \times 10^{-12}\,\mathrm{F\,m^{-1}}$, מהי משרעת השדה החשמלי המרבית $E_0$ (ב-$\mathrm{V\,m^{-1}}$) במקלט הנמצא במרחק $r = 100\,\mathrm{m}$?
+    answer: 8.68
+    unit: V/m
+    tolerance: 0.03
+    correctFeedback: >-
+      תחילה מוצאים את עוצמת הקרינה ב-$r = 100\,\mathrm{m}$: $I = \dfrac{4\pi \times 10^3\,\mathrm{W}}{4\pi(100\,\mathrm{m})^2} = 0.100\,\mathrm{W\,m^{-2}}$. אז $E_0 = \sqrt{\dfrac{2I}{c\varepsilon_0}} = \sqrt{\dfrac{0.200}{2.654 \times 10^{-3}}} = 8.68\,\mathrm{V\,m^{-1}}$ — בדיוק קטן פי $100$ מ-$868\,\mathrm{V\,m^{-1}}$ של אור השמש בצוהריים משום ש-$I$ קטנה פי $10^4$!
+    wrongFeedback: >-
+      חשבו $I(r) = P_{\mathrm{src}}/(4\pi r^2)$ ב-$r = 100\,\mathrm{m}$, ואז הפכו את $I = \tfrac12 c\varepsilon_0 E_0^2$ לקבלת $E_0 = \sqrt{2I/(c\varepsilon_0)}$.
+    commonWrong:
+      - value: 6.14
+        feedback: >-
+          $6.14\,\mathrm{V\,m^{-1}} = \sqrt{I/(c\varepsilon_0)}$ השמיט את הגורם $2$ בתוך השורש (ונתן את $E_{\mathrm{rms}}$ במקום את המשרעת המרבית $E_0 = 8.68\,\mathrm{V\,m^{-1}}$)!
+      - value: 0.868
+        feedback: >-
+          $0.868\,\mathrm{V\,m^{-1}}$ הקטין את $E_0$ יותר מדי פי $10$ — זכרו ש-$I \propto E_0^2$, ולכן הקטנת $I$ פי $10^4$ מ-$1000$ ל-$0.100\,\mathrm{W\,m^{-2}}$ מקטינה את $E_0$ רק פי $\sqrt{10^4} = 100$ (מ-$868$ ל-$8.68\,\mathrm{V\,m^{-1}}$)!
+        misconception: MC-amplitude-doubles-intensity
+      - value: 30.8
+        feedback: >-
+          $30.8\,\mathrm{V\,m^{-1}}$ שכח את $4\pi$ בשטח פני הכדור $4\pi r^2$, וניפח את $I$ פי $4\pi$ ואת $E_0$ פי $\sqrt{4\pi} = 3.545$! חלוקה ב-$4\pi r^2$ נותנת $E_0 = 8.68\,\mathrm{V\,m^{-1}}$.
+
+  - id: Q-32.1-18
+    type: mc
+    level: bagrut
+    qualitative: true
+    objectives: [OBJ-32.1-1]
+    prompt: >-
+      נגד נחושת גלילי ישר נושא זרם ישר (⁦DC⁩) קבוע $I$ המונע על ידי סוללה: בתוך התיל ועל שפתו שוררים שדה חשמלי צירי קבוע $\mathbf{E}$ בכיוון הזרם ושדה מגנטי משיקי קבוע $\mathbf{B}$ המקיף את התיל ($\partial_t u = 0$). לפי משפט פוינטינג עם מקורות, $\partial_t u + \nabla\cdot\mathbf{S} = -\mathbf{J}\cdot\mathbf{E}$, לאיזה כיוון מצביע $\mathbf{S} = (\mathbf{E}\times\mathbf{B})/\mu_0$ על השפה החיצונית של התיל, ומה משמעות הדבר פיזיקלית?
+    choices:
+      - text: >-
+          $\mathbf{S}$ מצביע **רדיאלית פנימה** מן המרחב הריק שסביב התיל אל תוך המתכת, עם שטף נכנס כולל $-\oint \mathbf{S}\cdot\mathrm{d}\mathbf{A} = I^2 R = VI$ — הוכחה שההספק החשמלי זורם דרך השדות שמחוץ לתיל ונכנס לנגד מן הצד כדי להפוך לחום ג׳ול.
+        correct: true
+        feedback: >-
+          נכון! עם $\mathbf{E} \parallel +\hat{\mathbf{z}}$ ו-$\mathbf{B} \parallel +\hat{\boldsymbol{\phi}}$, המכפלה הווקטורית $\hat{\mathbf{z}}\times\hat{\boldsymbol{\phi}} = -\hat{\mathbf{r}}$ מצביעה **פנימה** במדויק! אינטגרציה על מעטפת הגליל נותנת $|\mathbf{S}|(2\pi a\ell) = (V/\ell)[\mu_0 I/(2\pi a)](2\pi a\ell)/\mu_0 = VI = I^2 R$ — ניצחון מפורסם של תמונת השדות של מקסוול!
+      - text: >-
+          $\mathbf{S}$ מצביע צירית לאורך התיל בכיוון הזרם $I$, משום שהאנרגיה החשמלית נדחפת קדימה בתוך המתכת על ידי אלקטרוני ההולכה הנסחפים.
+        feedback: >-
+          מכיוון ש-$\mathbf{E}$ מצביע צירית לאורך התיל, $\mathbf{S} = (\mathbf{E}\times\mathbf{B})/\mu_0$ **מאונך** במדויק ל-$\mathbf{E}$ — יש לו רכיב צירי אפס על פני הנגד! האנרגיה נכנסת בפועל **רדיאלית פנימה** מן השדות שסביבו!
+      - text: >-
+          $\mathbf{S}$ שווה לאפס זהותית בכל מקום עבור זרמים ישרים קבועים, משום שווקטור פוינטינג חל רק על גלים אלקטרומגנטיים מתנודדים.
+        feedback: >-
+          משפט פוינטינג $\partial_t u + \nabla\cdot\mathbf{S} = -\mathbf{J}\cdot\mathbf{E}$ תקף ל**כל** השדות האלקטרומגנטיים, סטטיים או דינמיים! בכל מקום שבו קיימים שדות $\mathbf{E}$ ו-$\mathbf{B}$ מוצלבים — אפילו במעגל ⁦DC⁩ — מתקיים $\mathbf{S} = (\mathbf{E}\times\mathbf{B})/\mu_0 \ne \mathbf{0}$ הנושא הספק ממשי!
+      - text: >-
+          $\mathbf{S}$ מצביע רדיאלית החוצה מן התיל אל המרחב, ונושא חום ג׳ול הרחק כקרינה אלקטרומגנטית.
+        feedback: >-
+          בדקו את כלל יד ימין: $\mathbf{E}$ לאורך $+\hat{\mathbf{z}}$ במכפלה וקטורית עם $\mathbf{B}$ לאורך $+\hat{\boldsymbol{\phi}}$ נותן $-\hat{\mathbf{r}}$ (**פנימה**, לא החוצה)! אנרגיה אלקטרומגנטית זורמת **אל תוך** הנגד כדי לספק את הספק חום ג׳ול $I^2 R$.
+
+  - id: Q-32.1-19
+    type: numeric
+    level: bagrut
+    objectives: [OBJ-32.1-5]
+    prompt: >-
+      מפרש שמש מחזיר מושלם ($R = 1$) ששטחו $A = 32\,\mathrm{m^2}$ נמצא במרחק $1\,\mathrm{AU}$ ($I = 1361\,\mathrm{W\,m^{-2}}$) ומוטה כך שהאנך למשטחו $\hat{\mathbf{n}}$ יוצר זווית $\theta = 30^\circ$ עם כיוון התקדמות אור השמש $\hat{\mathbf{k}}$. מכיוון שהיטל שטח החתך קטן פי $\cos\theta$ וגם שינוי התנע הניצב בכל החזרה קטן פי $\cos\theta$, לחץ הקרינה הניצב הוא $P_n(\theta) = \dfrac{2I}{c}\cos^2\theta$. בלקיחת $c = 2.998 \times 10^8\,\mathrm{m\,s^{-1}}$, מהו הכוח הניצב $F_n$ על המפרש המוטה (ב-$\mathrm{mN}$)?
+    answer: 0.218
+    unit: mN
+    tolerance: 0.03
+    correctFeedback: >-
+      בפגיעה חזיתית ($R = 1, \theta = 0^\circ$), המפרש מרגיש $F_0 = \dfrac{2IA}{c} = \dfrac{2(1361)(32)}{2.998 \times 10^8} = 0.2906\,\mathrm{mN}$. הטיה בזווית $\theta = 30^\circ$ כופלת את הכוח הניצב ב-$\cos^2(30^\circ) = 3/4 = 0.750$, ונותנת $F_n = 0.2906 \times 0.750 = 0.218\,\mathrm{mN}$!
+    wrongFeedback: >-
+      חשבו $F_n = \dfrac{2IA}{c}\cos^2\theta$ עם $I = 1361\,\mathrm{W\,m^{-2}}$, $A = 32\,\mathrm{m^2}$, $c = 2.998 \times 10^8\,\mathrm{m\,s^{-1}}$ ו-$\cos^2(30^\circ) = 0.750$, ואז המירו ל-$\mathrm{mN}$.
+    commonWrong:
+      - value: 0.252
+        feedback: >-
+          $0.252\,\mathrm{mN} = F_0\cos(30^\circ)$ כלל רק גורם **אחד** של $\cos\theta$! ההטיה מקטינה הן את שטח האלומה הנקלט ($\cos\theta$) **והן** את היפוך התנע הניצב ($\cos\theta$), מה שנותן $\cos^2(30^\circ) = 0.750$ ו-$F_n = 0.218\,\mathrm{mN}$.
+      - value: 0.109
+        feedback: >-
+          $0.109\,\mathrm{mN} = (IA/c)\cos^2(30^\circ)$ השתמש בנוסחת הבולע ($R = 0$) במקום בנוסחת המראה המושלמת ($R = 1$, גורם $2$)! כפל ב-$2$ נותן $0.218\,\mathrm{mN}$.
+        misconception: MC-mirror-same-pressure-as-absorber
+      - value: 0.291
+        feedback: >-
+          $0.291\,\mathrm{mN} = 2IA/c$ הוא הכוח החזיתי ($\theta = 0^\circ$), תוך התעלמות מההטיה של $30^\circ$! כפל ב-$\cos^2(30^\circ) = 0.750$ מניב $0.218\,\mathrm{mN}$.
+
+  - id: Q-32.1-20
+    type: multi
+    level: bagrut
+    qualitative: true
+    objectives: [OBJ-32.1-3, OBJ-32.1-5]
+    prompt: >-
+      כיתת פיזיקה מסכמת ארבע מסקנות מרכזיות ממאזן האנרגיה והתנע האלקטרומגנטיים. אילו מן ההיגדים הבאים הם **נכונים**?
+    choices:
+      - text: >-
+          מכיוון שעוצמת קרינה היא הספק ליחידת **שטח**, מצביע לייזר של $5\,\mathrm{mW}$ הממוקד לכתם בקוטר $1\,\mathrm{mm}$ מספק כ-$6.4\,\mathrm{kW\,m^{-2}}$ — יותר מפי שישה מאור השמש בצוהריים (כ-$1.0\,\mathrm{kW\,m^{-2}}$), מה שמסביר מדוע אפילו מצביע כיס עלול לפגוע ברשתית העין.
+        correct: true
+        feedback: >-
+          נכון! ריכוז של $5\,\mathrm{mW}$ לתוך $A = \pi(0.5\,\mathrm{mm})^2 = 7.85 \times 10^{-7}\,\mathrm{m^2}$ מפיק $I = 6.37\,\mathrm{kW\,m^{-2}}$, בהיר יותר למטר רבוע מן השמש בצוהריים!
+      - text: >-
+          מיצוע $\cos^2(\omega t)$ על פני חלון סופי $T_w$ המכיל $N_{\mathrm{cyc}}$ מחזורי גל סוטה מ-$\tfrac12$ במעטפת שגיאה הדועכת כ-$1/(8\pi N_{\mathrm{cyc}}) \propto 1/N_{\mathrm{cyc}}$, והופך למדויק בגבול האופטי $N_{\mathrm{cyc}} \to \infty$.
+        correct: true
+        feedback: >-
+          נכון! אינטגרציה ישירה נותנת $\dfrac{1}{T_w}\int_0^{T_w}\cos^2(\omega t)\,\mathrm{d}t = \dfrac{1}{2} + \dfrac{\sin(2\omega T_w)}{4\omega T_w}$, שסטייתה מ-$\tfrac12$ קטנה כ-$1/N_{\mathrm{cyc}}$.
+      - text: >-
+          כל נוסחת עוצמת קרינה בהתאבכות ובעקיפה בקורס (פרקים ⁦20–30⁩ ואילך) מחשבת ריבוע שדה ממוצע בזמן $\langle |\mathbf{E}_{\mathrm{tot}}|^2\rangle$, ולכן $\langle\cos^2\rangle = \tfrac12$ היא המקור האוניברסלי לגורם $\tfrac12$ לרוחב כל האופטיקה הגלית.
+        correct: true
+        feedback: >-
+          נכון! זו הסיבה ששיעור 32.1 מכנה את $\langle\cos^2\rangle = \tfrac12$ **זהות העבודה המרכזית** — היא מלווה כל נוסחת עוצמה מפרק 20 ועד סוף הקורס.
+      - text: >-
+          רדיומטר קרוקס שולחני (בעל כנפיים שחורות וכסופות בתוך נורת זכוכית בריק חלקי) מוכיח שמראות חשות לחץ קרינה קטן יותר מבולעים שחורים משום שהצדדים השחורים נדחפים לאחור.
+        correct: false
+        feedback: >-
+          לא נכון! רדיומטר קרוקס מסתובב למעשה בכיוון ה**הפוך** ללחץ קרינה בגלל זחילה תרמית של שרידי הגז בקצות הכנפיים השחורות החמות! בריק אולטרה-גבוה אמיתי, הצדדים ה**כסופים** נסוגים משום ש-$P_{\mathrm{mir}} = 2I/c = 2 P_{\mathrm{abs}}$!
+        misconception: MC-mirror-same-pressure-as-absorber

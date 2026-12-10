@@ -1,47 +1,36 @@
-# Terms introduced in lesson 14.1 (Maxwell's equations and electromagnetic waves).
-- id: electromagnetic-wave
-  term: { en: electromagnetic wave, he: גל אלקטרומגנטי }
+# Terms introduced in lesson 14.1 (dispersion: how media sort waves).
+# Note: dispersion-relation (7.1) is already deposited and cited here.
+- id: dispersion
+  term: { en: dispersion, he: נפיצה }
+  reject: ['דיספרסיה']
   definition:
-    en: 'A self-sustaining oscillation of coupled electric and magnetic fields $\mathbf{E}$ and $\mathbf{B}$ solving Maxwell''s vacuum wave equation at $c = 1/\sqrt{\mu_0\varepsilon_0}$ with no material medium required.'
-    he: 'תנודה מתמשכת מאליה של שדות חשמלי ומגנטי מצומדים $\mathbf{E}$ ו-$\mathbf{B}$ הפותרת את משוואת הגלים של מקסוול בריק במהירות $c = 1/\sqrt{\mu_0\varepsilon_0}$ ללא צורך בתווך חומרי.'
+    en: 'Dependence of wave phase velocity $v_{\mathrm{p}} = \omega(k)/k$ on wavenumber $k$, causing different spectral components of a pulse to travel at different speeds and sort out in space without dissipating energy.'
+    he: 'תלות של מהירות הפאזה $v_{\mathrm{p}} = \omega(k)/k$ במספר הגל $k$, הגורמת לרכיבים ספקטרליים שונים של פולס לנוע במהירויות שונות ולהתמיין במרחב מבלי לאבד אנרגיה.'
   lesson: '14.1'
-- id: plane-wave
-  term: { en: plane wave, he: גל מישורי }
+- id: group-velocity-dispersion
+  term: { en: group-velocity dispersion, he: נפיצת מהירות חבורה }
+  symbol: '\omega''''(k_0)'
   definition:
-    en: 'An idealized 3-D wave $\mathbf{E}(\mathbf{r},t) = \Real[\mathbf{E}_0 e^{\ii(\mathbf{k}\cdot\mathbf{r} - \omega t)}]$ whose field values are uniform across every infinite plane perpendicular to $\mathbf{k}$ — filling all space, never confined to one line.'
-    he: 'גל תלת-ממדי אידיאלי $\mathbf{E}(\mathbf{r},t) = \Real[\mathbf{E}_0 e^{\ii(\mathbf{k}\cdot\mathbf{r} - \omega t)}]$ שערכי השדה שלו אחידים בכל מישור אינסופי המאונך ל-$\mathbf{k}$ — ממלא את כל המרחב ואינו מוגבל לקו אחד.'
+    en: 'The curvature $\omega''''(k_0) = \mathrm{d}v_{\mathrm{g}}/\mathrm{d}k$ of the dispersion curve, governing how rapidly a wave packet broadens and acquires a frequency chirp ($\tau = 2\sigma_0^2/|\omega''''(k_0)|$).'
+    he: 'העקמומיות $\omega''''(k_0) = \mathrm{d}v_{\mathrm{g}}/\mathrm{d}k$ של עקומת הנפיצה, הקובעת באיזו מהירות חבילת גלים מתרחבת ורוכשת צ׳ירפ תדירות ($\tau = 2\sigma_0^2/|\omega''''(k_0)|$).'
   lesson: '14.1'
-- id: wavefront
-  term: { en: wavefront, he: חזית גל }
+- id: chirp
+  term: { en: chirp, he: צ׳ירפ }
   definition:
-    en: 'A surface of constant wave phase ($\mathbf{k}\cdot\mathbf{r} - \omega t = \mathrm{const}$ for a plane wave), everywhere perpendicular to the propagation direction $\hat{\mathbf{k}}$ in an isotropic medium and advancing at the phase velocity.'
-    he: 'משטח שווה-פאזה של גל ($\mathbf{k}\cdot\mathbf{r} - \omega t = \mathrm{const}$ בגל מישורי), המאונך בכל נקודה לכיוון ההתקדמות $\hat{\mathbf{k}}$ בתווך איזוטרופי ומתקדם במהירות הפאזה.'
+    en: 'A sweep of local spatial or temporal frequency across a dispersed pulse — fast components leading at the front and slow components trailing at the rear — produced by quadratic spectral phase.'
+    he: 'השתנות רציפה של התדירות המרחבית או הזמנית המקומית לאורך פולס שעבר נפיצה — רכיבים מהירים בחזית ואיטיים בזנב — הנוצרת מפאזה ספקטרלית ריבועית.'
   lesson: '14.1'
-- id: wave-vector
-  term: { en: wave vector, he: וקטור גל }
-  symbol: '\mathbf{k}'
+- id: dispersion-time
+  term: { en: dispersion time, he: זמן נפיצה }
+  symbol: '\tau'
   definition:
-    en: 'The 3-D vector $\mathbf{k} = (2\pi/\lambda)\hat{\mathbf{k}}$ pointing perpendicular to the wavefronts in the direction of phase propagation, with magnitude equal to the wavenumber $k = 2\pi/\lambda$.'
-    he: 'הווקטור התלת-ממדי $\mathbf{k} = (2\pi/\lambda)\hat{\mathbf{k}}$ המצביע במאונך לחזיתות הגל בכיוון התקדמות הפאזה, וגודלו שווה למספר הגל $k = 2\pi/\lambda$.'
+    en: 'The characteristic time $\tau = 2\sigma_0^2 / |\omega''''(k_0)|$ in which a Gaussian packet of initial RMS intensity width $\sigma_0$ broadens by $\sqrt{2}$; halving $\sigma_0$ shortens $\tau$ by a factor of four.'
+    he: 'הזמן האופייני $\tau = 2\sigma_0^2 / |\omega''''(k_0)|$ שבו חבילה גאוסית בעלת רוחב עוצמה התחלתי $\sigma_0$ מתרחבת פי $\sqrt{2}$; הקטנת $\sigma_0$ בחצי מקצרת את $\tau$ פי ארבעה.'
   lesson: '14.1'
-- id: transversality
-  term: { en: transversality, he: רוחביות }
+- id: spectral-propagator
+  term: { en: spectral propagator, he: אופרטור קידום ספקטרלי }
+  symbol: 'e^{-\ii\omega(k)t}'
   definition:
-    en: 'The geometric property $\mathbf{k}\cdot\mathbf{E}_0 = 0$ and $\mathbf{k}\cdot\mathbf{B}_0 = 0$ forced by Gauss''s laws in source-free vacuum, forbidding longitudinal plane electromagnetic waves.'
-    he: 'התכונה הגאומטרית $\mathbf{k}\cdot\mathbf{E}_0 = 0$ ו-$\mathbf{k}\cdot\mathbf{B}_0 = 0$ המוכתבת על ידי חוקי גאוס בריק חופשי ממקורות, האוסרת על קיומם של גלים אלקטרומגנטיים מישוריים אורכיים.'
-  lesson: '14.1'
-- id: vacuum-permittivity
-  term: { en: vacuum permittivity, he: מקדם החדירות החשמלית של הריק }
-  symbol: '\varepsilon_0'
-  reject: ['מקדם דיאלקטרי']
-  definition:
-    en: 'The fundamental electrostatic constant $\varepsilon_0 \approx 8.854 \times 10^{-12}\,\mathrm{F\,m^{-1}}$ setting the scale of electric forces and capacitance in vacuum, entering $c = 1/\sqrt{\mu_0\varepsilon_0}$.'
-    he: 'קבוע האלקטרוסטטיקה היסודי $\varepsilon_0 \approx 8.854 \times 10^{-12}\,\mathrm{F\,m^{-1}}$ הקובע את קנה המידה של כוחות חשמליים וקיבול בריק, ונכנס לביטוי $c = 1/\sqrt{\mu_0\varepsilon_0}$.'
-  lesson: '14.1'
-- id: vacuum-permeability
-  term: { en: vacuum permeability, he: מקדם החדירות המגנטית של הריק }
-  symbol: '\mu_0'
-  definition:
-    en: 'The fundamental magnetostatic constant $\mu_0 \approx 4\pi \times 10^{-7}\,\mathrm{N\,A^{-2}}$ setting the scale of magnetic forces between currents in vacuum, combining with $\varepsilon_0$ to yield $c = 1/\sqrt{\mu_0\varepsilon_0}$.'
-    he: 'קבוע המגנטוסטטיקה היסודי $\mu_0 \approx 4\pi \times 10^{-7}\,\mathrm{N\,A^{-2}}$ הקובע את קנה המידה של כוחות מגנטיים בין זרמים בריק, ומתחבר עם $\varepsilon_0$ כדי לתת $c = 1/\sqrt{\mu_0\varepsilon_0}$.'
+    en: 'The exact linear evolution algorithm FFT $\to$ multiply by $e^{-\ii\omega(k)t}$ $\to$ inverse FFT, which advances any wave packet under any real $\omega(k)$ while conserving its $L^2$ norm and magnitude spectrum identically.'
+    he: 'אלגוריתם ההתפתחות הליניארי המדויק ⁦FFT⁩ ← כפל ב-$e^{-\ii\omega(k)t}$ ← ⁦FFT⁩ הפוך, המקדם כל חבילת גלים תחת כל $\omega(k)$ ממשי תוך שימור מדויק של נורמת $L^2$ ושל ספקטרום הגודל.'
   lesson: '14.1'

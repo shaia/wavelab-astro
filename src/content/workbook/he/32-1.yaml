@@ -1,0 +1,450 @@
+# חוברת התרגול של שיעור 32.1 (אנרגיה, עוצמת קרינה ווקטור פוינטינג).
+# שאלות התרגול מבוססות על דף הבעיות של WaveLab (content/en/em-waves/15-em-energy-problems.md);
+# שאלות האתגר מבוססות על MIT 8.03SC Physics III: Vibrations and Waves (OCW, סתיו 2016).
+# המזהים, הרמות, הדגלים האיכותיים, היעדים וסוגי שלבי הפתרון זהים במדויק לחוברת באנגלית.
+lang: he
+lesson: '32.1'
+practice:
+  - id: W-32.1-01
+    level: basic
+    qualitative: true
+    objectives: [OBJ-32.1-1, OBJ-32.1-2]
+    prompt: >-
+      לגל אלקטרומגנטי מישורי מונוכרומטי בריק יש שדה חשמלי $\mathbf{E}(y, t) = E_0\cos(ky + \omega t)\,\hat{\mathbf{z}}$ (כאשר $k > 0$, $\omega = ck$).
+      (א) קבעו את וקטור היחידה של כיוון ההתקדמות $\hat{\mathbf{k}}$, את השדה המגנטי $\mathbf{B}(y, t) = (\hat{\mathbf{k}}\times\mathbf{E})/c$ ואת וקטור פוינטינג הרגעי $\mathbf{S}(y, t) = (\mathbf{E}\times\mathbf{B})/\mu_0$. הסבירו מדוע $\mathbf{S}(y, t)$ אינו הופך לעולם את כיוונו גם כשהן $\mathbf{E}$ והן $\mathbf{B}$ נעשים שליליים בכל חצי מחזור.
+      (ב) סטודנט מתבונן ב-$B_0 = E_0/c \ll E_0$ (במספרי ⁦SI⁩) וטוען שכמעט כל אנרגיית הגל שוכנת בשדה החשמלי. הפריכו טענה זו על ידי הוכחת חלוקה שווה נקודתית $u_E(y, t) = u_B(y, t)$ והוכחה ש-$\mathbf{S}(y, t) = c u(y, t)\,\hat{\mathbf{k}}$ מתקיים זהותית.
+    answer: >-
+      (א) $\hat{\mathbf{k}} = -\hat{\mathbf{y}}$ (המופע $ky + \omega t$ מתקדם לאורך $-y$); $\mathbf{B}(y, t) = -(E_0/c)\cos(ky + \omega t)\,\hat{\mathbf{x}}$; $\mathbf{S}(y, t) = -c\varepsilon_0 E_0^2\cos^2(ky + \omega t)\,\hat{\mathbf{y}}$, המצביע במדויק בכיוון $-\hat{\mathbf{y}}$ בכל מקום כי $\cos^2 \ge 0$ ו-$(-\mathbf{E})\times(-\mathbf{B}) = +\mathbf{E}\times\mathbf{B}$. (ב) $u_B = B^2/(2\mu_0) = E^2/(2\mu_0 c^2) = \tfrac12\varepsilon_0 E^2 = u_E$ זהותית בכל $(y, t)$ ($50\%$ חשמלית, $50\%$ מגנטית!), הנותן $u = \varepsilon_0 E^2$ ו-$\mathbf{S} = c u\hat{\mathbf{k}}$.
+    solution:
+      - kind: law
+        text: >-
+          בגל מישורי בריק בעל מופע $\mathbf{k}\cdot\mathbf{r} - \omega t$, חוק פאראדיי נועל $\mathbf{B} = (\hat{\mathbf{k}}\times\mathbf{E})/c$, צפיפויות האנרגיה הן $u_E = \tfrac12\varepsilon_0 E^2$ ו-$u_B = B^2/(2\mu_0)$, ווקטור פוינטינג הוא $\mathbf{S} = (\mathbf{E}\times\mathbf{B})/\mu_0$.
+      - kind: manipulation
+        text: >-
+          (א) **כיוון ההתקדמות, $\mathbf{B}$ ו-$\mathbf{S}$:**
+          מכיוון שהמופע הוא $ky + \omega t = k(y + ct)$, מישור שווה-מופע $y + ct = \mathrm{const}$ נע בכיוון ירידת $y$, ולכן $\hat{\mathbf{k}} = -\hat{\mathbf{y}}$!
+          חישוב $\mathbf{B} = (\hat{\mathbf{k}}\times\mathbf{E})/c$ בעזרת $(-\hat{\mathbf{y}})\times\hat{\mathbf{z}} = -\hat{\mathbf{x}}$:
+          $\mathbf{B}(y, t) = -\dfrac{E_0}{c}\cos(ky + \omega t)\,\hat{\mathbf{x}}$.
+          חישוב $\mathbf{S} = (\mathbf{E}\times\mathbf{B})/\mu_0$ בעזרת $\hat{\mathbf{z}}\times(-\hat{\mathbf{x}}) = -\hat{\mathbf{y}}$ ו-$1/(\mu_0 c) = c\varepsilon_0$:
+          $\mathbf{S}(y, t) = \dfrac{E_0(-E_0/c)}{\mu_0}\cos^2(ky + \omega t)\,(\hat{\mathbf{z}}\times\hat{\mathbf{x}}) = -c\varepsilon_0 E_0^2\cos^2(ky + \omega t)\,\hat{\mathbf{y}}$.
+          (ב) **חלוקה שווה נקודתית ו-$\mathbf{S} = c u\hat{\mathbf{k}}$:**
+          באמצעות $c^2 = 1/(\mu_0\varepsilon_0)$ ו-$B(y, t) = E(y, t)/c$ בכל $(y, t)$:
+          $u_B(y, t) = \dfrac{B^2}{2\mu_0} = \dfrac{E^2}{2\mu_0 c^2} = \dfrac{1}{2}\varepsilon_0 E^2 = u_E(y, t)$.
+          לכן $u = u_E + u_B = \varepsilon_0 E^2 = \varepsilon_0 E_0^2\cos^2(ky + \omega t)$, ו-$\mathbf{S}(y, t) = c u(y, t)\,(-\hat{\mathbf{y}}) = c u(y, t)\,\hat{\mathbf{k}}$ זהותית!
+      - kind: reasoning
+        text: >-
+          עולות שתי תובנות פיזיקליות מרכזיות: (1) אף ש-$\mathbf{E}$ ו-$\mathbf{B}$ הופכים סימן בכל חצי מחזור, הם מתנודדים **במופע זהה במדויק** והופכים סימן **יחד**, כך ש-$(-\mathbf{E})\times(-\mathbf{B}) = +\mathbf{E}\times\mathbf{B}$ שומר על $\mathbf{S}$ מצביע ברציפות בכיוון $-\hat{\mathbf{y}}$ (פועם בתדירות $2\omega$ בין $0$ ל-$S_{\max}$, לעולם בלי להתהפך!). (2) השוואת $E_0$ ב-$\mathrm{V\,m^{-1}}$ ל-$B_0$ ב-$\mathrm{T}$ משווה יחידות ⁦SI⁩ לא-תואמות; לאחר מעבר ל-$\mathrm{J\,m^{-3}}$, ה-$\mu_0$ הזעיר ב-$u_B = B^2/(2\mu_0)$ מצמצם במדויק את $1/c^2$ כך שהשדה החשמלי והמגנטי חולקים בדיוק ⁦50–50⁩ בכל נקודה ורגע!
+      - kind: result
+        text: >-
+          (א) $\hat{\mathbf{k}} = -\hat{\mathbf{y}}$, $\mathbf{B} = -(E_0/c)\cos(ky + \omega t)\,\hat{\mathbf{x}}$, $\mathbf{S} = -c\varepsilon_0 E_0^2\cos^2(ky + \omega t)\,\hat{\mathbf{y}}$ (אינו מתהפך); (ב) $u_E = u_B$ נקודתית (⁦50–50⁩) ו-$\mathbf{S} = c u\hat{\mathbf{k}}$.
+
+  - id: W-32.1-02
+    level: basic
+    objectives: [OBJ-32.1-4]
+    prompt: >-
+      **כרטיס כיול של עוצמות שדה ממקורות יומיומיים:** בעזרת $I = \tfrac12 c\varepsilon_0 E_0^2$ ו-$B_0 = E_0/c$ ($c = 2.998 \times 10^8\,\mathrm{m\,s^{-1}}$, $\varepsilon_0 = 8.854 \times 10^{-12}\,\mathrm{F\,m^{-1}}$, כך ש-$2/(c\varepsilon_0) = 753.5\,\Omega$), חשבו את עוצמת הקרינה $I$, את משרעת השדה החשמלי המרבית $E_0$ ואת משרעת השדה המגנטי המרבית $B_0$ באוויר ($n \approx 1$) עבור ארבעה מקורות מוכרים:
+      (א) אור שמש בצוהריים על פני כדור הארץ: $I = 1000\,\mathrm{W\,m^{-2}}$.
+      (ב) מצביע לייזר אדום של מחזיק מפתחות בהספק $1.0\,\mathrm{mW}$ הממוקד באופן אחיד לכתם עגול בקוטר $1.0\,\mathrm{mm}$ ($a = 0.50\,\mathrm{mm}$).
+      (ג) מסך טלפון חכם הזוהר בעוצמת קרינה $I = 1.0\,\mathrm{W\,m^{-2}}$.
+      (ד) נתב ⁦Wi-Fi⁩ המקרין $P = 100\,\mathrm{mW}$ באופן איזוטרופי, במדידה במרחק $r = 1.0\,\mathrm{m}$.
+      דרגו את ארבעת המקורות מ-$E_0$ החזק לחלש והעירו על ההפתעה בהשוואת (ב) מול (א).
+    answer: >-
+      (א) אור שמש: $I = 1000\,\mathrm{W\,m^{-2}}$, $E_0 = 868\,\mathrm{V\,m^{-1}}$, $B_0 = 2.90\,\mu\mathrm{T}$; (ב) מצביע לייזר $1.0\,\mathrm{mW}$: $I = 1273\,\mathrm{W\,m^{-2}} = 1.27\,\mathrm{kW\,m^{-2}}$, $E_0 = 980\,\mathrm{V\,m^{-1}}$, $B_0 = 3.27\,\mu\mathrm{T}$; (ג) מסך טלפון: $I = 1.0\,\mathrm{W\,m^{-2}}$, $E_0 = 27.4\,\mathrm{V\,m^{-1}}$, $B_0 = 91.6\,\mathrm{nT}$; (ד) ⁦Wi-Fi⁩ ב-$1\,\mathrm{m}$: $I = 7.96\,\mathrm{mW\,m^{-2}}$, $E_0 = 2.45\,\mathrm{V\,m^{-1}}$, $B_0 = 8.17\,\mathrm{nT}$. דירוג (מן החזק לחלש): מצביע לייזר ← שמש ← מסך טלפון ← ⁦Wi-Fi⁩!
+    solution:
+      - kind: law
+        text: >-
+          בריק/אוויר: $E_0 = \sqrt{\dfrac{2I}{c\varepsilon_0}} = \sqrt{(753.5\,\Omega)\,I}$ ו-$B_0 = \dfrac{E_0}{c}$; עבור אלומה בהספק $P$ על שטח $A$, $I = P/A$; עבור מקור איזוטרופי ברדיוס $r$, $I = P/(4\pi r^2)$.
+      - kind: substitution
+        text: >-
+          - **(א) אור שמש בצוהריים ($I = 1000\,\mathrm{W\,m^{-2}}$):**
+            $E_0 = \sqrt{753.5 \times 1000} = 868\,\mathrm{V\,m^{-1}}$, $\;B_0 = \dfrac{868}{2.998 \times 10^8} = 2.90\,\mu\mathrm{T}$.
+          - **(ב) מצביע לייזר $1.0\,\mathrm{mW}$ ($a = 5.0 \times 10^{-4}\,\mathrm{m}$, $A = \pi a^2 = 7.854 \times 10^{-7}\,\mathrm{m^2}$):**
+            $I = \dfrac{1.0 \times 10^{-3}\,\mathrm{W}}{7.854 \times 10^{-7}\,\mathrm{m^2}} = 1273\,\mathrm{W\,m^{-2}} = 1.27\,\mathrm{kW\,m^{-2}}$;
+            $E_0 = \sqrt{753.5 \times 1273} = 980\,\mathrm{V\,m^{-1}}$, $\;B_0 = \dfrac{980}{2.998 \times 10^8} = 3.27\,\mu\mathrm{T}$.
+          - **(ג) מסך טלפון חכם ($I = 1.0\,\mathrm{W\,m^{-2}}$):**
+            $E_0 = \sqrt{753.5 \times 1.0} = 27.4\,\mathrm{V\,m^{-1}}$, $\;B_0 = \dfrac{27.45}{2.998 \times 10^8} = 91.6\,\mathrm{nT}$.
+          - **(ד) נתב ⁦Wi-Fi⁩ ($P = 0.10\,\mathrm{W}$ ב-$r = 1.0\,\mathrm{m}$, $4\pi r^2 = 12.57\,\mathrm{m^2}$):**
+            $I = \dfrac{0.10\,\mathrm{W}}{12.57\,\mathrm{m^2}} = 7.96 \times 10^{-3}\,\mathrm{W\,m^{-2}} = 7.96\,\mathrm{mW\,m^{-2}}$;
+            $E_0 = \sqrt{753.5 \times 7.96 \times 10^{-3}} = 2.45\,\mathrm{V\,m^{-1}}$, $\;B_0 = \dfrac{2.45}{2.998 \times 10^8} = 8.17\,\mathrm{nT}$.
+      - kind: reasoning
+        text: >-
+          שימו לב ללקח הדרמטי ביחידות רדיומטריות: אפילו לייזר כיס צנוע של $1.0\,\mathrm{mW}$ בהיר יותר מאור השמש בצוהריים למטר רבוע ($1.27$ לעומת $1.00\,\mathrm{kW\,m^{-2}}$) ומייצר שדה חשמלי מקומי חזק יותר ($980$ לעומת $868\,\mathrm{V\,m^{-1}}$), אך ורק משום שהספק האלומה מרוכז בכתם תת-מילימטרי! מנגד, אות ⁦Wi-Fi⁩ במרחק $1\,\mathrm{m}$ נושא שדה חשמלי חלש פי יותר מ-$350$ מאור שמש.
+      - kind: result
+        text: >-
+          סדר מ-$E_0$ החזק לחלש: (ב) מצביע לייזר ($980\,\mathrm{V\,m^{-1}}$, $3.27\,\mu\mathrm{T}$) ← (א) אור שמש ($868\,\mathrm{V\,m^{-1}}$, $2.90\,\mu\mathrm{T}$) ← (ג) מסך טלפון ($27.4\,\mathrm{V\,m^{-1}}$, $91.6\,\mathrm{nT}$) ← (ד) ⁦Wi-Fi⁩ ב-$1\,\mathrm{m}$ ($2.45\,\mathrm{V\,m^{-1}}$, $8.17\,\mathrm{nT}$).
+
+  - id: W-32.1-03
+    level: basic
+    qualitative: true
+    objectives: [OBJ-32.1-3]
+    prompt: >-
+      **מדוע $\langle\cos^2\rangle = \tfrac12$ ו-$I \propto E_0^2$ שולטים בכל האופטיקה:**
+      (א) הסבירו במילים פיזיקליות פשוטות מדוע הכפלת משרעת השדה החשמלי $E_0$ של אלומת לייזר יחידה **מגדילה פי ארבעה** את עוצמת הקרינה שלה ($4\times$), בעוד הדלקת מנורת שולחן **שנייה זהה ובלתי תלויה** רק **מכפילה פי שניים** את עוצמת הקרינה ($2\times$) על שולחנכם.
+      (ב) הסבירו מהיכן נובע המקדם $\tfrac12$ ב-$I = \tfrac12 c\varepsilon_0 E_0^2$, מדוע פוטודיודה מודדת ערך יציב ולא הבהוב בתדירות $2\omega$, ומדוע אותו $\tfrac12$ בדיוק מופיע בכל נוסחת עוצמת קרינה בהתאבכות ובעקיפה של מודולים ⁦20–30⁩.
+    answer: >-
+      (א) הכפלת משרעת גל קוהרנטי יחיד מכפילה הן את $\mathbf{E}$ והן את $\mathbf{B} = (\hat{\mathbf{k}}\times\mathbf{E})/c$, וכך מגדילה את $\mathbf{S} = (\mathbf{E}\times\mathbf{B})/\mu_0$ פי $4$; לשתי מנורות בלתי תלויות יש הפרש מופע אקראי המשתנה במהירות ולכן איבר ההתאבכות הצולב $2\sqrt{I_1 I_2}\langle\cos\Delta\phi\rangle$ מתאפס, ונשאר $I_1 + I_2 = 2I_1$ ($2\times$). (ב) הגורם $\tfrac12$ נובע מזהות המיצוע $\langle\cos^2(kz - \omega t)\rangle = \tfrac12$ על פני מיליוני מחזורים אופטיים ($2f \sim 10^{15}\,\mathrm{Hz}$); כל נוסחת עוצמה בהמשך האופטיקה הגלית מעלה בריבוע שדה מסוכם ומעבירה אותו דרך אותו מיצוע בזמן!
+    solution:
+      - kind: law
+        text: >-
+          השטף הרגעי $\mathbf{S} = (\mathbf{E}\times\mathbf{B})/\mu_0$ נותן $I = c\varepsilon_0\langle E^2(t)\rangle$; עבור שני שדות חופפים $E_1\cos(\omega t)$ ו-$E_2\cos(\omega t - \Delta\phi)$, מתקיים $I = I_1 + I_2 + 2\sqrt{I_1 I_2}\langle\cos\Delta\phi\rangle$.
+      - kind: reasoning
+        text: >-
+          (א) **הכפלת משרעת קוהרנטית ($4\times$) מול הכפלת מנורות לא-קוהרנטיות ($2\times$):**
+          באלומה יחידה, העלאת $E_0 \to 2E_0$ מעלה בו-זמנית גם את $B_0 = E_0/c \to 2B_0$. מכיוון ששטף האנרגיה הוא המכפלה $|\mathbf{S}| = EB/\mu_0$, שני הגורמים מוכפלים ו-$|\mathbf{S}|$ מזנק פי $2 \times 2 = 4$ (שיפוע $2.00$ בגרף לוג–לוג). באופן שקול, חפיפת שתי אלומות **קוהרנטיות במופע זהה** מקבעת $\Delta\phi = 0$, והופכת את האיבר הצולב ל-$+2I_1$ כך ש-$I = I_1 + I_1 + 2I_1 = 4I_1$. לעומת זאת, שתי מנורות שולחן בלתי תלויות פולטות רכבות גלים תרמיות לא-מתואמות שהפרש המופע שלהן $\Delta\phi(t)$ משוטט באקראי מיליוני פעמים בתוך חלון המדידה של הגלאי: $\langle\cos\Delta\phi\rangle = 0$ מוחק את האיבר הצולב, ולכן **עוצמות הקרינה** פשוט מתחברות ל-$2I_1$!
+          (ב) **מקור ה-$\tfrac12$ ונוכחותו האוניברסלית:**
+          מכיוון ש-$|\mathbf{S}(z, t)| = c\varepsilon_0 E_0^2\cos^2(kz - \omega t) = \tfrac12 c\varepsilon_0 E_0^2[1 + \cos(2kz - 2\omega t)]$, השטף פועם ב-$2\omega$ (בערך $10^{15}\,\mathrm{Hz}$ באור נראה). אפילו הפוטודיודה האלקטרונית המהירה ביותר מבצעת אינטגרציה על מאות אלפי מחזורים אופטיים, מאפסת את $\cos(2kz - 2\omega t)$ ומשאירה רק את ה-$\tfrac12$ היציב. מכיוון שכל תבנית של שני סדקים, שכבה דקה, סריג ועקיפה בפרקים ⁦20–29⁩ מחשבת ממוצע בזמן של ריבוע שדה הרמוני כולל $E_{\mathrm{tot}}\cos(\omega t - \Phi)$, כל אחת מן הנוסחאות האלה יורשת בדיוק את אותו גורם $\langle\cos^2\rangle = \tfrac12$!
+      - kind: result
+        text: >-
+          (א) הכפלת $E_0$ מגדילה פי $4$ את $I \propto E_0^2$, בעוד שתי מנורות בלתי תלויות מאפסות את האיבר הצולב ונותנות $2I_1$; (ב) $\langle\cos^2\rangle = \tfrac12$ ממצע את הבהוב ה-$2\omega$ האופטי ומספק את ה-$\tfrac12$ האוניברסלי בכל חוקי העוצמה באופטיקה גלית.
+
+  - id: W-32.1-04
+    level: basic
+    objectives: [OBJ-32.1-5]
+    prompt: >-
+      **לחץ קרינה מכף היד ועד ריחוף אופטי:**
+      (א) אור שמש בצוהריים ($I = 1000\,\mathrm{W\,m^{-2}}$) פוגע בניצב בכרטיס מרובע שטוח בגודל $10\,\mathrm{cm} \times 10\,\mathrm{cm}$ ($A = 0.010\,\mathrm{m^2}$, $c = 2.998 \times 10^8\,\mathrm{m\,s^{-1}}$). חשבו את לחץ הקרינה $P_{\mathrm{rad}}$ ואת הכוח הכולל $F$ כאשר הכרטיס הוא (1) בולע מושלם בצבע שחור מט ($R = 0$) ו-(2) מראת כסף מושלמת ($R = 1$).
+      (ב) **ריחוף אופטי (מעלית הלייזר של אשקין):** אלומת לייזר המכוונת כלפי מעלה פוגעת בניצב בתחתית של דיסקית זכוכית מיקרוסקופית שטוחה ומחזירה מושלמת ($R = 1$) שמסתה $m = 1.0\,\mu\mathrm{g} = 1.0 \times 10^{-9}\,\mathrm{kg}$. בהנחה שכל אלומת הלייזר פוגעת בדיסקית, הראו ששטח הדיסקית $A$ מצטמצם וחשבו את הספק הלייזר המזערי $P_{\mathrm{laser}}$ (ב-$\mathrm{W}$) הדרוש כדי להרחף את הדיסקית כנגד כבידת כדור הארץ ($g = 9.8\,\mathrm{m\,s^{-2}}$).
+    answer: >-
+      (א) בולע ($R = 0$): $P_{\mathrm{rad}} = 3.34\,\mu\mathrm{Pa}$, $F = 33.4\,\mathrm{nN}$; מראה ($R = 1$): $P_{\mathrm{rad}} = 6.67\,\mu\mathrm{Pa}$, $F = 66.7\,\mathrm{nN}$. (ב) $F_{\mathrm{rad}} = (2I/c)A = 2P_{\mathrm{laser}}/c = mg \implies P_{\mathrm{laser}} = mgc/2 = 1.47\,\mathrm{W}$ (לייזר מעבדתי שולחני רגיל!).
+    solution:
+      - kind: law
+        text: >-
+          לחץ קרינה בפגיעה ניצבת $P_{\mathrm{rad}} = \dfrac{(1 + R)I}{c}$, כוח $F = P_{\mathrm{rad}} A = \dfrac{(1 + R)P_{\mathrm{beam}}}{c}$, ומשקל כבידתי $W = mg$.
+      - kind: substitution
+        text: >-
+          (א) **אור שמש על כרטיס $10\,\mathrm{cm} \times 10\,\mathrm{cm}$ ($I = 1000\,\mathrm{W\,m^{-2}}$, $A = 0.010\,\mathrm{m^2}$):**
+          - **(1) בולע ($R = 0$):**
+            $P_{\mathrm{abs}} = \dfrac{1000}{2.998 \times 10^8} = 3.336 \times 10^{-6}\,\mathrm{Pa} = 3.34\,\mu\mathrm{Pa}$;
+            $F_{\mathrm{abs}} = (3.336 \times 10^{-6}\,\mathrm{Pa})(0.010\,\mathrm{m^2}) = 3.34 \times 10^{-8}\,\mathrm{N} = 33.4\,\mathrm{nN}$.
+          - **(2) מראה ($R = 1$):**
+            $P_{\mathrm{mir}} = 2 P_{\mathrm{abs}} = 6.67\,\mu\mathrm{Pa}$;
+            $F_{\mathrm{mir}} = 2 F_{\mathrm{abs}} = 66.7\,\mathrm{nN}$.
+      - kind: manipulation
+        text: >-
+          (ב) **תנאי ריחוף אופטי ($R = 1$):**
+          מכיוון ש-$I A = P_{\mathrm{laser}}$ בכל פעם שכל האלומה מאירה את הדיסקית, השטח $A$ מצטמצם לגמרי:
+          $F_{\mathrm{rad}} = \dfrac{2I}{c}\,A = \dfrac{2 P_{\mathrm{laser}}}{c}$.
+          השוואת $F_{\mathrm{rad}} = mg$ פותרת מיד עבור הספק הריחוף:
+          $P_{\mathrm{laser}} = \dfrac{mgc}{2}$.
+          הצבת $m = 1.0 \times 10^{-9}\,\mathrm{kg}$, $g = 9.8\,\mathrm{m\,s^{-2}}$ ו-$c = 2.998 \times 10^8\,\mathrm{m\,s^{-1}}$:
+          $P_{\mathrm{laser}} = \dfrac{(1.0 \times 10^{-9}\,\mathrm{kg})(9.8\,\mathrm{m\,s^{-2}})(2.998 \times 10^8\,\mathrm{m\,s^{-1}})}{2} = 1.47\,\mathrm{W}$!
+      - kind: result
+        text: >-
+          (א) בולע: $3.34\,\mu\mathrm{Pa}$, $33.4\,\mathrm{nN}$; מראה: $6.67\,\mu\mathrm{Pa}$, $66.7\,\mathrm{nN}$; (ב) $P_{\mathrm{laser}} = mgc/2 = 1.47\,\mathrm{W}$ (בלתי תלוי בשטח הדיסקית $A$).
+
+  - id: W-32.1-05
+    level: mid
+    objectives: [OBJ-32.1-1, OBJ-32.1-2]
+    prompt: >-
+      **משפט פוינטינג ושדרוג אנלוגיית המיתר:**
+      (א) החל מחוק פאראדיי ($\nabla\times\mathbf{E} = -\partial_t\mathbf{B}$) ומחוק אמפר–מקסוול ($\nabla\times\mathbf{B} = \mu_0\mathbf{J} + \mu_0\varepsilon_0\,\partial_t\mathbf{E}$), גזרו צעד אחר צעד את משפט פוינטינג הדיפרנציאלי $\dfrac{\partial u}{\partial t} + \nabla\cdot\mathbf{S} = -\mathbf{J}\cdot\mathbf{E}$, ואמתו בניתוח ממדי שלכל איבר יש יחידות ⁦SI⁩ של $\mathrm{W\,m^{-3}}$.
+      (ב) בנו מילון התאמה שלם איבר-אחר-איבר המחבר בין חוק האנרגיה החד-ממדי של מיתר מתוח משיעור 10.1, $\dfrac{\partial u}{\partial t} + \dfrac{\partial P}{\partial x} = 0$ (עם $u_K = \tfrac12\mu y_t^2$, $u_P = \tfrac12 T y_x^2$, $P = -T y_x y_t$, $v = \sqrt{T/\mu}$), לבין הגל האלקטרומגנטי המישורי בריק של שיעור 32.1, והסבירו מדוע שני הגלים המתקדמים מקיימים חלוקה שווה נקודתית מדויקת ומסיעים אנרגיה בדיוק במהירות הגל שלהם.
+    answer: >-
+      (א) הצבת שתי משוואות הרוטור ב-$\nabla\cdot(\mathbf{E}\times\mathbf{B}) = \mathbf{B}\cdot(\nabla\times\mathbf{E}) - \mathbf{E}\cdot(\nabla\times\mathbf{B})$ וחלוקה ב-$\mu_0$ נותנות $\partial_t[\tfrac12\varepsilon_0 E^2 + B^2/(2\mu_0)] + \nabla\cdot[(\mathbf{E}\times\mathbf{B})/\mu_0] = -\mathbf{J}\cdot\mathbf{E}$, כאשר כל איבר ביחידות $\mathrm{W\,m^{-3}}$. (ב) מילון: $u_K \leftrightarrow u_E$, $u_P \leftrightarrow u_B$, $P \leftrightarrow \mathbf{S}$, $\partial_x \leftrightarrow \nabla\cdot$, $v \leftrightarrow c$, $u_K = u_P \leftrightarrow u_E = u_B$, ו-$P/u = v \leftrightarrow |\mathbf{S}|/u = c$.
+    solution:
+      - kind: law
+        text: >-
+          הזהות הווקטורית $\nabla\cdot(\mathbf{E}\times\mathbf{B}) = \mathbf{B}\cdot(\nabla\times\mathbf{E}) - \mathbf{E}\cdot(\nabla\times\mathbf{B})$, חוק פאראדיי $\nabla\times\mathbf{E} = -\partial_t\mathbf{B}$, וחוק אמפר–מקסוול $\nabla\times\mathbf{B} = \mu_0\mathbf{J} + \mu_0\varepsilon_0\,\partial_t\mathbf{E}$.
+      - kind: manipulation
+        text: >-
+          (א) **גזירה צעד אחר צעד:**
+          1. מכפלה סקלרית של חוק פאראדיי ב-$\mathbf{B}$: $\mathbf{B}\cdot(\nabla\times\mathbf{E}) = -\mathbf{B}\cdot\partial_t\mathbf{B} = -\partial_t\!\left(\tfrac12 B^2\right)$.
+          2. מכפלה סקלרית של אמפר–מקסוול ב-$\mathbf{E}$: $\mathbf{E}\cdot(\nabla\times\mathbf{B}) = \mu_0\mathbf{J}\cdot\mathbf{E} + \mu_0\varepsilon_0\,\mathbf{E}\cdot\partial_t\mathbf{E} = \mu_0\mathbf{J}\cdot\mathbf{E} + \mu_0\partial_t\!\left(\tfrac12\varepsilon_0 E^2\right)$.
+          3. חיסור (2) מ-(1) והתאמה לזהות הווקטורית:
+             $\nabla\cdot(\mathbf{E}\times\mathbf{B}) = -\partial_t\!\left(\tfrac12 B^2\right) - \mu_0\partial_t\!\left(\tfrac12\varepsilon_0 E^2\right) - \mu_0\mathbf{J}\cdot\mathbf{E}$.
+          4. חלוקה ב-$\mu_0$ וסידור מחדש:
+             $\dfrac{\partial}{\partial t}\!\left(\dfrac{1}{2}\varepsilon_0 E^2 + \dfrac{B^2}{2\mu_0}\right) + \nabla\cdot\!\left(\dfrac{\mathbf{E}\times\mathbf{B}}{\mu_0}\right) = -\mathbf{J}\cdot\mathbf{E}$,
+             כלומר $\dfrac{\partial u}{\partial t} + \nabla\cdot\mathbf{S} = -\mathbf{J}\cdot\mathbf{E}$.
+      - kind: units
+        text: >-
+          - $[\partial_t u] = \dfrac{\mathrm{J\,m^{-3}}}{\mathrm{s}} = \mathrm{W\,m^{-3}}$;
+          - $[\nabla\cdot\mathbf{S}] = \dfrac{1}{\mathrm{m}}\left(\mathrm{W\,m^{-2}}\right) = \mathrm{W\,m^{-3}}$;
+          - $[\mathbf{J}\cdot\mathbf{E}] = (\mathrm{A\,m^{-2}})(\mathrm{V\,m^{-1}}) = \mathrm{W\,m^{-3}}$. כל איבר הוא הספק ליחידת נפח!
+      - kind: reasoning
+        text: >-
+          (ב) **מילון איבר-אחר-איבר (מיתר שיעור 10.1 $\longleftrightarrow$ גל אלקטרומגנטי שיעור 32.1):**
+          - חוק רציפות: $\partial_t u + \partial_x P = 0 \longleftrightarrow \partial_t u + \nabla\cdot\mathbf{S} = 0$ (ללא מקורות);
+          - מאגר אנרגיה ראשון: $u_K = \tfrac12\mu y_t^2$ (קינטית) $\longleftrightarrow u_E = \tfrac12\varepsilon_0 E^2$ (חשמלית);
+          - מאגר אנרגיה שני: $u_P = \tfrac12 T y_x^2$ (אלסטית) $\longleftrightarrow u_B = \tfrac{1}{2\mu_0} B^2$ (מגנטית);
+          - שטף אנרגיה: $P = -T y_x y_t$ ($\mathrm{W}$) $\longleftrightarrow \mathbf{S} = (\mathbf{E}\times\mathbf{B})/\mu_0$ ($\mathrm{W\,m^{-2}}$);
+          - נעילת גל מתקדם: $y_t = -v y_x$ ($v = \sqrt{T/\mu}$) $\longleftrightarrow B = E/c$ ($c = 1/\sqrt{\mu_0\varepsilon_0}$);
+          - חלוקה שווה נקודתית ומהירות הסעה: $u_K = u_P$ ו-$P = v u \longleftrightarrow u_E = u_B$ ו-$\mathbf{S} = c u\hat{\mathbf{k}}$!
+          בשתי המערכות, פתרון מתקדם חד-כיווני נועל את שני המשתנים הדינמיים באותו מופע וביחס השווה למהירות הגל, מה שמבטיח חלוקה שווה נקודתית והסעת אנרגיה בדיוק במהירות הגל!
+      - kind: result
+        text: >-
+          (א) $\partial_t u + \nabla\cdot\mathbf{S} = -\mathbf{J}\cdot\mathbf{E}$ (כל האיברים ב-$\mathrm{W\,m^{-3}}$); (ב) $u_K \leftrightarrow u_E$, $u_P \leftrightarrow u_B$, $P \leftrightarrow \mathbf{S}$, $v \leftrightarrow c$, כשנעילות שוות-מופע כופות $u_E = u_B$ ו-$\mathbf{S} = c u\hat{\mathbf{k}}$.
+
+  - id: W-32.1-06
+    level: mid
+    qualitative: true
+    objectives: [OBJ-32.1-3]
+    prompt: >-
+      **מיצוע על מספר לא-שלם של מחזורים והתכנסות כ-$1/N$:** נניח שגלאי מבצע אינטגרציה של $|\mathbf{S}(t)|/S_{\max} = \cos^2(\omega t)$ על פני חלון סופי $[0, T_w]$ באורך $T_w = N_{\mathrm{cyc}} T$ (כאשר $T = 2\pi/\omega$).
+      (א) חשבו את הממוצע הרץ המדויק $M(T_w) = \dfrac{1}{T_w}\int_0^{T_w}\cos^2(\omega t)\,\mathrm{d}t$, וחשבו את $M(T_w)$ במפורש ב-$T_w = T/8$, $T/4$, $3T/8$ ו-$T/2$. הסבירו מדוע **כל רבע מחזור** $T_w = m T/4$ פוגע בדיוק ב-$\tfrac12$ עבור $\cos^2(\omega t)$ המתחיל ב-$t = 0$, בעוד שמיניות מחזור אי-זוגיות ($T/8, 3T/8, \dots$) נמצאות על מעטפת השגיאה המרבית!
+      (ב) הסבירו איכותית מדוע מעטפת השגיאה $|M(T_w) - \tfrac12| \le \dfrac{1}{8\pi N_{\mathrm{cyc}}}$ דועכת כ-$1/N_{\mathrm{cyc}}$, וציינו מה משתנה אם הגל מתחיל במופע התחלתי שרירותי $\cos^2(\omega t + \phi_0)$ במקום $\phi_0 = 0$.
+    answer: >-
+      (א) $M(T_w) = \tfrac12 + \dfrac{\sin(2\omega T_w)}{4\omega T_w} = \tfrac12 + \dfrac{\sin(4\pi N_{\mathrm{cyc}})}{8\pi N_{\mathrm{cyc}}}$; ערכים: $M(T/8) = \tfrac12 + 1/\pi = 0.818$, $M(T/4) = 0.500$, $M(3T/8) = \tfrac12 - 1/(3\pi) = 0.394$, $M(T/2) = 0.500$. (ב) שארית המחזור החלקי תורמת לכל היותר שטח חסום מסדר $O(T)$ המחולק באורך החלון הכולל $N_{\mathrm{cyc}} T$, מה שנותן דעיכה כ-$O(1/N_{\mathrm{cyc}})$; עבור מופע התחלתי שרירותי $\phi_0$, מובטח $\tfrac12$ מדויק בכל **חצי מחזור שלם** $N_{\mathrm{cyc}} = m/2$ (זמן המחזור של $\cos^2$), בעוד המעטפת נשארת $O(1/N_{\mathrm{cyc}})$!
+    solution:
+      - kind: law
+        text: >-
+          $M(T_w) = \dfrac{1}{T_w}\int_0^{T_w}\cos^2(\omega t)\,\mathrm{d}t$ עם $\cos^2(\omega t) = \tfrac12[1 + \cos(2\omega t)]$ ו-$2\omega T_w = 4\pi N_{\mathrm{cyc}}$.
+      - kind: manipulation
+        text: >-
+          (א) אינטגרציה ישירה:
+          $M(T_w) = \dfrac{1}{2} + \dfrac{1}{2T_w}\left[\dfrac{\sin(2\omega t)}{2\omega}\right]_0^{T_w} = \dfrac{1}{2} + \dfrac{\sin(2\omega T_w)}{4\omega T_w} = \dfrac{1}{2} + \dfrac{\sin(4\pi N_{\mathrm{cyc}})}{8\pi N_{\mathrm{cyc}}}$.
+      - kind: substitution
+        text: >-
+          הצבה בארבעת הרגעים המוקדמים:
+          - $T_w = T/8$ ($N_{\mathrm{cyc}} = 1/8$, $4\pi N_{\mathrm{cyc}} = \pi/2$, $\sin = +1$): $M(T/8) = \dfrac{1}{2} + \dfrac{1}{\pi} = 0.8183$ (מעטפת עליונה!);
+          - $T_w = T/4$ ($N_{\mathrm{cyc}} = 1/4$, $4\pi N_{\mathrm{cyc}} = \pi$, $\sin = 0$): $M(T/4) = 0.5000$ (חצי מדויק — בקטע $[0, \pi/2]$, הפונקציה $\cos^2 u$ סימטרית סביב $\pi/4$ כי $\cos^2(\pi/2 - u) = \sin^2 u = 1 - \cos^2 u$!);
+          - $T_w = 3T/8$ ($N_{\mathrm{cyc}} = 3/8$, $4\pi N_{\mathrm{cyc}} = 3\pi/2$, $\sin = -1$): $M(3T/8) = \dfrac{1}{2} - \dfrac{1}{3\pi} = 0.3939$ (מעטפת תחתונה!);
+          - $T_w = T/2$ ($N_{\mathrm{cyc}} = 1/2$, $4\pi N_{\mathrm{cyc}} = 2\pi$, $\sin = 0$): $M(T/2) = 0.5000$ (מחזור שלם אחד של $\cos^2(\omega t)$!).
+      - kind: reasoning
+        text: >-
+          (ב) **מדוע דעיכה כ-$1/N_{\mathrm{cyc}}$?** כל חצי מחזור שלם של $\cos^2$ מתמצע ל-$\tfrac12$ **במדויק** עם שגיאה אפס. רק הקטע החלקי הבודד שנותר בקצה החלון יכול להטות את האינטגרל מעל או מתחת ל-$\tfrac12 T_w$, ולשארית זו יש גודל חסום שאינו תלוי בגודלו של $N_{\mathrm{cyc}}$; חלוקת שארית חסומה זו ב-$T_w = N_{\mathrm{cyc}} T$ גורמת לשגיאה להתכווץ בקצב $1/N_{\mathrm{cyc}}$!
+          **מופע התחלתי שרירותי $\phi_0$:** אינטגרציה על $\cos^2(\omega t + \phi_0)$ נותנת $\tfrac12 + \dfrac{\sin(2\omega T_w + 2\phi_0) - \sin(2\phi_0)}{4\omega T_w}$. מכיוון שזמן המחזור של $\cos^2(\omega t + \phi_0)$ הוא $T/2$, כל כפולה של **חצי מחזור** $T_w = m T/2$ ($2\omega T_w = 2m\pi$) עדיין נותנת $\tfrac12$ מדויק לכל $\phi_0$, ואילו רבעי מחזור אינם מתקזזים באופן כללי — וחסם המקרה הגרוע נשאר $O(1/N_{\mathrm{cyc}})$ (לכל היותר $1/(4\pi N_{\mathrm{cyc}})$)!
+      - kind: result
+        text: >-
+          (א) $M(T_w) = \tfrac12 + \dfrac{\sin(4\pi N_{\mathrm{cyc}})}{8\pi N_{\mathrm{cyc}}}$, הנותן $0.818, 0.500, 0.394, 0.500$ ב-$T/8, T/4, 3T/8, T/2$; (ב) שארית מחזור חלקי חסומה המחולקת ב-$N_{\mathrm{cyc}} T$ כופה התכנסות כ-$1/N_{\mathrm{cyc}}$, עם $\tfrac12$ מדויק בכל $m T/2$ עבור $\phi_0$ שרירותי.
+
+  - id: W-32.1-07
+    level: mid
+    objectives: [OBJ-32.1-4, OBJ-32.1-1]
+    prompt: >-
+      **מאזן האנרגיה הסולארית ברחבי מערכת השמש:** השמש מקרינה עוצמת הארה ממוצעת $L_\odot = 3.828 \times 10^{26}\,\mathrm{W}$ באופן איזוטרופי. כדור הארץ (רדיוס $R_\oplus = 6.371 \times 10^6\,\mathrm{m}$) מקיף אותה במרחק $1.00\,\mathrm{AU} = 1.496 \times 10^{11}\,\mathrm{m}$.
+      (א) חשבו את קבוע השמש בכדור הארץ $I_\odot = L_\odot/(4\pi r_{\mathrm{E}}^2)$, את הספק השמש הכולל $P_\oplus = I_\odot(\pi R_\oplus^2)$ הנקלט בחתך הצללית של כדור הארץ, ואת עוצמת הקרינה הנכנסת הממוצעת הגלובלית $\bar{I}_\oplus = P_\oplus/(4\pi R_\oplus^2) = I_\odot/4$ הפרוסה על פני כל המעטפת הכדורית של כוכב הלכת.
+      (ב) באמצעות חוק ההופכי לריבוע המרחק $I \propto 1/r^2$ ו-$E_0 \propto 1/r$ (עם $E_{0,\mathrm{E}} = 1013\,\mathrm{V\,m^{-1}}$ ב-$1.00\,\mathrm{AU}$), חשבו את עוצמת קרינת השמש ואת השדה החשמלי המרבי $E_0$ בכוכב חמה ($r = 0.387\,\mathrm{AU}$) ובצדק ($r = 5.20\,\mathrm{AU}$). הסבירו מדוע גשושיות מעבר למאדים זקוקות לכנפיים סולאריות ענקיות או למקור אנרגיה גרעיני!
+    answer: >-
+      (א) $I_\odot = 1361\,\mathrm{W\,m^{-2}}$, הספק נקלט כולל $P_\oplus = 1.74 \times 10^{17}\,\mathrm{W}$ ($174\,\mathrm{PW}$), ממוצע גלובלי $\bar{I}_\oplus = I_\odot/4 = 340\,\mathrm{W\,m^{-2}}$. (ב) כוכב חמה ($0.387\,\mathrm{AU}$): $I = 9.09\,\mathrm{kW\,m^{-2}}$, $E_0 = 2.62\,\mathrm{kV\,m^{-1}}$; צדק ($5.20\,\mathrm{AU}$): $I = 50.3\,\mathrm{W\,m^{-2}}$ (חלש פי $27$ מאשר בכדור הארץ!), $E_0 = 195\,\mathrm{V\,m^{-1}}$.
+    solution:
+      - kind: law
+        text: >-
+          שימור שטף איזוטרופי $I(r) = \dfrac{L_\odot}{4\pi r^2} = I_\odot\left(\dfrac{1\,\mathrm{AU}}{r}\right)^2$, $E_0(r) = E_{0,\mathrm{E}}\left(\dfrac{1\,\mathrm{AU}}{r}\right)$, הספק נקלט $P_\oplus = I_\odot(\pi R_\oplus^2)$, ושטח מעטפת גלובלי $4\pi R_\oplus^2$.
+      - kind: substitution
+        text: >-
+          (א) **מאזן האנרגיה הסולארית של כדור הארץ:**
+          - קבוע השמש: $I_\odot = \dfrac{3.828 \times 10^{26}\,\mathrm{W}}{4\pi(1.496 \times 10^{11}\,\mathrm{m})^2} = 1361\,\mathrm{W\,m^{-2}}$;
+          - שטח חתך קליטה: $\pi R_\oplus^2 = \pi(6.371 \times 10^6\,\mathrm{m})^2 = 1.275 \times 10^{14}\,\mathrm{m^2}$;
+          - הספק נקלט כולל: $P_\oplus = (1361\,\mathrm{W\,m^{-2}})(1.275 \times 10^{14}\,\mathrm{m^2}) = 1.736 \times 10^{17}\,\mathrm{W} \approx 1.74 \times 10^{17}\,\mathrm{W}$ ($174\,\mathrm{PW}$ — כמעט פי $10{,}000$ מצריכת ההספק העולמית של האנושות!);
+          - עוצמת קרינה ממוצעת גלובלית (חלוקה בשטח הכדור $4\pi R_\oplus^2$): $\bar{I}_\oplus = \dfrac{I_\odot(\pi R_\oplus^2)}{4\pi R_\oplus^2} = \dfrac{I_\odot}{4} = \dfrac{1361}{4} = 340.3 \approx 340\,\mathrm{W\,m^{-2}}$ (הגורם $1/4$ הוא היחס בין צל הדיסקה $\pi R^2$ לשטח פני הכדור כולו $4\pi R^2$!).
+          (ב) **כוכב חמה ($r = 0.387\,\mathrm{AU}$) וצדק ($r = 5.20\,\mathrm{AU}$):**
+          - **כוכב חמה:** $I = \dfrac{1361}{(0.387)^2} = \dfrac{1361}{0.1498} = 9088\,\mathrm{W\,m^{-2}} = 9.09\,\mathrm{kW\,m^{-2}}$ (פי $6.7$ מאור השמש בכדור הארץ!); $E_0 = \dfrac{1013}{0.387} = 2617\,\mathrm{V\,m^{-1}} = 2.62\,\mathrm{kV\,m^{-1}}$.
+          - **צדק:** $I = \dfrac{1361}{(5.20)^2} = \dfrac{1361}{27.04} = 50.3\,\mathrm{W\,m^{-2}}$ (רק $3.7\%$ מאור השמש בכדור הארץ!); $E_0 = \dfrac{1013}{5.20} = 195\,\mathrm{V\,m^{-1}}$.
+      - kind: reasoning
+        text: >-
+          מכיוון שהספק השמש למטר רבוע צונח כ-$1/r^2$, לוח סולארי בצדק מפיק פי $27$ פחות חשמל מאשר בכדור הארץ — מה שאילץ את הגשושית ג׳ונו של נאס״א לשאת שלוש כנפיים סולאריות בגודל אוטובוס במוטת $20\,\mathrm{m}$, ומשימות לכוכבי הלכת החיצוניים כמו וויאג׳ר וניו הורייזונס להסתמך על גנרטורים תרמואלקטריים רדיואיזוטופיים במקום זאת!
+      - kind: result
+        text: >-
+          (א) $I_\odot = 1361\,\mathrm{W\,m^{-2}}$, $P_\oplus = 1.74 \times 10^{17}\,\mathrm{W}$, $\bar{I}_\oplus = 340\,\mathrm{W\,m^{-2}}$; (ב) כוכב חמה: $9.09\,\mathrm{kW\,m^{-2}}$, $2.62\,\mathrm{kV\,m^{-1}}$; צדק: $50.3\,\mathrm{W\,m^{-2}}$, $195\,\mathrm{V\,m^{-1}}$.
+
+  - id: W-32.1-08
+    level: bagrut
+    objectives: [OBJ-32.1-4, OBJ-32.1-2]
+    prompt: >-
+      **שדות וצפיפות אנרגיה דחוסה בתוך זכוכית קוורץ (סיליקה מותכת):** אלומת לייזר רציפה בהספק $10.0\,\mathrm{W}$ בעלת שטח חתך אחיד $A = 2.0\,\mathrm{mm^2} = 2.0 \times 10^{-6}\,\mathrm{m^2}$ נכנסת ללוח שקוף של סיליקה מותכת ($n = 1.46$, $\mu = \mu_0$) בפגיעה ניצבת דרך ציפוי אנטי-החזרה אידיאלי ($100\%$ העברת הספק). קחו $c = 2.998 \times 10^8\,\mathrm{m\,s^{-1}}$ ו-$\varepsilon_0 = 8.854 \times 10^{-12}\,\mathrm{F\,m^{-1}}$.
+      (א) חשבו את עוצמת הקרינה של האלומה $I = P/A$, ואז חשבו את השדות המרביים ($E_0$ ו-$B_0$) הן בריק (לפני הכניסה) והן בתוך לוח הסיליקה ($n = 1.46$).
+      (ב) חשבו את צפיפות האנרגיה האלקטרומגנטית הממוצעת בזמן $\langle u\rangle = I/v$ הן בריק ($v = c$) והן בתוך הזכוכית ($v = c/n$), אמתו ישירות מתוך $\langle u_E\rangle = \tfrac14 n^2\varepsilon_0 E_0^2$ ו-$\langle u_B\rangle = \tfrac14 B_0^2/\mu_0$ שחלוקה שווה של אנרגיה עדיין מתקיימת בתוך הזכוכית, והסבירו פיזיקלית מדוע $\langle u\rangle$ מזנקת ב-$46\%$ אף שהספק האלומה לא השתנה!
+    answer: >-
+      (א) $I = 5.00\,\mathrm{MW\,m^{-2}}$; בריק: $E_{0,\mathrm{vac}} = 61.4\,\mathrm{kV\,m^{-1}}$, $B_{0,\mathrm{vac}} = 205\,\mu\mathrm{T}$; בסיליקה ($n = 1.46$): $E_{0,\mathrm{glass}} = 50.8\,\mathrm{kV\,m^{-1}}$ ($\div\sqrt{1.46}$), $B_{0,\mathrm{glass}} = 247\,\mu\mathrm{T}$ ($\times\sqrt{1.46}$). (ב) $\langle u\rangle_{\mathrm{vac}} = 16.7\,\mathrm{mJ\,m^{-3}}$ לעומת $\langle u\rangle_{\mathrm{glass}} = 24.4\,\mathrm{mJ\,m^{-3}}$ ($\langle u_E\rangle = \langle u_B\rangle = 12.2\,\mathrm{mJ\,m^{-3}}$ כל אחת!) — צפיפות האנרגיה גדלה פי $n = 1.46$ משום שהגל האיטי יותר ($v = c/n$) דוחס את אותו שטף הספק בצפיפות גבוהה יותר במרחב!
+    solution:
+      - kind: law
+        text: >-
+          בתווך שקוף לא-מגנטי בעל מקדם שבירה $n$: $I = \tfrac12 c\varepsilon_0 n E_0^2$, $B_0 = n E_0/c$, מהירות הגל $v = c/n$, ו-$\langle u\rangle = \langle u_E\rangle + \langle u_B\rangle = I/v = n I/c$.
+      - kind: substitution
+        text: >-
+          (א) **עוצמת קרינה ושדות:**
+          $I = \dfrac{P}{A} = \dfrac{10.0\,\mathrm{W}}{2.0 \times 10^{-6}\,\mathrm{m^2}} = 5.00 \times 10^6\,\mathrm{W\,m^{-2}} = 5.00\,\mathrm{MW\,m^{-2}}$.
+          - **בריק ($n = 1$):**
+            $E_{0,\mathrm{vac}} = \sqrt{\dfrac{2I}{c\varepsilon_0}} = \sqrt{753.46 \times 5.00 \times 10^6} = 6.138 \times 10^4\,\mathrm{V\,m^{-1}} = 61.4\,\mathrm{kV\,m^{-1}}$;
+            $B_{0,\mathrm{vac}} = \dfrac{E_{0,\mathrm{vac}}}{c} = \dfrac{6.138 \times 10^4}{2.998 \times 10^8} = 2.047 \times 10^{-4}\,\mathrm{T} = 205\,\mu\mathrm{T}$.
+          - **בתוך סיליקה מותכת ($n = 1.46$, $\sqrt{n} = 1.2083$):**
+            $E_{0,\mathrm{glass}} = \dfrac{E_{0,\mathrm{vac}}}{\sqrt{n}} = \dfrac{61.38}{1.2083} = 50.80\,\mathrm{kV\,m^{-1}}$;
+            $B_{0,\mathrm{glass}} = B_{0,\mathrm{vac}}\sqrt{n} = 204.7(1.2083) = 247.4 \approx 247\,\mu\mathrm{T}$.
+          (ב) **צפיפות אנרגיה ובדיקת חלוקה שווה:**
+          - ריק: $\langle u\rangle_{\mathrm{vac}} = \dfrac{I}{c} = \dfrac{5.00 \times 10^6}{2.998 \times 10^8} = 1.668 \times 10^{-2}\,\mathrm{J\,m^{-3}} = 16.7\,\mathrm{mJ\,m^{-3}}$.
+          - זכוכית: $\langle u\rangle_{\mathrm{glass}} = \dfrac{n I}{c} = 1.46(16.68\,\mathrm{mJ\,m^{-3}}) = 24.35 \approx 24.4\,\mathrm{mJ\,m^{-3}}$.
+          בדיקה ישירה מן השדות בתוך הזכוכית ($\langle\cos^2\rangle = \tfrac12$):
+          - $\langle u_E\rangle = \tfrac14 n^2\varepsilon_0 E_{0,\mathrm{glass}}^2 = 0.25(1.46)^2(8.854 \times 10^{-12})(5.080 \times 10^4)^2 = 12.18\,\mathrm{mJ\,m^{-3}}$;
+          - $\langle u_B\rangle = \dfrac{B_{0,\mathrm{glass}}^2}{4\mu_0} = \dfrac{(2.474 \times 10^{-4})^2}{4(4\pi \times 10^{-7})} = 12.18\,\mathrm{mJ\,m^{-3}}$;
+          סכום: $12.18 + 12.18 = 24.35\,\mathrm{mJ\,m^{-3}}$ — חלוקה שווה מדויקת והתאמה מושלמת אל $n I/c$!
+      - kind: reasoning
+        text: >-
+          מדוע $\langle u\rangle$ מזנקת ב-$46\%$ בתוך הזכוכית כשהעוצמה $I$ לא השתנתה? משום שעוצמת הקרינה היא שטף = מהירות $\times$ צפיפות ($I = v\langle u\rangle$)! ממש כשם שתנועת מכוניות בקצב קבוע של מכוניות לדקה מצטופפת כשהן נכנסות לאזור איטי יותר, האטת האור מ-$c$ אל $c/n$ דוחסת את אותו זרם אנרגיה לאורך קצר פי $n$, וכופלת את צפיפות האנרגיה $\langle u\rangle$ ב-$n = 1.46$!
+      - kind: result
+        text: >-
+          (א) $I = 5.00\,\mathrm{MW\,m^{-2}}$; ריק: $61.4\,\mathrm{kV\,m^{-1}}, 205\,\mu\mathrm{T}$; זכוכית: $50.8\,\mathrm{kV\,m^{-1}}, 247\,\mu\mathrm{T}$; (ב) $\langle u\rangle_{\mathrm{vac}} = 16.7\,\mathrm{mJ\,m^{-3}}$ לעומת $\langle u\rangle_{\mathrm{glass}} = 24.4\,\mathrm{mJ\,m^{-3}}$ ($\langle u_E\rangle = \langle u_B\rangle = 12.2\,\mathrm{mJ\,m^{-3}}$), העולה פי $n$ כי $v = c/n$.
+
+  - id: W-32.1-09
+    level: bagrut
+    qualitative: true
+    objectives: [OBJ-32.1-5]
+    prompt: >-
+      **פרדוקס רדיומטר קרוקס מול לחץ קרינה אמיתי:** בתוך רדיומטר קרוקס שולחני קלאסי (נורת זכוכית בלחץ חלקי של כ-$1\,\mathrm{Pa}$), ארבע כנפיים קלות — שכל אחת מהן צבועה שחור מט בצד אחד וכסף מלוטש בצד השני — מסתובבות במהירות באור שמש בהיר. באופן מפתיע, הצדדים ה**שחורים** נסוגים לאחור בעוד הצדדים ה**כסופים** נעים קדימה!
+      (א) חזו את כיוון הסיבוב שמחייב לחץ קרינה אלקטרומגנטי טהור $P_{\mathrm{rad}} = (1 + R)I/c$, והסבירו מדוע הסיבוב הנצפה מפריך מיד את הטענה הרווחת שרדיומטר קרוקס מונע על ידי לחץ קרינה.
+      (ב) הסבירו הן מה מסובב בפועל את רדיומטר קרוקס השולחני (זחילה תרמית של מולקולות גז דליל בקצות הכנפיים) והן מה קורה כאשר שואבים את הנורה לריק אולטרה-גבוה ($< 10^{-4}\,\mathrm{Pa}$, כבמדידות ההיסטוריות של לבדב ושל ניקולס–הול משנת 1901).
+    answer: >-
+      (א) לחץ קרינה טהור דוחף את צד המראה הכסוף ($R \approx 1$, $P_{\mathrm{mir}} = 2I/c$) **חזק פי שניים** מן הצד השחור הבולע ($R \approx 0$, $P_{\mathrm{abs}} = I/c$), ולכן לחץ אור טהור חייב לדחוף את הפאות ה**כסופות** לאחור ואת השחורות קדימה — הכיוון ההפוך בדיוק מזה של הנורה השולחנית! (ב) בריק חלקי ($\sim 1\,\mathrm{Pa}$), אור השמש מחמם את הצד השחור יותר מן הכסוף; מולקולות גז דליל הזוחלות לאורך גרדיאנט הטמפרטורה בשולי הכנפיים יוצרות רתע תרמי הדוחף את הצד ה**שחור** לאחור! שאיבה לריק אולטרה-גבוה ($< 10^{-4}\,\mathrm{Pa}$) מסלקת את הגז, עוצרת את הסיבוב התרמי וחושפת לבסוף את הסיבוב ההפוך העדין המונע על ידי לחץ קרינה אמיתי ($P_{\mathrm{mir}} = 2 P_{\mathrm{abs}}$)!
+    solution:
+      - kind: law
+        text: >-
+          לחץ קרינה אלקטרומגנטי על משטח ניצב בעל החזרה $R$ הוא $P_{\mathrm{rad}} = \dfrac{(1 + R)I}{c}$, הנותן $P_{\mathrm{mir}} = 2I/c$ עבור כסף ($R \to 1$) לעומת $P_{\mathrm{abs}} = I/c$ עבור שחור ($R \to 0$).
+      - kind: reasoning
+        text: >-
+          (א) **הכיוון הנחזה מלחץ קרינה:**
+          בכל כנף, הפאה הכסופה המבריקה הופכת את תנע אור השמש הנכנס ($\Delta p = 2U/c$, ומרגישה $P_{\mathrm{mir}} \approx 2I/c$), בעוד הפאה השחורה בולעת את אור השמש ($\Delta p = U/c$, ומרגישה $P_{\mathrm{abs}} \approx I/c$). המומנט האלקטרומגנטי השקול על הרוטור דוחף אפוא את הפאות ה**כסופות** לאחור ומניע את הפאות ה**שחורות** קדימה! משום שרדיומטר קרוקס אמיתי מסתובב ב**כיוון ההפוך בדיוק** (הפאות השחורות נסוגות!), אי-אפשר שהוא מונע על ידי לחץ קרינה.
+          (ב) **מדוע הנורה מסתובבת לאחור — וכיצד ריק אולטרה-גבוה הופך את הכיוון:**
+          - **בריק חלקי ($\sim 1\,\mathrm{Pa}$):** הפאה השחורה בולעת אור שמש ומתחממת מעט יותר מן הפאה הכסופה. כפי שהראו מקסוול ואוסבורן ריינולדס בשנת 1879, כאשר המהלך החופשי הממוצע של הגז דומה לעובי שפת הכנף, מולקולות גז זוחלות מן הצד הכסוף הקריר סביב שפת הכנף אל הצד השחור החם (**זחילה תרמית**), ויוצרות עודף לחץ קל ליד השפה השחורה הדוחף את הפאה ה**שחורה** לאחור — חזק בסדרי גודל מ-$I/c$! (אם מקררים את הנורה בקרח, הצד השחור מקרין חום מהר יותר, נעשה **קר** יותר מן הכסוף, והכנפיים מסתובבות לרגע בכיוון ההפוך!)
+          - **בריק אולטרה-גבוה ($< 10^{-4}\,\mathrm{Pa}$):** סילוק כמעט כל הגז השיורי מחסל לחלוטין את הזחילה התרמית. באמצעות ריק אולטרה-גבוה ומאזני פיתול עדינים בשנת 1901, מדדו פיוטר לבדב וארנסט ניקולס וגורדון הול לראשונה את המומנט ה**הפוך** (הפאות הכסופות נסוגות!) ואימתו כמותית את נוסחת מקסוול המדויקת $P_{\mathrm{rad}} = (1 + R)I/c$!
+      - kind: result
+        text: >-
+          (א) לחץ קרינה טהור חייב לדחוף פאות כסופות לאחור ($2I/c > I/c$), בסתירה ישירה לסיבוב הנורה השולחנית; (ב) זחילה תרמית בריק חלקי דוחפת פאות שחורות חמות לאחור, בעוד ריק אולטרה-גבוה ($< 10^{-4}\,\mathrm{Pa}$) מסלק את הגז וחושף לחץ קרינה אמיתי שבו הפאות הכסופות נסוגות.
+
+  - id: W-32.1-10
+    level: bagrut
+    objectives: [OBJ-32.1-5, OBJ-32.1-4]
+    prompt: >-
+      **מפרש אור בין-כוכבי מונע בלייזר (קנה מידה של ⁦Breakthrough Starshot⁩):** כדי להגיע לאלפא קנטאורי בתוך תקופת חיים אנושית, הצעות משימה מתכננות להאיץ ננו-חללית שמסתה $m = 1.0\,\mathrm{g} = 1.0 \times 10^{-3}\,\mathrm{kg}$ הנושאת מפרש מראה קל-משקל בשטח $A = 16\,\mathrm{m^2}$ ($R \approx 1$) בעזרת מערך לייזר קרקעי ממופע בהספק $P_{\mathrm{beam}} = 100\,\mathrm{GW} = 1.00 \times 10^{11}\,\mathrm{W}$ המאיר את כל המפרש באופן אחיד ($c = 2.998 \times 10^8\,\mathrm{m\,s^{-1}}$, $\varepsilon_0 = 8.854 \times 10^{-12}\,\mathrm{F\,m^{-1}}$).
+      (א) חשבו את עוצמת הקרינה $I$ על המפרש, את משרעת השדה החשמלי המרבית $E_0$ על פני המפרש, את דחף לחץ הקרינה $F = 2P_{\mathrm{beam}}/c$ ואת התאוצה ההתחלתית $a = F/m$ (בטאו את $a$ גם בכפולות של $g = 9.8\,\mathrm{m\,s^{-2}}$).
+      (ב) באמצעות קינמטיקה לא-יחסותית בתאוצה קבועה (מדויקת עד אחוזים בודדים עד $0.20\,c$), חשבו את זמן ההאצה $t_{\mathrm{acc}}$ ואת מרחק ההאצה $d_{\mathrm{acc}} = \tfrac12 a t_{\mathrm{acc}}^2$ הדרושים להגעה למהירות שיוט $v = 0.20\,c = 6.00 \times 10^7\,\mathrm{m\,s^{-1}}$. לבסוף, חשבו את ההספק התרמי הנבלע במפרש אם החזרתו היא $R = 0.99999$ ($1 - R = 10^{-5}$), והסבירו מדוע בליעה אולטרה-נמוכה היא אתגר הנדסי קיומי.
+    answer: >-
+      (א) $I = 6.25\,\mathrm{GW\,m^{-2}}$, $E_0 = 2.17\,\mathrm{MV\,m^{-1}}$, $F = 667\,\mathrm{N}$, $a = 6.67 \times 10^5\,\mathrm{m\,s^{-2}} \approx 68{,}100\,g$. (ב) $t_{\mathrm{acc}} = 90\,\mathrm{s}$ ($1.5$ דקות), $d_{\mathrm{acc}} = 2.7 \times 10^6\,\mathrm{km}$ (כפי $7$ ממרחק כדור הארץ–ירח!); אפילו ב-$R = 0.99999$, החום הנבלע הוא $P_{\mathrm{abs}} = 1.0\,\mathrm{MW}$ ($62.5\,\mathrm{kW\,m^{-2}}$!), שהיה מאדה כל מראת מתכת רגילה!
+    solution:
+      - kind: law
+        text: >-
+          עוצמת קרינת אלומה אחידה $I = P_{\mathrm{beam}}/A$, משרעת שדה $E_0 = \sqrt{2I/(c\varepsilon_0)}$, דחף מראה מושלמת $F = 2P_{\mathrm{beam}}/c$, תאוצה $a = F/m$, קינמטיקה בתאוצה קבועה $t_{\mathrm{acc}} = v/a$ ו-$d_{\mathrm{acc}} = \tfrac12 v t_{\mathrm{acc}}$, והספק נבלע $P_{\mathrm{abs}} = (1 - R)P_{\mathrm{beam}}$.
+      - kind: substitution
+        text: >-
+          (א) **עוצמת קרינה, חוזק שדה, דחף ותאוצה:**
+          - $I = \dfrac{1.00 \times 10^{11}\,\mathrm{W}}{16\,\mathrm{m^2}} = 6.25 \times 10^9\,\mathrm{W\,m^{-2}} = 6.25\,\mathrm{GW\,m^{-2}}$ (פי $6.25 \times 10^6$ מאור השמש בצוהריים!);
+          - $E_0 = \sqrt{753.46 \times 6.25 \times 10^9} = \sqrt{4.709 \times 10^{12}} = 2.17 \times 10^6\,\mathrm{V\,m^{-1}} = 2.17\,\mathrm{MV\,m^{-1}}$ (מתקרב לשדה הפריצה של אוויר יבש!);
+          - $F = \dfrac{2(1.00 \times 10^{11}\,\mathrm{W})}{2.998 \times 10^8\,\mathrm{m\,s^{-1}}} = 667.1\,\mathrm{N} \approx 667\,\mathrm{N}$ (בערך משקלו של אדם בוגר הנדחף על ידי אור בלבד!);
+          - $a = \dfrac{F}{m} = \dfrac{667.1\,\mathrm{N}}{1.0 \times 10^{-3}\,\mathrm{kg}} = 6.67 \times 10^5\,\mathrm{m\,s^{-2}} \implies \dfrac{a}{g} = \dfrac{6.67 \times 10^5}{9.8} = 6.81 \times 10^4 \approx 68{,}100\,g$!
+          (ב) **זמן האצה, מרחק האצה ושרידות תרמית:**
+          - $t_{\mathrm{acc}} = \dfrac{0.20\,c}{a} = \dfrac{5.996 \times 10^7\,\mathrm{m\,s^{-1}}}{6.671 \times 10^5\,\mathrm{m\,s^{-2}}} = 89.9\,\mathrm{s} \approx 90\,\mathrm{s}$ ($1.5$ דקות);
+          - $d_{\mathrm{acc}} = \dfrac{1}{2} v t_{\mathrm{acc}} = \dfrac{1}{2}(5.996 \times 10^7)(89.9) = 2.69 \times 10^9\,\mathrm{m} \approx 2.7 \times 10^6\,\mathrm{km}$ (כפי $7$ ממרחק כדור הארץ–ירח, מה שמחייב מערך לייזר בקוטר קילומטרים המוגבל-עקיפה!);
+          - הספק תרמי נבלע ב-$R = 0.99999$ ($1 - R = 10^{-5}$):
+            $P_{\mathrm{abs}} = (10^{-5})(1.00 \times 10^{11}\,\mathrm{W}) = 1.00 \times 10^6\,\mathrm{W} = 1.0\,\mathrm{MW}$ ($62.5\,\mathrm{kW\,m^{-2}}$ על פני יריעת ה-$16\,\mathrm{m^2}$!).
+      - kind: reasoning
+        text: >-
+          מראת כסף או אלומיניום רגילה מחזירה רק ⁦95%–99%⁩ ($1 - R \sim 10^{-2}$), שהייתה בולעת **ג׳יגה-ואטים** ומאדה כהרף עין את מפרש ה-$1\,\mathrm{g}$! אפילו ב-$R = 0.99999$, פליטת $62.5\,\mathrm{kW\,m^{-2}}$ בקרינה תרמית משני הצדדים מחייבת מראות בראג רב-שכבתיות טהורות במיוחד (פרק 21!) הפועלות סמוך ל-$1000\,\mathrm{K}$.
+      - kind: result
+        text: >-
+          (א) $I = 6.25\,\mathrm{GW\,m^{-2}}$, $E_0 = 2.17\,\mathrm{MV\,m^{-1}}$, $F = 667\,\mathrm{N}$, $a = 6.67 \times 10^5\,\mathrm{m\,s^{-2}}$ ($68{,}100\,g$); (ב) $t_{\mathrm{acc}} = 90\,\mathrm{s}$, $d_{\mathrm{acc}} = 2.7 \times 10^6\,\mathrm{km}$, $P_{\mathrm{abs}} = 1.0\,\mathrm{MW}$ ב-$R = 0.99999$.
+
+challenge:
+  - id: W-32.1-c1
+    stars: 1
+    objectives: [OBJ-32.1-5, OBJ-32.1-4]
+    prompt: >-
+      **זנבות אבק של שביטים ורדיוס ההעפה של גרגרים:** כאשר שביט מתקרב לשמש, לחץ הקרינה הסולארי דוחף גרגרי אבק מיקרוסקופיים רדיאלית החוצה בעוד כבידת השמש מושכת אותם פנימה, ומפסל את זנב האבק הרחב והמעוקל של השביט. מדלו גרגר אבק קרחי כדורי ברדיוס $r$ ובצפיפות אחידה $\rho$ במרחק הליוצנטרי $d$ כבולע גאומטרי מושלם (שטח חתך $\pi r^2$, $R = 0$) המואר על ידי השמש (עוצמת הארה $L_\odot = 3.828 \times 10^{26}\,\mathrm{W}$, מסה $M_\odot = 1.989 \times 10^{30}\,\mathrm{kg}$, $G = 6.674 \times 10^{-11}\,\mathrm{m^3\,kg^{-1}\,s^{-2}}$, $c = 2.998 \times 10^8\,\mathrm{m\,s^{-1}}$).
+      (א) רשמו הן את כוח לחץ הקרינה החוצה $F_{\mathrm{rad}}$ (יחסי ל-$r^2$) והן את כוח הכבידה פנימה $F_{\mathrm{grav}}$ (יחסי ל-$r^3$), וגזרו את יחסם חסר הממד $\beta \equiv F_{\mathrm{rad}}/F_{\mathrm{grav}}$. הוכיחו ש-$\beta$ **בלתי תלוי לחלוטין במרחק ההליוצנטרי $d$** — והסבירו מדוע!
+      (ב) הציבו $\beta = 1$ כדי לגזור את **רדיוס ההעפה הקריטי**
+      $$r_{\mathrm{crit}} = \frac{3 L_\odot}{16\pi G M_\odot c \rho},$$
+      אמתו באמצעות ניתוח ממדי ש-$[r_{\mathrm{crit}}] = \mathrm{m}$, וחשבו את $r_{\mathrm{crit}}$ נומרית הן לאבק קרחי ($\rho = 1000\,\mathrm{kg\,m^{-3}}$) והן לאבק סלעי סיליקטי ($\rho = 3000\,\mathrm{kg\,m^{-3}}$).
+      (ג) נתחו את שני גבולות גודל הגרגר $r \gg r_{\mathrm{crit}}$ ו-$r < r_{\mathrm{crit}}$, והסבירו כיצד לחץ הקרינה הסולארי ממיין אבק שביטים למניפת זנב — וזהו את אופן הכשל האופטי של חתך הפעולה הגאומטרי $\pi r^2$ כאשר $r \ll \lambda_\odot \approx 0.5\,\mu\mathrm{m}$!
+    answer: >-
+      (א) $F_{\mathrm{rad}} = \dfrac{L_\odot r^2}{4 d^2 c}$ ו-$F_{\mathrm{grav}} = \dfrac{4\pi G M_\odot \rho r^3}{3 d^2}$, הנותנים $\beta = \dfrac{3 L_\odot}{16\pi G M_\odot c \rho\,r}$ — בלתי תלוי לחלוטין ב-$d$ משום שהן שטף הקרינה והן הכבידה דועכים זהותית כ-$1/d^2$! (ב) $r_{\mathrm{crit}} = \dfrac{3 L_\odot}{16\pi G M_\odot c \rho}$ (יחידות: $\mathrm{m}$), המניב $r_{\mathrm{crit}} = 0.574\,\mu\mathrm{m} \approx 0.57\,\mu\mathrm{m}$ לאבק קרחי ($\rho = 1000\,\mathrm{kg\,m^{-3}}$) ו-$0.191\,\mu\mathrm{m}$ לאבק סיליקטי ($\rho = 3000\,\mathrm{kg\,m^{-3}}$). (ג) גרגרים גדולים ($r \gg r_{\mathrm{crit}}$, $\beta \ll 1$) נעים במסלולים כמעט קפלריים; גרגרים עם $r < r_{\mathrm{crit}}$ ($\beta > 1$) חשים דחייה נטו החוצה ומועפים אל מחוץ למערכת השמש במסלולים היפרבוליים; אולם עבור $r \ll \lambda_\odot \approx 0.5\,\mu\mathrm{m}$, פיזור ריילי מפיל את חתך הבליעה/פיזור בחדות מתחת ל-$\pi r^2$, ומונע מננו-חלקיקים זעירים במיוחד לעוף החוצה!
+    solution:
+      - kind: law
+        text: >-
+          עוצמת קרינת שמש איזוטרופית $I(d) = \dfrac{L_\odot}{4\pi d^2}$, כוח קרינה בולע $F_{\mathrm{rad}} = \dfrac{I(d)}{c}(\pi r^2)$, וכבידת ניוטון $F_{\mathrm{grav}} = \dfrac{G M_\odot m}{d^2}$ עם מסת גרגר כדורי $m = \dfrac{4}{3}\pi r^3\rho$.
+      - kind: manipulation
+        text: >-
+          (א) **כוח הקרינה, כוח הכבידה ו-$\beta$ הבלתי תלוי במרחק:**
+          - כוח לחץ קרינה החוצה ($\propto$ שטח $\propto r^2$):
+            $F_{\mathrm{rad}} = \dfrac{L_\odot}{4\pi d^2 c}\,(\pi r^2) = \dfrac{L_\odot r^2}{4 d^2 c}$.
+          - כוח כבידה פנימה ($\propto$ נפח $\propto r^3$):
+            $F_{\mathrm{grav}} = \dfrac{G M_\odot}{d^2}\left(\dfrac{4}{3}\pi r^3\rho\right) = \dfrac{4\pi G M_\odot \rho r^3}{3 d^2}$.
+          - חישוב היחס $\beta \equiv F_{\mathrm{rad}}/F_{\mathrm{grav}}$:
+            $\beta = \dfrac{L_\odot r^2 / (4 d^2 c)}{4\pi G M_\odot \rho r^3 / (3 d^2)} = \dfrac{3 L_\odot}{16\pi G M_\odot c \rho\,r}$.
+          כל גורם $d^2$ מצטמצם **זהותית**! משום שהן שטף פוינטינג של השמש ($1/d^2$ משימור אנרגיה כדורי) והן שדה הכבידה שלה ($1/d^2$ מחוק גאוס לכבידה) מקיימים בדיוק את אותו חוק הופכי לריבוע המרחק, $\beta$ היא תכונה טהורה של הגרגר ($r$ ו-$\rho$) — בלתי תלויה לחלוטין במיקום השביט במערכת השמש!
+          (ב) **רדיוס ההעפה הקריטי ($\beta = 1$):**
+          הצבת $\beta = 1$ פותרת ישירות עבור $r_{\mathrm{crit}}$:
+          $r_{\mathrm{crit}} = \dfrac{3 L_\odot}{16\pi G M_\odot c \rho}$.
+      - kind: units
+        text: >-
+          $[r_{\mathrm{crit}}] = \dfrac{[L_\odot]}{[G][M_\odot][c][\rho]} = \dfrac{\mathrm{kg\,m^2\,s^{-3}}}{(\mathrm{m^3\,kg^{-1}\,s^{-2}})(\mathrm{kg})(\mathrm{m\,s^{-1}})(\mathrm{kg\,m^{-3}})} = \dfrac{\mathrm{kg\,m^2\,s^{-3}}}{\mathrm{kg\,m\,s^{-3}}} = \mathrm{m}$!
+      - kind: substitution
+        text: >-
+          חישוב המכנה עם $G M_\odot = (6.674 \times 10^{-11})(1.989 \times 10^{30}) = 1.327 \times 10^{20}\,\mathrm{m^3\,s^{-2}}$ ו-$c = 2.998 \times 10^8\,\mathrm{m\,s^{-1}}$:
+          - מונה: $3 L_\odot = 3(3.828 \times 10^{26}\,\mathrm{W}) = 1.148 \times 10^{27}\,\mathrm{W}$;
+          - עבור אבק קרחי ($\rho = 1000\,\mathrm{kg\,m^{-3}}$):
+            $16\pi G M_\odot c \rho = (50.265)(1.327 \times 10^{20})(2.998 \times 10^8)(1000) = 2.000 \times 10^{33}\,\mathrm{W\,m^{-1}}$;
+            $r_{\mathrm{crit,ice}} = \dfrac{1.148 \times 10^{27}}{2.000 \times 10^{33}} = 5.74 \times 10^{-7}\,\mathrm{m} = 0.574\,\mu\mathrm{m} \approx 0.57\,\mu\mathrm{m}$!
+          - עבור אבק סלעי סיליקטי ($\rho = 3000\,\mathrm{kg\,m^{-3}}$, צפוף פי $3$):
+            $r_{\mathrm{crit,rock}} = \dfrac{0.574\,\mu\mathrm{m}}{3} = 0.191\,\mu\mathrm{m}$!
+      - kind: limit
+        text: >-
+          (ג) **גבולות גודל הגרגר וקריסת המודל האופטי:**
+          - **גרגרים גדולים ($r \gg r_{\mathrm{crit}}$, $\beta \ll 1$):** הכבידה שולטת לחלוטין ($r^3$ מנצח את $r^2$); גרגרים בגודל חצץ נשארים קשורים לאורך מסלול השביט (ויוצרים נחלי מטאורים כמו הפרסאידים!).
+          - **גרגרים בינוניים ($r \gtrsim r_{\mathrm{crit}}$, $0 < \beta < 1$):** הגרגרים חשים כבידה אפקטיבית מוחלשת $(1 - \beta)G M_\odot/d^2$ ונסחפים לאליפסות רחבות ואיטיות יותר — מה שממיין את הגרגרים לפי גודל לרוחב זנב האבק המעוקל והרחב של השביט!
+          - **משטר ההעפה ($r < r_{\mathrm{crit}}$, $\beta > 1$):** הכוח השקול מכוון רדיאלית **החוצה**! אור השמש מעיף אבק תת-מיקרוני אל מחוץ למערכת השמש במסלולים היפרבוליים לא-קשורים!
+          - **אופן הכשל ($r \ll \lambda_\odot \approx 0.5\,\mu\mathrm{m}$):** הנוסחה שלנו הניחה שטח צל גאומטרי $\pi r^2$, שנשבר ברגע שהגרגר קטן בהרבה משיא אורך הגל של אור השמש ($\lambda_\odot \approx 0.5\,\mu\mathrm{m}$)! במשטר פיזור ריילי התת-אורך-גלי, הגל עוקף את הגרגר וחתך הפעולה האפקטיבי צונח כ-$(r/\lambda)^4 \pi r^2$, מה שמחזיר את $\beta$ אל מתחת ל-$1$! לפיכך אזור ההעפה בטבע מגיע לשיא בדיוק בתחום $r$ בין $0.1\,\mu\mathrm{m}$ ל-$0.6\,\mu\mathrm{m}$!
+      - kind: result
+        text: >-
+          (א) $\beta = F_{\mathrm{rad}}/F_{\mathrm{grav}} = \dfrac{3 L_\odot}{16\pi G M_\odot c \rho\,r}$ (בלתי תלוי ב-$d$); (ב) $r_{\mathrm{crit}} = 0.574\,\mu\mathrm{m} \approx 0.57\,\mu\mathrm{m}$ לאבק קרחי ($0.191\,\mu\mathrm{m}$ לאבק סיליקטי, יחידות: $\mathrm{m}$); (ג) $r \gg r_{\mathrm{crit}}$ מקיף בכבידה, $r < r_{\mathrm{crit}}$ מועף החוצה, ועבור $r \ll \lambda_\odot \approx 0.5\,\mu\mathrm{m}$ פיזור ריילי שובר את המודל הגאומטרי $\pi r^2$.
+    source:
+      name: 'MIT 8.03SC Physics III: Vibrations and Waves (OpenCourseWare)'
+      year: 2016
+      problem: 'Unit III, Lecture 13 & Problem Set 7: Radiation Pressure, Solar Sails, and Interplanetary Dust Blow-Away Radius'
+      url: 'https://ocw.mit.edu/courses/8-03sc-physics-iii-vibrations-and-waves-fall-2016/'
+      verified: '2026-12-05'
+      adapted: true
+
+  - id: W-32.1-c2
+    stars: 2
+    objectives: [OBJ-32.1-1, OBJ-32.1-2]
+    prompt: >-
+      **היכן זורמת באמת אנרגיה חשמלית? שטף פוינטינג אל תוך נגד ⁦DC⁩ גלילי:** תיל אוהמי גלילי ישר ברדיוס $a$, באורך $\ell$ ובהתנגדות כוללת $R$ נושא זרם ישר (⁦DC⁩) אחיד וקבוע $I$ לאורך $+\hat{\mathbf{z}}$ בהשפעת מתח $V = IR$ בין קצותיו. השתמשו בקואורדינטות גליליות $(r, \phi, z)$ עם בסיס ימני $(\hat{\mathbf{r}}, \hat{\boldsymbol{\phi}}, \hat{\mathbf{z}})$ ($\hat{\mathbf{r}}\times\hat{\boldsymbol{\phi}} = \hat{\mathbf{z}}$, ולכן $\hat{\mathbf{z}}\times\hat{\boldsymbol{\phi}} = -\hat{\mathbf{r}}$).
+      (א) מצאו את השדה החשמלי הצירי האחיד $\mathbf{E}$, יישמו את חוק אמפר $\oint\mathbf{B}\cdot\mathrm{d}\mathbf{l} = \mu_0 I_{\mathrm{enc}}$ למציאת $\mathbf{B}(r)$ הן על השפה החיצונית ($r = a$) והן בתוך התיל ($0 \le r \le a$), וחשבו את וקטור פוינטינג $\mathbf{S}(r) = (\mathbf{E}\times\mathbf{B})/\mu_0$. הוכיחו ש-$\mathbf{S}$ מצביע **רדיאלית פנימה** מן המרחב הריק שמחוץ לתיל ישירות אל תוך המתכת!
+      (ב) בצעו אינטגרציה על שטף פוינטינג הנכנס $-\oint \mathbf{S}\cdot\mathrm{d}\mathbf{A}$ על פני כל המשטח הסגור של הגליל (הדופן הגלילית בשטח $2\pi a\ell$ ועוד שני הבסיסים) כדי להוכיח ש-$P_{\mathrm{in}} = VI = I^2 R$, וחשבו את $\nabla\cdot\mathbf{S} = \dfrac{1}{r}\dfrac{\partial}{\partial r}(r S_r)$ בתוך התיל ($r < a$) כדי לאמת נקודתית את משפט פוינטינג הדיפרנציאלי $\partial_t u + \nabla\cdot\mathbf{S} = -\mathbf{J}\cdot\mathbf{E}$!
+      (ג) חשבו נומרית את $E$, $B(a)$, $|\mathbf{S}(a)|$ ו-$P_{\mathrm{in}}$ עבור תיל חימום מניכרום עם $a = 0.50\,\mathrm{mm}$, $\ell = 0.50\,\mathrm{m}$, $R = 12\,\Omega$ ו-$I = 2.0\,\mathrm{A}$ ($V = 24\,\mathrm{V}$). לבסוף, בדקו את הגבולות $R \to 0$ (מוליך-על אידיאלי) ו-$r \to 0$ (ציר התיל), והסבירו במילים פשוטות מדוע ההספק החשמלי זורם בשדות האלקטרומגנטיים **מחוץ** לתיל ולא בתוך האלקטרונים הנסחפים!
+    answer: >-
+      (א) $\mathbf{E} = (V/\ell)\,\hat{\mathbf{z}}$; $\mathbf{B}(r) = \dfrac{\mu_0 I r}{2\pi a^2}\,\hat{\boldsymbol{\phi}}$ ($r \le a$), $\mathbf{B}(a) = \dfrac{\mu_0 I}{2\pi a}\,\hat{\boldsymbol{\phi}}$; $\mathbf{S}(r) = -\dfrac{V I r}{2\pi a^2\ell}\,\hat{\mathbf{r}}$ — מצביע **רדיאלית פנימה** ($-\hat{\mathbf{r}}$)! (ב) הבסיסים תורמים אפס שטף ($\mathbf{S} \perp \pm\hat{\mathbf{z}}$), ואילו הדופן הצדית נותנת $-\oint\mathbf{S}\cdot\mathrm{d}\mathbf{A} = \dfrac{VI}{2\pi a\ell}(2\pi a\ell) = VI = I^2 R$; בפנים, $\nabla\cdot\mathbf{S} = -\dfrac{VI}{\pi a^2\ell} = -E J = -\mathbf{J}\cdot\mathbf{E}$ זהותית ($\partial_t u = 0$)! (ג) תיל ניכרום: $E = 48.0\,\mathrm{V\,m^{-1}}$, $B(a) = 0.800\,\mathrm{mT}$, $|\mathbf{S}(a)| = 30.6\,\mathrm{kW\,m^{-2}}$, $P_{\mathrm{in}} = 48.0\,\mathrm{W} = I^2 R$; $R \to 0 \implies E = 0, S_r = 0$ (אפס חימום נכנס); $r \to 0 \implies S_r = 0$ (כל השטף הנכנס כבר הומר לחום לפני ההגעה לציר!).
+    solution:
+      - kind: law
+        text: >-
+          משפט פוינטינג הדיפרנציאלי במצב מתמיד ($\partial_t u = 0$): $\nabla\cdot\mathbf{S} = -\mathbf{J}\cdot\mathbf{E}$ עם $\mathbf{S} = (\mathbf{E}\times\mathbf{B})/\mu_0$, צפיפות זרם אחידה $\mathbf{J} = \dfrac{I}{\pi a^2}\,\hat{\mathbf{z}}$, וחוק אמפר $\oint\mathbf{B}\cdot\mathrm{d}\mathbf{l} = \mu_0 I_{\mathrm{enc}}$.
+      - kind: manipulation
+        text: >-
+          (א) **השדות ווקטור פוינטינג המצביע רדיאלית פנימה:**
+          - שדה חשמלי צירי אחיד לאורך התיל: $\mathbf{E} = \dfrac{V}{\ell}\,\hat{\mathbf{z}}$ (רציף על פני $r = a$ מרציפות הרכיב המשיקי של $\mathbf{E}$!).
+          - בתוך התיל ($0 \le r \le a$), הזרם הכלוא הוא $I_{\mathrm{enc}}(r) = I\left(\dfrac{\pi r^2}{\pi a^2}\right) = I\,\dfrac{r^2}{a^2}$. מחוק אמפר על מעגל ברדיוס $r$:
+            $B(r)\,(2\pi r) = \mu_0 I\,\dfrac{r^2}{a^2} \implies \mathbf{B}(r) = \dfrac{\mu_0 I r}{2\pi a^2}\,\hat{\boldsymbol{\phi}} \quad (0 \le r \le a)$,
+            המגיע ל-$\mathbf{B}(a) = \dfrac{\mu_0 I}{2\pi a}\,\hat{\boldsymbol{\phi}}$ על השפה החיצונית $r = a$.
+          - וקטור פוינטינג ($\hat{\mathbf{z}}\times\hat{\boldsymbol{\phi}} = -\hat{\mathbf{r}}$):
+            $\mathbf{S}(r) = \dfrac{\mathbf{E}\times\mathbf{B}(r)}{\mu_0} = \dfrac{1}{\mu_0}\left(\dfrac{V}{\ell}\,\hat{\mathbf{z}}\right)\times\left(\dfrac{\mu_0 I r}{2\pi a^2}\,\hat{\boldsymbol{\phi}}\right) = -\dfrac{V I r}{2\pi a^2\ell}\,\hat{\mathbf{r}}$,
+            שעל השפה $r = a$ שווה ל-$\mathbf{S}(a) = -\dfrac{V I}{2\pi a\ell}\,\hat{\mathbf{r}}$ — מצביע **רדיאלית פנימה במדויק** מן המרחב הריק אל תוך התיל!
+          (ב) **מאזן הספק אינטגרלי ובדיקת דיברגנץ נקודתית:**
+          - **שני הבסיסים ($z = 0, \ell$, אנכים $\pm\hat{\mathbf{z}}$):** מכיוון ש-$\mathbf{S} \parallel -\hat{\mathbf{r}}$ מאונך ל-$\pm\hat{\mathbf{z}}$, מתקיים $\mathbf{S}\cdot\mathrm{d}\mathbf{A} = 0$ זהותית בשני הבסיסים — **אפס** אנרגיה אלקטרומגנטית זורמת לתוך הנגד דרך קצותיו!
+          - **הדופן הגלילית הצדית ($r = a$, אנך חיצוני $+\hat{\mathbf{r}}$, שטח $A_{\mathrm{lat}} = 2\pi a\ell$):**
+            $P_{\mathrm{in}} = -\oint \mathbf{S}\cdot\mathrm{d}\mathbf{A} = -\left(-\dfrac{V I}{2\pi a\ell}\right)(2\pi a\ell) = V I = I^2 R$!
+          - **משפט פוינטינג נקודתית בתוך התיל ($0 < r < a$):**
+            באמצעות הדיברגנץ הגלילי $\nabla\cdot\mathbf{S} = \dfrac{1}{r}\dfrac{\partial}{\partial r}(r S_r)$:
+            $\nabla\cdot\mathbf{S} = \dfrac{1}{r}\dfrac{\partial}{\partial r}\!\left(-\dfrac{V I r^2}{2\pi a^2\ell}\right) = -\dfrac{V I}{\pi a^2\ell} = -\left(\dfrac{V}{\ell}\right)\left(\dfrac{I}{\pi a^2}\right) = -E J = -\mathbf{J}\cdot\mathbf{E}$!
+            עם $\partial_t u = 0$, מתקיים $\partial_t u + \nabla\cdot\mathbf{S} = -\mathbf{J}\cdot\mathbf{E}$ זהותית בכל רדיוס פנימי $r$!
+      - kind: substitution
+        text: >-
+          (ג) **תיל חימום מניכרום ($a = 5.0 \times 10^{-4}\,\mathrm{m}$, $\ell = 0.50\,\mathrm{m}$, $R = 12\,\Omega$, $I = 2.0\,\mathrm{A}$, $V = IR = 24\,\mathrm{V}$):**
+          - $E = \dfrac{V}{\ell} = \dfrac{24\,\mathrm{V}}{0.50\,\mathrm{m}} = 48.0\,\mathrm{V\,m^{-1}}$;
+          - $B(a) = \dfrac{\mu_0 I}{2\pi a} = \dfrac{(2.00 \times 10^{-7}\,\mathrm{T\,m\,A^{-1}})(2.0\,\mathrm{A})}{5.0 \times 10^{-4}\,\mathrm{m}} = 8.00 \times 10^{-4}\,\mathrm{T} = 0.800\,\mathrm{mT}$;
+          - $|\mathbf{S}(a)| = \dfrac{E B(a)}{\mu_0} = \dfrac{(48.0)(8.00 \times 10^{-4})}{4\pi \times 10^{-7}} = 3.056 \times 10^4\,\mathrm{W\,m^{-2}} = 30.6\,\mathrm{kW\,m^{-2}}$;
+          - שטח הדופן $A_{\mathrm{lat}} = 2\pi(5.0 \times 10^{-4}\,\mathrm{m})(0.50\,\mathrm{m}) = 1.571 \times 10^{-3}\,\mathrm{m^2}$;
+          - הספק נכנס כולל: $P_{\mathrm{in}} = (3.056 \times 10^4\,\mathrm{W\,m^{-2}})(1.571 \times 10^{-3}\,\mathrm{m^2}) = 48.0\,\mathrm{W} = VI = I^2 R$!
+      - kind: limit
+        text: >-
+          - **מוליך-על אידיאלי ($R \to 0$ ב-$I$ קבוע):** $V = IR \to 0 \implies E = 0$ בתוך התיל ו-$S_r(a) = 0$! אפס אנרגיה נכנסת מן הצד למוליך-העל (אפס חימום ג׳ול!), בעוד מחוץ לתיל השדה החשמלי הרדיאלי ממטעני השפה במכפלה וקטורית עם $\mathbf{B}$ מנחה את $\mathbf{S}$ באופן **צירי בלבד** מחוץ לכבל אל עבר הצרכן!
+          - **ציר התיל ($r \to 0$):** $B(r) \propto r \to 0 \implies |\mathbf{S}(r)| \propto r \to 0$ בצורה חלקה! פיזיקלית, ככל שהשטף הרדיאלי הנכנס חודר מ-$r = a$ אל $r = 0$, כל קליפה גלילית ממירה בהתמדה אנרגיית שדה לחום ג׳ול ($-\mathbf{J}\cdot\mathbf{E}$), ומכלה לחלוטין את $S_r$ עד ההגעה אל $r = 0$!
+      - kind: reasoning
+        text: >-
+          **מדוע האנרגיה אינה זורמת בתוך האלקטרונים:** אלקטרוני הולכה בנחושת נסחפים במהירות של מילימטרים בודדים לשנייה (ובמעגלי זרם חילופין הם רק רוטטים הלוך ושוב במיקרונים!), ובכל זאת לחיצה על מתג הקיר מדליקה את הנורה כמעט במהירות האור! הסוללה יוצרת שדות $\mathbf{E}$ ו-$\mathbf{B}$ במרחב הריק שסביב החוטים: $\mathbf{S} = (\mathbf{E}\times\mathbf{B})/\mu_0$ זורם מן הסוללה **מחוץ** לחוטים וצולל **רדיאלית פנימה** אל תוך דפנות הנגד בדיוק בקצב $VI = I^2 R$. החוטים אינם אלא מובילי גל המכוונים את השדות!
+      - kind: result
+        text: >-
+          (א) $\mathbf{S}(r) = -\dfrac{V I r}{2\pi a^2\ell}\,\hat{\mathbf{r}}$ (רדיאלית פנימה); (ב) $-\oint\mathbf{S}\cdot\mathrm{d}\mathbf{A} = VI = I^2 R$ (בסיסים אפס) ו-$\nabla\cdot\mathbf{S} = -\mathbf{J}\cdot\mathbf{E}$ נקודתית; (ג) $E = 48.0\,\mathrm{V\,m^{-1}}$, $B(a) = 0.800\,\mathrm{mT}$, $|\mathbf{S}(a)| = 30.6\,\mathrm{kW\,m^{-2}}$, $P_{\mathrm{in}} = 48.0\,\mathrm{W}$; $R \to 0$ ו-$r \to 0$ נותנים $S_r \to 0$, הוכחה שההספק זורם בשדות החיצוניים.
+    source:
+      name: 'MIT 8.03SC Physics III: Vibrations and Waves (OpenCourseWare)'
+      year: 2016
+      problem: 'Unit III, Lecture 13 & Problem Set 7: Poynting Vector and Energy Flow in a Cylindrical Resistor'
+      url: 'https://ocw.mit.edu/courses/8-03sc-physics-iii-vibrations-and-waves-fall-2016/'
+      verified: '2026-12-05'
+      adapted: true
